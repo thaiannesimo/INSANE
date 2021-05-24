@@ -20,12 +20,9 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
  */
 public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 
-	/**
-	 * 
-	 */
-	public MicroPolarPlaneStressUnscaled() {
-		// TODO Auto-generated constructor stub
-	}
+	private static final long serialVersionUID = 1L;
+
+	public MicroPolarPlaneStressUnscaled() {}
 
 	@Override
 	public String getLabel() {
@@ -193,7 +190,7 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
 
-		
+
 
 		Tensor tn = new Tensor(4, 3);
 
@@ -314,23 +311,40 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		return null;
 	}
 
+	/**
+	 * Returns the compliance tensor, i.e. the tensor that performs the operation: <br>
+	 * | exx exy  0  0 0  0 |     | sxx sxy 0 0 0  0 | <br>
+	 * | eyx eyy  0  0 0  0 |     | syx syy 0 0 0  0 | <br>
+	 * |  0   0  ezz 0 0  0 | = C |  0   0  0 0 0  0 | <br>
+	 * |  0   0   0  0 0 kxz|     |  0   0  0 0 0 mxz| <br>
+	 * |  0   0   0  0 0 kyz|     |  0   0  0 0 0 myz| <br>
+	 * |  0   0   0  0 0  0 |     |  0   0  0 0 0  0 | <br>
+	 * The only non-zero components of this tensor are: 
+	 * <ul>
+	 *     <li>C1111 = 1/E</li>
+	 *     <li>C1122 = -v/E</li>
+	 *     <li>C2211 = -v/E</li>
+	 *     <li>C2222 = 1/E</li>
+	 *     <li>C1212 = (G + Gc)/(4G Gc)</li>
+	 *     <li>C1221 = - (G - Gc)/(4G Gc)</li>
+	 *     <li>C2112 = - (G - Gc)/(4G Gc)</li>
+	 *     <li>C2121 = (G + Gc)/(4G Gc)</li>
+	 *     <li>C4646 = 1/(2G Lb^2)</li>
+	 *     <li>C5656 = 1/(2G Lb^2)</li>
+	 * </ul>
+	 * //TODO See if ezz must be considered C3311 = -v/E ??? C3322 = -v/E ???
+	 */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
-		/*
-		 * Returns the compliance tensor, e.i. the tensor that performs the operation | exx exy 0 0 0 0 | | sxx sxy 0 0 0 0
-		 * | | eyx eyy 0 0 0 0 | | syx syy 0 0 0 0 | | 0 0 ezz 0 0 0 | = C | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
-		 * mxz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 | | 0 0 0 0 0 0 | The only non-zero components of
-		 * this tensor are C1111 = 1/E C1122 = -v/E C2211 = -v/E C2222 = 1/E C1212 = (G + a)/(4Ga) C1221 = - (G - a)/(4Ga)
-		 * C2112 = - (G - a)/(4Ga) C2121 = (G + a)/(4Ga) C4646 = 1/(2G) C5656 = 1/(2G) See if ezz must be considered C3311 =
-		 * -v/E ??? C3322 = -v/E ???
-		 */
+
 
 		Tensor c = new Tensor(4, 6);
 
 		double el = e.getElement(0, 0);
 		double v = e.getElement(0, 1);
 		double g = e.getElement(3, 3);
-		double a = e.getElement(3, 1);
+		double gc = e.getElement(3, 1);
+		double lb = e.getElement(3, 0);
 
 		double k = 1.0 / el;
 
@@ -338,12 +352,12 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		c.setValue(1, 1, 2, 2, -k * v);
 		c.setValue(2, 2, 1, 1, -k * v);
 		c.setValue(2, 2, 2, 2, k);
-		c.setValue(1, 2, 1, 2, (g + a) / (4.0 * g * a));
-		c.setValue(1, 2, 2, 1, -(g - a) / (4.0 * g * a));
-		c.setValue(2, 1, 1, 2, -(g - a) / (4.0 * g * a));
-		c.setValue(2, 1, 2, 1, (g + a) / (4.0 * g * a));
-		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g));
-		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g));
+		c.setValue(1, 2, 1, 2, (g + gc) / (4.0 * g * gc));
+		c.setValue(1, 2, 2, 1, -(g - gc) / (4.0 * g * gc));
+		c.setValue(2, 1, 1, 2, -(g - gc) / (4.0 * g * gc));
+		c.setValue(2, 1, 2, 1, (g + gc) / (4.0 * g * gc));
+		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g * lb * lb));
+		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g * lb * lb));
 
 		// c.setValue(3, 3, 1, 1, -k * v); //???
 		// c.setValue(3, 3, 2, 2, -k * v); //???
@@ -358,13 +372,19 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 
 	// Tensors and Vectors of Internal Variables
 
+	/**
+	 * Returns the 6 x 6 matrix: <br> 
+	 * | exx exy 0 0 0  0 | <br>
+	 * | eyx eyy 0 0 0  0 | <br>
+	 * |  0   0  0 0 0  0 | <br>
+	 * |  0   0  0 0 0 kxz| <br>
+	 * |  0   0  0 0 0 kyz| <br>
+	 * |  0   0  0 0 0  0 | <br>
+	 * taking he values from the vector:<br>
+	 * [exx exy eyx eyy kxz kyz]
+	 */
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
-
-		/*
-		 * Returns the 6 x 6 matrix | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
-		 * kyz*Lf| | 0 0 0 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
-		 */
 
 		IMatrix tn = new IMatrix(6, 6);
 
@@ -373,21 +393,30 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		tn.setElement(1, 0, a.getElement(2)); // eyx
 		tn.setElement(1, 1, a.getElement(3)); // eyy
 
-		tn.setElement(3, 5, a.getElement(4)); // kxz Lf
-		tn.setElement(4, 5, a.getElement(5)); // kyz Lf
+		tn.setElement(3, 5, a.getElement(4)); // kxz
+		tn.setElement(4, 5, a.getElement(5)); // kyz
 
 		return tn;
 
 	}
 
+	/**
+	 * For n = 1, expands the vector <br>
+	 * [exx exy eyx eyy] <br>
+	 * to the 3x3 matrix<br>
+	 * | exx exy 0 | <br>
+	 * | eyx eyy 0 | <br>
+	 * |  0   0  0 |<br>
+	 * representing the strain tensor gamma. For n = 2, expands the vector<br> 
+	 * [kxz kyz] <br>
+	 * to the 3x3 matrix <br> 
+	 * | 0 0 kxz| <br>
+	 * | 0 0 kyz| <br>
+	 * | 0 0  0 | <br>
+	 * representing the micro-curvature tensor kappa.
+	 */
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
-
-		/*
-		 * For n = 1, expands the vector [exx exy eyx eyy] to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
-		 * representing the strain tensor gamma. For n = 2, expands the vector [kxz*Lf kyz*Lf] to the 3x3 matrix | 0 0
-		 * kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
-		 */
 
 		IMatrix tn = new IMatrix(3, 3);
 
@@ -400,21 +429,27 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 
 		} else if (n == 2) {
 
-			tn.setElement(0, 2, a.getElement(0)); // kxz Lf
-			tn.setElement(1, 2, a.getElement(1)); // kyz Lf
+			tn.setElement(0, 2, a.getElement(0)); // kxz
+			tn.setElement(1, 2, a.getElement(1)); // kyz 
 		}
 
 		return tn;
 
 	}
 
+	/**
+	 * Returns the vector <br>
+	 * [exx exy eyx eyy kxz kyz] <br>
+	 * taking the values from the 6 x 6 matrix <br>
+	 * | exx exy 0 0 0  0 | <br>
+	 * | eyx eyy 0 0 0  0 | <br>
+	 * |  0   0  0 0 0  0 | <br>
+	 * |  0   0  0 0 0 kxz| <br>
+	 * |  0   0  0 0 0 kyz| <br>
+	 * |  0   0  0 0 0  0 |
+	 */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
-
-		/*
-		 * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] taking the values from the 6 x 6 matrix | exx exy 0 0 0 0 | |
-		 * eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-		 */
 
 		IVector vec = new IVector(6);
 
@@ -429,13 +464,24 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		return vec;
 	}
 
+	/**
+	 * For n = 1, returns the vector <br>
+	 * [exx exy eyx eyy] <br>
+	 * associated to the 3x3 matrix <br>
+	 * | exx exy 0 | <br>
+	 * | eyx eyy 0 | <br>
+	 * |  0   0  0 | <br>
+	 * representing the strain tensor gamma. For n = 2, returns the vector <br>
+	 * [kxz kyz] <br>
+	 * associated to the 3x3 matrix <br>
+	 * | 0 0 kxz| <br>
+	 * | 0 0 kyz| <br>
+	 * | 0 0  0 | <br>
+	 * representing the micro-curvature tensor kappa.
+	 */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
-		/*
-		 * For n = 1, returns the vector [exx exy eyx eyy] associated to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0
-		 * | representing the strain tensor gamma. For n = 2, returns the vector [kxz*Lf kyz*Lf] associated to the 3x3
-		 * matrix | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
-		 */
+
 
 		IVector vec = null;
 
@@ -452,27 +498,28 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 
 			vec = new IVector(2);
 
-			vec.setElement(0, a.getElement(0, 2)); // kxz Lf
-			vec.setElement(1, a.getElement(1, 2)); // kyz Lf
+			vec.setElement(0, a.getElement(0, 2)); // kxz
+			vec.setElement(1, a.getElement(1, 2)); // kyz
 		}
 
 		return vec;
 	}
 
+	/**
+	 * Returns the 6 x 6 matrix <br>
+	 * | exx exy  0  0 0  0 | <br>
+	 * | eyx eyy  0  0 0  0 | <br>
+	 * |  0   0  ezz 0 0  0 | <br>
+	 * |  0   0   0  0 0 kxz| <br>
+	 * |  0   0   0  0 0 kyz| <br>
+	 * |  0   0   0  0 0  0 | <br>
+	 * taking the values from the vector <br>
+	 * [exx exy eyx eyy kxz kyz] <br>
+	 * where the term ezz is calculated as <br>
+	 * v * (exx + eyy) / (v - 1)
+	 */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-
-		/*
-		 * Returns the 6 x 6 matrix 
-		 * | exx exy 0 0 0 0 | 
-		 * | eyx eyy 0 0 0 0 | 
-		 * | 0 0 ezz 0 0 0 | 
-		 * | 0 0 0 0 0 kxz*Lf| 
-		 * | 0 0 0 0 0 kyz*Lf| 
-		 * | 0 0 0 0 0 0 | 
-		 * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], 
-		 * where the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
-		 */
 
 		IMatrix tn = new IMatrix(6, 6);
 
@@ -485,22 +532,31 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		double aux = poisson * (a.getElement(0) + a.getElement(3)) / (poisson - 1.0);
 		tn.setElement(2, 2, aux); // ezz
 
-		tn.setElement(3, 5, a.getElement(4)); // kxz Lf
-		tn.setElement(4, 5, a.getElement(5)); // kyz Lf
+		tn.setElement(3, 5, a.getElement(4)); // kxz
+		tn.setElement(4, 5, a.getElement(5)); // kyz
 
 		return tn;
 
 	}
 
+	/**
+	 * For n = 1, it returns the 3 x 3 matrix <br>
+	 * | exx exy  0 | <br>
+	 * | eyx eyy  0 | <br>
+	 * |  0   0  ezz| <br>
+	 * taking he values from the vector <br>
+	 * [exx exy eyx eyy kxz kyz] <br>
+	 * where the term ezz is calculated as <br>
+	 * v * (exx + eyy) / (v - 1) <br>
+	 * For n = 2, it returns the 3 x 3 matrix <br>
+	 * | 0 0 kxz| <br>
+	 * | 0 0 kyz| <br>
+	 * | 0 0  0 | <br>
+	 * taking the values from the vector <br>
+	 * [exx exy eyx eyy kxz kyz]
+	 */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
-
-		/*
-		 * For n = 1, returns the 3 x 3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 ezz | taking he values from the vector [exx
-		 * exy eyx eyy kxz*Lf kyz*Lf], where the term ezz is calculated as "v * (exx + eyy) / (v - 1)" For n = 2, returns
-		 * the 3 x 3 matrix | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf
-		 * kyz*Lf].
-		 */
 
 		IMatrix tn = new IMatrix(3, 3);
 
@@ -517,8 +573,8 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 			break;
 
 		case 2:
-			tn.setElement(0, 2, a.getElement(4)); // kxz Lf
-			tn.setElement(1, 2, a.getElement(5)); // kyz Lf
+			tn.setElement(0, 2, a.getElement(4)); // kxz 
+			tn.setElement(1, 2, a.getElement(5)); // kyz 
 			break;
 
 		default:
@@ -527,13 +583,19 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		return null;
 	}
 
+	/**
+	 * Returns the vector <br>
+	 * [sxx sxy syx syy mxz myz] <br>
+	 * taking the values from the 6 x 6 matrix <br>
+	 * | sxx sxy 0 0 0  0 | <br>
+	 * | syx syy 0 0 0  0 | <br>
+	 * |  0   0  0 0 0  0 | <br>
+	 * |  0   0  0 0 0 mxz| <br>
+	 * |  0   0  0 0 0 myz| <br>
+	 * |  0   0  0 0 0  0 |
+	 */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
-
-		/*
-		 * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] taking the values from the 6 x 6 matrix | sxx sxy 0 0 0 0 | |
-		 * syx syy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 |
-		 */
 
 		IVector vec = new IVector(6);
 
@@ -542,18 +604,25 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		vec.setElement(2, a.getElement(1, 0)); // syx
 		vec.setElement(3, a.getElement(1, 1)); // syy
 
-		vec.setElement(4, a.getElement(3, 5)); // mxz Lf
-		vec.setElement(5, a.getElement(4, 5)); // myz Lf
+		vec.setElement(4, a.getElement(3, 5)); // mxz 
+		vec.setElement(5, a.getElement(4, 5)); // myz 
 
 		return vec;
 	}
 
+	/**
+	 * Reduce a fourth-order tensor with dimension equal to 6 to a 6 x 6 matrix, 
+	 * compatible with the format <br>
+	 * | sxx |          | exx | <br>
+	 * | sxy |          | exy | <br>
+	 * | syx | = Matrix | eyx | <br>
+	 * | syy |          | eyy | <br>
+	 * | mxz |          | kxz | <br>
+	 * | myz |          | kxz |
+	 */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tn) {
-		/*
-		 * Reduce a fourth order tensor with dimension equal to 6 to a 6 x 6 matrix, compatible with the format | sxx | |
-		 * exx | | sxy | | exy | | syx | = Matrix | eyx | | syy | | eyy | | mxz/Lf | | kxz*Lf | | myz/Lf | | kxz*Lf |
-		 */
+
 
 		IMatrix s = new IMatrix(6, 6);
 
@@ -614,35 +683,28 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-
-
-
-
-
-
-
 	@Override
 	public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
-		// TODO Auto-generated method stub
-		return null;
+		// TODO
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 	@Override
 	public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors, int n) {
-		// TODO Auto-generated method stub
-		return null;
+		// TODO
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 	@Override
 	public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors) {
-		// TODO Auto-generated method stub
-		return null;
+		// TODO
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 	@Override
 	public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors, int n) {
-		// TODO Auto-generated method stub
-		return null;
+		// TODO
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 }
