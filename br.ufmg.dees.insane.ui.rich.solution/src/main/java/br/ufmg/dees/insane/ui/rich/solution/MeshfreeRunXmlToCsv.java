@@ -60,9 +60,6 @@ public class MeshfreeRunXmlToCsv {
       e.printStackTrace();
     }
 
-    // Modificar para o novo assembler
-    //Assembler a = Assembler.AssemblerFactory.createInstance(persistance.getModel(), persistance.getSolution().getSolverType(), persistance.getSolution().getClass().getSimpleName());
-    
     //Initialization of the assembler
     Assembler a = null;
     if (persistance.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
