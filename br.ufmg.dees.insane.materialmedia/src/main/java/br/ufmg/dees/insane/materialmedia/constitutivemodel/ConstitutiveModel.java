@@ -37,6 +37,12 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.D
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirectionsAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorVoyiadjis;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.DeVreeEquivalentStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.MazarsEquivalentStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.RankineCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.TrescaCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
@@ -124,10 +130,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.PrincipalStress;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.RankineCriterion;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.TrescaCriterion;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
@@ -492,6 +494,16 @@ public abstract class ConstitutiveModel {
       cm = new BrittleCrackConstModel();
       ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_Rankine");
       ((BrittleCrackConstModel)cm).setCriterion(new RankineCriterion());
+    }
+    if (constModel.equals("BrittleCrackConstModel_DeVree")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_DeVree");
+      ((BrittleCrackConstModel)cm).setCriterion(new DeVreeEquivalentStrain());
+    }
+    if (constModel.equals("BrittleCrackConstModel_Mazars")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel)cm).setLabel("BrittleCrackConstModel_Mazars");
+      ((BrittleCrackConstModel)cm).setCriterion(new MazarsEquivalentStrain());
     }
     if (LinearHeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearHeatTransferConstitutiveModel();

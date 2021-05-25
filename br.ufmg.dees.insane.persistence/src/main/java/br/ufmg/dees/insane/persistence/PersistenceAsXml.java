@@ -3499,6 +3499,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kr"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
+              //if (mat instanceof DeVreeMaterial) {
+              //  mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
+             //} else if (mat instanceof BrittleMaterial) {
+              // mat.setMaterialValues(BrittleMaterial.K_R, Double.parseDouble(text));
+             //}            
               mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
             }
             // Read "<K ...>" - MazarsMisesDruckerPrager Materials Parameter
