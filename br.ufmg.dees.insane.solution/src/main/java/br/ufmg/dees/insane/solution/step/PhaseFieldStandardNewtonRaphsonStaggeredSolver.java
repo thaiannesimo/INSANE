@@ -6,6 +6,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+
+
 /**
  * This class calculates a step using the standard newton raphson method, for a phase field staggered solver.
  * @author Hugo Mouro Leão
@@ -14,18 +19,18 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
  */
 public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewtonRaphson {
 
-  private IVector xFi;
-  private IVector initialXFi;
-  private IVector dxFi;
-  private IVector fFi;
-  private int currentIterationFi;
-  private int currentGlobalIteration;
-  private IMatrix cuuFi;
+  protected IVector xFi;
+  protected IVector initialXFi;
+  protected IVector dxFi;
+  protected IVector fFi;
+  protected int currentIterationFi;
+  protected int currentGlobalIteration;
+  protected IMatrix cuuFi;
   private boolean convResultDisp;
-  private boolean convResultFi;
+  protected boolean convResultFi;
   private boolean bothConvergence;
   private double globalTolerance;
-
+  
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
 	  this.globalTolerance = -1;
@@ -53,6 +58,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
+    
     
     if (globalTolerance == -1) {
     	globalTolerance = tolerance;    	
@@ -144,7 +150,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method converges the phase-field variables.
    * @throws Exception
    */
-  private void convergePhaseField() throws Exception {
+  protected void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
 
       // iterations phase field
@@ -179,6 +185,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.init();
     this.setPredictorState();
     currentGlobalIteration = 1;
+    
     for (int i = 0; i < numMaxIterations; i++) {
       //Covnerge displacement
       this.convergeDisplacements();
@@ -216,7 +223,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   /**
    * Calculates the increment of phase-field.
    */
-  private void getDxFi() {
+  protected void getDxFi() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuuFi, fFi);
     sel.solveEquations();
@@ -331,4 +338,10 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   public boolean isConvResultDisp() {
     return convResultDisp;
   }
+
+  public IVector getfFi() {
+    return fFi;
+  }
+  
+  
 }
