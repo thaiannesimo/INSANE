@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
@@ -82,8 +83,8 @@ public class FemModelDiscreteCrack extends FemModel {
 
             if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
               crackNodes.add(node);
-              //double alfa = (double) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
-              //node.getNodeValues().put("PrincipalDirection", alfa);
+              IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
+              node.getNodeValues().put("PrincipalDirection", principalD);
               
             }
             
@@ -144,21 +145,22 @@ public class FemModelDiscreteCrack extends FemModel {
         cy = cy / incidence.size();
         cz = cz / incidence.size();
         
-        double alfa = (double) node.getNodeValues().get("PrincipalDirection");
-        //double cx_rot= cx*Math.cos(alfa) - cy*Math.sin(alfa);
-        //double cy_rot= cx *Math.sin(alfa) + cy*Math.cos(alfa);
+       IVector principalD = (IVector) node.getNodeValues().get("PrincipalDirection");
+        double cx_rot= cx*principalD.getElement(1) - cy*principalD.getElement(0);
+        double cy_rot= cx *principalD.getElement(0) + cy*principalD.getElement(1);
         
-        //double coordX_node = node.getX()*Math.cos(alfa) - node.getY()*Math.sin(alfa);
-        //double coordY_node = node.getX() *Math.sin(alfa) + node.getY()*Math.cos(alfa);
+        double coordX_node = node.getX()*principalD.getElement(1) - node.getY()*principalD.getElement(0);
+        double coordY_node = node.getX() *principalD.getElement(0) + node.getY()*principalD.getElement(1);
         
-        //if (cx_rot>coordX_node) {
-        if (cx > node.getX()) {
+        if (cx_rot>coordX_node) {
+        //if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);
           if (!contains(newNodelsList, newElmnode)) {
             newNodelsList.add(newElmnode.getNode());
           }
           cloudRedefinition.add(element);
-        } else if (cx < node.getX()) {
+        } else if (cx_rot<coordX_node) {
+        //} else if (cx < node.getX()) {
           newCloudRedefinition.add(element);
         }
       }

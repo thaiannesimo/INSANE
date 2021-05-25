@@ -42,6 +42,7 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
   private static final long serialVersionUID = 1L;
   
   public static final String F_T = "F_T";
+  //public static final String K_R = "K_R";
   
   /**
    * 
@@ -71,6 +72,7 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(BrittleMaterial.F_T, ft);
+    //this.setMaterialValues(BrittleMaterial.K_R, kr);
   }
 
   @Override

@@ -27,8 +27,9 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.PrincipalStress;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria.StrengthCriteria;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.FailureCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.StrengthCriteria;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
@@ -48,11 +49,9 @@ import java.util.HashMap;
 public class BrittleCrackConstModel extends ConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  
+
   private String label = this.getClass().getSimpleName();
-  private StrengthCriteria criterion;
-  
-  
+  private FailureCriterion criterion;
 
   /**
    * Constructs this Constitutive Model.
@@ -72,7 +71,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
   public void setLabel(String label) {
     this.label = label;
   }
-  
+
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
@@ -98,23 +97,29 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
 
-      
       double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      
-      StrengthCriteria criterion = this.getCriterion();
+
+      FailureCriterion criterion = this.getCriterion();
       criterion.setStress(s);
+      criterion.setStrain(e);
       criterion.setAnlModel(am);
       criterion.setMaterialResistance(ft);
+      criterion.setMat(mat);
+      
       double v = criterion.computeCriterion();
       double materialResistance = criterion.materialResistanceCalc();
+
+      double alfa = criterion.principalDirection();
+      IVector principalD = new IVector(2);
+      principalD.setElement(0, Math.sin(alfa));
+      principalD.setElement(1, Math.cos(alfa));
       
-      //cv.put("PrincipalDirection", criterion.principalDirection() );
+      cv.put("PrincipalDirection", principalD);
 
       if (v > materialResistance) {
         cv.put(BrittleCrackConstModel.IS_CRACK, true);
       }
 
-      
     }
 
     return s;
@@ -180,14 +185,12 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
     return 1;
   }
 
-  public StrengthCriteria getCriterion() {
+  public FailureCriterion getCriterion() {
     return criterion;
   }
 
-  public void setCriterion(StrengthCriteria criterion) {
+  public void setCriterion(FailureCriterion criterion) {
     this.criterion = criterion;
   }
-
-
 
 }
