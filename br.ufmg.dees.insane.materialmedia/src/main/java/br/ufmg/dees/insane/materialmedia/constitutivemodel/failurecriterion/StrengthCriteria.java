@@ -1,49 +1,59 @@
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.stregthcriteria;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public abstract class StrengthCriteria {
+public abstract class StrengthCriteria extends FailureCriterion{
   
-  private AnalysisModel anlModel;
-  private IVector stress;
-  private double materialResistance;
-  
-  
+  public IVector principalStressCalc(IVector stress, AnalysisModel am) {
 
+    double aux1 = stress.getElement(0);
+    double aux2 = stress.getElement(1);
+    double aux3 = stress.getElement(2);
 
-  public abstract double computeCriterion();
-  
-  public abstract double materialResistanceCalc();
-  
-  public abstract double principalDirection();
+    IVector principais = new IVector(3);
+    principais.setElement(0, (aux1 + aux2) / 2 + Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+    principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+    principais.setElement(2, 0);
 
-
-  public AnalysisModel getAnlModel() {
-    return anlModel;
-  }
-
-
-  public void setAnlModel(AnalysisModel anlModel) {
-    this.anlModel = anlModel;
-  }
-
-
-  public IVector getStress() {
-    return stress;
-  }
-
-
-  public void setStress(IVector stress) {
-    this.stress = stress;
+    return principais;
   }
   
-  public double getMaterialResistance() {
-    return materialResistance;
-  }
+  public IVector principalStressCalc2(IVector stress, AnalysisModel am) {
 
-  public void setMaterialResistance(double materialResistance) {
-    this.materialResistance = materialResistance;
+    double aux1 = stress.getElement(0);
+    double aux2 = stress.getElement(1);
+    double aux3 = stress.getElement(2);
+
+    IVector principais = new IVector(3);
+    principais.setElement(0, (aux1 + aux2) / 2 + Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+    principais.setElement(1, (aux1 + aux2) / 2 - Math.pow((Math.pow((aux1 - aux2) / 2, 2) + Math.pow(aux3, 2)), 0.5));
+    principais.setElement(2, 0);
+   
+    IMatrix aux = am.getActiveInternalVariablesTensor(stress);
+    aux.trim(am.getNumberOfDualInternalVariables() - 1, am.getNumberOfDualInternalVariables() - 1);
+    IEigenvalueDecomposition autov = new IEigenvalueDecomposition(aux);
+    IMatrix avetor = autov.getV();
+    IMatrix avalor = autov.getD();
+
+    return principais;
+
+  }
+  
+  public double principalDirection() {
+    
+    IVector stress = this.getStress();
+    
+    double aux1 = stress.getElement(0);
+    double aux2 = stress.getElement(1);
+    double aux3 = stress.getElement(2);
+    
+    double anglee = (Math.atan2((aux1-aux2), 2*aux3))/2;
+    double angle = Math.atan((2*aux3/(aux1-aux2)))/2;
+    
+    return angle;
   }
   
 }
