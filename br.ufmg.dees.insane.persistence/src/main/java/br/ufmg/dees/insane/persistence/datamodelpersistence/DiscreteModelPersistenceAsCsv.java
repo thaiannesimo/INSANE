@@ -1,8 +1,13 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -17,6 +22,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmooth
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -26,6 +32,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.Observable;
 import java.util.StringTokenizer;
 
@@ -52,6 +59,10 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
   private ArrayList<String> nodalHead = new ArrayList<String>();
   private ArrayList<String> elementHead1 = new ArrayList<String>();
   private ArrayList<String> elementHead2 = new ArrayList<String>();
+  private ArrayList<String> verticesHead = new ArrayList<String>();
+  private ArrayList<String> vertexHead = new ArrayList<String>();
+  private ArrayList<String> edgeHead = new ArrayList<String>();
+  private ArrayList<String> faceHead = new ArrayList<String>();
 
   private File csvNodesOutputFile;
   private File csvIntPointsOutputFile;
@@ -102,6 +113,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
     System.out.println("----------------------------------------------------");
     System.out.println("Load the discrete model from the input file");
     System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
     
     OMElement root = readXmlFile(fileName);
     String ns = root.getNamespace().getNamespaceURI();
@@ -112,11 +124,18 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
     
     //Fill the geometric model. Later the geometric model must be associated to a discrete model
     System.out.println("Loading the geometric model");
-    fillGeometricModelFromFile(root, ns);  
+    this.fillGeometricModelFromCsvFile(root, ns);  
     
     //Fill the discrete model
     System.out.println("Loading the discrete model");
     this.fillDiscreteModelFromCsvFile(root, ns);
+    
+    long endTimeTot = System.currentTimeMillis();
+    System.out.println("----------------------------------------------------");
+    System.out.println("Discrete model loaded");
+    System.out.println("Total time:");
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
     
     this.createCsvDirectories();
     super.fillCsvFilesFromInputData();
@@ -143,13 +162,11 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
       //Fill the nodes list
       this.fillNodesListFromCsvFile(elmDiscreteModel, ns);
 
-      this.fillIntegrationCellsVerticesListFromFile(elmDiscreteModel, ns);
-      
-      this.fillDomainsListFromCsvFile(elmDiscreteModel, ns);
-
+      //Fill the integration cells vertices list
+      this.fillIntegrationCellsVerticesListFromCsvFile(elmDiscreteModel, ns);
       
       //Fill the integration domains list
-      //this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
+      this.fillDomainsListFromCsvFile(elmDiscreteModel, ns);
 
       //Fill the restraints list 
       this.fillRestraintsListFromFile(elmDiscreteModel, ns);
@@ -448,6 +465,263 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
     }
   }
   
-  
+  public void fillIntegrationCellsVerticesListFromCsvFile(OMElement elmDiscreteModel, String ns) throws Exception {
+    
+    OMElement verticesListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "IntegrationCellsVerticesList"));
+    String verticesListFileName = verticesListElement.getAttributeValue(new QName(null, "filename")).trim();
+      
+    BufferedReader br = new BufferedReader(new FileReader(path + File.separator + verticesListFileName));
+    String curLine;
+    String head = br.readLine();
+    StringTokenizer stkHead = new StringTokenizer(head, ",");
+    while (stkHead.hasMoreTokens()) {
+      this.verticesHead.add(stkHead.nextToken());
+    }
+      
+    IntegrationCellVertex vertex;
+    String text;
+      
+    //Filling the map
+    HashMap<String,String> map;
+    while ((curLine = br.readLine()) != null) {
+      map = new HashMap<>();
+      StringTokenizer stkValues = new StringTokenizer(curLine, ",");
+      for (int i = 0; i < verticesHead.size(); i++) {
+        map.put(verticesHead.get(i), stkValues.nextToken());
+      }
 
+      //Label
+      text = map.get("Vextex");
+      String vertexLabel = text.trim();
+        
+      //Set coords
+      text = map.get("Coord");
+      IPoint3d coord = new IPoint3d();
+      StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+      coord.setX(Double.parseDouble(stk.nextToken()));
+      coord.setY(Double.parseDouble(stk.nextToken()));
+      if (stk.hasMoreTokens()) {
+        coord.setZ(Double.parseDouble(stk.nextToken()));
+      }
+      vertex = new IntegrationCellVertex(vertexLabel, coord); 
+        
+      this.discreteModel.addIntegrationCellsVertex(vertex);        
+    }
+                   
+  }
+  
+  public void fillGeometricModelFromCsvFile(OMElement omElement, String ns) throws Exception {
+
+    
+    //HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
+
+    //Read the <GeometricModel>
+    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.GEOMETRIC_MODEL));
+    if (geomModelElement != null) {
+
+      //Initialization of the half-edge data structure
+      this.geometricModel = new HalfEdgeDataStructure();
+
+      //Fill the vertex list
+      this.fillGeoVertexListFromCsvFile(geomModelElement, ns);
+      
+      //Fill the edge list
+      this.fillGeoEdgeListFromCsvFile(geomModelElement, ns);
+      
+      //Fill the edge list
+      this.fillGeoFaceListFromCsvFile(geomModelElement, ns);
+      
+    }
+  }
+  
+  public void fillGeoVertexListFromCsvFile(OMElement geomModelElement, String ns) throws Exception {
+  
+    HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
+    
+    OMElement vertexListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.VERTEX_LIST));
+    String vertexListFileName = vertexListElement.getAttributeValue(new QName(null, "filename")).trim();
+      
+    BufferedReader br = new BufferedReader(new FileReader(path + File.separator + vertexListFileName));
+    String curLine;
+    String head = br.readLine();
+    StringTokenizer stkHead = new StringTokenizer(head, ",");
+    while (stkHead.hasMoreTokens()) {
+      this.vertexHead.add(stkHead.nextToken());
+    }
+      
+    Vertex vertex = new Vertex();
+    String text;
+      
+    //Filling the map
+    HashMap<String,String> map;
+    while ((curLine = br.readLine()) != null) {
+      map = new HashMap<>();
+      StringTokenizer stkValues = new StringTokenizer(curLine, ",");
+      for (int i = 0; i < vertexHead.size(); i++) {
+        map.put(vertexHead.get(i), stkValues.nextToken());
+      }
+
+      vertex = new Vertex();
+      //Label
+      text = map.get("Label");
+      String vertexLabel = text.trim();
+      vertex.setId(vertexLabel);
+        
+      //Set coords
+      text = map.get("Coord");
+      IPoint3d coord = new IPoint3d();
+      StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+      coord.setX(Double.parseDouble(stk.nextToken()));
+      coord.setY(Double.parseDouble(stk.nextToken()));
+      if (stk.hasMoreTokens()) {
+        coord.setZ(Double.parseDouble(stk.nextToken()));
+      }
+      vertex.setCoords(coord);
+      this.geometricModel.addVertex(vertex);
+      verticesMap.put(vertex.getId(), vertex);      
+    }
+                   
+  }
+  
+  public void fillGeoEdgeListFromCsvFile(OMElement geomModelElement, String ns) throws Exception {
+    
+    HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
+    
+    //Fills the edges list
+    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.EDGE_LIST));
+    String edgeListFileName = edgeListElement.getAttributeValue(new QName(null, "filename")).trim();
+    
+    BufferedReader br = new BufferedReader(new FileReader(path + File.separator + edgeListFileName));
+    String curLine;
+    String head = br.readLine();
+    StringTokenizer stkHead = new StringTokenizer(head, ",");
+    while (stkHead.hasMoreTokens()) {
+      this.edgeHead.add(stkHead.nextToken());
+    }
+      
+    String text;
+    ConstructEdge opMe = new ConstructEdge(this.geometricModel);
+    
+    //Filling the map
+    HashMap<String,String> map;
+    while ((curLine = br.readLine()) != null) {
+      map = new HashMap<>();
+      StringTokenizer stkValues = new StringTokenizer(curLine, ",");
+      for (int i = 0; i < edgeHead.size(); i++) {
+        map.put(edgeHead.get(i), stkValues.nextToken());
+      }
+      
+      Edge edge = new Edge();
+
+      //Label
+      text = map.get("Label");
+      String edgeLabel = text.trim();
+      
+      //VertexIncidence
+      text = map.get("VertexIncidence");
+      String vertexIncidence = text.trim();
+      
+      //Shape
+      text = map.get("Shape");
+      String shape = text.trim();
+      
+      StringTokenizer stk = new StringTokenizer(vertexIncidence, " \t\n\r");
+      
+      if (shape.equals(Persistence.EDGE)) {
+
+        //Vertex start = verticesMap.get(stk.nextToken());
+        Vertex start = this.geometricModel.getVertex(stk.nextToken());
+                        
+        Vertex end = this.geometricModel.getVertex(stk.nextToken());
+
+        LinearCurve linearCurve = new LinearCurve(start.getCoords(), end.getCoords());
+
+        opMe.addEdge(start, end, linearCurve, edgeLabel);
+        
+        edge = opMe.getEdge();
+        
+        //this.geometricModel.addEdge(edge);
+        edgesMap.put(edgeLabel, opMe.getEdge());
+      }    
+    }                   
+  }
+  
+  public void fillGeoFaceListFromCsvFile(OMElement geomModelElement, String ns) throws Exception {
+    
+    //Fills the edges list
+    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.FACE_LIST));
+    String faceListFileName = faceListElement.getAttributeValue(new QName(null, "filename")).trim();
+    
+    BufferedReader br = new BufferedReader(new FileReader(path + File.separator + faceListFileName));
+    String curLine;
+    String head = br.readLine();
+    StringTokenizer stkHead = new StringTokenizer(head, ",");
+    while (stkHead.hasMoreTokens()) {
+      this.faceHead.add(stkHead.nextToken());
+    }
+      
+    String text;
+    
+    //Filling the map
+    HashMap<String,String> map;
+    while ((curLine = br.readLine()) != null) {
+      map = new HashMap<>();
+      StringTokenizer stkValues = new StringTokenizer(curLine, ",");
+      for (int i = 0; i < faceHead.size(); i++) {
+        map.put(faceHead.get(i), stkValues.nextToken());
+      }
+      
+      //Label
+      text = map.get("Label");
+      String faceLabel = text.trim();
+      
+      //EdgeIncidence
+      text = map.get("EdgeIncidence");
+      String edgeIncidence = text.trim();
+
+      ConstructFace opMf = new ConstructFace(this.geometricModel);
+
+      if (!(edgeIncidence == null)) {
+        
+        StringTokenizer stk = new StringTokenizer(edgeIncidence, " \t\n\r");
+        ArrayList<Edge> edgesList = new ArrayList<Edge>();
+        
+        // If it a circular face
+        int i = stk.countTokens();
+        if (i == 1) {
+          String auxEdgeString = stk.nextToken();
+          Edge edge = this.geometricModel.getEdge(auxEdgeString);
+          edgesList.add(edge);
+          // Adds the original face to the HEDS.
+          opMf.addCircularFace(edge);
+
+        } else {
+
+          int j = 0;
+
+          while (j < i) {
+            String auxEdgeString = stk.nextToken();
+            Edge edge = this.geometricModel.getEdge(auxEdgeString);
+            edgesList.add(edge);
+            j++;
+          }
+
+          // Adds the original face to the HEDS.
+          LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
+          opMf.addFace(hEdgesOriginalFaceList);
+          //Adding this line to maintain the original labelling of the faces
+          this.geometricModel.getFacesList().getLast().setId(faceLabel);
+
+        }
+        // end of Read "<Incidence>"
+
+        // Read "<Hole>"
+        // FAZER  
+        
+      }
+    } // end read each face                   
+  }
+
+  
+  
 }
