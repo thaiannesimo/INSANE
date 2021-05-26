@@ -16,14 +16,11 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -231,9 +228,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Calculating the global error in energy norm:
 
-    double globalError = this.getGlobalEstimatedEnergyNormError();
-    System.out.println("\n GLOBAL ESTIMATED ERROR = " + globalError);
-    this.setGlobalEstError(globalError);
+    double estimatedGlobalError = this.getGlobalEstimatedEnergyNormError();
+    System.out.println("\n GLOBAL ESTIMATED ERROR = " + estimatedGlobalError);
+    this.setGlobalEstError(estimatedGlobalError);
 
     if (this.asymptoticProblem) {
 
@@ -242,12 +239,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
       this.setGlobalExactError(exactGlobalError);
 
+      double theta = estimatedGlobalError / exactGlobalError;
+      System.out.println("\n EFFECTIVITY INDEX = " + theta);
+
       // Local effectivity index:
       this.calculateDIndex();
 
     }
 
     // Relative error:
+
     double relativeError = this.getGlobalEstimatedRelativeError();
     System.out.println("\nRelative global error (estimated) = " + relativeError);
     this.setRelativeEstimatedError(relativeError);
@@ -262,8 +263,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       double exactStrainEnergy = this.getExactStrainEnergy();
       System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
       //
-      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
-      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
+//      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
+//      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
 
     // Printing the time spent in error calculation:
@@ -502,6 +503,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
     }
 
+    // System.out.println("Elemento:" +element.getLabel() + " erro = " +
+    // energyNormError);
     return energyNormError;
   }
 
@@ -537,7 +540,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
-   * Exact global error for the aysmptotic problem of Lins et al. (2019).
+   * This method returns the xact global error for the aysmptotic problem of
+   * Lins et al. (2019).
    * 
    * @author Gabriela Fonseca
    * @throws Exception
@@ -549,7 +553,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the error in each element:
     for (Element element : elemList) {
 
-      double e = this.getElementExactEnergyNormError((GFemElement) element);
+      double e = (double) ((GFemElement) element).getElementValues(GFemElement.EXACT_ERROR);
 
       // Printing the error in each element:
       // System.out.println(" Exact Error in element " + element.getLabel() +
@@ -824,7 +828,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     try {
       exactSolutionEnergyNorm = this.getGlobalExactSolutionEnergyNorm();
-      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
+//      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -837,7 +841,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     try {
       aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
-      System.out.println("Norma energia da solução aproximada = " + aproxSolutionEnergyNorm);
+      System.out.println("\nEnergy norm of the aprox. solution = " + aproxSolutionEnergyNorm);
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -869,7 +873,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double errorNorm = 0.0;
       try {
-        errorNorm = this.getElementExactEnergyNormError((GFemElement) element);
+        errorNorm = (double) ((GFemElement) element).getElementValues(GFemElement.EXACT_ERROR);
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -910,7 +914,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double errorNorm = 0.0;
       try {
-        errorNorm = this.getElementEstimatedEnergyNormError((GFemElement) element);
+        errorNorm = (double) ((GFemElement) element).getElementValues(GFemElement.ERROR_ZZBD);
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -921,7 +925,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       double solutionEnergyNorm = 0.0;
 
       try {
-        solutionEnergyNorm = this.getElementAproxSolutionEnergyNorm((GFemElement) element);
+        solutionEnergyNorm = (double) ((GFemElement) element).getElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM);
       } catch (Exception e1) {
         e1.printStackTrace();
       }
@@ -951,6 +955,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     for (Element element : this.getModel().getElementsList()) {
 
       double e = this.getElementAproxSolutionEnergyNorm((GFemElement) element);
+      ((GFemElement) element).setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, e);
 
       double e2 = Math.pow(e, 2.0);
 
@@ -2613,6 +2618,27 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
   }
 
+  /**
+   * Returns the sum of the estimated errors in each element of the list.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getEstimatedError(ArrayList<Element> elemList) {
+
+    double errorSum = 0.0;
+    double errorSum2 = 0.0;
+
+    for (Element e : elemList) {
+      double errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.ERROR_ZZBD);
+      double e2 = errorNorm * errorNorm;
+
+      errorSum2 += e2;
+    }
+
+    errorSum = Math.sqrt(errorSum2);
+    return errorSum;
+
+  }
   // END METHODS
 
   // BEGIN METHODS FROM SUPERCLASS

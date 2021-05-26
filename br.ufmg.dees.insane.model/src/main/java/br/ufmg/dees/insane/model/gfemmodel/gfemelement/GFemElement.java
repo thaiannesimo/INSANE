@@ -160,6 +160,12 @@ public class GFemElement extends ParametricElement {
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
   
   /**
+   * The key informing the estimated error by the ZZ-BD /GMF.
+   */
+  public static final String APROX_SOLUTION_ENERGY_NORM = "APROX_SOLUTION_ENERGY_NORM";
+  
+  
+  /**
    * The key informing the exact error in the asymptotic problem /GMF.
    */
   public static final String EXACT_ERROR = "EXACT_ERROR";

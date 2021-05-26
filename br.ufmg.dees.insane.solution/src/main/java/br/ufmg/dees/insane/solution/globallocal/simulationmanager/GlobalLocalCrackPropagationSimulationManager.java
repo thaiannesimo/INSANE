@@ -71,8 +71,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   private ArrayList<Double> exactErrorsLocalProblem = new ArrayList<Double>();
   private ArrayList<Double> exactRelativeErrorsLocalProblem = new ArrayList<Double>();
   private ArrayList<Double> estRelativeErrorsEnrGlobalProblem = new ArrayList<Double>();
-  private ArrayList<Double> exactRelativeFixedRegionErrors = new ArrayList<Double>();
-  private ArrayList<Double> exactAbsoluteFixedRegionErrors = new ArrayList<Double>();
+  private ArrayList<Double> estRelativeBoundaryErrors = new ArrayList<Double>();
+  private ArrayList<Double> exactRelativeBoundaryErrors = new ArrayList<Double>();
+
+  private ArrayList<Double> estAbsBoundaryErrors = new ArrayList<Double>();
+  private ArrayList<Double> exactAbsBoundaryErrors = new ArrayList<Double>();
 
   private ArrayList<Double> exactRelativeCrackRegionErrors = new ArrayList<Double>();
   private ArrayList<Double> exactAbsoluteCrackRegionErrors = new ArrayList<Double>();
@@ -138,6 +141,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Calculating the error in the fixed region:
         this.calculateErrorFixedRegion();
 
+        this.calculateBoundaryError();
+
         // Printing informations:
 
         double kI = this.allkI.get(0);
@@ -150,15 +155,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLins2019()) {
 
-           exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-           absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(i);
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-           relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(i);
-
-           absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-           relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
 
         }
 
@@ -194,6 +195,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Calculating the error in the fixed region:
         this.calculateErrorFixedRegion();
 
+        this.calculateBoundaryError();
+
         // Printing informations
         double kI = this.allkI.get(0);
         double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
@@ -205,18 +208,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLins2019()) {
 
-           exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-           absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(i);
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-           relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(i);
-
-           absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-           relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
 
         }
-
 
         double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
 
@@ -250,6 +248,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Calculating the error in the fixed region:
         this.calculateErrorFixedRegion();
 
+        this.calculateBoundaryError();
+
         // Printing informations
         double kI = this.allkI.get(0);
         double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
@@ -261,18 +261,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLins2019()) {
 
-           exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-           absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(i);
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-           relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(i);
-
-           absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-           relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
 
         }
-
 
         double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
 
@@ -306,6 +301,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Calculating the error in the fixed region:
         this.calculateErrorFixedRegion();
 
+        this.calculateBoundaryError();
+
         // Printing informations
         double kI = this.allkI.get(0);
         double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
@@ -317,18 +314,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLins2019()) {
 
-           exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-           absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(i);
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-           relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(i);
-
-           absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-           relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
 
         }
-
 
         double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
 
@@ -362,6 +354,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Calculating the error in the fixed region:
         this.calculateErrorFixedRegion();
 
+        this.calculateBoundaryError();
+
         // Printing informations
         double kI = this.allkI.get(0);
         double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
@@ -373,18 +367,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLins2019()) {
 
-           exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-           absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(i);
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-           relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(i);
-
-           absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-           relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
 
         }
-
 
         double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
 
@@ -407,8 +396,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Erro abs elementos trinca
     // Erro rel. elementos trinca
     // Energia deform.
-    
-    
+
     System.out.println("\n----------------------------------- FINAL RESULTS -----------------------------------");
 
     for (int k = 0; k < 5; k++) {
@@ -416,31 +404,56 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double kI = this.allkI.get(k);
       double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
 
-      double kII = this.allkII.get(k);
-      double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+      double kII = 0.0;
+      double kIIerror = 0.0;
+
+      if (this.getMode() == 3) {
+
+        kII = this.allkII.get(k);
+        kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+      }
 
       double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
 
       if (this.isLins2019()) {
 
-         exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(k);
+        exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(k);
 
-         absoluteErrorFixedRegion = this.exactAbsoluteFixedRegionErrors.get(k);
+        absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(k);
 
-         relativeErrorFixedRegion = this.exactRelativeFixedRegionErrors.get(k);
-
-         absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(k);
-
-         relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(k);
+        relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(k);
 
       }
-
 
       double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(k);
 
       System.out.println("\n STEP " + (k + 1));
-      System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-          + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
+
+      if (this.getMode() == 3) {
+
+        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
+      }
+
+      else if (this.getMode() == 1) {
+        System.out.println(kI + " " + kIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " " + absoluteErrorCrackRegion + " "
+            + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
+
+      }
+
+      // BOUNDARY ERRORS
+
+      System.out.println("\n BOUNDARY ERRORS IN THE GLOBAL PROBLEM:");
+
+      System.out.println("\n Relative Estimated errors:");
+      for (int a = 0; a < 5; a++) {
+        System.out.println(this.estRelativeBoundaryErrors.get(a));
+      }
+
+      System.out.println("\n Absolute Estimated errors:");
+      for (int a = 0; a < 5; a++) {
+        System.out.println(this.estAbsBoundaryErrors.get(a));
+      }
 
     }
   }
@@ -452,22 +465,28 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    */
   public void calculateErrorFixedRegion() {
-
+    
+System.out.println("\n   Fixed region in the LOCAL problem:");
     // Defining the local elements of each global element:
     ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
 
-    // Finding the local elements belonging to the enrichment zone:
-    ArrayList<Element> enrZoneGlobal = this.getGlobalLocalDataManager().getEnrichmentZone();
-    ArrayList<Element> enrZoneLocal = new ArrayList<Element>();
+    // ArrayList<Element> enrZoneGlobal =
+    // this.getGlobalLocalDataManager().getEnrichmentZoneElements();
+    //
+    // // Finding the local elements belonging to the enrichment zone:
+    //
+    // ArrayList<Element> enrZoneLocal = new ArrayList<Element>();
+    //
+    // for (Element globalElement : enrZoneGlobal) {
+    // ArrayList<Element> localElements = (ArrayList<Element>)
+    // globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
+    // for (Element localElement : localElements) {
+    // enrZoneLocal.add(localElement);
+    // }
+    // }
 
-    for (Element globalElement : enrZoneGlobal) {
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
-      for (Element localElement : localElements) {
-        enrZoneLocal.add(localElement);
-      }
-    }
-
-    // Finding the local elements belonging to the cracked zone:
+    // Finding the local elements belonging to the cracked zone: only in the 3
+    // edges
     ArrayList<Element> crackZoneGlobal = ((LocalSetuperGfem) this.localSetuper).getCrackedElementsWithoutRadius();
     ArrayList<Element> crackZoneLocal = new ArrayList<Element>();
 
@@ -484,27 +503,73 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     zz_local.setModel((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0));
     zz_local.setAsymptoticProblem(true);
 
-    double relativeExact_ZE = zz_local.getExactRelativeError(enrZoneLocal);
-    System.out.println("\nRelative (exact) error in the enrichment domain = " + relativeExact_ZE);
-    this.exactRelativeFixedRegionErrors.add(relativeExact_ZE);
+    // double relativeExact_ZE = zz_local.getExactRelativeError(enrZoneLocal);
+    // System.out.println("\nRelative (exact) error in the enrichment domain = "
+    // + relativeExact_ZE);
+    // this.exactRelativeFixedRegionErrors.add(relativeExact_ZE);
 
     double relativeExact_CrackZone = zz_local.getExactRelativeError(crackZoneLocal);
-    System.out.println("\nRelative (exact) error in the enrichment domain - cracked elements = " + relativeExact_CrackZone);
+    System.out.println("Relative (exact) error in the cracked elements = " + relativeExact_CrackZone);
     this.exactRelativeCrackRegionErrors.add(relativeExact_CrackZone);
 
-    double errorZE = 0.0;
+    // double errorZE = 0.0;
     double errorCrackZone = 0.0;
     try {
-      errorZE = zz_local.getExactEnergyNormError(enrZoneLocal);
+      // errorZE = zz_local.getExactEnergyNormError(enrZoneLocal);
       errorCrackZone = zz_local.getExactEnergyNormError(crackZoneLocal);
     } catch (Exception e) {
       e.printStackTrace();
     }
-    System.out.println("Exact error in the enrichment domain = " + errorZE);
-    this.exactAbsoluteFixedRegionErrors.add(errorZE);
+    // System.out.println("\nExact error in the enrichment domain = " +
+    // errorZE);
+    // this.exactAbsoluteFixedRegionErrors.add(errorZE);
 
-    System.out.println("Exact error in the enrichment domain - cracked elements = " + errorCrackZone);
+    System.out.println("Exact error in the cracked elements = " + errorCrackZone);
     this.exactAbsoluteCrackRegionErrors.add(errorCrackZone);
+
+  }
+
+  /**
+   * This method calculates the relative error in the boundary of the local
+   * domain.
+   */
+  public void calculateBoundaryError() {
+
+    System.out.println("\n   Boundary errors in the GLOBAL problem:");
+    // The global problem error estimator:
+    
+    ZZBDErrorEstimator zz_global = new ZZBDErrorEstimator();
+    zz_global.setModel((GFemModel) this.getGlobalLocalDataManager().getGlobalModel());
+    zz_global.setAsymptoticProblem(true);
+
+    // The global elements in the boundary:
+    ArrayList<Element> globalBoundary = this.getGlobalLocalDataManager().getBoundaryElements();
+
+    // 1.1 The estimated relative error:
+    double estRelativeBoundaryError = zz_global.getEstimatedRelativeError(globalBoundary);
+    System.out.println("\nRelative (estimated) error in the boundary = " + estRelativeBoundaryError);
+    this.estRelativeBoundaryErrors.add(estRelativeBoundaryError);
+
+    // 1.2 The estimated absolute error:
+    double absEstBoundaryError = zz_global.getEstimatedError(globalBoundary);
+    System.out.println("\nAbsolute(estimated) error in the boundary = " + absEstBoundaryError);
+    this.estAbsBoundaryErrors.add(absEstBoundaryError);
+
+    // 2.1 The exact relative error:
+    double exactRelativeBoundaryError = zz_global.getExactRelativeError(globalBoundary);
+    System.out.println("\nRelative (exact) error in the boundary = " + exactRelativeBoundaryError);
+    this.exactRelativeBoundaryErrors.add(exactRelativeBoundaryError);
+
+    // 2.2 The exact absolute error:
+    double absExactBoundaryError = 0.0;
+    try {
+      absExactBoundaryError = zz_global.getExactEnergyNormError(globalBoundary);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    System.out.println("\nAbsolute (exact) error in the boundary = " + absExactBoundaryError);
+    this.exactAbsBoundaryErrors.add(absExactBoundaryError);
 
   }
 
@@ -754,6 +819,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
+
+    // Calculating the error in the fixed region:
+    this.calculateErrorFixedRegion();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();

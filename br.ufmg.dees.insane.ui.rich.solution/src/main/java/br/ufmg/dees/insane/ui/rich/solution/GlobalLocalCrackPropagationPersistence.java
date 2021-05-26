@@ -61,7 +61,7 @@ public class GlobalLocalCrackPropagationPersistence {
     p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
     // Running tests
-     smTest.testGlobalLocal();
+    smTest.testGlobalLocal();
 
   }
 
@@ -84,7 +84,6 @@ public class GlobalLocalCrackPropagationPersistence {
 
   }
 
- 
   public void prepareTest_testsBC() {
     // Fill global model
     this.fillGlobalModel();
@@ -97,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setMode(1);
 
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("\nAsymptotic problem, Mode: " + simulationManager.getMode());
@@ -112,10 +111,13 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
+    // Print the elements?
+    simulationManager.setPrintEnrichmentZoneAndBoundary(false);
+
     simulationManager.setAdaptiveLEFMAnalysis(true);
 
-    simulationManager.setA1Strategy(false);
-    simulationManager.setA2Strategy(true);
+    simulationManager.setA1Strategy(true);
+    simulationManager.setA2Strategy(false);
     simulationManager.setAdaptiveCycles(false);
 
     simulationManager.setIncludeEnrichmentRadius(true);
@@ -134,10 +136,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-//    simulationManager.setKappaCalculation(true);
+    // simulationManager.setKappaCalculation(true);
 
-     simulationManager.setKappaCalculation(false);
-     simulationManager.setKappaParameter(1e10);
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
@@ -278,45 +280,51 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-     EnrichmentType enrich = new PolynomialEnrichment();
-     enrich.setLabel("Poly1");
-     ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-     enrichmentParametersX.add(1);
-     enrichmentParametersX.add(0);
-    
-     ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-     enrichmentParametersY.add(0);
-     enrichmentParametersY.add(1);
-    
-     ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-     enrichmentParametersZ.add(0);
-     enrichmentParametersZ.add(0);
-    
-     enrich.setEnrichmentParameterX(enrichmentParametersX);
-     enrich.setEnrichmentParameterY(enrichmentParametersY);
-     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-     enrichList.add(enrich);
+    EnrichmentType enrich = new PolynomialEnrichment();
+    enrich.setLabel("Poly1");
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // -----------------------------------------------------------------------------
 
+    // Printing informations:
+    if (simulationManager.isAdaptiveLEFMAnalysis()) {
+      System.out.println("\n**** ADAPTIVE LEFM ****");
+    }
+    if (simulationManager.isAdaptiveLocalModel()) {
+      System.out.println("\n**** AUTOMATED LEFM ****");
+    }
+    if (!simulationManager.isAdaptiveLEFMAnalysis() && !simulationManager.isAdaptiveLocalModel()) {
+      System.out.println("\n**** PRESCRIBED LOCAL DOMAIN ****");
+    }
 
-    // // Printing informations:
-    // if (simulationManager.isAdaptiveLEFMAnalysis()) {
-    // System.out.println("\n**** ADAPTIVE LEFM ****");
-    // }
-    // if (simulationManager.isAdaptiveLocalModel()) {
-    // System.out.println("\n**** AUTOMATED LEFM ****");
-    // }
-    // if (!simulationManager.isAdaptiveLEFMAnalysis() &&
-    // !simulationManager.isAdaptiveLocalModel()) {
-    // System.out.println("\n**** PRESCRIBED LOCAL DOMAIN ****");
-    // }
+    if (simulationManager.isA1Strategy()) {
+      System.out.println("Local domain: A1 strategy");
+    }
 
-//    simulationManager.execute();
+    if (simulationManager.isA2Strategy()) {
+      System.out.println("Local domain: A2 strategy");
+    }
+
+    // simulationManager.execute();
   }
-  
+
   public void prepareStandardTest() {
 
     // Fill global model
@@ -331,7 +339,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+    simulationManager.setMode(1);
 
     // -----------------------------------------------------------------------------
 
@@ -342,19 +350,22 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
+    // Print the elements?
+    simulationManager.setPrintEnrichmentZoneAndBoundary(false);
+
     simulationManager.setAdaptiveLEFMAnalysis(true);
-    simulationManager.setA1Strategy(false);
-    simulationManager.setA2Strategy(true);
+    simulationManager.setA1Strategy(true);
+    simulationManager.setA2Strategy(false);
     simulationManager.setAdaptiveCycles(false);
 
     simulationManager.setIncludeEnrichmentRadius(true);
 
     simulationManager.setAdaptiveTest(false);
-     this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
     // this.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
     // this.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
     // this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-//    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
+    // this.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
 
     this.simulationManager.setBufferZoneParameter(0.01);
 
@@ -548,11 +559,10 @@ public class GlobalLocalCrackPropagationPersistence {
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
-    
-//    simulationManager.execute();
+
+    // simulationManager.execute();
 
   }
-
 
   /**
    * testGlobalLocalLinearWithHeterogeneity.

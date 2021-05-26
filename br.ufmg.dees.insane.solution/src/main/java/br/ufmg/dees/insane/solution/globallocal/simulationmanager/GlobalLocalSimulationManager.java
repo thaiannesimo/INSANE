@@ -216,6 +216,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean testsBC = false;
   
+  protected boolean printEnrichmentZoneAndBoundary = false;
+  
   
 
   
@@ -1049,6 +1051,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTestsBC(boolean testsBC) {
     this.testsBC = testsBC;
+  }
+
+  public boolean isPrintEnrichmentZoneAndBoundary() {
+    return printEnrichmentZoneAndBoundary;
+  }
+
+  public void setPrintEnrichmentZoneAndBoundary(boolean printEnrichmentZoneAndBoundary) {
+    this.printEnrichmentZoneAndBoundary = printEnrichmentZoneAndBoundary;
   }
 
 
