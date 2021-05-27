@@ -59,6 +59,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
       //if inactiveSetIndex.isEmpty() there is no values to calculate
       if (inactiveSetIndex.isEmpty()) {
+        convResultFi = true;
         this.hasChanged();
         this.setChanged();
         this.notifyObservers();
@@ -70,6 +71,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       cuuFi = ((PhaseFieldAssembler) assembler).getPfIncrementalCuu();
 
       //Remove the values that corresponds to active index
+
       inactiveFFi = getInactiveVector(fFi);
       //Remove lines and columns that corresponds to active index
       inactiveCuuFi = getInactiveMatrix(cuuFi);

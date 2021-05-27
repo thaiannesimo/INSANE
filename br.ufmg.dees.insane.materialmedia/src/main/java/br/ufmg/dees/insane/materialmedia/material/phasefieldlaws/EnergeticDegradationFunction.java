@@ -5,7 +5,7 @@ import java.util.HashMap;
 
 /**
  * An abstract class that represents the Energetic Degradation Function of phase-field theory.
- * @author Hugo Mouro Leão
+ * @author Hugo Mouro Leão and Rafael Gollner Bayao
  * @since May, 2020
  *
  */
@@ -50,7 +50,7 @@ public abstract class EnergeticDegradationFunction {
    */
   public abstract double getSecondDerivative(double fi);
   
-  public final HashMap<String, Double> getParametersDefault() {
+  public HashMap<String, Double> getParametersDefault() {
     //Current instances have no parameters, if your have, override this
     return new HashMap<String, Double>();
   }

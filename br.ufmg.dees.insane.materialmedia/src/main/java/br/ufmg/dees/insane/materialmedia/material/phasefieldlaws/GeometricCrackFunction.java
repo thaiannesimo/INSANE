@@ -54,7 +54,7 @@ public abstract class GeometricCrackFunction {
    */
   public abstract double getC0();
   
-  public final HashMap<String, Double> getParametersDefault() {
+  public HashMap<String, Double> getParametersDefault() {
     //Current instances have no parameters, if your have, override this
     return new HashMap<String, Double>();
   }
@@ -78,6 +78,9 @@ public abstract class GeometricCrackFunction {
     if (description.equals("PhamLinearCrackFunction")) {
       alpha = new PhamLinearCrackFunction();
     }
+    if (description.equals("WuKsiCrackFunction")) {
+      alpha = new WuKsiCrackFunction();
+    }
     return alpha;
   }
 
@@ -98,6 +101,7 @@ public static ArrayList<GeometricCrackFunction> getInstanciablesClasses() {
     instanciables.add(new BourdinQuadraticCrackFunction());
     instanciables.add(new KarmaQuarticCrackFunction());
     instanciables.add(new PhamLinearCrackFunction());
+    instanciables.add(new WuKsiCrackFunction());
     
     return instanciables;
   }
