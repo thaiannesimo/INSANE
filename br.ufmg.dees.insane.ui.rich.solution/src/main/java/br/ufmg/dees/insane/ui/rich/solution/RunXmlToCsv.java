@@ -22,6 +22,8 @@ public class RunXmlToCsv {
   
   
   public static void main(String[] args) {
+    
+    final long startTimeAnalysis = System.currentTimeMillis();
 
       PersistenceAsXml persistance = new PersistenceAsCsv();
       path = RunXmlToCsv.readFile();
@@ -54,6 +56,10 @@ public class RunXmlToCsv {
         persistance.getSolution().setLoadCombination(loadCombination);
         try {
           persistance.getSolution().execute();
+          
+          long endTimeAnalysis = System.currentTimeMillis();
+          System.out.println("Total time of the analysis:");
+          System.out.println(endTimeAnalysis - startTimeAnalysis + " ms");
         } catch (Exception e) {
           e.printStackTrace();
         }

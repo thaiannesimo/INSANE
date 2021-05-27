@@ -289,7 +289,7 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The geometric model.
    */
-  private HalfEdgeDataStructure geometricModel;
+  protected HalfEdgeDataStructure geometricModel;
 
   /**
    * A list of materials.
