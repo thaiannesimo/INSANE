@@ -101,6 +101,9 @@ public abstract class BasisFunctions {
     if (st.equals(ScaledRadialBasisFunctions2D.class.getSimpleName())) {
         return new ScaledRadialBasisFunctions2D();
       }
+    if (st.equals(ScaledRadialBasisFunctions1D.class.getSimpleName())) {
+      return new ScaledRadialBasisFunctions1D();
+    }
     return null;
   }
 
