@@ -64,15 +64,19 @@ public class TimoshenkoBeam extends Beam {
 
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    double jac = this.getJacobianTransformation(d, c); //For the coordinate transfomation: cartesian to natural
+    // 1/jac is the inverse of the jacobian that appears in the coordinate transformation
+    
     // Initialization of the internal variables operator
     IMatrix b = new IMatrix(2, 2*d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {
 
-      b.setElement(0, (2 * i) + 1, d.getElement(0, i));
-      b.setElement(1, (2 * i), d.getElement(0, i));
+      b.setElement(0, (2 * i) + 1, d.getElement(0, i)*(1/jac));
+      b.setElement(1, (2 * i), d.getElement(0, i)*(1/jac));
       b.setElement(1, (2 * i) + 1, -n.getElement(i));
 
     }
+
     return b;
   }
   
