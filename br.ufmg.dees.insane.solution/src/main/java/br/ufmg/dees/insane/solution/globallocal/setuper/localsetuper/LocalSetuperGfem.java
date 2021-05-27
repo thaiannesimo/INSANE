@@ -345,12 +345,17 @@ public class LocalSetuperGfem extends LocalSetuper {
         enrZone = this.getCrackedElements();
       }
 
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
       localDomain.addAll(enrZone);
       localDomain.addAll(boundary);
 
       System.out.println("Elements in the boundary: " + boundary.size());
 
+      // Storing the boundary elements in the data manager:
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary);
 
@@ -366,6 +371,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         enrZone = this.getCrackedElements();
       }
 
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
 
       ArrayList<Element> aux1 = new ArrayList<Element>();
@@ -375,7 +384,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
       localDomain.addAll(aux1);
       localDomain.addAll(boundary2);
-      
+
       System.out.println("Elements in the boundary: " + boundary2.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
@@ -393,6 +402,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         enrZone = this.getCrackedElements();
       }
 
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
 
       ArrayList<Element> aux1 = new ArrayList<Element>();
@@ -408,7 +421,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
       localDomain.addAll(aux2);
       localDomain.addAll(boundary3);
-      
+
       System.out.println("Elements in the boundary: " + boundary3.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
@@ -425,6 +438,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         enrZone = this.getCrackedElements();
       }
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
 
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
 
@@ -447,7 +464,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
       localDomain.addAll(aux3);
       localDomain.addAll(boundary4);
-      
+
       System.out.println("Elements in the boundary: " + boundary4.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
@@ -464,6 +481,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         enrZone = this.getCrackedElements();
       }
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
 
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
 
@@ -492,7 +513,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
       localDomain.addAll(aux4);
       localDomain.addAll(boundary5);
-      
+
       System.out.println("Elements in the boundary: " + boundary5.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
@@ -1267,6 +1288,8 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
         simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis(), simulationManager.getLinsMinimal3Edges(),
         simulationManager.getLinsMinimal1Edge());
+    
+    firstCrack.setSmallGeometricalEnrichment(simulationManager.isSmallGeometricalEnrichment());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -1701,9 +1724,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     System.out.println("Elements in the enrichment zone: " + enrZoneElements.size());
 
-    // Storing the enrichment zone in the data manager:
-    this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZoneElements);
-
     return enrZoneElements;
 
   }
@@ -1748,62 +1768,17 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> crackElements = new ArrayList<Element>();
 
-    if (this.simulationManager.isIncludeEnrichmentRadius()) {
-      crackElements = this.getCrackedElements_EnrichmentRadius();
-    }
-
-    // LINS 2019:
     if (simulationManager.isLins2019()) {
 
-      ArrayList<Node> crackNodes = this.getCrackedNodes();
-
-      for (Node node : crackNodes) {
-
-        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
-        for (Element auxElem : cloud) {
-          int cont1 = 0;
-
-          for (ElementNode elmN : auxElem.getIncidence()) {
-            Node n = elmN.getNode();
-
-            double h = auxElem.getIncidence().get(0).getNode().getY() - auxElem.getIncidence().get(2).getNode().getY();
-            h = Math.abs(h);
-
-            double x = n.getX();
-            double y = n.getY();
-
-            double limInfY = 0.5 - h;
-            double limSupY = 0.5 + h;
-
-            double checkXSup = 0.5 - x;
-
-            double checkYInf = y - limInfY;
-            double checkYSup = limSupY - y;
-
-            // Getting the 3 edges: crack edge, superior and inferior:
-            if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-              if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-                if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-                  cont1++;
-
-                }
-              }
-
-            }
-
-          }
-
-          if (cont1 == 4) {
-            if (!crackElements.contains(auxElem)) {
-              crackElements.add(auxElem);
-            }
-          }
-
-        }
-
+      if (this.simulationManager.isIncludeEnrichmentRadius()) {
+        crackElements = this.getCrackedElements_EnrichmentRadius();
+      } else {
+        crackElements = this.getCrackedElementsWithoutRadius_Plus1();
       }
 
     }
+
+    // LINS 2019:
 
     else {
       // NOT LINS 2019:
@@ -1862,9 +1837,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
-
     return crackElements;
-
   }
 
   /**
@@ -1877,118 +1850,159 @@ public class LocalSetuperGfem extends LocalSetuper {
     ArrayList<Element> crackElements = new ArrayList<Element>();
 
     // LINS 2019:
-    if (simulationManager.isLins2019()) {
 
-      ArrayList<Node> crackNodes = this.getCrackedNodes();
+    ArrayList<Node> crackNodes = this.getCrackedNodes();
 
-      for (Node node : crackNodes) {
+    for (Node node : crackNodes) {
 
-        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
-        for (Element auxElem : cloud) {
-          int cont1 = 0;
+      ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+      for (Element auxElem : cloud) {
+        int cont1 = 0;
 
-          for (ElementNode elmN : auxElem.getIncidence()) {
-            Node n = elmN.getNode();
+        for (ElementNode elmN : auxElem.getIncidence()) {
+          Node n = elmN.getNode();
 
-            double h = auxElem.getIncidence().get(0).getNode().getY() - auxElem.getIncidence().get(2).getNode().getY();
-            h = Math.abs(h);
+          double h = auxElem.getIncidence().get(0).getNode().getY() - auxElem.getIncidence().get(2).getNode().getY();
+          h = Math.abs(h);
 
-            double x = n.getX();
-            double y = n.getY();
+          double x = n.getX();
+          double y = n.getY();
 
-            double limInfY = 0.5 - h;
-            double limSupY = 0.5 + h;
+          double limInfY = 0.5 - h;
+          double limSupY = 0.5 + h;
 
-            double checkXSup = 0.5 - x;
+          double checkXSup = 0.5 - x;
 
-            double checkYInf = y - limInfY;
-            double checkYSup = limSupY - y;
+          double checkYInf = y - limInfY;
+          double checkYSup = limSupY - y;
 
-            // Getting the 3 edges: crack edge, superior and inferior:
-            if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-              if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-                if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-                  cont1++;
+          // Getting the 3 edges: crack edge, superior and inferior:
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                cont1++;
 
-                }
               }
-
             }
 
           }
 
-          if (cont1 == 4) {
-            if (!crackElements.contains(auxElem)) {
-              crackElements.add(auxElem);
-            }
-          }
+        }
 
+        if (cont1 == 4) {
+          if (!crackElements.contains(auxElem)) {
+            crackElements.add(auxElem);
+          }
         }
 
       }
 
     }
-
-    else {
-      // NOT LINS 2019:
-
-      ArrayList<IPoint3d> allFirstPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints();
-
-      ArrayList<IPoint3d> allLastPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints();
-
-      for (int i = 0; i < allFirstPoints.size(); i++) {
-        IPoint3d auxFirstPoint = allFirstPoints.get(i);
-        IPoint3d auxLastPoint = allLastPoints.get(i);
-
-        for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-          boolean crackTipInsideElement = false;
-          boolean crackSegmentIntersectsElement = false;
-
-          ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
-
-          if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
-            crackTipInsideElement = true;
-          }
-
-          if (!crackTipInsideElement) {
-            ArrayList<ElementNode> incidence = globalElement.getIncidence();
-
-            for (int j = 0; j < incidence.size(); j++) {
-              if (j != incidence.size() - 1) {
-
-                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
-                  crackSegmentIntersectsElement = true;
-                  break;
-                }
-              } else {
-                if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
-                  crackSegmentIntersectsElement = true;
-                  break;
-                }
-              }
-            }
-          }
-
-          if (crackTipInsideElement || crackSegmentIntersectsElement) {
-            if (!crackElements.contains(globalElement)) {
-              crackElements.add(globalElement);
-
-              // if (!this.getEnrichmentZoneElements().contains(globalElement))
-              // {
-              // this.getEnrichmentZoneElements().add(globalElement);
-              // }
-
-            }
-
-          }
-        }
-      }
-
-    }
-
     return crackElements;
+  }
 
+  /**
+   * Igual ao método getCrackedElementsWithoutRadius porém com 1 camada de
+   * elementos globais a mais, à frente da trinca, na horizontal. Isso permitira
+   * um enriquecimento global-local mais adequado.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getCrackedElementsWithoutRadius_Plus1() {
+
+    ArrayList<Element> crackElements = new ArrayList<Element>();
+
+    // LINS 2019:
+
+    ArrayList<Node> crackNodes = new  ArrayList<Node>();
+
+    GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+    Element elm = globalModel.getElementsList().get(0);
+
+    double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+    h = Math.abs(h);
+
+    for (Node node : globalModel.getNodesList()) {
+
+      double x = node.getX();
+      double y = node.getY();
+
+      double limInfY = 0.5 - h;
+      double limSupY = 0.5 + h;
+
+      // Diferente aqui!
+      double checkXSup = (0.5 + h) - x;
+
+      double checkYInf = y - limInfY;
+      double checkYSup = limSupY - y;
+
+      // Considerando que a z.e. no global com 1 aresta é definida pelas 3
+      // arestas tbm.
+
+      // Apenas Atravessados pela trinca
+      if (x >= 0.0) {
+        if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+          if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+            if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+              if (!crackNodes.contains(node)) {
+                crackNodes.add(node);
+
+              }
+
+            }
+          }
+
+        }
+
+      }
+
+    }
+
+    for (Node node : crackNodes) {
+
+      ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+     
+      for (Element auxElem : cloud) {
+        int cont1 = 0;
+
+        for (ElementNode elmN : auxElem.getIncidence()) {
+          Node n = elmN.getNode();
+
+          double x = n.getX();
+          double y = n.getY();
+
+          double limInfY = 0.5 - h;
+          double limSupY = 0.5 + h;
+
+          double checkXSup  = (0.5 + h) - x;
+
+          double checkYInf = y - limInfY;
+          double checkYSup = limSupY - y;
+
+          // Getting the 3 edges: crack edge, superior and inferior:
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                cont1++;
+
+              }
+            }
+
+          }
+
+        }
+
+        if (cont1 == 4) {
+          if (!crackElements.contains(auxElem)) {
+            crackElements.add(auxElem);
+          }
+        }
+
+      }
+
+    }
+    return crackElements;
   }
 
   /**
@@ -2169,7 +2183,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         double checkYInf = y - limInfY;
         double checkYSup = limSupY - y;
 
-        if (simulationManager.getLinsMinimal3Edges()) {
+        // Considerando que a z.e. no global com 1 aresta é definida pelas 3
+        // arestas tbm.
+
+        if (simulationManager.getLinsMinimal3Edges() || simulationManager.getLinsMinimal1Edge()) {
           // Apenas Atravessados pela trinca
           if (x >= 0.0) {
             if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5

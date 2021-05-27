@@ -53,15 +53,26 @@ public class GlobalLocalCrackPropagationPersistence {
     // The class test
 
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
-    smTest.prepareTest();
-    smTest.simulationManager.addObserver(p);
 
-    // // Configuring persistence
-    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
-    p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+    Boolean autoTests = true;
 
-    // Running tests
-    smTest.testGlobalLocal();
+    if (autoTests) {
+      smTest.prepareAUTOTest_testsBC();
+
+    }
+
+    else {
+
+      smTest.prepareTest();
+      smTest.simulationManager.addObserver(p);
+
+      // // Configuring persistence
+      p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+      p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+      // Running tests
+      smTest.testGlobalLocal();
+    }
 
   }
 
@@ -84,7 +95,257 @@ public class GlobalLocalCrackPropagationPersistence {
 
   }
 
+  public void prepareAUTOTest_testsBC() {
+
+    int numberOfFiles = this.getNumberOfGlobalModelFiles();
+
+    for (int cont = 0; cont < numberOfFiles; cont++) {
+
+      // Fill global model
+      this.fillGlobalModel(cont);
+
+      // SimulationManager
+      simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+      simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+      simulationManager.setTestsBC(true);
+      // -----------------------------------------------------------------------------
+      // ASYMPTOTIC PROBLEM
+
+      simulationManager.setImposeAsymptoticSolution(true);
+      simulationManager.setMode(3);
+
+      if (simulationManager.isImposeAsymptoticSolution()) {
+        System.out.println("\nAsymptotic problem, Mode: " + simulationManager.getMode());
+      }
+
+      // -----------------------------------------------------------------------------
+
+      // OUTPUT FILE:
+      simulationManager.setWriteOutputFile(false);
+
+      // -----------------------------------------------------------------------------
+
+      // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
+
+      // Print the elements?
+      simulationManager.setPrintEnrichmentZoneAndBoundary(false);
+
+      simulationManager.setAdaptiveLEFMAnalysis(true);
+
+      simulationManager.setA1Strategy(false);
+      simulationManager.setA2Strategy(true);
+      simulationManager.setAdaptiveCycles(false);
+
+      simulationManager.setIncludeEnrichmentRadius(false);
+      simulationManager.setSmallGeometricalEnrichment(true);
+
+      // -----------------
+      simulationManager.setAdaptiveTest(true);
+      this.simulationManager.setBufferZoneParameter(0.01);
+
+      // -----------------
+      simulationManager.setAdaptiveLocalModel(false);
+      simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
+      simulationManager.setLocalProblemHeight(4.0);
+      simulationManager.setLocalProblemWidth(4.0);
+
+      // -----------------------------------------------------------------------------
+
+      // BOUNDARY CONDITIONS
+
+      simulationManager.setKappaCalculation(true);
+
+//       simulationManager.setKappaCalculation(false);
+//       simulationManager.setKappaParameter(1e10);
+
+      simulationManager.setTransferDiscontinuousStresses(false);
+      simulationManager.setTransferAverageStresses(false);
+      simulationManager.setTransferRecovSolution(true);
+      simulationManager.setTransferExactStresses(false);
+
+      // -----------------------------------------------------------------------------
+      // Printing informations:
+      System.out.println("\nKappa calculation: " + simulationManager.isKappaCalculation());
+      if (!simulationManager.isKappaCalculation()) {
+        System.out.println("Kappa =  " + simulationManager.getKappaParameter());
+      }
+      System.out.println("Recovered stresses: " + simulationManager.isTransferRecovSolution());
+      System.out.println("Average stresses: " + simulationManager.isTransferAverageStresses());
+      System.out.println("Discontinuous stresses: " + simulationManager.isTransferDiscontinuousStresses());
+
+      // -----------------------------------------------------------------------------
+
+      // STABLE GLOBAL LOCAL ENRICHMENT:
+      simulationManager.setStableGlobalLocalEnrichment(false);
+      System.out.println("\nStable GL: " + simulationManager.isStableGlobalLocalEnrichment() + "\n");
+
+      // -----------------------------------------------------------------------------
+
+      // CRACK PROPAGATION
+
+      System.out.println("\nCRACK INFORMATIONS:");
+
+      simulationManager.setEvaluationModel("Local");
+
+      String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+      this.simulationManager.setDiscontinuityType(discontinuityType);
+
+      String label = "D1";
+      this.simulationManager.setDiscontinuityLabel(label);
+
+      IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+      this.simulationManager.setInitialFirstPoint(firstPoint);
+      System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
+
+      double firstTheta = 0.0;
+
+      this.simulationManager.setInitialFirstTheta(firstTheta);
+      System.out.println("FirstTheta = " + firstTheta);
+
+      IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+      this.simulationManager.setInitialSecondPoint(secondPoint);
+      System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
+
+      double secondTheta = 0.0;
+      this.simulationManager.setInitialSecondTheta(secondTheta);
+      System.out.println("FirstTheta = " + secondTheta);
+
+      int fracModes = 4;
+      this.simulationManager.setFracModes(fracModes);
+
+      double interactIntegRadiusMultiplier = 2.0;
+      this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
+
+      int singleOrDoubleCrackTip = 1;
+      this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
+
+      double crackIncrement = 0.556;
+      this.simulationManager.setCrackIncrement(crackIncrement);
+
+      int crackPropagationSteps = 1;
+      this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
+
+      // Integration by Bruna Caroline
+      boolean subdivisionIntegration = false;
+      this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
+
+      // Geometrical Enrichment
+      boolean geometricalEnrichment = false;
+      this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
+
+      // Enrichment radius
+      double enrichmentRadius = 0.0;
+      this.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+      // Only OD enrichments
+      boolean onlyOD = false;
+      this.simulationManager.setOnlyODenrichments(onlyOD);
+
+      // Lins 2019
+      boolean lins2019 = true;
+      this.simulationManager.setLins2019(lins2019);
+
+      // GFEM Analysis
+      boolean gfemAnalysis = false;
+      this.simulationManager.setGfemAnalysis(gfemAnalysis);
+
+      // Lins 2019 with minimal enrichments
+      boolean linsMinimal = false;
+      this.simulationManager.setLinsMinimal3Edges(linsMinimal);
+
+      // -----------------------------------------------------------------------------
+
+      // GENERAL INFORMATIONS:
+
+      // SOLVER
+      simulationManager.setLocalSolverType(201);
+      simulationManager.setGlobalSolverType(201);
+
+      // LOCAL MESH
+      simulationManager.setDivisionsNumber(2);
+      simulationManager.setMeshRefinementType("TransfiniteMapping");
+
+      // TRUE FOR MIXED MODE
+      simulationManager.setConvergencekII(true);
+
+      // Label
+      simulationManager.setLocalLabel("GfemModel");
+
+      // AnalysisModel
+      AnalysisModel am = global.getGlobalAnalysisModel();
+      simulationManager.setLocalAnalysisModel(am);
+
+      // ProblemDriver
+      ProblemDriver pd = new GFemParametric();
+      simulationManager.setLocalProblemDriver(pd);
+
+      // ConstitutiveModel
+      ConstitutiveModel cm = new LinearElasticConstModel();
+      simulationManager.setLocalConstitutiveModel(cm);
+
+      // Material
+      Material mat = global.getMaterialsList().get(0);
+      simulationManager.setLocalMaterial(mat);
+
+      // Degenerations
+      PrescribedDegeneration deg = new PrescribedDegeneration();
+      deg.setThickness(1.0);
+      deg.setMaterial(mat);
+      deg.setOriginalLabel("deg");
+      deg.setLabel("deg");
+      simulationManager.setLocalDegeneration(deg);
+
+      // Enrichment
+      ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+      EnrichmentType enrich = new PolynomialEnrichment();
+      enrich.setLabel("Poly1");
+      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+      enrichmentParametersX.add(1);
+      enrichmentParametersX.add(0);
+
+      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+      enrichmentParametersY.add(0);
+      enrichmentParametersY.add(1);
+
+      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+      enrichmentParametersZ.add(0);
+      enrichmentParametersZ.add(0);
+
+      enrich.setEnrichmentParameterX(enrichmentParametersX);
+      enrich.setEnrichmentParameterY(enrichmentParametersY);
+      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+      enrichList.add(enrich);
+
+      simulationManager.setLocalEnrichmentsList(enrichList);
+
+      // -----------------------------------------------------------------------------
+
+      // Printing informations:
+      if (simulationManager.isAdaptiveLEFMAnalysis()) {
+        System.out.println("\n**** ADAPTIVE LEFM ****");
+      }
+      if (simulationManager.isAdaptiveLocalModel()) {
+        System.out.println("\n**** AUTOMATED LEFM ****");
+      }
+      if (!simulationManager.isAdaptiveLEFMAnalysis() && !simulationManager.isAdaptiveLocalModel()) {
+        System.out.println("\n**** PRESCRIBED LOCAL DOMAIN ****");
+      }
+
+      if (simulationManager.isA1Strategy()) {
+        System.out.println("Local domain: A1 strategy");
+      }
+
+      if (simulationManager.isA2Strategy()) {
+        System.out.println("Local domain: A2 strategy");
+      }
+
+      simulationManager.execute();
+    }
+    // simulationManager.execute();
+  }
+
   public void prepareTest_testsBC() {
+
     // Fill global model
     this.fillGlobalModel();
 
@@ -96,7 +357,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // ASYMPTOTIC PROBLEM
 
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+    simulationManager.setMode(3);
 
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("\nAsymptotic problem, Mode: " + simulationManager.getMode());
@@ -105,7 +366,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // -----------------------------------------------------------------------------
 
     // OUTPUT FILE:
-    simulationManager.setWriteOutputFile(false);
+    simulationManager.setWriteOutputFile(true);
 
     // -----------------------------------------------------------------------------
 
@@ -116,11 +377,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setAdaptiveLEFMAnalysis(true);
 
-    simulationManager.setA1Strategy(true);
-    simulationManager.setA2Strategy(false);
+    simulationManager.setA1Strategy(false);
+    simulationManager.setA2Strategy(true);
     simulationManager.setAdaptiveCycles(false);
 
-    simulationManager.setIncludeEnrichmentRadius(true);
+    simulationManager.setIncludeEnrichmentRadius(false);
+    simulationManager.setSmallGeometricalEnrichment(true);
 
     // -----------------
     simulationManager.setAdaptiveTest(true);
@@ -136,10 +398,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // BOUNDARY CONDITIONS
 
-    // simulationManager.setKappaCalculation(true);
+//    simulationManager.setKappaCalculation(true);
 
-    simulationManager.setKappaCalculation(false);
-    simulationManager.setKappaParameter(1e10);
+     simulationManager.setKappaCalculation(false);
+     simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(false);
     simulationManager.setTransferAverageStresses(false);
@@ -359,6 +621,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setAdaptiveCycles(false);
 
     simulationManager.setIncludeEnrichmentRadius(true);
+    simulationManager.setSmallGeometricalEnrichment(false);
 
     simulationManager.setAdaptiveTest(false);
     this.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -574,12 +837,26 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.execute();
   }
 
+  public int getNumberOfGlobalModelFiles() {
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+    File[] files = null;
+
+    if (dir.isDirectory()) {
+      files = getInputFiles(dir);
+
+    }
+
+    return files.length;
+  }
+
   /**
    * fillGlobalModel.
    */
   public void fillGlobalModel() {
 
-    System.out.println("START!");
+    System.out.println("\nSTART!");
     long startTime = System.currentTimeMillis();
 
     // Getting input file
@@ -614,6 +891,45 @@ public class GlobalLocalCrackPropagationPersistence {
     }
 
   } // end fillGlobalModel
+
+  /**
+   * fillGlobalModel.
+   */
+  public void fillGlobalModel(int fileNumber) {
+
+    System.out.println("\nSTART!");
+    long startTime = System.currentTimeMillis();
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      File file = files[fileNumber];
+
+      if (file.isFile()) {
+        System.out.println("\n--------------------------------------------------");
+        System.out.println("\nStart MODEL No_" + (fileNumber + 1) + ": " + file.getName());
+        long startTimeRun = System.currentTimeMillis();
+
+        // Setting file to persistence
+        p.setPath(dir.getAbsolutePath());
+        p.setSubPath(file.getName().replace(".xml", ""));
+        p.setFileName(file.getName().replace(".xml", ""));
+
+        // Filling Insane from file
+        System.out.println("\nFilling INSANE from file...");
+        try {
+          p.fillInsaneFromFile(file.getPath());
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        this.global = p.getModel();
+      }
+    }
+
+  }
 
   /**
    * Gets all the .xml files inside a given directory.

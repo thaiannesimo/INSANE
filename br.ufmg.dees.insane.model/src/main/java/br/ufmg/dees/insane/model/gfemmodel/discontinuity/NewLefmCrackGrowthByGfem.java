@@ -213,6 +213,8 @@ public class NewLefmCrackGrowthByGfem {
 
   private boolean linsMinimal1Edge;
 
+  private boolean smallGeometricalEnrichment = false;
+
   // ## END ATTRIBUTES #
 
   /**
@@ -1024,15 +1026,15 @@ public class NewLefmCrackGrowthByGfem {
 
             }
           }
-          
-          if(this.SingleOrDoubleCrackTip == 2) {
+
+          if (this.SingleOrDoubleCrackTip == 2) {
             if (rad <= radius) {
               if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
                 nodesToBeEnrichedWithCrackEnrichmentFirstPoint.add(n);
 
               }
             }
-            
+
           }
         }
       }
@@ -1215,6 +1217,102 @@ public class NewLefmCrackGrowthByGfem {
 
         }
 
+        // RAIO DE ENRIQUECIMENTO PEQUENO
+        else if (this.smallGeometricalEnrichment) {
+
+          // Atravessados pela trinca
+
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                  nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+
+                  // Changing the integration order
+                  ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+
+                  for (Element cloudElement : cloud) {
+
+                    if (!this.elemDiscontinuity.contains(cloudElement)) {
+                      this.elemDiscontinuity.add(cloudElement);
+
+                      if (!this.isSubdivisionIntegration()) {
+                        int[] integrationOrder = { 8, 8, 0 };
+                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                      } else {
+                        int[] integrationOrder = { 4, 4, 0 };
+
+                        if (cloudElement.isFullyDivided()) {
+                          integrationOrder[0] = 12;
+                          integrationOrder[1] = 12;
+                        }
+                        if (cloudElement.isCrackTipInside()) {
+                          integrationOrder[0] = 24;
+                          integrationOrder[1] = 24;
+                        }
+                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                      }
+
+                    }
+
+                  }
+
+                }
+
+              }
+            }
+
+          }
+          xDir = 0.575;
+          xEsq = 0.425;
+
+          ySup = 0.575;
+          yInf = 0.425;
+          // Raio de enriquecimento
+
+          if (x >= xEsq && x <= xDir) {
+            if (y >= yInf && y <= ySup) {
+
+              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+
+                // Changing the integration order
+                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+
+                for (Element cloudElement : cloud) {
+
+                  if (!this.elemDiscontinuity.contains(cloudElement)) {
+                    this.elemDiscontinuity.add(cloudElement);
+
+                    if (!this.isSubdivisionIntegration()) {
+                      int[] integrationOrder = { 8, 8, 0 };
+                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                    } else {
+                      int[] integrationOrder = { 4, 4, 0 };
+
+                      if (cloudElement.isFullyDivided()) {
+                        integrationOrder[0] = 12;
+                        integrationOrder[1] = 12;
+                      }
+                      if (cloudElement.isCrackTipInside()) {
+                        integrationOrder[0] = 24;
+                        integrationOrder[1] = 24;
+                      }
+                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                    }
+                  }
+
+                }
+              }
+
+            }
+          }
+        }
+
         // 3) Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
         else {
 
@@ -1263,8 +1361,8 @@ public class NewLefmCrackGrowthByGfem {
             }
 
           }
-          
-//          Raio de enriquecimento
+
+          // Raio de enriquecimento
 
           if (x >= xEsq && x <= xDir) {
             if (y >= yInf && y <= ySup) {
@@ -2730,7 +2828,7 @@ public class NewLefmCrackGrowthByGfem {
   public void enrichingNodes(ArrayList<Node> nodesToBeEnrichedWithHeaviside, ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
 
-    // Prints the enriched nodes:
+    // Printing the enriched nodes:
 
 //    System.out.println("\nNodes enriched with Heaviside function:");
 //    for (Node node : nodesToBeEnrichedWithHeaviside) {
@@ -3864,6 +3962,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setLinsMinimal1Edge(boolean linsMinimal1Edge) {
     this.linsMinimal1Edge = linsMinimal1Edge;
+  }
+
+  public boolean isSmallGeometricalEnrichment() {
+    return smallGeometricalEnrichment;
+  }
+
+  public void setSmallGeometricalEnrichment(boolean smallGeometricalLocalProblem) {
+    this.smallGeometricalEnrichment = smallGeometricalLocalProblem;
   }
 
   // ## END GETTERS AND SETTERS #

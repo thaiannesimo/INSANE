@@ -218,6 +218,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean printEnrichmentZoneAndBoundary = false;
   
+  protected boolean smallGeometricalEnrichment = false;
+  
   
 
   
@@ -1059,6 +1061,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setPrintEnrichmentZoneAndBoundary(boolean printEnrichmentZoneAndBoundary) {
     this.printEnrichmentZoneAndBoundary = printEnrichmentZoneAndBoundary;
+  }
+
+  public boolean isSmallGeometricalEnrichment() {
+    return smallGeometricalEnrichment;
+  }
+
+  public void setSmallGeometricalEnrichment(boolean smallGeometricalEnrichment) {
+    this.smallGeometricalEnrichment = smallGeometricalEnrichment;
   }
 
 

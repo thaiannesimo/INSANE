@@ -12491,15 +12491,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
          // Creating elements "LocalEffectivity"
 
-            if (elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
-              OMElement localEffectivity = fac.createOMElement("LocalEffectivityLabels", omNs);
-              String[] localEffectivity2 = new String[1];
-              localEffectivity2[0] = "LocalEffectivityIndex";
-              for (int i = 0; i < localEffectivity2.length; i++) {
-                localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
-              }
-              elmInternalValues.addChild(localEffectivity);
-            }
+//            if (elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
+//              OMElement localEffectivity = fac.createOMElement("LocalEffectivityLabels", omNs);
+//              String[] localEffectivity2 = new String[1];
+//              localEffectivity2[0] = "LocalEffectivityIndex";
+//              for (int i = 0; i < localEffectivity2.length; i++) {
+//                localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
+//              }
+//              elmInternalValues.addChild(localEffectivity);
+//            }
           
 
           // GMF END
@@ -13316,13 +13316,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
                     elmNode.addChild(exactElmNodalError);
                     
-                    // Creating elements "NodalLocalEffectivityIndex"
-                    OMElement nodalLocalEffectivityIndex = fac.createOMElement("NodalLocalEffectivityIndex", omNs);
-                    fmt.applyPattern("0.000000000E00"); // rps
-
-                    ArrayList<Double> localeff = en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
-                    nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
-                    elmNode.addChild(nodalLocalEffectivityIndex);
+//                    // Creating elements "NodalLocalEffectivityIndex"
+//                    OMElement nodalLocalEffectivityIndex = fac.createOMElement("NodalLocalEffectivityIndex", omNs);
+//                    fmt.applyPattern("0.000000000E00"); // rps
+//
+//                    ArrayList<Double> localeff = en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
+//                    nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
+//                    elmNode.addChild(nodalLocalEffectivityIndex);
                   }
 
                 

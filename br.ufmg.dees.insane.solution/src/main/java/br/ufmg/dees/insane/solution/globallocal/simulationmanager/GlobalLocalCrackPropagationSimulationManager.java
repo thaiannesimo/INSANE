@@ -413,7 +413,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
       }
 
-      double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
+      double exactRelativeErrorLocalProblem = 0.0,  absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
 
       if (this.isLins2019()) {
 
@@ -431,30 +431,32 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       if (this.getMode() == 3) {
 
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " "
             + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
       }
 
       else if (this.getMode() == 1) {
-        System.out.println(kI + " " + kIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " " + absoluteErrorCrackRegion + " "
+        System.out.println(kI + " " + kIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorCrackRegion + " "
             + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
 
       }
 
-      // BOUNDARY ERRORS
+ 
 
-      System.out.println("\n BOUNDARY ERRORS IN THE GLOBAL PROBLEM:");
+    }
+    
+    // BOUNDARY ERRORS
 
-      System.out.println("\n Relative Estimated errors:");
-      for (int a = 0; a < 5; a++) {
-        System.out.println(this.estRelativeBoundaryErrors.get(a));
-      }
+    System.out.println("\n BOUNDARY ERRORS IN THE GLOBAL PROBLEM:");
 
-      System.out.println("\n Absolute Estimated errors:");
-      for (int a = 0; a < 5; a++) {
-        System.out.println(this.estAbsBoundaryErrors.get(a));
-      }
+    System.out.println("\n Relative Estimated errors:");
+    for (int a = 0; a < 5; a++) {
+      System.out.println(this.estRelativeBoundaryErrors.get(a));
+    }
 
+    System.out.println("\n Absolute Estimated errors:");
+    for (int a = 0; a < 5; a++) {
+      System.out.println(this.estAbsBoundaryErrors.get(a));
     }
   }
 
