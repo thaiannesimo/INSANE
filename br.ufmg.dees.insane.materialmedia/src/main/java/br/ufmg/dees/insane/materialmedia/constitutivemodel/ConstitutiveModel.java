@@ -507,6 +507,9 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
+    if (MicropolarPlaneStressElastoplasticDamage.class.getSimpleName().equals(constModel)) {
+        cm = new MicropolarPlaneStressElastoplasticDamage();
+      }
     if (MonPFIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new MonPFIsotropicConstModel();
     }

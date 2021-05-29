@@ -13,40 +13,15 @@ public class MicropolarElastoplasticDamage extends PolarLinearElasticIsotropic {
 	private double damageHardeningModulus = 0.0;
 	private double yieldStress = 0.0;
 	private double yieldDamageThForce = 0.0;
-	
-	/**
-	 * @return the hardeningModulus
-	 */
-	public double getHardeningModulus() {
-		return hardeningModulus;
-	}
-
-	/**
-	 * @param hardeningModulus the hardeningModulus to set
-	 */
-	public void setHardeningModulus(double hardeningModulus) {
-		this.hardeningModulus = hardeningModulus;
-	}
-
-	/**
-	 * @return the damageHardeningModulus
-	 */
-	public double getDamageHardeningModulus() {
-		return damageHardeningModulus;
-	}
-
-	/**
-	 * @param damageHardeningModulus the damageHardeningModulus to set
-	 */
-	public void setDamageHardeningModulus(double damageHardeningModulus) {
-		this.damageHardeningModulus = damageHardeningModulus;
-	}
 
 	/**
 	 * 
 	 */
 	public MicropolarElastoplasticDamage() {
-		// TODO Auto-generated constructor stub
+		this.hardeningModulus = 20000.0;
+		this.damageHardeningModulus = 100.0;
+		this.yieldStress = 1.0;
+		this.yieldDamageThForce = 5.0e-4;
 	}
 
 	/**
@@ -98,6 +73,34 @@ public class MicropolarElastoplasticDamage extends PolarLinearElasticIsotropic {
 	
 	public double getYieldDamageThermodynamicalForce() {
 		return this.yieldDamageThForce;
+	}
+	
+	/**
+	 * @return the hardeningModulus
+	 */
+	public double getHardeningModulus() {
+		return hardeningModulus;
+	}
+
+	/**
+	 * @param hardeningModulus the hardeningModulus to set
+	 */
+	public void setHardeningModulus(double hardeningModulus) {
+		this.hardeningModulus = hardeningModulus;
+	}
+
+	/**
+	 * @return the damageHardeningModulus
+	 */
+	public double getDamageHardeningModulus() {
+		return damageHardeningModulus;
+	}
+
+	/**
+	 * @param damageHardeningModulus the damageHardeningModulus to set
+	 */
+	public void setDamageHardeningModulus(double damageHardeningModulus) {
+		this.damageHardeningModulus = damageHardeningModulus;
 	}
 
 }

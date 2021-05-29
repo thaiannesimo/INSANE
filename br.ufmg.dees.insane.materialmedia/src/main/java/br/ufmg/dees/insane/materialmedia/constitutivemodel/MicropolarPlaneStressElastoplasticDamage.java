@@ -80,6 +80,15 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	}
 
 	@Override
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		double damage = (double) cv.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
+		
+		IMatrix elasticMatrix = am.getDualInternalVariablesOperator(mat.getPs());
+		
+		return elasticMatrix.scale2(Math.pow(1.0 - damage, 2));
+	}
+
+	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat,
 			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
@@ -118,6 +127,9 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		//////////////////////////////////////////
 		double plasticMultiplier = 0.0;
 		while (plasticLoadingFunction > 0.0) {//Check the onset of plasticity
+			
+			System.out.println("Entering plastic correction phase");
+			
 			/*
 			 * Mount the residual vector using (i) the current plastic strain, (ii) the previous 
 			 * plastic strain, (iii) the current plastic hardening, (iv) the previous 
@@ -155,9 +167,17 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					mat
 					);
 			IVector plasticFlow = getPlasticFlow(plasticLoadingFuncGradient, damage, plasticMultiplier);
+			IVector plasticLoadingFuncGradientWithHardening = new IVector(7);
+			for (int i = 0; i < 6; i++) {
+				plasticLoadingFuncGradientWithHardening.setElement(
+						i, plasticLoadingFuncGradient.getElement(i));
+			}
+			plasticLoadingFuncGradientWithHardening.setElement(6, -1);
+//			double aux1 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector));
+//			double aux2 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow));
 			double plasticMultiplierIncrement  = (plasticLoadingFunction 
-					- plasticLoadingFuncGradient.dot(inverseHessian.mul(plasticLoadingFuncGradient))) 
-					/ (plasticLoadingFuncGradient.dot(hessianMatrix.mul(plasticFlow)));
+					- plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector))) 
+					/ (plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow)));
 
 			//Get the stress and thermodynamical force increment
 			IVector effectiveStressAndThermForceIncrement = (inverseHessian.mul(residualVector).scale2(-1.0)).
@@ -184,7 +204,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			stress= elasticMatrix.mul(e.sub2(plasticStrain)).scale2(Math.pow(1.0 - damage, 2));
 			effectiveStress = stress.scale2(1.0 / (1.0 - damage));
 			//Get the trial thermodynamical force associated to the plastic hardening
-			hardeningModulus = ((Hardenable) mat).getInelasticModulus(plasticHardening);
+			hardeningModulus = ((MicropolarElastoplasticDamage) mat).getHardeningModulus();
+//			hardeningModulus = ((Hardenable) mat).getInelasticModulus(plasticHardening);
 			plasticThermodynamicalForce = -hardeningModulus * plasticHardening;
 
 			//Update the J2 and check the loading function
@@ -217,6 +238,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 		double damageMultiplier = 0.0;
 		while (damageLoadingFunction > 0.0) {
+			
+			System.out.println("Entering damage correction phase");
 
 			//Damage and damage hardening residuals
 			double damageResidual = -damage 
@@ -285,9 +308,9 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 		for (int i = 0; i < 6; i++) {
 			plasticFlow.setElement(
-					i, plasticLoadingFuncGradient.getElement(i) * plasticMultiplier / (1.0 - damage));
+					i, plasticLoadingFuncGradient.getElement(i) / (1.0 - damage));
 		}
-		plasticFlow.setElement(6, -plasticMultiplier);
+		plasticFlow.setElement(6, -1.0);
 
 		return plasticFlow;
 	}
@@ -499,8 +522,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		previous.put(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING, 0.0);
 		cv.put(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING, 0.0);
 
-		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, 0.0);
-		cv.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, 0.0);
+		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, new IVector(6));
+		cv.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, new IVector(6));
 
 		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_MULTIPLIER, 0.0);
 		cv.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_MULTIPLIER, 0.0);
