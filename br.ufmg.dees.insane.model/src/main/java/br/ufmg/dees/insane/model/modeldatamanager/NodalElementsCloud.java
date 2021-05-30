@@ -149,7 +149,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	 	    while (nodeList.hasNext()) {
 	    	Node referenceNode = nodeList.next();
 	    	ArrayList<ElementNode> nodeCloud = new ArrayList<ElementNode>();
-	    	ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD);
+	    	ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
 	    	 ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
 	    	 while (referenceElementListIterator.hasNext()) {
 	    		 Element currentElm = referenceElementListIterator.next();
