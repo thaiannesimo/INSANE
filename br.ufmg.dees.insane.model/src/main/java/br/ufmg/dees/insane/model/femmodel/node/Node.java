@@ -364,11 +364,21 @@ public class Node extends IPoint3d implements java.io.Serializable {
     return (ArrayList<EnrichmentType>) this.nodeValues.get(key);
   }
   
+  /**
+   * Gets a point value at the key ELEMENTS_CLOUD of Node Values.
+   * @param key The key to set the point values.
+   * @return ArrayNodeValues
+   */
   @SuppressWarnings("unchecked")
-  public ArrayList<Element> getArrayNodeElementList(String key) { //new Livia
+  public ArrayList<Element> getArrayNodeElementCloud(String key) { //new Livia
     return (ArrayList<Element>) this.nodeValues.get(key);
   }
   
+  /**
+   * Gets a point value at the key CONNECTED_NODES of Node Values.
+   * @param key The key to set the point values.
+   * @return ArrayNodeValues
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<Node> getArrayConnectedNodesList(String key) { //new Livia
     return (ArrayList<Node>) this.nodeValues.get(key);

@@ -107,7 +107,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
           	  BooleanPointValues isCloned = new BooleanPointValues();
         	  isCloned.addPointValue(true);
         	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
-        	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD);
+        	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
         	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
               ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
              while (referenceElementListIterator.hasNext()) {
@@ -184,7 +184,7 @@ public void computeNew() throws Exception { //NEW TEST --> nodeCloud and Pf max
         	  BooleanPointValues isCloned = new BooleanPointValues();
       	  isCloned.addPointValue(true);
       	  referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
-      	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD);
+      	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
       	  ArrayList<Element> referenceElementListUpdated = new ArrayList<Element>();
             ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
            while (referenceElementListIterator.hasNext()) {
@@ -518,7 +518,7 @@ public IMatrix rotationMatrixStrainEigenVectors(Element currentElement) {
   
   public boolean thereAreNodeExceptions(Node referenceNode) {
 	  boolean thereAreExceptions = false;
-	  if(referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD).size() == 1) {
+	  if(referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 1) {
 		  thereAreExceptions = true;  
 	  }
 	  return thereAreExceptions;
@@ -532,7 +532,7 @@ public IMatrix rotationMatrixStrainEigenVectors(Element currentElement) {
 		  ListIterator<ElementNode> nodeListIterator = currentElement.getIncidence().listIterator();
 		  while(nodeListIterator.hasNext()) {
 			  ElementNode currentNode = nodeListIterator.next();
-			  int size = currentNode.getNode().getArrayNodeElementList(Node.ELEMENTS_CLOUD).size();
+			  int size = currentNode.getNode().getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size();
 			  if(size != 1) {
 				  remove = false;
 				  break;
@@ -574,7 +574,7 @@ public IMatrix rotationMatrixStrainEigenVectors(Element currentElement) {
 			System.out.println("Phase-field is not an availabe crack criterion!");
 		}
 	} else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
-  	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementList(Node.ELEMENTS_CLOUD);
+  	  ArrayList<Element> referenceElementList = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
   	  int elementListSize = referenceElementList.size();
         ListIterator<Element> referenceElementListIterator = referenceElementList.listIterator();
         double totalDamage = 0.0;
