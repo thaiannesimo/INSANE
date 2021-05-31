@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
-import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
-
 import java.io.Serializable;
+
+import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 
 /**
  * A class representing a discrete crack FEM model.
@@ -45,7 +45,7 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   /**
    * This integer informs the initial size of the node list;
    */
-  private int nodeListInitialSize;
+  private int nodeListPreviousSize;
 
   /**
    * Data manager that informs which elements belong to which nodes;
@@ -100,53 +100,53 @@ private int propagationCriterion;
     this.getNodalDuplication().compute();   
   }
 
-public NodalElementsCloud getElementCloud() {
-	return elementCloud;
-}
-
-public void setElementCloud(NodalElementsCloud elementCloud) {
-	this.elementCloud = elementCloud;
-}
-
-public NodalDuplicationDataManager getNodalDuplication() {
-  return nodalDuplication;
-}
-
-public void setNodalDuplication(NodalDuplicationDataManager nodalDuplication) {
-  this.nodalDuplication = nodalDuplication;
-}
-
-public double getCrackLimit() {
-  return crackLimit;
-}
-
-public void setCrackLimit(double crackLimit) {
-  this.crackLimit = crackLimit;
-}
-
-public int getCrackCriterion() {
-	return crackCriterion;
-}
-
-public void setCrackCriterion(int crackCriterion) {
-	this.crackCriterion = crackCriterion;
-}
-
-public int getPropagationCriterion() {
-	return propagationCriterion;
-}
-
-public void setPropagationCriterion(int propagationCriterion) {
-	this.propagationCriterion = propagationCriterion;
-}
-
-public int getNodeListInitialSize() {
-	return nodeListInitialSize;
-}
-
-public void setNodeListInitialSize(int nodeListInitialSize) {
-	this.nodeListInitialSize = nodeListInitialSize;
-}  
+	public NodalElementsCloud getElementCloud() {
+		return elementCloud;
+	}
+	
+	public void setElementCloud(NodalElementsCloud elementCloud) {
+		this.elementCloud = elementCloud;
+	}
+	
+	public NodalDuplicationDataManager getNodalDuplication() {
+	  return nodalDuplication;
+	}
+	
+	public void setNodalDuplication(NodalDuplicationDataManager nodalDuplication) {
+	  this.nodalDuplication = nodalDuplication;
+	}
+	
+	public double getCrackLimit() {
+	  return crackLimit;
+	}
+	
+	public void setCrackLimit(double crackLimit) {
+	  this.crackLimit = crackLimit;
+	}
+	
+	public int getCrackCriterion() {
+		return crackCriterion;
+	}
+	
+	public void setCrackCriterion(int crackCriterion) {
+		this.crackCriterion = crackCriterion;
+	}
+	
+	public int getPropagationCriterion() {
+		return propagationCriterion;
+	}
+	
+	public void setPropagationCriterion(int propagationCriterion) {
+		this.propagationCriterion = propagationCriterion;
+	}
+	
+	public int getNodeListPreviousSize() {
+		return nodeListPreviousSize;
+	}
+	
+	public void setNodeListPreviousSize(int nodeListPreviousSize) {
+		this.nodeListPreviousSize = nodeListPreviousSize;
+	}  
 
 
 

@@ -75,7 +75,7 @@ public class NodalElementsCloud extends ModelDataManager {
   public void getNodeLabel() {
 	  ListIterator<Node> nodesIterator = this.getModel().getNodesList().listIterator();
 	  int nodeListSize = this.getModel().getNodesList().size();
-	  ((ContinuousDiscontinuousApproach) this.getModel()).setNodeListInitialSize(nodeListSize);     	  
+	  ((ContinuousDiscontinuousApproach) this.getModel()).setNodeListPreviousSize(nodeListSize);     	  
 	  int label = 1; 
 	  while (nodesIterator.hasNext()) {
 		  Node currentNode = nodesIterator.next();
