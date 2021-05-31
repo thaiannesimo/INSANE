@@ -236,7 +236,7 @@ public class IPoint3d implements Serializable, Cloneable {
   }
 
   @Override
-  public final boolean equals(Object obj) {
+  public boolean equals(Object obj) {
     if (this == obj) {
       return true;
     }

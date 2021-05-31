@@ -304,7 +304,18 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	  }
 	  this.setExtraNodeList(new ArrayList<Node>());
 	  this.setRemovingNodeList(new ArrayList<Node>());
+	  ((ContinuousDiscontinuousApproach) this.getModel()).setNodeListInitialSize(this.getModel().getNodesList().size());
 	}	
+	
+	/*public void removeNodeFromList(Node node) {
+		 ListIterator<Node> currentNodeList = this.getModel().getNodesList().listIterator();
+		 while(currentNodeList.hasNext()) {
+			 Node currentNode = currentNodeList.next();
+			 if(currentNode.getLabel().equals(node.getLabel())) {
+				 this.getModel().getNodesList().remove(node); 
+			 }
+		 }
+	}*/
 	
 	/** 
 	 * This method created a new element list, including the original list
@@ -444,7 +455,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     ElementNode newElementNode = new ElementNode();
     IPoint3d newIPoint3d = new IPoint3d(elementNode.getNode().getPoint().getX(), elementNode.getNode().getPoint().getY(), elementNode.getNode().getPoint().getZ());
     newNode.setPoint(newIPoint3d);
-    int newNodeIdentifier = this.getModel().getNodesList().size() + this.getExtraNodeList().size() + 1;
+    //int newNodeIdentifier = this.getModel().getNodesList().size() + this.getExtraNodeList().size() + 1;
+    int newNodeIdentifier = ((ContinuousDiscontinuousApproach)this.getModel()).getNodeListInitialSize() + this.getExtraNodeList().size() + 1;
     String newNodeLabel = Integer.toString(newNodeIdentifier);
     newNode.setLabel(newNodeLabel);
     //newNode.setNodeValues((HashMap<String, Object>) elementNode.getNode().getNodeValues().clone());
