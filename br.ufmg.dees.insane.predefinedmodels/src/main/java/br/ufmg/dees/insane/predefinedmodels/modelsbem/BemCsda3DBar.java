@@ -68,16 +68,16 @@ public class BemCsda3DBar extends BemModelInstance {
   private static Double lengthx = 1.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
-  private static double strip = 0.20;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.25;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.20 };   // { 13., 1., +0.1 };
+  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };   // { 13., 1., +0.10 };
   
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   // ----------------------------------------------
   
   private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 2;
-  private static int nunFactorlessElementsZ = 2;
+  private static int nunFactorlessElementsY = 8;
+  private static int nunFactorlessElementsZ = 8;
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   
@@ -359,8 +359,12 @@ public class BemCsda3DBar extends BemModelInstance {
       double tol = 0.001;
       double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
       double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
-      double y1 = 0.5 * -lengthy - tol;
-      double y2 = 0.5 * -lengthy + tol;
+//      double y1 = 0.5 * -lengthy - tol;
+//      double y2 = 0.5 * -lengthy + tol; 
+      double y1a = 0.5 * -lengthy - tol; 
+      double y2a = 0.5 * -lengthy + tol; 
+      double y1b = 0.5 * +lengthy - tol; 
+      double y2b = 0.5 * +lengthy + tol; 
       double z1 = 0.5 * -lengthz - tol;
       double z2 = 0.5 * +lengthz + tol;
           
@@ -373,7 +377,13 @@ public class BemCsda3DBar extends BemModelInstance {
           
           for (int j = 0; j < elem.getIncidence().size(); j++) {
             IPoint3d pt = elem.getIncidence().get(j).getNode().getPoint();
-            if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+//            Células junto à face inferior
+//            if (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1 && pt.getY() < y2 && pt.getZ() > z1 && pt.getZ() < z2) {
+//              count++;
+//              initDiscontElemFace.add(elem.getIncidence().get(j));
+//            }
+            if ( (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1a && pt.getY() < y2a && pt.getZ() > z1 && pt.getZ() < z2) 
+                || (pt.getX() > x1 && pt.getX() < x2 && pt.getY() > y1b && pt.getY() < y2b && pt.getZ() > z1 && pt.getZ() < z2)) {
               count++;
               initDiscontElemFace.add(elem.getIncidence().get(j));
             }

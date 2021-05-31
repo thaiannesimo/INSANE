@@ -2247,7 +2247,7 @@ public class BemImplicit extends BemAssembler {
 
       iSubCnodesOld = getmCinv();
       IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
-      startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
+      startSecondTimer("\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
       iSubCnodesNew = subCnodesNew.inverse();
       endSecondTimer();
 
@@ -2389,7 +2389,7 @@ public class BemImplicit extends BemAssembler {
     setmMs(mMs);
     endSecondTimer();
 
-    startSecondTimer("\nUpdating boundary values' Mx matrix...");
+    startSecondTimer("Updating boundary values' Mx matrix...");
     IMatrix mx = new IMatrix(ai.getNumRow(), ai.getNumCol());
     mx.set(ai);
     mx.mulInMultipleThreads(q);
