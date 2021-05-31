@@ -616,7 +616,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
   
   @Override
-  public final boolean equals(Object obj) {
+  public boolean equals(Object obj) {
 	    if (this.getLabel().equals(((Node)obj).getLabel()) & super.equals(obj)) {
 	      return true;
 	    } else {
