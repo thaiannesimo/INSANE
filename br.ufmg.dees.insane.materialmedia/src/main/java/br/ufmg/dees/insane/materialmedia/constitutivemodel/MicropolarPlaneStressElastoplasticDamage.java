@@ -61,6 +61,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	private static final String PLASTIC_HARDENING = "PLASTIC_HARDENING";
 	private static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
 	private static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
+	private static final double ZERO = 1e-10;
 
 	private static final double a_1 = 0.25;
 	private static final double a_2 = 0.25;
@@ -75,16 +76,79 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+
+		//Get the damage variable
+		double damage = (double) cv.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
+
+		//Get the hardening modulus and the damage hardening modulus
+		double h = ((MicropolarElastoplasticDamage) mat).getHardeningModulus();
+		double k = ((MicropolarElastoplasticDamage) mat).getDamageHardeningModulus();
+
+		//Get the elastic matrix
+		IMatrix elasticMatrix = am.getDualInternalVariablesOperator(mat.getPs());
+
+		//Get the recoverable strains
+		IVector totalStrain = (IVector) cv.get(Degeneration.IVAR);
+		IVector plasticStrain = (IVector) cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN);
+		IVector rcStrain = totalStrain.sub2(plasticStrain);
+
+		//Get the gradient of the plastic loading function
+		IVector effectiveStress = elasticMatrix.mul(rcStrain).scale2(Math.pow(1.0 - damage, 2));
+		effectiveStress.scale(1.0 / (1.0 - damage));
+		double j2 = getJ2(effectiveStress, mat);
+		IVector plasticLoadingFuncGradient = this.getPlasticLoadingFunctionGradient(
+				effectiveStress, 
+				j2,
+				mat
+				);
+
+		//Get the strain energy
+		double strainEnergy = IVector.mul(
+				elasticMatrix.mul(rcStrain), rcStrain);
+
+		//Get the contraction of the elastic matrix with two times the gradient of the plastic function
+		double factor1 = IVector.mul(
+				elasticMatrix.mul(plasticLoadingFuncGradient), plasticLoadingFuncGradient);
+
+		//Get the contraction of the elastic matrix with the gradient of the plastic function and 
+		//the recoverable strain
+		double factor2 = IVector.mul(
+				elasticMatrix.mul(rcStrain), plasticLoadingFuncGradient);
+
+		//Get the matrices composing the tangent part
+		IMatrix aux1 = (elasticMatrix.mul(plasticLoadingFuncGradient)).dyadic(elasticMatrix.mul(plasticLoadingFuncGradient));
+		aux1.scale(k + 2.0 * strainEnergy);
+		IMatrix aux2 = (elasticMatrix.mul(rcStrain)).dyadic(elasticMatrix.mul(rcStrain));
+		aux2.scale(2.0 * (h + factor1));
+		IMatrix aux3 = (elasticMatrix.mul(plasticLoadingFuncGradient)).dyadic(elasticMatrix.mul(rcStrain));
+		aux3.scale(-factor2);
+		IMatrix aux4 = (elasticMatrix.mul(rcStrain)).dyadic(elasticMatrix.mul(plasticLoadingFuncGradient));
+		aux4.scale(-factor2);
+
+		//Get the factor that multiplies the tangent part of the constitutive matrix
+		double factor3 = -Math.pow(1.0 - damage, 2) / ( (h + factor1) * (k + 2.0 * strainEnergy) - factor2 * factor2);
+
+		//Compose the tangent part
+		aux1.add(aux2);
+		aux1.add(aux3);
+		aux1.add(aux4);
+		aux1.scale(factor3);
+
+		//Mount the tangent continuous constitutive operator
+		IMatrix ct = elasticMatrix.scale2(Math.pow(1.0 - damage, 2));
+		ct.add(aux1);
+
+
 		// TODO Auto-generated method stub
-		return super.mountCt(am, mat, cv);
+		return ct;
 	}
 
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		double damage = (double) cv.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
-		
+
 		IMatrix elasticMatrix = am.getDualInternalVariablesOperator(mat.getPs());
-		
+
 		return elasticMatrix.scale2(Math.pow(1.0 - damage, 2));
 	}
 
@@ -126,10 +190,14 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		//Plastic corrector
 		//////////////////////////////////////////
 		double plasticMultiplier = 0.0;
+//		int counter = 0;
+		boolean plasticCorrector = false;
 		while (plasticLoadingFunction > 0.0) {//Check the onset of plasticity
-			
-			System.out.println("Entering plastic correction phase");
-			
+
+			plasticCorrector = true;
+//			System.out.println("Entering plastic correction phase: " + counter);
+//			counter++;
+
 			/*
 			 * Mount the residual vector using (i) the current plastic strain, (ii) the previous 
 			 * plastic strain, (iii) the current plastic hardening, (iv) the previous 
@@ -158,7 +226,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					plasticMultiplier,
 					j2
 					);
-			IMatrix inverseHessian = hessianMatrix.inverseJama();
+			IMatrix inverseHessian = hessianMatrix.inverse();
+			//			IMatrix inverseHessian = hessianMatrix.inverseJama();
 
 			//Get the increment of the plastic multiplier
 			IVector plasticLoadingFuncGradient = this.getPlasticLoadingFunctionGradient(
@@ -173,8 +242,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 						i, plasticLoadingFuncGradient.getElement(i));
 			}
 			plasticLoadingFuncGradientWithHardening.setElement(6, -1);
-//			double aux1 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector));
-//			double aux2 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow));
+			//			double aux1 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector));
+			//			double aux2 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow));
 			double plasticMultiplierIncrement  = (plasticLoadingFunction 
 					- plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector))) 
 					/ (plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow)));
@@ -205,7 +274,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			effectiveStress = stress.scale2(1.0 / (1.0 - damage));
 			//Get the trial thermodynamical force associated to the plastic hardening
 			hardeningModulus = ((MicropolarElastoplasticDamage) mat).getHardeningModulus();
-//			hardeningModulus = ((Hardenable) mat).getInelasticModulus(plasticHardening);
+			//			hardeningModulus = ((Hardenable) mat).getInelasticModulus(plasticHardening);
 			plasticThermodynamicalForce = -hardeningModulus * plasticHardening;
 
 			//Update the J2 and check the loading function
@@ -214,14 +283,21 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					plasticThermodynamicalForce, mat);		
 		}//End of plastic corrector
 
+		//		System.out.println("Elastic domain size: " + (plasticThermodynamicalForce));
+
 		cv.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, plasticStrain);
 		cv.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_HARDENING, plasticHardening);
+		
+		if (plasticCorrector) {
+			System.out.println("Plastic corrector phase:");
+			System.out.println("Plastic hardening: " + (plasticHardening));
+		}
 
 
 		//////////////////////////////////////////
 		//Damage corrector
 		/////////////////////////////////////////
-		
+
 		//Get the trial thermodynamical forces associated to the damage variable 
 		//and to the damage hardening
 		recoverableStrain = e.sub2(plasticStrain);
@@ -238,7 +314,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 		double damageMultiplier = 0.0;
 		while (damageLoadingFunction > 0.0) {
-			
+
 			System.out.println("Entering damage correction phase");
 
 			//Damage and damage hardening residuals
@@ -248,24 +324,24 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			double damageHardeningResidual = -damageHardening 
 					+ (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING) 
 					- damageMultiplier;
-			
+
 			double damageMultiplierIncrement = (damageLoadingFunction 
 					- (
-					2.0 * strainEnergy * damageResidual - damageHardeningModulus * damageHardeningResidual) 
+							2.0 * strainEnergy * damageResidual - damageHardeningModulus * damageHardeningResidual) 
 					) / (2.0 * strainEnergy + damageHardeningModulus);
-			
+
 			//Update the damage and damage hardening variables
 			damage += damageMultiplierIncrement;
 			damageHardening -= damageMultiplierIncrement;
-			
+
 			//Update the thermodynamical forces
 			damageThForce = (1.0 - damage) * strainEnergy;
 			damageHardeningThForce = - damageHardeningModulus * damageHardening;
-			
+
 			//Check the damage loading function
 			damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
 					damageHardeningThForce);
-			
+
 		}//End of damage corrector
 		cv.put(MicropolarPlaneStressElastoplasticDamage.DAMAGE, damage);
 		cv.put(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING, damageHardening);
@@ -279,7 +355,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 	private double getDamageLoadingFunction(Material mat, 
 			double damageThForce, double damageHardeningThForce) {
-		
+
 		double yieldDamageThForce = ((MicropolarElastoplasticDamage) mat).getYieldDamageThermodynamicalForce();
 		double f = damageThForce - (damageHardeningThForce + yieldDamageThForce);
 
@@ -321,8 +397,12 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			Material mat) {
 
 		IVector plasticLoadFuncGrad = this.getJ2Gradient(eS, mat);
-		double aux = 3.0 / (2.0 * Math.pow(3.0 * j2, 0.5));
-		plasticLoadFuncGrad.scale(aux);
+		if (j2 < ZERO) {
+			plasticLoadFuncGrad.scale(0.0);
+		} else {
+			double aux = 3.0 / (2.0 * Math.pow(3.0 * j2, 0.5));
+			plasticLoadFuncGrad.scale(aux);
+		}
 
 		return plasticLoadFuncGrad;
 	}
