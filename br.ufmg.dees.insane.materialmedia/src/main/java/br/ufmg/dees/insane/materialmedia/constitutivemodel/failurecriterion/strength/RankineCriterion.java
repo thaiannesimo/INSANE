@@ -9,7 +9,7 @@ public class RankineCriterion extends StrengthCriteria {
   public double computeCriterion() {
     IVector stress = this.getStress();
     AnalysisModel am = this.getAnlModel();
-    
+
     IVector principais = principalStressCalc(stress, am);
 
     double maiorT = 0.0;
@@ -20,7 +20,7 @@ public class RankineCriterion extends StrengthCriteria {
       }
     }
     return maiorT;
-       
+
   }
 
   @Override
@@ -29,6 +29,4 @@ public class RankineCriterion extends StrengthCriteria {
     return materialResistance;
   }
 
-
-  
 }

@@ -43,18 +43,6 @@ public abstract class StrengthCriteria extends FailureCriterion{
 
   }
   
-  public double principalDirection() {
-    
-    IVector stress = this.getStress();
-    
-    double aux1 = stress.getElement(0);
-    double aux2 = stress.getElement(1);
-    double aux3 = stress.getElement(2);
-    
-    double anglee = (Math.atan2((aux1-aux2), 2*aux3))/2;
-    double angle = Math.atan((2*aux3/(aux1-aux2)))/2;
-    
-    return angle;
-  }
+
   
 }

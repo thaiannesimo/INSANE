@@ -12,12 +12,11 @@ public abstract class FailureCriterion {
   private Material mat;
   private IVector strain;
 
-
   public abstract double computeCriterion();
 
   public abstract double materialResistanceCalc();
 
-  public abstract double principalDirection();
+  // public abstract double principalDirection();
 
   public AnalysisModel getAnlModel() {
     return anlModel;
@@ -58,5 +57,19 @@ public abstract class FailureCriterion {
   public void setStrain(IVector strain) {
     this.strain = strain;
   }
-  
+
+  public double principalDirection() {
+
+    IVector stress = this.getStress();
+
+    double aux1 = stress.getElement(0);
+    double aux2 = stress.getElement(1);
+    double aux3 = stress.getElement(2);
+
+    double angle = (Math.atan2(2 * aux3, (aux1 - aux2))) / 2;
+    // double angle = Math.atan((2 * aux3 / (aux1 - aux2))) / 2;
+
+    return angle;
+  }
+
 }

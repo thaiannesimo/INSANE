@@ -42,7 +42,8 @@ public class BrittleMaterial extends LinearMaterial implements Serializable, Doc
   private static final long serialVersionUID = 1L;
   
   public static final String F_T = "F_T";
-  //public static final String K_R = "K_R";
+  public static final String K_R = "K_R";
+  public static final String KAPPA_0 = "KAPPA_0";
   
   /**
    * 

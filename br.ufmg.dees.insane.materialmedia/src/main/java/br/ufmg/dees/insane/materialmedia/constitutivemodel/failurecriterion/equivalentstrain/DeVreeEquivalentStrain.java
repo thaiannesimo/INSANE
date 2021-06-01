@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.equivalentstrain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -39,7 +40,7 @@ public class DeVreeEquivalentStrain extends EquivalentStrainCriteria {
     }
 
     // recuperar o valor de K
-    double k = 1;
+    double k = mat.getMaterialValues(BrittleMaterial.K_R);
 
     double j2 = 0.5 * e.ijdotij(e).getValue();
 
@@ -52,14 +53,13 @@ public class DeVreeEquivalentStrain extends EquivalentStrainCriteria {
 
   @Override
   public double materialResistanceCalc() {
-    // TODO Auto-generated method stub
-    return 0;
+    
+    Material mat = this.getMat();
+    double kappa_0 = mat.getMaterialValues(BrittleMaterial.KAPPA_0);
+    return kappa_0;
+
   }
 
-  @Override
-  public double principalDirection() {
-    // TODO Auto-generated method stub
-    return 0;
-  }
+
 
 }
