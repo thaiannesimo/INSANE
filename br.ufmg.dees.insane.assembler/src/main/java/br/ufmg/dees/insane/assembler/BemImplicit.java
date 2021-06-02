@@ -802,7 +802,6 @@ public class BemImplicit extends BemAssembler {
 
     // print(" - Getting [Ms] matrix. \n");
     IMatrix mMs = new IMatrix(getmMs());
-    // IMatrix mMs = new FlameMatrix(getmMs());
 
     if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
@@ -1141,12 +1140,13 @@ public class BemImplicit extends BemAssembler {
     setmBif(mBs);
     setmQif(mQs);
     
-    startSecondTimer("Inverting matrix Adisp  ");
+    startSecondTimer("Inverting matrix Adisp  " + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() + "|...");
     final IMatrix ai = mAdisp.inverse();
     setmAinv(ai);
     endSecondTimer();
 
     startSecondTimer("Allocating boundary values' Nx matrix ");
+    print("|" + ai.getNumRow() + " x " + mBdisp.getNumCol() + "|...");
     setmNx(ai.mul2(mBdisp));
     endSecondTimer();
 

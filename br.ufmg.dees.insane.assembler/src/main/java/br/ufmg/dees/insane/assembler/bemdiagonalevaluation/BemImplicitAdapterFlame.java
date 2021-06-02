@@ -42,14 +42,22 @@ public class BemImplicitAdapterFlame extends BemImplicitAdapterStandard {
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Flame);
-    sel.setSystem(c, p);
-    sel.solveEquations();
-    return sel.getXVector();
+    System.out.println("*** BemImplicitAdapterFlame::evaluateStrainSolutionVectorDueToP() ***");
+    System.out.println("*** THIS SHOULD NOT HAPPEN!!! ***");
+    System.out.flush();
+    System.exit(-1);
+    //LinearEquationSystems sel = new LinearEquationSystems(SolverType.Flame);
+    //sel.setSystem(c, p);
+    //sel.solveEquations();
+    //return sel.getXVector();
+    return null;
   }
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
+    //System.out.println("BemImplicitAdapterFlame::evaluateStrainSolutionVectorDueToQ()");
+    //System.out.println("c(" + c.getNumRow() + "x" + c.getNumCol() + ") and q(size) = " + q.getSize());
+    //System.out.flush();
     LinearEquationSystems sel = new LinearEquationSystems(SolverType.Flame);
     sel.setSystem(c, q);
     sel.solveEquations();

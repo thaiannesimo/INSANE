@@ -326,39 +326,40 @@ public class BemRegularIntegrator extends BemIntegrator {
       return 1;
     }
 
-    // Peixoto's changes
-    //
-    //    if (dR <= 0.001 * dL) {
-    //      return 7;
-    //    } else if (dR <= 0.01 * dL) {
-    //      return 6;
-    //    } else if (dR <= 0.1 * dL) {
-    //      return 5;
-    //    } else if (dR <= 1.0 * dL) {
-    //      return 4;
-    //    } else if (dR <= 10.0 * dL) {
-    //      return 3;
-    //    } else if (dR <= 100.0 * dL) {
-    //      return 2;
-    //    } else {
-    //      return 1;
-    //    }
-    
     if (dR <= 0.001 * dL) {
-      return 4;
+      return 7;
     } else if (dR <= 0.01 * dL) {
-      return 3;
+      return 6;
     } else if (dR <= 0.1 * dL) {
-      return 2;
+      return 5;
     } else if (dR <= 1.0 * dL) {
-      return 1;
+      return 4;
     } else if (dR <= 10.0 * dL) {
-      return 1;
+      return 3;
     } else if (dR <= 100.0 * dL) {
-      return 1;
+      return 2;
     } else {
       return 1;
     }
+
+    // Esquema proposto prof. Rodrigo
+//    if (dR <= 0.001 * dL) {
+//      return 4;
+//    } else if (dR <= 0.01 * dL) {
+//      return 3;
+//    } else if (dR <= 0.1 * dL) {
+//      return 2;
+//    } else if (dR <= 1.0 * dL) {
+//      return 1;
+//    } else if (dR <= 10.0 * dL) {
+//      return 1;
+//    } else if (dR <= 100.0 * dL) {
+//      return 1;
+//    } else {
+//      return 1;
+//    }
+    
+    
   }
 
   /**

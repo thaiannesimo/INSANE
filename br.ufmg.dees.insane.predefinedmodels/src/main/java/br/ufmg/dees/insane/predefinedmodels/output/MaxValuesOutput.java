@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.DataInputStream;
@@ -101,6 +100,9 @@ public class MaxValuesOutput {
    */
   public static void printMaxValues(Model model, String subPath, int iAbs, String abs) {
 
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (SolverPreDefinedModel.getWrite()) {
 
       // outputFilesStatus.clear();
@@ -114,8 +116,8 @@ public class MaxValuesOutput {
 
         try {
 
-          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
-          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\", s + ".txtm");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep + "MaxValues" + abs + fsep)).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep + "MaxValues" + abs + fsep, s + ".txtm");
 
           boolean preExistingModelSequence = false;
           boolean fileFound = file.exists();
@@ -394,12 +396,15 @@ public class MaxValuesOutput {
    */
   private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded, boolean valueChanged) {
 
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (!fileFound) {
-      outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     } else if (valueChanged) {
-      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     } else if (valueAdded) {
-      outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     }
 
   }

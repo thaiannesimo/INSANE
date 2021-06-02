@@ -189,21 +189,26 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * Evaluates XP and XQ.
+   * Evaluates XP and XQ for BemImplicit.
    **/
   protected void getXpXq() {
     //Thread[] threads = new Thread[2];
     //threads[0] = new Thread() {
     //  @Override
     //  public void run() {
-    dxp = solverAdapter.getXp(cuu, p);
+    int n = p.getSize();
+    IVector dx = solverAdapter.getXpXq(cuu, p, q);
+    n = dx.getSize() / 2;
+    dxp = dx.getVector(0, n);
+    dxq = dx.getVector(n, n);
+    //dxp = solverAdapter.getXp(cuu, p);
     //  }
     //};
 
     //threads[1] = new Thread() {
     // @Override
     //  public void run() {
-    dxq = solverAdapter.getXq(cuu, q);
+    //dxq = solverAdapter.getXq(cuu, q);
     //  }
     //};
 
@@ -217,7 +222,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     //} catch (Exception e) {
     //  e.printStackTrace();
     //}
-
+ 
   }
 
   /**

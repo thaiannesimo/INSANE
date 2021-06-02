@@ -42,23 +42,23 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class BemSolverAdapter extends SolverAdapter {
 
-  private IVector e;
-  private IVector de;
-  private IVector ep;
-  private IVector deq;
+  protected IVector e;
+  protected IVector de;
+  protected IVector ep;
+  protected IVector deq;
 
-  private IVector b;
-  private IVector db;
-  private IVector bp;
-  private IVector dbq;
+  protected IVector b;
+  protected IVector db;
+  protected IVector bp;
+  protected IVector dbq;
 
-  private IVector u;
-  private IVector du;
-  private IVector up;
-  private IVector duq;
+  protected IVector u;
+  protected IVector du;
+  protected IVector up;
+  protected IVector duq;
 
   /** Temporary. For timing tests. */
-  private boolean print = false;
+  protected boolean print = false;
 
   /**
    * getEp.
@@ -76,6 +76,26 @@ public class BemSolverAdapter extends SolverAdapter {
     return deq;
   }
 
+  /**
+   * getXpXq Evaluates xp and xq.
+   * @return The vector xp | xq as one extended vector.
+   */
+  public IVector getXpXq(IMatrix c, IVector p, IVector q) {
+    System.out.println("BemSolverAdapter::getXpXq()");
+    System.out.println("c(" + c.getNumRow() + "x" + c.getNumCol() + ") and q(size) = " + q.getSize());
+    System.out.flush();
+    System.exit(-1);
+    int n = c.getNumCol();
+    IVector xp = getXp(c, p);
+    IVector xq = getXq(c, q);
+    IVector x = new IVector(2 * n);
+    for (int i = 0; i < n; i++) {
+      x.setElement(i, xp.getElement(i));
+      x.setElement(i + n, xq.getElement(i));
+    }
+    return x;
+  }
+  
   @Override
   public IVector getXp(IMatrix c, IVector p) {
 

@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapterFlame;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
@@ -53,7 +54,7 @@ public abstract class AnalysisSelector {
   public static final String CHOLESKY = "CHOLESKY";
   public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
   public static final String BABUSKA = "BABUSKA";
-  public static final String FLAME = "Flame";
+  public static final String FLAME = "FLAME";
 
   /**
    * create method.
@@ -98,7 +99,11 @@ public abstract class AnalysisSelector {
         step.setSolverAdapter(new FemSolverAdapter());
       }
       if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
-        step.setSolverAdapter(new BemSolverAdapter());
+        if (SolverPreDefinedModel.getSolverType().equals(AnalysisSelector.FLAME)) {
+          step.setSolverAdapter(new BemSolverAdapterFlame());
+        } else {
+          step.setSolverAdapter(new BemSolverAdapter());
+        }
       }
 
       StaticEquilibriumPath solution = new StaticEquilibriumPath();

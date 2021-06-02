@@ -53,7 +53,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -83,11 +82,13 @@ public class CompactOutput {
     if (SolverPreDefinedModel.getWrite()) {
 
       String name = model.getLabel();
+      String fsep = System.getProperty("file.separator");
+      fsep = fsep.concat(fsep);
 
       try {
 
-        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs();
-        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\", name + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep)).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep, name + ".txt");
         if (file.exists()) {
           (file).delete();
         }
@@ -463,12 +464,16 @@ public class CompactOutput {
    * @param subPath A String.
    */
   private static void setFileInformation(File file, String subPath) {
+    
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (!file.exists()) {
       compactOutputFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     } else {
       compactOutputFilesInformation
-          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     }
   }
 
@@ -646,13 +651,15 @@ public class CompactOutput {
 
     writeDiscontElemFile(model, path, currentStep, loadFactorTotal);
 
-//    writeTempFile(model, path, currentStep, loadFactorTotal);
+    //writeTempFile(model, path, currentStep, loadFactorTotal);
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     for (Node n : model.getNodesList()) {
 
       int numberOfDoF = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size();
@@ -729,8 +736,8 @@ public class CompactOutput {
 
       try {
 
-        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "node" + n.getLabel() + ".txt");
 
         if (file.exists() && currentStep == 0) {
           file.delete();
@@ -788,11 +795,13 @@ public class CompactOutput {
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "Discontinuity_track.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -854,7 +863,7 @@ public class CompactOutput {
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
             out.write("   Stress:" + "\t" + "S11" + "             " + "S22" + "             " + "S33" + "             " 
                 + "S12" + "             " + "S13" + "             " + "S23" + "\n");
-//            BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+            //BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {
@@ -865,7 +874,7 @@ public class CompactOutput {
           }
           if (elem instanceof BemElementWithEmbeddedDiscont) {
             out.write("   Stress:" + "\t" + "S11" + "             " + "S22" + "             " + "S12" + "\n");
-//            BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+            //BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {
@@ -877,8 +886,8 @@ public class CompactOutput {
           
           if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
             
-//            out.write("\n  Discontinuity bandwidth = "
-//                + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityBandwidth());
+            //out.write("\n  Discontinuity bandwidth = "
+            //    + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityBandwidth());
             
             out.write("\n   Discontinuity normal dir = "
                 + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
@@ -951,7 +960,7 @@ public class CompactOutput {
                     .getDisplacementJumpVector().getElement(1)));
             if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
               out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(2))+ "\n");
+                  .getDisplacementJumpVector().getElement(2)) + "\n");
             }
           }
         }
@@ -989,7 +998,9 @@ public class CompactOutput {
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     double[] reaction = new double[model.getGlobalAnalysisModel().getDominion()];
 
     String r = "";
@@ -1053,8 +1064,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "reaction_results.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -1101,6 +1112,8 @@ public class CompactOutput {
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt2.setDecimalFormatSymbols(fsym);
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
 
     double[] uMin = new double[model.getGlobalAnalysisModel().getDominion()];
     double[] uMax = new double[model.getGlobalAnalysisModel().getDominion()];
@@ -1285,8 +1298,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "ResultsSummary.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "ResultsSummary.txt");
 
       if (file.exists()) {
         file.delete();
