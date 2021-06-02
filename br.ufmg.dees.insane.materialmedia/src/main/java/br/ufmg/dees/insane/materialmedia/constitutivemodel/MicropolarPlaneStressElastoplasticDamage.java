@@ -214,7 +214,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					damage, 
 					j2,
 					plasticMultiplier,
-					mat.getPs().getElement(0, 3));
+					mat);
 
 			//Mount the Hessian matrix
 			IMatrix hessianMatrix = this.getHessianMatrix(
@@ -249,8 +249,11 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					/ (plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow)));
 
 			//Get the stress and thermodynamical force increment
-			IVector effectiveStressAndThermForceIncrement = (inverseHessian.mul(residualVector).scale2(-1.0)).
-					sub2(inverseHessian.mul(plasticFlow).scale2(plasticMultiplierIncrement));
+			IVector effectiveStressAndThermForceIncrement = inverseHessian.mul(residualVector);
+			effectiveStressAndThermForceIncrement.scale(-1.0);
+			effectiveStressAndThermForceIncrement.sub((inverseHessian.mul(plasticFlow)).scale2(plasticMultiplierIncrement));
+//			IVector effectiveStressAndThermForceIncrement = (inverseHessian.mul(residualVector).scale2(-1.0)).
+//					sub2(inverseHessian.mul(plasticFlow).scale2(plasticMultiplierIncrement));
 
 			//Get the plastic strain and hardening parameters increment
 			IMatrix inverseSecantOp = this.getInverseSecantOperator(am, mat, damage, hardeningModulus);
@@ -368,7 +371,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		IMatrix invSecOp = new IMatrix(7, 7);
 
 		IMatrix invSecantConstMat = am.getCompliance(mat.getPs());
-		invSecantConstMat.scale(1.0 - damage);
+		invSecantConstMat.scale(1.0 / (1.0 - damage));
 
 		invSecantConstMat.copySubMatrix(0, 0, 6, 6, 0, 0, invSecOp);
 		invSecOp.setElement(6, 6, 1.0 / hardeningModulus);
@@ -450,9 +453,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		//Getting the secant constitutive matrix 
 		//		IMatrix secantConstMat = am.getDualInternalVariablesOperator(mat.getPs());
 		IMatrix invSecantConstMat = am.getCompliance(mat.getPs());
-		//		IMatrix invSecantConstMat = secantConstMat.inverseJama();
 		//Scale the secant constitutive matrix by the scalar damage
-		invSecantConstMat.scale(1.0 - damage);
+		invSecantConstMat.scale(1.0 / (1.0 - damage));
 
 		//Getting the second gradient of the plastic loading function
 		IMatrix loadFunc2Grad = this.getPlasticLoadingFunctionSecondGradient(
@@ -489,33 +491,48 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	private IVector getResidual(IVector plasticStrain, IVector previousPlasticStrain, 
 			double plasticHardening, double previousPlasticHardening,
 			IVector effS, double damage, double j2, 
-			double plasticMultiplier, double bendingLength) {
-
-		//Mount the part associated to the micropolar strain measures, i.e. the first six terms of 
-		//the residual vector
-		IVector plasticFlowPart = new IVector(6);
-		//The derivative of the plastic loading function w.r.t. J2
-		double df_dJ2 = 3.0 / (2.0 * Math.pow(3.0 * j2, 0.5));
-
-		plasticFlowPart.setElement(0, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* (a_1 + a_2) * (10.0 * effS.getElement(0) - 8.0 * effS.getElement(3)) / 9.0); 
-		plasticFlowPart.setElement(1, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* (2.0 * a_1 * effS.getElement(1) + 2.0 * a_2 * effS.getElement(2))); 
-		plasticFlowPart.setElement(2, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* (2.0 * a_2 * effS.getElement(1) + 2.0 * a_1 * effS.getElement(2))); 
-		plasticFlowPart.setElement(3, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* (a_1 + a_2) * (10.0 * effS.getElement(3) - 8.0 * effS.getElement(0)) / 9.0); 
-		plasticFlowPart.setElement(4, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* 2.0 * a_3 * effS.getElement(4) / Math.pow(bendingLength, 2)); 
-		plasticFlowPart.setElement(5, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-				* 2.0 * a_3 * effS.getElement(5) / Math.pow(bendingLength, 2)); 
-
-		IVector strainResidual = plasticStrain.scale2(-1.0).add2(previousPlasticStrain).add2(plasticFlowPart);
-		IVector residual = new IVector(7);
+			double plasticMultiplier, Material mat) {
+		
+		//Get the previous plastic state minus the current plastic state
+		IVector residual = new IVector(7); 
 		for (int i = 0; i < 6; i++) {
-			residual.setElement(i, strainResidual.getElement(i));
+			residual.setElement(i, previousPlasticStrain.getElement(i) - plasticStrain.getElement(i));
 		}
-		residual.setElement(6, -plasticHardening + previousPlasticHardening - plasticMultiplier);
+		residual.setElement(6, -plasticHardening + previousPlasticHardening);
+		
+		//Get the plastic flow and scale it by the plastic multiplier
+		IVector plasticFlow = this.getPlasticFlow(
+				this.getPlasticLoadingFunctionGradient(effS, j2, mat), 
+				damage, plasticMultiplier);
+		plasticFlow.scale(plasticMultiplier);
+		
+		residual.add(plasticFlow);
+
+//		//Mount the part associated to the micropolar strain measures, i.e. the first six terms of 
+//		//the residual vector
+//		IVector plasticFlowPart = new IVector(6);
+//		//The derivative of the plastic loading function w.r.t. J2
+//		double df_dJ2 = 3.0 / (2.0 * Math.pow(3.0 * j2, 0.5));
+//
+//		plasticFlowPart.setElement(0, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* (a_1 + a_2) * (10.0 * effS.getElement(0) - 8.0 * effS.getElement(3)) / 9.0); 
+//		plasticFlowPart.setElement(1, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* (2.0 * a_1 * effS.getElement(1) + 2.0 * a_2 * effS.getElement(2))); 
+//		plasticFlowPart.setElement(2, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* (2.0 * a_2 * effS.getElement(1) + 2.0 * a_1 * effS.getElement(2))); 
+//		plasticFlowPart.setElement(3, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* (a_1 + a_2) * (10.0 * effS.getElement(3) - 8.0 * effS.getElement(0)) / 9.0); 
+//		plasticFlowPart.setElement(4, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* 2.0 * a_3 * effS.getElement(4) / Math.pow(bendingLength, 2)); 
+//		plasticFlowPart.setElement(5, plasticMultiplier * df_dJ2 / (1.0 - damage) 
+//				* 2.0 * a_3 * effS.getElement(5) / Math.pow(bendingLength, 2)); 
+//
+//		IVector strainResidual = plasticStrain.scale2(-1.0).add2(previousPlasticStrain).add2(plasticFlowPart);
+//		IVector residual = new IVector(7);
+//		for (int i = 0; i < 6; i++) {
+//			residual.setElement(i, strainResidual.getElement(i));
+//		}
+//		residual.setElement(6, -plasticHardening + previousPlasticHardening - plasticMultiplier);
 
 		return residual;
 	}
@@ -568,7 +585,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		dj2.setElement(2, 2.0 * a_1 * eS.getElement(2) + 2.0 * a_2 * eS.getElement(1));
 		dj2.setElement(3, (a_1 + a_2) * (10.0 * eS.getElement(3) - 8.0 * eS.getElement(0)) / 9.0);
 		dj2.setElement(4, 2.0 * a_3 * eS.getElement(4) / (bendingLength * bendingLength));
-		dj2.setElement(5, 2.0 * a_3 * eS.getElement(4) / (bendingLength * bendingLength));
+		dj2.setElement(5, 2.0 * a_3 * eS.getElement(5) / (bendingLength * bendingLength));
 
 		return dj2;
 	}
