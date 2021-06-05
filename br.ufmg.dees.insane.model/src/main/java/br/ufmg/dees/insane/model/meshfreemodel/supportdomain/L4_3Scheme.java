@@ -63,6 +63,11 @@ public class L4_3Scheme extends SupportNodesStrategy{
     if (edge == null) {
       throw new UnsupportedOperationException("The support domain doesn't have an associated edge");
     }
+    //Getting the vertices of the edge and adding them to the support domain. 
+    //In this case the edge is coincident with the background cell
+    sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+    sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+    
 
     /*
      * Checking if the edge is a boundary edge, that is if one 
@@ -70,31 +75,31 @@ public class L4_3Scheme extends SupportNodesStrategy{
      */
     boolean isOuter = false;
     Vertex vertexAux1 = new Vertex();
-    Vertex vertexAux2 = new Vertex();
+    //Checking if this the vertex of the left boundary
     if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1) {
       vertexAux1 = edge.getRightHalfEdge().getVertex();
-      vertexAux2 = edge.getLeftHalfEdge().getVertex();
       isOuter = true;
+    //Checking if this the vertex of the right boundary
     }else if(domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1) {
       vertexAux1 = edge.getLeftHalfEdge().getVertex();
-      vertexAux2 = edge.getRightHalfEdge().getVertex();
       isOuter = true;
     }
       if(isOuter) {
       Iterator<Edge> edgesListBoundary = domainTopology.getEdges(vertexAux1).iterator();
       while (edgesListBoundary.hasNext()) {
-        Edge edgeAux = new Edge();
-        edgeAux = edgesListBoundary.next();
-        if(edge.equals(edgeAux)) {
-          //Do nothing!
-        }  
-        else {
+        Edge edgesList = new Edge();
+        edgesList = edgesListBoundary.next();
+        if(!(edge.equals(edgesList))) {
 
-          //Getting the left vertix of the left edge and the right vertix of the right edge and
-          //adding both to the support domain
-          sd.addNode((MeshfreeNode) vertexAux2.getValue(MeshfreeModel.NODE));
-          sd.addNode((MeshfreeNode) edgeAux.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-          sd.addNode((MeshfreeNode) edgeAux.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+          //Getting the left vertex of the left edge or the right vertex of the right edge and
+          //adding to the support domain
+          if(!(sd.getNodesList().contains(edgesList.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+            sd.addNode((MeshfreeNode) edgesList.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+          }
+          if(!(sd.getNodesList().contains(edgesList.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+            sd.addNode((MeshfreeNode) edgesList.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+          }
+          
         }
         
 
@@ -108,30 +113,34 @@ public class L4_3Scheme extends SupportNodesStrategy{
        */
       else {
         ArrayList<Vertex> vertices = new ArrayList();
+        ArrayList<Vertex> auxVertices = new ArrayList();
         //Adding the current edge in the edges list and their vertices in the
         //vertices list
         vertices.add(edge.getLeftHalfEdge().getVertex());
         vertices.add(edge.getRightHalfEdge().getVertex());
         //Getting the edges of the related to each vertex of the vertices list
         for(Vertex vertex : vertices) {
-        Iterator<Edge> edgesListInterior = domainTopology.getEdges(vertex).iterator();
-        while (edgesListInterior.hasNext()) {
+        Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
+        while (edgesList.hasNext()) {
           Edge edgeAux = new Edge();
-          edgeAux = edgesListInterior.next();
-          if(edge.equals(edgeAux)) {
-            //Do nothing!
-          }
-          else {
-
-            //Getting the left vertix of the left edge and the right vertix of the right edge and
-            //adding both to the support domain 
-            sd.addNode((MeshfreeNode) edgeAux.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-            sd.addNode((MeshfreeNode) edgeAux.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+          edgeAux = edgesList.next();
+          if(!(edge.equals(edgeAux))) {
+            //Getting the left vertex of the left edge and the right vertex of the right edge and
+            //adding both to the support domain
+            auxVertices.add(edgeAux.getLeftHalfEdge().getVertex());
+            auxVertices.add(edgeAux.getRightHalfEdge().getVertex());
+            //sd.addNode((MeshfreeNode) edgeAux.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+            //sd.addNode((MeshfreeNode) edgeAux.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
           }
           
 
       } //End of while loop
      }//End of for loop    
+     for(Vertex vertex:auxVertices) {
+       if(!(vertex.equals(vertices.get(0)) || vertex.equals(vertices.get(1)))) {
+         sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
+       }
+     }   
         
 
     }//End of the else
