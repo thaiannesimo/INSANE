@@ -92,8 +92,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
 @Override
   public void compute() throws Exception {
-    this.removingFreeElements();
-    this.removingOverLimitElements();
+	if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
+	    this.removingFreeElements();
+	    this.removingOverLimitElements();
+	}
     //finding the elements that a specific node belong
     //list of all nodes of the model in the end of a step
     ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
@@ -562,30 +564,30 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   }
     
 
-  public ArrayList<Node> getRemovingNodeList() {
-	return removingNodeList;
-}
+	public ArrayList<Node> getRemovingNodeList() {
+		return removingNodeList;
+	}
+	
+	public void setRemovingNodeList(ArrayList<Node> removingNodeList) {
+		this.removingNodeList = removingNodeList;
+	}
+	
+	public ArrayList<Element> getRemovingElementList() {
+		return removingElementList;
+	}
+	
+	public void setRemovingElementList(ArrayList<Element> removingElementList) {
+		this.removingElementList = removingElementList;
+	}
+	
+	public boolean isRestrainedNode() {
+		return restrainedNode;
+	  }
+	
+	  public void setRestrainedNode(boolean restrainedNode) {
+		this.restrainedNode = restrainedNode;
+	  } 
 
-public void setRemovingNodeList(ArrayList<Node> removingNodeList) {
-	this.removingNodeList = removingNodeList;
-}
-
-public ArrayList<Element> getRemovingElementList() {
-	return removingElementList;
-}
-
-public void setRemovingElementList(ArrayList<Element> removingElementList) {
-	this.removingElementList = removingElementList;
-}
-
-public boolean isRestrainedNode() {
-	return restrainedNode;
-  }
-
-  public void setRestrainedNode(boolean restrainedNode) {
-	this.restrainedNode = restrainedNode;
-  } 
-  
 //@Override
 public void computeNew() throws Exception { //NEW TEST --> nodeCloud and Pf max
   //finding the elements that a specific node belong

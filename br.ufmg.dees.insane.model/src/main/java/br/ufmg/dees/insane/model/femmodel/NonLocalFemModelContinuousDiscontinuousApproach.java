@@ -62,20 +62,25 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
    */
   private double crackLimit;
   
-  /**
- * This integer represents the crack criterion adopted
- * 1 - phase-field criterion;
- * 2 - damage criterion;
- */
-private int crackCriterion;
-
-/**
-* This integer represents the propagation criterion adopted
-* 0 - the propagation direction is not controlled
-* 1 - the propagation direction is based on the strain eigenvectors
-* 2 - the propagation direction is based on the transformation matrix
-*/
-private int propagationCriterion;
+	  /**
+	 * This integer represents the crack criterion adopted
+	 * 1 - phase-field criterion;
+	 * 2 - damage criterion;
+	 */
+	private int crackCriterion;
+	
+	/**
+	* This integer represents the propagation criterion adopted
+	* 0 - the propagation direction is not controlled
+	* 1 - the propagation direction is based on the strain eigenvectors
+	* 2 - the propagation direction is based on the transformation matrix
+	*/
+	private int propagationCriterion;
+	
+	/**
+	* This boolean informs if the element erosion will be applied or not.
+	*/
+	boolean elementsErosion = false;
 
   /**
    * (non-Javadoc).
@@ -147,8 +152,13 @@ private int propagationCriterion;
 	public void setNodeListPreviousSize(int nodeListPreviousSize) {
 		this.nodeListPreviousSize = nodeListPreviousSize;
 	}  
-
-
-
+	
+	public boolean isElementsErosion() {
+		return elementsErosion;
+	}
+		
+	public void setElementsErosion(boolean elementsErosion) {
+		this.elementsErosion = elementsErosion;
+	}
 
 }

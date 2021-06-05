@@ -69,6 +69,12 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
  */
 private int crackCriterion;
 
+
+	/**
+	* This boolean informs if the element erosion will be applied or not.
+	*/
+	boolean elementsErosion = false;
+
 /**
 * This integer represents the propagation criterion adopted
 * 0 - the propagation direction is not controlled
@@ -148,6 +154,14 @@ private int propagationCriterion;
 		this.nodeListPreviousSize = nodeListPreviousSize;
 	}  
 
+	   
+	public boolean isElementsErosion() {
+		return elementsErosion;
+	}
+		
+	public void setElementsErosion(boolean elementsErosion) {
+		this.elementsErosion = elementsErosion;
+	}
 
 
 }

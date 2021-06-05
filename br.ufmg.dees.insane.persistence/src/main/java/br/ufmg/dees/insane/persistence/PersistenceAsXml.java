@@ -2116,6 +2116,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              text = pcElement.getText().trim();
 	              continuousDiscontinuousModel.setPropagationCriterion(Integer.parseInt(text));
 	            }
+         // Read "<EElementsErosion ...>"
+	        OMElement eeElement = dcpElement.getFirstChildWithName(new QName(ns, "ElementsErosion"));
+            if (!(eeElement == null)) {
+	              text = eeElement.getText().trim();
+	              continuousDiscontinuousModel.setElementsErosion(Boolean.parseBoolean(text));
+	            }
 	      }
 	    } catch (Exception e) {
 	      System.out.println("Error fill Continuous Discontinuous Parameters");
