@@ -117,6 +117,9 @@ public abstract class MeshfreeShape {
    */
   public static MeshfreeShape createInstance(String st) {
 
+    if (st.equals(AlphaPimShape.class.getSimpleName())) {
+      return new AlphaPimShape();
+    }
     if (st.equals(PimShape.class.getSimpleName())) {
       return new PimShape();
     }
