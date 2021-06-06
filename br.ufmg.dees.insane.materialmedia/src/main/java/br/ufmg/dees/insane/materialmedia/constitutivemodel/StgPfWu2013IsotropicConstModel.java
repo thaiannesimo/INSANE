@@ -63,7 +63,7 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
     double j2 = 0;
     for (int i = 0; i < 3; i++) {
       for(int j = 0; j < 3; j++) {
-        j2 += s.getElement(i, i) * s.getElement(j, j) - s.getElement(i, j) * s.getElement(j, i);
+        j2 += s.getElement(i, j) * s.getElement(j, i);
       }
     }
     return 0.5 * j2;
@@ -71,7 +71,7 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
 
   private Tensor makeDeviatoricStressTensor(Tensor stressTensor) {
     Tensor devStressTensor = new Tensor(2);
-    double volumetricPart = stressTensor.trace() / 3;
+    double volumetricPart = stressTensor.trace() / 3.0;
     for (int i = 0; i < 3; i++) {
       for (int j = 0; j < 3; j++) { 
         if (i == j) {
