@@ -1,0 +1,79 @@
+package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
+
+import java.util.HashMap;
+
+public class Wu2017EnergeticFunction extends EnergeticDegradationFunction {
+  
+  private double a1;
+  private double a2;
+  private double a3;
+  private double p;
+  
+
+  
+  public Wu2017EnergeticFunction() {
+    this.a1 = 80 / Math.PI;
+    this.a2 = -0.5;
+    this.a3 = 0;
+    this.p = 2;
+  }
+
+  @Override
+  public double getFunctionValue(double fi) {
+    return 1 / (1 + (a1 * fi * (1 + a2 * fi + a2 * a3 * Math.pow(fi, 2))) / Math.pow(1 - fi, p));
+  }
+
+  @Override
+  public double getFirstDerivative(double fi) {
+    return -a1 * Math.pow(1 - fi, p - 1) 
+        * (a2 * a3 * (p - 3) * Math.pow(fi, 3) + a2 * Math.pow(fi, 2) * (3 * a3 + p - 2) + fi * (2 * a2 + p - 1) + 1)
+        / Math.pow(a1 * fi * (a2 * fi * (a3 * fi + 1) + 1) + Math.pow(1 - fi, p), 2);
+  }
+
+  @Override
+  public double getSecondDerivative(double fi) {
+    // Plain text from WolframAlpha with x = fi
+    // (2 ((a1 x (a2 + 2 a2 a3 x))/(1 - x)^p + (a1 (1 + a2 x + a2 a3 x^2))/(1 - x)^p + a1 p (1 - x)^(-1 - p) x (1 + a2 x + a2 a3 x^2))^2)/(1 + (a1 x (1 + a2 x + a2 a3 x^2))/(1 - x)^p)^3 - ((2 a1 a2 a3 x)/(1 - x)^p + (2 a1 (a2 + 2 a2 a3 x))/(1 - x)^p + 2 a1 p (1 - x)^(-1 - p) x (a2 + 2 a2 a3 x) + 2 a1 p (1 - x)^(-1 - p) (1 + a2 x + a2 a3 x^2) - a1 (-1 - p) p (1 - x)^(-2 - p) x (1 + a2 x + a2 a3 x^2))/(1 + (a1 x (1 + a2 x + a2 a3 x^2))/(1 - x)^p)^2
+    
+    double m1 = 2 * Math.pow(
+        a1 * p * fi * Math.pow(1 - fi, -p - 1) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) 
+        + a1 * Math.pow(1 - fi, -p) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) 
+        + a1 * fi * Math.pow(1 - fi, -p) * (2 * a2 * a3 * fi + a2),2);
+    
+    double d1 = Math.pow(a1 * fi * Math.pow(1 - fi, -p) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) + 1, 3);
+    
+    double m2 = -a1 * (-p - 1) * p * fi * Math.pow(1 - fi, -p - 2) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) 
+        + 2 * a1 * p * Math.pow(1 - fi, -p - 1) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) 
+        + 2 * a1 * p * fi * Math.pow(1 - fi, -p - 1) * (2 * a2 * a3 * fi + a2) 
+        + 2 * a1 * a2 * a3 * fi * Math.pow(1 - fi, -p) + 2 * a1 * Math.pow(1 - fi,-p) * (2 * a2 * a3 * fi + a2);
+    
+    double d2 = Math.pow(a1 * fi * Math.pow(1 - fi, -p) * (a2 * a3 * Math.pow(fi, 2) + a2 * fi + 1) + 1, 2);
+    
+    return (m1 / d1) - (m2 / d2);
+  }
+
+  /**
+  @Override
+  public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
+    super.setEnergDegFuncValues(energDegFuncValues);
+    initVariables();
+  }
+
+  private void initVariables() {
+    p = getEnergDegFuncValues().get("p");
+    double E0 = getEnergDegFuncValues().get("ELASTICITY");
+    double gf = getEnergDegFuncValues().get("FRACTURE_ENERGY");
+    double ft = getEnergDegFuncValues().get("FAILURE_STRENGTH");
+    double ksi = getEnergDegFuncValues().get("ksi");
+    double c0 = getEnergDegFuncValues().get("c0");
+    
+    a1 = 2 * E0 * gf / Math.pow(ft, 2);
+    
+    a2 = 1 / ksi * ((-4 * Math.PI * Math.pow(ksi, 2)));
+
+    
+  }
+  **/
+  
+
+}
