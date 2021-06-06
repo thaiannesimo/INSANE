@@ -19,15 +19,7 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
     double v = (Double) mat.getMaterialValues(Material.POISSON);
     double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
     IMatrix compDefMatrix = am.getInternalVariablesTensor(e, mat.getPs());
-    Tensor defTensor = new Tensor(2);
-    defTensor.setTensor(compDefMatrix);
-    double tr = defTensor.trace();
-    defTensor.setValue(3, 3, 0);
-    double actTr = defTensor.trace();
     double mi = (Double) mat.getShearModulus();
-    double psi0 = mi * defTensor.ijdotij(defTensor).getValue();
-    psi0 = psi0 + 0.5 * lambda * tr * actTr;
-    cv.put(StgPfIsotropicConstModel.PSI_0, psi0);
     
     //Calculating y according to wu2013
     Tensor strainTensor = new Tensor(2);
@@ -35,12 +27,12 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
     Tensor stressTensor = this.makeStressTensor(strainTensor, lambda, mi);
     Tensor devStressTensor = this.makeDeviatoricStressTensor(stressTensor);
     double j2 = this.getSecondDeviatoricInvariant(devStressTensor);
-    double betaC = 9;
+    double betaC = 9.0;
     double sigma1 = this.rampFunction(this.computeSigma1(stressTensor));
-    double eqStress = 1 / (betaC + 1) * (betaC * sigma1 + Math.sqrt(3 * j2));
+    double eqStress = 1.0 / (betaC + 1.0) * (betaC * sigma1 + Math.sqrt(3.0 * j2));
     
     //Computing historical variable
-    double ycur = 1 / (2 * elasticity) * Math.pow(eqStress, 2);
+    double ycur = 1.0 / (2.0 * elasticity) * Math.pow(eqStress, 2.0);
     double ymax = (Double)previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
     if (ycur > ymax) {
       cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ycur);
@@ -70,11 +62,11 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
   private double getSecondDeviatoricInvariant(Tensor s) {
     double j2 = 0;
     for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) { 
-        j2 += s.getElement(i, j) * s.getElement(j, i);
+      for(int j = 0; j < 3; j++) {
+        j2 += s.getElement(i, i) * s.getElement(j, j) - s.getElement(i, j) * s.getElement(j, i);
       }
     }
-    return j2 * 0.5;
+    return 0.5 * j2;
   }
 
   private Tensor makeDeviatoricStressTensor(Tensor stressTensor) {

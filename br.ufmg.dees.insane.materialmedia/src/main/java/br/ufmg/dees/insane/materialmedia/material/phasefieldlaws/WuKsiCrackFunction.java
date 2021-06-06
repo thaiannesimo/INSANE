@@ -33,29 +33,29 @@ public class WuKsiCrackFunction extends GeometricCrackFunction {
 
   @Override
   public double getFunctionValue(double fi) {
-    return ksi * fi + (1 - ksi) * Math.pow(fi, 2);
+    return ksi * fi + (1.0 - ksi) * Math.pow(fi, 2.0);
   }
 
   @Override
   public double getFirstDerivative(double fi) {
-    return ksi + 2 * (1 - ksi) * fi;
+    return ksi + 2.0 * (1.0 - ksi) * fi;
   }
 
   @Override
   public double getSecondDerivative(double fi) {  
-    return 2 * (1 - ksi);
+    return 2.0 * (1 - ksi);
   }
 
   @Override
   public double getC0() {
     if (ksi < 1) {
-      return 1 / Math.pow((1 - ksi), 1.5) 
-          * (0.5 * Math.pow(ksi, 2) * Math.log(ksi / (2 * Math.sqrt(1 - ksi) + 2 - ksi)) 
-              + (2 - ksi) * Math.sqrt(1 - ksi));
+      return 1.0 / Math.pow((1.0 - ksi), 1.5) 
+          * (0.5 * Math.pow(ksi, 2.0) * Math.log(ksi / (2.0 * Math.sqrt(1.0 - ksi) + 2.0 - ksi)) 
+              + (2.0 - ksi) * Math.sqrt(1.0 - ksi));
     } else {
-      return 1 / Math.pow((ksi - 1), 1.5) 
-          * (0.5 * Math.pow(ksi, 2) * (Math.PI / 2 - Math.asin((2 - ksi) / ksi)) 
-              - (2 - ksi) * Math.sqrt(ksi - 1));
+      return 1.0 / Math.pow((ksi - 1.0), 1.5) 
+          * (0.5 * Math.pow(ksi, 2.0) * (Math.PI / 2.0 - Math.asin((2.0 - ksi) / ksi)) 
+              - (2.0 - ksi) * Math.sqrt(ksi - 1.0));
     }
   }
 
