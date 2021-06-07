@@ -76,11 +76,13 @@ public class L4_3Scheme extends SupportNodesStrategy{
     boolean isOuter = false;
     Vertex vertexAux1 = new Vertex();
     //Checking if this the vertex of the left boundary
-    if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1) {
+    if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
+       domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1) {
       vertexAux1 = edge.getRightHalfEdge().getVertex();
       isOuter = true;
     //Checking if this the vertex of the right boundary
-    }else if(domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1) {
+    }else if(domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1||
+      domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1) {
       vertexAux1 = edge.getLeftHalfEdge().getVertex();
       isOuter = true;
     }
