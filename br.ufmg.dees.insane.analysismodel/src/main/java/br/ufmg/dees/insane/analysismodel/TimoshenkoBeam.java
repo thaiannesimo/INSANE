@@ -107,10 +107,10 @@ public class TimoshenkoBeam extends Beam {
   }
   
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-    IMatrix aux = new IMatrix(1,dl.getNumCol());
+    IMatrix aux = new IMatrix(1,2);
     aux.mul(dl, cN);
     double detJac= 0.0;
-   for(int i = 0; i < dl.getNumCol();i++) {
+   for(int i = 0; i < aux.getNumCol();i++) {
       detJac = detJac + Math.pow(aux.getElement(0, i), 2.0);
     }
    detJac = Math.sqrt(detJac);
