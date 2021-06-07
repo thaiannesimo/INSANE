@@ -9189,12 +9189,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    // Creating element "PropagationCriterion"
       OMElement elmPropagationCriterion = fac.createOMElement("PropagationCriterion", omNs);
       elmPropagationCriterion.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).getPropagationCriterion())));
+      
+      // Creating element "PropagationCriterion"
+      OMElement elmElementsErosion = fac.createOMElement("ElementsErosion", omNs);
+      elmElementsErosion.addChild(fac.createOMText(String.valueOf(((ContinuousDiscontinuousApproach) model).isElementsErosion())));
+
 
       // Creating element "ContinuousDiscontinuousParameters"
       OMElement elmContinuousDiscontinuousParameters = fac.createOMElement("ContinuousDiscontinuousParameters", omNs);
       elmContinuousDiscontinuousParameters.addChild(elmCrackCriterion);
       elmContinuousDiscontinuousParameters.addChild(elmCrackLimit);
       elmContinuousDiscontinuousParameters.addChild(elmPropagationCriterion);
+      elmContinuousDiscontinuousParameters.addChild(elmElementsErosion);
       
       elmModel.addChild(elmContinuousDiscontinuousParameters);
 

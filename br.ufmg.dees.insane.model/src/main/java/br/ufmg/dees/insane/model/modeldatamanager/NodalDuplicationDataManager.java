@@ -302,6 +302,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	  ListIterator<Node> removingNodeList = this.getRemovingNodeList().listIterator();
 	  while (removingNodeList.hasNext()) {
 	    Node currrentRemovingNode = removingNodeList.next();
+	    System.out.println("Removed node:" +  currrentRemovingNode.getLabel());
 	    this.getModel().getNodesList().remove(currrentRemovingNode);
 	  }
 	  this.setExtraNodeList(new ArrayList<Node>());
@@ -316,6 +317,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	  ListIterator<Element> removingElementList = this.getRemovingElementList().listIterator();
 	  while (removingElementList.hasNext()) {
 	    Element removingElement = removingElementList.next();
+	    System.out.println("Removed element:" +  removingElement.getLabel());
 	    this.getModel().getElementsList().remove(removingElement);
 	  }
 	  this.setRemovingElementList(new ArrayList<Element>());
