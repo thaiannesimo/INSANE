@@ -78,7 +78,9 @@ public class L4_2Scheme extends SupportNodesStrategy  {
       */
      boolean isOuter = false;
      if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
-       domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1){
+       domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 ||
+       domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
+       domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
        isOuter = true;
        }    
      //edge.isOuterEdge() did not work!
