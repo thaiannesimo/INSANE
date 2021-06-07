@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagran
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoBeamSPIM;
+import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoPlaneFrameSPIM;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -1408,6 +1409,9 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(TimoshenkoBeamSPIM.class.getSimpleName())) {
       return new TimoshenkoBeamSPIM();
+    }
+    if (s.equals(TimoshenkoPlaneFrameSPIM.class.getSimpleName())) {
+      return new TimoshenkoPlaneFrameSPIM();
     }
     if (s.equals(TimoshenkoSpaceFrame.class.getSimpleName())) {
       return new TimoshenkoSpaceFrame();
