@@ -48,6 +48,10 @@ public class WuKsiCrackFunction extends GeometricCrackFunction {
 
   @Override
   public double getC0() {
+    return getC0(this.ksi);
+  }
+  
+  public static double getC0(double ksi) {
     if (ksi < 1) {
       return 1.0 / Math.pow((1.0 - ksi), 1.5) 
           * (0.5 * Math.pow(ksi, 2.0) * Math.log(ksi / (2.0 * Math.sqrt(1.0 - ksi) + 2.0 - ksi)) 

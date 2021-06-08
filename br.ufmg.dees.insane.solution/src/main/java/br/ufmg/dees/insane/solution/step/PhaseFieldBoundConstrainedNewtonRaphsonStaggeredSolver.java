@@ -35,15 +35,18 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver() {
     super();
     PhaseFieldStaggeredConstitutiveModel.historicSolver = false;
+  }  
+  
+  @Override
+  public void execute() throws Exception {
+    //Store the GlobalIteration value of Xfi, in order to define the lower bound
+    stageXFi = ((PhaseFieldAssembler) assembler).getXufi();
+    super.execute();
   }
 
 
   @Override
   protected void convergePhaseField() throws Exception {
-    
-    //Store the GlobalIteration value of Xfi, in order to define the lower bound
-    stageXFi = ((PhaseFieldAssembler) assembler).getXufi();
-        
     for (int i = 0; i < numMaxIterations; i++) {
       
       //Reset the Active and Inactive index

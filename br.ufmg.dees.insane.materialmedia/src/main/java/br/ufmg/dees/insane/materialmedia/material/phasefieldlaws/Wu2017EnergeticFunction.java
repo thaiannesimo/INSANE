@@ -12,9 +12,18 @@ public class Wu2017EnergeticFunction extends EnergeticDegradationFunction {
 
   
   public Wu2017EnergeticFunction() {
-    this.a1 = 80.0 / Math.PI;
-    this.a2 = -0.5;
-    this.a3 = 0.0;
+    
+    double E = 2.585E4;
+    double gf = 0.09;
+    double ft = 2.7;
+    double ksi = 2.0;
+    double l0 = 10;
+    double c0 = WuKsiCrackFunction.getC0(ksi);
+    double lch = E*gf/Math.pow(ft, 2);
+    
+    this.a1 = 2 * ksi * lch / (c0 * l0);
+    this.a2 = 1.3868;
+    this.a3 = 0.6567;
     this.p = 2.0;
   }
 

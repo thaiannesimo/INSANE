@@ -9,13 +9,13 @@ package br.ufmg.dees.insane.solution.step;
 public class BacktrackingArmijoLineSearch {
   
   //Step scale
-  private double lambda = 0.5;
+  private double lambda = 1;
   //Reduction parameter
   private double alpha = 1E-4;
   //Minimum step
   private double gama = 1E-12;
   //Step legth
-  private double lambda0 = lambda;
+  private double lambda0 = 0.5;
   
   private boolean convergence;
   

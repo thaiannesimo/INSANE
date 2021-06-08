@@ -1,11 +1,11 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
 import java.util.HashMap;
 
 public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
@@ -22,13 +22,12 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
     double mi = (Double) mat.getShearModulus();
     
     //Calculating y according to wu2013
-    Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(compDefMatrix);
-    Tensor stressTensor = this.makeStressTensor(strainTensor, lambda, mi);
-    Tensor devStressTensor = this.makeDeviatoricStressTensor(stressTensor);
-    double j2 = this.getSecondDeviatoricInvariant(devStressTensor);
+    IMatrix stressMatrix = this.makeStressMatrix(compDefMatrix, lambda, mi);
+    IEigenvalueDecomposition decomp = new IEigenvalueDecomposition(stressMatrix);
+    double[] principalStresses = decomp.getRealEigenvalues();
+    double j2 = this.getSecondDeviatoricInvariant(principalStresses);
     double betaC = 9.0;
-    double sigma1 = this.rampFunction(this.computeSigma1(stressTensor));
+    double sigma1 = this.rampFunction(this.computeSigma1(principalStresses, am));
     double eqStress = 1.0 / (betaC + 1.0) * (betaC * sigma1 + Math.sqrt(3.0 * j2));
     
     //Computing historical variable
@@ -49,58 +48,38 @@ public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
     return s;
   }
 
+  private IMatrix makeStressMatrix(IMatrix strainMatrix, double lambda, double mi) {
+    IMatrix stressMatrix = new IMatrix(3,3);
+    double trace = strainMatrix.getElement(0, 0) + strainMatrix.getElement(1, 1) + strainMatrix.getElement(2, 2);
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        double stress = 2 * mi * strainMatrix.getElement(i, j);
+        if (i == j) {
+          stress += lambda * trace;
+        }
+        stressMatrix.setElement(i, j, stress);
+      }
+    }
+    return stressMatrix;
+  }
+
   private double rampFunction(double computeSigma1) {
     return Math.max(computeSigma1, 0);
   }
 
-  private double computeSigma1(Tensor stressTensor) {
-    double c = (stressTensor.getElement(0, 0) + stressTensor.getElement(1, 1)) / 2;
-    double r = Math.sqrt(Math.pow(stressTensor.getElement(0, 0) - c, 2) + Math.pow(stressTensor.getElement(0, 1), 2));
-    return c + r;
-  }
-
-  private double getSecondDeviatoricInvariant(Tensor s) {
-    double j2 = 0;
-    for (int i = 0; i < 3; i++) {
-      for(int j = 0; j < 3; j++) {
-        j2 += s.getElement(i, j) * s.getElement(j, i);
-      }
+  private double computeSigma1(double[] ps, AnalysisModel am) {
+    if (am instanceof Plane) {
+      return Math.max(ps[0], ps[1]);
+    } else {
+      return Math.max(ps[0], Math.max(ps[1], ps[2]));
     }
-    return 0.5 * j2;
-  }
-
-  private Tensor makeDeviatoricStressTensor(Tensor stressTensor) {
-    Tensor devStressTensor = new Tensor(2);
-    double volumetricPart = stressTensor.trace() / 3.0;
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) { 
-        if (i == j) {
-          devStressTensor.setElement(i, j, stressTensor.getElement(i, j) - volumetricPart);
-        } else {
-          devStressTensor.setElement(i, j, stressTensor.getElement(i, j));
-        }
-      }
-    }
-    return devStressTensor;
-  }
-      
-
-  private Tensor makeStressTensor(Tensor strainTensor, double lambda, double mi) {
-    Tensor stressTensor = new Tensor(2);
-    double trace = strainTensor.trace();
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) {
-        double stress = 2 * mi * strainTensor.getElement(i, j);
-        if (i == j) {
-          stress += lambda * trace;
-        }
-        stressTensor.setElement(i, j, stress);
-      }
-    }
-    return stressTensor;
     
   }
-  
+
+  private double getSecondDeviatoricInvariant(double[] ps) {
+    return 1.0 / 6.0 * (Math.pow(ps[0] - ps[1], 2) + Math.pow(ps[0] - ps[2], 2) + Math.pow(ps[1] - ps[2], 2));
+  }
+
   
 
 }
