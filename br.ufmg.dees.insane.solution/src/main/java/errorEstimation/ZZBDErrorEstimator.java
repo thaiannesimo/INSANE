@@ -492,6 +492,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double energyNormError = Math.sqrt(energyError);
 
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
+    
+    element.setEstimatedErrorZZBD(energyNormError);
 
     // Used in the post processor:
 
@@ -953,6 +955,34 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getElementAproxSolutionEnergyNorm((GFemElement) element);
+      ((GFemElement) element).setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, e);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalEnergyNorm += e2;
+
+    }
+
+    // Error norm:
+    double globalErrorNorm = Math.sqrt(globalEnergyNorm);
+
+    return globalErrorNorm;
+  }
+  
+  /**
+   * Returns the energy norm of the approximated solution.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getAproxSolutionEnergyNorm(ArrayList<Element> elemList) throws Exception {
+
+    double globalEnergyNorm = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : elemList) {
 
       double e = this.getElementAproxSolutionEnergyNorm((GFemElement) element);
       ((GFemElement) element).setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, e);
@@ -2988,5 +3018,30 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   //
   // return globalErrorNorm;
   // }
+  
+  public double getAreaError (ArrayList<Element> elemList) {
+    
+    double error =  0.0;
+    
+    for(Element e: elemList) {
+      double energyNormError= 0.0;
+      try {
+        energyNormError = this.getElementEstimatedEnergyNormError((GFemElement )e);
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+      
+      double b = e.getIncidence().get(0).getX() - e.getIncidence().get(2).getX();
+      double h = e.getIncidence().get(0).getY() - e.getIncidence().get(2).getY();
+      
+      double area =Math.abs(b*h) ;
+      
+      double areaError = energyNormError*energyNormError;
+      
+      error +=areaError;
+    }
+    
+    return error;
+  }
 
 } // end class

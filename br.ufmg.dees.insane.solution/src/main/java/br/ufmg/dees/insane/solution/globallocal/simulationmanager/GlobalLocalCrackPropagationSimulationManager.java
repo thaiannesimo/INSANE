@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -77,9 +79,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   private ArrayList<Double> estAbsBoundaryErrors = new ArrayList<Double>();
   private ArrayList<Double> exactAbsBoundaryErrors = new ArrayList<Double>();
 
+  private ArrayList<Double> estSpecificBoundaryErrors = new ArrayList<Double>();
+
   private ArrayList<Double> exactRelativeCrackRegionErrors = new ArrayList<Double>();
   private ArrayList<Double> exactAbsoluteCrackRegionErrors = new ArrayList<Double>();
   private ArrayList<Double> aproxStrainEnergyLocalProblem = new ArrayList<Double>();
+  private ArrayList<Double> aproxSolutionNormFixedRegion = new ArrayList<Double>();
 
   private ArrayList<Double> relativeBoundaryErrors = new ArrayList<Double>();
 
@@ -105,358 +110,754 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void executeTestsBC_BufferZone() {
 
-    // 1) SOLVING THE INITIAL GLOBAL PROBLEM
-    this.solveGlobalProblem();
+    if (!this.isGlobalProblemOutputFiles()) {
 
-    if (this.isWriteOutputFile()) {
-      // sendMessage();
-    }
+      // ################ GLOBAL ERROR PERCENTAGE:
 
-    // LOOP OVER THE 5 STEPS:
-    for (int i = 0; i < 5; i++) {
+      // 1) SOLVING THE INITIAL GLOBAL PROBLEM
+      this.solveGlobalProblem();
 
-      if (i == 0) {
-        this.setLocalDomainStrategy("EnrichmentZone");
-        System.out.println("\n ########## STEP 1: Enrichment Zone ########## ");
-
-        // 2) SOLVING THELOCAL PROBLEM
-
-        localSetuper.buildLocalProblem();
-        this.setUpLocalProblem();
-
-        ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-        this.solveLocalProblem();
-
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nKI = " + sifs.get(0));
-        this.allkI.add(sifs.get(0));
-        System.out.println("KII = " + sifs.get(1));
-        this.allkII.add(sifs.get(1));
-
-        if (this.isWriteOutputFile()) {
-          sendMessage();
-        }
-
-        // Calculating the error in the fixed region:
-        this.calculateErrorFixedRegion();
-
-        this.calculateBoundaryError();
-
-        // Printing informations:
-
-        double kI = this.allkI.get(0);
-        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
-
-        double kII = this.allkII.get(0);
-        double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-
-        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
-
-        if (this.isLins2019()) {
-
-          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-
-          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
-
-        }
-
-        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
-
-        System.out.println("\n STEP " + (i + 1));
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
-
-      } else if (i == 1) {
-        this.setLocalDomainStrategy("EnrichmentZone_1Layer");
-        System.out.println("\n ########## STEP 2: Enrichment Zone + 1 Layer ########## ");
-
-        // 2) SOLVING THELOCAL PROBLEM
-
-        localSetuper.buildLocalProblem();
-        this.setUpLocalProblem();
-
-        ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-        this.solveLocalProblem();
-
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nKI = " + sifs.get(0));
-        this.allkI.add(sifs.get(0));
-        System.out.println("KII = " + sifs.get(1));
-        this.allkII.add(sifs.get(1));
-
-        if (this.isWriteOutputFile()) {
-          sendMessage();
-        }
-
-        // Calculating the error in the fixed region:
-        this.calculateErrorFixedRegion();
-
-        this.calculateBoundaryError();
-
-        // Printing informations
-        double kI = this.allkI.get(0);
-        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
-
-        double kII = this.allkII.get(0);
-        double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-
-        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
-
-        if (this.isLins2019()) {
-
-          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-
-          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
-
-        }
-
-        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
-
-        System.out.println("\n STEP " + (i + 1));
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
-
-      } else if (i == 2) {
-        this.setLocalDomainStrategy("EnrichmentZone_2Layers");
-        System.out.println("\n ########## STEP 3: Enrichment Zone + 2 Layers ########## ");
-
-        // 2) SOLVING THELOCAL PROBLEM
-
-        localSetuper.buildLocalProblem();
-        this.setUpLocalProblem();
-
-        ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-        this.solveLocalProblem();
-
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nKI = " + sifs.get(0));
-        this.allkI.add(sifs.get(0));
-        System.out.println("KII = " + sifs.get(1));
-        this.allkII.add(sifs.get(1));
-
-        if (this.isWriteOutputFile()) {
-          sendMessage();
-        }
-
-        // Calculating the error in the fixed region:
-        this.calculateErrorFixedRegion();
-
-        this.calculateBoundaryError();
-
-        // Printing informations
-        double kI = this.allkI.get(0);
-        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
-
-        double kII = this.allkII.get(0);
-        double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-
-        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
-
-        if (this.isLins2019()) {
-
-          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-
-          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
-
-        }
-
-        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
-
-        System.out.println("\n STEP " + (i + 1));
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
-
-      } else if (i == 3) {
-        this.setLocalDomainStrategy("EnrichmentZone_3Layers");
-        System.out.println("\n ########## STEP 4: Enrichment Zone + 3 Layers ########## ");
-
-        // 2) SOLVING THELOCAL PROBLEM
-
-        localSetuper.buildLocalProblem();
-        this.setUpLocalProblem();
-
-        ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-        this.solveLocalProblem();
-
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nKI = " + sifs.get(0));
-        this.allkI.add(sifs.get(0));
-        System.out.println("KII = " + sifs.get(1));
-        this.allkII.add(sifs.get(1));
-
-        if (this.isWriteOutputFile()) {
-          sendMessage();
-        }
-
-        // Calculating the error in the fixed region:
-        this.calculateErrorFixedRegion();
-
-        this.calculateBoundaryError();
-
-        // Printing informations
-        double kI = this.allkI.get(0);
-        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
-
-        double kII = this.allkII.get(0);
-        double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-
-        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
-
-        if (this.isLins2019()) {
-
-          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-
-          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
-
-        }
-
-        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
-
-        System.out.println("\n STEP " + (i + 1));
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
-
-      } else if (i == 4) {
-        this.setLocalDomainStrategy("EnrichmentZone_4Layers");
-        System.out.println("\n ########## STEP 5: Enrichment Zone + 4 Layers ########## ");
-
-        // 2) SOLVING THELOCAL PROBLEM
-
-        localSetuper.buildLocalProblem();
-        this.setUpLocalProblem();
-
-        ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-        this.solveLocalProblem();
-
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nKI = " + sifs.get(0));
-        this.allkI.add(sifs.get(0));
-        System.out.println("KII = " + sifs.get(1));
-        this.allkII.add(sifs.get(1));
-
-        if (this.isWriteOutputFile()) {
-          sendMessage();
-        }
-
-        // Calculating the error in the fixed region:
-        this.calculateErrorFixedRegion();
-
-        this.calculateBoundaryError();
-
-        // Printing informations
-        double kI = this.allkI.get(0);
-        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
-
-        double kII = this.allkII.get(0);
-        double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-
-        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
-
-        if (this.isLins2019()) {
-
-          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-
-          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
-
-          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
-
-        }
-
-        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
-
-        System.out.println("\n STEP " + (i + 1));
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
+      if (this.isWriteOutputFile()) {
+        sendMessage();
       }
 
-    }
+      if (this.isGlobalErrorPercentage()) {
 
-    // Printing the informations from the 4 steps:
+        // LOOP OVER THE 5 STEPS:
+        for (int i = 0; i < 5; i++) {
 
-    // KI
-    // Erro KI
-    // KII
-    // Erro KII
-    // Eror global exato
-    // Erro abs zona fixa
-    // Erro rel. zona fixa
-    // Erro abs elementos trinca
-    // Erro rel. elementos trinca
-    // Energia deform.
+          // ******** 70%
+          if (i == 0) {
+            this.setErrorParam(0.7);
 
-    System.out.println("\n----------------------------------- FINAL RESULTS -----------------------------------");
+            System.out.println("\n ########## 70% ########## \n");
 
-    for (int k = 0; k < 5; k++) {
+            localSetuper.buildLocalProblem();
 
-      double kI = this.allkI.get(k);
-      double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+            this.setUpLocalProblem();
 
-      double kII = 0.0;
-      double kIIerror = 0.0;
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
-      if (this.getMode() == 3) {
+            this.solveLocalProblem();
 
-        kII = this.allkII.get(k);
-        kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
-      }
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
 
-      double exactRelativeErrorLocalProblem = 0.0,  absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0;
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
 
-      if (this.isLins2019()) {
+            if (this.isLins2019()) {
 
-        exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(k);
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
 
-        absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(k);
+            // Printing informations:
 
-        relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(k);
+            double kI = this.allkI.get(0);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
 
-      }
+            double kII = this.allkII.get(0);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
 
-      double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(k);
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
 
-      System.out.println("\n STEP " + (k + 1));
+            if (this.isLins2019()) {
 
-      if (this.getMode() == 3) {
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
 
-        System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " "
-            + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
-      }
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
 
-      else if (this.getMode() == 1) {
-        System.out.println(kI + " " + kIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorCrackRegion + " "
-            + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem);
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+            // this.solveEnrichedGlobalProblem();
+          }
+
+          // ******** 80%
+          else if (i == 1) {
+
+            this.setErrorParam(0.8);
+
+            System.out.println("\n ########## 80% ########## \n");
+
+            localSetuper.buildLocalProblem();
+
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            if (this.isLins2019()) {
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
+
+            // Printing informations:
+
+            double kI = this.allkI.get(1);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(1);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+            // this.solveEnrichedGlobalProblem();
+
+          }
+
+          // ******** 90%
+          else if (i == 2) {
+            this.setErrorParam(0.9);
+
+            System.out.println("\n ########## 90% ########## \n");
+
+            localSetuper.buildLocalProblem();
+
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            if (this.isLins2019()) {
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
+
+            // Printing informations:
+
+            double kI = this.allkI.get(2);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(2);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+            // this.solveEnrichedGlobalProblem();
+
+          }
+
+          // ******** 95%
+          else if (i == 3) {
+            this.setErrorParam(0.95);
+
+            System.out.println("\n ########## 95% ########## \n");
+
+            localSetuper.buildLocalProblem();
+
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            if (this.isLins2019()) {
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
+
+            // Printing informations:
+
+            double kI = this.allkI.get(3);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(3);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+            // this.solveEnrichedGlobalProblem();
+          }
+
+          // ******** 98%
+          else if (i == 4) {
+
+            this.setErrorParam(0.98);
+
+            System.out.println("\n ########## 98% ########## \n");
+
+            localSetuper.buildLocalProblem();
+
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            if (this.isLins2019()) {
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
+
+            // Printing informations:
+
+            double kI = this.allkI.get(4);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(4);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+            // this.solveEnrichedGlobalProblem();
+          }
+
+        }
 
       }
 
- 
+      // ################ A1 or A2 STRATEGIES:
 
-    }
-    
-    // BOUNDARY ERRORS
+      else {
 
-    System.out.println("\n BOUNDARY ERRORS IN THE GLOBAL PROBLEM:");
+        for (int i = 0; i < 5; i++) {
 
-    System.out.println("\n Relative Estimated errors:");
-    for (int a = 0; a < 5; a++) {
-      System.out.println(this.estRelativeBoundaryErrors.get(a));
-    }
+          if (i == 0) {
+            this.setLocalDomainStrategy("EnrichmentZone");
+            System.out.println("\n ########## STEP 1: Enrichment Zone ########## ");
 
-    System.out.println("\n Absolute Estimated errors:");
-    for (int a = 0; a < 5; a++) {
-      System.out.println(this.estAbsBoundaryErrors.get(a));
+            // 2) SOLVING THELOCAL PROBLEM
+
+            localSetuper.buildLocalProblem();
+
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            if (this.isLins2019()) {
+              // Calculating the error in the fixed region:
+              this.calculateFixedRegionError();
+            }
+
+            this.calculateBoundaryError();
+
+            // Printing informations:
+
+            double kI = this.allkI.get(0);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(0);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+          } else if (i == 1) {
+            this.setLocalDomainStrategy("EnrichmentZone_1Layer");
+            System.out.println("\n ########## STEP 2: Enrichment Zone + 1 Layer ########## ");
+
+            // 2) SOLVING THELOCAL PROBLEM
+
+            localSetuper.buildLocalProblem();
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            // Calculating the error in the fixed region:
+            this.calculateFixedRegionError();
+
+            this.calculateBoundaryError();
+
+            // Printing informations
+            double kI = this.allkI.get(1);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(1);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+          } else if (i == 2) {
+            this.setLocalDomainStrategy("EnrichmentZone_2Layers");
+            System.out.println("\n ########## STEP 3: Enrichment Zone + 2 Layers ########## ");
+
+            // 2) SOLVING THELOCAL PROBLEM
+
+            localSetuper.buildLocalProblem();
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            // Calculating the error in the fixed region:
+            this.calculateFixedRegionError();
+
+            this.calculateBoundaryError();
+
+            // Printing informations
+            double kI = this.allkI.get(2);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(2);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+          } else if (i == 3) {
+            this.setLocalDomainStrategy("EnrichmentZone_3Layers");
+            System.out.println("\n ########## STEP 4: Enrichment Zone + 3 Layers ########## ");
+
+            // 2) SOLVING THELOCAL PROBLEM
+
+            localSetuper.buildLocalProblem();
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            // Calculating the error in the fixed region:
+            this.calculateFixedRegionError();
+
+            this.calculateBoundaryError();
+
+            // Printing informations
+            double kI = this.allkI.get(3);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(3);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+
+          } else if (i == 4) {
+            this.setLocalDomainStrategy("EnrichmentZone_4Layers");
+            System.out.println("\n ########## STEP 5: Enrichment Zone + 4 Layers ########## ");
+
+            // 2) SOLVING THELOCAL PROBLEM
+
+            localSetuper.buildLocalProblem();
+            this.setUpLocalProblem();
+
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+            this.solveLocalProblem();
+
+            ArrayList<Double> sifs = this.getStressIntensityFactors();
+            System.out.println("\nKI = " + sifs.get(0));
+            this.allkI.add(sifs.get(0));
+            System.out.println("KII = " + sifs.get(1));
+            this.allkII.add(sifs.get(1));
+
+            if (this.isWriteOutputFile()) {
+              sendMessage();
+            }
+
+            // Calculating the error in the fixed region:
+            this.calculateFixedRegionError();
+
+            this.calculateBoundaryError();
+
+            // Printing informations
+            double kI = this.allkI.get(4);
+            double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+            double kII = this.allkII.get(4);
+            double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+            double exactRelativeErrorLocalProblem = 0.0, absoluteErrorFixedRegion = 0.0, relativeErrorFixedRegion = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0,
+                aproxSolutionNorm = 0.0;
+
+            if (this.isLins2019()) {
+
+              exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
+
+              absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(i);
+
+              relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(i);
+
+              aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(i);
+
+            }
+
+            double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(i);
+
+            System.out.println("\n STEP " + (i + 1));
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorFixedRegion + " " + relativeErrorFixedRegion + " "
+                + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+          }
+
+        }
+      }
+
+      // Printing the informations from the 4 steps:
+
+      // KI
+      // Erro KI
+      // KII
+      // Erro KII
+      // Eror global exato
+      // Erro abs elementos trinca
+      // Erro rel. elementos trinca
+      // Energia deform.
+      // Norma da solução aprox. nos elementos da trinca
+
+      System.out.println("\n----------------------------------- FINAL RESULTS -----------------------------------");
+
+      for (int k = 0; k < 5; k++) {
+
+        double kI = this.allkI.get(k);
+        double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+        double kII = 0.0;
+        double kIIerror = 0.0;
+
+        if (this.getMode() == 3) {
+
+          kII = this.allkII.get(k);
+          kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+        }
+
+        double exactRelativeErrorLocalProblem = 0.0, absoluteErrorCrackRegion = 0.0, relativeErrorCrackRegion = 0.0, aproxSolutionNorm = 0.0;
+
+        if (this.isLins2019()) {
+
+          exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(k);
+
+          absoluteErrorCrackRegion = this.exactAbsoluteCrackRegionErrors.get(k);
+
+          relativeErrorCrackRegion = this.exactRelativeCrackRegionErrors.get(k);
+
+          aproxSolutionNorm = this.aproxSolutionNormFixedRegion.get(k);
+        }
+
+        double aproxStrainEnergyLocalProblem = this.aproxStrainEnergyLocalProblem.get(k);
+
+        System.out.println("\n STEP " + (k + 1));
+
+        if (this.getMode() == 3) {
+
+          System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " "
+              + aproxStrainEnergyLocalProblem + " " + aproxSolutionNorm);
+        }
+
+        else if (this.getMode() == 1) {
+          System.out.println(kI + " " + kIerror + " " + exactRelativeErrorLocalProblem + " " + absoluteErrorCrackRegion + " " + relativeErrorCrackRegion + " " + aproxStrainEnergyLocalProblem + " "
+              + aproxSolutionNorm);
+
+        }
+
+      }
+
+      if (!this.isGlobalErrorPercentage()) {
+        // BOUNDARY ERRORS
+
+        System.out.println("\n BOUNDARY ERRORS IN THE GLOBAL PROBLEM:");
+
+        System.out.println("\n Relative Estimated errors:");
+        for (int a = 0; a < 5; a++) {
+          System.out.println(this.estRelativeBoundaryErrors.get(a));
+        }
+
+        System.out.println("\n Absolute Estimated errors:");
+        for (int a = 0; a < 5; a++) {
+          System.out.println(this.estAbsBoundaryErrors.get(a));
+        }
+
+        System.out.println("\n Specific Estimated errors:");
+        for (int a = 0; a < 5; a++) {
+          System.out.println(this.estSpecificBoundaryErrors.get(a));
+        }
+      }
+    } else {
+
+      for (int i = 0; i < 5; i++) {
+
+        if (i == 0) {
+
+          this.solveGlobalProblem();
+
+          this.setErrorParam(0.7);
+          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
+
+          sendMessage();
+
+        } else if (i == 1) {
+          this.solveGlobalProblem();
+
+          this.setErrorParam(0.8);
+          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
+
+          sendMessage();
+        } else if (i == 2) {
+
+          this.solveGlobalProblem();
+
+          this.setErrorParam(0.9);
+          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
+
+          sendMessage();
+        } else if (i == 3) {
+
+          this.solveGlobalProblem();
+
+          this.setErrorParam(0.95);
+          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
+
+          sendMessage();
+        } else if (i == 4) {
+
+          this.solveGlobalProblem();
+
+          this.setErrorParam(0.98);
+          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
+
+          sendMessage();
+        }
+
+      }
     }
   }
 
@@ -466,9 +867,56 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * 
    * @author Gabriela Fonseca
    */
-  public void calculateErrorFixedRegion() {
-    
-System.out.println("\n   Fixed region in the LOCAL problem:");
+  public void calculateFixedRegionError() {
+
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    Element elm = localModel.getElementsList().get(0);
+
+    ArrayList<Node> nodesList = new ArrayList<Node>();
+    ArrayList<Element> elemList = new ArrayList<Element>();
+
+    double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+    h = Math.abs(h);
+
+    double xDir = 0.575;
+    double xEsq = 0.425;
+
+    double ySup = 0.575;
+    double yInf = 0.425;
+
+    for (Node node : localModel.getNodesList()) {
+
+      double x = node.getX();
+      double y = node.getY();
+
+      // Atravessados pela trinca
+
+      // Raio de enriquecimento
+
+      if (x >= xEsq && x <= xDir) {
+        if (y >= yInf && y <= ySup) {
+
+          if (!nodesList.contains(node)) {
+            nodesList.add(node);
+
+            // Changing the integration order
+            ArrayList<Element> cloud = this.getGlobalLocalDataManager().getNodeCloud(node, localModel);
+
+            for (Element cloudElement : cloud) {
+
+              if (!elemList.contains(cloudElement)) {
+                elemList.add(cloudElement);
+
+              }
+
+            }
+          }
+
+        }
+      }
+    }
+
+    System.out.println("\n   Fixed region in the LOCAL problem:");
     // Defining the local elements of each global element:
     ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
 
@@ -489,15 +937,17 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
 
     // Finding the local elements belonging to the cracked zone: only in the 3
     // edges
-    ArrayList<Element> crackZoneGlobal = ((LocalSetuperGfem) this.localSetuper).getCrackedElementsWithoutRadius();
-    ArrayList<Element> crackZoneLocal = new ArrayList<Element>();
-
-    for (Element globalElement : crackZoneGlobal) {
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
-      for (Element localElement : localElements) {
-        crackZoneLocal.add(localElement);
-      }
-    }
+    // ArrayList<Element> crackZoneGlobal = ((LocalSetuperGfem)
+    // this.localSetuper).getCrackedElementsWithoutRadius();
+    // ArrayList<Element> crackZoneLocal = new ArrayList<Element>();
+    //
+    // for (Element globalElement : crackZoneGlobal) {
+    // ArrayList<Element> localElements = (ArrayList<Element>)
+    // globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
+    // for (Element localElement : localElements) {
+    // crackZoneLocal.add(localElement);
+    // }
+    // }
 
     // Calculating the exact error in the local elements:
 
@@ -505,29 +955,33 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
     zz_local.setModel((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0));
     zz_local.setAsymptoticProblem(true);
 
-    // double relativeExact_ZE = zz_local.getExactRelativeError(enrZoneLocal);
-    // System.out.println("\nRelative (exact) error in the enrichment domain = "
-    // + relativeExact_ZE);
-    // this.exactRelativeFixedRegionErrors.add(relativeExact_ZE);
+    // Relative error:
+    // double relativeExact_CrackZone =
+    // zz_local.getExactRelativeError(crackZoneLocal);
+    double relativeExact_CrackZone = zz_local.getExactRelativeError(elemList);
 
-    double relativeExact_CrackZone = zz_local.getExactRelativeError(crackZoneLocal);
-    System.out.println("Relative (exact) error in the cracked elements = " + relativeExact_CrackZone);
     this.exactRelativeCrackRegionErrors.add(relativeExact_CrackZone);
+    System.out.println("Relative (exact) error in the cracked elements = " + relativeExact_CrackZone);
 
-    // double errorZE = 0.0;
+    // Absolute error:
     double errorCrackZone = 0.0;
     try {
-      // errorZE = zz_local.getExactEnergyNormError(enrZoneLocal);
-      errorCrackZone = zz_local.getExactEnergyNormError(crackZoneLocal);
+      errorCrackZone = zz_local.getExactEnergyNormError(elemList);
     } catch (Exception e) {
       e.printStackTrace();
     }
-    // System.out.println("\nExact error in the enrichment domain = " +
-    // errorZE);
-    // this.exactAbsoluteFixedRegionErrors.add(errorZE);
-
-    System.out.println("Exact error in the cracked elements = " + errorCrackZone);
     this.exactAbsoluteCrackRegionErrors.add(errorCrackZone);
+    System.out.println("Exact error in the cracked elements = " + errorCrackZone);
+
+    // Energy norm of the aprox. solution:
+    double fixedRegionAproxSolutionEnergyNorm = 0.0;
+    try {
+      fixedRegionAproxSolutionEnergyNorm = zz_local.getAproxSolutionEnergyNorm(elemList);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    this.aproxSolutionNormFixedRegion.add(fixedRegionAproxSolutionEnergyNorm);
+    System.out.println("Aprox. solution energy norm in the cracked elements = " + fixedRegionAproxSolutionEnergyNorm);
 
   }
 
@@ -539,7 +993,7 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
 
     System.out.println("\n   Boundary errors in the GLOBAL problem:");
     // The global problem error estimator:
-    
+
     ZZBDErrorEstimator zz_global = new ZZBDErrorEstimator();
     zz_global.setModel((GFemModel) this.getGlobalLocalDataManager().getGlobalModel());
     zz_global.setAsymptoticProblem(true);
@@ -557,21 +1011,29 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
     System.out.println("\nAbsolute(estimated) error in the boundary = " + absEstBoundaryError);
     this.estAbsBoundaryErrors.add(absEstBoundaryError);
 
-    // 2.1 The exact relative error:
-    double exactRelativeBoundaryError = zz_global.getExactRelativeError(globalBoundary);
-    System.out.println("\nRelative (exact) error in the boundary = " + exactRelativeBoundaryError);
-    this.exactRelativeBoundaryErrors.add(exactRelativeBoundaryError);
+    ArrayList<Element> localDomain = this.getGlobalLocalDataManager().getLocalDomain();
+    double localDomainArea = this.getArea(localDomain);
+    double areaError = absEstBoundaryError / localDomainArea;
+    this.estSpecificBoundaryErrors.add(areaError);
+    System.out.println("Specific error = " + areaError);
 
-    // 2.2 The exact absolute error:
-    double absExactBoundaryError = 0.0;
-    try {
-      absExactBoundaryError = zz_global.getExactEnergyNormError(globalBoundary);
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
+    if (this.isLins2019()) {
+      // 2.1 The exact relative error:
+      double exactRelativeBoundaryError = zz_global.getExactRelativeError(globalBoundary);
+      System.out.println("\nRelative (exact) error in the boundary = " + exactRelativeBoundaryError);
+      this.exactRelativeBoundaryErrors.add(exactRelativeBoundaryError);
+
+      // 2.2 The exact absolute error:
+      double absExactBoundaryError = 0.0;
+      try {
+        absExactBoundaryError = zz_global.getExactEnergyNormError(globalBoundary);
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      System.out.println("\nAbsolute (exact) error in the boundary = " + absExactBoundaryError);
+      this.exactAbsBoundaryErrors.add(absExactBoundaryError);
     }
-    System.out.println("\nAbsolute (exact) error in the boundary = " + absExactBoundaryError);
-    this.exactAbsBoundaryErrors.add(absExactBoundaryError);
 
   }
 
@@ -698,7 +1160,7 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
     this.solveGlobalProblem();
 
     if (this.isWriteOutputFile()) {
-      sendMessage();
+      // sendMessage();
     }
 
     if (this.isAdaptiveCycles()) {
@@ -709,78 +1171,103 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
 
       // 2) SOLVING THELOCAL PROBLEM
 
-      localSetuper.buildLocalProblem();
-      this.setUpLocalProblem();
+      for (int i = 0; i < 4; i++) {
 
-      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+        if (i == 0) {
 
-      this.solveLocalProblem();
+          System.out.println("\n ------- 70% ---------- \n");
+          this.setErrorParam(0.7);
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
 
-      ArrayList<Double> sifs = this.getStressIntensityFactors();
-      System.out.println("\nKI = " + sifs.get(0));
-      this.allkI.add(sifs.get(0));
-      System.out.println("KII = " + sifs.get(1));
-      this.allkII.add(sifs.get(1));
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
-      if (this.isWriteOutputFile()) {
-        sendMessage();
+          this.solveLocalProblem();
+
+          ArrayList<Double> sifs = this.getStressIntensityFactors();
+          System.out.println("\nKI = " + sifs.get(0));
+          this.allkI.add(sifs.get(0));
+          System.out.println("KII = " + sifs.get(1));
+          this.allkII.add(sifs.get(1));
+
+          this.calculateFixedRegionError();
+
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+          }
+
+        } else if (i == 1) {
+
+          System.out.println("\n ------- 80% ---------- \n");
+          this.setErrorParam(0.8);
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          this.solveLocalProblem();
+
+          ArrayList<Double> sifs = this.getStressIntensityFactors();
+          System.out.println("\nKI = " + sifs.get(0));
+          this.allkI.add(sifs.get(0));
+          System.out.println("KII = " + sifs.get(1));
+          this.allkII.add(sifs.get(1));
+
+          this.calculateFixedRegionError();
+
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+          }
+        }
+
+        else if (i == 2) {
+
+          System.out.println("\n ------- 90% ---------- \n");
+          this.setErrorParam(0.9);
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          this.solveLocalProblem();
+
+          ArrayList<Double> sifs = this.getStressIntensityFactors();
+          System.out.println("\nKI = " + sifs.get(0));
+          this.allkI.add(sifs.get(0));
+          System.out.println("KII = " + sifs.get(1));
+          this.allkII.add(sifs.get(1));
+
+          this.calculateFixedRegionError();
+
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+          }
+        } else if (i == 3) {
+
+          System.out.println("\n ------- 95% ---------- \n");
+          this.setErrorParam(0.95);
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          this.solveLocalProblem();
+
+          ArrayList<Double> sifs = this.getStressIntensityFactors();
+          System.out.println("\nKI = " + sifs.get(0));
+          this.allkI.add(sifs.get(0));
+          System.out.println("KII = " + sifs.get(1));
+          this.allkII.add(sifs.get(1));
+
+          this.calculateFixedRegionError();
+
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+          }
+        }
       }
-
-      // 3) SOLVING THE ENRICHED GLOBAL PROBLEM
-      this.solveEnrichedGlobalProblem();
-
-      if (this.isWriteOutputFile()) {
-        sendMessage();
-      }
     }
 
-    System.out.println("\nKI:");
-    for (int i = 0; i < this.allkI.size(); i++) {
-      System.out.println(this.allkI.get(i));
-    }
-
-    System.out.println("\nKII:");
-    for (int i = 0; i < this.allkII.size(); i++) {
-      System.out.println(this.allkII.get(i));
-    }
-
-    System.out.println("\n Estimated Errors, enriched global problem:");
-    for (int i = 0; i < this.estErrors.size(); i++) {
-      System.out.println(this.estErrors.get(i));
-    }
-
-    System.out.println("\n Relative estimated Errors, enriched global problem:");
-    for (int i = 0; i < this.estRelativeErrorsEnrGlobalProblem.size(); i++) {
-      System.out.println(this.estRelativeErrorsEnrGlobalProblem.get(i));
-    }
-
-    if (this.isLins2019()) {
-
-      System.out.println("\n Exact Erros, enriched global problem:");
-      for (int i = 0; i < this.exactErrors.size(); i++) {
-        System.out.println(this.exactErrors.get(i));
-      }
-
-      System.out.println("\n Relative Exact Erros, enriched global problem:");
-      for (int i = 0; i < this.exactRelativeErrors.size(); i++) {
-        System.out.println(this.exactRelativeErrors.get(i));
-      }
-
-      System.out.println("\n Exact Erros - LOCAL PROBLEM:");
-      for (int i = 0; i < this.exactErrorsLocalProblem.size(); i++) {
-        System.out.println(this.exactErrorsLocalProblem.get(i));
-      }
-
-      System.out.println("\n Relative Exact Erros - LOCAL PROBLEM:");
-      for (int i = 0; i < this.exactRelativeErrorsLocalProblem.size(); i++) {
-        System.out.println(this.exactRelativeErrorsLocalProblem.get(i));
-      }
-    }
-
-    System.out.println("\n*** Relative BOUNDARY ERRORS - Enr. Global Problem:");
-    for (int i = 0; i < this.relativeBoundaryErrors.size(); i++) {
-      System.out.println(this.relativeBoundaryErrors.get(i));
-    }
   }
 
   /**
@@ -823,7 +1310,7 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
     }
 
     // Calculating the error in the fixed region:
-    this.calculateErrorFixedRegion();
+    this.calculateFixedRegionError();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -950,9 +1437,9 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
 
       globalSolution.execute();
 
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-
       this.calculateGlobalProblemError();
+
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -1564,6 +2051,9 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
       }
       this.zz_GlobalProblem.calculateError();
 
+      double estError = zz_GlobalProblem.getGlobalEstError();
+      this.globalLocalDataManager.setGlobalProblemEstError(estError);
+
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -1885,6 +2375,16 @@ System.out.println("\n   Fixed region in the LOCAL problem:");
 
   public void setZz_EnrichedGlobalProblem(ZZBDErrorEstimator zz_EnrichedGlobalProblem) {
     this.zz_EnrichedGlobalProblem = zz_EnrichedGlobalProblem;
+  }
+
+  public double getArea(ArrayList<Element> elemList) {
+
+    Element e = elemList.get(0);
+    double b = e.getIncidence().get(0).getNode().getX() - e.getIncidence().get(2).getNode().getX();
+    double h = e.getIncidence().get(0).getNode().getY() - e.getIncidence().get(2).getNode().getY();
+    double area = Math.abs(b * h * elemList.size());
+
+    return area;
   }
 
   // # END METHODS #

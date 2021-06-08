@@ -203,6 +203,8 @@ public class GFemElement extends ParametricElement {
    * The key informing the neighbors of this element.
    */
   public static final String NEIGHBORS = "NEIGHBORS";
+  
+  public Double estimatedErrorZZBD;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -2161,6 +2163,14 @@ public class GFemElement extends ParametricElement {
 
   public void setTransferExactStresses(boolean transferExactStresses) {
     this.transferExactStresses = transferExactStresses;
+  }
+
+  public Double getEstimatedErrorZZBD() {
+    return estimatedErrorZZBD;
+  }
+
+  public void setEstimatedErrorZZBD(double estimatedErrorZZBD) {
+    this.estimatedErrorZZBD = estimatedErrorZZBD;
   }
 
 }

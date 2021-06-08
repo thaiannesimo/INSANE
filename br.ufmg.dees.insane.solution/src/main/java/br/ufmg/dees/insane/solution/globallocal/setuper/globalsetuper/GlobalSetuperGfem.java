@@ -774,8 +774,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
 
-      for (EnrichmentType enrichmentType : enrichmentArray) {
-        newEnrichmentArray.add(enrichmentType);
+      if (!enrichmentArray.isEmpty()) {
+        for (EnrichmentType enrichmentType : enrichmentArray) {
+          newEnrichmentArray.add(enrichmentType);
+        }
       }
 
       if (simulationManager.isStableGlobalLocalEnrichment()) {

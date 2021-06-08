@@ -77,6 +77,8 @@ public class ElementNode extends Node implements java.io.Serializable {
   
   public static final String LOCAL_EFFECTIVITY = "LOCAL_EFFECTIVITY";
   
+  public static final String LOCAL_DOMAIN = "LOCAL_DOMAIN";
+  
 //  GMF END
 
   /**

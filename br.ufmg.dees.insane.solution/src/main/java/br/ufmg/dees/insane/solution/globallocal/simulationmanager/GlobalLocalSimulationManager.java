@@ -220,6 +220,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean smallGeometricalEnrichment = false;
   
+  protected double errorParam ;
+  
+  protected boolean globalErrorPercentage ;
+  
+  protected boolean globalProblemOutputFiles ;
+  
+  
+  
   
 
   
@@ -1069,6 +1077,30 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSmallGeometricalEnrichment(boolean smallGeometricalEnrichment) {
     this.smallGeometricalEnrichment = smallGeometricalEnrichment;
+  }
+
+  public double getErrorParam() {
+    return errorParam;
+  }
+
+  public void setErrorParam(double errorParam) {
+    this.errorParam = errorParam;
+  }
+
+  public boolean isGlobalErrorPercentage() {
+    return globalErrorPercentage;
+  }
+
+  public void setGlobalErrorPercentage(boolean testeJoao) {
+    this.globalErrorPercentage = testeJoao;
+  }
+
+  public boolean isGlobalProblemOutputFiles() {
+    return globalProblemOutputFiles;
+  }
+
+  public void setGlobalProblemOutputFiles(boolean globalProblemOutput) {
+    this.globalProblemOutputFiles = globalProblemOutput;
   }
 
 

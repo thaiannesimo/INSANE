@@ -81,6 +81,7 @@ public class FillHedsFromElementsData {
 //    GMF BEGIN
     StringPointValues errorVar = new StringPointValues();
     StringPointValues exactErrorVar = new StringPointValues();
+    StringPointValues localDomainVar = new StringPointValues();
 //    StringPointValues localEffectivityVar = new StringPointValues();
     
 //    GMF END
@@ -1342,6 +1343,16 @@ public class FillHedsFromElementsData {
                   }
                 } // End of <ExactErrorLabels>
                 
+                // Read <ExactErrorLabels>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("LocalDomainLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    localDomainVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <ExactErrorLabels>
+                
              // Read <LocalEffectivity>
 //                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("LocalEffectivityLabels"))) {
 //                  text = elmIntVal.getText().trim();
@@ -1576,6 +1587,38 @@ public class FillHedsFromElementsData {
                     int cont = stk.countTokens();
                     for (int i = 0; i < cont; i++) {
                       String key = exactErrorVar.getPointValue(i);
+                      double token = Double.parseDouble(stk.nextToken());
+
+                      if (v.getValues().containsKey(key)) {
+                        double value = (Double) v.getValue(key) + token;
+                        v.setValue(key, value);
+                      } else {
+                        double value = token;
+                        v.setValue(key, value);
+                      }
+
+                      if (solid.getValues().containsKey(key)) {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      } else {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      }
+
+                    }
+                  } // End of <ExactNodalErrorEnergyNorm>
+                  
+                  // Read <ExactNodalErrorEnergyNorm>
+                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalDomain"))) {
+                    text = elmNode.getText().trim();
+                    StringTokenizer stk = new StringTokenizer(text, " \t");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      String key = localDomainVar.getPointValue(i);
                       double token = Double.parseDouble(stk.nextToken());
 
                       if (v.getValues().containsKey(key)) {

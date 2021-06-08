@@ -1,10 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
-import br.ufmg.dees.insane.analysismodel.PlaneStrain;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -24,14 +19,13 @@ import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -162,11 +156,16 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // 2.1) A1 or A2
         if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
-          globalElementsForLocalModel = this.getGlobalElementsAdaptiveTests();
+          globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
 
           // 2.2) CYCLES:
         } else if (simulationManager.isAdaptiveCycles()) {
           globalElementsForLocalModel = this.getGlobalElementsAdaptiveCycles();
+        }
+
+        // 2.3 GLOBAL ERROR PERCENTAGE
+        else if (simulationManager.isGlobalErrorPercentage()) {
+          globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
         }
 
       }
@@ -203,6 +202,20 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
     simulationManager.getGlobalLocalDataManager().setLocalDomain(globalElementsForLocalModel);
+    // Used in the post processor:
+
+    for (Element globalElement : globalElementsForLocalModel) {
+
+      DoublePointValues aux = new DoublePointValues();
+
+      aux.addDoublePointValue(0, 10);
+
+      for (ElementNode n : globalElement.getIncidence()) {
+        n.setElementNodeValues(ElementNode.LOCAL_DOMAIN, aux);
+      }
+
+      ((GFemElement) globalElement).setElementValues(ElementNode.LOCAL_DOMAIN, aux);
+    }
 
   }
 
@@ -324,11 +337,104 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
+   * This method identifies the local domain returning a list of global
+   * elements. These elements are adaptively selected using the ZZ-BD error
+   * estimator. Works only for 2-D Linear Elastic Fracture Mechanics models.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getLocalDomain_GlobalErorPercentage() {
+
+    System.out.println("\nStarting the local domain calculation...");
+
+    double globalProblemEstError = this.simulationManager.getGlobalLocalDataManager().getGlobalProblemEstError();
+    System.out.println("\n Global estimated error in the global problem = " + globalProblemEstError);
+
+    // The percentage of the global error:
+    double errorParam = this.simulationManager.getErrorParam();
+
+    // The error tolerance:
+    double tol = errorParam * globalProblemEstError * globalProblemEstError;
+    System.out.println("Tolerance = " + tol);
+
+    int step = 0;
+    double currentError = 0.0;
+
+    // The global problem error estimator:
+    ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
+    zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    zz.setAsymptoticProblem(true);
+
+    // The global elements crossed by the crack:
+    ArrayList<Element> crackedElements = this.getCrackedElements();
+
+    // To be used in the enriched global problem:
+    ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+    for (Element e : crackedElements) {
+      for (ElementNode n : e.getIncidence()) {
+        Node node = n.getNode();
+        if (!enrichedNodes.contains(node)) {
+          enrichedNodes.add(node);
+        }
+
+      }
+    }
+    this.simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+    // The boundary of the cracked elements:
+    ArrayList<Element> initialBoundary = this.getBoundaryLayer(crackedElements);
+
+    // The initial local domain:
+    ArrayList<Element> localDomain = new ArrayList<Element>();
+    localDomain.addAll(crackedElements);
+    localDomain.addAll(initialBoundary);
+
+    // The error in the initial local domain:
+    double initialError = zz.getEstimatedError(localDomain);
+    initialError = initialError * initialError;
+    System.out.println(" STEP 1: ERROR = " + initialError);
+
+    // If the error is less than the tolerance:
+    if (initialError < tol) {
+
+      do {
+
+        step++;
+
+        // The additional boundary layer:
+        ArrayList<Element> boundaryLayer = this.getBoundaryLayer(localDomain);
+
+        // Sorting the element list by the error:
+        this.sortByError(boundaryLayer);
+
+        // Finding the highest error:
+        Element highestElement = null;
+
+        highestElement = boundaryLayer.get(boundaryLayer.size() - 1);
+
+        // Adding the element in the local domain:
+        localDomain.add(highestElement);
+
+        // Recalculating the error in the local domain:
+        currentError = zz.getEstimatedError(localDomain);
+
+        currentError = currentError * currentError;
+        System.out.println("STEP " + (step + 1) + ": ERROR = " + currentError);
+
+        // Cheking the tolerance:
+      } while (currentError < tol);
+
+    }
+
+    return localDomain;
+  }
+
+  /**
    * Returns a list with global elements for the adaptive local domain.
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> getGlobalElementsAdaptiveTests() {
+  public ArrayList<Element> getGlobalElementsAdaptiveTestsA1_A2() {
 
     ArrayList<Element> localDomain = new ArrayList<Element>();
 
@@ -352,6 +458,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
       localDomain.addAll(enrZone);
       localDomain.addAll(boundary);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       System.out.println("Elements in the boundary: " + boundary.size());
 
@@ -384,6 +492,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
       localDomain.addAll(aux1);
       localDomain.addAll(boundary2);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       System.out.println("Elements in the boundary: " + boundary2.size());
 
@@ -421,6 +531,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
       localDomain.addAll(aux2);
       localDomain.addAll(boundary3);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       System.out.println("Elements in the boundary: " + boundary3.size());
 
@@ -464,6 +576,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
       localDomain.addAll(aux3);
       localDomain.addAll(boundary4);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       System.out.println("Elements in the boundary: " + boundary4.size());
 
@@ -513,6 +627,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
       localDomain.addAll(aux4);
       localDomain.addAll(boundary5);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       System.out.println("Elements in the boundary: " + boundary5.size());
 
@@ -784,9 +900,8 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
-    // GMF Global Elements
-    // ArrayList<Element> globalElements =
-    // this.getGlobalElementsForLocalModel();
+//GMF Domínio local na interface gráfica
+//    
     this.getGlobalElementsForLocalModel();
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getLocalDomain();
 
@@ -1288,7 +1403,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
         simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis(), simulationManager.getLinsMinimal3Edges(),
         simulationManager.getLinsMinimal1Edge());
-    
+
     firstCrack.setSmallGeometricalEnrichment(simulationManager.isSmallGeometricalEnrichment());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
@@ -1914,7 +2029,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // LINS 2019:
 
-    ArrayList<Node> crackNodes = new  ArrayList<Node>();
+    ArrayList<Node> crackNodes = new ArrayList<Node>();
 
     GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
@@ -1962,7 +2077,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     for (Node node : crackNodes) {
 
       ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
-     
+
       for (Element auxElem : cloud) {
         int cont1 = 0;
 
@@ -1975,7 +2090,7 @@ public class LocalSetuperGfem extends LocalSetuper {
           double limInfY = 0.5 - h;
           double limSupY = 0.5 + h;
 
-          double checkXSup  = (0.5 + h) - x;
+          double checkXSup = (0.5 + h) - x;
 
           double checkYInf = y - limInfY;
           double checkYSup = limSupY - y;
@@ -2358,6 +2473,21 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
+  /**
+   * This method sorts a list of elements by the estimated error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  private void sortByError(ArrayList<Element> elemList) {
+    Collections.sort(elemList, new Comparator<Element>() {
+      @Override
+      public int compare(Element e1, Element e2) {
+
+        return ((GFemElement) e1).getEstimatedErrorZZBD().compareTo(((GFemElement) e2).getEstimatedErrorZZBD());
+      }
+
+    });
+  }
   // # END LOCAL SETUPER METHODS #
 
 }// end class

@@ -54,7 +54,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   private ArrayList<Element> boundaryElements = new ArrayList<Element>();
 
   /** A list of global elements corresponding to the enrichment zone in the global problem. */
-  private ArrayList<Element> enrichmentZoneElements= new ArrayList<Element>();;
+  private ArrayList<Element> enrichmentZoneElements= new ArrayList<Element>();
+  
+  private double globalProblemEstError;
 
   // # END ATTRIBUTES #
 
@@ -963,6 +965,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setEnrichmentZoneElements(ArrayList<Element> enrichmentZone) {
     this.enrichmentZoneElements = enrichmentZone;
+  }
+
+  public double getGlobalProblemEstError() {
+    return globalProblemEstError;
+  }
+
+  public void setGlobalProblemEstError(double globalProblemEstError) {
+    this.globalProblemEstError = globalProblemEstError;
   }
 
 } // end class
