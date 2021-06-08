@@ -475,8 +475,8 @@ public abstract class ConstitutiveModel {
       cm = new LinearElasticConstModel();
     }
     if (constModel.equals("CohesiveCrackConstitutiveModel")) {
-      cm = new CohesiveCrackConstitutiveModel();
-      ((CohesiveCrackConstitutiveModel) cm).setLabel("CohesiveCrackConstitutiveModel");
+      cm = new CohesiveCrackUnidimensionalConstitutiveModel();
+      ((CohesiveCrackUnidimensionalConstitutiveModel) cm).setLabel("CohesiveCrackConstitutiveModel");
     }
     if (constModel.equals("BrittleCrackConstModel_PrincipalStress")) {
       cm = new BrittleCrackConstModel();

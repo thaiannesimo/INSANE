@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -138,7 +138,7 @@ public class FemModelDiscreteCrack extends FemModel {
           
           nlabelCohesiveElm+=1;
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-          UnidimensionalCohesiveElement cohesiveElm = insertCohesiveElm(newElmnode,node, labelCohesiveElm);
+          insertCohesiveElm(newElmnode,node, labelCohesiveElm);
           
         }
 
@@ -379,7 +379,7 @@ public class FemModelDiscreteCrack extends FemModel {
     return newElmnode;
   }
   
-  public UnidimensionalCohesiveElement insertCohesiveElm (ElementNode elmNode, Node node, String labelCohesiveElm){
+  public void insertCohesiveElm (ElementNode elmNode, Node node, String labelCohesiveElm){
     //cohesiveElm = (UnidimensionalCohesiveElement) Element.createInstance("UnidimensionalCohesiveElement");
     UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
     
@@ -405,10 +405,16 @@ public class FemModelDiscreteCrack extends FemModel {
     cohesiveElm.setNode(elmNode, 0);
     //cohesiveElm.setNode(node, 1);
     
-    CohesiveCrackConstitutiveModel cm = new CohesiveCrackConstitutiveModel();
+    CohesiveCrackUnidimensionalConstitutiveModel cm = new CohesiveCrackUnidimensionalConstitutiveModel();
     //cohesiveElm.setConstitutiveModel(cm);
     
-    return null;
+    
+    
+    
+    cohesiveElm.init();
+    
+    this.getElementsList().add(cohesiveElm);
+    
     
   }
 
