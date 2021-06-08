@@ -2847,6 +2847,8 @@ public class NewLefmCrackGrowthByGfem {
 //        System.out.println(node.getLabel());
 //      }
 //    }
+    
+    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

@@ -44,18 +44,27 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /** The global model of a Global-Local analysis. */
   private Model globalModel;
 
+  /** The global model of a Global-Local analysis. */
+  private Model initialGlobalModel;
+
   /** A list of local models of a Global-Local analysis. */
   private ArrayList<Model> localModelsList;
 
   /** A list of global elements corresponding to the local domain. */
   private ArrayList<Element> localDomain;
 
-  /** A list of global elements corresponding to the boundary of the local domain. */
+  /**
+   * A list of global elements corresponding to the boundary of the local
+   * domain.
+   */
   private ArrayList<Element> boundaryElements = new ArrayList<Element>();
 
-  /** A list of global elements corresponding to the enrichment zone in the global problem. */
-  private ArrayList<Element> enrichmentZoneElements= new ArrayList<Element>();
-  
+  /**
+   * A list of global elements corresponding to the enrichment zone in the
+   * global problem.
+   */
+  private ArrayList<Element> enrichmentZoneElements = new ArrayList<Element>();
+
   private double globalProblemEstError;
 
   // # END ATTRIBUTES #
@@ -973,6 +982,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setGlobalProblemEstError(double globalProblemEstError) {
     this.globalProblemEstError = globalProblemEstError;
+  }
+
+  public Model getInitialGlobalModel() {
+    return initialGlobalModel;
+  }
+
+  public void setInitialGlobalModel(Model initialGlobalModel) {
+    this.initialGlobalModel = initialGlobalModel;
   }
 
 } // end class

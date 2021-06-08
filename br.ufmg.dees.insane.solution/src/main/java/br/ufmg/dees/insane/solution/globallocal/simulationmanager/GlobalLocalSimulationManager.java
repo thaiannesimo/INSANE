@@ -154,7 +154,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double crackIncrement;
   protected int crackPropagationSteps;
   protected String evaluationModel;
-  protected boolean isAdaptiveLocalModel = true;
+  protected boolean isAdaptiveLocalModel = false;
   protected boolean convergencekII;
   protected boolean subdivisionIntegration;
   /**
@@ -225,6 +225,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean globalErrorPercentage ;
   
   protected boolean globalProblemOutputFiles ;
+  
+  protected boolean solveEnrichedGlobalProblem ;
   
   
   
@@ -1101,6 +1103,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setGlobalProblemOutputFiles(boolean globalProblemOutput) {
     this.globalProblemOutputFiles = globalProblemOutput;
+  }
+
+  public boolean isSolveEnrichedGlobalProblem() {
+    return solveEnrichedGlobalProblem;
+  }
+
+  public void setSolveEnrichedGlobalProblem(boolean solveEnrichedGlobalProblem) {
+    this.solveEnrichedGlobalProblem = solveEnrichedGlobalProblem;
   }
 
 

@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -362,7 +363,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The global problem error estimator:
     ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
-    zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getInitialGlobalModel());
     zz.setAsymptoticProblem(true);
 
     // The global elements crossed by the crack:
@@ -426,7 +427,74 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     }
 
+    // Selecting the global nodes to be enriched:
+    this.selectGlobalEnrichedNodes(localDomain);
+
     return localDomain;
+  }
+
+  /**
+   * This method selects the global nodes to be enriched with the global-local
+   * functions.
+   * 
+   * @author Gabriela Fonseca
+   * @since June 8, 2021
+   */
+  public void selectGlobalEnrichedNodes(ArrayList<Element> localDomain) {
+
+    ArrayList<Node> previousList = this.simulationManager.getGlobalEnrichedNodes();
+
+    // HEDS of the local domain
+    HalfEdgeDataStructure localDomainHeds = this.simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(localDomain);
+
+    // Edges of the local domain
+    LinkedList<Edge> edgesList = localDomainHeds.getEdgesList();
+
+    LinkedList<Edge> boundaryEdgesList = new LinkedList<Edge>();
+
+    // Finding the boundary edges:
+    for (Edge edge : edgesList) {
+
+      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
+        HalfEdge hEdge = edge.getHalfEdgesList().get(j);
+        Loop loop = hEdge.getLoop();
+        if (loop == null) {
+          boundaryEdgesList.add(edge);
+          break;
+        }
+      }
+
+    }
+
+    // Finding the boundary nodes:
+    
+
+    for (Element globalElement : localDomain) {
+
+      for (ElementNode elmNode : globalElement.getIncidence()) {
+        boolean boundaryNode = false;
+        for (Edge boundaryEdge : boundaryEdgesList) {
+
+          Vertex v1 = boundaryEdge.getVStart();
+          Vertex v2 = boundaryEdge.getVEnd();
+
+          if (v1.getCoords().equals(elmNode.getNode().getPoint()) || v2.getCoords().equals(elmNode.getNode().getPoint())) {
+            boundaryNode = true;
+          }
+        }
+
+        if (!boundaryNode) {
+
+          if (!previousList.contains(elmNode.getNode())) {
+            previousList.add(elmNode.getNode());
+          }
+        }
+      }
+
+    }
+
+    this.simulationManager.setGlobalEnrichedNodes(previousList);
+    
   }
 
   /**
@@ -900,8 +968,8 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
-//GMF Domínio local na interface gráfica
-//    
+    // GMF Domínio local na interface gráfica
+    //
     this.getGlobalElementsForLocalModel();
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getLocalDomain();
 
