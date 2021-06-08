@@ -29,11 +29,16 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -54,6 +59,7 @@ public class FemModelDiscreteCrack extends FemModel {
 
     Iterator<Node> iterator = this.getNodesList().iterator();
     int nNewLabel = this.getNodesList().size();
+    int nlabelCohesiveElm = this.getNumberOfElements();
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
     ArrayList<Node> crackNodes = new ArrayList<Node>();
 
@@ -129,6 +135,11 @@ public class FemModelDiscreteCrack extends FemModel {
           newElmnode = nodalDuplication(aux, newlabel);
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
+          
+          nlabelCohesiveElm+=1;
+          String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
+          UnidimensionalCohesiveElement cohesiveElm = insertCohesiveElm(newElmnode,node, labelCohesiveElm);
+          
         }
 
         double cx = 0.0;
@@ -149,8 +160,8 @@ public class FemModelDiscreteCrack extends FemModel {
         double cx_rot= cx*principalD.getElement(1) - cy*principalD.getElement(0);
         double cy_rot= cx *principalD.getElement(0) + cy*principalD.getElement(1);
         
-        double coordX_node = node.getX()*principalD.getElement(1) - node.getY()*principalD.getElement(0);
-        double coordY_node = node.getX() *principalD.getElement(0) + node.getY()*principalD.getElement(1);
+        double coordX_node = node.getX()*principalD.getElement(1) + node.getY()*principalD.getElement(0);
+        double coordY_node = -node.getX() *principalD.getElement(0) + node.getY()*principalD.getElement(1);
         
         if (cx_rot>coordX_node) {
         //if (cx > node.getX()) {
@@ -366,6 +377,39 @@ public class FemModelDiscreteCrack extends FemModel {
     newElmnode.setGlobalDofIndexes((IntPointValues) elmNode.getGlobalDofIndexes().clone());
 
     return newElmnode;
+  }
+  
+  public UnidimensionalCohesiveElement insertCohesiveElm (ElementNode elmNode, Node node, String labelCohesiveElm){
+    //cohesiveElm = (UnidimensionalCohesiveElement) Element.createInstance("UnidimensionalCohesiveElement");
+    UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
+    
+    //inserindo shape
+    L2 shp = new L2();
+    cohesiveElm.setShape(shp);
+    
+    //inserindo ProblemDriver
+    cohesiveElm.setMyProblemDriver(this.getProblemDriver());
+    
+    //dúvida IntegrationPointType(0)
+    cohesiveElm.setIntegrationPointType(0);
+    
+    //label
+    cohesiveElm.setLabel(labelCohesiveElm);
+    
+    //incidência (elmNode ou node?)
+    ArrayList incidence = new ArrayList(2);
+    incidence.set(0, elmNode.getNode());
+    incidence.set(1, node);
+    cohesiveElm.setIncidence(incidence);
+    
+    cohesiveElm.setNode(elmNode, 0);
+    //cohesiveElm.setNode(node, 1);
+    
+    CohesiveCrackConstitutiveModel cm = new CohesiveCrackConstitutiveModel();
+    //cohesiveElm.setConstitutiveModel(cm);
+    
+    return null;
+    
   }
 
 }
