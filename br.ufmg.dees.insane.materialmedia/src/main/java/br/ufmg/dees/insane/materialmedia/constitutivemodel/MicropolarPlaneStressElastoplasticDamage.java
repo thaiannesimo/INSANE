@@ -166,16 +166,16 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		//Get the material constitutive elastic matrix
 		IMatrix elasticMatrix = am.getDualInternalVariablesOperator(mat.getPs());
 		//Get the trial damage, equal to the damage at the previous converged step
-		double damage = (double) cv.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
+		double damage = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
 		//Get the current plastic strain
-		IVector plasticStrain = (IVector) cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN);
+		IVector plasticStrain = (IVector) previous.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN);
 		//Get the current recoverable strain
 		IVector recoverableStrain = e.sub2(plasticStrain);
 		//Get the trial stress and effective stress: s = (1 - D)^2 E x e
 		IVector stress = elasticMatrix.mul(recoverableStrain).scale2(Math.pow(1.0 - damage, 2));
 		IVector effectiveStress = stress.scale2(1.0 / (1.0 - damage));
 		//Get the trial plastic hardening, equal to the value at the previous converged step
-		double plasticHardening = (double) cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_HARDENING);
+		double plasticHardening = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_HARDENING);
 		double hardeningModulus = ((MicropolarElastoplasticDamage) mat).getHardeningModulus();
 		//Get the trial thermodynamical force associated to the plastic hardening
 		double plasticThermodynamicalForce = -hardeningModulus * plasticHardening;
@@ -567,12 +567,16 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	private double getJ2(IVector eS, Material mat) {
 		double bendingLength = mat.getPs().getElement(0, 3);
 		//Calculate the J2 (the effective stress is ordered as: sxx sxy syx syy mxz myz)
-		double j2 = 0.5 * ( 
-				Math.pow(2 * eS.getElement(0) - eS.getElement(3), 2) / 9.0 
-				+ Math.pow(2 * eS.getElement(3) - eS.getElement(0), 2) / 9.0 
-				+ 0.5 * Math.pow(eS.getElement(1) + eS.getElement(2), 2) 
-				+ (Math.pow(eS.getElement(4), 2) + Math.pow(eS.getElement(5), 2)) / Math.pow(bendingLength, 2)
-				);
+		double j2 = (a_1 + a_2) * (Math.pow(2 * eS.getElement(0) - eS.getElement(3), 2) + Math.pow(2 * eS.getElement(3) - eS.getElement(0), 2)) / 9.0 
+				+ a_1 * (eS.getElement(1) * eS.getElement(1) + eS.getElement(2) * eS.getElement(2))
+				+ 2.0 * a_2 * eS.getElement(1) * eS.getElement(2) 
+				+ a_3 * (Math.pow(eS.getElement(4), 2) + Math.pow(eS.getElement(5), 2)) / (bendingLength * bendingLength);
+//		double j2 = 0.5 * ( 
+//				Math.pow(2 * eS.getElement(0) - eS.getElement(3), 2) / 9.0 
+//				+ Math.pow(2 * eS.getElement(3) - eS.getElement(0), 2) / 9.0 
+//				+ 0.5 * Math.pow(eS.getElement(1) + eS.getElement(2), 2) 
+//				+ (Math.pow(eS.getElement(4), 2) + Math.pow(eS.getElement(5), 2)) / Math.pow(bendingLength, 2)
+//				);
 		return j2;
 	}
 
