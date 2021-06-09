@@ -1230,8 +1230,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } else {
 
       // 2) SOLVING THELOCAL PROBLEM
-
-      System.out.println("\n ------- " + this.getErrorParam() + "------- \n");
+      
+      if(this.isGlobalErrorPercentage()) {
+        System.out.println("\n ------- " + this.getErrorParam() + "------- \n");
+      }
+      else if(this.isA2Strategy()) {
+        System.out.println("\n ------- " + this.getLocalDomainStrategy() + "------- \n");
+      }
+     
       localSetuper.buildLocalProblem();
       this.setUpLocalProblem();
 

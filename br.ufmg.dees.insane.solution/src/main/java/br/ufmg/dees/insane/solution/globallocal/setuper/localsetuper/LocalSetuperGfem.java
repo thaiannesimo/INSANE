@@ -717,6 +717,21 @@ public class LocalSetuperGfem extends LocalSetuper {
         System.out.println(e2.getLabel());
       }
     }
+    
+    
+//    Setting the nodes to be enriched with the global-local functions:
+    
+    ArrayList<Node> enrichedNodes = new ArrayList<Node> ();
+    for(Element globalElement: enrZone) {
+      for(ElementNode elemNode: globalElement.getIncidence()) {
+        Node node = elemNode.getNode();
+        if(!enrichedNodes.contains(node)) {
+          enrichedNodes.add(node);
+        }
+      }
+    }
+    
+    simulationManager.setGlobalEnrichedNodes(enrichedNodes);
 
     return localDomain;
 

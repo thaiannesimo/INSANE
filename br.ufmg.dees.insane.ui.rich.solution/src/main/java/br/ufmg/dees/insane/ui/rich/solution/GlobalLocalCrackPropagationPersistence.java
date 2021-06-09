@@ -68,7 +68,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-        smTest.simulationManager.setTestsBC(false);
+        smTest.simulationManager.setTestsBC(true);
         // -----------------------------------------------------------------------------
         // ASYMPTOTIC PROBLEM
 
@@ -98,8 +98,24 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setAdaptiveTest(true);
 
         smTest.simulationManager.setGlobalErrorPercentage(true);
-        smTest.simulationManager.setSolveEnrichedGlobalProblem(true);
-        smTest.simulationManager.setErrorParam(0.7);
+        smTest.simulationManager.setSolveEnrichedGlobalProblem(false);
+        
+        
+        
+        
+//        smTest.simulationManager.setErrorParam(0.1);
+////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+////        
+////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+////        
+////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+////        
+//        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
+        
+        
+        
+        
         
         smTest.simulationManager.setA1Strategy(false);
         smTest.simulationManager.setA2Strategy(false);
@@ -109,7 +125,6 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setIncludeEnrichmentRadius(false);
         smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
-       smTest.simulationManager.setAdaptiveLocalModel(false);
 
         // -----------------------------------------------------------------------------
 
@@ -117,13 +132,13 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // smTest.simulationManager.setKappaCalculation(true);
 
-        smTest.simulationManager.setKappaCalculation(false);
-        smTest.simulationManager.setKappaParameter(1e10);
+//        smTest.simulationManager.setKappaCalculation(false);
+//        smTest.simulationManager.setKappaParameter(1e10);
 
         smTest.simulationManager.setTransferDiscontinuousStresses(false);
         smTest.simulationManager.setTransferAverageStresses(false);
-        smTest.simulationManager.setTransferRecovSolution(true);
-        smTest.simulationManager.setTransferExactStresses(false);
+        smTest.simulationManager.setTransferRecovSolution(false);
+        smTest.simulationManager.setTransferExactStresses(true);
 
         // -----------------------------------------------------------------------------
         // Printing informations:
