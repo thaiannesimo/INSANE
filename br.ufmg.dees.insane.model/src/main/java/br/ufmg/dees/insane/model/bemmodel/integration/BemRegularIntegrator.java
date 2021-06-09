@@ -97,7 +97,8 @@ public class BemRegularIntegrator extends BemIntegrator {
 
     // (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse.
     // *)
-    int nse = getNumberOfSubElements(e, cp);
+    //int nse = getNumberOfSubElements(e, cp);
+    int nse = getNumberOfSubElements2(io, e, cp);     // new criterion, based on Eberwien et al (2005).
 
     ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(gShape, nse);
 
@@ -343,25 +344,74 @@ public class BemRegularIntegrator extends BemIntegrator {
     }
 
     // Esquema proposto prof. Rodrigo
-//    if (dR <= 0.001 * dL) {
-//      return 4;
-//    } else if (dR <= 0.01 * dL) {
-//      return 3;
-//    } else if (dR <= 0.1 * dL) {
-//      return 2;
-//    } else if (dR <= 1.0 * dL) {
-//      return 1;
-//    } else if (dR <= 10.0 * dL) {
-//      return 1;
-//    } else if (dR <= 100.0 * dL) {
-//      return 1;
-//    } else {
-//      return 1;
-//    }
-    
-    
+    //if (dR <= 0.001 * dL) {
+    //  return 4;
+    //} else if (dR <= 0.01 * dL) {
+    //  return 3;
+    //} else if (dR <= 0.1 * dL) {
+    //  return 2;
+    //} else if (dR <= 1.0 * dL) {
+    //  return 1;
+    //} else if (dR <= 10.0 * dL) {
+    //  return 1;
+    //} else if (dR <= 100.0 * dL) {
+    //  return 1;
+    //} else {
+    //  return 1;
+    //}
+      
+    // Esquema alterado 05jun21
+    //if (dR <= 0.001 * dL) {
+    //  return 30;
+    //} else if (dR <= 0.01 * dL) {
+    //  return 20;
+    //} else if (dR <= 0.1 * dL) {
+    //  return 10;
+    //} else if (dR <= 1.0 * dL) {
+    //  return 4;
+    //} else if (dR <= 10.0 * dL) {
+    //  return 1;
+    //} else if (dR <= 100.0 * dL) {
+    //  return 1;
+    //} else {
+    //  return 1;
+    //}
+  
   }
 
+  /**
+   * Get the number of subelements for numerical integration. This is an adaptation for the
+   * Eberwin et al (2005) criterion, where the number of subelements times dR/dL have to be
+   * greater than a constant (given in Table 2, for a given Gauss order) to ensure integration
+   * results with error lower than 10^-3.
+   * @param io
+   * @param e
+   * @param cp
+   * @return
+   */
+  private static int getNumberOfSubElements2(int io, BemElement e, BemNode cp) {
+
+    double dL = e.getElementMeanLengthOfSides();
+    double dR = e.getMinDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
+    int nse2 = 1;
+    if (subdivisionFactor == 0) {
+      return 1;
+    }
+    if (io == 6) {
+      nse2 = (int) Math.ceil( 1.01772 / (dR/dL) );    // 1.01772 from Table 2, Eberwien et al (2005), for O(1/r2), Gauss order = 6
+    } else if (io >= 12) {
+      nse2 = (int) Math.ceil( 0.24490 / (dR/dL) );    // 0.24490 from Table 2, Eberwien et al (2005), for O(1/r2), Gauss order = 12
+    }
+    if (nse2 > 30) {                                 // limitate max. number os subelements arbitrarily as 30
+      return 30;
+    }
+    if (nse2 == 0) {                                  // for CPV contributionForDiagonalTermsBoundaryNodes
+      return 24;
+    }
+    
+    return nse2;
+  }
+ 
   /**
    * Initiates the integration matrices setting the size of each one on the coefficientsMap.
    * @param coefficientsMap A hash map which will hold the integration coefficients.
