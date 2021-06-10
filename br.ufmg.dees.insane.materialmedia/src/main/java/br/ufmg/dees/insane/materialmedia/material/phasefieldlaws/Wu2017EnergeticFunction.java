@@ -158,9 +158,9 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
     double ft = Math.sqrt(2 * e0 * gf * xi / (c0 * l0 * a1));
     
     double dwda3 = Math.PI * gf * Math.sqrt(xi/p) * a2 / (c0 * ft);
-    double a3i = 0;
     boolean conv = false;
     while (conv = false) {
+      double a3i = a3;
       double p1 = 1 + a2 + a2 * a3;
       double wc = 2 * Math.PI * gf * Math.sqrt(xi * p1) / (c0 * ft);
       double df = 1 - 1 / a2 * (c0 * c0 * ft * ft * wc * dwda3 / (xi * 2 * Math.PI * Math.PI * gf *gf));
