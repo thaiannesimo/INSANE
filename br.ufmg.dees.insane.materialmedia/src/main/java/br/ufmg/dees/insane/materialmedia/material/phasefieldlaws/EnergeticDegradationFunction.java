@@ -94,6 +94,8 @@ public abstract class EnergeticDegradationFunction {
     instanciables.add(new KarmaCubicEnergeticFunction());
     instanciables.add(new KuhnQuarticEnergeticFunction());
     instanciables.add(new Wu2017GeneralEnergeticFunction());
+    instanciables.add(new Wu2017ExponentialEnergeticFunction());
+    instanciables.add(new Wu2017LinearEnergeticFunction());
     
     return instanciables;
   }
