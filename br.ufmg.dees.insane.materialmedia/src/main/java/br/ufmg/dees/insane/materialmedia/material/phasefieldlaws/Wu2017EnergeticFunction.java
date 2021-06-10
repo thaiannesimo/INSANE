@@ -4,7 +4,11 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldM
 
 import java.util.HashMap;
 
+
 import javax.naming.OperationNotSupportedException;
+
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+
 
 /**
  * This class has the methods to calculate the function values for the Wu2017 energetic degradation function.
@@ -63,6 +67,7 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
     return (m1 / d1) - (m2 / d2);
   }
   
+
   @Override
   public boolean requiresMatProperties() {
     return true;
@@ -100,7 +105,7 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
     return WuXiCrackFunction.getC0(xi);
     
   }
-  
+
   public abstract double getK0();
   
 
@@ -139,6 +144,32 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
   
   public void setP(double p) {
     this.p = p;
+  }
+  
+  public void calcA3() {
+    double gf = this.getEnergDegFuncValues().get(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double e0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.ELASTICITY);
+    double xi = this.getEnergDegFuncValues().get(WuXiCrackFunction.XI);
+    double l0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.LENGTH_SCALE);
+    double c0 = WuXiCrackFunction.getC0(xi);
+    double a1 = this.getA1();
+    double a2 = this.getA2();
+    double p = this.getP();
+    double ft = Math.sqrt(2 * e0 * gf * xi / (c0 * l0 * a1));
+    
+    double dwda3 = Math.PI * gf * Math.sqrt(xi/p) * a2 / (c0 * ft);
+    double a3i = 0;
+    boolean conv = false;
+    while (conv = false) {
+      double p1 = 1 + a2 + a2 * a3;
+      double wc = 2 * Math.PI * gf * Math.sqrt(xi * p1) / (c0 * ft);
+      double df = 1 - 1 / a2 * (c0 * c0 * ft * ft * wc * dwda3 / (xi * 2 * Math.PI * Math.PI * gf *gf));
+      double f = a3 - 1 / a2 * (1.0 / xi * Math.pow(c0 * wc* ft / (2* Math.PI * gf), 2) - 1 - a2);
+      a3 = a3i - f / df;
+      if (Math.abs(a3 - a3i) < 0.01) {
+        conv = true;
+      }
+    }
   }
   
   
