@@ -37,10 +37,10 @@ public class Wu2017GeneralEnergeticFunction extends Wu2017EnergeticFunction {
 
   @Override
   public double getK0() {
-    double gf = this.getEnergDegFuncValues().get(PhaseFieldMaterial.FRACTURE_ENERGY);
-    double e0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.ELASTICITY);
-    double xi = this.getEnergDegFuncValues().get(WuXiCrackFunction.XI);
-    double l0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.LENGTH_SCALE);
+    double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
+    double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
+    double l0 = this.getMaterialProperties().get(PhaseFieldMaterial.LENGTH_SCALE);
     double c0 = WuXiCrackFunction.getC0(xi);
     double a1 = this.getA1();
     double a2 = this.getA2();

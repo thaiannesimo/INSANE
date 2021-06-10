@@ -1,6 +1,10 @@
 package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+
 import java.util.HashMap;
+
+import javax.naming.OperationNotSupportedException;
 
 /**
  * This class has the methods to calculate the function values for the Wu2017 energetic degradation function.
@@ -21,6 +25,9 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
   private double a2;
   private double a3;
   private double p;
+  
+  private HashMap<String, Double> materialProperties;
+  private HashMap<String, Double> geoCrackProperties;
   
   @Override
   public double getFunctionValue(double fi) {
@@ -56,13 +63,48 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
     return (m1 / d1) - (m2 / d2);
   }
   
+  @Override
+  public boolean requiresMatProperties() {
+    return true;
+  }
+  
+  @Override
+  public HashMap<String, Double> getMaterialProperties() {
+    return this.materialProperties;
+  }
+
+  @Override
+  public void setMaterialProperties(HashMap<String, Double> materialProperties) {
+    this.materialProperties = materialProperties;
+  }
+  
+  @Override
+  public boolean requiresGeoCrackProperties() {
+    return true;
+  }
+  
+  @Override
+  public HashMap<String, Double> getGeoCrackProperties() {
+    return this.geoCrackProperties;
+  }
+
+  @Override
+  public void setGeoCrackProperties(HashMap<String, Double> geoCrackProperties) {
+    this.geoCrackProperties = geoCrackProperties;
+  }
+  
+  
+
   public double getC0() {
-    return a1;
+    double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
+    return WuXiCrackFunction.getC0(xi);
     
   }
   
   public abstract double getK0();
   
+
+
   public static boolean isCombinable(GeometricCrackFunction alfa) {
     return alfa instanceof WuXiCrackFunction;
   }

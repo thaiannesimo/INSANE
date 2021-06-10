@@ -2,6 +2,9 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+
+import javax.naming.OperationNotSupportedException;
 
 /**
  * An abstract class that represents the Energetic Degradation Function of phase-field theory.
@@ -11,8 +14,9 @@ import java.util.HashMap;
  */
 public abstract class EnergeticDegradationFunction {
   
-  private HashMap<String, Double> energDegFuncValues;
+  private HashMap<String, Double> energDegFuncValues;  
   
+
   /**
    * @return the energDegFuncValues
    */
@@ -130,5 +134,30 @@ public abstract class EnergeticDegradationFunction {
     }
     return function;
   }
+  
+  public boolean requiresMatProperties() {
+    return false;
+  }
+  
+  public HashMap<String, Double> getMaterialProperties() throws OperationNotSupportedException {
+    throw new OperationNotSupportedException("This Energetic Degradation function requires no materials properties");
+  }
+
+  public void setMaterialProperties(HashMap<String, Double> materialProperties) throws OperationNotSupportedException {
+    throw new OperationNotSupportedException("This Energetic Degradation function requires no materials properties");
+  }
+  
+  public boolean requiresGeoCrackProperties() {
+    return false;
+  }
+  
+  public HashMap<String, Double> getGeoCrackProperties() throws OperationNotSupportedException {
+    throw new OperationNotSupportedException("This Energetic Degradation function requires no materials properties");
+  }
+
+  public void setGeoCrackProperties(HashMap<String, Double> materialProperties) throws OperationNotSupportedException {
+    throw new OperationNotSupportedException("This Energetic Degradation function requires no materials properties");
+  }
+  
 
 }
