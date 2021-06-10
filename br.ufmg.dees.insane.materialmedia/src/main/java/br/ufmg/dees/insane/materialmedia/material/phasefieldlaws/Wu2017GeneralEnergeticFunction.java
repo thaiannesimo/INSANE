@@ -19,6 +19,7 @@ public class Wu2017GeneralEnergeticFunction extends Wu2017EnergeticFunction {
     param.put(Wu2017GeneralEnergeticFunction.A1, 0.0);
     param.put(Wu2017GeneralEnergeticFunction.A2, 0.0);
     param.put(Wu2017GeneralEnergeticFunction.A3, 0.0);
+    param.put(Wu2017GeneralEnergeticFunction.P, 0.0);
     return param;
   }
 
