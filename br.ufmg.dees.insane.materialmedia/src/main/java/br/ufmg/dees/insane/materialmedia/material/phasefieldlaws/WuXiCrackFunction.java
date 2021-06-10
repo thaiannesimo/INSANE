@@ -17,21 +17,20 @@ public class WuXiCrackFunction extends GeometricCrackFunction {
   private double xi;
 
   public WuXiCrackFunction() {
-    xi = 2.0;
   }
 
-//  @Override
-//  public void setGeoCrackFuncValues(HashMap<String, Double> geoCrackFuncValues) {
-//    super.setGeoCrackFuncValues(geoCrackFuncValues);
-//    this.ksi = geoCrackFuncValues.get("ksi");
-//  }
-//
-//  @Override
-//  public HashMap<String, Double> getParametersDefault() {
-//    HashMap<String, Double> defaultParameters = new HashMap<>();
-//    defaultParameters.put("ksi", 0.0);
-//    return defaultParameters;
-//  }
+  @Override
+  public void setGeoCrackFuncValues(HashMap<String, Double> geoCrackFuncValues) {
+    super.setGeoCrackFuncValues(geoCrackFuncValues);
+    this.xi = geoCrackFuncValues.get("XI");
+  }
+
+  @Override
+  public HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> defaultParameters = new HashMap<>();
+    defaultParameters.put(WuXiCrackFunction.XI, 2.0);
+    return defaultParameters;
+  }
 
   @Override
   public double getFunctionValue(double fi) {

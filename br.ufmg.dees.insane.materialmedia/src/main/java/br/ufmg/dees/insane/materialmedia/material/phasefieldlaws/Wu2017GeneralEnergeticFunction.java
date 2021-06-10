@@ -12,6 +12,16 @@ public class Wu2017GeneralEnergeticFunction extends Wu2017EnergeticFunction {
   public static final String P = "P";
   
   
+  
+  @Override
+  public HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> param = new HashMap<>();
+    param.put(Wu2017GeneralEnergeticFunction.A1, 0.0);
+    param.put(Wu2017GeneralEnergeticFunction.A2, 0.0);
+    param.put(Wu2017GeneralEnergeticFunction.A3, 0.0);
+    return param;
+  }
+
   public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
     super.setEnergDegFuncValues(energDegFuncValues);
     initVariables();

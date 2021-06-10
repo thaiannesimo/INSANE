@@ -78,7 +78,7 @@ public abstract class GeometricCrackFunction {
     if (description.equals("PhamLinearCrackFunction")) {
       alpha = new PhamLinearCrackFunction();
     }
-    if (description.equals("WuKsiCrackFunction")) {
+    if (description.equals("WuXiCrackFunction")) {
       alpha = new WuXiCrackFunction();
     }
     return alpha;
