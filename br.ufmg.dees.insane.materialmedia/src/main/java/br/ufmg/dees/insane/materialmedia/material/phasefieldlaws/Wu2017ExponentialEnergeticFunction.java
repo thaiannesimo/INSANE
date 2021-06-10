@@ -9,8 +9,8 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
 
   @Override
   public double getK0() {
-    double gf = this.getEnergDegFuncValues().get(PhaseFieldMaterial.FRACTURE_ENERGY);
-    double ft = this.getEnergDegFuncValues().get(Concrete.F_T);
+    double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double ft = this.getMaterialProperties().get(Concrete.F_T);
     return - ft * ft / (2 * gf);
   }
   
@@ -20,17 +20,17 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
   }
 
   private void initVariables() {
-    double gf = this.getEnergDegFuncValues().get(PhaseFieldMaterial.FRACTURE_ENERGY);
-    double e0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.ELASTICITY);
-    double xi = this.getEnergDegFuncValues().get(WuXiCrackFunction.XI);
-    double l0 = this.getEnergDegFuncValues().get(PhaseFieldMaterial.LENGTH_SCALE);
-    double ft = this.getEnergDegFuncValues().get(Concrete.F_T);
+    double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
+    double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
+    double l0 = this.getMaterialProperties().get(PhaseFieldMaterial.LENGTH_SCALE);
+    double ft = this.getMaterialProperties().get(Concrete.F_T);
     double c0 = WuXiCrackFunction.getC0(xi);
     double k0 = this.getK0();
     double a1 = 2 * e0 * gf * xi / (ft * ft * c0 * l0);
     double p = 2.5;
-    if (this.getEnergDegFuncValues().containsKey(Wu2017GeneralEnergeticFunction.P)) {
-      p = this.getEnergDegFuncValues().get(Wu2017GeneralEnergeticFunction.P);
+    if (this.getGeoCrackProperties().containsKey(Wu2017GeneralEnergeticFunction.P)) {
+      p = this.getGeoCrackProperties().get(Wu2017GeneralEnergeticFunction.P);
       if (p <= 2) {
         new UnsupportedOperationException("P has to be bigger than 2");
       }
@@ -45,8 +45,7 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
   @Override
   public HashMap<String, Double> getParametersDefault() {
     HashMap<String, Double> param = new HashMap<>();
-    param.put(PhaseFieldMaterial.FRACTURE_ENERGY, 0.0);
-    param.put(Concrete.F_T, 0.0);
+    param.put(Wu2017GeneralEnergeticFunction.P, 2.5);
     return param;
   }
 
