@@ -228,6 +228,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   protected boolean solveEnrichedGlobalProblem ;
   
+  protected boolean a2Percentage ;
+  
+  
   
   
   
@@ -1111,6 +1114,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSolveEnrichedGlobalProblem(boolean solveEnrichedGlobalProblem) {
     this.solveEnrichedGlobalProblem = solveEnrichedGlobalProblem;
+  }
+
+  public boolean isA2Percentage() {
+    return a2Percentage;
+  }
+
+  public void setA2Percentage(boolean a2Percentage) {
+    this.a2Percentage = a2Percentage;
   }
 
 

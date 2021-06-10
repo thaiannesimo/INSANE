@@ -873,52 +873,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // GLOBAL PROBLEM OUTPUT FILES:
     else {
 
-      for (int i = 0; i < 5; i++) {
+      this.solveGlobalProblem();
 
-        if (i == 0) {
+      ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
 
-          this.solveGlobalProblem();
+      sendMessage();
 
-          this.setErrorParam(0.7);
-          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
-
-          sendMessage();
-
-        } else if (i == 1) {
-          this.solveGlobalProblem();
-
-          this.setErrorParam(0.8);
-          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
-
-          sendMessage();
-        } else if (i == 2) {
-
-          this.solveGlobalProblem();
-
-          this.setErrorParam(0.9);
-          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
-
-          sendMessage();
-        } else if (i == 3) {
-
-          this.solveGlobalProblem();
-
-          this.setErrorParam(0.95);
-          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
-
-          sendMessage();
-        } else if (i == 4) {
-
-          this.solveGlobalProblem();
-
-          this.setErrorParam(0.98);
-          ((LocalSetuperGfem) this.localSetuper).getGlobalElementsForLocalModel();
-
-          sendMessage();
-        }
-
-      }
     }
+
   }
 
   /**
@@ -1220,7 +1182,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveGlobalProblem();
 
     if (this.isWriteOutputFile()) {
-       sendMessage();
+      sendMessage();
     }
 
     if (this.isAdaptiveCycles()) {
@@ -1230,14 +1192,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } else {
 
       // 2) SOLVING THELOCAL PROBLEM
-      
-      if(this.isGlobalErrorPercentage()) {
+
+      if (this.isGlobalErrorPercentage() || this.isA2Percentage()) {
         System.out.println("\n ------- " + this.getErrorParam() + "------- \n");
-      }
-      else if(this.isA2Strategy()) {
+      } else if (this.isA2Strategy()) {
         System.out.println("\n ------- " + this.getLocalDomainStrategy() + "------- \n");
       }
-     
+
       localSetuper.buildLocalProblem();
       this.setUpLocalProblem();
 
@@ -1254,9 +1215,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.calculateFixedRegionError();
 
       if (this.isWriteOutputFile()) {
-//        sendMessage();
+        // sendMessage();
       }
-      
+
       this.solveEnrichedGlobalProblem();
       if (this.isWriteOutputFile()) {
         sendMessage();
@@ -1548,7 +1509,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-     this.calculateEnrichedGlobalProblemError();
+    this.calculateEnrichedGlobalProblemError();
 
   }
 

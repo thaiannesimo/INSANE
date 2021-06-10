@@ -168,6 +168,11 @@ public class LocalSetuperGfem extends LocalSetuper {
         else if (simulationManager.isGlobalErrorPercentage()) {
           globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
         }
+        
+        // 2.3 GLOBAL ERROR PERCENTAGE
+        else if (simulationManager.isA2Percentage()) {
+          globalElementsForLocalModel = this.getLocalDomain_A2Percentage();
+        }
 
       }
     }
@@ -428,7 +433,96 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
     // Selecting the global nodes to be enriched:
-    this.selectGlobalEnrichedNodes(localDomain);
+//    this.selectGlobalEnrichedNodes(localDomain);
+
+    return localDomain;
+  }
+  
+  /**
+   * This method identifies the local domain returning a list of global
+   * elements. These elements are adaptively selected using the ZZ-BD error
+   * estimator. Works only for 2-D Linear Elastic Fracture Mechanics models.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getLocalDomain_A2Percentage() {
+
+    System.out.println("\nStarting the local domain calculation...");
+
+    double globalProblemEstError = this.simulationManager.getGlobalLocalDataManager().getGlobalProblemEstError();
+    System.out.println("\n Global estimated error in the global problem = " + globalProblemEstError);
+
+    // The percentage of the global error:
+    double errorParam = this.simulationManager.getErrorParam();
+
+    // The error tolerance:
+    double tol = errorParam * globalProblemEstError * globalProblemEstError;
+    System.out.println("Tolerance = " + tol);
+
+    int step = 0;
+    double currentError = 0.0;
+
+    // The global problem error estimator:
+    ZZBDErrorEstimator zz = new ZZBDErrorEstimator();
+    zz.setModel((GFemModel) this.simulationManager.getGlobalLocalDataManager().getInitialGlobalModel());
+    zz.setAsymptoticProblem(true);
+
+    // The global elements crossed by the crack:
+    ArrayList<Element> crackedElements = this.getCrackedElements();
+
+    // To be used in the enriched global problem:
+    ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+    for (Element e : crackedElements) {
+      for (ElementNode n : e.getIncidence()) {
+        Node node = n.getNode();
+        if (!enrichedNodes.contains(node)) {
+          enrichedNodes.add(node);
+        }
+
+      }
+    }
+    this.simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+    // The boundary of the cracked elements:
+    ArrayList<Element> initialBoundary = this.getBoundaryLayer(crackedElements);
+
+    // The initial local domain:
+    ArrayList<Element> localDomain = new ArrayList<Element>();
+    localDomain.addAll(crackedElements);
+    localDomain.addAll(initialBoundary);
+
+    // The error in the initial local domain:
+    double initialError = zz.getEstimatedError(localDomain);
+    initialError = initialError * initialError;
+    System.out.println(" STEP 1: ERROR = " + initialError);
+
+    // If the error is less than the tolerance:
+    if (initialError < tol) {
+
+      do {
+
+        step++;
+
+        // The additional boundary layer:
+        ArrayList<Element> boundaryLayer = this.getBoundaryLayer(localDomain);
+
+
+        // Adding the element in the local domain:
+        localDomain.addAll(boundaryLayer);
+
+        // Recalculating the error in the local domain:
+        currentError = zz.getEstimatedError(localDomain);
+
+        currentError = currentError * currentError;
+        System.out.println("STEP " + (step + 1) + ": ERROR = " + currentError);
+
+        // Cheking the tolerance:
+      } while (currentError < tol);
+
+    }
+
+    // Selecting the global nodes to be enriched:
+//    this.selectGlobalEnrichedNodes(localDomain);
 
     return localDomain;
   }
@@ -440,62 +534,86 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @author Gabriela Fonseca
    * @since June 8, 2021
    */
-  public void selectGlobalEnrichedNodes(ArrayList<Element> localDomain) {
-
-    ArrayList<Node> previousList = this.simulationManager.getGlobalEnrichedNodes();
-
-    // HEDS of the local domain
-    HalfEdgeDataStructure localDomainHeds = this.simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(localDomain);
-
-    // Edges of the local domain
-    LinkedList<Edge> edgesList = localDomainHeds.getEdgesList();
-
-    LinkedList<Edge> boundaryEdgesList = new LinkedList<Edge>();
-
-    // Finding the boundary edges:
-    for (Edge edge : edgesList) {
-
-      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
-        HalfEdge hEdge = edge.getHalfEdgesList().get(j);
-        Loop loop = hEdge.getLoop();
-        if (loop == null) {
-          boundaryEdgesList.add(edge);
-          break;
-        }
-      }
-
-    }
-
-    // Finding the boundary nodes:
-    
-
-    for (Element globalElement : localDomain) {
-
-      for (ElementNode elmNode : globalElement.getIncidence()) {
-        boolean boundaryNode = false;
-        for (Edge boundaryEdge : boundaryEdgesList) {
-
-          Vertex v1 = boundaryEdge.getVStart();
-          Vertex v2 = boundaryEdge.getVEnd();
-
-          if (v1.getCoords().equals(elmNode.getNode().getPoint()) || v2.getCoords().equals(elmNode.getNode().getPoint())) {
-            boundaryNode = true;
-          }
-        }
-
-        if (!boundaryNode) {
-
-          if (!previousList.contains(elmNode.getNode())) {
-            previousList.add(elmNode.getNode());
-          }
-        }
-      }
-
-    }
-
-    this.simulationManager.setGlobalEnrichedNodes(previousList);
-    
-  }
+//  public void selectGlobalEnrichedNodes(ArrayList<Element> localDomain) {
+//    ArrayList<Node> previousList = new ArrayList<Node>();
+//
+//    if (simulationManager.isA2Strategy()) {
+//
+//      ArrayList<Element> enrZone = this.getCrackedElements();
+//
+//      for (Element globalElement : enrZone) {
+//        for (ElementNode elemNode : globalElement.getIncidence()) {
+//          Node node = elemNode.getNode();
+//          if (!previousList.contains(node)) {
+//            previousList.add(node);
+//          }
+//        }
+//      }
+//
+//    } else {
+//      previousList = this.simulationManager.getGlobalEnrichedNodes();
+//    }
+//
+//    // HEDS of the local domain
+//    HalfEdgeDataStructure localDomainHeds = this.simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(localDomain);
+//
+//    // Edges of the local domain
+//    LinkedList<Edge> edgesList = localDomainHeds.getEdgesList();
+//
+//    LinkedList<Edge> boundaryEdgesList = new LinkedList<Edge>();
+//
+//    // Finding the boundary edges:
+//    for (Edge edge : edgesList) {
+//
+//      for (int j = 0; j < edge.getHalfEdgesList().size(); j++) {
+//        HalfEdge hEdge = edge.getHalfEdgesList().get(j);
+//        Loop loop = hEdge.getLoop();
+//        if (loop == null) {
+//          boundaryEdgesList.add(edge);
+//          break;
+//        }
+//      }
+//
+//    }
+//
+//    // Finding the boundary nodes:
+//
+//    for (Element globalElement : localDomain) {
+//      for (ElementNode elmNode : globalElement.getIncidence()) {
+//        boolean boundaryNode = false;
+//        for (Edge boundaryEdge : boundaryEdgesList) {
+//
+//          Vertex v1 = boundaryEdge.getVStart();
+//          Vertex v2 = boundaryEdge.getVEnd();
+//
+//          if (v1.getCoords().equals(elmNode.getNode().getPoint()) || v2.getCoords().equals(elmNode.getNode().getPoint())) {
+//            boundaryNode = true;
+//          }
+//        }
+//
+//        if (!boundaryNode) {
+//
+//          if (!previousList.contains(elmNode.getNode())) {
+//            previousList.add(elmNode.getNode());
+//          }
+//
+//        }
+//
+//        if (simulationManager.isLins2019()) {
+//          // Incluir os nós no contorno global esquerdo - modelo Lins 2019
+//          if (elmNode.getNode().getPoint().getX() < 1e-6 || elmNode.getNode().getPoint().getX() < 1e-6) {
+//            if (!previousList.contains(elmNode.getNode())) {
+//              previousList.add(elmNode.getNode());
+//            }
+//          }
+//        }
+//
+//      }
+//    }
+//
+//    this.simulationManager.setGlobalEnrichedNodes(previousList);
+//
+//  }
 
   /**
    * Returns a list with global elements for the adaptive local domain.
@@ -717,21 +835,22 @@ public class LocalSetuperGfem extends LocalSetuper {
         System.out.println(e2.getLabel());
       }
     }
-    
-    
-//    Setting the nodes to be enriched with the global-local functions:
-    
-    ArrayList<Node> enrichedNodes = new ArrayList<Node> ();
-    for(Element globalElement: enrZone) {
-      for(ElementNode elemNode: globalElement.getIncidence()) {
-        Node node = elemNode.getNode();
-        if(!enrichedNodes.contains(node)) {
-          enrichedNodes.add(node);
-        }
-      }
-    }
-    
-    simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+    //// Setting the nodes to be enriched with the global-local functions:
+    //
+    // ArrayList<Node> enrichedNodes = new ArrayList<Node> ();
+    // for(Element globalElement: enrZone) {
+    // for(ElementNode elemNode: globalElement.getIncidence()) {
+    // Node node = elemNode.getNode();
+    // if(!enrichedNodes.contains(node)) {
+    // enrichedNodes.add(node);
+    // }
+    // }
+    // }
+    //
+    // simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+//    this.selectGlobalEnrichedNodes(localDomain);
 
     return localDomain;
 

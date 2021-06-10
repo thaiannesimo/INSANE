@@ -68,7 +68,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-        smTest.simulationManager.setTestsBC(true);
+        smTest.simulationManager.setTestsBC(false);
         // -----------------------------------------------------------------------------
         // ASYMPTOTIC PROBLEM
 
@@ -97,26 +97,18 @@ public class GlobalLocalCrackPropagationPersistence {
         // Adaptive tests?
         smTest.simulationManager.setAdaptiveTest(true);
 
-        smTest.simulationManager.setGlobalErrorPercentage(true);
-        smTest.simulationManager.setSolveEnrichedGlobalProblem(false);
-        
-        
-        
-        
-//        smTest.simulationManager.setErrorParam(0.1);
-////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
-////        
-////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-////        
-////        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-////        
-//        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
-        
-        
-        
-        
-        
+        smTest.simulationManager.setGlobalErrorPercentage(false);
+        smTest.simulationManager.setSolveEnrichedGlobalProblem(true);
+
+         smTest.simulationManager.setErrorParam(0.98);
+//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
+         
+         smTest.simulationManager.setA2Percentage(true);
+
         smTest.simulationManager.setA1Strategy(false);
         smTest.simulationManager.setA2Strategy(false);
         smTest.simulationManager.setAdaptiveCycles(false);
@@ -125,20 +117,19 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setIncludeEnrichmentRadius(false);
         smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
-
         // -----------------------------------------------------------------------------
 
         // BOUNDARY CONDITIONS
 
         // smTest.simulationManager.setKappaCalculation(true);
 
-//        smTest.simulationManager.setKappaCalculation(false);
-//        smTest.simulationManager.setKappaParameter(1e10);
+        smTest.simulationManager.setKappaCalculation(false);
+        smTest.simulationManager.setKappaParameter(1e10);
 
         smTest.simulationManager.setTransferDiscontinuousStresses(false);
         smTest.simulationManager.setTransferAverageStresses(false);
-        smTest.simulationManager.setTransferRecovSolution(false);
-        smTest.simulationManager.setTransferExactStresses(true);
+        smTest.simulationManager.setTransferRecovSolution(true);
+        smTest.simulationManager.setTransferExactStresses(false);
 
         // -----------------------------------------------------------------------------
         // Printing informations:
@@ -617,10 +608,10 @@ public class GlobalLocalCrackPropagationPersistence {
     // Fill global model
     this.fillGlobalModel();
 
- // SimulationManager
+    // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(this.global);
-    
+
     simulationManager.setTestsBC(true);
     // -----------------------------------------------------------------------------
     // ASYMPTOTIC PROBLEM
@@ -652,7 +643,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setGlobalErrorPercentage(true);
     simulationManager.setSolveEnrichedGlobalProblem(true);
-    
+
     simulationManager.setA1Strategy(false);
     simulationManager.setA2Strategy(false);
     simulationManager.setAdaptiveCycles(false);
@@ -858,14 +849,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
   public void prepareStandardTest() {
 
- // Fill global model
+    // Fill global model
     this.fillGlobalModel();
 
- // SimulationManager
+    // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(this.global);
     simulationManager.setTestsBC(false);
-    
+
     // -----------------------------------------------------------------------------
     // ASYMPTOTIC PROBLEM
 
@@ -897,7 +888,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setGlobalErrorPercentage(true);
     simulationManager.setSolveEnrichedGlobalProblem(true);
     this.simulationManager.setErrorParam(0.7);
-    
+
     simulationManager.setA1Strategy(false);
     simulationManager.setA2Strategy(false);
     simulationManager.setAdaptiveCycles(false);
