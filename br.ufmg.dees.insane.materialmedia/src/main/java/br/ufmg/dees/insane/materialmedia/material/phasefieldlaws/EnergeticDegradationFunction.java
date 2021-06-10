@@ -71,8 +71,8 @@ public abstract class EnergeticDegradationFunction {
     if (description.equals("KuhnQuarticEnergeticFunction")) {
       g = new KuhnQuarticEnergeticFunction();
     }
-    if (description.equals("Wu2017EnergeticFunction")) {
-      g = new Wu2017EnergeticFunction();
+    if (description.equals("Wu2017GeneralEnergeticFunction")) {
+      g = new Wu2017GeneralEnergeticFunction();
     }
     return g;
   }
@@ -83,7 +83,7 @@ public abstract class EnergeticDegradationFunction {
     instanciables.add(new BourdinQuadraticEnergeticFunction());
     instanciables.add(new KarmaCubicEnergeticFunction());
     instanciables.add(new KuhnQuarticEnergeticFunction());
-    instanciables.add(new Wu2017EnergeticFunction());
+    instanciables.add(new Wu2017GeneralEnergeticFunction());
     
     return instanciables;
   }

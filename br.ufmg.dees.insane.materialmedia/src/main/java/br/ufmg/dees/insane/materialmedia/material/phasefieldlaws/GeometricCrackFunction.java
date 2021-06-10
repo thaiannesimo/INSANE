@@ -79,7 +79,7 @@ public abstract class GeometricCrackFunction {
       alpha = new PhamLinearCrackFunction();
     }
     if (description.equals("WuKsiCrackFunction")) {
-      alpha = new WuKsiCrackFunction();
+      alpha = new WuXiCrackFunction();
     }
     return alpha;
   }
@@ -101,7 +101,7 @@ public static ArrayList<GeometricCrackFunction> getInstanciablesClasses() {
     instanciables.add(new BourdinQuadraticCrackFunction());
     instanciables.add(new KarmaQuarticCrackFunction());
     instanciables.add(new PhamLinearCrackFunction());
-    instanciables.add(new WuKsiCrackFunction());
+    instanciables.add(new WuXiCrackFunction());
     
     return instanciables;
   }

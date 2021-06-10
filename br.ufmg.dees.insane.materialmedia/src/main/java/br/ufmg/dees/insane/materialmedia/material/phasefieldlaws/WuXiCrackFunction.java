@@ -10,12 +10,14 @@ import java.util.HashMap;
  * @author Rafael Gollner Bayao
  * @since May, 2021
  */
-public class WuKsiCrackFunction extends GeometricCrackFunction {
+public class WuXiCrackFunction extends GeometricCrackFunction {
+  
+  public static final String XI = "XI";
 
-  private double ksi;
+  private double xi;
 
-  public WuKsiCrackFunction() {
-    ksi = 2.0;
+  public WuXiCrackFunction() {
+    xi = 2.0;
   }
 
 //  @Override
@@ -33,33 +35,33 @@ public class WuKsiCrackFunction extends GeometricCrackFunction {
 
   @Override
   public double getFunctionValue(double fi) {
-    return ksi * fi + (1.0 - ksi) * Math.pow(fi, 2.0);
+    return xi * fi + (1.0 - xi) * Math.pow(fi, 2.0);
   }
 
   @Override
   public double getFirstDerivative(double fi) {
-    return ksi + 2.0 * (1.0 - ksi) * fi;
+    return xi + 2.0 * (1.0 - xi) * fi;
   }
 
   @Override
   public double getSecondDerivative(double fi) {  
-    return 2.0 * (1 - ksi);
+    return 2.0 * (1 - xi);
   }
 
   @Override
   public double getC0() {
-    return getC0(this.ksi);
+    return getC0(this.xi);
   }
   
-  public static double getC0(double ksi) {
-    if (ksi < 1) {
-      return 1.0 / Math.pow((1.0 - ksi), 1.5) 
-          * (0.5 * Math.pow(ksi, 2.0) * Math.log(ksi / (2.0 * Math.sqrt(1.0 - ksi) + 2.0 - ksi)) 
-              + (2.0 - ksi) * Math.sqrt(1.0 - ksi));
+  public static double getC0(double xi) {
+    if (xi < 1) {
+      return 1.0 / Math.pow((1.0 - xi), 1.5) 
+          * (0.5 * Math.pow(xi, 2.0) * Math.log(xi / (2.0 * Math.sqrt(1.0 - xi) + 2.0 - xi)) 
+              + (2.0 - xi) * Math.sqrt(1.0 - xi));
     } else {
-      return 1.0 / Math.pow((ksi - 1.0), 1.5) 
-          * (0.5 * Math.pow(ksi, 2.0) * (Math.PI / 2.0 - Math.asin((2.0 - ksi) / ksi)) 
-              - (2.0 - ksi) * Math.sqrt(ksi - 1.0));
+      return 1.0 / Math.pow((xi - 1.0), 1.5) 
+          * (0.5 * Math.pow(xi, 2.0) * (Math.PI / 2.0 - Math.asin((2.0 - xi) / xi)) 
+              - (2.0 - xi) * Math.sqrt(xi - 1.0));
     }
   }
 

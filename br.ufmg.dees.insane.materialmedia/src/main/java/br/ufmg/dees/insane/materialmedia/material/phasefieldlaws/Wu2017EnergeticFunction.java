@@ -2,31 +2,26 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 import java.util.HashMap;
 
-public class Wu2017EnergeticFunction extends EnergeticDegradationFunction {
+/**
+ * This class has the methods to calculate the function values for the Wu2017 energetic degradation function.
+ * Article: A unified phase-field theory for the mechanics of damage and quasi-brittle failure.
+ * Autor: Jian-Ying Wu
+ * Journal: Journal of the Mechanics and Physics of Solids
+ * Date: 2017
+ * 
+ * @author Hugo Mouro Leão and Rafael Gollner Bayao
+ * @since June, 2021
+ *
+ */
+
+
+public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFunction {
   
   private double a1;
   private double a2;
   private double a3;
   private double p;
   
-
-  
-  public Wu2017EnergeticFunction() {
-    
-    double E = 2.585E4;
-    double gf = 0.09;
-    double ft = 2.7;
-    double ksi = 2.0;
-    double l0 = 10;
-    double c0 = WuKsiCrackFunction.getC0(ksi);
-    double lch = E*gf/Math.pow(ft, 2);
-    
-    this.a1 = 2 * ksi * lch / (c0 * l0);
-    this.a2 = 1.3868;
-    this.a3 = 0.6567;
-    this.p = 2.0;
-  }
-
   @Override
   public double getFunctionValue(double fi) {
     return 1.0 / (1.0 + (a1 * fi * (1 + a2 * fi + a2 * a3 * Math.pow(fi, 2.0))) / Math.pow(1.0 - fi, p));
@@ -60,29 +55,50 @@ public class Wu2017EnergeticFunction extends EnergeticDegradationFunction {
     
     return (m1 / d1) - (m2 / d2);
   }
-
-  /**
-  @Override
-  public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
-    super.setEnergDegFuncValues(energDegFuncValues);
-    initVariables();
-  }
-
-  private void initVariables() {
-    p = getEnergDegFuncValues().get("p");
-    double E0 = getEnergDegFuncValues().get("ELASTICITY");
-    double gf = getEnergDegFuncValues().get("FRACTURE_ENERGY");
-    double ft = getEnergDegFuncValues().get("FAILURE_STRENGTH");
-    double ksi = getEnergDegFuncValues().get("ksi");
-    double c0 = getEnergDegFuncValues().get("c0");
-    
-    a1 = 2 * E0 * gf / Math.pow(ft, 2);
-    
-    a2 = 1 / ksi * ((-4 * Math.PI * Math.pow(ksi, 2)));
-
+  
+  public double getC0() {
+    return a1;
     
   }
-  **/
+  
+  public abstract double getK0();
+  
+  public static boolean isCombinable(GeometricCrackFunction alfa) {
+    return alfa instanceof WuXiCrackFunction;
+  }
+  
+  public double getA1() {
+    return a1;
+  }
+
+  public void setA1(double a1) {
+    this.a1 = a1;
+  }
+
+  public double getA2() {
+    return a2;
+  }
+
+  public void setA2(double a2) {
+    this.a2 = a2;
+  }
+
+  public double getA3() {
+    return a3;
+  }
+
+  public void setA3(double a3) {
+    this.a3 = a3;
+  }
+
+  public double getP() {
+    return p;
+  }
+  
+  public void setP(double p) {
+    this.p = p;
+  }
+  
   
 
 }
