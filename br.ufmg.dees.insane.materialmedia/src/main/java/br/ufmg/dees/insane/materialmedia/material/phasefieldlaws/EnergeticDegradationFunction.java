@@ -165,5 +165,8 @@ public abstract class EnergeticDegradationFunction {
     throw new OperationNotSupportedException("This Energetic Degradation function requires no materials properties");
   }
   
+  public void initVariables() {
+    //Override this method
+  }
 
 }

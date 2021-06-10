@@ -19,7 +19,8 @@ public class Wu2017LinearEnergeticFunction extends Wu2017EnergeticFunction {
     initVariables();
   }
 
-  private void initVariables() {
+  @Override
+  public void initVariables() {
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
     double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
     double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);

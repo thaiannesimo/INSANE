@@ -24,10 +24,10 @@ public class Wu2017GeneralEnergeticFunction extends Wu2017EnergeticFunction {
 
   public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
     super.setEnergDegFuncValues(energDegFuncValues);
-    initVariables();
   }
 
-  private void initVariables() {
+  @Override
+  public void initVariables() {
     HashMap<String, Double> values = this.getEnergDegFuncValues();
     this.setA1(values.get(Wu2017GeneralEnergeticFunction.A1));
     this.setA2(values.get(Wu2017GeneralEnergeticFunction.A2));
