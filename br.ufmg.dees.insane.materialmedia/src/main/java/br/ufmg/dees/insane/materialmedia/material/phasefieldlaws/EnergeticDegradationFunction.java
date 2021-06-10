@@ -74,6 +74,12 @@ public abstract class EnergeticDegradationFunction {
     if (description.equals("Wu2017GeneralEnergeticFunction")) {
       g = new Wu2017GeneralEnergeticFunction();
     }
+    if (description.equals("Wu2017LinearEnergeticFunction")) {
+      g = new Wu2017LinearEnergeticFunction();
+    }
+    if (description.equals("Wu2017ExponentialEnergeticFunction")) {
+      g = new Wu2017ExponentialEnergeticFunction();
+    }
     return g;
   }
   
