@@ -6,6 +6,8 @@ import java.util.HashMap;
 
 
 import javax.naming.OperationNotSupportedException;
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 
@@ -95,6 +97,10 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
 
   @Override
   public void setGeoCrackProperties(HashMap<String, Double> geoCrackProperties) {
+    if (geoCrackProperties.isEmpty() || geoCrackProperties.get(WuXiCrackFunction.XI).equals(null)) {
+      JOptionPane.showMessageDialog(null, "Choosing for Wu2017EnergeticFunction a GeoCrackFunction different from WuXiGeoCrackFunction may lead to errors!\n\n"
+          + "Nevertheless the program will continue, if possible.", "Alert", JOptionPane.INFORMATION_MESSAGE);
+    }
     this.geoCrackProperties = geoCrackProperties;
   }
   
@@ -144,6 +150,51 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
   
   public void setP(double p) {
     this.p = p;
-  }  
+  }
+  
+  public void calcA3() {
+    double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
+    double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
+    double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
+    double l0 = this.getMaterialProperties().get(PhaseFieldMaterial.LENGTH_SCALE);
+    double c0 = WuXiCrackFunction.getC0(xi);
+    double a1 = this.getA1();
+    double a2 = this.getA2();
+    double p = this.getP();
+    double ft = Math.sqrt(2 * e0 * gf * xi / (c0 * l0 * a1));
+    
+    double dwda3 = Math.PI * gf * Math.sqrt(xi/p) * a2 / (c0 * ft);
+    double a3i = 0;
+    boolean conv = false;
+    while (conv = false) {
+      double p1 = 1 + a2 + a2 * a3;
+      double wc = 2 * Math.PI * gf * Math.sqrt(xi * p1) / (c0 * ft);
+      double df = 1 - 1 / a2 * (c0 * c0 * ft * ft * wc * dwda3 / (xi * 2 * Math.PI * Math.PI * gf *gf));
+      double f = a3 - 1 / a2 * (1.0 / xi * Math.pow(c0 * wc* ft / (2* Math.PI * gf), 2) - 1 - a2);
+      a3 = a3i - f / df;
+      if (Math.abs(a3 - a3i) < 0.01) {
+        conv = true;
+      }
+    }
+  }
+  
+  protected boolean checkConsistence() {
+    if(this.getP() < 2) {
+      return false;
+    } else if (this.getP() > 2 && this.getA3() != 0) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+  
+  protected void consistenceCheck() throws OperationNotSupportedException {
+    if (this.checkConsistence()) {
+      return;
+    } else {
+      System.out.println("WARNING: It is recommended to always use P >= 2 and P=2 if A3 != 0.");
+      throw new OperationNotSupportedException("A3 and/or P not match");
+    }
+  }
 
 }

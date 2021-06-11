@@ -751,9 +751,9 @@
   <xs:element name="Emissivity" type="xs:double" />
   <xs:element name="BETHA_REF" type="xs:double" />
   <xs:element name="LENGTH_SCALE" type="xs:double" />
-  <xs:element name="EnergeticDegradationFunction" type="xs:string" />
+
   <xs:element name="PlasticEnergeticDegradationFunction" type="xs:string" />
-  <xs:element name="GeometricCrackFunction" type="xs:string" />
+
   <xs:element name="BETHA_E" type="xs:double" />
   <xs:element name="BETHA_P" type="xs:double" />
   <xs:element name="W_0" type="xs:double" />
@@ -792,6 +792,40 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
+  
+  <xs:element name="EnergeticDegradationFunction">
+  	<xs:complexType>
+  	  <xs:all>
+  	    <xs:element minOccurs="1" ref="EDFClass"/>
+  	    <xs:element minOccurs="0" ref="A1"/>
+  	    <xs:element minOccurs="0" ref="A2"/>
+  	    <xs:element minOccurs="0" ref="A3"/>
+  	    <xs:element minOccurs="0" ref="P"/>
+  	    <xs:element minOccurs="0" ref="K0"/>
+  	    <xs:element minOccurs="0" ref="eta1"/>
+  	    <xs:element minOccurs="0" ref="eta2"/>
+  	  </xs:all>
+  	</xs:complexType>
+  </xs:element>
+  <xs:element name="EDFClass" type="xs:string"/>
+  <xs:element name="A1" type="xs:double"/>
+  <xs:element name="A2" type="xs:double"/>
+  <xs:element name="A3" type="xs:double"/>
+  <xs:element name="P" type="xs:double"/>
+  <xs:element name="eta1" type="xs:double"/>
+  <xs:element name="eta2" type="xs:double"/>
+  
+  <xs:element name="GeometricCrackFunction">
+  <xs:complexType>
+  	  <xs:all>
+		<xs:element minOccurs="1" ref="GCFClass"/>
+		<xs:element minOccurs="0" ref="XI"/>
+  	  </xs:all>
+  	</xs:complexType>
+  </xs:element> 
+  <xs:element name="GCFClass" type="xs:string"/>
+  <xs:element name="XI" type="xs:double"/>
+
 
   <xs:element name="ShearProperties">
     <xs:complexType>

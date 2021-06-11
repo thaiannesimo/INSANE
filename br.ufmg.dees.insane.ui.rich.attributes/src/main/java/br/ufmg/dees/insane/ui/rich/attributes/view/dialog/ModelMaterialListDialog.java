@@ -1810,7 +1810,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
               e1.printStackTrace();
             }
           }
+
           energ.initVariables();
+
 
           this.combinable.getMaterialsMap().get(mat).setEnergeticDegradationFunction(energ);
 
