@@ -4160,12 +4160,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
             }
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text);
-              ((PhaseFieldGeneralMaterial) mat).setG(g);
-            }
+            
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "PlasticEnergeticDegradationFunction"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -4176,10 +4171,58 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             //Read "<GeometricCrackFunction ...>" used in Phase Field materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunction"));
             if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
+              text = xmlElement.getFirstChildWithName(new QName(ns, "GCFClass")).getText().trim();
+              Iterator<Node> geoCrackItr = xmlElement.getChildElements();
+              HashMap<String, Double> geoCrackValues = new HashMap<>();
+              while (geoCrackItr.hasNext()) {
+                OMElement prop = (OMElement) geoCrackItr.next();
+                if (prop.getLocalName().trim().equals("GCFClass")){
+                  continue;
+                } else {
+                  geoCrackValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text, geoCrackValues);
               ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
             }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getFirstChildWithName(new QName(ns, "EDFClass")).getText().trim();
+              Iterator<Node> energItr = xmlElement.getChildElements();
+              HashMap<String, Double> energDegValues = new HashMap<>();
+              while (energItr.hasNext()) {
+                OMElement prop = (OMElement) energItr.next();
+                if (prop.getLocalName().trim().equals("EDFClass")) {
+                  continue;
+                } else {
+                  energDegValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text, energDegValues);
+              if (g.requiresMatProperties()) {
+                try {
+                  g.setMaterialProperties(mat.getMaterialValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              if (g.requiresGeoCrackProperties()) {
+                try {
+                  g.setGeoCrackProperties(((PhaseFieldGeneralMaterial) mat).getAlpha().getGeoCrackFuncValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              g.initVariables();
+              ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+            
+            
+            
+            
+            
+            
             //LIVIA PHASE-FIELD END
             
             // Read "<Lambda ...>"
@@ -10029,13 +10072,43 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         if (material instanceof PhaseFieldGeneralMaterial) {
           OMElement elmMatPar = fac.createOMElement("GeometricCrackFunction", omNs);
-          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
+          
+          OMElement elmMatParValues = fac.createOMElement("GCFClass", omNs);
+          elmMatParValues.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
+          elmMatPar.addChild(elmMatParValues);
+          
+          if (((PhaseFieldGeneralMaterial) material).getAlpha().getGeoCrackFuncValues().size() > 0) {
+            GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) material).getAlpha();
+            Iterator<String> itr = alpha.getGeoCrackFuncValues().keySet().iterator();
+            while (itr.hasNext()) {
+              String gKey = itr.next();
+              elmMatParValues = fac.createOMElement(gKey, omNs);
+              elmMatParValues.addChild(fac.createOMText(String.valueOf(alpha.getGeoCrackFuncValues().get(gKey))));
+              elmMatPar.addChild(elmMatParValues);
+            }
+          }
+          
           elmMaterial.addChild(elmMatPar);
         }
         
         if (material instanceof PhaseFieldGeneralMaterial) {
           OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", omNs);
-          elmMatPar.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          
+          OMElement elmMatParValues = fac.createOMElement("EDFClass", omNs);
+          elmMatParValues.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMatPar.addChild(elmMatParValues);
+          
+          if (((PhaseFieldGeneralMaterial) material).getG().getEnergDegFuncValues().size() > 0) {
+            EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) material).getG();
+            Iterator<String> itr = g.getEnergDegFuncValues().keySet().iterator();
+            while (itr.hasNext()) {
+              String gKey = itr.next();
+              elmMatParValues = fac.createOMElement(gKey, omNs);
+              elmMatParValues.addChild(fac.createOMText(String.valueOf(g.getEnergDegFuncValues().get(gKey))));
+              elmMatPar.addChild(elmMatParValues);
+            }
+          }         
+          
           elmMaterial.addChild(elmMatPar);
         }
         if (material instanceof VonMisesPhaseField) {

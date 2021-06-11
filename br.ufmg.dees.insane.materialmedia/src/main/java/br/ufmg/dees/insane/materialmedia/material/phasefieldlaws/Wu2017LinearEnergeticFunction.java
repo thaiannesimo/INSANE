@@ -16,7 +16,6 @@ public class Wu2017LinearEnergeticFunction extends Wu2017EnergeticFunction {
   
   public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {
     super.setEnergDegFuncValues(energDegFuncValues);
-    initVariables();
   }
 
   @Override
