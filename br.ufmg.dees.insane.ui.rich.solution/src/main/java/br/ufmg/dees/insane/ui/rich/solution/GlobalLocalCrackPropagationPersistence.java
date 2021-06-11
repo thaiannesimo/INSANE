@@ -68,7 +68,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-        smTest.simulationManager.setTestsBC(false);
+        smTest.simulationManager.setTestsBC(true);
         // -----------------------------------------------------------------------------
         // ASYMPTOTIC PROBLEM
 
@@ -82,7 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // -----------------------------------------------------------------------------
 
         // OUTPUT FILE:
-        smTest.simulationManager.setWriteOutputFile(false);
+        smTest.simulationManager.setWriteOutputFile(true);
         smTest.simulationManager.setGlobalProblemOutputFiles(false);
 
         // -----------------------------------------------------------------------------
@@ -98,16 +98,21 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setAdaptiveTest(true);
 
         smTest.simulationManager.setGlobalErrorPercentage(false);
+        
+        
+        smTest.simulationManager.setA2Percentage(true);
+        
+//        Enriched global problem:
+        
         smTest.simulationManager.setSolveEnrichedGlobalProblem(true);
-
-         smTest.simulationManager.setErrorParam(0.98);
+         smTest.simulationManager.setErrorParam(0.80);
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
          
-         smTest.simulationManager.setA2Percentage(true);
+         
 
         smTest.simulationManager.setA1Strategy(false);
         smTest.simulationManager.setA2Strategy(false);
@@ -344,7 +349,7 @@ public class GlobalLocalCrackPropagationPersistence {
    */
   public void prepareTest() {
 
-    boolean testsBC = false;
+    boolean testsBC = true;
 
     if (testsBC) {
       this.prepareTest_testsBC();

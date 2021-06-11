@@ -1075,18 +1075,24 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
     this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
+    
+//    ADAPTIVE LEFM:
     if (this.adaptiveLEFMAnalysis) {
 
-      if (this.testsBC) {
-        this.executeTestsBC_BufferZone();
+      // 1) Solving the enriched global problem:
+      if (this.isSolveEnrichedGlobalProblem()) {
+        this.executeTestsBC_EnrichedGlobalProblem();
       }
 
+      // 2) Not solving the enriched global problem:
       else {
-        this.adaptiveExecute();
+
+        this.executeTestsBC_BufferZone();
       }
 
     }
 
+    // AUTOMATED LEFM:
     else {
       long startTime = System.currentTimeMillis();
 
@@ -1176,13 +1182,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * 
    * @author Gabriela Fonseca
    */
-  public void adaptiveExecute() {
+  public void executeTestsBC_EnrichedGlobalProblem() {
 
     // 1) SOLVING THE INITIAL GLOBAL PROBLEM
     this.solveGlobalProblem();
 
     if (this.isWriteOutputFile()) {
-      sendMessage();
+      // sendMessage();
     }
 
     if (this.isAdaptiveCycles()) {

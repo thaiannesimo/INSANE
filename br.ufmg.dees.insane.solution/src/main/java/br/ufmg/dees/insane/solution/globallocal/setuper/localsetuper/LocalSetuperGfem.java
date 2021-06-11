@@ -169,7 +169,7 @@ public class LocalSetuperGfem extends LocalSetuper {
           globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
         }
         
-        // 2.3 GLOBAL ERROR PERCENTAGE
+        // 2.4 A2 + GLOBAL ERROR PERCENTAGE
         else if (simulationManager.isA2Percentage()) {
           globalElementsForLocalModel = this.getLocalDomain_A2Percentage();
         }
