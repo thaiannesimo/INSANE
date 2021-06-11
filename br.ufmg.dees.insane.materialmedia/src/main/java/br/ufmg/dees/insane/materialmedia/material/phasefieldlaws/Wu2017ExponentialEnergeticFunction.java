@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 import java.util.HashMap;
 
+import javax.naming.OperationNotSupportedException;
+
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 
@@ -20,6 +22,17 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
 
   @Override
   public void initVariables() {
+    
+    this.setA3(0.0);
+    this.setP(this.getEnergDegFuncValues().get(Wu2017GeneralEnergeticFunction.P));
+
+    try {
+      this.consistenceCheck();
+    } catch (OperationNotSupportedException e) {
+      e.printStackTrace();
+    }
+
+    
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
     double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
     double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
@@ -28,18 +41,11 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
     double c0 = WuXiCrackFunction.getC0(xi);
     double k0 = this.getK0();
     double a1 = 2 * e0 * gf * xi / (ft * ft * c0 * l0);
-    double p = 2.5;
-    if (this.getGeoCrackProperties().containsKey(Wu2017GeneralEnergeticFunction.P)) {
-      p = this.getGeoCrackProperties().get(Wu2017GeneralEnergeticFunction.P);
-      if (p <= 2) {
-        new UnsupportedOperationException("P has to be bigger than 2");
-      }
-    }
+    double p = this.getP();
     double a2 = 1.0 / xi * ((Math.pow(-4 * Math.PI * xi * xi * gf * k0 / (c0 * ft * ft), 2/3) + 1) - p - 1);
+    
     this.setA1(a1);
     this.setA2(a2);
-    this.setA3(0.0);
-    this.setP(p);
   }
   
   @Override

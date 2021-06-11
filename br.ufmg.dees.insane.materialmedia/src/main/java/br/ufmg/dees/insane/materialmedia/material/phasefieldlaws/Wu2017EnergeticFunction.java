@@ -6,6 +6,8 @@ import java.util.HashMap;
 
 
 import javax.naming.OperationNotSupportedException;
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 
@@ -95,6 +97,10 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
 
   @Override
   public void setGeoCrackProperties(HashMap<String, Double> geoCrackProperties) {
+    if (geoCrackProperties.isEmpty() || geoCrackProperties.get(WuXiCrackFunction.XI).equals(null)) {
+      JOptionPane.showMessageDialog(null, "Choosing for Wu2017EnergeticFunction a GeoCrackFunction different from WuXiGeoCrackFunction may lead to errors!\n\n"
+          + "Nevertheless the program will continue, if possible.", "Alert", JOptionPane.INFORMATION_MESSAGE);
+    }
     this.geoCrackProperties = geoCrackProperties;
   }
   
@@ -169,6 +175,25 @@ public abstract class Wu2017EnergeticFunction extends EnergeticDegradationFuncti
       if (Math.abs(a3 - a3i) < 0.01) {
         conv = true;
       }
+    }
+  }
+  
+  protected boolean checkConsistence() {
+    if(this.getP() < 2) {
+      return false;
+    } else if (this.getP() > 2 && this.getA3() != 0) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+  
+  protected void consistenceCheck() throws OperationNotSupportedException {
+    if (this.checkConsistence()) {
+      return;
+    } else {
+      System.out.println("WARNING: It is recommended to always use P >= 2 and P=2 if A3 != 0.");
+      throw new OperationNotSupportedException("A3 and/or P not match");
     }
   }
   
