@@ -84,6 +84,12 @@ public abstract class EnergeticDegradationFunction {
     if (description.equals("Wu2017ExponentialEnergeticFunction")) {
       g = new Wu2017ExponentialEnergeticFunction();
     }
+    if (description.equals("Wu2017CornelissensEnergeticFunction")) {
+      g = new Wu2017CornelissensEnergeticFunction();
+    }
+    if (description.equals("Wu2017HyperbolicEnergeticFunction")) {
+      g = new Wu2017HyperbolicEnergeticFunction();
+    }
     return g;
   }
   
@@ -96,6 +102,8 @@ public abstract class EnergeticDegradationFunction {
     instanciables.add(new Wu2017GeneralEnergeticFunction());
     instanciables.add(new Wu2017ExponentialEnergeticFunction());
     instanciables.add(new Wu2017LinearEnergeticFunction());
+    instanciables.add(new Wu2017CornelissensEnergeticFunction());
+    instanciables.add(new Wu2017HyperbolicEnergeticFunction());
     
     return instanciables;
   }

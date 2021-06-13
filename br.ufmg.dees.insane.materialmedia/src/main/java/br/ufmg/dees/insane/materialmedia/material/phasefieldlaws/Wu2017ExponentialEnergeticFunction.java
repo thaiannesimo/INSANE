@@ -13,7 +13,7 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
   public double getK0() {
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
     double ft = this.getEnergDegFuncValues().get(Concrete.F_T);
-    return - ft * ft / (2 * gf);
+    return - ft * ft / (gf);
   }
   
   public void setEnergDegFuncValues(HashMap<String, Double> energDegFuncValues) {

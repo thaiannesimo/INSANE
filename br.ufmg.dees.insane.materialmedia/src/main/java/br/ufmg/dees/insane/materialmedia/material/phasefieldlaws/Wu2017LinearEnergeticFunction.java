@@ -10,7 +10,7 @@ public class Wu2017LinearEnergeticFunction extends Wu2017EnergeticFunction {
   @Override
   public double getK0() {
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
-    double ft = this.getMaterialProperties().get(Concrete.F_T);
+    double ft = this.getEnergDegFuncValues().get(Concrete.F_T);
     return - ft * ft / (2 * gf);
   }
   
