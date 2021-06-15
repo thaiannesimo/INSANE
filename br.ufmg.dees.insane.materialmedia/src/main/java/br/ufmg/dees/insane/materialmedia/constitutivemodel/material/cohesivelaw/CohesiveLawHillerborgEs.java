@@ -24,9 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.material;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw;
 
 import java.io.Serializable;
+
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
 
 /**
  * Class that represents the exponential cohesive law.
@@ -34,7 +36,7 @@ import java.io.Serializable;
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgEs implements BondLaw, Serializable {
+public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
   private double ft = 1;

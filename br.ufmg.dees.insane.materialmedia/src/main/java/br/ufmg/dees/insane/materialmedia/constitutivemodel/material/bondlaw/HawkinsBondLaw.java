@@ -24,38 +24,33 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.material;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw;
 
 import java.io.Serializable;
 
 /**
- * Class that represents the bond law proposed by Eligehausen for monotonic loading.
- * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
- * @since August 2012,last modified July 2012
+ * Class that represents the bond law proposed by Hawkins for monotonic loading.
+ * @author Saulo Silvestre de Castro
+ * @since September 2012
  */
 
-public class EligehausenBondLaw implements BondLaw, Serializable {
+public class HawkinsBondLaw implements BondLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   private double s1 = 0.001;
-
   private double s2 = 0.003;
-
   private double s3 = 0.011;
-
-  private double alpha = 0.4;
-
+  private double t1 = 9000;
   private double tmax = 13500;
-
   private double tf = 5000;
   private String label = "";
 
   /**
    * Constructor without parameters.
    */
-  public EligehausenBondLaw() {
-    this.setLabel("Eligehausen Bond Law");
+  public HawkinsBondLaw() {
+    this.setLabel("HawkinsBondLaw");
   }
 
   /**
@@ -63,16 +58,16 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
    * @param s1 s1
    * @param s2 s2
    * @param s3 s3
-   * @param alfa alfa
+   * @param t1 t1
    * @param tmax tmax
    * @param tf tf
    */
-  public EligehausenBondLaw(double s1, double s2, double s3, double alfa, double tmax, double tf) {
+  public HawkinsBondLaw(double s1, double s2, double s3, double t1, double tmax, double tf) {
     this.setLabel("Eligehausen Bond Law");
     this.s1 = s1;
     this.s2 = s2;
     this.s3 = s3;
-    this.alpha = alfa;
+    this.t1 = t1;
     this.tf = tf;
     this.tmax = tmax;
   }
@@ -126,19 +121,19 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * Returns the alpha.
-   * @return the alpha
+   * getT1.
+   * @return the t1
    */
-  public double getAlpha() {
-    return alpha;
+  public double getT1() {
+    return t1;
   }
 
   /**
-   * Sets the alpha.
-   * @param alpha the alpha to set
+   * setT1.
+   * @param t1 the t1 to set
    */
-  public void setAlpha(double alpha) {
-    this.alpha = alpha;
+  public void setT1(double t1) {
+    this.t1 = t1;
   }
 
   /**
@@ -178,7 +173,6 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     return label;
   }
 
-
   @Override
   public void setLabel(String label) {
     this.label = label;
@@ -193,20 +187,20 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     double ct = 0.0;
     double s = Math.abs(slip);
 
-    if (s == 0.0) {
-      s = 0.0000001;
-    }
-
     if (s < s1 || s == s1) {
-      ct = this.alpha * this.tmax * Math.pow(s / this.s1, (this.alpha - 1)) * (1 / this.s1);
+      ct = t1 / s1;
     }
-    if ((s > this.s1 && s < this.s2) || (s > this.s3)) {
-      ct = 0.00000001;
+    if ((s > s1 && s < s2) || (s == s2)) {
+      ct = (tmax - t1) / (s2 - s1);
 
     }
-    if ((s > this.s2 && s < this.s3)) {
+    if ((s > s2 && s < s3) || s == s3) {
 
-      ct = (this.tf - this.tmax) / (this.s3 - this.s2);
+      ct = (tf - tmax) / (s3 - s2);
+    }
+    if ((s > s3)) {
+
+      ct = 0.000000000000001;
     }
 
     return ct;
@@ -215,16 +209,18 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   /**
    * Returns the value of secant modulus for a given slip.
    * @param slip Slip
-   * @return Secant modulus
+   * @return secantmodulus secantmodulus
    */
   public double getSecantModulus(double slip) {
 
+    double secantModulus;
     double s = Math.abs(slip);
     if (s == 0.0) {
-      s = 0.0000001;
+      s = 0.0000000001;
     }
 
-    return (this.getStress(s) / s);
+    secantModulus = this.getStress(s) / s;
+    return secantModulus;
   }
 
   /**
@@ -234,19 +230,20 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
    */
 
   public double getStress(double slip) {
-    double aux = Math.abs(slip);
+    double s = Math.abs(slip);
     double stress = 0;
-    if (aux < this.s1 || aux == this.s1) {
-      stress = this.tmax * Math.pow((aux / this.s1), this.alpha);
+
+    if (s < this.s1 || s == this.s1) {
+      stress = t1 * (s / s1);
     }
-    if (aux > this.s1 && aux < this.s2 || aux == this.s2) {
-      stress = this.tmax;
+    if (s > this.s1 && s < this.s2 || s == this.s2) {
+      stress = t1 + this.getTangentModulus(s) * (s - s1);
     }
-    if (aux > this.s2 && aux < this.s3 || aux == this.s3) {
-      stress = this.tmax - (this.tmax - this.tf) * ((aux - this.s2) / (this.s3 - this.s2));
+    if (s > this.s2 && s < this.s3 || s == this.s3) {
+      stress = this.tmax + this.getTangentModulus(s) * (s - s2);
     }
 
-    if (aux > s3) {
+    if (s > s3) {
       stress = this.tf;
     }
 

@@ -24,9 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.material;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw;
 
 import java.io.Serializable;
+
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
 
 /**
  * Class that represents the linear bond law.
@@ -34,34 +36,140 @@ import java.io.Serializable;
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
+public class CohesiveLawXu implements BondLaw, CohesiveLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   private double ft = 1;
+  private double gf = 1;
+  private double fck = 1;
   private double we = 1;
   private double wc = 1;
-  private String label = "HillerborgESCohesiveLaw";
+  private double lambda = 1;
+  private double ni = 0;
+  private double d = 1;
+  private double alpha = 1;
+  private String label = "XuCohesiveLaw";
 
   /**
    * Constructor without parameters.
    */
-  public CohesiveLawHillerborgLs() {
-    this.setLabel("HillerborgESCohesiveLaw");
+  public CohesiveLawXu() {
+    this.setLabel("XuCohesiveLaw");
   }
 
   /**
    * Constructor with parameters.
    * @param ft ft
-   * @param we we
-   * @param wc wc
    * @param gf gf
+   * @param we we
+   * @param d d
+   * @param fck fck
    */
-  public CohesiveLawHillerborgLs(double ft, double gf, double we, double wc) {
-    this.setLabel("HillerborgESCohesiveLaw");
+  public CohesiveLawXu(double ft, double fck, double gf, double we, double d) {
+
+    this.setLabel("XuCohesiveLaw");
     this.ft = ft;
+    this.gf = gf;
     this.we = we;
-    this.wc = wc;
+    this.fck = fck;
+    this.d = d;
+    this.upDate();
+
+  }
+
+  /**
+   * gfddfgdf.
+   */
+  public void upDate() {
+
+    lambda = 10 - Math.pow(fck / 20, 0.7);
+    alpha = lambda - (Math.pow(d, 0.9) / 8);
+    ni = alpha * (1 - Math.exp(-alpha));
+    wc = alpha * gf / ft;
+
+  }
+
+  /**
+   * Returns the fck.
+   * @return the fck
+   */
+  public double getFck() {
+    return fck;
+  }
+
+  /**
+   * Sets the fck.
+   * @param fck the fck to set
+   */
+  public void setFck(double fck) {
+    this.fck = fck;
+    this.upDate();
+  }
+
+  /**
+   * Returns the lambda.
+   * @return the lambda
+   */
+  public double getLambda() {
+    return lambda;
+  }
+
+  /**
+   * Sets the lambda.
+   * @param lambda the lambda to set
+   */
+  public void setLambda(double lambda) {
+    this.lambda = lambda;
+  }
+
+  /**
+   * Returns the ni.
+   * @return the ni
+   */
+  public double getNi() {
+    return ni;
+  }
+
+  /**
+   * Sets the ni.
+   * @param ni the ni to set
+   */
+  public void setNi(double ni) {
+    this.ni = ni;
+  }
+
+  /**
+   * Returns the d.
+   * @return the d
+   */
+  public double getD() {
+    return d;
+  }
+
+  /**
+   * Sets the d.
+   * @param d the d to set
+   */
+  public void setD(double d) {
+    this.d = d;
+    this.upDate();
+  }
+
+  /**
+   * Returns the alpha.
+   * @return the alpha
+   */
+  public double getAlpha() {
+    return alpha;
+  }
+
+  /**
+   * Sets the alpha.
+   * @param alpha the alpha to set
+   */
+  public void setAlpha(double alpha) {
+    this.alpha = alpha;
   }
 
   @Override
@@ -88,6 +196,24 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
    */
   public void setFt(double ft) {
     this.ft = ft;
+    this.upDate();
+  }
+
+  /**
+   * Returns the gf.
+   * @return the gf
+   */
+  public double getGf() {
+    return gf;
+  }
+
+  /**
+   * Sets the gf.
+   * @param gf the gf to set
+   */
+  public void setGf(double gf) {
+    this.gf = gf;
+    this.upDate();
   }
 
   /**
@@ -131,7 +257,8 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
 
     double kt = 0;
     if (w > we) {
-      kt = -(ft / wc);
+      double aux = -ni * ((w - we) / wc);
+      kt = ft * Math.exp(aux) * (ni / wc);
     }
     if (w < we && w > 0) {
       kt = ft / we;
@@ -164,7 +291,8 @@ public class CohesiveLawHillerborgLs implements BondLaw, Serializable {
     double stress = 0;
     if (w > we) {
       if (w < wc) {
-        stress = ft * (1 - w / wc);
+        double aux = -ni * ((w - we) / wc);
+        stress = ft * Math.exp(aux);
       } else {
         stress = 0;
       }
