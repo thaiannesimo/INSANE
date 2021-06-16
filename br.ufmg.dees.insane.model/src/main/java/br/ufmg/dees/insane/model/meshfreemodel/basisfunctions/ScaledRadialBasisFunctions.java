@@ -67,7 +67,7 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 	protected double getMaxNodalDistance() {
 
 		double maxRadius = 0.0;
-		
+
 		for (int i = 0; i < this.getCenters().size(); i++) {
 			for (int j = 0; j < this.getCenters().size(); j++) {
 				IPoint3d firstPoint = this.getCenters().get(i).getPoint();
@@ -81,6 +81,33 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		return maxRadius;
 	}
 
+	/**
+	 * Evaluates the minimum nodal distance among the nodes of 
+	 * this radial basis function.
+	 * @return a double value
+	 */
+	protected double getMinNodalDistance() {
+
+		double minRadius = 0.0;
+		boolean isFirst = true;
+
+		for (int i = 0; i < this.getCenters().size(); i++) {
+			for (int j = 0; j < this.getCenters().size(); j++) {
+				IPoint3d firstPoint = this.getCenters().get(i).getPoint();
+				IPoint3d secondPoint = this.getCenters().get(j).getPoint();
+				double distance = firstPoint.distance(secondPoint);
+				if (isFirst && distance > 0.0) {
+					minRadius = distance;
+					isFirst = false;
+				} else if (distance < minRadius && distance > 0.0) {
+					minRadius = distance;
+				}
+			}
+		}
+		return minRadius;
+	}
+
+
 	@Override
 	public IVector getBasisFunctions(IPoint3d point) {
 
@@ -88,7 +115,7 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		IVector f = new IVector(this.getCenters().size());
 
 		//Evaluation of the scaling parameter
-		double maxRadius = this.getMaxNodalDistance();
+		double minRadius = this.getMinNodalDistance();
 
 		//Evaluation of the radial functions
 		ListIterator<MeshfreeNode> centralpoints = this.getCenters().listIterator();
@@ -97,7 +124,7 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		while (centralpoints.hasNext()) {
 			IPoint3d center = centralpoints.next().getPoint();
 			f.setElement(counter, this.getRf().getRadialFunction(
-					center.distance(point) / maxRadius));
+					center.distance(point) / minRadius));
 			counter++;
 		}
 
