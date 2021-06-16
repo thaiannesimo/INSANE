@@ -528,8 +528,8 @@ public abstract class ConstitutiveModel {
     if (StgPfAmorConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Amor")) {
       cm = new StgPfAmorConstModel();
     }
-    if (StgPfWu2013IsotropicConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2013")) {
-      cm = new StgPfWu2013IsotropicConstModel();
+    if (StgPfWu2013ConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2013")) {
+      cm = new StgPfWu2013ConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
@@ -537,6 +537,7 @@ public abstract class ConstitutiveModel {
     if (CompressiblePlaneStrainNeoHookeanConstitutiveModel.class.getSimpleName().equals(constModel)) {
         cm = new CompressiblePlaneStrainNeoHookeanConstitutiveModel();
     }
+    
 
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model

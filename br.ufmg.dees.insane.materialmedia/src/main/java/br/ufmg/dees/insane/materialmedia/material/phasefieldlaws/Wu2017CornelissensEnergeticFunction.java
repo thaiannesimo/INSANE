@@ -27,7 +27,6 @@ public class Wu2017CornelissensEnergeticFunction extends Wu2017EnergeticFunction
 
   @Override
   public void initVariables() {
-    HashMap<String, Double> values = this.getEnergDegFuncValues();
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
     double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
     double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
@@ -47,6 +46,7 @@ public class Wu2017CornelissensEnergeticFunction extends Wu2017EnergeticFunction
     this.setA1(a1);
     this.setA2(a2);
     this.setA3(a3);
+    this.setP(2.0);
 
     try {
       this.consistenceCheck();
@@ -64,7 +64,7 @@ public class Wu2017CornelissensEnergeticFunction extends Wu2017EnergeticFunction
   }
 
   private double getWcMultiplier() {
-    //wc = m * Gf/ft, this method returns wc
+    //wc = n * Gf/ft, this method returns n = 1 / m
     double eta1 = this.getEnergDegFuncValues().get(Wu2017CornelissensEnergeticFunction.eta1);
     double eta2 = this.getEnergDegFuncValues().get(Wu2017CornelissensEnergeticFunction.eta2);
     

@@ -8,7 +8,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.HashMap;
 
-public class StgPfWu2013IsotropicConstModel extends StgPfIsotropicConstModel {
+public class StgPfWu2013ConstModel extends StgPfIsotropicConstModel {
 
   @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {

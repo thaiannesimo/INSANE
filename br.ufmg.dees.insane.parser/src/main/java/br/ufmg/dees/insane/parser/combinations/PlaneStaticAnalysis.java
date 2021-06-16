@@ -217,6 +217,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public static final String STG_PF_LANCIONI = "Staggered Phase Field - STG_PF_Lancioni";
   public static final String STG_PF_MIEHE = "Staggered Phase Field - STG_PF_Miehe";
   public static final String STG_PF_AMOR = "Staggered Phase Field - STG_PF_Amor";
+  public static final String STG_PF_WU2013 = "Staggered Phase Field - STG_PF_Wu2013";
 
   /**
    * Default constructor.
@@ -283,7 +284,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public String[] getConstitutiveModelTypes() {
-    String[] types = new String[33];
+    String[] types = new String[34];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
     types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
     types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
@@ -319,6 +320,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     types[30] = PlaneStaticAnalysis.STG_PF_LANCIONI;
     types[31] = PlaneStaticAnalysis.STG_PF_MIEHE;
     types[32] = PlaneStaticAnalysis.STG_PF_AMOR;
+    types[33] = PlaneStaticAnalysis.STG_PF_WU2013;
     return types;
   }
 
@@ -675,6 +677,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       text = "Stg_Pf_Miehe";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_AMOR)) {
       text = "Stg_Pf_Amor";
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_WU2013)) {
+      text = "Stg_Pf_Wu2013";
     }
 
     this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -2101,6 +2105,19 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_AMOR)) {
 
       text = "Stg_Pf_Amor";
+
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+
+      // setting the default Material
+      this.addMaterial("Material", PhaseFieldMaterial.class.getSimpleName(), this.getValidMaterialMap(PhaseFieldMaterial.class.getSimpleName()));
+      this.getMaterialsMap().get("Material").setEnergeticDegradationFunction(EnergeticDegradationFunction.createInstance("BourdinQuadraticEnergeticFunction"));
+      this.getMaterialsMap().get("Material").setGeometricCrackFunction(GeometricCrackFunction.createInstance("AlessiQuadraticCrackFunction"));
+
+      // setting the default Material at default Degeneration
+      this.setMaterialAtDegeneration("Section", "PhaseFieldPrescribedDegeneration", "Material");
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.STG_PF_WU2013)) {
+
+      text = "Stg_Pf_Wu2013";
 
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 

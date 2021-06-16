@@ -22,6 +22,8 @@ public class Wu2017HyperbolicEnergeticFunction extends Wu2017EnergeticFunction {
 
   @Override
   public void initVariables() {
+    this.setP(this.getEnergDegFuncValues().get(Wu2017GeneralEnergeticFunction.P));
+    
     double gf = this.getMaterialProperties().get(PhaseFieldMaterial.FRACTURE_ENERGY);
     double e0 = this.getMaterialProperties().get(PhaseFieldMaterial.ELASTICITY);
     double xi = this.getGeoCrackProperties().get(WuXiCrackFunction.XI);
@@ -35,7 +37,7 @@ public class Wu2017HyperbolicEnergeticFunction extends Wu2017EnergeticFunction {
     this.setA1(a1);
     this.setA2(a2);
     this.setA3(0.0);
-    this.setP(this.getEnergDegFuncValues().get(Wu2017GeneralEnergeticFunction.P));
+    
     try {
       this.consistenceCheck();
     } catch (OperationNotSupportedException e) {
