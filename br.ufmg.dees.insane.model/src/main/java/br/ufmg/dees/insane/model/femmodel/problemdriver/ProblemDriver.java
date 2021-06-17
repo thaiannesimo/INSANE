@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPimFrames;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -633,6 +634,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(SmoothedPim.class.getSimpleName())) {
       return new SmoothedPim();
+    }
+    if (s.equals(SmoothedPimFrames.class.getSimpleName())) {
+      return new SmoothedPimFrames();
     }
     if (s.equals(PhysicallyNonlinearSmoothedPim.class.getSimpleName())) {
       return new PhysicallyNonlinearSmoothedPim();
