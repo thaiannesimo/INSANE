@@ -49,7 +49,7 @@ public class TimoshenkoPlaneFrameSPIM extends PlaneFrame{
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a new PlaneFrame.
+   * Constructs a new TimoshenkoPlaneFrameSPIM.
    */
   public TimoshenkoPlaneFrameSPIM() {
   }
@@ -69,7 +69,7 @@ public class TimoshenkoPlaneFrameSPIM extends PlaneFrame{
   @Override
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix smoothedShapes, IMatrix coords)  {
     // Initialization of the internal variables operator
-    IMatrix b = new IMatrix(3, 2 * smoothedShapes.getNumCol());
+    IMatrix b = new IMatrix(3, 3 * smoothedShapes.getNumCol());
 
     for (int i = 0; i < smoothedShapes.getNumCol(); i++) {
       b.setElement(0, (3*i), smoothedShapes.getElement(0, i)); //Related to normal strains
@@ -98,98 +98,156 @@ public class TimoshenkoPlaneFrameSPIM extends PlaneFrame{
     eAux.setIdentity();
     eAux.setElement(0, 0, e.getElement(2, 2) * gps.getArea()); //E*A product
     eAux.setElement(1, 1, e.getElement(0, 0) * (gps.getArea()*gps.getFormFactorY())); //G*A*shearfactor product
-    eAux.setElement(0, 0, e.getElement(1, 1) * gps.getInertiaZ()); //E*Iz product 
+    eAux.setElement(2, 2, e.getElement(1, 1) * gps.getInertiaZ()); //E*Iz product 
     return eAux;
   }
   
+  
+  /*
+   * @Override public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
+   * // Cn is the global nodal coordinates IMatrix localNodalCoordinates = new
+   * IMatrix(cn.getNumRow(), cn.getNumCol());
+   * 
+   * // Getting the first two nodes of the support domain as a reference double
+   * x1 = cn.getElement(0, 0); double y1 = cn.getElement(0, 1); double x2 =
+   * cn.getElement(1, 0); double y2 = cn.getElement(1, 1); double distance =
+   * Math.pow(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2), 0.5); double sin
+   * = (y2 - y1) / distance; double cos = (x2 - x1) / distance;
+   * 
+   * // Defining the rotation matrix in two dimensional IMatrix rotationMatrix2D
+   * = new IMatrix(2, 2); rotationMatrix2D.setElement(0, 0, cos);
+   * rotationMatrix2D.setElement(0, 1, sin); rotationMatrix2D.setElement(1, 0,
+   * -sin); rotationMatrix2D.setElement(1, 1, cos);
+   * 
+   * 
+   * // Rotating nodal coordinates for (int i = 0; i < cn.getNumRow(); i++) {
+   * IVector auxVector = new IVector(2); auxVector = cn.getRowInVectorForm(i);
+   * localNodalCoordinates.setRow(i, rotationMatrix2D.mul(auxVector)); } return
+   * localNodalCoordinates; }
+   */
+  
+ // 
   @Override
-  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+  public IMatrix  getLocalCartesianNodalCoordsMatrix(IMatrix cN) {
 
-    // Calculating EDGE ("element") length, cos and sin
-    IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1));
-    IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1));
-    double l = point1.distance(point2);
-    double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
-    double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
-
-    // "Default" transformation matrix
-    IMatrix t = new IMatrix(6, 6);
-    t.setElement(0, 0, cos);
-    t.setElement(0, 1, sin);
-    t.setElement(1, 0, -sin);
-    t.setElement(1, 1, cos);
-    t.setElement(2, 2, 1.0);
-    t.setElement(3, 3, cos);
-    t.setElement(3, 4, sin);
-    t.setElement(4, 3, -sin);
-    t.setElement(4, 4, cos);
-    t.setElement(5, 5, 1.0);
-
-    return t;
+    //Global unity vectors (defining the global axis)
+    double[] X = {1.0,0.0,0.0};
+    double[] Y = {0.0,1.0,0.0};
+    double[] Z = {0.0,0.0,1.0};
+    
+    //Global unity vectors
+    IVector globalX = new IVector(X);
+    IVector globalY = new IVector(Y);
+    IVector globalZ = new IVector(Z);
+    
+    //Vector (auxiliary) on the local plane 'xz'
+    IVector auxVxz = new IVector(3);
+    //Vector with its components defined as the difference between the first two rows
+    IVector auxCn = new IVector(3);
+    for(int i = 0;i < cN.getNumCol();i++) {
+    auxCn.setElement(i, cN.getElement(1, i) - cN.getElement(0, i));
+    }   
+    //Distance between the first two rows (points) of the matrix cn
+    double distance = 0.0;
+    for(int i = 0;i < cN.getNumCol();i++) {
+    distance = distance + Math.pow(auxCn.getElement(i), 2);
+    }   
+   distance = Math.pow(distance, 0.5);
+   
+    //Defining the local axis 'x'
+    double[] x = {auxCn.getElement(0)/distance,auxCn.getElement(1)/distance,
+        auxCn.getElement(2)/distance};
+   
+    IVector localX = new IVector(x);
+    IVector localY = new IVector(3);
+    IVector localZ = new IVector(3);
+    
+    auxVxz.setElement(0, 0.0);
+    auxVxz.setElement(1, 0.0);
+    auxVxz.setElement(2, 1.0);
+    
+    localY.set(auxVxz.cross(localX).scale2((1/auxVxz.norm())));
+    localZ.set(localX.cross(localY));
+    
+    //Matrix of the local coordinates (after the transformation)
+    IMatrix transform = new IMatrix(3,3);
+    
+    transform.setElement(0, 0, localX.dot(globalX));
+    transform.setElement(0, 1, localX.dot(globalY));
+    transform.setElement(0, 2, localX.dot(globalZ));
+    
+    transform.setElement(1, 0, localY.dot(globalX));
+    transform.setElement(1, 1, localY.dot(globalY));
+    transform.setElement(1, 2, localY.dot(globalZ));
+    
+    transform.setElement(2, 0, localZ.dot(globalX));
+    transform.setElement(2, 1, localZ.dot(globalY)); 
+    transform.setElement(2, 2, localZ.dot(globalZ));
+    
+    for(int i = 0;i < cN.getNumRow();i++) {
+      cN.setRow(i, transform.mul(cN.getRowInVectorForm(i)));
+    }   
+    return cN;
   }
   
-  @Override
-  public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
-    // Calculating EDGE (element) length, cos and sin
-    IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-    IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
-    double l = point1.distance(point2);
-    double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
-    double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
-
-    // "Default" transformation matrix
-    IMatrix t = new IMatrix(3, 3);
-    t.setElement(0, 0, cos);
-    t.setElement(0, 1, sin);
-    t.setElement(1, 0, -sin);
-    t.setElement(1, 1, cos);
-    t.setElement(2, 2, 1.0);
-    return t;
-  }
-  
-  @Override
-  public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    // Calculating EDGE (element) length, cos and sin
-    IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-    IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
-    // double l = point1.distance(point2);
-    double vx = point2.getX() - point1.getX();
-    double vy = point2.getY() - point1.getY();
-    double vz = point2.getZ() - point1.getZ();
-
-    double tol = 0.0000001;
-    if (Math.abs(vx) < tol) {
-      vx = 0.0;
-    }
-    if (Math.abs(vy) < tol) {
-      vy = 0.0;
-    }
-    if (Math.abs(vz) < tol) {
-      vz = 0.0;
-    }
-
-    double[] angles = { 0, 0, 0 };
-    angles[0] = 0.0;
-    angles[1] = 0.0;
-    if (vy > 0.0 && vx < 0.0) {
-      angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-    } else if (vy < 0.0 && vx < 0.0) {
-      angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
-    } else if (vy < 0.0 && vx > 0.0) {
-      angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-    } else if (vx > 0.0 && vy == 0.0) {
-      angles[2] = 0.0;
-    } else if (vx < 0.0 && vy == 0.0) {
-      angles[2] = Math.PI;
-    } else if (vy > 0.0 && vx == 0.0) {
-      angles[2] = Math.PI / 2.0;
-    } else if (vy < 0.0 && vx == 0.0) {
-      angles[2] = 3.0 * (Math.PI / 2.0);
-    } else {
-      angles[2] = Math.atan(vy / vx);
-    }
-
-    return angles;
+  //@Override
+  public IMatrix getRotationMatrixStiffness(IMatrix cN) {
+  //Global unity vectors (defining the global axis)
+    double[] X = {1.0,0.0,0.0};
+    double[] Y = {0.0,1.0,0.0};
+    double[] Z = {0.0,0.0,1.0};
+    
+    //Global unity vectors
+    IVector globalX = new IVector(X);
+    IVector globalY = new IVector(Y);
+    IVector globalZ = new IVector(Z);
+    
+    //Vector (auxiliary) on the local plane 'xz'
+    IVector auxVxz = new IVector(3);
+    //Vector with its components defined as the difference between the first two rows
+    IVector auxCn = new IVector(3);
+    for(int i = 0;i < cN.getNumCol();i++) {
+    auxCn.setElement(i, cN.getElement(1, i) - cN.getElement(0, i));
+    }   
+    //Distance between the first two rows (points) of the matrix cn
+    double distance = 0.0;
+    for(int i = 0;i < cN.getNumCol();i++) {
+    distance = distance + Math.pow(auxCn.getElement(i), 2);
+    }   
+   distance = Math.pow(distance, 0.5);
+   
+    //Defining the local axis 'x'
+    double[] x = {auxCn.getElement(0)/distance,auxCn.getElement(1)/distance,
+        auxCn.getElement(2)/distance};
+   
+    IVector localX = new IVector(x);
+    IVector localY = new IVector(3);
+    IVector localZ = new IVector(3);
+    
+    auxVxz.setElement(0, 0.0);
+    auxVxz.setElement(1, 0.0);
+    auxVxz.setElement(2, 1.0);
+    
+    localY.set(auxVxz.cross(localX).scale2((1/auxVxz.norm())));
+    localZ.set(localX.cross(localY));
+    
+    //Matrix of the local coordinates (after the transformation)
+    IMatrix transform = new IMatrix(3,3);
+    
+    transform.setElement(0, 0, localX.dot(globalX));
+    transform.setElement(0, 1, localX.dot(globalY));
+    transform.setElement(0, 2, localX.dot(globalZ));
+    
+    transform.setElement(1, 0, localY.dot(globalX));
+    transform.setElement(1, 1, localY.dot(globalY));
+    transform.setElement(1, 2, localY.dot(globalZ));
+    
+    transform.setElement(2, 0, localZ.dot(globalX));
+    transform.setElement(2, 1, localZ.dot(globalY)); 
+    transform.setElement(2, 2, localZ.dot(globalZ));  
+    
+    return transform;
+    
   }
   
   @Override
