@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoBeamSPIM;
+import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoPlaneFrameSPIM;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -125,12 +126,14 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModelFrames;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain1D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -1184,6 +1187,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+                }
+              }else if (intDom instanceof EdgeBasedSmoothingDomain1D) {
+                //The <Edge>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Edge"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((EdgeBasedSmoothingDomain1D) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
                 }
               } else if (intDom instanceof CellBasedSmoothingDomain) {
                 //The <Face>
@@ -4083,9 +4093,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmNode.addChild(fac.createOMText(((EdgeBasedSmoothingDomain) intDom).getEdge().getId()));
             elmIntDom.addChild(elmNode);
           } 
+          
+          if (intDom instanceof EdgeBasedSmoothingDomain1D) {
+            //Create the <Edge>
+            OMElement elmNode = fac.createOMElement("Edge", Persistence.getOmNs());
+            elmNode.addChild(fac.createOMText(((EdgeBasedSmoothingDomain1D) intDom).getEdge().getId()));
+            elmIntDom.addChild(elmNode);
+          }
 
           if (intDom instanceof CellBasedSmoothingDomain) {
-            //Create the <Fece>
+            //Create the <Face>
             OMElement elmNode = fac.createOMElement("Face", Persistence.getOmNs());
             elmNode.addChild(fac.createOMText(((CellBasedSmoothingDomain) intDom).getFace().getId()));
             elmIntDom.addChild(elmNode);
@@ -5301,7 +5318,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Setting the header of the file
       String header = "";
       header += "integrationdomain" + this.COMMA_DELIMITER;
-      if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+      if (this.discreteModel instanceof SmoothedPimMeshfreeModel || 
+          this.discreteModel instanceof SmoothedPimMeshfreeModelFrames) {
         header += "SmoothingArea" + this.COMMA_DELIMITER;
       }
       header += "cellsnumber" + this.COMMA_DELIMITER;
@@ -5309,15 +5327,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       header += "pointsnumber" + this.COMMA_DELIMITER;
 
       //Set the number of cells and number of points depending on the model
-      if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+      if (this.discreteModel instanceof SmoothedPimMeshfreeModel ||
+          this.discreteModel instanceof SmoothedPimMeshfreeModelFrames) {
         if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2
-            && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM)) {
+            && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM ||
+                this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoPlaneFrameSPIM)) {
           //Set two points for each cell
           header += "v1" + this.COMMA_DELIMITER;
           header += "v2" + this.COMMA_DELIMITER;
           header += "nx" + this.COMMA_DELIMITER;
           header += "ny" + this.NEW_LINE_SEPARATOR;
-        }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM){
+        }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM ||
+            this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoPlaneFrameSPIM){
           //Set a point for the integration cell (which is a point)
           header += "v1" + this.COMMA_DELIMITER;
           header += "nx" + this.NEW_LINE_SEPARATOR;
@@ -5366,7 +5387,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(this.COMMA_DELIMITER);
 
           //The area of the smoothing domain
-          if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+          if (this.discreteModel instanceof SmoothedPimMeshfreeModel ||
+              this.discreteModel instanceof SmoothedPimMeshfreeModelFrames) {
             fileWriter.append(String.valueOf(fmt.format(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA))));
             fileWriter.append(this.COMMA_DELIMITER);
           }
@@ -5391,15 +5413,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           }
 
           //Appending the outward normal
-          if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+          if (this.discreteModel instanceof SmoothedPimMeshfreeModel ||
+              this.discreteModel instanceof SmoothedPimMeshfreeModelFrames) {
             if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2 
-                && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM)) {
+                && !(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM ||
+                    this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoPlaneFrameSPIM)) {
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.COMMA_DELIMITER);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[1])));
               fileWriter.append(this.NEW_LINE_SEPARATOR);
-            }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM) {
+            }else if(this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM ||
+                this.discreteModel.getGlobalAnalysisModel() instanceof TimoshenkoPlaneFrameSPIM) {
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.NEW_LINE_SEPARATOR); //Break the line in the csv file
@@ -5747,7 +5772,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
-        if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
+        if (this.discreteModel instanceof SmoothedPimMeshfreeModel ||
+            this.discreteModel instanceof SmoothedPimMeshfreeModelFrames) {
           header += "SmoothingDomain" + this.COMMA_DELIMITER;
           header += "SmoothingArea" + this.COMMA_DELIMITER;
         }
