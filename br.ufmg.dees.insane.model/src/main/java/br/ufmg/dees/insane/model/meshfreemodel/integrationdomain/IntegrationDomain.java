@@ -445,6 +445,9 @@ public class IntegrationDomain {
 		if (st.equals(EdgeBasedSmoothingDomain.class.getSimpleName())) {
 			return new EdgeBasedSmoothingDomain();
 		}
+    if (st.equals(EdgeBasedSmoothingDomain1D.class.getSimpleName())) {
+      return new EdgeBasedSmoothingDomain1D();
+    }
 		if (st.equals(CellBasedSmoothingDomain.class.getSimpleName())) {
 			return new CellBasedSmoothingDomain();
 		}
