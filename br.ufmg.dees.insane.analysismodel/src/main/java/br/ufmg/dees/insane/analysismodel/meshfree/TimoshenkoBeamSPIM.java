@@ -87,6 +87,13 @@ public class TimoshenkoBeamSPIM extends Beam {
 
     return b;
   }
+ 
+  //This method receives the GlobalCartesianNodalCoords matrix and returns
+  //the LocalCartesianNodalCoords
+  @Override
+  public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
+    return cn;
+  }
   
 //Returning the terms of the constitutive matrix
   @Override
