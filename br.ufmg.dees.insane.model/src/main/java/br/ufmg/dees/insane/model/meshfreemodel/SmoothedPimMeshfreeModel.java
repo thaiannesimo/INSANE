@@ -292,7 +292,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	 * equal to the number of nodes in the general support domain associated to the smoothing domain. The 
 	 * first line contains the smoothed derivatives in the X direction, and so on. 
 	 */
-	private void computeSmoothedShapeFunctionsDerivatives() {
+	protected void computeSmoothedShapeFunctionsDerivatives() {
 
 		ListIterator<IntegrationDomain> smoothingDomains = this.getIntegrationDomains().listIterator();
 		while (smoothingDomains.hasNext()) {
@@ -322,7 +322,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					//The Jacobian of transformation of the integration cell
 					double jac = 1.0;
 
-					if(integrationCell.getAnalysisModel().getLabel() != "TimoshenkoBeamSPIM") {				  
+					if(integrationCell.getAnalysisModel().getLabel() != "TimoshenkoBeamSPIM" &&
+					    integrationCell.getAnalysisModel().getLabel() != "TimoshenkoPlaneFrameSPIM") {				  
 					  jac = integrationCell.getJacobianTransformation(supportDomain.getDegeneration());
 					}
 					/*
