@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 30;
+	private double increment = 5;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -2078,26 +2078,22 @@ public class DiscontinuityByGfem {
 								lastPoint.getZ() + this.increment * directionVector.getZ());
 						this.nextLastTheta0 = this.getThetaOnPropagation(directionVector);
 
-						IPoint3d extendedIntersection;
+						IPoint3d intersection;
 
 						if (!this.isThisPointInOrOnDomain(this.nextLastPoint, this.model)) {
-							firstElementPoint = (IPoint3d) currentElement
-									.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-							secondElementPoint = lastPoint;
+							firstElementPoint = lastPoint;
+							secondElementPoint = nextLastPoint;
 							edgeDiscontinuityTip = null;
 							for (int i = 0; i < currentElementEdges.size(); i++) {
 								pIni = currentElementEdges.get(i).getNodes().get(0);
 								pFin = currentElementEdges.get(i).getNodes()
 										.get(currentElementEdges.get(i).getNodes().size() - 1);
-								extendedIntersection = ComputationalGeometry.intersectionIncludingExtension(
+								intersection = ComputationalGeometry.intersection(
 										firstElementPoint, secondElementPoint, pIni, pFin);
-								if (extendedIntersection != null) {
-									if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
-										if (extendedIntersection.distance(secondElementPoint) < extendedIntersection
-												.distance(firstElementPoint)) {
-											this.nextLastPoint = extendedIntersection;
+								if (intersection != null) {
+									if (ComputationalGeometry.isPointOnStraightLine(intersection, pIni, pFin)) {
+											this.nextLastPoint = intersection;
 											break;
-										}
 									}
 								}
 							}
@@ -3292,7 +3288,6 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 0.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
