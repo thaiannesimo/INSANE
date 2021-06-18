@@ -151,8 +151,9 @@ public abstract class AnalysisSelector {
       // (* Deactivating all automatic generated internal elements.
       // They are still used to interpolate nodal evaluated
       // variables during visual post-processing. *)
-      model.deactivateAllInternalElements();
-
+      if (SolverPreDefinedModel.getSolve()) {
+        model.deactivateAllInternalElements();
+      }
     }
 
     if (SolverPreDefinedModel.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
