@@ -2823,7 +2823,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 0.0;
+		dinit = 1.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2858,13 +2858,6 @@ public class DiscontinuityByGfem {
 														// transformation (detJ).
 			representation.setAnalysisModel(element.getAnalysisModel());
 			representation.setCm(this.discreteConstitutiveModel);
-
-//			double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt)
-//					.getElement(0, 0);
-//
-//			if (ft < 0.0) {
-//				ft = 0.1 * Math.abs(ft);
-//			}
 
 			PrescribedDegeneration pdg = new PrescribedDegeneration();
 			pdg.setLabel(this.label + "-IP-" + (i + 1));
