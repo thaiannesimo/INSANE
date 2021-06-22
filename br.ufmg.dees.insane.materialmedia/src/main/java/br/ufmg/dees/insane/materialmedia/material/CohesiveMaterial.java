@@ -38,17 +38,16 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing LinearElasticIsotropic.
+ * 
  * @author Natalia
  * @since 23/03/2021, last version 30/03/2021
  */
 public class CohesiveMaterial extends Material implements Serializable, Documentable {
 
   private static final long serialVersionUID = 1L;
- 
 
   private CohesiveLaw cohesiveLaw;
-  
-  
+
   /**
    * 
    * 
@@ -57,11 +56,15 @@ public class CohesiveMaterial extends Material implements Serializable, Document
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
+
   }
 
   /**
-   * Constructs a Linear Elastic Isotropic Material and sets its label to "LinearElasticIsotropic", its elasticity
-   * modulus to elast, its poisson ratio to ni, its shear modulus to shearmod, its SHEAR_FACTOR and its THERMAL_COEFF.
+   * Constructs a Linear Elastic Isotropic Material and sets its label to
+   * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson
+   * ratio to ni, its shear modulus to shearmod, its SHEAR_FACTOR and its
+   * THERMAL_COEFF.
+   * 
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
@@ -77,58 +80,83 @@ public class CohesiveMaterial extends Material implements Serializable, Document
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(CohesiveMaterial.F_T, ft);
-    //this.setMaterialValues(BrittleMaterial.K_R, kr);
+    // this.setMaterialValues(BrittleMaterial.K_R, kr);
   }
 
-  @Override
+  // @Override
+  // public IMatrix getPt() {
+  // // Checking if the values are set
+  // // Some problems do not require all material attributes to be set
+  // // Ex.: A PlaneTruss needs only the elasticity
+  // double elasticity = 0;
+  // double poisson = 0;
+  // double shearModulus = 0;
+  //
+  // if (this.getMaterialValues().containsKey(Material.E0)) {
+  // elasticity = this.getMaterialValues(Material.E0);
+  // }
+  //
+  // if (this.getMaterialValues().containsKey(Material.POISSON)) {
+  // poisson = this.getMaterialValues(Material.POISSON);
+  // }
+  //
+  // if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+  // shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+  // } else {
+  // shearModulus = elasticity / (2.0 * (1.0 + poisson));
+  // }
+  //
+  // IMatrix pt = new IMatrix(6, 6);
+  // pt.setElement(0, 0, elasticity);
+  // pt.setElement(0, 1, poisson);
+  // pt.setElement(0, 2, poisson);
+  // pt.setElement(1, 0, poisson);
+  // pt.setElement(1, 1, elasticity);
+  // pt.setElement(1, 2, poisson);
+  // pt.setElement(2, 0, poisson);
+  // pt.setElement(2, 1, poisson);
+  // pt.setElement(2, 2, elasticity);
+  // pt.setElement(3, 3, shearModulus);
+  // pt.setElement(4, 4, shearModulus);
+  // pt.setElement(5, 5, shearModulus);
+  //
+  // return pt;
+  // }
+
   public IMatrix getPt() {
-    // Checking if the values are set
-    // Some problems do not require all material attributes to be set
-    // Ex.: A PlaneTruss needs only the elasticity
-    double elasticity = 0;
-    double poisson = 0;
-    double shearModulus = 0;
+    IMatrix pt = new IMatrix(3, 3);
+    pt.setElement(0, 0, this.getCohesiveLaw().getTangentModulus(0.0));
+    return null;
 
-    if (this.getMaterialValues().containsKey(Material.E0)) {
-      elasticity = this.getMaterialValues(Material.E0);
-    }
+  }
 
-    if (this.getMaterialValues().containsKey(Material.POISSON)) {
-      poisson = this.getMaterialValues(Material.POISSON);
-    }
+  // @Override
+  // public IMatrix getPt(IMatrix e) {
+  // return this.getPt();
+  // }
 
-    if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
-      shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
-    } else {
-      shearModulus = elasticity / (2.0 * (1.0 + poisson));
-    }
-        
-    IMatrix pt = new IMatrix(6, 6);
-    pt.setElement(0, 0, elasticity);
-    pt.setElement(0, 1, poisson);
-    pt.setElement(0, 2, poisson);
-    pt.setElement(1, 0, poisson);
-    pt.setElement(1, 1, elasticity);
-    pt.setElement(1, 2, poisson);
-    pt.setElement(2, 0, poisson);
-    pt.setElement(2, 1, poisson);
-    pt.setElement(2, 2, elasticity);
-    pt.setElement(3, 3, shearModulus);
-    pt.setElement(4, 4, shearModulus);
-    pt.setElement(5, 5, shearModulus);
-
+  public IMatrix getPt(double w) {
+    IMatrix pt = new IMatrix(3, 3);
+    pt.setElement(0, 0, this.getCohesiveLaw().getTangentModulus(w));
+    // pt.setElement(1, 1, this.getLawY().getTangentModulus(e.getElement(1,
+    // 1)));
+    // pt.setElement(2, 2, this.getLawZ().getTangentModulus(e.getElement(2,
+    // 2)));
     return pt;
   }
 
-  @Override
-  public IMatrix getPt(IMatrix e) {
-    return this.getPt();
+  public IMatrix getPs(double w) {
+    IMatrix ps = new IMatrix(3, 3);
+    ps.setElement(0, 0, this.getCohesiveLaw().getSecantModulus(w));
+    // ps.setElement(0, 0, this.getLawX().getSecantModulus(e.getElement(0, 0)));
+    // ps.setElement(1, 1, this.getLawY().getSecantModulus(e.getElement(1, 1)));
+    // ps.setElement(2, 2, this.getLawZ().getSecantModulus(e.getElement(2, 2)));
+    return ps;
   }
-
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPt();
-  }
+  // @Override
+  // public IMatrix getPs(IMatrix e) {
+  // return this.getPt();
+  // }
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {

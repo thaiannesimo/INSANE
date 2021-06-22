@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -10,31 +12,59 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.HashMap;
 
 public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveModel {
-
   private static final long serialVersionUID = 1L;
   private String label = this.getClass().getSimpleName();
+  private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
+  private static final String SECANT_MODULUS = "SECANT_MODULUS";
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    return null;
+    IVector aux = (IVector) cv.get(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS);
+
+    IMatrix tangModulus = new IMatrix(aux.getSize(), aux.getSize());
+    for (int i = 0; i < aux.getSize(); i++) {
+      tangModulus.setElement(i, i, aux.getElement(i));
+    }
+    IMatrix ct = am.getDualInternalVariablesOperator(tangModulus);
+
+    return ct;
   }
 
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    return null;
+    IVector aux = (IVector) cv.get(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS);
+
+    IMatrix secModulus = new IMatrix(aux.getSize(), aux.getSize());
+    for (int i = 0; i < aux.getSize(); i++) {
+      secModulus.setElement(i, i, aux.getElement(i));
+    }
+
+    IMatrix c = am.getDualInternalVariablesOperator(secModulus);
+
+    return c;
   }
 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
+    CohesiveMaterial cohesiveMat = (CohesiveMaterial) mat;
     double stress;
-    //stress = mat.getStress;
+    //double w = e.getElement(1) - e.getElement(3);
+    double w = e.getElement(0);
+    stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
 
     IVector s = new IVector(1);
-    //s.setElement(0, stress);
+    s.setElement(0, stress);
 
-    //cv.put("E_S", mat.getSecantModulus());
+    IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
+    IVector tangModulus = new IVector(am.getNumberOfDualInternalVariables());
+
+    IMatrix aux1 = cohesiveMat.getPt(w);
+    secModulus.setElement(0, aux1.getElement(0, 0));
+    IMatrix aux2 = cohesiveMat.getPs(w);
+    tangModulus.setElement(0, aux2.getElement(0, 0));
+    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, secModulus);
+    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, tangModulus);
 
     return s;
   }
@@ -48,7 +78,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
   public String getLabel() {
     return this.label;
   }
-  
+
   public void setLabel(String label) {
     this.label = label;
   }
@@ -77,8 +107,12 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
 
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
-    cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+    // cv.put(Degeneration.IVAR, new
+    // IVector(am.getNumberOfInternalVariables()));
+    // cv.put(Degeneration.DIVAR, new
+    // IVector(am.getNumberOfDualInternalVariables()));
+    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, new IVector(am.getNumberOfDualInternalVariables()));
+    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, new IVector(am.getNumberOfDualInternalVariables()));
 
   }
 

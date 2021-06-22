@@ -26,11 +26,24 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw;
 
-
 public interface CohesiveLaw {
 
-  
-  
-  
-  
+  public abstract String getLabel();
+
+  /**
+   * 
+   */
+  public abstract void setLabel(String label);
+
+  /**
+   * 
+   */
+  public abstract double getTangentModulus(double s);
+
+  /**
+   * 
+   */
+  public abstract double getSecantModulus(double slip);
+
+  public abstract double getStress(double slip);
 }

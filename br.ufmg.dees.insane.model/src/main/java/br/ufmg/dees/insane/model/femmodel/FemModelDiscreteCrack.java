@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -36,6 +37,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
@@ -406,27 +408,29 @@ public class FemModelDiscreteCrack extends FemModel {
     CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
     cohesiveElm.setConstitutiveModel(constmodel);
 
-    CohesiveLawHillerborgEs material = new CohesiveLawHillerborgEs();
+    CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
+    CohesiveMaterial material = new CohesiveMaterial();
+    material.setCohesiveLaw(cohesiveLaw);
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
-    dgn.setDegenerationValues(Degeneration.AREA, 8e-2);
-    dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
-    dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
-    dgn.setDegenerationValues(Degeneration.HEIGHT, 0.4);
-    dgn.setDegenerationValues(Degeneration.INERTIA_X, 7.328e-4);
-    dgn.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
-    dgn.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
-    dgn.setDegenerationValues(Degeneration.THICKNESS, 1.0);
-    // dgn.setMaterial(material);
+    // dgn.setDegenerationValues(Degeneration.AREA, 8e-2);
+    // dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
+    // dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
+    // dgn.setDegenerationValues(Degeneration.HEIGHT, 0.4);
+    // dgn.setDegenerationValues(Degeneration.INERTIA_X, 7.328e-4);
+    // dgn.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
+    // dgn.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
+    // dgn.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    dgn.setMaterial(material);
 
     cohesiveElm.addDegeneration(dgn);
 
-    String aModel = this.getAnalysisModelsList().get(0).getLabel();
-    cohesiveElm.setAnalysisModel(this.getAnalysisModel(aModel));
-    cohesiveElm.setGlobalAnalysisModel(cohesiveElm.getAnalysisModel());
-   
+    Line2D aModel = new Line2D();
+    cohesiveElm.setAnalysisModel(aModel);
 
+    String aGlobalModel = this.getAnalysisModelsList().get(0).getLabel();
+    cohesiveElm.setGlobalAnalysisModel(this.getAnalysisModel(aGlobalModel));
     cohesiveElm.init();
 
     this.getElementsList().add(cohesiveElm);
