@@ -2350,11 +2350,13 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				Degeneration degeneration = mps.next();
 				IVector stress = null;
 				try {
-					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+//					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
 				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+				stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
 				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 				IMatrix eigenvalues = ievd.getD();
 				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
@@ -2395,12 +2397,13 @@ public abstract class Element implements Serializable, Comparable<Element> {
 //			strain = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
 //			IMatrix localStrainTensor = elm.getAnalysisModel().getActiveInternalVariablesTensor(strain);
 			try {
-				stress = this.crackTipIntegPoints.get(pos)
-						.mountDualInternalVariableVector(this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
+//				stress = this.crackTipIntegPoints.get(pos).mountDualInternalVariableVector(this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
+				stress = (IVector) this.crackTipIntegPoints.get(pos).getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
 			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+			stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
 			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 //			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(localStrainTensor);
 			IMatrix eigenvalues = ievd.getD();

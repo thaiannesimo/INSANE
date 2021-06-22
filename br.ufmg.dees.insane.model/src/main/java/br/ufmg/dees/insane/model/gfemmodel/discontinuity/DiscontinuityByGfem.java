@@ -133,7 +133,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 5;
+	private double increment = 30;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -3288,6 +3288,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
+		dinit = 0.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -3981,16 +3982,13 @@ public class DiscontinuityByGfem {
 	public IPoint3d getDiscontinuityDirectionByLocalPrincipalStress(Element elm, int pos, IPoint3d previousPoint,
 			IPoint3d tip) {
 		IVector stress = null;
-//		IVector strain;
-//		strain = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-//		IMatrix localStrainTensor = elm.getAnalysisModel().getActiveInternalVariablesTensor(strain);
 		try {
-			stress = elm.getCrackTipIntegPoint().get(pos).mountDualInternalVariableVector(
-					elm.getPointInternalVariables(elm.getCrackTipIntegPoint().get(pos)));
+			stress = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+		stressTensor.trim(elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1, elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 //		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(localStrainTensor);
 		IMatrix eigenvalues = ievd.getD();
@@ -4008,37 +4006,37 @@ public class DiscontinuityByGfem {
 				tip.getZ() - previousPoint.getZ());
 		double scale = 1.0 / (tip.distance(previousPoint));
 		previousDirection.scale(scale);
-
-		IMatrix t = new IMatrix(3, 3);
-		double cos = previousDirection.getX();
-		double sin = previousDirection.getY();
-		t.setElement(0, 0, cos);
-		t.setElement(0, 1, sin);
-		t.setElement(1, 0, -sin);
-		t.setElement(1, 1, cos);
-		t.setElement(2, 2, 1.0);
-
-		IMatrix tt = t.transpose3();
-
-		IVector globalCurrentDirection = new IVector(discontinuityDirection);
-		IVector localCurrentDirection = t.mul(globalCurrentDirection);
-
-		if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
-			localCurrentDirection.scale(-1.0);
-		}
-
-		double limit = Math.sqrt(3.0) / 2.0;
-		if (localCurrentDirection.getElement(0) < limit) {
-			localCurrentDirection.setElement(0, limit);
-			if (localCurrentDirection.getElement(1) >= 0.0) {
-				localCurrentDirection.setElement(1, 0.5);
-			} else {
-				localCurrentDirection.setElement(1, -0.5);
-			}
-
-			globalCurrentDirection = tt.mul(localCurrentDirection);
-			discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
-		}
+//
+//		IMatrix t = new IMatrix(3, 3);
+//		double cos = previousDirection.getX();
+//		double sin = previousDirection.getY();
+//		t.setElement(0, 0, cos);
+//		t.setElement(0, 1, sin);
+//		t.setElement(1, 0, -sin);
+//		t.setElement(1, 1, cos);
+//		t.setElement(2, 2, 1.0);
+//
+//		IMatrix tt = t.transpose3();
+//
+//		IVector globalCurrentDirection = new IVector(discontinuityDirection);
+//		IVector localCurrentDirection = t.mul(globalCurrentDirection);
+//
+//		if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
+//			localCurrentDirection.scale(-1.0);
+//		}
+//
+//		double limit = Math.sqrt(3.0) / 2.0;
+//		if (localCurrentDirection.getElement(0) < limit) {
+//			localCurrentDirection.setElement(0, limit);
+//			if (localCurrentDirection.getElement(1) >= 0.0) {
+//				localCurrentDirection.setElement(1, 0.5);
+//			} else {
+//				localCurrentDirection.setElement(1, -0.5);
+//			}
+//
+//			globalCurrentDirection = tt.mul(localCurrentDirection);
+//			discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
+//		}
 
 		IPoint3d projection = ComputationalGeometry.getVectorProjection(discontinuityDirection, previousDirection);
 
