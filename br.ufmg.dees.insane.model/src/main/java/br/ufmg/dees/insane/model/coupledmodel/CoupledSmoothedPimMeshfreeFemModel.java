@@ -49,7 +49,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemModification;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemRefinement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -67,8 +69,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
-
-import CGAL.Polygon_mesh_processing.Halfedge_pair;
 
 /**
  * This class represent a coupled model that use a SPIM family.
@@ -99,12 +99,17 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashSet<Element> elementList;
 
 //  public static final String EDGE_BOUNDARY = "EDGE_BOUNDARY";
+
+  private int numberOfRefinements = 0; // the number of successive refinements
   
-  // This parameters can be tranformed to user parameters
-  private int numberOfRefinements = 0;  
-  private int maxNumberOfRefinements = 100;
+  // This parameters are setting by the user
+  private String substitutionMethod = ""; // substitution method that will be employed
+  private double factorCriteria = 1.0; // factor to scale the substitution criterion
+  private boolean refineMeshfreeArea = true; // use refinements
+  private boolean convertIntegrationPoint = true; // convert the integration point to a new node
+  private int maxNumberOfRefinements = 100; // define the maximum number of successive refinements
   private double scale = 2.0; // increase the area used to replace the elements for meshfree region
-  private double factorCriticalValue = 1.00; //
+  private double factorCriticalValue = 0.0; // factor to scale the critical value
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
     
   private ArrayList<Double> strainEnergyList;
@@ -237,8 +242,28 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     
     if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
-      this.getLocalizationDataManager().compute();
-      if (this.getLocalizationDataManager().getElementList().size() != 0) {
+      
+      HashSet<Element> sLElementList = new HashSet<>();
+      
+      if (this.substitutionMethod.equals("AcousticTensor")) {
+        this.getLocalizationDataManager().compute();
+        sLElementList = this.getLocalizationDataManager().getElementList();
+      } else if (this.substitutionMethod.equals("StrainEnergy")) {
+        sLElementList = this.averageStrainEnergyCriteria();
+      } else if (this.substitutionMethod.equals("EquivalentStrain")) {
+        sLElementList = this.equivalentStrainCriteria();
+      }
+      
+      /* comentado para testar outra maneira de substituir os elementos */
+//      this.getLocalizationDataManager().compute();
+      /* adicionado para testar outra maneira de substituir os elementos */
+//      HashSet<Element> sLElementList = this.triggerStrainEnergy(); /* usa a energia de deformação */
+//      HashSet<Element> sLElementList = this.trigger(); /* usa a deformação equivalente */
+      
+      if (!sLElementList.isEmpty()) {
+
+        /* comentado para testar outra maneira de substituir os elementos */
+//      if (this.getLocalizationDataManager().getElementList().size() != 0) {
         
         System.out.println("#####################################################################################");
         System.out.println("Substituição FEM -> MESHFREE");
@@ -249,9 +274,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.detectedLocalization = true;
         
         this.numberOfRefinements = 0;
-        
+
+        /* comentado para testar outra maneira de substituir os elementos */
         // get the element list due the region previously determined.
-        HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
+//        HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
+        
 //        this.elementList = this.getElementListBySquare(sLElementList);
         this.elementList = this.getElementListByCircle(sLElementList);
 
@@ -296,7 +323,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       } 
       
       // this code is responsible to perform the refinement process.
-      else if (this.getDomainTopologies().size() > 0 && this.numberOfRefinements < maxNumberOfRefinements) {
+      else if (!this.getDomainTopologies().isEmpty() && this.numberOfRefinements < maxNumberOfRefinements && this.refineMeshfreeArea) {
 //        // auxiliary
 //        boolean wasRefined = false;
 
@@ -735,9 +762,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
 
-//      System.out.println("******************************************************************************************************");
-//      System.out.println("Nó: " + node.getLabel());
-//      System.out.println("******************************************************************************************************");
+      System.out.println("******************************************************************************************************");
+      System.out.println("Nó: " + node.getLabel());
+      System.out.println("******************************************************************************************************");
       
       // get the fem vertex
       Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
@@ -1128,36 +1155,42 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private void setStateVariableToNewNodesAndRemoveElementsFromModel(HashSet<Element> elementList, IHashMap<String, Node> newNodesList) {
     ArrayList<Node> newNodesArrayList = new ArrayList<Node>();
     for (Element element : elementList) {
-      Node node = newNodesList.get(element.getLabel());
       
-      // get natural coordinates
-      IPoint3d naturalCoords = element.getNaturalCoords(node.getPoint());
-      IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
-      
-      // vectors with the nodal values
-      IVector svxVector = new IVector(element.getIncidence().size());
-      IVector svyVector = new IVector(element.getIncidence().size());
-
-      // fill the vectors with the nodal values
-      DoublePointValues doublePointValue = new DoublePointValues();
-      int i = 0;
-      for (ElementNode elemNode : element.getIncidence()) {
-        DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
-        svxVector.setElement(i, dpv.getDoublePointValue(0));
-        svyVector.setElement(i, dpv.getDoublePointValue(1));
-        i++;
+      if (convertIntegrationPoint) {
+        Node node = newNodesList.get(element.getLabel());
+        
+        // get natural coordinates
+        IPoint3d naturalCoords = element.getNaturalCoords(node.getPoint());
+        IVector shapeFunctions = element.getShape().getShapeFunction(naturalCoords.getCoords(), null);
+        
+        // vectors with the nodal values
+        IVector svxVector = new IVector(element.getIncidence().size());
+        IVector svyVector = new IVector(element.getIncidence().size());
+  
+        // fill the vectors with the nodal values
+        DoublePointValues doublePointValue = new DoublePointValues();
+        int i = 0;
+        for (ElementNode elemNode : element.getIncidence()) {
+          DoublePointValues dpv = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.STATE_VARIABLE);
+          svxVector.setElement(i, dpv.getDoublePointValue(0));
+          svyVector.setElement(i, dpv.getDoublePointValue(1));
+          i++;
+        }
+        
+        // interpolate the values to the specified point
+        doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
+        doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
+        
+        // save the state variable on the node
+        node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
+        newNodesArrayList.add(node);
       }
-      
-      // interpolate the values to the specified point
-      doublePointValue.addDoublePointValue(0, shapeFunctions.dot(svxVector));
-      doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
-      
-      // save the state variable on the node
-      node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
-      newNodesArrayList.add(node);
       this.getElementsList().remove(element);
     }
-    this.setNewNodesList(newNodesArrayList);
+    
+    if (!newNodesArrayList.isEmpty()) {
+      this.setNewNodesList(newNodesArrayList);
+    }
   }
   
   /**
@@ -1270,8 +1303,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * Update meshfree nodes list
    */
   private void updateMeshfreeNodesList() {
-    for (Node node : this.newNodesList) {
-      this.meshfreeNodesList.add(node);
+    if (this.newNodesList != null) {
+      for (Node node : this.newNodesList) {
+        this.meshfreeNodesList.add(node);
+      }
     }
   }
   
@@ -1408,15 +1443,71 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   
-  private HashSet<Element> trigger(){
+  private HashSet<Element> equivalentStrainCriteria(){
     HashSet<Element> elemList = new HashSet<Element>();
     for (Element element : this.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
         double eq = (Double) dg.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
         double k = (Double) dg.getRepresentation().getConstitutiveVariables("KAPPA");
         
-        if (eq >= (0.6 * k)) {
+        if (eq >= (this.factorCriteria * k)) {
           elemList.add(element);
+        }
+      }
+    }
+    
+    return elemList;
+  }
+  
+  private HashSet<Element> averageStrainEnergyCriteria(){
+    HashSet<Element> elemList = new HashSet<Element>();
+    IHashMap<Element, Double> strainEnergyMap = new IHashMap<>(); 
+    double totalArea = 0.0;
+    double strainEnergyArea = 0.0;
+    
+    for (Element element : this.getElementsList()) {
+      double strainEnergy = 0.0;
+      double area = 0.0;
+      
+      for (Degeneration dg : element.getDegenerations()) {
+        IVector stress = (IVector) dg.getRepresentation().getConstitutiveVariables("DIVAR");
+        IVector strain = (IVector) dg.getRepresentation().getConstitutiveVariables("IVAR");
+        area = this.femHeds.getFace(element.getLabel()).faceToPolygon().getArea();
+        strainEnergy = 0.5 * stress.dot(strain);
+      }
+      
+      totalArea = totalArea + area;
+      strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+      strainEnergyMap.put(element, strainEnergy);
+    }
+
+    if (!this.getIntegrationDomains().isEmpty()) {
+      for (IntegrationDomain intDom : this.getIntegrationDomains()) {
+        double strainEnergy = 0.0;
+        double area = 0.0;
+        IVector stress = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("DIVAR");
+        IVector strain = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("IVAR");
+        area = (Double)((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA);
+        strainEnergy = 0.5 * stress.dot(strain);
+        
+        totalArea = totalArea + area;
+        strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+      }
+    }
+    
+    double averageStrainEnergy = strainEnergyArea / totalArea;
+    
+    if (averageStrainEnergy != 0.0) {
+      Set<Element> strainEnergyMapKey = strainEnergyMap.keySet();
+      if (strainEnergyMapKey != null) {
+        if (strainEnergyMapKey.size() > 0) {
+          Iterator<Element> keyIterator = strainEnergyMapKey.iterator();
+          while (keyIterator.hasNext()) {
+            Element element = (Element) keyIterator.next();
+            if (strainEnergyMap.get(element) >= this.factorCriteria * averageStrainEnergy) {
+              elemList.add(element);
+            }
+          }
         }
       }
     }
@@ -1481,7 +1572,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
       while (vertexListIterator.hasNext() && !refine) {
         Vertex vertex = (Vertex) vertexListIterator.next();
-        if (vertex.getValue("VERTEX_REFINED") == null) {
+        if (vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED) == null) {
           refine = true;
         }
       }
@@ -1524,11 +1615,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       String id = "";
       Vertex vertex;
       boolean isMid = false;
-      if (face.getIValue("VERTEX_CENTROID") != null) {
-        vertex = (Vertex) face.getIValue("VERTEX_CENTROID");
+      if (face.getIValue(CoupledMeshfreeFemDataManager.VERTEX_CENTROID) != null) {
+        vertex = (Vertex) face.getIValue(CoupledMeshfreeFemDataManager.VERTEX_CENTROID);
         id = vertex.getId();
-      } else if (face.getIValue("VERTEX_MID_POINT") != null) {
-        vertex = (Vertex) face.getIValue("VERTEX_MID_POINT");
+      } else if (face.getIValue(CoupledMeshfreeFemDataManager.VERTEX_MID_POINT) != null) {
+        vertex = (Vertex) face.getIValue(CoupledMeshfreeFemDataManager.VERTEX_MID_POINT);
         id = vertex.getId();
         isMid = true;
       }
@@ -1727,7 +1818,79 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public LinkedList<Edge> getOuterDomainEdgeBoundaryList() {
     return outerDomainEdgeBoundaryList;
   }
-  
+
+  public boolean isConvertIntegrationPoint() {
+    return convertIntegrationPoint;
+  }
+
+  public String getSubstitutionMethod() {
+    return substitutionMethod;
+  }
+
+  public void setSubstitutionMethod(String substitutionMethod) {
+    this.substitutionMethod = substitutionMethod;
+  }
+
+  public double getFactorCriteria() {
+    return factorCriteria;
+  }
+
+  public void setFactorCriteria(double factorCriteria) {
+    this.factorCriteria = factorCriteria;
+  }
+
+  public boolean isRefineMeshfreeArea() {
+    return refineMeshfreeArea;
+  }
+
+  public void setRefineMeshfreeArea(boolean refine) {
+    this.refineMeshfreeArea = refine;
+  }
+
+  public int getNumberOfRefinements() {
+    return numberOfRefinements;
+  }
+
+  public void setNumberOfRefinements(int numberOfRefinements) {
+    this.numberOfRefinements = numberOfRefinements;
+  }
+
+  public int getMaxNumberOfRefinements() {
+    return maxNumberOfRefinements;
+  }
+
+  public void setMaxNumberOfRefinements(int maxNumberOfRefinements) {
+    this.maxNumberOfRefinements = maxNumberOfRefinements;
+  }
+
+  public double getScale() {
+    return scale;
+  }
+
+  public void setScale(double scale) {
+    this.scale = scale;
+  }
+
+  public double getFactorCriticalValue() {
+    return factorCriticalValue;
+  }
+
+  public void setFactorCriticalValue(double factorCriticalValue) {
+    this.factorCriticalValue = factorCriticalValue;
+  }
+
+  public int getNumberOfMonomials() {
+    return numberOfMonomials;
+  }
+
+  public void setNumberOfMonomials(int numberOfMonomials) {
+    this.numberOfMonomials = numberOfMonomials;
+  }
+
+  public void setConvertIntegrationPoint(boolean convertIntegrationPoint) {
+    this.convertIntegrationPoint = convertIntegrationPoint;
+  }
+
   
   
 }

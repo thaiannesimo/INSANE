@@ -73,6 +73,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
 //  
 //  private IHashMap<String, LinkedList<Edge>> edgeBoundary;
   
+  
+  
   public CoupledMeshfreeFemModification() {
     super();
     this.regions = new IHashMap<Integer, ArrayList<Face>>();
@@ -147,7 +149,9 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
       this.setFaceAttributes(f, element);
 
       // convert the integration point in a node
-      this.convertIntegrationPointToNode(element, f);
+      if (((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).isConvertIntegrationPoint()) {
+        this.convertIntegrationPointToNode(element, f);
+      }
       
       if (regions.isEmpty()) {
         regions.put(1, new ArrayList<Face>());
