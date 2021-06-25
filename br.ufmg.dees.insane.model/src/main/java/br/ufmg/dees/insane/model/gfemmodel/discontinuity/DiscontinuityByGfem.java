@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -133,7 +134,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 30;
+	private double increment = 5;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -1288,14 +1289,20 @@ public class DiscontinuityByGfem {
 			}
 		}
 
-		for (int i = 0; i < elemDiscontinuity.get(k).getIncidence().size(); i++) {
-			if (!interceptedEdge.getNodes().contains(elemDiscontinuity.get(k).getIncidence().get(i))
-					|| edgeInterceptedByExtension.getNodes().contains(elemDiscontinuity.get(k).getIncidence().get(i))) {
-				if (!nodesNotEnriched.contains(elemDiscontinuity.get(k).getIncidence().get(i).getNode())) {
-					nodesNotEnriched.add(elemDiscontinuity.get(k).getIncidence().get(i).getNode());
+//			for (int i = 0; i < elemDiscontinuity.get(k).getIncidence().size(); i++) {
+//				if (!nodesNotEnriched.contains(elemDiscontinuity.get(k).getIncidence().get(i).getNode())) {
+//					nodesNotEnriched.add(elemDiscontinuity.get(k).getIncidence().get(i).getNode());
+//				}
+//			}
+			for (int i = 0; i < elemDiscontinuity.get(k).getIncidence().size(); i++) {
+				if (!interceptedEdge.getNodes().contains(elemDiscontinuity.get(k).getIncidence().get(i))
+						|| edgeInterceptedByExtension.getNodes()
+								.contains(elemDiscontinuity.get(k).getIncidence().get(i))) {
+					if (!nodesNotEnriched.contains(elemDiscontinuity.get(k).getIncidence().get(i).getNode())) {
+						nodesNotEnriched.add(elemDiscontinuity.get(k).getIncidence().get(i).getNode());
+					}
 				}
 			}
-		}
 
 		return nodesNotEnriched;
 
@@ -2088,12 +2095,12 @@ public class DiscontinuityByGfem {
 								pIni = currentElementEdges.get(i).getNodes().get(0);
 								pFin = currentElementEdges.get(i).getNodes()
 										.get(currentElementEdges.get(i).getNodes().size() - 1);
-								intersection = ComputationalGeometry.intersection(
-										firstElementPoint, secondElementPoint, pIni, pFin);
+								intersection = ComputationalGeometry.intersection(firstElementPoint, secondElementPoint,
+										pIni, pFin);
 								if (intersection != null) {
 									if (ComputationalGeometry.isPointOnStraightLine(intersection, pIni, pFin)) {
-											this.nextLastPoint = intersection;
-											break;
+										this.nextLastPoint = intersection;
+										break;
 									}
 								}
 							}
@@ -3288,7 +3295,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 0.0;
+
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -3983,21 +3990,23 @@ public class DiscontinuityByGfem {
 			IPoint3d tip) {
 		IVector stress = null;
 		try {
-			stress = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+			stress = (IVector) elm.getCrackTipIntegPoint().get(pos).getRepresentation()
+					.getConstitutiveVariables(Degeneration.DIVAR);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-		stressTensor.trim(elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1, elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
+		stressTensor.trim(elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1,
+				elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 //		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(localStrainTensor);
 		IMatrix eigenvalues = ievd.getD();
 		IMatrix eigenvectors = ievd.getV();
 		IPoint3d discontinuityDirection;
 		if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
-			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+			discontinuityDirection = new IPoint3d(eigenvectors.getColumn(1).toDoubleArray());
 		} else {
-			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+			discontinuityDirection = new IPoint3d(eigenvectors.getColumn(0).toDoubleArray());
 		}
 
 		// The change in direction of the previous segment to the current segment is
