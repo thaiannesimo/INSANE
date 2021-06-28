@@ -54,7 +54,8 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   //public static final String MAIN_FOLDER = "K:\\Insane\\files\\";
-  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
@@ -65,13 +66,15 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
 
-  private static int threadsToAssembly = 8;  //@ default = 8
+  private static int threadsToAssembly = 4;  //@ default = 8
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
@@ -87,7 +90,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 7000;
+  private static int maxNumberOfIterations = 9000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -1359,7 +1362,9 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_BAR2,
     BEM_CSDA_3D_KORMELING2,
     BEM_CSDA_3D_KORMELING3,
-    BEM_CSDA_3D_SURFACE_CRACK_1
+    BEM_CSDA_3D_SURFACE_CRACK_1,
+    BEM_CSDA_3D_ECHAVES2003,
+    BEM_CSDA_3D_AREIAS_BELYTSCHKO2005
   }
 
 }

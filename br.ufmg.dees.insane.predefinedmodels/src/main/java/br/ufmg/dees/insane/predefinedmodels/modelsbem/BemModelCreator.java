@@ -229,6 +229,13 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1)) {
       modI = new BemCsda3DSurfaceCrack1();
     }    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_ECHAVES2003)) {
+      modI = new BemCsda3DEChaves2003();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005)) {
+      modI = new BemCsda3DAreiasBelytschko2005();
+    }
+        
     
     // ----------------------------------------------------------------
 
