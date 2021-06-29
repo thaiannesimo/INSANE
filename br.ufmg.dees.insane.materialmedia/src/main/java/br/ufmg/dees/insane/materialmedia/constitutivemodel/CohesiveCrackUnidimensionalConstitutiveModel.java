@@ -49,7 +49,6 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     CohesiveMaterial cohesiveMat = (CohesiveMaterial) mat;
     double stress;
-    //double w = e.getElement(1) - e.getElement(3);
     double w = e.getElement(0);
     stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
 

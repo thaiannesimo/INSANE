@@ -13,7 +13,7 @@ public class UnidimensionalCohesiveElement extends Bar{
 
   public IVector getPointInternalVariables(Degeneration dg) {
     IVector displ = new IVector(this.getStateVariables());
-    double w = displ.getElement(1)-displ.getElement(3);
+    double w = displ.getElement(0)-displ.getElement(2);
     IVector res = new IVector(1);
     res.setElement(0, w);
     return res;

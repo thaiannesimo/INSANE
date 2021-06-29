@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
@@ -426,7 +427,8 @@ public class FemModelDiscreteCrack extends FemModel {
 
     cohesiveElm.addDegeneration(dgn);
 
-    Line2D aModel = new Line2D();
+    // Line2D aModel = new Line2D();
+    ContactPointPlane aModel = new ContactPointPlane();
     cohesiveElm.setAnalysisModel(aModel);
 
     String aGlobalModel = this.getAnalysisModelsList().get(0).getLabel();
