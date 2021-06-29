@@ -410,19 +410,18 @@ public class FemModelDiscreteCrack extends FemModel {
     cohesiveElm.setConstitutiveModel(constmodel);
 
     CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
+    cohesiveLaw.setFt(2.0);
+    cohesiveLaw.setGf(0.00002);
+    cohesiveLaw.setWe(0.0);
+    cohesiveLaw.setWc(0.0001);    
     CohesiveMaterial material = new CohesiveMaterial();
+    
+    
     material.setCohesiveLaw(cohesiveLaw);
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
-    // dgn.setDegenerationValues(Degeneration.AREA, 8e-2);
-    // dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
-    // dgn.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
-    // dgn.setDegenerationValues(Degeneration.HEIGHT, 0.4);
-    // dgn.setDegenerationValues(Degeneration.INERTIA_X, 7.328e-4);
-    // dgn.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
-    // dgn.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
-    // dgn.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    dgn.setArea(1.0);
     dgn.setMaterial(material);
 
     cohesiveElm.addDegeneration(dgn);

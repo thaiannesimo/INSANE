@@ -58,9 +58,9 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
     IVector tangModulus = new IVector(am.getNumberOfDualInternalVariables());
 
-    IMatrix aux1 = cohesiveMat.getPt(w);
+    IMatrix aux1 = cohesiveMat.getPs(w);
     secModulus.setElement(0, aux1.getElement(0, 0));
-    IMatrix aux2 = cohesiveMat.getPs(w);
+    IMatrix aux2 = cohesiveMat.getPt(w);
     tangModulus.setElement(0, aux2.getElement(0, 0));
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, secModulus);
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, tangModulus);
