@@ -52,7 +52,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     double w = e.getElement(0);
     stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
 
-    IVector s = new IVector(1);
+    IVector s = new IVector(2);
     s.setElement(0, stress);
 
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
