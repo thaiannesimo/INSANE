@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.ui.rich.solution;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -82,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // -----------------------------------------------------------------------------
 
         // OUTPUT FILE:
-        smTest.simulationManager.setWriteOutputFile(true);
+        smTest.simulationManager.setWriteOutputFile(false);
         smTest.simulationManager.setGlobalProblemOutputFiles(false);
 
         // -----------------------------------------------------------------------------
@@ -93,6 +94,8 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setPrintEnrichmentZoneAndBoundary(false);
 
         smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
+        
+        smTest.simulationManager.setSecondCycleTest(true);
 
         // Adaptive tests?
         smTest.simulationManager.setAdaptiveTest(true);
@@ -100,12 +103,12 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setGlobalErrorPercentage(false);
         
         
-        smTest.simulationManager.setA2Percentage(true);
+        smTest.simulationManager.setA2Percentage(false);
         
 //        Enriched global problem:
         
-        smTest.simulationManager.setSolveEnrichedGlobalProblem(true);
-         smTest.simulationManager.setErrorParam(0.80);
+        smTest.simulationManager.setSolveEnrichedGlobalProblem(false);
+         smTest.simulationManager.setErrorParam(0.95);
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
 //         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
@@ -126,7 +129,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // BOUNDARY CONDITIONS
 
-        // smTest.simulationManager.setKappaCalculation(true);
+//         smTest.simulationManager.setKappaCalculation(true);
 
         smTest.simulationManager.setKappaCalculation(false);
         smTest.simulationManager.setKappaParameter(1e10);
@@ -259,7 +262,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // Material
         Material mat = smTest.global.getMaterialsList().get(0);
         smTest.simulationManager.setLocalMaterial(mat);
-
+        
         // Degenerations
         PrescribedDegeneration deg = new PrescribedDegeneration();
         deg.setThickness(1.0);

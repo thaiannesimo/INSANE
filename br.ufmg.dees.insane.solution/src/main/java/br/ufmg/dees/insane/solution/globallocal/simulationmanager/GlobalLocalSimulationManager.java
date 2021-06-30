@@ -231,6 +231,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean a2Percentage ;
   
   
+  protected boolean secondCycleTest ;
   
   
   
@@ -1122,6 +1123,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setA2Percentage(boolean a2Percentage) {
     this.a2Percentage = a2Percentage;
+  }
+
+  public boolean isSecondCycleTest() {
+    return secondCycleTest;
+  }
+
+  public void setSecondCycleTest(boolean secondCycleTest) {
+    this.secondCycleTest = secondCycleTest;
   }
 
 

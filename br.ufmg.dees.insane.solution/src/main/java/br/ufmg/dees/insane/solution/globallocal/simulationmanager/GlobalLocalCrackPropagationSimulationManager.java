@@ -940,7 +940,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n   Fixed region in the LOCAL problem:");
     // Defining the local elements of each global element:
-    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
+    // ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
 
     // ArrayList<Element> enrZoneGlobal =
     // this.getGlobalLocalDataManager().getEnrichmentZoneElements();
@@ -1075,19 +1075,24 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
     this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
-    
-//    ADAPTIVE LEFM:
+    // ADAPTIVE LEFM:
     if (this.adaptiveLEFMAnalysis) {
 
-      // 1) Solving the enriched global problem:
-      if (this.isSolveEnrichedGlobalProblem()) {
-        this.executeTestsBC_EnrichedGlobalProblem();
-      }
+      if (this.isSecondCycleTest()) {
+        this.executeSecondCycle();
+      } else {
 
-      // 2) Not solving the enriched global problem:
-      else {
+        // 1) Solving the enriched global problem:
+        if (this.isSolveEnrichedGlobalProblem()) {
+          this.executeTestsBC_EnrichedGlobalProblem();
+        }
 
-        this.executeTestsBC_BufferZone();
+        // 2) Not solving the enriched global problem:
+        else {
+
+          this.executeTestsBC_BufferZone();
+        }
+
       }
 
     }
@@ -1174,6 +1179,94 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
       // }
     }
+  }
+
+  public void executeSecondCycle() {
+    // 1) SOLVING THE INITIAL GLOBAL PROBLEM
+    this.solveGlobalProblem();
+
+    // THE FIRST LOCAL PROBLEM:
+
+    this.setA2Strategy(true);
+    this.setLocalDomainStrategy("EnrichmentZone");
+
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    this.solveLocalProblem();
+
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
+    System.out.println("\nKI = " + sifs.get(0));
+    this.allkI.add(sifs.get(0));
+    System.out.println("KII = " + sifs.get(1));
+    this.allkII.add(sifs.get(1));
+
+    // THE FIRST ENRICHED GLOBAL PROBLEM
+    this.solveEnrichedGlobalProblem();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // THE SECOND CYCLE
+
+    ((GlobalSetuperGfem) globalSetuper).setStep2();
+    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+    ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+    // THE SECOND LOCAL PROBLEM:
+
+//    this.setA2Strategy(false);
+//    this.setGlobalErrorPercentage(true);
+//    this.setErrorParam(0.9);
+    
+    this.setA2Strategy(true);
+    this.setLocalDomainStrategy("EnrichmentZone");
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+//    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+    
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+   IPoint3d newsecondpoint = new IPoint3d(0.51,0.5,0.0);
+   this.setInitialSecondPoint(newsecondpoint);
+    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", localModel,
+        this.getInitialFirstTheta(), this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(),
+        this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(), this.isGeometricalEnrichment(),
+        this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), this.isGfemAnalysis(), this.getLinsMinimal3Edges(),
+        this.getLinsMinimal1Edge());
+
+    firstCrack.setSmallGeometricalEnrichment(this.isSmallGeometricalEnrichment());
+
+    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
+    ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+    
+    firstCrack.buildNotch();
+
+    // SOLVES THE LOCAL PROBLEM
+    this.solveLocalProblem();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // Calculating the error in the fixed region:
+    this.calculateFixedRegionError();
+
+    // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
+    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
+    this.allkI.add(sifsFirstCycle.get(0));
+    this.allkII.add(sifsFirstCycle.get(1));
+    System.out.println("\nkI (Cycle Number 2) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 2) = " + sifsFirstCycle.get(1));
+
+    // SOLVES THE ENRICHED GLOBAL PROBLEM
+    this.solveEnrichedGlobalProblem();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
   }
 
   /**
@@ -2075,6 +2168,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.zz_EnrichedGlobalProblem.calculateError();
 
       this.estErrorsEnrichedGlobalProblem.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
+      
+      this.globalLocalDataManager.setGlobalProblemEstError(this.zz_EnrichedGlobalProblem.getGlobalEstError());
 
       this.estRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeEstimatedError());
 
