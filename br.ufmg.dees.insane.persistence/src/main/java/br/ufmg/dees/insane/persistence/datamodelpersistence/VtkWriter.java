@@ -401,6 +401,11 @@ public class VtkWriter {
 				variablesArray.SetNumberOfTuples(integrationDomains.size());
 				variablesArray.SetName(cvLabels[i]);
 				smoothingDomainsVariables.put(cvLabels[i], variablesArray);
+				
+				vtkDoubleArray femVariablesArray = new vtkDoubleArray();
+				femVariablesArray.SetNumberOfTuples(elements.size());
+				femVariablesArray.SetName(cvLabels[i]);
+				femVariables.put(cvLabels[i], femVariablesArray);
 			}
 		}
 
@@ -492,7 +497,18 @@ public class VtkWriter {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+			
+			//Adding the value of the constitutive variables
+			//TODO see how to generalise
+			if (element.getDegenerations().get(0).getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
+				//The constitutive variables labels
+				String[] cvLabels = element.getDegenerations().get(0).getRepresentation().getCm().getConstitutiveVariablesLabels();
+				for (int i = 0; i < cvLabels.length; i++) {
+					double value = (double) element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+					femVariables.get(cvLabels[i]).SetValue(this.elementsIndices.get(element.getLabel()), value);
+				}
+			}
 
 			//Appending the constitutive variables
 			//TODO
