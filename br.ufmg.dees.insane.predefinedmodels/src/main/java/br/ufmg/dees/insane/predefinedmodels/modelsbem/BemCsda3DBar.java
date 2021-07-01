@@ -68,7 +68,7 @@ public class BemCsda3DBar extends BemModelInstance {
   private static Double lengthx = 1.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
-  private static double strip = 0.05;  // -- central strip width, relative to total lenght (0 < strip < 1)
+  private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
   private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };   // { 13., 1., +0.10 };
   
@@ -132,7 +132,7 @@ public class BemCsda3DBar extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
       boolean sd = true;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
+      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};  //{gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }

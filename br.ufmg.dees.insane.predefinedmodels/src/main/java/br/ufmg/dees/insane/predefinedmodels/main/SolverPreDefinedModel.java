@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
@@ -69,14 +69,14 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
 
   private static int threadsToAssembly = 4;  //@ default = 8
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;    // *
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -106,7 +106,7 @@ public class SolverPreDefinedModel {
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;  // C
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;  // NONE
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;  // NONE
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;   // C
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -130,15 +130,15 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
+  private static String shapeType3D = ShapeTypeSelector.NONE;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.HEXAHEDRAL;
 
-  private static boolean domainDiscretization = true;    // *
+  private static boolean domainDiscretization = false;    // *
 
-  private static boolean progressiveCellActivation = true;    // *
+  private static boolean progressiveCellActivation = false;    // *
 
   private static boolean allowStrayNodes = false;
   

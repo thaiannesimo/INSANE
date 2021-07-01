@@ -49,17 +49,17 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
   private static Double lz = 400.0;     // -- thickness Z direction
   private static Double span = 100.0;   // -- central top square span
   private static Double notchY = 1575.0 - 0.5 * span;  // -- notch depth
-  private static Double notchW = 30.0;                  // -- notch width (unavailable mesaure)
+  private static Double notchW = 20.0;                  // -- notch width (unavailable mesaure)
   private static Double bottonGap = 60.0;               // -- distance from without cells
   private static Double loadW = 20.0;                   // -- load area: length y
   
-  private static int nCellsY = 10;     //-- num. cells dir. y
+  private static int nCellsY = 12;     //-- num. cells dir. y
   private static int ndivNotchY = 3;   //-- num. divisions along notch length
   private static int ndivXcenter = 2;  //-- num. vertical divisions far from notch
   private static int ndivXout = 2;     //-- num. vertical divisions close from notch
   private static int neZ = 4;          //-- num. cells dir. z = num. b.elem. dir. z
   
-  private static Double[] dispCtrlParameters = new Double[] { 49., 1., +4.0 };  //taken from paper results curve
+  private static Double[] dispCtrlParameters = new Double[] { 49., 1., +1.0 };
 
   private static Double f = 1000.0;  //-- 1 kN (Areias and Belytschko results lies between 0-160kN) 
   
@@ -119,8 +119,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometryCorner vR1a = new GeometryCorner("vR1a", Mesh.BPV_FFF, new IPoint3d(-0.5 * lx, -ly + span, 0.5 * lz));
     GeometryCorner vR2a = new GeometryCorner("vR2a", Mesh.BPV_FFF, new IPoint3d(-0.25 * lx, -ly + span, 0.5 * lz));
     GeometryCorner vR3a = new GeometryCorner("vR3a", Mesh.BPV_FFF, new IPoint3d(-0.5 * span, -ly + span, 0.5 * lz));
-    GeometryCorner vR4a = new GeometryCorner("vR4a", Mesh.BPV_FFF, new IPoint3d(-0.5 * notchW, -ly + span, 0.5 * lz));
-    GeometryCorner vR5a = new GeometryCorner("vR5a", Mesh.BPV_FFF, new IPoint3d(+0.5 * notchW, -ly + span, 0.5 * lz));
+    GeometryCorner vR4a = new GeometryCorner("vR4a", Mesh.BPV_FFF, new IPoint3d(-0.1 * notchW, -ly + span, 0.5 * lz));
+    GeometryCorner vR5a = new GeometryCorner("vR5a", Mesh.BPV_FFF, new IPoint3d(+0.1 * notchW, -ly + span, 0.5 * lz));
     GeometryCorner vR6a = new GeometryCorner("vR6a", Mesh.BPV_FFF, new IPoint3d(+0.5 * span, -ly + span, 0.5 * lz));
     GeometryCorner vR7a = new GeometryCorner("vR7a", Mesh.BPV_FFF, new IPoint3d(+0.25 * lx, -ly + span, 0.5 * lz));
     GeometryCorner vR8a = new GeometryCorner("vR8a", Mesh.BPV_FFF, new IPoint3d(+0.5 * lx, -ly + span, 0.5 * lz));
@@ -227,8 +227,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometryCorner vL1a = new GeometryCorner("vL1a", Mesh.BPV_FFF, new IPoint3d(-0.5 * lx, -ly + span, -0.5 * lz));
     GeometryCorner vL2a = new GeometryCorner("vL2a", Mesh.BPV_FFF, new IPoint3d(-0.25 * lx, -ly + span, -0.5 * lz));
     GeometryCorner vL3a = new GeometryCorner("vL3a", Mesh.BPV_FFF, new IPoint3d(-0.5 * span, -ly + span, -0.5 * lz));
-    GeometryCorner vL4a = new GeometryCorner("vL4a", Mesh.BPV_FFF, new IPoint3d(-0.5 * notchW, -ly + span, -0.5 * lz));
-    GeometryCorner vL5a = new GeometryCorner("vL5a", Mesh.BPV_FFF, new IPoint3d(+0.5 * notchW, -ly + span, -0.5 * lz));
+    GeometryCorner vL4a = new GeometryCorner("vL4a", Mesh.BPV_FFF, new IPoint3d(-0.1 * notchW, -ly + span, -0.5 * lz));
+    GeometryCorner vL5a = new GeometryCorner("vL5a", Mesh.BPV_FFF, new IPoint3d(+0.1 * notchW, -ly + span, -0.5 * lz));
     GeometryCorner vL6a = new GeometryCorner("vL6a", Mesh.BPV_FFF, new IPoint3d(+0.5 * span, -ly + span, -0.5 * lz));
     GeometryCorner vL7a = new GeometryCorner("vL7a", Mesh.BPV_FFF, new IPoint3d(+0.25 * lx, -ly + span, -0.5 * lz));
     GeometryCorner vL8a = new GeometryCorner("vL8a", Mesh.BPV_FFF, new IPoint3d(+0.5 * lx, -ly + span, -0.5 * lz));
@@ -346,36 +346,22 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometryEdge eLR7a = new GeometryLine("eLR7a", Mesh.BPV_FFF, vL7a, vR7a, neZ, Shapes.LINEAR);
     GeometryEdge eLR8a = new GeometryLine("eLR8a", Mesh.BPV_FFF, vL8a, vR8a, neZ, Shapes.LINEAR);
     GeometryEdge eLR1b = new GeometryLine("eLR1b", Mesh.BPV_FFF, vL1b, vR1b, neZ, Shapes.LINEAR);
-    GeometryEdge eLR2b = new GeometryLine("eLR2b", Mesh.BPV_FFF, vL2b, vR2b, neZ, Shapes.LINEAR);
-    GeometryEdge eLR3b = new GeometryLine("eLR3b", Mesh.BPV_FFF, vL3b, vR3b, neZ, Shapes.LINEAR);
     GeometryEdge eLR4b = new GeometryLine("eLR4b", vL4b, vR4b, neZ, Shapes.LINEAR);
     GeometryEdge eLR5b = new GeometryLine("eLR5b", vL5b, vR5b, neZ, Shapes.LINEAR);
-    GeometryEdge eLR6b = new GeometryLine("eLR6b", Mesh.BPV_FFF, vL6b, vR6b, neZ, Shapes.LINEAR);
-    GeometryEdge eLR7b = new GeometryLine("eLR7b", Mesh.BPV_FFF, vL7b, vR7b, neZ, Shapes.LINEAR);
     GeometryEdge eLR8b = new GeometryLine("eLR8b", Mesh.BPV_FFF, vL8b, vR8b, neZ, Shapes.LINEAR);
     GeometryEdge eLR1c = new GeometryLine("eLR1c", Mesh.BPV_FFF, vL1c, vR1c, neZ, Shapes.LINEAR);
-    GeometryEdge eLR2c = new GeometryLine("eLR2c", Mesh.BPV_FFF, vL2c, vR2c, neZ, Shapes.LINEAR);
-    GeometryEdge eLR3c = new GeometryLine("eLR3c", Mesh.BPV_FFF, vL3c, vR3c, neZ, Shapes.LINEAR);
     GeometryEdge eLR4c = new GeometryLine("eLR4c", Mesh.BPV_FFF, vL4c, vR4c, neZ, Shapes.LINEAR);
     GeometryEdge eLR5c = new GeometryLine("eLR5c", Mesh.BPV_FFF, vL5c, vR5c, neZ, Shapes.LINEAR);
-    GeometryEdge eLR6c = new GeometryLine("eLR6c", Mesh.BPV_FFF, vL6c, vR6c, neZ, Shapes.LINEAR);
-    GeometryEdge eLR7c = new GeometryLine("eLR7c", Mesh.BPV_FFF, vL7c, vR7c, neZ, Shapes.LINEAR);
     GeometryEdge eLR8c = new GeometryLine("eLR8c", Mesh.BPV_FFF, vL8c, vR8c, neZ, Shapes.LINEAR);
     GeometryEdge eLR1d = new GeometryLine("eLR1d", Mesh.BPV_FFF, vL1d, vR1d, neZ, Shapes.LINEAR);
-    GeometryEdge eLR2d = new GeometryLine("eLR2d", Mesh.BPV_FFF, vL2d, vR2d, neZ, Shapes.LINEAR);
-    GeometryEdge eLR3d = new GeometryLine("eLR3d", Mesh.BPV_FFF, vL3d, vR3d, neZ, Shapes.LINEAR);
     GeometryEdge eLR4d = new GeometryLine("eLR4d", Mesh.BPV_FFF, vL4d, vR4d, neZ, Shapes.LINEAR);
     GeometryEdge eLR5d = new GeometryLine("eLR5d", Mesh.BPV_FFF, vL5d, vR5d, neZ, Shapes.LINEAR);
-    GeometryEdge eLR6d = new GeometryLine("eLR6d", Mesh.BPV_FFF, vL6d, vR6d, neZ, Shapes.LINEAR);
-    GeometryEdge eLR7d = new GeometryLine("eLR7d", Mesh.BPV_FFF, vL7d, vR7d, neZ, Shapes.LINEAR);
     GeometryEdge eLR8d = new GeometryLine("eLR8d", Mesh.BPV_FFF, vL8d, vR8d, neZ, Shapes.LINEAR);
     GeometryEdge eLR1e = new GeometryLine("eLR1e", Mesh.BPV_FFF, vL1e, vR1e, neZ, Shapes.LINEAR);
-    GeometryEdge eLR2e = new GeometryLine("eLR2e", Mesh.BPV_FFF, vL2e, vR2e, neZ, Shapes.LINEAR);
     GeometryEdge eLR3e = new GeometryLine("eLR3e", Mesh.BPV_FFF, vL3e, vR3e, neZ, Shapes.LINEAR);
     GeometryEdge eLR4e = new GeometryLine("eLR4e", Mesh.BPV_FFF, vL4e, vR4e, neZ, Shapes.LINEAR);
     GeometryEdge eLR5e = new GeometryLine("eLR5e", Mesh.BPV_FFF, vL5e, vR5e, neZ, Shapes.LINEAR);
     GeometryEdge eLR6e = new GeometryLine("eLR6e", Mesh.BPV_FFF, vL6e, vR6e, neZ, Shapes.LINEAR);
-    GeometryEdge eLR7e = new GeometryLine("eLR7e", Mesh.BPV_FFF, vL7e, vR7e, neZ, Shapes.LINEAR);
     GeometryEdge eLR8e = new GeometryLine("eLR8e", Mesh.BPV_FFF, vL8e, vR8e, neZ, Shapes.LINEAR);
     GeometryEdge eLR1f = new GeometryLine("eLR1f", Mesh.BPV_FFF, vL1f, vR1f, neZ, Shapes.LINEAR);
     GeometryEdge eLR2f = new GeometryLine("eLR2f", Mesh.BPV_FFF, vL2f, vR2f, neZ, Shapes.LINEAR);
@@ -385,12 +371,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometryEdge eLR8f = new GeometryLine("eLR8f", Mesh.BPV_FFF, vL8f, vR8f, neZ, Shapes.LINEAR);
     GeometryEdge eLR3g = new GeometryLine("eLR3g", Mesh.BPV_FFF, vL3g, vR3g, neZ, Shapes.LINEAR);
     GeometryEdge eLR6g = new GeometryLine("eLR6g", Mesh.BPV_FFF, vL6g, vR6g, neZ, Shapes.LINEAR);
-    GeometryEdge eLR21g = new GeometryLine("eLR21g", Mesh.BPV_FFF, vL21g, vR21g, neZ, Shapes.LINEAR);
-    GeometryEdge eLR61g = new GeometryLine("eLR61g", Mesh.BPV_FFF, vL61g, vR61g, neZ, Shapes.LINEAR);
     GeometryEdge eLR3h = new GeometryLine("eLR3h", Mesh.BPV_FFF, vL3h, vR3h, neZ, Shapes.LINEAR);
     GeometryEdge eLR6h = new GeometryLine("eLR6h", Mesh.BPV_FFF, vL6h, vR6h, neZ, Shapes.LINEAR);
-    GeometryEdge eLR21h = new GeometryLine("eLR21h", Mesh.BPV_FFF, vL21h, vR21h, neZ, Shapes.LINEAR);
-    GeometryEdge eLR61h = new GeometryLine("eLR61h", Mesh.BPV_FFF, vL61h, vR61h, neZ, Shapes.LINEAR);
     edgesGeometry.add(eLR1a);
     edgesGeometry.add(eLR2a);
     edgesGeometry.add(eLR3a);
@@ -400,36 +382,22 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     edgesGeometry.add(eLR7a);
     edgesGeometry.add(eLR8a);
     edgesGeometry.add(eLR1b);
-    edgesGeometry.add(eLR2b);
-    edgesGeometry.add(eLR3b);
     edgesGeometry.add(eLR4b);
     edgesGeometry.add(eLR5b);
-    edgesGeometry.add(eLR6b);
-    edgesGeometry.add(eLR7b);
     edgesGeometry.add(eLR8b);
     edgesGeometry.add(eLR1c);
-    edgesGeometry.add(eLR2c);
-    edgesGeometry.add(eLR3c);
     edgesGeometry.add(eLR4c);
     edgesGeometry.add(eLR5c);
-    edgesGeometry.add(eLR6c);
-    edgesGeometry.add(eLR7c);
     edgesGeometry.add(eLR8c);
     edgesGeometry.add(eLR1d);
-    edgesGeometry.add(eLR2d);
-    edgesGeometry.add(eLR3d);
     edgesGeometry.add(eLR4d);
     edgesGeometry.add(eLR5d);
-    edgesGeometry.add(eLR6d);
-    edgesGeometry.add(eLR7d);
     edgesGeometry.add(eLR8d);
     edgesGeometry.add(eLR1e);
-    edgesGeometry.add(eLR2e);
     edgesGeometry.add(eLR3e);
     edgesGeometry.add(eLR4e);
     edgesGeometry.add(eLR5e);
     edgesGeometry.add(eLR6e);
-    edgesGeometry.add(eLR7e);
     edgesGeometry.add(eLR8e);
     edgesGeometry.add(eLR1f);
     edgesGeometry.add(eLR2f);
@@ -441,10 +409,6 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     edgesGeometry.add(eLR6g);
     edgesGeometry.add(eLR3h);
     edgesGeometry.add(eLR6h);
-    edgesGeometry.add(eLR21g);
-    edgesGeometry.add(eLR61g);    
-    edgesGeometry.add(eLR21h);
-    edgesGeometry.add(eLR61h); 
     
     GeometryEdge eLa12 = new GeometryLine("eLa12", Mesh.BPV_FFF, vL1a, vL2a, ndivXout, Shapes.LINEAR);
     GeometryEdge eLa23 = new GeometryLine("eLa23", Mesh.BPV_FFF, vL2a, vL3a, ndivXcenter, Shapes.LINEAR);
@@ -482,8 +446,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometryEdge eLe67 = new GeometryLine("eLe67", Mesh.BPV_FFF, vL6e, vL7e, ndivXcenter, Shapes.LINEAR);
     GeometryEdge eLe78 = new GeometryLine("eLe78", Mesh.BPV_FFF, vL7e, vL8e, ndivXout, Shapes.LINEAR);
     GeometryEdge eLf12 = new GeometryLine("eLf12", Mesh.BPV_FFF, vL1f, vL2f, ndivXout, Shapes.LINEAR);
-    GeometryEdge eLf23 = new GeometryLine("eLf23", Mesh.BPV_FFF, vL2f, vL3f, ndivXout, Shapes.LINEAR);
-    GeometryEdge eLf67 = new GeometryLine("eLf67", Mesh.BPV_FFF, vL6f, vL7f, ndivXout, Shapes.LINEAR);
+    GeometryEdge eLf23 = new GeometryLine("eLf23", Mesh.BPV_FFF, vL2f, vL3f, ndivXcenter, Shapes.LINEAR);
+    GeometryEdge eLf67 = new GeometryLine("eLf67", Mesh.BPV_FFF, vL6f, vL7f, ndivXcenter, Shapes.LINEAR);
     GeometryEdge eLf78 = new GeometryLine("eLf78", Mesh.BPV_FFF, vL7f, vL8f, ndivXout, Shapes.LINEAR);
     GeometryEdge eLde2 = new GeometryLine("eLde2", Mesh.BPV_FFF, vL2d, vL2e, 1, Shapes.LINEAR);
     GeometryEdge eLed7 = new GeometryLine("eLed7", Mesh.BPV_FFF, vL7e, vL7d, 1, Shapes.LINEAR);
@@ -669,8 +633,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
    GeometryEdge eRe67 = new GeometryLine("eRe67", Mesh.BPV_FFF, vR6e, vR7e, ndivXcenter, Shapes.LINEAR);
    GeometryEdge eRe78 = new GeometryLine("eRe78", Mesh.BPV_FFF, vR7e, vR8e, ndivXout, Shapes.LINEAR);
    GeometryEdge eRf12 = new GeometryLine("eRf12", Mesh.BPV_FFF, vR1f, vR2f, ndivXout, Shapes.LINEAR);
-   GeometryEdge eRf23 = new GeometryLine("eRf23", Mesh.BPV_FFF, vR2f, vR3f, ndivXout, Shapes.LINEAR);
-   GeometryEdge eRf67 = new GeometryLine("eRf67", Mesh.BPV_FFF, vR6f, vR7f, ndivXout, Shapes.LINEAR);
+   GeometryEdge eRf23 = new GeometryLine("eRf23", Mesh.BPV_FFF, vR2f, vR3f, ndivXcenter, Shapes.LINEAR);
+   GeometryEdge eRf67 = new GeometryLine("eRf67", Mesh.BPV_FFF, vR6f, vR7f, ndivXcenter, Shapes.LINEAR);
    GeometryEdge eRf78 = new GeometryLine("eRf78", Mesh.BPV_FFF, vR7f, vR8f, ndivXout, Shapes.LINEAR);
    GeometryEdge eRde2 = new GeometryLine("eRde2", Mesh.BPV_FFF, vR2d, vR2e, 1, Shapes.LINEAR);
    GeometryEdge eRed7 = new GeometryLine("eRed7", Mesh.BPV_FFF, vR7e, vR7d, 1, Shapes.LINEAR);
@@ -825,13 +789,13 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
 
     ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
 
-    GeometrySurface sLab1 = new GeometrySurface("sLab1", Mesh.BPV_TTT, eLa12, eL1ab, eLb12, eL2ab, -1, +1, +1, -1);
-    GeometrySurface sLab2 = new GeometrySurface("sLab2", Mesh.BPV_TTT, eLa23, eL2ab, eLb23, eL3ab, -1, +1, +1, -1);
-    GeometrySurface sLab3 = new GeometrySurface("sLab3", Mesh.BPV_TTT, eLa34, eL3ab, eLb34, eL4ab, -1, +1, +1, -1);
-    GeometrySurface sLab4 = new GeometrySurface("sLab4", Mesh.BPV_TTT, eLa45, eL4ab, eLb45, eL5ab, -1, +1, +1, -1);
-    GeometrySurface sLab5 = new GeometrySurface("sLab5", Mesh.BPV_TTT, eLa56, eL5ab, eLb56, eL6ab, -1, +1, +1, -1);
-    GeometrySurface sLab6 = new GeometrySurface("sLab6", Mesh.BPV_TTT, eLa67, eL6ab, eLb67, eL7ab, -1, +1, +1, -1);
-    GeometrySurface sLab7 = new GeometrySurface("sLab7", Mesh.BPV_TTT, eLa78, eL7ab, eLb78, eL8ab, -1, +1, +1, -1);
+    GeometrySurface sLab1 = new GeometrySurface("sLab1", Mesh.BPV_FFF, eLa12, eL1ab, eLb12, eL2ab, -1, +1, +1, -1);
+    GeometrySurface sLab2 = new GeometrySurface("sLab2", Mesh.BPV_FFF, eLa23, eL2ab, eLb23, eL3ab, -1, +1, +1, -1);
+    GeometrySurface sLab3 = new GeometrySurface("sLab3", Mesh.BPV_FFF, eLa34, eL3ab, eLb34, eL4ab, -1, +1, +1, -1);
+    GeometrySurface sLab4 = new GeometrySurface("sLab4", Mesh.BPV_FFF, eLa45, eL4ab, eLb45, eL5ab, -1, +1, +1, -1);
+    GeometrySurface sLab5 = new GeometrySurface("sLab5", Mesh.BPV_FFF, eLa56, eL5ab, eLb56, eL6ab, -1, +1, +1, -1);
+    GeometrySurface sLab6 = new GeometrySurface("sLab6", Mesh.BPV_FFF, eLa67, eL6ab, eLb67, eL7ab, -1, +1, +1, -1);
+    GeometrySurface sLab7 = new GeometrySurface("sLab7", Mesh.BPV_FFF, eLa78, eL7ab, eLb78, eL8ab, -1, +1, +1, -1);
     GeometrySurface sLbc1 = new GeometrySurface("sLbc1", Mesh.BPV_FFF, eLb12, eL1bc, eLc12, eL2bc, -1, +1, +1, -1);
     GeometrySurface sLbc2 = new GeometrySurface("sLbc2", Mesh.BPV_FFF, eLb23, eL2bc, eLc23, eL3bc, -1, +1, +1, -1);
     GeometrySurface sLbc3 = new GeometrySurface("sLbc3", Mesh.BPV_FFF, eLb34, eL3bc, eLc34, eL4bc, -1, +1, +1, -1);
@@ -994,23 +958,15 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     GeometrySurface sLR3hf = new GeometrySurface("sLR3hf", Mesh.BPV_FFF, eLR3h, eL3hf, eLR3f, eR3hf, -1, +1, +1, -1);
     GeometrySurface sLR3gh = new GeometrySurface("sLR3gh", Mesh.BPV_FFF, eLR3g, eL3gh, eLR3h, eR3gh, -1, +1, +1, -1);
     GeometrySurface sLR3eg = new GeometrySurface("sLR3eg", Mesh.BPV_FFF, eLR3e, eL3eg, eLR3g, eR3eg, -1, +1, +1, -1);
-    GeometrySurface sLR3de = new GeometrySurface("sLR3de", Mesh.BPV_FFF, eLR3d, eL3de, eLR3e, eR3de, -1, +1, +1, -1);
-    GeometrySurface sLR3cd = new GeometrySurface("sLR3cd", Mesh.BPV_FFF, eLR3c, eL3cd, eLR3d, eR3cd, -1, +1, +1, -1);
     GeometrySurface sLR6hf = new GeometrySurface("sLR6hf", Mesh.BPV_FFF, eLR6h, eR6hf, eLR6f, eL6hf, +1, +1, -1, -1);
     GeometrySurface sLR6gh = new GeometrySurface("sLR6gh", Mesh.BPV_FFF, eLR6g, eR6gh, eLR6h, eL6gh, +1, +1, -1, -1);
     GeometrySurface sLR6eg = new GeometrySurface("sLR6eg", Mesh.BPV_FFF, eLR6e, eR6eg, eLR6g, eL6eg, +1, +1, -1, -1);
-    GeometrySurface sLR6de = new GeometrySurface("sLR6de", Mesh.BPV_FFF, eLR6d, eR6de, eLR6e, eL6de, +1, +1, -1, -1);
-    GeometrySurface sLR6cd = new GeometrySurface("sLR6cd", Mesh.BPV_FFF, eLR6c, eR6cd, eLR6d, eL6cd, +1, +1, -1, -1);
     surfaceGeometry.add(sLR3hf);
     surfaceGeometry.add(sLR3gh);
     surfaceGeometry.add(sLR3eg);
-    surfaceGeometry.add(sLR3de);
-    surfaceGeometry.add(sLR3cd);
     surfaceGeometry.add(sLR6hf);
     surfaceGeometry.add(sLR6gh);
     surfaceGeometry.add(sLR6eg);
-    surfaceGeometry.add(sLR6de);
-    surfaceGeometry.add(sLR6cd);
     GeometrySurface sLR4de = new GeometrySurface("sLR4de", Mesh.BPV_FFF, eLR4d, eL4de, eLR4e, eR4de, -1, +1, +1, -1);
     GeometrySurface sLR4cd = new GeometrySurface("sLR4cd", Mesh.BPV_FFF, eLR4c, eL4cd, eLR4d, eR4cd, -1, +1, +1, -1);
     GeometrySurface sLR5de = new GeometrySurface("sLR5de", Mesh.BPV_FFF, eLR5d, eR5de, eLR5e, eL5de, +1, +1, -1, -1);
@@ -1061,7 +1017,9 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     // ------------------------- volumes (to be discretized in cells) : a surface followed by its opposite
 
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
-    GeometryVolume volumA = new GeometryVolume("volumA", si5bc, si4bc, sib45, sLRc45, sRbc4, sLbc4);
+//    GeometryVolume volumA = new GeometryVolume("volumA", si5bc, si4bc, sib45, sLRc45, sRbc4, sLbc4);
+    GeometryVolume volumA = new GeometryVolume("volumA", si4bc, si5bc, sib45, sLRc45, sRbc4, sLbc4);
+    
 
     volumeGeometry.add(volumA);
     // -------------------------
@@ -1092,12 +1050,24 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
     BemModel model = mesh.get(0).getModel();
 
     BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(-0.25 * lx, -ly + span, 0.5 * lz),
-        new IPoint3d(-0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_TTF);
+        new IPoint3d(-0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_FTF);
     BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(+0.25 * lx, -ly + span, 0.5 * lz),
         new IPoint3d(+0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_FTF);
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(-0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_TTT);
+
+    BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(+0.1 * notchW, -ly + span, 0.5 * lz),
+        new IPoint3d(+0.5 * notchW -ly + span, -0.5 * lz), Mesh.BPV_TFF);
+    BemMesh.setParticularNodeBoundaryConditionAlongArbitraryLine(model, new IPoint3d(-0.1 * notchW, -ly + span, 0.5 * lz),
+        new IPoint3d(-0.5 * notchW -ly + span, -0.5 * lz), Mesh.BPV_TFF);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(-0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_FTT);
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(+0.25 * lx, -ly + span, -0.5 * lz), Mesh.BPV_FTT);
 
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(-0.1 * notchW, -ly + span, -0.5 * lz), Mesh.BPV_TFF);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(+0.1 * notchW, -ly + span, -0.5 * lz), Mesh.BPV_TFF);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(-0.1 * notchW, -ly + span, +0.5 * lz), Mesh.BPV_TFF);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(+0.1 * notchW, -ly + span, +0.5 * lz), Mesh.BPV_TFF);
+
+    
   }  // ------------------------- end setParticularBoundaryConditions
 
   @Override
@@ -1109,8 +1079,8 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
       double tol = 0.001;
       double x1 = -0.5 * notchW - tol;
       double x2 = +0.5 * notchW + tol;
-      double y1 = notchY - tol;
-      double y2 = notchY + tol;
+      double y1 = -notchY - tol;
+      double y2 = -notchY + tol;
       double z1 = -0.5 * lz - tol;
       double z2 = +0.5 * lz + tol;
 
