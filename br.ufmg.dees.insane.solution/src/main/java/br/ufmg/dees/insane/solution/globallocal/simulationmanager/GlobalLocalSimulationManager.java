@@ -174,7 +174,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public boolean transferDiscontinuousStresses;
 
   public boolean transferAverageStresses;
-  
+
   public boolean transferExactStresses;
 
   protected boolean geometricalEnrichment;
@@ -189,55 +189,52 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected int mode;
 
+  protected boolean writeOutputFile = false;
 
-  protected boolean writeOutputFile;
-
-  protected boolean linsMinimal3Edges;
+  protected boolean linsMinimal3Edges = false;
 
   protected String localDomainStrategy;
-  
-  protected boolean adaptiveLEFMAnalysis;
-  
-  protected double enrichmentZoneParameter;
-  
-  protected double bufferZoneParameter;
-  
-  protected boolean adaptiveTest = false;
-  
-  protected boolean a1Strategy = false;
-  
-  protected boolean a2Strategy = false;
-  
-  protected boolean adaptiveCycles = false;
-  
-  protected boolean linsMinimal1Edge = false;
-  
-  protected boolean includeEnrichmentRadius= false;
-  
-  protected boolean testsBC = false;
-  
-  protected boolean printEnrichmentZoneAndBoundary = false;
-  
-  protected boolean smallGeometricalEnrichment = false;
-  
-  protected double errorParam ;
-  
-  protected boolean globalErrorPercentage ;
-  
-  protected boolean globalProblemOutputFiles ;
-  
-  protected boolean solveEnrichedGlobalProblem ;
-  
-  protected boolean a2Percentage ;
-  
-  
-  protected boolean secondCycleTest ;
-  
-  
-  
 
+  protected boolean adaptiveLEFMAnalysis = false;
+
+  protected double enrichmentZoneParameter;
+
+  protected double bufferZoneParameter;
+
+  protected boolean adaptiveTest = false;
+
+  protected boolean a1Strategy = false;
+
+  protected boolean a2Strategy = false;
+
+  protected boolean adaptiveCycles = false;
+
+  protected boolean linsMinimal1Edge = false;
+
+  protected boolean includeEnrichmentRadius = false;
+
+  protected boolean testsBC = false;
+
+  protected boolean printEnrichmentZoneAndBoundary = false;
+
+  protected boolean smallGeometricalEnrichment = false;
+
+  protected double errorParam = 0.0;
+
+  protected boolean globalErrorPercentage = false;
+
+  protected boolean globalProblemOutputFiles = false;
+
+  protected boolean solveEnrichedGlobalProblem = false;
+
+  protected boolean a2Percentage = false;
+
+  protected boolean propTest = false;
+
+  protected boolean oneCycle = false;
   
-  
+  protected boolean bufferPlusCycles = false;
+
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -933,13 +930,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.mode = mode;
   }
 
-//  public boolean isRemoveCrackFunctionsEnrGlProblem() {
-//    return removeCrackFunctionsEnrGlProblem;
-//  }
-//
-//  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
-//    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
-//  }
+  // public boolean isRemoveCrackFunctionsEnrGlProblem() {
+  // return removeCrackFunctionsEnrGlProblem;
+  // }
+  //
+  // public void setRemoveCrackFunctionsEnrGlProblem(boolean
+  // removeCrackFunctionsEnrGlProblem) {
+  // this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
+  // }
 
   public boolean isWriteOutputFile() {
     return writeOutputFile;
@@ -1005,13 +1003,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.bufferZoneParameter = bufferZoneParameter;
   }
 
-  public boolean isAdaptiveTest() {
-    return adaptiveTest;
-  }
-
-  public void setAdaptiveTest(boolean adaptiveTest) {
-    this.adaptiveTest = adaptiveTest;
-  }
+  // public boolean isAdaptiveTest() {
+  // return adaptiveTest;
+  // }
+  //
+  // public void setAdaptiveTest(boolean adaptiveTest) {
+  // this.adaptiveTest = adaptiveTest;
+  // }
 
   public boolean isTransferExactStresses() {
     return transferExactStresses;
@@ -1125,13 +1123,28 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.a2Percentage = a2Percentage;
   }
 
-  public boolean isSecondCycleTest() {
-    return secondCycleTest;
+  public boolean isPropTest() {
+    return propTest;
   }
 
-  public void setSecondCycleTest(boolean secondCycleTest) {
-    this.secondCycleTest = secondCycleTest;
+  public void setPropTest(boolean secondCycleTest) {
+    this.propTest = secondCycleTest;
   }
 
+  public boolean isOneCycle() {
+    return oneCycle;
+  }
+
+  public void setOneCycle(boolean oneCycle) {
+    this.oneCycle = oneCycle;
+  }
+
+  public boolean isBufferPlusCycles() {
+    return bufferPlusCycles;
+  }
+
+  public void setBufferPlusCycles(boolean bufferPlusCycles) {
+    this.bufferPlusCycles = bufferPlusCycles;
+  }
 
 } // end class

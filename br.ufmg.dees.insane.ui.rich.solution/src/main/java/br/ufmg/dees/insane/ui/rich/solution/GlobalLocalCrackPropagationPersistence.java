@@ -73,7 +73,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // -----------------------------------------------------------------------------
         // ASYMPTOTIC PROBLEM
 
-        smTest.simulationManager.setImposeAsymptoticSolution(true);
+        smTest.simulationManager.setImposeAsymptoticSolution(false);
         smTest.simulationManager.setMode(3);
 
         if (smTest.simulationManager.isImposeAsymptoticSolution()) {
@@ -83,42 +83,29 @@ public class GlobalLocalCrackPropagationPersistence {
         // -----------------------------------------------------------------------------
 
         // OUTPUT FILE:
-        smTest.simulationManager.setWriteOutputFile(false);
-        smTest.simulationManager.setGlobalProblemOutputFiles(false);
+        smTest.simulationManager.setWriteOutputFile(true);
 
         // -----------------------------------------------------------------------------
 
         // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
-        // Print the elements?
-        smTest.simulationManager.setPrintEnrichmentZoneAndBoundary(false);
-
         smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
-        
-        smTest.simulationManager.setSecondCycleTest(true);
 
-        // Adaptive tests?
-        smTest.simulationManager.setAdaptiveTest(true);
+        smTest.simulationManager.setPropTest(true);
+        smTest.simulationManager.setOneCycle(false);
 
-        smTest.simulationManager.setGlobalErrorPercentage(false);
-        
-        
-        smTest.simulationManager.setA2Percentage(false);
-        
-//        Enriched global problem:
-        
-        smTest.simulationManager.setSolveEnrichedGlobalProblem(false);
-         smTest.simulationManager.setErrorParam(0.95);
-//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
-//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-//         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
-         
-         
+        // LOCAL DOMAIN:
 
-        smTest.simulationManager.setA1Strategy(false);
+        smTest.simulationManager.setGlobalErrorPercentage(true);
+        smTest.simulationManager.setErrorParam(0.95);
+        
+        smTest.simulationManager.setBufferPlusCycles(true);
+
         smTest.simulationManager.setA2Strategy(false);
+//        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+
+        smTest.simulationManager.setSolveEnrichedGlobalProblem(false);
+
         smTest.simulationManager.setAdaptiveCycles(false);
 
         // Crack enrichment in the local model:
@@ -129,14 +116,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // BOUNDARY CONDITIONS
 
-//         smTest.simulationManager.setKappaCalculation(true);
+        // smTest.simulationManager.setKappaCalculation(true);
 
         smTest.simulationManager.setKappaCalculation(false);
         smTest.simulationManager.setKappaParameter(1e10);
 
-        smTest.simulationManager.setTransferDiscontinuousStresses(false);
+        smTest.simulationManager.setTransferDiscontinuousStresses(true);
         smTest.simulationManager.setTransferAverageStresses(false);
-        smTest.simulationManager.setTransferRecovSolution(true);
+        smTest.simulationManager.setTransferRecovSolution(false);
         smTest.simulationManager.setTransferExactStresses(false);
 
         // -----------------------------------------------------------------------------
@@ -169,7 +156,7 @@ public class GlobalLocalCrackPropagationPersistence {
         String label = "D1";
         smTest.simulationManager.setDiscontinuityLabel(label);
 
-        IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+        IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
         smTest.simulationManager.setInitialFirstPoint(firstPoint);
         System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
@@ -178,7 +165,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setInitialFirstTheta(firstTheta);
         System.out.println("FirstTheta = " + firstTheta);
 
-        IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+        IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
         smTest.simulationManager.setInitialSecondPoint(secondPoint);
         System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
@@ -195,10 +182,10 @@ public class GlobalLocalCrackPropagationPersistence {
         int singleOrDoubleCrackTip = 1;
         smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-        double crackIncrement = 0.556;
+        double crackIncrement = 0.0701;
         smTest.simulationManager.setCrackIncrement(crackIncrement);
 
-        int crackPropagationSteps = 1;
+        int crackPropagationSteps = 3;
         smTest.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
         // Integration by Bruna Caroline
@@ -218,7 +205,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setOnlyODenrichments(onlyOD);
 
         // Lins 2019
-        boolean lins2019 = true;
+        boolean lins2019 = false;
         smTest.simulationManager.setLins2019(lins2019);
 
         // GFEM Analysis
@@ -238,7 +225,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setGlobalSolverType(201);
 
         // LOCAL MESH
-        smTest.simulationManager.setDivisionsNumber(2);
+        smTest.simulationManager.setDivisionsNumber(3);
         smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
 
         // TRUE FOR MIXED MODE
@@ -262,7 +249,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // Material
         Material mat = smTest.global.getMaterialsList().get(0);
         smTest.simulationManager.setLocalMaterial(mat);
-        
+
         // Degenerations
         PrescribedDegeneration deg = new PrescribedDegeneration();
         deg.setThickness(1.0);
@@ -352,7 +339,7 @@ public class GlobalLocalCrackPropagationPersistence {
    */
   public void prepareTest() {
 
-    boolean testsBC = true;
+    boolean testsBC = false;
 
     if (testsBC) {
       this.prepareTest_testsBC();
@@ -400,9 +387,6 @@ public class GlobalLocalCrackPropagationPersistence {
       simulationManager.setPrintEnrichmentZoneAndBoundary(false);
 
       simulationManager.setAdaptiveLEFMAnalysis(true);
-
-      // Adaptive tests?
-      simulationManager.setAdaptiveTest(true);
 
       simulationManager.setGlobalErrorPercentage(true);
 
@@ -646,9 +630,6 @@ public class GlobalLocalCrackPropagationPersistence {
 
     simulationManager.setAdaptiveLEFMAnalysis(true);
 
-    // Adaptive tests?
-    simulationManager.setAdaptiveTest(true);
-
     simulationManager.setGlobalErrorPercentage(true);
     simulationManager.setSolveEnrichedGlobalProblem(true);
 
@@ -868,7 +849,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // -----------------------------------------------------------------------------
     // ASYMPTOTIC PROBLEM
 
-    simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setImposeAsymptoticSolution(false);
     simulationManager.setMode(3);
 
     if (simulationManager.isImposeAsymptoticSolution()) {
@@ -878,7 +859,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // -----------------------------------------------------------------------------
 
     // OUTPUT FILE:
-    simulationManager.setWriteOutputFile(false);
+    simulationManager.setWriteOutputFile(true);
     simulationManager.setGlobalProblemOutputFiles(false);
 
     // -----------------------------------------------------------------------------
@@ -888,13 +869,11 @@ public class GlobalLocalCrackPropagationPersistence {
     // Print the elements?
     simulationManager.setPrintEnrichmentZoneAndBoundary(false);
 
-    simulationManager.setAdaptiveLEFMAnalysis(true);
+    simulationManager.setAdaptiveLEFMAnalysis(false);
+    simulationManager.setAdaptiveLocalModel(true);
 
-    // Adaptive tests?
-    simulationManager.setAdaptiveTest(true);
-
-    simulationManager.setGlobalErrorPercentage(true);
-    simulationManager.setSolveEnrichedGlobalProblem(true);
+    simulationManager.setGlobalErrorPercentage(false);
+    simulationManager.setSolveEnrichedGlobalProblem(false);
     this.simulationManager.setErrorParam(0.7);
 
     simulationManager.setA1Strategy(false);
@@ -903,7 +882,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Crack enrichment in the local model:
     simulationManager.setIncludeEnrichmentRadius(false);
-    simulationManager.setSmallGeometricalEnrichment(true);
+    simulationManager.setSmallGeometricalEnrichment(false);
 
     // ---------------simulationManager.ionManager.setAdaptiveLocalModel(false);
 
@@ -916,9 +895,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaCalculation(false);
     simulationManager.setKappaParameter(1e10);
 
-    simulationManager.setTransferDiscontinuousStresses(false);
+    simulationManager.setTransferDiscontinuousStresses(true);
     simulationManager.setTransferAverageStresses(false);
-    simulationManager.setTransferRecovSolution(true);
+    simulationManager.setTransferRecovSolution(false);
     simulationManager.setTransferExactStresses(false);
 
     // -----------------------------------------------------------------------------
@@ -951,7 +930,7 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0);
     simulationManager.setInitialFirstPoint(firstPoint);
     System.out.println("FirstPoint = " + firstPoint.getX() + ", " + firstPoint.getY());
 
@@ -960,7 +939,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setInitialFirstTheta(firstTheta);
     System.out.println("FirstTheta = " + firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);
     simulationManager.setInitialSecondPoint(secondPoint);
     System.out.println("SecondPoint = " + secondPoint.getX() + ", " + secondPoint.getY());
 
@@ -980,7 +959,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.556;
     simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 3;
     simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
     // Integration by Bruna Caroline
@@ -1000,7 +979,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setOnlyODenrichments(onlyOD);
 
     // Lins 2019
-    boolean lins2019 = true;
+    boolean lins2019 = false;
     simulationManager.setLins2019(lins2019);
 
     // GFEM Analysis
@@ -1020,7 +999,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // LOCAL MESH
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
 
     // TRUE FOR MIXED MODE
@@ -1030,7 +1009,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = this.global.getGlobalAnalysisModel();
+    AnalysisModel am = global.getGlobalAnalysisModel();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver

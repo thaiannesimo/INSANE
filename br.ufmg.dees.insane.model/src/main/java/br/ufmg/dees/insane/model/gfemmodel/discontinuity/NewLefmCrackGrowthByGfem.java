@@ -2552,9 +2552,10 @@ public class NewLefmCrackGrowthByGfem {
     double kI = 0.0;
     double kII = 0.0;
 
-    if (!this.isAdaptiveLocalModel) {
-      this.calculateStressIntensityFactors();
-    }
+//    Comentado em 01-07-21 para testar ciclos +  aumento do domínio local
+//    if (!this.isAdaptiveLocalModel) {
+//      this.calculateStressIntensityFactors();
+//    }
 
     if (firstOrLastPoint == 1) {
       kI = this.sifsFirstCrackTip.get(0);
@@ -2848,7 +2849,7 @@ public class NewLefmCrackGrowthByGfem {
 //      }
 //    }
     
-    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+//    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

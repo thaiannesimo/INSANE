@@ -1078,8 +1078,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // ADAPTIVE LEFM:
     if (this.adaptiveLEFMAnalysis) {
 
-      if (this.isSecondCycleTest()) {
-        this.executeSecondCycle();
+      if (this.isPropTest()) {
+        this.executePropTest();
       } else {
 
         // 1) Solving the enriched global problem:
@@ -1181,91 +1181,33 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
   }
 
-  public void executeSecondCycle() {
-    // 1) SOLVING THE INITIAL GLOBAL PROBLEM
-    this.solveGlobalProblem();
+  public void executePropTest() {
+    // LOOP OVER CRACK PROPAGATION STEPS
 
-    // THE FIRST LOCAL PROBLEM:
+    for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
 
-    this.setA2Strategy(true);
-    this.setLocalDomainStrategy("EnrichmentZone");
+      this.stepNumber = stepNumber;
+      this.cycleNumber = 0;
 
-    localSetuper.buildLocalProblem();
-    this.setUpLocalProblem();
+      System.out.println("\n---------------------------------------------");
+      System.out.println("---- Crack Propagation Step Number " + (stepNumber + 1) + " ----");
+      System.out.println("---------------------------------------------");
 
-    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+      if (stepNumber == 0) {
 
-    this.solveLocalProblem();
+        this.solveGlobalProblem();
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+      }
 
-    ArrayList<Double> sifs = this.getStressIntensityFactors();
-    System.out.println("\nKI = " + sifs.get(0));
-    this.allkI.add(sifs.get(0));
-    System.out.println("KII = " + sifs.get(1));
-    this.allkII.add(sifs.get(1));
+      // Solves the Global-Local Cycles (until kI convergence):
+      this.solveGlobalLocalCycles();
 
-    // THE FIRST ENRICHED GLOBAL PROBLEM
-    this.solveEnrichedGlobalProblem();
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
+      // Prepares the solution for the next propagation step:
+      this.afterLastCycle();
 
-    // THE SECOND CYCLE
-
-    ((GlobalSetuperGfem) globalSetuper).setStep2();
-    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-    ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
-    // THE SECOND LOCAL PROBLEM:
-
-//    this.setA2Strategy(false);
-//    this.setGlobalErrorPercentage(true);
-//    this.setErrorParam(0.9);
-    
-    this.setA2Strategy(true);
-    this.setLocalDomainStrategy("EnrichmentZone");
-
-    // Builds a new local model at the beginning of each global-local cycle:
-    localSetuper.buildLocalProblem();
-    this.setUpLocalProblem();
-
-//    ((LocalSetuperGfem) localSetuper).addInitialNotch();
-    
-    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
-   IPoint3d newsecondpoint = new IPoint3d(0.51,0.5,0.0);
-   this.setInitialSecondPoint(newsecondpoint);
-    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", localModel,
-        this.getInitialFirstTheta(), this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(),
-        this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(), this.isGeometricalEnrichment(),
-        this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), this.isGfemAnalysis(), this.getLinsMinimal3Edges(),
-        this.getLinsMinimal1Edge());
-
-    firstCrack.setSmallGeometricalEnrichment(this.isSmallGeometricalEnrichment());
-
-    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
-    ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-    
-    firstCrack.buildNotch();
-
-    // SOLVES THE LOCAL PROBLEM
-    this.solveLocalProblem();
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
-
-    // Calculating the error in the fixed region:
-    this.calculateFixedRegionError();
-
-    // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
-    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
-    this.allkI.add(sifsFirstCycle.get(0));
-    this.allkII.add(sifsFirstCycle.get(1));
-    System.out.println("\nkI (Cycle Number 2) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 2) = " + sifsFirstCycle.get(1));
-
-    // SOLVES THE ENRICHED GLOBAL PROBLEM
-    this.solveEnrichedGlobalProblem();
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
+    } // end steps
 
   }
 
@@ -1360,9 +1302,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
 
     // Calculating the error in the fixed region:
     this.calculateFixedRegionError();
@@ -1382,85 +1321,62 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
 
-    // The tolerance for kI convergence (to be updated after solving the cycles)
-    double tolerance = 0.0;
+    // Para testar apenas 1 ciclo na propagação com o aumento do domínio local:
 
-    // Solves extra Global-Local Cycles until the convergence of kI:
+    if (!this.isOneCycle()) {
+      do {
 
-    do {
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
 
-      System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
 
-      // Erases the additional degrees of freedom due to crack propagation or
-      // global-local
-      // cycles.
-      if (cycleNumber > 0 || stepNumber > 0) {
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
 
-        ((GlobalSetuperGfem) globalSetuper).setStep2();
-        ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-        ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
-      }
-
-      // SOLVES THE LOCAL PROBLEM
-      this.solveLocalProblem();
-      if (this.isWriteOutputFile()) {
-        sendMessage();
-      }
-
-      // Calculates the Stress Intensity Factors for the current Global-Local
-      // Cycle
-      ArrayList<Double> sifs = this.getStressIntensityFactors();
-      // Prints the current values of kI and kII
-      System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0));
-      System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
-
-      this.allkI.add(sifs.get(0));
-      this.allkII.add(sifs.get(1));
-
-      // SOLVES THE ENRICHED GLOBAL PROBLEM
-      this.solveEnrichedGlobalProblem();
-      if (this.isWriteOutputFile()) {
-        sendMessage();
-      }
-
-      // Updates the last values of kI (for convergence analysis):
-      double kICurrentCycle = 0.0;
-      double kIPreviousCycle = 0.0;
-      double kIICurrentCycle = 0.0;
-      double kIIPreviousCycle = 0.0;
-      double tolerancekI = 0.0;
-      double tolerancekII = 0.0;
-
-      // Mix mode analysis
-      if (this.isConvergencekII() == true) {
-        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-        tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
-
-        kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
-        kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
-        tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
-
-        if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
-          tolerance = tolerancekI;
-        } else {
-          tolerance = tolerancekII;
         }
-      }
 
-      else {
-        // Mode I analysis
-        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-        tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+        if (this.isBufferPlusCycles()) {
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
 
-      }
+          // Adds the initial notch for the first crack propagation step:
+          if (this.stepNumber == 0) {
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
-      // Updates the cycle number:
-      this.cycleNumber = this.cycleNumber + 1;
+          } else if (this.stepNumber != 0) {
+            // Adds all the crack segments for the current propagation step:
+            this.addAllCracks();
+          }
 
-    } while (tolerance > 0.01);
+        }
+
+        // SOLVES THE LOCAL PROBLEM
+        this.solveLocalProblem();
+
+        // Calculates the Stress Intensity Factors for the current Global-Local
+        // Cycle
+        ArrayList<Double> sifs = this.getStressIntensityFactors();
+        System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0));
+        System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+
+        this.allkI.add(sifs.get(0));
+        this.allkII.add(sifs.get(1));
+
+        // SOLVES THE ENRICHED GLOBAL PROBLEM
+        this.solveEnrichedGlobalProblem();
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < 3);
+    }
 
   }
 
@@ -2168,7 +2084,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.zz_EnrichedGlobalProblem.calculateError();
 
       this.estErrorsEnrichedGlobalProblem.add(this.zz_EnrichedGlobalProblem.getGlobalEstError());
-      
+
       this.globalLocalDataManager.setGlobalProblemEstError(this.zz_EnrichedGlobalProblem.getGlobalEstError());
 
       this.estRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeEstimatedError());

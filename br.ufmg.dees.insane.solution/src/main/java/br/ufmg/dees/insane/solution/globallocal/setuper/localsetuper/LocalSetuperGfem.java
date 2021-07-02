@@ -147,34 +147,27 @@ public class LocalSetuperGfem extends LocalSetuper {
     // ********** ADAPTIVE LEFM:
     if (simulationManager.isAdaptiveLEFMAnalysis()) {
 
-      // 1) Not the adaptive tests:
-      if (!simulationManager.isAdaptiveTest()) {
-        globalElementsForLocalModel = this.getLocalDomainAdaptiveLEFM();
+      // 2) Adaptive tests:
+
+      // 2.1) A1 or A2
+      if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
+        globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
+
+        // 2.2) CYCLES:
+      } else if (simulationManager.isAdaptiveCycles()) {
+        globalElementsForLocalModel = this.getGlobalElementsAdaptiveCycles();
       }
 
-      else {
-        // 2) Adaptive tests:
-
-        // 2.1) A1 or A2
-        if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
-          globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
-
-          // 2.2) CYCLES:
-        } else if (simulationManager.isAdaptiveCycles()) {
-          globalElementsForLocalModel = this.getGlobalElementsAdaptiveCycles();
-        }
-
-        // 2.3 GLOBAL ERROR PERCENTAGE
-        else if (simulationManager.isGlobalErrorPercentage()) {
-          globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
-        }
-
-        // 2.4 A2 + GLOBAL ERROR PERCENTAGE
-        else if (simulationManager.isA2Percentage()) {
-          globalElementsForLocalModel = this.getLocalDomain_A2Percentage();
-        }
-
+      // 2.3 GLOBAL ERROR PERCENTAGE
+      else if (simulationManager.isGlobalErrorPercentage()) {
+        globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
       }
+
+      // 2.4 A2 + GLOBAL ERROR PERCENTAGE
+      else if (simulationManager.isA2Percentage()) {
+        globalElementsForLocalModel = this.getLocalDomain_A2Percentage();
+      }
+
     }
 
     // ********** AUTOMATED LEFM:
@@ -1606,7 +1599,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
-    if (simulationManager.isAdaptiveLocalModel()) {
+    if (simulationManager.isAdaptiveLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setAdaptiveLocalModel(true);
