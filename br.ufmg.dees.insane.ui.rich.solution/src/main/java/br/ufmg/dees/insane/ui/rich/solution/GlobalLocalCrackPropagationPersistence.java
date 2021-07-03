@@ -99,7 +99,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setGlobalErrorPercentage(false);
         smTest.simulationManager.setErrorParam(0.95);
         
-        smTest.simulationManager.setBufferPlusCycles(false);
+        smTest.simulationManager.setBufferPlusCycles(true);
 
         smTest.simulationManager.setA2Strategy(true);
         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -182,7 +182,7 @@ public class GlobalLocalCrackPropagationPersistence {
         int singleOrDoubleCrackTip = 1;
         smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-        double crackIncrement = 0.015;
+        double crackIncrement = 0.0701;
         smTest.simulationManager.setCrackIncrement(crackIncrement);
 
         int crackPropagationSteps = 3;

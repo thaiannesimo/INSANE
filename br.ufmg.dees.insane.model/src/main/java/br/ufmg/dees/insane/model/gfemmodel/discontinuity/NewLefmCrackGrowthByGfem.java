@@ -1009,8 +1009,6 @@ public class NewLefmCrackGrowthByGfem {
       }
 
       // Geometrical enrichment strategy: Lins 2015
-      
-      if (isLastPointInsideElem && isLastCrack) {
 
       if (this.isGeometricalEnrichment()) {
 
@@ -1039,8 +1037,6 @@ public class NewLefmCrackGrowthByGfem {
 
           }
         }
-      }
-      
       }
 
       // ArrayList<Element> radiusElements = new ArrayList<Element>();
