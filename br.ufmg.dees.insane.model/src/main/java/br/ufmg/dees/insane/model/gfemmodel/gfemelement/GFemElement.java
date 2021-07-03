@@ -158,23 +158,21 @@ public class GFemElement extends ParametricElement {
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
-  
+
   /**
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String APROX_SOLUTION_ENERGY_NORM = "APROX_SOLUTION_ENERGY_NORM";
-  
-  
+
   /**
    * The key informing the exact error in the asymptotic problem /GMF.
    */
   public static final String EXACT_ERROR = "EXACT_ERROR";
-  
+
   /**
    * The key informing the exact error in the asymptotic problem /GMF.
    */
   public static final String LOCAL_EFFECTIVITY = "LOCAL_EFFECTIVITY";
-
 
   /**
    * The key informing the recovered solution transferring in global-local
@@ -203,8 +201,12 @@ public class GFemElement extends ParametricElement {
    * The key informing the neighbors of this element.
    */
   public static final String NEIGHBORS = "NEIGHBORS";
-  
+
   public Double estimatedErrorZZBD;
+
+  public boolean cycle2;
+
+  public boolean cycle2EnrichedShape;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -236,11 +238,14 @@ public class GFemElement extends ParametricElement {
   public IVector getPointInternalVariables(double[] a) {
 
     // The local element (son) must call this method //GMF
-
-    GFemElement e;
-    if (((GFemElement) this).isStep3()) {
-      GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-      e = elementFather;
+    GFemElement e = null;
+    if (!this.isCycle2()) {
+      if (((GFemElement) this).isStep3()) {
+        GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+        e = elementFather;
+      } else {
+        e = this;
+      }
     } else {
       e = this;
     }
@@ -2171,6 +2176,22 @@ public class GFemElement extends ParametricElement {
 
   public void setEstimatedErrorZZBD(double estimatedErrorZZBD) {
     this.estimatedErrorZZBD = estimatedErrorZZBD;
+  }
+
+  public boolean isCycle2() {
+    return cycle2;
+  }
+
+  public void setCycle2(boolean cycle2) {
+    this.cycle2 = cycle2;
+  }
+
+  public boolean isCycle2EnrichedShape() {
+    return cycle2EnrichedShape;
+  }
+
+  public void setCycle2EnrichedShape(boolean cycle2EnrichedShape) {
+    this.cycle2EnrichedShape = cycle2EnrichedShape;
   }
 
 }

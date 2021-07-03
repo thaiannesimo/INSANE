@@ -1,8 +1,8 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
@@ -1279,32 +1279,43 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
 
-    if (this.stepNumber > 0) {
-
-      ((GlobalSetuperGfem) globalSetuper).setStep2();
-      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-      ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
-    }
+//    if (this.stepNumber > 0) {
+//
+////      ((GlobalSetuperGfem) globalSetuper).setStep2();
+////      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+////      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+//      ((LocalSetuperGfem) localSetuper).setCycle2();
+//    }
 
     // Builds a new local model at the beginning of each global-local cycle:
     localSetuper.buildLocalProblem();
     this.setUpLocalProblem();
+    
+    if (this.stepNumber > 0) {
+
+//    ((GlobalSetuperGfem) globalSetuper).setStep2();
+//    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+//    ((LocalSetuperGfem) localSetuper).removeDegenerations();
+    ((LocalSetuperGfem) localSetuper).setCycle2();
+  }
 
     // Adds the initial notch for the first crack propagation step:
-    if (this.stepNumber == 0) {
-      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+     if (this.stepNumber == 0) {
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+     }
 
-    } else if (this.stepNumber != 0) {
-      // Adds all the crack segments for the current propagation step:
-      this.addAllCracks();
-    }
+     else if (this.stepNumber != 0) {
+     // Adds all the crack segments for the current propagation step:
+     this.addAllCracks();
+     }
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
+    // sendMessage();
 
-    // Calculating the error in the fixed region:
-    this.calculateFixedRegionError();
+    if (this.isLins2019()) {
+      this.calculateFixedRegionError();
+    }
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -1312,6 +1323,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.allkII.add(sifsFirstCycle.get(1));
     System.out.println("\nkI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
 
+    if (this.stepNumber > 0) {
+      ((LocalSetuperGfem) localSetuper).removeCycle2();
+    }
+    
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
     if (this.isWriteOutputFile()) {
@@ -1333,9 +1348,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // cycles.
         if (cycleNumber > 0 || stepNumber > 0) {
 
-          ((GlobalSetuperGfem) globalSetuper).setStep2();
-          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+//          ((GlobalSetuperGfem) globalSetuper).setStep2();
+//          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+//          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+          
+          ((LocalSetuperGfem) localSetuper).setCycle2();
 
         }
 
@@ -1343,19 +1360,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           localSetuper.buildLocalProblem();
           this.setUpLocalProblem();
 
-          // Adds the initial notch for the first crack propagation step:
-          if (this.stepNumber == 0) {
-            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+//           Adds the initial notch for the first crack propagation step:
+           if (this.stepNumber == 0) {
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
-          } else if (this.stepNumber != 0) {
-            // Adds all the crack segments for the current propagation step:
-            this.addAllCracks();
-          }
+           }
+
+           else if (this.stepNumber != 0) {
+          // // Adds all the crack segments for the current propagation step:
+           this.addAllCracks();
+           }
 
         }
 
         // SOLVES THE LOCAL PROBLEM
+
         this.solveLocalProblem();
+
+        if (this.isLins2019()) {
+          this.calculateFixedRegionError();
+        }
 
         // Calculates the Stress Intensity Factors for the current Global-Local
         // Cycle
@@ -1365,6 +1389,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         this.allkI.add(sifs.get(0));
         this.allkII.add(sifs.get(1));
+        
+        ((LocalSetuperGfem) localSetuper).removeCycle2();
 
         // SOLVES THE ENRICHED GLOBAL PROBLEM
         this.solveEnrichedGlobalProblem();
@@ -1430,6 +1456,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void solveLocalProblem() {
 
     System.out.println("\n***** Solving Local Problem *****");
+    
+    if(this.cycleNumber>0 || this.stepNumber >0) {
+      ((GFemAssemblerSparse) localAssembler).setCycle(true);
+    }
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
     localModel.setEnergyNormErrorEstimation(false); // usado na persistencia
@@ -1455,11 +1485,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
       }
 
-      IVector displacements = localAssembler.getXu();
-      IVector forc = localAssembler.getFp();
-      double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
-      this.aproxStrainEnergyLocalProblem.add(strainEnergy);
+//      IVector displacements = localAssembler.getXu();
+//      IVector forc = localAssembler.getFp();
+//      double strainEnergy = (displacements.dot(forc)) / 2;
+//      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
+//      this.aproxStrainEnergyLocalProblem.add(strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -1732,7 +1762,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Single crack tip
     if (this.getSingleOrDoubleCrackTip() == 1) {
       this.addNewCrackPointsSingleCrackTip();
+      IPoint3d newSecondP = lastCrack.getNextLastPoint();
+      this.setInitialSecondPoint(newSecondP);
 
+      System.out.println("NOVO P = " + newSecondP.getX());
       // Double crack tip
     } else if (this.getSingleOrDoubleCrackTip() == 2) {
       this.addNewCrackPointsDoubleCrackTip();

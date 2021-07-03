@@ -76,9 +76,13 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.setUpNumericalIntegrationDataManager(localModel);
     }
 
-    ArrayList<Model> localModelsList = new ArrayList<Model>();
-    localModelsList.add(localModel);
-    simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    if (simulationManager.getGlobalLocalDataManager().getLocalModelsList() == null) {
+      ArrayList<Model> localModelsList = new ArrayList<Model>();
+      localModelsList.add(localModel);
+      simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    } else {
+      simulationManager.getGlobalLocalDataManager().getLocalModelsList().add(localModel);
+    }
     System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
 
   }
@@ -2678,6 +2682,32 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     });
   }
-  // # END LOCAL SETUPER METHODS #
 
-}// end class
+  public void setCycle2() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+        ((GFemElement) localElement).setCycle2(true);
+      }
+
+    }
+
+  }
+  
+  public void removeCycle2() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+        ((GFemElement) localElement).setCycle2(false);
+        ((GFemElement) localElement).setCycle2EnrichedShape(false);
+      }
+
+    }
+
+  }
+
+  // # END LOCAL SETUPER METHODS #
+}
+// end class

@@ -28,27 +28,17 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
-import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
-import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
-import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
-import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
@@ -231,7 +221,14 @@ public abstract class EquivalentNodalGeneralValue {
           double j = (p0.distance(p1)) / 2.0;
 
           // The shape functions of the local element:
+
+          // Aqui: // enrichedShape precisa tirar isStep3
+          if (((GFemElement) this.element).isCycle2()) {
+            ((GFemElement) this.element).setCycle2EnrichedShape(true);
+          }
           IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
+
+          ((GFemElement) this.element).setCycle2EnrichedShape(false);
           n.transpose();
 
           IVector feqi = null;
@@ -592,8 +589,13 @@ public abstract class EquivalentNodalGeneralValue {
             p1 = this.element.getIncidence().get(0).getPoint();
           }
 
-          // Shape functions of the local element:
-          IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, element.getIncidence());
+          // Aqui: // enrichedShape precisa tirar isStep3
+          if (((GFemElement) this.element).isCycle2()) {
+            ((GFemElement) this.element).setCycle2EnrichedShape(true);
+          }
+          IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
+
+          ((GFemElement) this.element).setCycle2EnrichedShape(false);
 
           // The jacobian of the line integral - L/ 2
           double j = (p0.distance(p1)) / 2.0;
@@ -1546,7 +1548,15 @@ public abstract class EquivalentNodalGeneralValue {
   public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement) {
 
     // The shape functions of the global element
-    IMatrix globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
+    // Aqui: this.element no ciclo 2, globalElement no ciclo 1
+    // enrichedShape precisa manter isStep3
+    IMatrix globalElmShapeFunction = null;
+    if (((GFemElement) this.element).isCycle2()) {
+      ((GFemElement) this.element).setCycle2EnrichedShape(false);
+      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, this.element);
+    } else {
+      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
+    }
 
     // An auxiliary matrix:
     IMatrix identity_Aux = new IMatrix(IMatrix.identity(3));
@@ -1729,7 +1739,7 @@ public abstract class EquivalentNodalGeneralValue {
     // this.element.getCartesianPointCoords(naturalCoords);
     IMatrix localDerivates = ((EnrichedShape) this.element.getShape()).getDerivedShapeFunction(naturalCoords, this.element);
     IMatrix shape = ((EnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element);
-    IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(cN, shape, cN);
     return n;
   }
 

@@ -68,6 +68,8 @@ public class GFemAssemblerSparse extends GFemAssembler {
    */
   private int[] ap;
 
+  private boolean cycle = false;
+
   @Override
   public IMatrix getCuu() throws Exception {
     IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
@@ -80,7 +82,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
       IMatrix cpmCauchy = new IMatrix();
 
       // Global-local analysis
-      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) ) {
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
 
         cpmCauchy = ((GFemElement) element).getCpmCauchy();
 
@@ -93,9 +95,9 @@ public class GFemAssemblerSparse extends GFemAssembler {
           int a = redEquations[i];
           if (a > 0 && b > 0) {
             // Global-local analysis
-            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) ) {
-            
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
+            if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j) + cpmCauchy.getElement(i, j));
             } else {
               kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
             }
@@ -325,10 +327,12 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   @Override
   public void init() {
-    this.getModel().init();
-    this.numberEquations();
-    this.setSparseDs();
-    this.initLoading();
+    if (!this.isCycle()) {
+      this.getModel().init();
+      this.numberEquations();
+      this.setSparseDs();
+      this.initLoading();
+    }
   }
 
   // BEGIN GETTERS AND SETTERS
@@ -367,6 +371,14 @@ public class GFemAssemblerSparse extends GFemAssembler {
    */
   public void setAp(int[] ap) {
     this.ap = ap;
+  }
+
+  public boolean isCycle() {
+    return cycle;
+  }
+
+  public void setCycle(boolean cycle) {
+    this.cycle = cycle;
   }
 
 }

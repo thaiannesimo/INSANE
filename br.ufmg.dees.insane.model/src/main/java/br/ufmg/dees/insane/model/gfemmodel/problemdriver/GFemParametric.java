@@ -108,6 +108,10 @@ public class GFemParametric extends SolidMech {
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+        
+        if (((GFemElement) aux).isCycle2()) {
+          ((GFemElement) aux).setCycle2EnrichedShape(true);
+        }
         IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
         final IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
@@ -132,6 +136,8 @@ public class GFemParametric extends SolidMech {
         matrixT.transpose();
         matrixT.mul(stiffnessMatrix);
         finalStiffnessMatrix.add(matrixT);
+        
+//        ((GFemElement) aux).setCycle2EnrichedShape(false);
       }
     }
     return (finalStiffnessMatrix);

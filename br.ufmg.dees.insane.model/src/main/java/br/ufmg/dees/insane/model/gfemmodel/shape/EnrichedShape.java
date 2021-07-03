@@ -74,12 +74,14 @@ public class EnrichedShape extends Shape implements Serializable {
   public IMatrix getShapeFunction(double[] g, Element e) {
 
     Element localElement = e;
+if(!((GFemElement) e).isCycle2EnrichedShape()) {
+  // Global-local analysis:
+if (((GFemElement) localElement).isStep3()) {
+  GFemElement globalElement = ((GFemElement) e.getElementValues(GFemElement.GLOBAL_ELEMENT));
+  e = globalElement;
+}
+}
 
-    // Global-local analysis:
-    if (((GFemElement) localElement).isStep3()) {
-      GFemElement globalElement = ((GFemElement) e.getElementValues(GFemElement.GLOBAL_ELEMENT));
-      e = globalElement;
-    }
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
@@ -87,16 +89,20 @@ public class EnrichedShape extends Shape implements Serializable {
     // Cartesian coordinates of the integration point
     IVector cartesianCoords = e.getCartesianPointCoords(g);
 
-    // Global-local analysis: correcting the cartesian coordinates:
-    if (((GFemElement) localElement).isStep3()) {
-      cartesianCoords = localElement.getCartesianPointCoords(g);
+    
+    if(!((GFemElement) e).isCycle2EnrichedShape()) {
+      // Global-local analysis: correcting the cartesian coordinates:
+      if (((GFemElement) localElement).isStep3()) {
+        cartesianCoords = localElement.getCartesianPointCoords(g);
 
-      // Natural coords in the global element:
-      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+        // Natural coords in the global element:
+        double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
 
-      // Correcting the original PU:
-      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
+        // Correcting the original PU:
+        originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
+      }
     }
+
 
     int problemDimension = cN.getNumCol();
 
@@ -308,27 +314,35 @@ public class EnrichedShape extends Shape implements Serializable {
 
     e = (GFemElement) elementSon;
 
-    // Verifing if the element is global local step 3 - if the element is in
-    // step 3, now the element is global - to verify if the element is step
-    // 3, look if the element has more than 1 element son
-    if (((GFemElement) elementSon).isStep3()) {
-      GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
-      e = elementFather;
+    
+    if(!((GFemElement) e).isCycle2EnrichedShape()) {
+   // Verifing if the element is global local step 3 - if the element is in
+      // step 3, now the element is global - to verify if the element is step
+      // 3, look if the element has more than 1 element son
+      if (((GFemElement) elementSon).isStep3()) {
+        GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+        e = elementFather;
+      }
     }
+    
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
-
-    if (((GFemElement) elementSon).isStep3()) {
-      nCgC = elementSon.getCartesianPointCoords(g);
-      // find global coordinate in local coordinate from father element
-      // --> to get the pu
-      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
-      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
-      puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
+    
+    
+    if(!((GFemElement) e).isCycle2EnrichedShape()) {
+      if (((GFemElement) elementSon).isStep3()) {
+        nCgC = elementSon.getCartesianPointCoords(g);
+        // find global coordinate in local coordinate from father element
+        // --> to get the pu
+        double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+        originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+        puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
+      }
     }
+  
 
     int problemDimension = cN.getNumCol();
 
