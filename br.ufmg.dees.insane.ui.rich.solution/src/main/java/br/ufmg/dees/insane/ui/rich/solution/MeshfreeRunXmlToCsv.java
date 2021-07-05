@@ -43,7 +43,7 @@ public class MeshfreeRunXmlToCsv {
   
   public static void main(String[] args) {
     
-    final long startTimeAnalysis = System.currentTimeMillis();
+    final long startTimeModel = System.currentTimeMillis();
 
     // Modificar para a nova persistence
     DiscreteModelPersistenceAsXml persistance = new DiscreteModelPersistenceAsCsv();
@@ -119,6 +119,12 @@ public class MeshfreeRunXmlToCsv {
       LoadCombination loadCombination = it.next();
       persistance.getSolution().setLoadCombination(loadCombination);
       try {
+        
+        final long endTimeModel = System.currentTimeMillis();
+        System.out.println("Total time of the model:");
+        System.out.println(endTimeModel - startTimeModel + " ms");
+        
+        final long startTimeAnalysis = System.currentTimeMillis();
         persistance.getSolution().execute();
         long endTimeAnalysis = System.currentTimeMillis();
         System.out.println("Total time of the analysis:");
