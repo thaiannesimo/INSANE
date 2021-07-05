@@ -25,8 +25,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaCompletoQ4EnrNovo";
+  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ4\\ProblemaCompletoQ4EnrNovo";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
+  //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\Modelo Completo Placa\\ModeloCompletoPlacaQ4\\PlacaCompQ4Enr";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -128,7 +129,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
+    deg.setThickness(8.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");

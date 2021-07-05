@@ -51,7 +51,7 @@ public abstract class Solution extends Observable implements Observer {
   private int GlobalLocalIterations;
  
   //LORENA BEGIN
-  private boolean isGlobalAnalysis;
+  private boolean isGlobalAnalysis= false;
   //LORENA END
   
   /** Instance who mail events to the classes who listen to this one. */

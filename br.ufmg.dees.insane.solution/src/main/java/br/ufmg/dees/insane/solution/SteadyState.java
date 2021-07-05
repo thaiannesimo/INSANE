@@ -70,6 +70,8 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.ListIterator;
 import java.util.Observer;
@@ -150,6 +152,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
           (endTime - startTime));
       sel.setAMatrix(cuu);
+      
+    //  PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaCuuQ8.txt"));
+    //  for (int r=0; r<cuu.getNumRow(); r++) {
+    //    for (int c=0; c<cuu.getNumCol(); c++) {
+    //      out.printf("%15.1f", cuu.getElement(r, c));
+    //    } out.println();
+    //  } out.close();
            
     //fazendo o cálculo MPC com a matriz de transformaçao
       
@@ -170,10 +179,26 @@ public class SteadyState extends Solution implements Observer, Serializable {
         cuuChapeu1.mulTransposeLeft(transform, cuu);
         cuuChapeu.mul(cuuChapeu1, transform);
         sel.setAMatrix(cuuChapeu);
+        
+        //Print matriz Cuu 
+        
+    //    PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaCuuQ8Transfor.txt"));
+    //    for (int r=0; r<cuuChapeu.getNumRow(); r++) {
+    //      for (int c=0; c<cuuChapeu.getNumCol(); c++) {
+    //        out1.printf("%15.1f", cuuChapeu.getElement(r, c));
+    //      } out1.println();
+   //     } out1.close();
+        
+   //     PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaTransformacao.txt"));
+   //     for (int r=0; r<transform.getNumRow(); r++) {
+   //       for (int c=0; c<transform.getNumCol(); c++) {
+   //         out2.printf("%20.15f", transform.getElement(r, c));
+   //       } out2.println();
+   //     } out2.close();
+
       }
       
        
-      
 
       // Choice of the solver:
       String solverName = new String();
