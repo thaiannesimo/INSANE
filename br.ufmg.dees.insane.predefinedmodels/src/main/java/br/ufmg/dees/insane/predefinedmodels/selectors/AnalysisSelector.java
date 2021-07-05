@@ -26,8 +26,10 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.AssemblerSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
@@ -161,7 +163,7 @@ public abstract class AnalysisSelector {
       // They are still used to interpolate nodal evaluated
       // variables during visual post-processing. *)
       if (SolverPreDefinedModel.getSolve()) {
-        model.deactivateAllInternalElements();
+//        model.deactivateAllInternalElements();
       }
     }
 

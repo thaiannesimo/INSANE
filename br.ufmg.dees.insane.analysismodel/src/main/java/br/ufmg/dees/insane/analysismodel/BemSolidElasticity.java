@@ -152,8 +152,9 @@ public class BemSolidElasticity extends BemSolid {
 
     double m2 = Math.pow(jac12 * jac12 + jac22 * jac22 + jac32 * jac32, 0.5);
 
-    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
-
+//    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
+    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac32);
+    
     double sin = Math.sin(Math.acos(cos));
 
     double xsi1xl1 = 1 / m1;
