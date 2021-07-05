@@ -778,7 +778,10 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_2, 0.0);
 
     cv.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
-    cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+    
+    IMatrix currId = new IMatrix(3,3);
+    currId.setIdentity();
+    cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, currId);
 
     cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, false);
 
