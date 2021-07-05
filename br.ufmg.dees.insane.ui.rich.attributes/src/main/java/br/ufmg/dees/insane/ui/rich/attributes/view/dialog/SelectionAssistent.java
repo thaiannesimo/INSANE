@@ -38,6 +38,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
@@ -68,19 +69,28 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   private JRadioButton rdoRemove;
   private ButtonGroup btnAddOrRemove = new ButtonGroup();
 
-  private JButton btnSelectFromFile = new JButton("List from File");
-  private JButton btnSelectFromGroup = new JButton("Groups");
+  private JButton btnSelectFromFile = new JButton("Add list from file");
+  
+  private JLabel lbSelectFromGroup = new JLabel("Select Group:");
+  private JButton btnSelectFromGroup = new JButton();
   private JComboBox<String> comBoxBlocks = new JComboBox<String>();
-  private JButton btnSelectInXCoord = new JButton("X ~= ");
+  
+  private JLabel lbSelectInXCoord = new JLabel("Select X = ");
+  private JButton btnSelectInXCoord = new JButton();
   private JTextField txtXCoord = new JTextField();
-  private JButton btnSelectInYCoord = new JButton("Y ~= ");
+  
+  private JLabel lbSelectInYCoord = new JLabel("Select Y = ");
+  private JButton btnSelectInYCoord = new JButton();
   private JTextField txtYCoord = new JTextField();
+  
   // TODO: that thing which show annotation when the mouse is over the button
-  private JButton btnSelectInArea = new JButton("Within area:");
+  private JLabel lbSelectInArea = new JLabel("Select within area:");
+  private JButton btnSelectInArea = new JButton();
   private JTextField txtInArea = new JTextField();
-  private JButton btnSelectAll = new JButton("Select All");
+  
+  private JButton btnSelectAll = new JButton();
 
-  private JButton btnOk = new JButton("Select");
+  private JButton btnOk = new JButton("Confirm");
   private JButton btnCancel = new JButton("Cancel");
 
   private JFileChooser fileChooser = new JFileChooser();
@@ -90,9 +100,13 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
   Set<Edge> edgeToSelect;
   Set<Face> faceToSelect;
 
-  private static final int width = 300;
+  private static final int width = 350;
+  
+  private static final int LABEL_WIDTH = 110;
+  
+  private static final int ADD_BUTTON_WIDTH = 80;
 
-  private static final int BTN_HEIGHT = 35;
+  private static final int BTN_HEIGHT = 30;
 
   /**
    * @param intFrame
@@ -103,7 +117,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     this.transcriptor = transcriptor;
     this.controller = intFrame.getView().getController();
     init();
-    this.setDimensionComponent(this, new Dimension(width + 4, 405));
+    this.setDimensionComponent(this, new Dimension(width + 4, 355));
     this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
     this.setResizable(false);
     this.setModal(true);
@@ -186,7 +200,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
 
     JPanel panelSelection = new JPanel();
     panelSelection.setLayout(new BoxLayout(panelSelection, BoxLayout.Y_AXIS));
-    this.setDimensionComponent(panelSelection, new Dimension(width + 4, 245));
+    this.setDimensionComponent(panelSelection, new Dimension(width + 4, 195));
     panelSelection.setBorder(BorderFactory.createTitledBorder("Selection Commands"));
 
     panelSelection.add(getAddOrRemovePanel());
@@ -197,6 +211,8 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     panelSelection.add(getInYCoord());
     panelSelection.add(getInArea());
     panelSelection.add(getAllSelected());
+    
+    this.changeToAddButtons();
 
     return panelSelection;
   }
@@ -218,7 +234,9 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     this.setDimensionComponent(panelAddOrRemoveElement, new Dimension(width + 4, 30));
 
     rdoAdd = new JRadioButton("Add Elements", true);
+    rdoAdd.addActionListener(this);
     rdoRemove = new JRadioButton("Remove Elements");
+    rdoRemove.addActionListener(this);
 
     btnAddOrRemove.add(rdoAdd);
     btnAddOrRemove.add(rdoRemove);
@@ -249,17 +267,19 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     panelSelectFromGroup.setLayout(new BoxLayout(panelSelectFromGroup, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelSelectFromGroup, new Dimension(width + 4, BTN_HEIGHT));
 
-    this.setDimensionComponent(btnSelectFromGroup, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    btnSelectFromFile.setMinimumSize(new Dimension(140, 40));
+    this.setDimensionComponent(lbSelectFromGroup, new Dimension(LABEL_WIDTH, BTN_HEIGHT));
+    panelSelectFromGroup.add(lbSelectFromGroup);
+    
+    comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(0)));
+    this.setDimensionComponent(comBoxBlocks, new Dimension(width, BTN_HEIGHT));
+    comBoxBlocks.setMinimumSize(new Dimension(width / 3 - 10, BTN_HEIGHT));
+
+    panelSelectFromGroup.add(comBoxBlocks);
+    
+    this.setDimensionComponent(btnSelectFromGroup, new Dimension(ADD_BUTTON_WIDTH, BTN_HEIGHT));
     btnSelectFromGroup.addActionListener(this);
 
     panelSelectFromGroup.add(btnSelectFromGroup);
-
-    comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(0)));
-    this.setDimensionComponent(comBoxBlocks, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    comBoxBlocks.setMinimumSize(new Dimension(135, BTN_HEIGHT));
-
-    panelSelectFromGroup.add(comBoxBlocks);
 
     return panelSelectFromGroup;
   }
@@ -270,19 +290,21 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     panelInXCoord.setLayout(new BoxLayout(panelInXCoord, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelInXCoord, new Dimension(width + 4, BTN_HEIGHT));
 
-    this.setDimensionComponent(btnSelectInXCoord, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    btnSelectInXCoord.setMinimumSize(new Dimension(140, BTN_HEIGHT));
+    this.setDimensionComponent(lbSelectInXCoord, new Dimension(LABEL_WIDTH, BTN_HEIGHT));
+    panelInXCoord.add(lbSelectInXCoord);
+
+    this.setDimensionComponent(txtXCoord, new Dimension(width, BTN_HEIGHT));
+    txtXCoord.setMinimumSize(new Dimension(width / 3 - 10, BTN_HEIGHT));
+
+    panelInXCoord.add(txtXCoord);
+    
+    this.setDimensionComponent(btnSelectInXCoord, new Dimension(ADD_BUTTON_WIDTH, BTN_HEIGHT));
     btnSelectInXCoord.addActionListener(this);
 
     panelInXCoord.add(btnSelectInXCoord);
 
-    this.setDimensionComponent(txtXCoord, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    txtXCoord.setMinimumSize(new Dimension(135, BTN_HEIGHT));
-
-    panelInXCoord.add(txtXCoord);
-
     panelInXCoord.setAlignmentX(CENTER_ALIGNMENT);
-
+    
     return panelInXCoord;
   }
 
@@ -291,17 +313,19 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     JPanel panelInYCoord = new JPanel();
     panelInYCoord.setLayout(new BoxLayout(panelInYCoord, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelInYCoord, new Dimension(width + 4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(lbSelectInYCoord, new Dimension(LABEL_WIDTH, BTN_HEIGHT));
+    panelInYCoord.add(lbSelectInYCoord);
 
-    this.setDimensionComponent(btnSelectInYCoord, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    btnSelectInYCoord.setMinimumSize(new Dimension(140, 40));
-    btnSelectInYCoord.addActionListener(this);
-
-    panelInYCoord.add(btnSelectInYCoord);
-
-    this.setDimensionComponent(txtYCoord, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    txtYCoord.setMinimumSize(new Dimension(135, 40));
+    this.setDimensionComponent(txtYCoord, new Dimension(width, BTN_HEIGHT));
+    txtYCoord.setMinimumSize(new Dimension(width / 3 - 10, 40));
 
     panelInYCoord.add(txtYCoord);
+    
+    this.setDimensionComponent(btnSelectInYCoord, new Dimension(ADD_BUTTON_WIDTH, BTN_HEIGHT));
+    btnSelectInYCoord.addActionListener(this);
+    
+    panelInYCoord.add(btnSelectInYCoord);
 
     panelInYCoord.setAlignmentX(CENTER_ALIGNMENT);
 
@@ -313,17 +337,19 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
     JPanel panelInArea = new JPanel();
     panelInArea.setLayout(new BoxLayout(panelInArea, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelInArea, new Dimension(width + 4, BTN_HEIGHT));
+    
+    this.setDimensionComponent(lbSelectInArea, new Dimension(LABEL_WIDTH, BTN_HEIGHT));
+    panelInArea.add(lbSelectInArea);
 
-    this.setDimensionComponent(btnSelectInArea, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    btnSelectInArea.setMinimumSize(new Dimension(140, BTN_HEIGHT));
+    this.setDimensionComponent(txtInArea, new Dimension(width, BTN_HEIGHT));
+    txtInArea.setMinimumSize(new Dimension(width / 3 - 10, BTN_HEIGHT));
+
+    panelInArea.add(txtInArea);
+    
+    this.setDimensionComponent(btnSelectInArea, new Dimension(ADD_BUTTON_WIDTH, BTN_HEIGHT));
     btnSelectInArea.addActionListener(this);
 
     panelInArea.add(btnSelectInArea);
-
-    this.setDimensionComponent(txtInArea, new Dimension(width / 2 - 10, BTN_HEIGHT));
-    txtInArea.setMinimumSize(new Dimension(135, BTN_HEIGHT));
-
-    panelInArea.add(txtInArea);
 
     panelInArea.setAlignmentX(CENTER_ALIGNMENT);
 
@@ -621,7 +647,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
           }
           confirmElement(1, elementToConfirm);
         }
-
+        txtXCoord.setText("");
       }
     } else if (e.getSource() == btnSelectInYCoord) {
 
@@ -654,8 +680,9 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
           }
           confirmElement(1, elementToConfirm);
         }
-
+        txtYCoord.setText("");
       }
+      
     } else if (e.getSource() == btnSelectInArea) {
       ArrayList<Vertex> vertexToConfirm = new ArrayList<>();
 
@@ -683,6 +710,7 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
           }
         }
         confirmVertex(vertexToConfirm);
+        txtInArea.setText("");
       }
     } else if (e.getSource() == btnSelectAll) {
 
@@ -729,9 +757,9 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
       comBoxBlocks.setModel(new DefaultComboBoxModel<String>(getCBoxList(2)));
 
     } else if (e.getSource() == rdoAdd) {
-      btnSelectAll.setText("Select All");
+      this.changeToAddButtons();
     } else if (e.getSource() == rdoRemove) {
-      btnSelectAll.setText("Deselect All");
+      this.changeToRemoveButtons();
 
     } else if (e.getSource() == btnCancel) {
       dispose();
@@ -750,6 +778,26 @@ public class SelectionAssistent extends JDialog implements ActionListener, Chang
 
     }
 
+  }
+  
+  private void changeToAddButtons() {
+    btnSelectFromFile.setText("Add from file");
+    btnSelectFromGroup.setText("Add");
+    btnSelectInXCoord.setText("Add");
+    btnSelectInYCoord.setText("Add");
+    btnSelectInArea.setText("Add");
+    btnSelectAll.setText("Add all");
+    
+  }
+
+  private void changeToRemoveButtons() {
+    btnSelectFromFile.setText("Remove list from file");
+    btnSelectFromGroup.setText("Remove");
+    btnSelectInXCoord.setText("Remove");
+    btnSelectInYCoord.setText("Remove");
+    btnSelectInArea.setText("Remove");
+    btnSelectAll.setText("Remove all");
+    
   }
 
   private Set<Integer> readFileContent(File selectedFile) throws FileNotFoundException, IOException, IllegalArgumentException {
