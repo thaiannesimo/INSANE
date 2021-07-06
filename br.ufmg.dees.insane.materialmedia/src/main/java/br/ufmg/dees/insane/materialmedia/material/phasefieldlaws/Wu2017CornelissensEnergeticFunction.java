@@ -39,7 +39,7 @@ public class Wu2017CornelissensEnergeticFunction extends Wu2017EnergeticFunction
     
     double a1 = 2 * e0 * gf * xi / (ft * ft * c0 * l0);
     
-    double a2 = 1.0 / xi * (Math.pow(- 4 * Math.PI * Math.pow(xi, 2) * k0Mult2 / c0, 2.0 / 3.0) + 1) - (2.0 - 1);
+    double a2 = 1.0 / xi * (Math.pow(- 4 * Math.PI * Math.pow(xi, 2) * k0Mult2 / c0, 2.0 / 3.0) + 1) - (2.0 + 1);
     
     double a3 = 1.0 / a2 * (1.0 / xi * Math.pow(c0 * wcMult / (2 * Math.PI), 2) - (1 + a2));
     
