@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-public class FemModelDiscreteCrack extends FemModel {
+public class FemModelDiscreteCrackBrittle extends FemModel {
 
   /**
    * 
@@ -141,9 +141,9 @@ public class FemModelDiscreteCrack extends FemModel {
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
 
-          nlabelCohesiveElm += 1;
-          String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
+//          nlabelCohesiveElm += 1;
+//          String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
+//          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
         }
 
@@ -168,15 +168,15 @@ public class FemModelDiscreteCrack extends FemModel {
         double coordX_node = node.getX() * principalD.getElement(1) + node.getY() * principalD.getElement(0);
         double coordY_node = -node.getX() * principalD.getElement(0) + node.getY() * principalD.getElement(1);
 
-        if (cx_rot > coordX_node) {
-          // if (cx > node.getX()) {
+        // if (cx_rot > coordX_node) {
+        if (cx > node.getX()) {
           element.setNewNode(newElmnode, index);
           if (!contains(newNodelsList, newElmnode)) {
             newNodelsList.add(newElmnode.getNode());
           }
           cloudRedefinition.add(element);
-        } else if (cx_rot < coordX_node) {
-          // } else if (cx < node.getX()) {
+          // } else if (cx_rot < coordX_node) {
+        } else if (cx < node.getX()) {
           newCloudRedefinition.add(element);
         }
       }
@@ -410,13 +410,12 @@ public class FemModelDiscreteCrack extends FemModel {
     cohesiveElm.setConstitutiveModel(constmodel);
 
     CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
-    cohesiveLaw.setFt(2.0);
+    cohesiveLaw.setFt(2.5);
     cohesiveLaw.setGf(0.00002);
     cohesiveLaw.setWe(0.0);
-    cohesiveLaw.setWc(0.0001);    
+    cohesiveLaw.setWc(0.00002);
     CohesiveMaterial material = new CohesiveMaterial();
-    
-    
+
     material.setCohesiveLaw(cohesiveLaw);
 
     // degeneração

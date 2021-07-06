@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrack;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -816,14 +816,14 @@ public interface Assembler {
         } else {
           return new BemImplicit();
         }
-      } else if (m instanceof FemModelDiscreteCrack) {
+      } else if (m instanceof FemModelDiscreteCrackCohesive) {
         switch (solverType) {
           case SuiteSparse:
             return new FemAssemblerSparseDiscreteCrack();
            default:
             return new FemAssemblerDiscreteCrack();
         }      
-      } else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrack)) {
+      } else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive)) {
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();

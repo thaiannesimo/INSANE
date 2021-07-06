@@ -151,6 +151,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
+      if(this.getCurrentStep()==17) {
+        System.out.println("parar");
+      }
       step.execute();
       step.getAssembler().setIterationEnd();
       if (!(step.getConvergence())) {
