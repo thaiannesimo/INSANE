@@ -1724,21 +1724,24 @@ public class FillHedsFromElementsData {
           }
         }
 
-//        // Smoothing node damage by max value.
-//        for (int i = 0; i < vertices.size(); i++) {
-//          Vertex v = vertices.get(i);
-//          double cont = v.getFacesID().size();
-//          for (int j = 0; j < damageVar.getSize(); j++) {
-//            String key = damageVar.getPointValue(j);
-//            if (v.getValues().containsKey(key)) {
-//              double value = ((Double) v.getValue(key)) / cont;
-//              v.getValues().put(new String(key), new Double(value));
-//            } else {
-//              v.getValues().put(new String(key), 0.0);
-//            }
-//
-//          }
-//        }
+        // Smoothing node damage by max value.
+        for (int i = 0; i < vertices.size(); i++) {
+          Vertex v = vertices.get(i);
+          double cont = v.getFacesId().size();
+          for (int j = 0; j < damageVar.getSize(); j++) {
+            String key = damageVar.getPointValue(j);
+            if (v.getValues().containsKey(key)) {
+              double value = ((Double) v.getValue(key)) / cont;
+              if(value>1.0) {
+                value = 1.0;
+              }
+              v.getValues().put(new String(key), new Double(value));
+            } else {
+              v.getValues().put(new String(key), 0.0);
+            }
+
+          }
+        }
 
       } // end of ElementListElement
     } catch (Exception e) {
