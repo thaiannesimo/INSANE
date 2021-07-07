@@ -46,7 +46,7 @@ public class BemCsda3DEChaves2003 extends BemModelInstance {
   private static Double ly = 457.0;    // -- length Y direction
   private static Double lz = 50.8;     // -- thickness Z direction
   private static Double notchY = 184.0;  // -- total notch hight (76+108)
-  private static Double notchW = 4.0;    // -- central notch width = strip width  (unavailable mesaure) 
+  private static Double notchW = 3.0;    // -- central notch width = strip width  (unavailable mesaure) 
   private static Double holeCenterY = 76.0;    // -- distance hole center - botton (assumed mesaure)
   private static Double holeDiam = 0.5 * holeCenterY;    // -- hole diameter (unavailable mesaure)
   
@@ -56,7 +56,7 @@ public class BemCsda3DEChaves2003 extends BemModelInstance {
   
   private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.2 };  //max. taken from paper results curve
 
-  private static Double f = 1.0;
+  private static Double f = 300.0;
   
   IPoint3d centereR16 = new IPoint3d(-0.5 * notchW, holeCenterY, +lz / 2.0);
   IPoint3d centereR17 = new IPoint3d(+0.5 * notchW, holeCenterY, +lz / 2.0);

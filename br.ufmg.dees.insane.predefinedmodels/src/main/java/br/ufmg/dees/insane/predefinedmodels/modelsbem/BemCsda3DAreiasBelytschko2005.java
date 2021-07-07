@@ -61,7 +61,7 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
   
   private static Double[] dispCtrlParameters = new Double[] { 49., 1., +1.0 };
 
-  private static Double f = 1000.0;  //-- 1 kN (Areias and Belytschko results lies between 0-160kN) 
+  private static Double f = 10000.0;  //-- 1000 = 1 kN (Areias and Belytschko results ares between 0-160kN) 
   
   // ----------------------------------------------
 

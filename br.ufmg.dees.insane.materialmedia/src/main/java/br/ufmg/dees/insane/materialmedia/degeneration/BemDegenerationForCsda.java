@@ -715,17 +715,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-
-    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
-
-    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
-    
-    double n3 = firstPrincipalStrainDir.getElement(2);    //@****** revise for 3D analysis, if DirectStrongDiscontRegime = false.
-
     IVector normal = new IVector(am.getDominion());
+    
+    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
+    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     normal.setElement(0, n1);
     normal.setElement(1, n2);
-    normal.setElement(2, n3);       //@ ***** included to contemplate 3D analysis
+    
+    if (firstPrincipalStrainDir.getSize() == 3) {
+      double n3 = firstPrincipalStrainDir.getElement(2);    //@****** revise for 3D analysis, if DirectStrongDiscontRegime = false.  
+      normal.setElement(2, n3);       //@ ***** included to contemplate 3D analysis
+    }
 
     normal.scale(1.0 / normal.norm());
 

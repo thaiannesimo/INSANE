@@ -235,7 +235,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005)) {
       modI = new BemCsda3DAreiasBelytschko2005();
     }
-        
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005)) {
+      modI = new BemCsdaAreiasBelytschko2005();
+    }        
     
     // ----------------------------------------------------------------
 

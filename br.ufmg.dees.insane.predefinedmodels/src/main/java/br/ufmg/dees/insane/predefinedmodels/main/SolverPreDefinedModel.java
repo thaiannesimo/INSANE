@@ -61,15 +61,16 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+ // private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
@@ -129,14 +130,14 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.NONE;   // *
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // *
+  private static String shapeType3D = ShapeTypeSelector.CONSTANT;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.HEXAHEDRAL;
 
-  private static boolean domainDiscretization = false;    // *
+  private static boolean domainDiscretization = true;    // *
 
   private static boolean progressiveCellActivation = false;    // *
 
@@ -1364,7 +1365,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_KORMELING3,
     BEM_CSDA_3D_SURFACE_CRACK_1,
     BEM_CSDA_3D_ECHAVES2003,
-    BEM_CSDA_3D_AREIAS_BELYTSCHKO2005
+    BEM_CSDA_3D_AREIAS_BELYTSCHKO2005,
+    BEM_CSDA_AREIAS_BELYTSCHKO2005
   }
 
 }

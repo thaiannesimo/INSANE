@@ -76,8 +76,8 @@ public class BemCsda3DBar extends BemModelInstance {
   // ----------------------------------------------
   
   private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 5;
-  private static int nunFactorlessElementsZ = 5;
+  private static int nunFactorlessElementsY = 1;
+  private static int nunFactorlessElementsZ = 1;
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   
