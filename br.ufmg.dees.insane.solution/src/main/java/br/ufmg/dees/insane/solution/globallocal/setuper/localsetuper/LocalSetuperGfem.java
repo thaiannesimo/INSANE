@@ -2678,6 +2678,21 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     });
   }
+
+  public void setCycle2() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ((GFemElement) localElement).setCycle2(true);
+
+      }
+
+    }
+
+  }
+
   // # END LOCAL SETUPER METHODS #
 
 }// end class

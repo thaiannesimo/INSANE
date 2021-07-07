@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -64,6 +65,11 @@ public class CrackErrorEstimation {
   private int SingleOrDoubleCrackTip;
 
   private boolean lins2019 = false;
+  
+  private boolean geometricalEnrichment = true;
+  
+  /** The value of the enrichment radius (for geometrical enrichment). */
+  private double enrichmentRadius = 0.6;
 
   // ## END ATTRIBUTES #
 
@@ -88,7 +94,7 @@ public class CrackErrorEstimation {
     this.firstTheta0 = crack.getFirstTheta0();
     this.lastTheta0 = crack.getLastTheta0();
     this.SingleOrDoubleCrackTip = crack.getSingleOrDoubleCrackTip();
-    
+
     this.lins2019 = crack.isLins2019();
 
   }
@@ -581,30 +587,41 @@ public class CrackErrorEstimation {
       }
       nodesToBeEnrichedWithHeaviside.clear();
 
-      // // Increasing the enrichment radius: Lins 2015
-      //
-      // double radius = 0.2;
-      //
-      // for (Node n : this.model.getNodesList()) {
-      // double xp = n.getX();
-      // double yp = n.getY();
-      //
-      // double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) +
-      // Math.pow((this.lastPoint.getY() - yp), 2));
-      //
-      // if (rad <= radius) {
-      // if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-      // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-      //
-      // }
-      // }
-      // }
-//      System.out.println("Nodes enriched with branch functions:");
+      if (this.isGeometricalEnrichment()) {
+
+        double radius = this.getEnrichmentRadius();
+
+        for (Node n : this.model.getNodesList()) {
+          double xp = n.getX();
+          double yp = n.getY();
+
+          double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+
+          if (rad <= radius) {
+            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
+              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+
+            }
+          }
+
+          if (this.SingleOrDoubleCrackTip == 2) {
+            if (rad <= radius) {
+              if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
+                nodesToBeEnrichedWithCrackEnrichmentFirstPoint.add(n);
+
+              }
+            }
+
+          }
+        }
+      }
+      
+      
       if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
         for (Node node : nodesToBeEnrichedWithHeaviside) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+//             System.out.println(node.getLabel());
           }
         }
       }
@@ -613,7 +630,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+//             System.out.println(node.getLabel());
           }
         }
       }
@@ -622,7 +639,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+//             System.out.println(node.getLabel());
           }
         }
       }
@@ -650,38 +667,53 @@ public class CrackErrorEstimation {
       double yInf = 0.375;
 
       for (Node node : this.model.getNodesList()) {
-
         double x = node.getX();
         double y = node.getY();
 
+        double limInfY = 0.5 - h;
+        double limSupY = 0.5 + h;
+
+        double checkXSup = 0.5 - x;
+
+        double checkYInf = y - limInfY;
+        double checkYSup = limSupY - y;
+
+
         // Atravessados pela trinca
-        if (x >= 0.0 && x <= 0.5) {
-          if (y >= (0.5 - h) && y <= (0.5 + h)) {
 
-            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+        if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+          if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+            if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+
+              }
+
             }
-
           }
+
         }
+
+        // Raio de enriquecimento
 
         if (x >= xEsq && x <= xDir) {
           if (y >= yInf && y <= ySup) {
 
             if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
               nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+
             }
 
           }
         }
 
       }
-//      System.out.println("Nodes enriched with branch functions:");
+      // System.out.println("Nodes enriched with branch functions:");
       if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
         for (Node node : nodesToBeEnrichedWithHeaviside) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+            // System.out.println(node.getLabel());
           }
         }
       }
@@ -690,7 +722,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+            // System.out.println(node.getLabel());
           }
         }
       }
@@ -699,7 +731,7 @@ public class CrackErrorEstimation {
         for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
           if (!this.nodesToBeEnriched.contains(node)) {
             this.nodesToBeEnriched.add(node);
-//            System.out.println(node.getLabel());
+            // System.out.println(node.getLabel());
           }
         }
       }
@@ -820,6 +852,30 @@ public class CrackErrorEstimation {
 
   public void setSingleOrDoubleCrackTip(int singleOrDoubleCrackTip) {
     SingleOrDoubleCrackTip = singleOrDoubleCrackTip;
+  }
+
+  public boolean isLins2019() {
+    return lins2019;
+  }
+
+  public void setLins2019(boolean lins2019) {
+    this.lins2019 = lins2019;
+  }
+
+  public boolean isGeometricalEnrichment() {
+    return geometricalEnrichment;
+  }
+
+  public void setGeometricalEnrichment(boolean geometricalEnrichment) {
+    this.geometricalEnrichment = geometricalEnrichment;
+  }
+
+  public double getEnrichmentRadius() {
+    return enrichmentRadius;
+  }
+
+  public void setEnrichmentRadius(double enrichmentRadius) {
+    this.enrichmentRadius = enrichmentRadius;
   }
 
 }

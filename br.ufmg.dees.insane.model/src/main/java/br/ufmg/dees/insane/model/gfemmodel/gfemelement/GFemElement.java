@@ -203,10 +203,8 @@ public class GFemElement extends ParametricElement {
   public static final String NEIGHBORS = "NEIGHBORS";
 
   public Double estimatedErrorZZBD;
-
+  
   public boolean cycle2;
-
-  public boolean cycle2EnrichedShape;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -239,13 +237,9 @@ public class GFemElement extends ParametricElement {
 
     // The local element (son) must call this method //GMF
     GFemElement e = null;
-    if (!this.isCycle2()) {
-      if (((GFemElement) this).isStep3()) {
-        GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-        e = elementFather;
-      } else {
-        e = this;
-      }
+    if (((GFemElement) this).isStep3()) {
+      GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+      e = elementFather;
     } else {
       e = this;
     }
@@ -2184,14 +2178,6 @@ public class GFemElement extends ParametricElement {
 
   public void setCycle2(boolean cycle2) {
     this.cycle2 = cycle2;
-  }
-
-  public boolean isCycle2EnrichedShape() {
-    return cycle2EnrichedShape;
-  }
-
-  public void setCycle2EnrichedShape(boolean cycle2EnrichedShape) {
-    this.cycle2EnrichedShape = cycle2EnrichedShape;
   }
 
 }

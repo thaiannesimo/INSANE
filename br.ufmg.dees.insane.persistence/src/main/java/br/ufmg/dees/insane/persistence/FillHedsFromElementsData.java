@@ -83,6 +83,7 @@ public class FillHedsFromElementsData {
     StringPointValues exactErrorVar = new StringPointValues();
     StringPointValues localDomainVar = new StringPointValues();
     StringPointValues localEffectivityVar = new StringPointValues();
+    StringPointValues recovErrorVar = new StringPointValues();
     
 //    GMF END
     ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
@@ -1293,6 +1294,7 @@ public class FillHedsFromElementsData {
             intDualVar = new StringPointValues();
             errorVar = new StringPointValues();
             localEffectivityVar = new StringPointValues();
+            recovErrorVar = new StringPointValues();
             
             // Read <ElementInternalValues>
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
@@ -1361,7 +1363,18 @@ public class FillHedsFromElementsData {
                   for (int i = 0; i < cont; i++) {
                     localEffectivityVar.addPointValue(stk.nextToken());
                   }
-                } // End of <ExactErrorLabels>
+                } // End of <LocalEffectivity>
+                
+                
+             // Read <RecovSolutionError>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("RecovSolutionErrorLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    recovErrorVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <RecovSolutionError>
 //                GMF END
 
                 // Read <DamageVarLabels>
@@ -1651,6 +1664,38 @@ public class FillHedsFromElementsData {
                     int cont = stk.countTokens();
                     for (int i = 0; i < cont; i++) {
                       String key = localEffectivityVar.getPointValue(i);
+                      double token = Double.parseDouble(stk.nextToken());
+
+                      if (v.getValues().containsKey(key)) {
+                        double value = (Double) v.getValue(key) + token;
+                        v.setValue(key, value);
+                      } else {
+                        double value = token;
+                        v.setValue(key, value);
+                      }
+
+                      if (solid.getValues().containsKey(key)) {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      } else {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      }
+
+                    }
+                  } 
+                  
+                  // Read <NodalRecovSolutionError>
+                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalRecovSolutionError"))) {
+                    text = elmNode.getText().trim();
+                    StringTokenizer stk = new StringTokenizer(text, " \t");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      String key = recovErrorVar.getPointValue(i);
                       double token = Double.parseDouble(stk.nextToken());
 
                       if (v.getValues().containsKey(key)) {

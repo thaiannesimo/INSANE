@@ -83,15 +83,18 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     if (this.simulationManager.isAdaptiveLEFMAnalysis() || this.simulationManager.isAdaptiveLocalModel()) {
       this.removeCrackEnrichments();
     }
-    this.setLocalElementsStage3();
+
+    if (!simulationManager.isLins2019()) {
+      this.setLocalElementsStage3();
+    }
 
     this.getAllEnrichedGlobalNodes();
 
     System.out.println("\nNós globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
 
-//    for (Node n : simulationManager.getGlobalEnrichedNodes()) {
-//      System.out.println(n.getLabel());
-//    }
+    // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+    // System.out.println(n.getLabel());
+    // }
 
     this.createGlDofs();
     this.setGlobalLocalEnrichment();
@@ -219,11 +222,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     for (Node globalNode : nodesList) {
       int cont = 0;
-      
+
       ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
-      
+
       int numberOfCloudElements = cloud.size();
-      
+
       for (Element cloudElement : cloud) {
         if (localDomain.contains(cloudElement)) {
           cont++;

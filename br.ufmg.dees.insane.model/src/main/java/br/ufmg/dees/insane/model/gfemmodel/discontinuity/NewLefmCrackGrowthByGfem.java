@@ -1009,7 +1009,7 @@ public class NewLefmCrackGrowthByGfem {
       }
 
       // Geometrical enrichment strategy: Lins 2015
-
+      if (this.SingleOrDoubleCrackTip == 1 && isLastPointInsideElem && isLastCrack) {
       if (this.isGeometricalEnrichment()) {
 
         double radius = this.getEnrichmentRadius();
@@ -1024,9 +1024,24 @@ public class NewLefmCrackGrowthByGfem {
             if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
               nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
 
+              // Changing the integration order
+              ArrayList<Element> cloud = this.getNodeCloud(n, this.model);
+
+              for (Element cloudElement : cloud) {
+
+                if (!this.elemDiscontinuity.contains(cloudElement)) {
+                  this.elemDiscontinuity.add(cloudElement);
+
+                  int[] integrationOrder = { 8, 8, 0 };
+                  ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                }
+
+              }
             }
           }
 
+//          CORRIGIR GMF 06-07-21
           if (this.SingleOrDoubleCrackTip == 2) {
             if (rad <= radius) {
               if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
@@ -1037,43 +1052,7 @@ public class NewLefmCrackGrowthByGfem {
 
           }
         }
-      }
-
-      // ArrayList<Element> radiusElements = new ArrayList<Element>();
-      // double radius = 0.2;
-      //
-      // for (Element element : this.model.getElementsList()) {
-      //
-      // for (int i = 0; i < element.getIncidence().size(); i++) {
-      //
-      // double xp = element.getIncidence().get(i).getX();
-      // double yp = element.getIncidence().get(i).getY();
-      //
-      // double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) +
-      // Math.pow((this.lastPoint.getY() - yp), 2));
-      //
-      // if (rad <= radius) {
-      // radiusElements.add(element);
-      // break;
-      // }
-      // }
-      // }
-      //
-      // // Percorre radiusElements:
-      //
-      // for (Element element : radiusElements) {
-      // int[] integrationOrder = { 8, 8, 0 };
-      // ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-      // ArrayList<ElementNode> inc = element.getIncidence();
-      //
-      // for (int k = 0; k < inc.size(); k++) {
-      // Node n = inc.get(k).getNode();
-      // if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
-      // nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
-      // }
-      //
-      // }
-      // }
+      }}
 
       // Enriching the nodes.
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -1141,24 +1120,8 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      if (!this.isSubdivisionIntegration()) {
-                        int[] integrationOrder = { 8, 8, 0 };
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      } else {
-                        int[] integrationOrder = { 4, 4, 0 };
-
-                        if (cloudElement.isFullyDivided()) {
-                          integrationOrder[0] = 12;
-                          integrationOrder[1] = 12;
-                        }
-                        if (cloudElement.isCrackTipInside()) {
-                          integrationOrder[0] = 24;
-                          integrationOrder[1] = 24;
-                        }
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      }
+                      int[] integrationOrder = { 8, 8, 0 };
+                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
 
@@ -1188,24 +1151,8 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    if (!this.isSubdivisionIntegration()) {
-                      int[] integrationOrder = { 8, 8, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    } else {
-                      int[] integrationOrder = { 4, 4, 0 };
-
-                      if (cloudElement.isFullyDivided()) {
-                        integrationOrder[0] = 12;
-                        integrationOrder[1] = 12;
-                      }
-                      if (cloudElement.isCrackTipInside()) {
-                        integrationOrder[0] = 24;
-                        integrationOrder[1] = 24;
-                      }
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    }
+                    int[] integrationOrder = { 8, 8, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
 
@@ -1236,24 +1183,8 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      if (!this.isSubdivisionIntegration()) {
-                        int[] integrationOrder = { 8, 8, 0 };
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      } else {
-                        int[] integrationOrder = { 4, 4, 0 };
-
-                        if (cloudElement.isFullyDivided()) {
-                          integrationOrder[0] = 12;
-                          integrationOrder[1] = 12;
-                        }
-                        if (cloudElement.isCrackTipInside()) {
-                          integrationOrder[0] = 24;
-                          integrationOrder[1] = 24;
-                        }
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      }
+                      int[] integrationOrder = { 8, 8, 0 };
+                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
 
@@ -1286,24 +1217,9 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    if (!this.isSubdivisionIntegration()) {
-                      int[] integrationOrder = { 8, 8, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+                    int[] integrationOrder = { 8, 8, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
-                    } else {
-                      int[] integrationOrder = { 4, 4, 0 };
-
-                      if (cloudElement.isFullyDivided()) {
-                        integrationOrder[0] = 12;
-                        integrationOrder[1] = 12;
-                      }
-                      if (cloudElement.isCrackTipInside()) {
-                        integrationOrder[0] = 24;
-                        integrationOrder[1] = 24;
-                      }
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    }
                   }
 
                 }
@@ -1332,24 +1248,8 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      if (!this.isSubdivisionIntegration()) {
-                        int[] integrationOrder = { 8, 8, 0 };
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      } else {
-                        int[] integrationOrder = { 4, 4, 0 };
-
-                        if (cloudElement.isFullyDivided()) {
-                          integrationOrder[0] = 12;
-                          integrationOrder[1] = 12;
-                        }
-                        if (cloudElement.isCrackTipInside()) {
-                          integrationOrder[0] = 24;
-                          integrationOrder[1] = 24;
-                        }
-                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                      }
+                      int[] integrationOrder = { 8, 8, 0 };
+                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
 
@@ -1378,24 +1278,9 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    if (!this.isSubdivisionIntegration()) {
-                      int[] integrationOrder = { 8, 8, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+                    int[] integrationOrder = { 8, 8, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
-                    } else {
-                      int[] integrationOrder = { 4, 4, 0 };
-
-                      if (cloudElement.isFullyDivided()) {
-                        integrationOrder[0] = 12;
-                        integrationOrder[1] = 12;
-                      }
-                      if (cloudElement.isCrackTipInside()) {
-                        integrationOrder[0] = 24;
-                        integrationOrder[1] = 24;
-                      }
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    }
                   }
 
                 }
@@ -2552,10 +2437,10 @@ public class NewLefmCrackGrowthByGfem {
     double kI = 0.0;
     double kII = 0.0;
 
-//    Comentado em 01-07-21 para testar ciclos +  aumento do domínio local
-//    if (!this.isAdaptiveLocalModel) {
-//      this.calculateStressIntensityFactors();
-//    }
+    // Comentado em 01-07-21 para testar ciclos + aumento do domínio local
+    // if (!this.isAdaptiveLocalModel) {
+    // this.calculateStressIntensityFactors();
+    // }
 
     if (firstOrLastPoint == 1) {
       kI = this.sifsFirstCrackTip.get(0);
@@ -2831,25 +2716,28 @@ public class NewLefmCrackGrowthByGfem {
 
     // Printing the enriched nodes:
 
-//    System.out.println("\nNodes enriched with Heaviside function:");
-//    for (Node node : nodesToBeEnrichedWithHeaviside) {
-//      System.out.println(node.getLabel());
-//    }
-//    if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
-//      System.out.println("\nNodes enriched with Crack Enrichment functions-first crack tip point:");
-//      for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
-//        System.out.println(node.getLabel());
-//      }
-//    }
-//
-//    if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-//      System.out.println("\nNodes enriched with Crack Enrichment functions-last crack tip point:");
-//      for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
-//        System.out.println(node.getLabel());
-//      }
-//    }
-    
-//    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+    // System.out.println("\nNodes enriched with Heaviside function:");
+    // for (Node node : nodesToBeEnrichedWithHeaviside) {
+    // System.out.println(node.getLabel());
+    // }
+    // if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
+    // System.out.println("\nNodes enriched with Crack Enrichment
+    // functions-first crack tip point:");
+    // for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
+    // System.out.println(node.getLabel());
+    // }
+    // }
+    //
+    // if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
+    // System.out.println("\nNodes enriched with Crack Enrichment functions-last
+    // crack tip point:");
+    // for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+    // System.out.println(node.getLabel());
+    // }
+    // }
+
+    // System.out.println("\nNodes enriched with Crack Enrichment functions = "
+    // + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

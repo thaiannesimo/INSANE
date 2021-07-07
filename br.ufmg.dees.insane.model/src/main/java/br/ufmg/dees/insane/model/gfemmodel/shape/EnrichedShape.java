@@ -73,15 +73,20 @@ public class EnrichedShape extends Shape implements Serializable {
   @SuppressWarnings("unchecked")
   public IMatrix getShapeFunction(double[] g, Element e) {
 
-    Element localElement = e;
-if(!((GFemElement) e).isCycle2EnrichedShape()) {
-  // Global-local analysis:
-if (((GFemElement) localElement).isStep3()) {
-  GFemElement globalElement = ((GFemElement) e.getElementValues(GFemElement.GLOBAL_ELEMENT));
-  e = globalElement;
-}
-}
+    // Quando eu estiver no local calculando grandezas do local, localElement= o
+    // próprio elemento local. Nesse caso, não posso entrar em isStep3 - preciso
+    // setar step=2
 
+    // Quando estiver no local calculando grandezas do global (Rpm e CpmCauchy):
+    // o elemento local chama esse método e preciso passar por isStep3 para
+    // conseguir entrar em globalLocalEnr.
+
+    Element localElement = e;
+    // Global-local analysis:
+    if (((GFemElement) localElement).isStep3()) {
+      GFemElement globalElement = ((GFemElement) e.getElementValues(GFemElement.GLOBAL_ELEMENT));
+      e = globalElement;
+    }
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
@@ -89,20 +94,17 @@ if (((GFemElement) localElement).isStep3()) {
     // Cartesian coordinates of the integration point
     IVector cartesianCoords = e.getCartesianPointCoords(g);
 
-    
-    if(!((GFemElement) e).isCycle2EnrichedShape()) {
-      // Global-local analysis: correcting the cartesian coordinates:
-      if (((GFemElement) localElement).isStep3()) {
-        cartesianCoords = localElement.getCartesianPointCoords(g);
+    // Global-local analysis: correcting the cartesian coordinates:
+    if (((GFemElement) localElement).isStep3()) {
+      cartesianCoords = localElement.getCartesianPointCoords(g);
 
-        // Natural coords in the global element:
-        double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+      // Natural coords in the global element:
+      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
 
-        // Correcting the original PU:
-        originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
-      }
+      // Correcting the original PU:
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
     }
-
+    // e= elemento global
 
     int problemDimension = cN.getNumCol();
 
@@ -137,57 +139,58 @@ if (((GFemElement) localElement).isStep3()) {
 
       // 3 - Create total multipliers: each type of enrichment function offers a
       // partial multiplier:
-      
+
       ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
 
       // 4 - Loop over the different types of enrichment
-      for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { 
+      for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) {
 
         // 4.1 - Getting the parcial multipliers:
-        
+
         ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
-        
-//        POLYNOMIAL ENRICHMENT:
+
+        // POLYNOMIAL ENRICHMENT:
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode));
-          
-//        CRACK ENRICHMENT MODE I:
+
+          // CRACK ENRICHMENT MODE I:
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
-          
-          
-//          CRACK ENRICHMENT MODE II:
-        }else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
+
+          // CRACK ENRICHMENT MODE II:
+        } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
-          
-//       TRIGONOMETRIC ENRICHMENT:
+
+          // TRIGONOMETRIC ENRICHMENT:
         } else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), e);
-          
-//        DISCONTINUOUS ENRICHMENT:
+
+          // DISCONTINUOUS ENRICHMENT:
         } else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
-          
-//        LINEAR DISCONTINUOUS ENRICHMENT:
+
+          // LINEAR DISCONTINUOUS ENRICHMENT:
         } else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
-          
-//        NEAR TIP ENRICHMENT:
+
+          // NEAR TIP ENRICHMENT:
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
-        
-//        STABLE ENRICHMENT TYPE
+
+          // STABLE ENRICHMENT TYPE
         } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 
           // GMF
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich().setOriginalShape(localElement.getShape().getOriginalShape());
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, g, incidence.get(contNode), localElement);
-          
-//          GLOBAL-LOCAL ENRICHMENT:
+
+          // GLOBAL-LOCAL ENRICHMENT:
         } else if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
-//          Setting the original shape:
+          // Setting the original shape:
+
           (enrichmentArray.get(contEnrich)).setOriginalShape(localElement.getShape().getOriginalShape());
+          // quem entra aqui em GlobalLocalEnrichment é o elemento local:
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
         }
 
@@ -314,35 +317,27 @@ if (((GFemElement) localElement).isStep3()) {
 
     e = (GFemElement) elementSon;
 
-    
-    if(!((GFemElement) e).isCycle2EnrichedShape()) {
-   // Verifing if the element is global local step 3 - if the element is in
-      // step 3, now the element is global - to verify if the element is step
-      // 3, look if the element has more than 1 element son
-      if (((GFemElement) elementSon).isStep3()) {
-        GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
-        e = elementFather;
-      }
+    // Verifing if the element is global local step 3 - if the element is in
+    // step 3, now the element is global - to verify if the element is step
+    // 3, look if the element has more than 1 element son
+    if (((GFemElement) elementSon).isStep3()) {
+      GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+      e = elementFather;
     }
-    
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
-    
-    
-    if(!((GFemElement) e).isCycle2EnrichedShape()) {
-      if (((GFemElement) elementSon).isStep3()) {
-        nCgC = elementSon.getCartesianPointCoords(g);
-        // find global coordinate in local coordinate from father element
-        // --> to get the pu
-        double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
-        originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
-        puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
-      }
+
+    if (((GFemElement) elementSon).isStep3()) {
+      nCgC = elementSon.getCartesianPointCoords(g);
+      // find global coordinate in local coordinate from father element
+      // --> to get the pu
+      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+      puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
     }
-  
 
     int problemDimension = cN.getNumCol();
 

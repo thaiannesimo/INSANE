@@ -12493,7 +12493,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             if (elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
               
-              if(elm instanceof GFemElement && ((GFemElement) elm).elementValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
+              if( ((GFemElement) elm).elementValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
                 
               OMElement localDomainLabels = fac.createOMElement("LocalDomainLabels", omNs);
               String[] localDomainLabels2 = new String[1];
@@ -12505,8 +12505,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             
          // Creating elements "LocalEffectivity"
-
-            if (elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
+//MUDAR - GMF
+            if ( ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
               OMElement localEffectivity = fac.createOMElement("LocalEffectivityLabels", omNs);
               String[] localEffectivity2 = new String[1];
               localEffectivity2[0] = "LocalEffectivityIndex";
@@ -12514,6 +12514,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
               }
               elmInternalValues.addChild(localEffectivity);
+            }
+          //MUDAR - GMF
+            if ( ((GFemElement) elm).isAsymptoticProblemBoundaryConditions()) {
+              OMElement recovError = fac.createOMElement("RecovSolutionErrorLabels", omNs);
+              String[] recovError2 = new String[1];
+              recovError2[0] = "RecovSolutionError";
+              for (int i = 0; i < recovError2.length; i++) {
+                recovError.addChild(fac.createOMText(recovError2[i]));
+              }
+              elmInternalValues.addChild(recovError);
             }
             }
           
@@ -13354,6 +13364,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     ArrayList<Double> localeff = en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
                     nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
                     elmNode.addChild(nodalLocalEffectivityIndex);
+                    
+                    
+                    // Creating elements "NodalRecovSolutionError"
+                    OMElement nodalRecovSolutionError = fac.createOMElement("NodalRecovSolutionError", omNs);
+                    fmt.applyPattern("0.000000000E00"); // rps
+
+                    ArrayList<Double> recovError = en.getElementNodeValues(ElementNode.RECOV_ERROR).getDoublePointValue();
+                    nodalRecovSolutionError.addChild(fac.createOMText(String.valueOf(fmt.format(recovError.get(0)))));
+                    elmNode.addChild(nodalRecovSolutionError);
                   }
 
                 

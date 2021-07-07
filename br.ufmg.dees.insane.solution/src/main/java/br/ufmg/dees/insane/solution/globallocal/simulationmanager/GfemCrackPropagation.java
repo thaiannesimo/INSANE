@@ -115,7 +115,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         System.out.println("KII= " + sifs.get(1));
 
       }
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      
 
       // TRIGGERS THE ERROR CALCULATION:
       ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
@@ -129,6 +129,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     } catch (Exception e) {
       e.printStackTrace();
     }
+    
+    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
   }
 
 

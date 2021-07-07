@@ -313,11 +313,11 @@ public class LocalProblemParser {
         
          }
 
-        if (lins2019) {
-          integrationOrder[0] = 8;
-          integrationOrder[1] = 8;
-          integrationOrder[2] = 0;
-        }
+//        if (lins2019) {
+//          integrationOrder[0] = 8;
+//          integrationOrder[1] = 8;
+//          integrationOrder[2] = 0;
+//        }
 
         element.setIntegrationOrder(integrationOrder);
       }
@@ -408,8 +408,8 @@ public class LocalProblemParser {
             dualVariables.add(elLoad);
 
             element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
-            int[] integrationOrderCrack = { 8, 8, 0 };
-            ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
+//            int[] integrationOrderCrack = { 8, 8, 0 };
+//            ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
           }
 
         } else if (transferExactStresses) {

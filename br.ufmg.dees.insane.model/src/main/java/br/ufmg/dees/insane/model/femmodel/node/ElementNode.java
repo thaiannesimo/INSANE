@@ -74,6 +74,8 @@ public class ElementNode extends Node implements java.io.Serializable {
   
   public static final String EXACT_ERROR = "EXACT_ERROR";
   
+  public static final String RECOV_ERROR = "RECOV_ERROR";
+  
   
   public static final String LOCAL_EFFECTIVITY = "LOCAL_EFFECTIVITY";
   

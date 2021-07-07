@@ -68,7 +68,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
    */
   private int[] ap;
 
-  private boolean cycle = false;
+  private boolean cycle2 = false;
 
   @Override
   public IMatrix getCuu() throws Exception {
@@ -327,12 +327,14 @@ public class GFemAssemblerSparse extends GFemAssembler {
 
   @Override
   public void init() {
-    if (!this.isCycle()) {
+    
+
+    if (!this.isCycle2()) {
       this.getModel().init();
       this.numberEquations();
       this.setSparseDs();
       this.initLoading();
-    }
+    } 
   }
 
   // BEGIN GETTERS AND SETTERS
@@ -373,12 +375,12 @@ public class GFemAssemblerSparse extends GFemAssembler {
     this.ap = ap;
   }
 
-  public boolean isCycle() {
-    return cycle;
+  public boolean isCycle2() {
+    return cycle2;
   }
 
-  public void setCycle(boolean cycle) {
-    this.cycle = cycle;
+  public void setCycle2(boolean cycle) {
+    this.cycle2 = cycle;
   }
 
 }

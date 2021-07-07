@@ -205,7 +205,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Calculating the global displacement to be imposed:
 
-          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
 
           // Multiplying the global displacements by the spring stiffness
 
@@ -213,7 +213,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           // 2) Calculating the traction vector from the global element
 
-          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement);
+          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
 
           // 3) Computing the equivalent nodal forces:
 
@@ -223,12 +223,8 @@ public abstract class EquivalentNodalGeneralValue {
           // The shape functions of the local element:
 
           // Aqui: // enrichedShape precisa tirar isStep3
-          if (((GFemElement) this.element).isCycle2()) {
-            ((GFemElement) this.element).setCycle2EnrichedShape(true);
-          }
           IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
 
-          ((GFemElement) this.element).setCycle2EnrichedShape(false);
           n.transpose();
 
           IVector feqi = null;
@@ -590,12 +586,7 @@ public abstract class EquivalentNodalGeneralValue {
           }
 
           // Aqui: // enrichedShape precisa tirar isStep3
-          if (((GFemElement) this.element).isCycle2()) {
-            ((GFemElement) this.element).setCycle2EnrichedShape(true);
-          }
           IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
-
-          ((GFemElement) this.element).setCycle2EnrichedShape(false);
 
           // The jacobian of the line integral - L/ 2
           double j = (p0.distance(p1)) / 2.0;
@@ -820,11 +811,11 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Calculating the global displacement to be imposed:
 
-          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
 
           // 2) Calculating the traction vector from the global element
 
-          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement);
+          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
 
           // 3) Computing the equivalent nodal forces:
 
@@ -1545,15 +1536,19 @@ public abstract class EquivalentNodalGeneralValue {
    * @param globalElement the global (father) element
    * @return
    */
-  public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement) {
+  public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement, double[] naturalCoordsInLocalElement) {
 
     // The shape functions of the global element
     // Aqui: this.element no ciclo 2, globalElement no ciclo 1
     // enrichedShape precisa manter isStep3
     IMatrix globalElmShapeFunction = null;
+
+    // Setting step 3:
     if (((GFemElement) this.element).isCycle2()) {
-      ((GFemElement) this.element).setCycle2EnrichedShape(false);
-      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, this.element);
+      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
+
+      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInLocalElement, this.element);
+
     } else {
       globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
     }
@@ -1574,6 +1569,10 @@ public abstract class EquivalentNodalGeneralValue {
     // The global displacements in the integration point:
     IVector globalDisplacementOnPoint = shapeFunc.mul(nodalDisplacementsGlobalElm);
 
+    if (((GFemElement) this.element).isCycle2()) {
+      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
+    }
+
     return globalDisplacementOnPoint;
 
   }
@@ -1588,11 +1587,12 @@ public abstract class EquivalentNodalGeneralValue {
    * @param globalElement The global (father) element
    * @return
    */
-  public IVector getTractionFromGlobalElement(IVector cartesianCoords, double[] naturalCoordsInGlobalElement, Element globalElement) {
+  public IVector getTractionFromGlobalElement(IVector cartesianCoords, double[] naturalCoordsInGlobalElement, Element globalElement, double[] naturalCoordsInLocalElement) {
 
     IVector stresses = new IVector(3);
     IVector traction = null;
-    IVector traction_exact = null;
+
+    // Setting step 3:
 
     // Transferring the recovered stresses:
 
@@ -1605,7 +1605,16 @@ public abstract class EquivalentNodalGeneralValue {
 
       IVector currentElementStresses = null;
       try {
-        currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
+
+        if (((GFemElement) this.element).isCycle2()) {
+          ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
+          currentElementStresses = this.element.getPointDualInternalVariables(naturalCoordsInLocalElement);
+        }
+
+        else {
+          currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
+        }
+
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -1640,6 +1649,12 @@ public abstract class EquivalentNodalGeneralValue {
     // Calculating the traction vector:
 
     traction = stressTensor.mul(normal);
+
+    // Setting step 2:
+
+    if (((GFemElement) this.element).isCycle2()) {
+      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
+    }
 
     return traction;
   }

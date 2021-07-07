@@ -133,6 +133,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /** The minimum element error */
   private double minError;
 
+  /** The minimum element error */
+  private double recovSolutionError;
+
   // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
@@ -239,11 +242,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
       this.setGlobalExactError(exactGlobalError);
 
+      // Effectivity index:
+
       double theta = estimatedGlobalError / exactGlobalError;
       System.out.println("\n EFFECTIVITY INDEX = " + theta);
 
+      // Error of the recovered stresses:
+//      double recovSolutionError = this.getGlobalRecovSolutionError();
+//      System.out.println("\n ERROR OF THE RECOVERED STRESSES = " + recovSolutionError);
+
       // Local effectivity index:
-      this.calculateDIndex();
+      // this.calculateDIndex();
 
     }
 
@@ -263,8 +272,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       double exactStrainEnergy = this.getExactStrainEnergy();
       System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
       //
-//      double aproxStrainEnergy = this.getAproximatedStrainEnergy();
-//      System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
+      // double aproxStrainEnergy = this.getAproximatedStrainEnergy();
+      // System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
 
     // Printing the time spent in error calculation:
@@ -407,6 +416,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double energyError = 0.0;
 
+    double recovSolutionError = 0.0;
+
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
@@ -440,10 +451,31 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // Corrigir aqui para os elementos filhos no GL 20/10/20
         IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+        IVector exactStresses = null;
+
+        // Calculating the recovered stresses error:
+        if (this.isAsymptoticProblem()) {
+
+          int mode = ((GFemElement) element).getMode();
+
+          if (mode == 1) {
+            exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, element);
+          } else if (mode == 2) {
+            exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, element);
+          } else if (mode == 3) {
+            exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, element);
+          }
+        }
 
         // 3) Subtracting Sigma* - Sigma
 
         IVector diff = recoveredStresses.sub2(stresses);
+
+        // Recovered stresses error:
+        IVector diff2 = null;
+        if (this.isAsymptoticProblem()) {
+          diff2 = exactStresses.sub2(recoveredStresses);
+        }
 
         // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
         // {Stresses})
@@ -466,6 +498,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         IVector cxDiff = C.mul(diff);
 
+        double tempRecovError = 0.0;
+        if (this.isAsymptoticProblem()) {
+          // Recovered stresses error:
+          IVector cxDiff2 = C.mul(diff2);
+
+          tempRecovError = IVector.mul(diff2, cxDiff2);
+        }
+
         // Computing the error in energy norm:
 
         double tempEnergyNormError = IVector.mul(diff, cxDiff);
@@ -483,7 +523,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
 
+        if (this.isAsymptoticProblem()) {
+          tempRecovError = tempRecovError * weight * jac * integrationFactor * coeff;
+        }
+
         energyError += tempEnergyNormError;
+
+        // Recovered stresses error:
+        if (this.isAsymptoticProblem()) {
+          recovSolutionError += tempRecovError;
+        }
 
       }
 
@@ -492,7 +541,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double energyNormError = Math.sqrt(energyError);
 
     element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
-    
+
     element.setEstimatedErrorZZBD(energyNormError);
 
     // Used in the post processor:
@@ -503,6 +552,23 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     for (ElementNode n : element.getIncidence()) {
       n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+    }
+
+    // Recovered stresses error:
+    if (this.isAsymptoticProblem()) {
+      double recovError = Math.sqrt(recovSolutionError);
+
+      // element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
+
+      // Used in the post processor:
+
+      DoublePointValues aux2 = new DoublePointValues();
+
+      aux2.addDoublePointValue(0, recovError);
+
+      for (ElementNode n : element.getIncidence()) {
+        n.setElementNodeValues(ElementNode.RECOV_ERROR, aux);
+      }
     }
 
     // System.out.println("Elemento:" +element.getLabel() + " erro = " +
@@ -687,6 +753,152 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
+   * Returns the estimated error in energy norm of the element.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getElementRecovSolutionError(GFemElement element) throws Exception {
+
+    double recovSolutionError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // Natural coordinates in cloudElement (father):
+        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+        // 2) Getting the recovered stresses:
+        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+        IVector exactStresses = null;
+
+        // Calculating the recovered stresses error:
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, element);
+        } else if (mode == 2) {
+          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, element);
+        } else if (mode == 3) {
+          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, element);
+        }
+
+        // 3) Subtracting Sigma - Sigma*
+
+        IVector diff2 = exactStresses.sub2(recoveredStresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+        // {Stresses})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        double tempRecovError = 0.0;
+        // Recovered stresses error:
+        IVector cxDiff2 = C.mul(diff2);
+
+        tempRecovError = IVector.mul(diff2, cxDiff2);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        // if (element.isRedefined()) {
+        // jac = 1.0;
+        // }
+        double coeff = element.getElmCoefficient();
+
+        tempRecovError = tempRecovError * weight * jac * integrationFactor * coeff;
+
+        recovSolutionError += tempRecovError;
+
+      }
+
+    }
+
+    // Recovered stresses error:
+    double recovError = Math.sqrt(recovSolutionError);
+
+    // element.setElementValues(GFemElement.ERROR_ZZBD, energyNormError);
+
+    // Used in the post processor:
+
+    DoublePointValues aux2 = new DoublePointValues();
+
+    aux2.addDoublePointValue(0, recovError);
+
+    for (ElementNode n : element.getIncidence()) {
+      n.setElementNodeValues(ElementNode.RECOV_ERROR, aux2);
+    }
+
+    return recovError;
+  }
+
+  /**
+   * Exact global error for the aysmptotic problem of Lins et al. (2019).
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public double getGlobalRecovSolutionError() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getElementRecovSolutionError((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println(" Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2.0);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+
+    return globalErrorNorm;
+  }
+
+  /**
    * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
    * "Efficient and Accurate Stress Recovery Procedure and A-Posteriori Error
    * Estimator for the Stable Generalized/Extended Finite Element Method" by
@@ -830,7 +1042,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     try {
       exactSolutionEnergyNorm = this.getGlobalExactSolutionEnergyNorm();
-//      System.out.println("Norma da solução exata = " + exactSolutionEnergyNorm);
+      // System.out.println("Norma da solução exata = " +
+      // exactSolutionEnergyNorm);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -971,7 +1184,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return globalErrorNorm;
   }
-  
+
   /**
    * Returns the energy norm of the approximated solution.
    * 
@@ -3018,30 +3231,38 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   //
   // return globalErrorNorm;
   // }
-  
-  public double getAreaError (ArrayList<Element> elemList) {
-    
-    double error =  0.0;
-    
-    for(Element e: elemList) {
-      double energyNormError= 0.0;
+
+  public double getAreaError(ArrayList<Element> elemList) {
+
+    double error = 0.0;
+
+    for (Element e : elemList) {
+      double energyNormError = 0.0;
       try {
-        energyNormError = this.getElementEstimatedEnergyNormError((GFemElement )e);
+        energyNormError = this.getElementEstimatedEnergyNormError((GFemElement) e);
       } catch (Exception e1) {
         e1.printStackTrace();
       }
-      
+
       double b = e.getIncidence().get(0).getX() - e.getIncidence().get(2).getX();
       double h = e.getIncidence().get(0).getY() - e.getIncidence().get(2).getY();
-      
-      double area =Math.abs(b*h) ;
-      
-      double areaError = energyNormError*energyNormError;
-      
-      error +=areaError;
+
+      double area = Math.abs(b * h);
+
+      double areaError = energyNormError * energyNormError;
+
+      error += areaError;
     }
-    
+
     return error;
+  }
+
+  public double getRecovSolutionError() {
+    return recovSolutionError;
+  }
+
+  public void setRecovSolutionError(double recovSolutionError) {
+    this.recovSolutionError = recovSolutionError;
   }
 
 } // end class

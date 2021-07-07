@@ -74,7 +74,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // ASYMPTOTIC PROBLEM
 
         smTest.simulationManager.setImposeAsymptoticSolution(false);
-        smTest.simulationManager.setMode(3);
+        smTest.simulationManager.setMode(0);
 
         if (smTest.simulationManager.isImposeAsymptoticSolution()) {
           System.out.println("\nAsymptotic problem, Mode: " + smTest.simulationManager.getMode());
@@ -96,10 +96,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // LOCAL DOMAIN:
 
-        smTest.simulationManager.setGlobalErrorPercentage(false);
-        smTest.simulationManager.setErrorParam(0.95);
+//        smTest.simulationManager.setGlobalErrorPercentage(true);
+        smTest.simulationManager.setErrorParam(0.98);
         
-        smTest.simulationManager.setBufferPlusCycles(true);
+        smTest.simulationManager.setBufferPlusCycles(false);
 
         smTest.simulationManager.setA2Strategy(true);
         smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -116,7 +116,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // BOUNDARY CONDITIONS
 
-        // smTest.simulationManager.setKappaCalculation(true);
+//         smTest.simulationManager.setKappaCalculation(true);
 
         smTest.simulationManager.setKappaCalculation(false);
         smTest.simulationManager.setKappaParameter(1e10);
@@ -193,15 +193,15 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
         // Geometrical Enrichment
-        boolean geometricalEnrichment = false;
+        boolean geometricalEnrichment = true;
         smTest.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
 
         // Enrichment radius
-        double enrichmentRadius = 0.0;
+        double enrichmentRadius = 0.25;
         smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
         // Only OD enrichments
-        boolean onlyOD = false;
+        boolean onlyOD = true;
         smTest.simulationManager.setOnlyODenrichments(onlyOD);
 
         // Lins 2019
