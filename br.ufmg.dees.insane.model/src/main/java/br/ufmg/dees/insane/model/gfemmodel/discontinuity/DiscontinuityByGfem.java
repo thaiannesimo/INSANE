@@ -134,7 +134,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment = 5;
+	private double increment = 30;
 
 	/**
 	 * Next crack points/angles obtained by update method
@@ -3295,7 +3295,6 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
