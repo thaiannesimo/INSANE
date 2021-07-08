@@ -1544,14 +1544,14 @@ public abstract class EquivalentNodalGeneralValue {
     IMatrix globalElmShapeFunction = null;
 
     // Setting step 3:
-    if (((GFemElement) this.element).isCycle2()) {
-      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
-
-      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInLocalElement, this.element);
-
-    } else {
+//    if (((GFemElement) this.element).isCycle2()) {
+//      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
+//
+//      globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInLocalElement, this.element);
+//
+//    } else {
       globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
-    }
+//    }
 
     // An auxiliary matrix:
     IMatrix identity_Aux = new IMatrix(IMatrix.identity(3));
@@ -1569,9 +1569,9 @@ public abstract class EquivalentNodalGeneralValue {
     // The global displacements in the integration point:
     IVector globalDisplacementOnPoint = shapeFunc.mul(nodalDisplacementsGlobalElm);
 
-    if (((GFemElement) this.element).isCycle2()) {
-      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
-    }
+//    if (((GFemElement) this.element).isCycle2()) {
+//      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
+//    }
 
     return globalDisplacementOnPoint;
 
@@ -1606,14 +1606,14 @@ public abstract class EquivalentNodalGeneralValue {
       IVector currentElementStresses = null;
       try {
 
-        if (((GFemElement) this.element).isCycle2()) {
-          ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
-          currentElementStresses = this.element.getPointDualInternalVariables(naturalCoordsInLocalElement);
-        }
-
-        else {
+//        if (((GFemElement) this.element).isCycle2()) {
+//          ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 3);
+//          currentElementStresses = this.element.getPointDualInternalVariables(naturalCoordsInLocalElement);
+//        }
+//
+//        else {
           currentElementStresses = globalElement.getPointDualInternalVariables(naturalCoordsInGlobalElement);
-        }
+//        }
 
       } catch (Exception e) {
         e.printStackTrace();
@@ -1652,9 +1652,9 @@ public abstract class EquivalentNodalGeneralValue {
 
     // Setting step 2:
 
-    if (((GFemElement) this.element).isCycle2()) {
-      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
-    }
+//    if (((GFemElement) this.element).isCycle2()) {
+//      ((GFemElement) globalElement).setElementValues(GFemElement.STEP_GL, 2);
+//    }
 
     return traction;
   }

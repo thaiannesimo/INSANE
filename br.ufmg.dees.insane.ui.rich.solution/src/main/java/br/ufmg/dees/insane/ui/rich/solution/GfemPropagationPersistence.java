@@ -69,8 +69,8 @@ public class GfemPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3); 
+    simulationManager.setImposeAsymptoticSolution(false);
+    simulationManager.setMode(0); 
     if (simulationManager.isImposeAsymptoticSolution()) {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }

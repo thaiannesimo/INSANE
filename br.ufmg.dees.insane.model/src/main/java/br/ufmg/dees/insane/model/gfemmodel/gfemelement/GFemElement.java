@@ -204,7 +204,7 @@ public class GFemElement extends ParametricElement {
 
   public Double estimatedErrorZZBD;
   
-  public boolean cycle2;
+//  public boolean cycle2;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -2172,12 +2172,12 @@ public class GFemElement extends ParametricElement {
     this.estimatedErrorZZBD = estimatedErrorZZBD;
   }
 
-  public boolean isCycle2() {
-    return cycle2;
-  }
-
-  public void setCycle2(boolean cycle2) {
-    this.cycle2 = cycle2;
-  }
+//  public boolean isCycle2() {
+//    return cycle2;
+//  }
+//
+//  public void setCycle2(boolean cycle2) {
+//    this.cycle2 = cycle2;
+//  }
 
 }

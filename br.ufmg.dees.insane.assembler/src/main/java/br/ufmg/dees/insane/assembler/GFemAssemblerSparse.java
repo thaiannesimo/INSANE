@@ -329,12 +329,12 @@ public class GFemAssemblerSparse extends GFemAssembler {
   public void init() {
     
 
-    if (!this.isCycle2()) {
+//    if (!this.isCycle2()) {
       this.getModel().init();
       this.numberEquations();
       this.setSparseDs();
       this.initLoading();
-    } 
+//    } 
   }
 
   // BEGIN GETTERS AND SETTERS

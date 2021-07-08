@@ -84,9 +84,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       this.removeCrackEnrichments();
     }
 
-    if (!simulationManager.isLins2019()) {
-      this.setLocalElementsStage3();
-    }
+    this.setLocalElementsStage3();
 
     this.getAllEnrichedGlobalNodes();
 
@@ -213,32 +211,39 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * @author Gabriela Fonseca
    */
   public void getAllEnrichedGlobalNodes() {
-    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
-    ArrayList<Element> localDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();
 
-    Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    // In the A2 Gupta strategy the nodes to be enriched are selected in
+    // "getGlobalElementsAdaptiveTestsA1_A2"
 
-    ArrayList<Node> nodesList = globalModel.getNodesList();
+    if (!this.simulationManager.isA2Gupta()) {
 
-    for (Node globalNode : nodesList) {
-      int cont = 0;
+      ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+      ArrayList<Element> localDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();
 
-      ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
+      Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
-      int numberOfCloudElements = cloud.size();
+      ArrayList<Node> nodesList = globalModel.getNodesList();
 
-      for (Element cloudElement : cloud) {
-        if (localDomain.contains(cloudElement)) {
-          cont++;
+      for (Node globalNode : nodesList) {
+        int cont = 0;
+
+        ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
+
+        int numberOfCloudElements = cloud.size();
+
+        for (Element cloudElement : cloud) {
+          if (localDomain.contains(cloudElement)) {
+            cont++;
+          }
+        }
+
+        if (cont == numberOfCloudElements) {
+          globalEnrichedNodes.add(globalNode);
         }
       }
 
-      if (cont == numberOfCloudElements) {
-        globalEnrichedNodes.add(globalNode);
-      }
+      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
     }
-
-    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
 
     // PRESCRIBED LOCAL DOMAIN:
     // if (!simulationManager.isAdaptiveLocalModel() &&

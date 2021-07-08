@@ -201,8 +201,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected double bufferZoneParameter;
 
-  protected boolean adaptiveTest = false;
-
   protected boolean a1Strategy = false;
 
   protected boolean a2Strategy = false;
@@ -215,25 +213,20 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean testsBC = false;
 
-  protected boolean printEnrichmentZoneAndBoundary = false;
-
   protected boolean smallGeometricalEnrichment = false;
 
   protected double errorParam = 0.0;
 
   protected boolean globalErrorPercentage = false;
 
-  protected boolean globalProblemOutputFiles = false;
-
-  protected boolean solveEnrichedGlobalProblem = false;
-
-  protected boolean a2Percentage = false;
-
   protected boolean propTest = false;
 
   protected boolean oneCycle = false;
-  
+
   protected boolean bufferPlusCycles = false;
+  
+  protected boolean a2Gupta = false;
+
 
   // END GMF - Crack Propagation
 
@@ -1067,14 +1060,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.testsBC = testsBC;
   }
 
-  public boolean isPrintEnrichmentZoneAndBoundary() {
-    return printEnrichmentZoneAndBoundary;
-  }
-
-  public void setPrintEnrichmentZoneAndBoundary(boolean printEnrichmentZoneAndBoundary) {
-    this.printEnrichmentZoneAndBoundary = printEnrichmentZoneAndBoundary;
-  }
-
   public boolean isSmallGeometricalEnrichment() {
     return smallGeometricalEnrichment;
   }
@@ -1099,30 +1084,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.globalErrorPercentage = testeJoao;
   }
 
-  public boolean isGlobalProblemOutputFiles() {
-    return globalProblemOutputFiles;
-  }
-
-  public void setGlobalProblemOutputFiles(boolean globalProblemOutput) {
-    this.globalProblemOutputFiles = globalProblemOutput;
-  }
-
-  public boolean isSolveEnrichedGlobalProblem() {
-    return solveEnrichedGlobalProblem;
-  }
-
-  public void setSolveEnrichedGlobalProblem(boolean solveEnrichedGlobalProblem) {
-    this.solveEnrichedGlobalProblem = solveEnrichedGlobalProblem;
-  }
-
-  public boolean isA2Percentage() {
-    return a2Percentage;
-  }
-
-  public void setA2Percentage(boolean a2Percentage) {
-    this.a2Percentage = a2Percentage;
-  }
-
   public boolean isPropTest() {
     return propTest;
   }
@@ -1145,6 +1106,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setBufferPlusCycles(boolean bufferPlusCycles) {
     this.bufferPlusCycles = bufferPlusCycles;
+  }
+
+  public boolean isA2Gupta() {
+    return a2Gupta;
+  }
+
+  public void setA2Gupta(boolean a2Gupta) {
+    this.a2Gupta = a2Gupta;
   }
 
 } // end class

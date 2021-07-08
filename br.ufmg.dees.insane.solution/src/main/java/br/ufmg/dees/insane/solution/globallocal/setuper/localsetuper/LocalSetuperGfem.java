@@ -163,11 +163,6 @@ public class LocalSetuperGfem extends LocalSetuper {
         globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
       }
 
-      // 2.4 A2 + GLOBAL ERROR PERCENTAGE
-      else if (simulationManager.isA2Percentage()) {
-        globalElementsForLocalModel = this.getLocalDomain_A2Percentage();
-      }
-
     }
 
     // ********** AUTOMATED LEFM:
@@ -642,8 +637,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      System.out.println("Elements in the boundary: " + boundary.size());
-
       // Storing the boundary elements in the data manager:
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary);
@@ -676,7 +669,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      System.out.println("Elements in the boundary: " + boundary2.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary2);
@@ -715,7 +707,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      System.out.println("Elements in the boundary: " + boundary3.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary3);
@@ -760,7 +751,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      System.out.println("Elements in the boundary: " + boundary4.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary4);
@@ -811,41 +801,30 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      System.out.println("Elements in the boundary: " + boundary5.size());
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);
     }
 
-    // Printing the elements:
-
-    if (simulationManager.isPrintEnrichmentZoneAndBoundary()) {
-      System.out.println("\n ELEMENTS IN THE ENRICHMENT ZONE:");
-      for (Element e : simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements()) {
-        System.out.println(e.getLabel());
-      }
-
-      System.out.println("\n ELEMENTS IN THE BOUNDARY:");
-      for (Element e2 : simulationManager.getGlobalLocalDataManager().getBoundaryElements()) {
-        System.out.println(e2.getLabel());
-      }
-    }
-
     //// Setting the nodes to be enriched with the global-local functions:
-    //
-    // ArrayList<Node> enrichedNodes = new ArrayList<Node> ();
-    // for(Element globalElement: enrZone) {
-    // for(ElementNode elemNode: globalElement.getIncidence()) {
-    // Node node = elemNode.getNode();
-    // if(!enrichedNodes.contains(node)) {
-    // enrichedNodes.add(node);
-    // }
-    // }
-    // }
-    //
-    // simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+    // ONLY FOR A2 GUPTA
 
-    // this.selectGlobalEnrichedNodes(localDomain);
+    if (this.simulationManager.isA2Gupta()) {
+
+      ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+
+      for (Element globalElement : enrZone) {
+        for (ElementNode elemNode : globalElement.getIncidence()) {
+          Node node = elemNode.getNode();
+          if (!enrichedNodes.contains(node)) {
+            enrichedNodes.add(node);
+          }
+        }
+      }
+
+      this.simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+    }
 
     return localDomain;
 
@@ -2075,11 +2054,13 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     if (simulationManager.isLins2019()) {
 
-      if (this.simulationManager.isIncludeEnrichmentRadius()) {
-        crackElements = this.getCrackedElements_EnrichmentRadius();
-      } else {
-        crackElements = this.getCrackedElementsWithoutRadius_Plus1();
-      }
+      crackElements = this.getCrackedElementsWithoutRadius_Plus1();
+
+      // if (this.simulationManager.isIncludeEnrichmentRadius()) {
+      // crackElements = this.getCrackedElements_EnrichmentRadius();
+      // } else {
+      // crackElements = this.getCrackedElementsWithoutRadius_Plus1();
+      // }
 
     }
 
@@ -2679,19 +2660,20 @@ public class LocalSetuperGfem extends LocalSetuper {
     });
   }
 
-  public void setCycle2() {
-
-    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
-
-      for (Element localElement : localModel.getElementsList()) {
-
-        ((GFemElement) localElement).setCycle2(true);
-
-      }
-
-    }
-
-  }
+  // public void setCycle2() {
+  //
+  // for (Model localModel :
+  // simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+  //
+  // for (Element localElement : localModel.getElementsList()) {
+  //
+  // ((GFemElement) localElement).setCycle2(true);
+  //
+  // }
+  //
+  // }
+  //
+  // }
 
   // # END LOCAL SETUPER METHODS #
 
