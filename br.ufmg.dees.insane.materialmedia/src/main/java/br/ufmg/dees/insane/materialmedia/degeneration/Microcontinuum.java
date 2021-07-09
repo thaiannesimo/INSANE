@@ -305,9 +305,12 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     IMatrix intVariables = displacementGradient.getTensor();
     intVariables.add(intVariables.transpose3());
-    for (int i = 0; i < dimension; i++) {
-      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
-    }
+    
+//    for (int i = 0; i < dimension; i++) {
+//      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+//    }
+    
+    intVariables.scale(0.5);
     
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
@@ -364,9 +367,12 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     IMatrix intVariables = displacementGradient.getTensor();
     intVariables.add(intVariables.transpose3());
-    for (int i = 0; i < dimension; i++) {
-      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
-    }
+    
+//    for (int i = 0; i < dimension; i++) {
+//      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+//    }
+    
+    intVariables.scale(0.5);
     
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
