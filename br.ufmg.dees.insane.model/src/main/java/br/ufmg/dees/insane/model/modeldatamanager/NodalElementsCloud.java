@@ -69,7 +69,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	  this.getBarycenter();
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
-	  //this.nodeCloud( );
+	  this.nodeCloud( );
     }
   
   public void getNodeLabel() {
@@ -144,7 +144,59 @@ public class NodalElementsCloud extends ModelDataManager {
 	    }
   }
   
-  public void nodeCloud( ) {
+  /**
+   * This method is responsible to fill the CONNECTED_NODES
+   * which are the nodes connected with the reference node by an edge
+   */
+  public void nodeCloud( ) {//this method seems to work well for any kind of element
+      // Loop in the element list
+      ListIterator<Element> elementsList = this.getModel().getElementsList().listIterator();
+          while (elementsList.hasNext()) {
+          Element currentElement = elementsList.next();
+          ArrayList<ElementNode> currentElementIncidence = currentElement.getIncidence();
+       // Loop in the incidence of the current element
+          for(int i = 0; i < currentElementIncidence.size(); i++) {
+            //nodes connected by an edge: current node and  next node
+            Node currentNode = currentElementIncidence.get(i).getNode();
+            Node nextNode = new Node();
+            if (i < currentElementIncidence.size() - 1) {
+              nextNode = currentElementIncidence.get(i+1).getNode();
+            } else {
+              nextNode = currentElementIncidence.get(0).getNode();
+            }
+            this.updatingNodeCloude(currentNode, nextNode);
+            this.updatingNodeCloude(nextNode, currentNode);
+          }
+     }
+     /*ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();  
+     while (nodeList.hasNext()) {
+       Node currentNode = nodeList.next(); 
+       ArrayList<Node> nodeCloud = currentNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+       ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+       String test = ": nodes associated --> ";
+       while(nodeCloudIterator.hasNext()) {
+         test = test + nodeCloudIterator.next().getLabel() + " ;";
+       }       
+       System.out.println("Node " + currentNode.getLabel() + test);
+     }*/
+  }
+  
+  /** This method is responsible to add a node in the CONNECTED_NODES map
+   * @param referenceNode
+   * @param nodeIntoNodeCloude
+   */
+  public void updatingNodeCloude(Node referenceNode, Node nodeIntoNodeCloude){
+    if(referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES) == null) {
+      referenceNode.setNodeValues(Node.CONNECTED_NODES, new ArrayList<Node>());
+      referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloude);
+      
+    } else if(referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES).contains(nodeIntoNodeCloude) == false) {
+      referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloude);
+    }
+  }
+  
+  
+  public void nodeCloud2( ) { //this method seems to work properly only for triangular elements
 	  ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
 	 	    while (nodeList.hasNext()) {
 	    	Node referenceNode = nodeList.next();
