@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.ui.rich.solution.observers.ElementErosionObserver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -95,6 +96,12 @@ public class SolverClass implements Runnable {
       }
       p.getSolution().setAssembler(a);
 
+      
+      ElementErosionObserver eeObserver = new ElementErosionObserver();
+      p.getSolution().addObserver(eeObserver);
+      
+      
+      
       // Reading Local Models from file (local models files may be located at
       // the same folder where Global Model is located)
       // Local Models are: Global model name + "local name read at global model
