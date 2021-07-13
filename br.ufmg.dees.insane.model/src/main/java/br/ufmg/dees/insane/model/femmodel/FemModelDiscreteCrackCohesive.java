@@ -207,6 +207,12 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.getNodesList().add(newNodelsList.get(i));
     }
+    
+    
+    
+    
+    
+    
   }
 
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
@@ -384,7 +390,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     return newElmnode;
   }
 
-  public void insertCohesiveElm(ElementNode newElmNode, ElementNode elmNode, String labelCohesiveElm) {
+  public void insertCohesiveElm(ElementNode newElmNode, ElementNode elmNode, String labelCohesiveElm) throws Exception {
 
     UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
 
@@ -434,6 +440,10 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     cohesiveElm.init();
 
     this.getElementsList().add(cohesiveElm);
+    
+    
+    IVector stress = dgn.mountDualInternalVariableVector(cohesiveElm.getDegenerationInternalVariables(dgn));
+    
 
   }
 

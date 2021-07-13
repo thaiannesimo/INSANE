@@ -1869,7 +1869,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new NonLocalFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackCohesive")) {
           model = new FemModelDiscreteCrackCohesive();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrack")) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackBrittle")) {
           model = new FemModelDiscreteCrackBrittle();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
