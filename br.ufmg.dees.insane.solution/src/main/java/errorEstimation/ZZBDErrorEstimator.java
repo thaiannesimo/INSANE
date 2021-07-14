@@ -1156,6 +1156,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return relativeError;
   }
+  
 
   /**
    * Returns the energy norm of the approximated solution.

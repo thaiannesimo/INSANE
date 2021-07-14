@@ -1168,8 +1168,7 @@ public class NewLefmCrackGrowthByGfem {
         // RAIO DE ENRIQUECIMENTO PEQUENO
         else if (this.smallGeometricalEnrichment) {
 
-          // Atravessados pela trinca
-
+          // Apenas Atravessados pela trinca
           if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
             if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
               if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
@@ -1190,44 +1189,38 @@ public class NewLefmCrackGrowthByGfem {
                     }
 
                   }
+                }
+
+              }
+            }
+          }
+
+          double radius = 0.075;
+
+          double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - x), 2) + Math.pow((this.lastPoint.getY() - y), 2));
+
+          if (rad <= radius) {
+
+            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+
+              // Changing the integration order
+              ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+
+              for (Element cloudElement : cloud) {
+
+                if (!this.elemDiscontinuity.contains(cloudElement)) {
+                  this.elemDiscontinuity.add(cloudElement);
+
+                  int[] integrationOrder = { 8, 8, 0 };
+                  ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                 }
 
               }
             }
-
           }
-          xDir = 0.575;
-          xEsq = 0.425;
 
-          ySup = 0.575;
-          yInf = 0.425;
-          // Raio de enriquecimento
-
-          if (x >= xEsq && x <= xDir) {
-            if (y >= yInf && y <= ySup) {
-
-              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-
-                // Changing the integration order
-                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
-
-                for (Element cloudElement : cloud) {
-
-                  if (!this.elemDiscontinuity.contains(cloudElement)) {
-                    this.elemDiscontinuity.add(cloudElement);
-
-                    int[] integrationOrder = { 8, 8, 0 };
-                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                  }
-
-                }
-              }
-
-            }
-          }
         }
 
         // 3) Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
@@ -2735,8 +2728,7 @@ public class NewLefmCrackGrowthByGfem {
 //      }
 //    }
 
-    // System.out.println("\nNodes enriched with Crack Enrichment functions = "
-    // + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

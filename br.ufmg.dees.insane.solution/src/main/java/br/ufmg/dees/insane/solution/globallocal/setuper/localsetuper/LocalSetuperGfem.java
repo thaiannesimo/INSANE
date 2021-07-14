@@ -669,7 +669,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary2);
 
@@ -706,7 +705,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       localDomain.addAll(boundary3);
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
-
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary3);
@@ -750,7 +748,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       localDomain.addAll(boundary4);
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
-
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary4);
@@ -800,7 +797,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       localDomain.addAll(boundary5);
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
-
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);

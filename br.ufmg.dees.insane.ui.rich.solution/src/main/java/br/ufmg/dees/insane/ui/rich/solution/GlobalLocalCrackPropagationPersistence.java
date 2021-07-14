@@ -93,32 +93,35 @@ public class GlobalLocalCrackPropagationPersistence {
 
         smTest.simulationManager.setPropTest(true);
         smTest.simulationManager.setOneCycle(false);
+        
+        smTest.simulationManager.setPropTestCycles(false);
+        smTest.simulationManager.setAdapTestCycles(false);
+        
 
         // LOCAL DOMAIN:
 
-//        smTest.simulationManager.setGlobalErrorPercentage(true);
+        // smTest.simulationManager.setGlobalErrorPercentage(true);
         smTest.simulationManager.setErrorParam(0.98);
-        
+
         smTest.simulationManager.setBufferPlusCycles(false);
 
         smTest.simulationManager.setA2Strategy(true);
-        smTest.simulationManager.setA2Gupta(false);
-        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-
+        smTest.simulationManager.setA2Gupta(true);
+        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_4Layers");
 
         smTest.simulationManager.setAdaptiveCycles(false);
 
         // Crack enrichment in the local model:
-        smTest.simulationManager.setSmallGeometricalEnrichment(true);
+        smTest.simulationManager.setSmallGeometricalEnrichment(false);
 
         // -----------------------------------------------------------------------------
 
         // BOUNDARY CONDITIONS
 
-//         smTest.simulationManager.setKappaCalculation(true);
+         smTest.simulationManager.setKappaCalculation(true);
 
-        smTest.simulationManager.setKappaCalculation(false);
-        smTest.simulationManager.setKappaParameter(1e10);
+//        smTest.simulationManager.setKappaCalculation(false);
+//        smTest.simulationManager.setKappaParameter(1e10);
 
         smTest.simulationManager.setTransferDiscontinuousStresses(false);
         smTest.simulationManager.setTransferAverageStresses(false);
@@ -212,7 +215,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
 
         // Lins 2019 with minimal enrichments
-        boolean linsMinimal = false;
+        boolean linsMinimal = true;
         smTest.simulationManager.setLinsMinimal1Edge(linsMinimal);
 
         // -----------------------------------------------------------------------------
@@ -224,7 +227,7 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setGlobalSolverType(201);
 
         // LOCAL MESH
-        smTest.simulationManager.setDivisionsNumber(3);
+        smTest.simulationManager.setDivisionsNumber(2);
         smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
 
         // TRUE FOR MIXED MODE
@@ -259,24 +262,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // Enrichment
         ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-        EnrichmentType enrich = new PolynomialEnrichment();
-        enrich.setLabel("Poly1");
-        ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-        enrichmentParametersX.add(1);
-        enrichmentParametersX.add(0);
-
-        ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-        enrichmentParametersY.add(0);
-        enrichmentParametersY.add(1);
-
-        ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-        enrichmentParametersZ.add(0);
-        enrichmentParametersZ.add(0);
-
-        enrich.setEnrichmentParameterX(enrichmentParametersX);
-        enrich.setEnrichmentParameterY(enrichmentParametersY);
-        enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-        enrichList.add(enrich);
+//        EnrichmentType enrich = new PolynomialEnrichment();
+//        enrich.setLabel("Poly1");
+//        ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//        enrichmentParametersX.add(1);
+//        enrichmentParametersX.add(0);
+//
+//        ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//        enrichmentParametersY.add(0);
+//        enrichmentParametersY.add(1);
+//
+//        ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//        enrichmentParametersZ.add(0);
+//        enrichmentParametersZ.add(0);
+//
+//        enrich.setEnrichmentParameterX(enrichmentParametersX);
+//        enrich.setEnrichmentParameterY(enrichmentParametersY);
+//        enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//        enrichList.add(enrich);
 
         smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -382,7 +385,6 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 
-
       simulationManager.setAdaptiveLEFMAnalysis(true);
 
       simulationManager.setGlobalErrorPercentage(true);
@@ -393,7 +395,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Crack enrichment in the local model:
       simulationManager.setIncludeEnrichmentRadius(false);
-      simulationManager.setSmallGeometricalEnrichment(true);
+      simulationManager.setSmallGeometricalEnrichment(false);
 
       // -----------------
       simulationManager.setAdaptiveLocalModel(false);
@@ -402,7 +404,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // BOUNDARY CONDITIONS
 
-      // simulationManager.setKappaCalculation(true);
+       simulationManager.setKappaCalculation(true);
 
       // simulationManager.setKappaCalculation(false);
       // simulationManager.setKappaParameter(1e10);
@@ -499,7 +501,7 @@ public class GlobalLocalCrackPropagationPersistence {
       this.simulationManager.setGfemAnalysis(gfemAnalysis);
 
       // Lins 2019 with minimal enrichments
-      boolean linsMinimal = false;
+      boolean linsMinimal = true;
       this.simulationManager.setLinsMinimal1Edge(linsMinimal);
 
       // -----------------------------------------------------------------------------
@@ -546,24 +548,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-      EnrichmentType enrich = new PolynomialEnrichment();
-      enrich.setLabel("Poly1");
-      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-      enrichmentParametersX.add(1);
-      enrichmentParametersX.add(0);
-
-      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-      enrichmentParametersY.add(0);
-      enrichmentParametersY.add(1);
-
-      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-      enrichmentParametersZ.add(0);
-      enrichmentParametersZ.add(0);
-
-      enrich.setEnrichmentParameterX(enrichmentParametersX);
-      enrich.setEnrichmentParameterY(enrichmentParametersY);
-      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-      enrichList.add(enrich);
+//      EnrichmentType enrich = new PolynomialEnrichment();
+//      enrich.setLabel("Poly1");
+//      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//      enrichmentParametersX.add(1);
+//      enrichmentParametersX.add(0);
+//
+//      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//      enrichmentParametersY.add(0);
+//      enrichmentParametersY.add(1);
+//
+//      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//      enrichmentParametersZ.add(0);
+//      enrichmentParametersZ.add(0);
+//
+//      enrich.setEnrichmentParameterX(enrichmentParametersX);
+//      enrich.setEnrichmentParameterY(enrichmentParametersY);
+//      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//      enrichList.add(enrich);
 
       simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -620,7 +622,6 @@ public class GlobalLocalCrackPropagationPersistence {
     // -----------------------------------------------------------------------------
 
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
-
 
     simulationManager.setAdaptiveLEFMAnalysis(true);
 
@@ -857,7 +858,6 @@ public class GlobalLocalCrackPropagationPersistence {
     // -----------------------------------------------------------------------------
 
     // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
-
 
     simulationManager.setAdaptiveLEFMAnalysis(false);
     simulationManager.setAdaptiveLocalModel(true);

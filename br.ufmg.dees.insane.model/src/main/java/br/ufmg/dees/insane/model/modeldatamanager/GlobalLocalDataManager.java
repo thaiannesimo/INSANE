@@ -58,6 +58,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * domain.
    */
   private ArrayList<Element> boundaryElements = new ArrayList<Element>();
+  
+  private ArrayList<Element> boundaryElements2 = new ArrayList<Element>();
 
   /**
    * A list of global elements corresponding to the enrichment zone in the
@@ -990,6 +992,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setInitialGlobalModel(Model initialGlobalModel) {
     this.initialGlobalModel = initialGlobalModel;
+  }
+
+  public ArrayList<Element> getBoundaryElements2() {
+    return boundaryElements2;
+  }
+
+  public void setBoundaryElements2(ArrayList<Element> boundaryElements2) {
+    this.boundaryElements2 = boundaryElements2;
   }
 
 } // end class

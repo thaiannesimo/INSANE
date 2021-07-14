@@ -226,6 +226,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean bufferPlusCycles = false;
   
   protected boolean a2Gupta = false;
+  
+  protected boolean propTestCycles = false;
+  
+  protected boolean adapTestCycles = false;
 
 
   // END GMF - Crack Propagation
@@ -1114,6 +1118,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setA2Gupta(boolean a2Gupta) {
     this.a2Gupta = a2Gupta;
+  }
+
+  public boolean isPropTestCycles() {
+    return propTestCycles;
+  }
+
+  public void setPropTestCycles(boolean propTestCycles) {
+    this.propTestCycles = propTestCycles;
+  }
+
+  public boolean isAdapTestCycles() {
+    return adapTestCycles;
+  }
+
+  public void setAdapTestCycles(boolean adapTestCycles) {
+    this.adapTestCycles = adapTestCycles;
   }
 
 } // end class
