@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScn
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.igamodel.problemdriver.IgaParametric;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
+import br.ufmg.dees.insane.model.xigamodel.problemdriver.XigaParametric;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -47,6 +48,7 @@ import java.util.ArrayList;
 
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
+ * 
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
  * @since May 2005
  */
@@ -56,12 +58,14 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Returns the label of this ProblemDriver.
+   * 
    * @return The label of this ProblemDriver.
    */
   public abstract String getLabel();
 
   /**
    * Returns the local stiffness.
+   * 
    * @param e The element
    * @return c
    */
@@ -78,6 +82,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's matrix A.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
@@ -85,6 +90,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's matrix B.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
@@ -92,6 +98,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's matrix C.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
@@ -100,6 +107,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's matrix R.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the R values
    */
@@ -107,6 +115,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's matrix F.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the F values
    * @throws Exception An Exception can be thrown
@@ -114,22 +123,27 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IVector getF(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's force vector R (force restraints' vector for penalty method).
+   * Mounts the problem equation's force vector R (force restraints' vector for
+   * penalty method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
   public abstract IVector getRpm(Element e);
 
   /**
-   * Mounts the problem equation's force vector R (force restraints' vector for Nitsche's method).
+   * Mounts the problem equation's force vector R (force restraints' vector for
+   * Nitsche's method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
   public abstract IVector getRNm(Element e);
 
   /**
-   * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for
-   * Nitsche's method).
+   * Mounts the problem equation's incremental form of the complementary force
+   * vector R (force restraints' vector for Nitsche's method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    * @throws Exception exception
@@ -137,8 +151,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IVector getIncrementalRNmComplementary(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for
-   * Nitsche's method).
+   * Mounts the problem equation's incremental form of the complementary force
+   * vector R (force restraints' vector for Nitsche's method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    * @throws Exception exception
@@ -146,7 +161,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IVector getTotalRNmComplementary(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's complementary force vector R (force restraints' vector for Nitsche's method).
+   * Mounts the problem equation's complementary force vector R (force
+   * restraints' vector for Nitsche's method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    * @throws Exception exception
@@ -154,21 +171,27 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IVector getRNmComplementary(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
+   * Mounts the problem equation's vector R (restraints' vector for penalty
+   * method implemented in GFemParametric).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
   public abstract IVector getRpmCauchy(Element e);
 
   /**
-   * Mounts the problem equation's vector force Q (restraints' vector for Lagrange Multipliers method).
+   * Mounts the problem equation's vector force Q (restraints' vector for
+   * Lagrange Multipliers method).
+   * 
    * @param e The element for which the vector will be mounted
    * @return a vector with the Q values
    */
   public abstract IVector getQlm(Element e);
 
   /**
-   * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty Method).
+   * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty
+   * Method).
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the Cpm values
    * @throws Exception exception for this method
@@ -176,7 +199,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IMatrix getCpm(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's matrix Nt.(n.C.B) (restraints' matrix for Nitsche Method).
+   * Mounts the problem equation's matrix Nt.(n.C.B) (restraints' matrix for
+   * Nitsche Method).
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the CNm values
    * @throws Exception exception for this method
@@ -185,6 +210,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's incremental matrix Cnm from Nitsche's method.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
@@ -193,6 +219,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's total matrix C from Nitsche's method.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
@@ -200,7 +227,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IMatrix getTotalCnm(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for Nitsche Method).
+   * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for
+   * Nitsche Method).
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the NtN values
    * @throws Exception exception for this method
@@ -208,8 +237,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IMatrix getCpn(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in
-   * GFemParametric).
+   * Mounts the problem equation's matrix C (restraints' matrix for Penalty
+   * Method - Cauchy implemented in GFemParametric).
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the C values
    * @throws Exception exception for this method
@@ -217,7 +247,9 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IMatrix getCpmCauchy(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange Multipliers method).
+   * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange
+   * Multipliers method).
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the Glm values
    * @throws Exception exception for this method
@@ -226,6 +258,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's incremental matrix A.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
@@ -233,6 +266,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's incremental matrix B.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
@@ -240,6 +274,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's incremental matrix C.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
@@ -248,6 +283,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's total matrix A.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
@@ -255,6 +291,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's total matrix B.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
@@ -262,6 +299,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Mounts the problem equation's total matrix C.
+   * 
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
@@ -270,87 +308,106 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * A method to obtain a descritive text for the state variable.
+   * 
    * @return a String with the State Variable
    */
   public abstract String getStateVariableLabel();
 
   /**
    * A method to obtain a descritive text for the derived state variable.
+   * 
    * @return a String with the Derived State Variable
    */
   public abstract String getDerivedStateVariableLabel();
 
   /**
    * A method to obtain a descritive text for the second derived state variable.
+   * 
    * @return a String with the Second Derived State Variable
    */
   public abstract String getSecondDerivedStateVariableLabel();
 
   /**
    * A method to obtain a descritive text for the dual variable.
+   * 
    * @return a String with the Dual Variable
    */
   public abstract String getDualVariableLabel();
 
   /**
    * A method to obtain a descritive text for the internal variable.
+   * 
    * @return a String with the internal Variable
    */
   public abstract String getInternalVariableLabel();
 
   /**
    * A method to obtain a descritive text for the internal dual variable.
+   * 
    * @return a String with the internal dual Variable
    */
   public abstract String getInternalDualVariableLabel();
 
   /**
-   * A method to obtain a descritive text for the material point internal variable.
+   * A method to obtain a descritive text for the material point internal
+   * variable.
+   * 
    * @return a String with the material point internal Variable
    */
   public abstract String getMpInternalVariableLabel();
 
   /**
-   * A method to obtain a descritive text for the material point internal dual variable.
+   * A method to obtain a descritive text for the material point internal dual
+   * variable.
+   * 
    * @return a String with the material point internal dual Variable
    */
   public abstract String getMpInternalDualVariableLabel();
 
   /**
    * A method to obtain a descritive text for the unknown dual variable.
+   * 
    * @return a String with the unknown dual state variable
    */
   public abstract String getUnknownDualVariableLabel();
 
   /**
    * A method to obtain a descritive text for the coefficient A.
+   * 
    * @return a String with the coefficient A
    */
   public abstract String getCoefficientALabel();
 
   /**
    * A method to obtain a descritive text for the coefficient B.
+   * 
    * @return a String with the coefficient B
    */
   public abstract String getCoefficientBLabel();
 
   /**
    * A method to obtain a descritive text for the coefficient C.
+   * 
    * @return a String with the coefficient C
    */
   public abstract String getCoefficientCLabel();
 
   /**
    * Checks if an given analysisModel is combinable with this problem driver.
+   * 
    * @param a The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this problem driver.
+   * @return Returns true if the analysis model is combinable with this problem
+   *         driver.
    */
   public abstract boolean isCombinable(AnalysisModel a);
 
   /**
-   * Generates a list of the problem drivers that combine with a given analysis model.
+   * Generates a list of the problem drivers that combine with a given analysis
+   * model.
+   * 
    * @param am The given analysis model
-   * @return An array with the problem drivers that combine with the given problem drivers
+   * @return An array with the problem drivers that combine with the given
+   *         problem drivers
    */
   public static ArrayList<Element> getCombinables(AnalysisModel am) {
     ArrayList<Element> elementList = new ArrayList<Element>();
@@ -366,6 +423,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Returns a list with all instanciable problem drivers.
+   * 
    * @return A list with all instanciable problem drivers.
    */
   public static ArrayList<ProblemDriver> getInstanciables() {
@@ -388,6 +446,7 @@ public abstract class ProblemDriver implements Serializable {
 
   /**
    * Creates a instance of ProblemDriver according with its label.
+   * 
    * @param s The string label of the ProblemDriver to be created
    * @return A instance of ProblemDriver according with its label
    */
@@ -494,10 +553,13 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("GFemParametric")) {
       return new GFemParametric();
     }
-        
+
     // Karla doutorado inicio
     if (s.equals("IgaParametric")) {
-        return new IgaParametric();
+      return new IgaParametric();
+    }
+    if (s.equals("XigaParametric")) {
+      return new XigaParametric();
     }
     // Karla doutorado final
 

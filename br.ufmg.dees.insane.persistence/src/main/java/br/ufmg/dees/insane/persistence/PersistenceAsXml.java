@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -237,7 +238,9 @@ import br.ufmg.dees.insane.model.igamodel.generalvalue.ElementLineValueIga;
 import br.ufmg.dees.insane.model.igamodel.load.ElementLineLoadIga;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
+import br.ufmg.dees.insane.model.igamodel.refinament.HRefinament1D;
 import br.ufmg.dees.insane.model.igamodel.refinament.HRefinament2D;
+import br.ufmg.dees.insane.model.igamodel.refinament.Mesh1D;
 import br.ufmg.dees.insane.model.igamodel.refinament.Mesh2D;
 import br.ufmg.dees.insane.model.igamodel.refinament.PRefinamentB;
 import br.ufmg.dees.insane.model.igamodel.shape.IgaShape;
@@ -289,6 +292,9 @@ import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
+import br.ufmg.dees.insane.model.xigamodel.problemdriver.XigaParametric;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -411,6 +417,7 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+import org.apache.axis2.util.TargetResolver;
 
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
@@ -556,9 +563,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (model instanceof BemModel) {
       fillBemNodesListFromFile(fileName);
-    } else if (model instanceof IgaModel) {
+    } else if (model instanceof IgaModel || model instanceof XigaModel) {
       fillIgaControlPointsListFromFile(fileName);
-      fillRefinedModel();
+
     } else {
       fillNodesListFromFile(fileName);
     }
@@ -572,20 +579,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
     // Karla doutorado inicio
-    if (model instanceof IgaModel) {
+    if (model instanceof IgaModel || model instanceof XigaModel) {
       fillPenaltyParameterFromFile(fileName);
+      // fillEnrichmentListFromFile(fileName);
     }
 
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
-    
-    if (model instanceof IgaModel) {
-      fillIgaElementsListFromFile(fileName);
-    } else {
-      fillElementsListFromFile(fileName);
-    }
+
+    fillElementsListFromFile(fileName);
 
     // Karla doutorado fim
+
     if (model instanceof XFemModel) {
       fillGeometryDescriptionFromFile(fileName);
       fillGeometryEntityListFromFile(fileName);
@@ -597,10 +602,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillNonLinearConstitutiveModelFromFile(fileName);
     }
 
-    if (!(solution instanceof InfluenceLine)) {
-      fillLoadingsFromFile(fileName);
-    } else {
+    if ((solution instanceof InfluenceLine)) {
       fillInfluenceLineLoadingsFromFile(fileName);
+    } else if (model instanceof IgaModel || model instanceof XigaModel) {
+
+    } else {
+      fillLoadingsFromFile(fileName);
     }
 
     if (model instanceof MfreeModel) {
@@ -615,9 +622,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     // Karla doutorado
     if (model instanceof IgaModel) {
 
-      fillRestraintsFromFile(fileName);
+      // fillRestraintsFromFile(fileName);
     }
     // Karla doutorado fim
+
+    // karla doutorado
+
+    if (model instanceof IgaModel || model instanceof XigaModel) {
+
+      if (((IgaModel) model).getpRefinament() == 0 && ((IgaModel) model).getKnotsToBeInsertedX() == null && ((IgaModel) model).getKnotsToBeInsertedY() == null) {
+        System.out.println("Não tem refinamento");
+      } else {
+        fillRefinedModel();
+        fillIgaElementsListFromFile(fileName);
+        // fillIgaLoadings();
+        // fillIgaRestraints();
+
+      }
+      fillLoadingsFromFile(fileName);
+      fillRestraintsFromFile(fileName);
+    }
+
+    if (model instanceof XigaModel) {
+
+      fillEnrichmentListFromFile(fileName);
+      fillNodesEnriched();
+    }
+
+    // karla doutorado
 
     if (model instanceof GFemModel) {
       fillDiscontinuityByGfemListFromFile(fileName);
@@ -1821,15 +1853,130 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((IgaModel) model).setPoly(degree);
           ((IgaModel) model).setpRefinament(pRefinament);
 
+          if (((IgaModel) model).getpRefinament() == 0 && ((IgaModel) model).getKnotsToBeInsertedX() == null && ((IgaModel) model).getKnotsToBeInsertedY() == null) {
+            ((IgaModel) model).getExtractionOperatorBivariate();
+          }
+
           // Mudar de lugar
           // ((IgaModel) model).getExtractionOperatorBivariate();
 
           // Mudar de lugar
-          ((IgaModel) model).setpRefinament(pRefinament);
+          // ((IgaModel) model).setpRefinament(pRefinament);
 
           // Karla doutorado final
 
-        } else {
+        } // Karla doutorado inicio
+
+        else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XigaModel")) {
+          model = new XigaModel();
+          int degree = 1;
+          int pRefinament = 0;
+
+          // Read "<Iga...>"
+          OMElement igaList = modelElement.getFirstChildWithName(new QName(ns, "Iga"));
+          if (!(igaList == null)) {
+            Iterator<OMElement> igaIter = igaList.getChildElements();
+            while (igaIter.hasNext()) {
+              OMElement igaElement = igaIter.next();
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("KnotVectorX"))) {
+                String knotVectorIter = igaElement.getText().trim();
+
+                StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+                int i = 0;
+                ArrayList<Double> io = new ArrayList<Double>();
+                while (strings.hasMoreTokens()) {
+                  String stk = strings.nextToken();
+
+                  io.add(Double.parseDouble(stk));
+                  i++;
+
+                }
+                ((IgaModel) model).createKnotVectorX(io);
+              }
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("KnotVectorY"))) {
+                String knotVectorIter = igaElement.getText().trim();
+
+                StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+                int i = 0;
+                ArrayList<Double> io = new ArrayList<Double>();
+                while (strings.hasMoreTokens()) {
+                  String stk = strings.nextToken();
+
+                  io.add(Double.parseDouble(stk));
+                  i++;
+
+                }
+
+                ((IgaModel) model).createKnotVectorY(io);
+
+              }
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("Degree"))) {
+                text = igaElement.getText().trim();
+                degree = Integer.parseInt(text);
+              }
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("PRefinament"))) {
+                text = igaElement.getText().trim();
+                pRefinament = Integer.parseInt(text);
+              }
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("HRefinamentX"))) {
+                String knotVectorIter = igaElement.getText().trim();
+
+                StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+                int i = 0;
+                ArrayList<Double> io = new ArrayList<Double>();
+                while (strings.hasMoreTokens()) {
+                  String stk = strings.nextToken();
+
+                  io.add(Double.parseDouble(stk));
+                  i++;
+
+                }
+                ((IgaModel) model).createKnotsToBeInsertedX(io);
+              }
+
+              if (!(igaElement == null) && (igaElement.getLocalName().trim().equals("HRefinamentY"))) {
+                String knotVectorIter = igaElement.getText().trim();
+
+                StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
+                int i = 0;
+                ArrayList<Double> io = new ArrayList<Double>();
+                while (strings.hasMoreTokens()) {
+                  String stk = strings.nextToken();
+
+                  io.add(Double.parseDouble(stk));
+                  i++;
+
+                }
+                ((IgaModel) model).createKnotsToBeInsertedY(io);
+              }
+
+            }
+
+          }
+
+          ((IgaModel) model).setPoly(degree);
+          ((IgaModel) model).setpRefinament(pRefinament);
+
+          if (((IgaModel) model).getpRefinament() == 0 && ((IgaModel) model).getKnotsToBeInsertedX() == null && ((IgaModel) model).getKnotsToBeInsertedY() == null) {
+            ((IgaModel) model).getExtractionOperatorBivariate();
+          }
+
+          // Mudar de lugar
+          // ((IgaModel) model).getExtractionOperatorBivariate();
+
+          // Mudar de lugar
+          // ((IgaModel) model).setpRefinament(pRefinament);
+
+          // Karla doutorado final
+
+        }
+
+        else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
         }
@@ -5274,6 +5421,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // end a Read "<IntegrationPointType>"
             }
 
+            // karla doutorado
+            if (this.getModel().getProblemDriver() instanceof XigaParametric) {
+              Element oldElm = elm;
+              elm = new XigaElement();
+              elm.setParametricElm(oldElm);
+            }
+
+            // karla doutorado
+
             if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
               Element oldElm = elm;
               elm = new GFemElement();
@@ -5889,6 +6045,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   if (!(xmlElement.getAttributeValue(new QName(null, "poly")) == null)) {
                     io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "poly")).trim());
                     ((IgaShape) elmLoad.getShape()).setPoly(io);
+
+                  }
+                  if (!(xmlElement.getAttributeValue(new QName(null, "dir")) == null)) {
+                    io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "dir")).trim());
+                    ((ElementLineLoadIga) elmLoad).setDir(io);
 
                   }
                 }
@@ -7239,6 +7400,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
         while (enrichListIter.hasNext()) {
           OMElement enrichNode = enrichListIter.next();
+
           if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
             enrich = null;
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
@@ -7277,6 +7439,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 enrich.setEnrichmentParameterZ(enrichZ);
               }
+
+              // karla doutorado
+
+              if (model instanceof XigaModel) {
+
+                xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "NodesEnriched"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ArrayList<Node> enrichNodes = new ArrayList<Node>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    Node nodeAux = new Node();
+
+                    enrichNodes.add(model.getNode(stk.nextToken()));
+                  }
+                  enrich.setNodesEnriched(enrichNodes);
+
+                }
+
+              }
+
+              // karla doutorado
+
             }
             // ---------------------------------------------------------
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StablePolynomialEnrichment")) {
@@ -7415,6 +7601,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((CrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
                 this.theta0 = theta.get(0);
               }
+
+              // karla doutorado
+
+              if (model instanceof XigaModel) {
+
+                xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "NodesEnriched"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ArrayList<Node> enrichNodes = new ArrayList<Node>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    Node nodeAux = new Node();
+
+                    enrichNodes.add(model.getNode(stk.nextToken()));
+                  }
+                  enrich.setNodesEnriched(enrichNodes);
+
+                }
+
+              }
+
+              // karla doutorado
+
             }
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
               enrich = new CrackEnrichmentMode2();
@@ -7463,6 +7673,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
               }
+
+              // karla doutorado
+
+              if (model instanceof XigaModel) {
+
+                xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "NodesEnriched"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ArrayList<Node> enrichNodes = new ArrayList<Node>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    Node nodeAux = new Node();
+
+                    enrichNodes.add(model.getNode(stk.nextToken()));
+                  }
+                  enrich.setNodesEnriched(enrichNodes);
+
+                }
+
+              }
+
+              // karla doutorado
+
             }
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeII")) {
               enrich = new StableCrackEnrichmentMode2();
@@ -7555,6 +7789,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
+            } else if (model instanceof XigaModel) {
+
+              ((XigaModel) model).add(enrich);
             } else {
               ((GFemModel) model).add(enrich);
             }
@@ -17313,12 +17550,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     ((IgaModel) model).getExtractionOperatorBivariate();
 
-   
-
   }
-  
+
   public void fillIgaElementsListFromFile(String fileName) {
-    
+
     ArrayList<Node> controlPointListOld = ((IgaModel) model).getNodesList();
 
     IMatrix qW = new IMatrix(controlPointListOld.size(), 2);
@@ -17331,7 +17566,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       qW.setElement(i, 1, nodeAux.getY());
     }
     int poly = ((IgaModel) model).getPoly();
-    
+
     Mesh2D mesh = new Mesh2D();
     mesh.setControlPointsNew(qW);
     mesh.setPoly(poly);
@@ -17345,157 +17580,813 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     elementsIncidenceNew = mesh.mountMesh();
 
-    Element elm;
-    Shape shp;
-    ConstitutiveModel cm;
+    Element elmOld = model.getElementsList().get(0);
 
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
+    Shape shape = model.getShapesList().get(0);
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-      OMElement xmlElement;
-      boolean shiftStdIncidElement = false;
+    if (this.getModel() instanceof IgaModel) {
+      ((IgaShape) shape).setPoly(((IgaModel) this.getModel()).getPoly());
+    }
 
-      // ***TAGS FOR ELEMENTS DATA INPUT***
-      // Read "<ElementList ...>"
-      OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-      if (!(elementListElement == null)) {
-        elm = null;
-        Iterator<OMElement> elementListIter = elementListElement.getChildElements();
-        while (elementListIter.hasNext()) {
-          OMElement elementNode = elementListIter.next();
-          // read each Element
-          if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
+    ProblemDriver problemDriver = model.getProblemDriver();
+    int[] integrationOrder = ((ParametricElement) elmOld).getIntegrationOrder();
+    ConstitutiveModel constitutiveModel = elmOld.getConstitutiveModel();
+    Degeneration degeneration = model.getDegenerationsList().get(0);
+    AnalysisModel analysisModel = model.getAnalysisModelsList().get(0);
 
-            // Creating Element
-            String att = elementNode.getAttributeValue(new QName(null, "class")).trim();
-            int endIndex = att.length();
-            int beginIndex = att.lastIndexOf(".");
-            String shapeId = att.substring(beginIndex + 1, endIndex);
-            String elmId = att.substring(0, beginIndex);
-
-            if (model.getShape(shapeId) == null) {
-              shp = Shape.createInstance(shapeId);
-
-              if (this.getModel() instanceof IgaModel) {
-                ((IgaShape) shp).setPoly(((IgaModel) this.getModel()).getPoly());
-              }
-
-              model.add(shp);
-            }
-
-            elm = Element.createInstance(elmId);
-            elm.setShape(model.getShape(shapeId));
-            elm.setMyProblemDriver(model.getProblemDriver());
-
-            // Read "<IntegrationOrder>"
-            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");
-              int[] io = new int[stk.countTokens()];
-              int ii = 0;
-              while (stk.hasMoreTokens()) {
-                io[ii] = Integer.parseInt(stk.nextToken());
-                ii++;
-              }
-              ((ParametricElement) elm).setIntegrationOrder(io);
-            } // end a Read "<IntegrationOrder>"
-
-            // Read "<ProblemDriver>"
-            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ProblemDriver"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              ProblemDriver pr = ProblemDriver.createInstance(text);
-              elm.setMyProblemDriver(pr);
-            } // end of Read "<ProblemDriver>"
-
-            // Read "<ConstitutiveModel>"
-            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              String anlModel;
-              if (model.getGlobalAnalysisModel() instanceof CompositeReinforcedConcrete) {
-                anlModel = ((CompositeReinforcedConcrete) model.getGlobalAnalysisModel()).getParentAnalysisModel().getLabel();
-              } else {
-                anlModel = model.getGlobalAnalysisModel().getLabel();
-              }
-
-              cm = ConstitutiveModel.createInstance(text, anlModel);
-              if (cm instanceof UnifiedConstitutiveModel) {
-                if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-                  ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
-                }
-              }
-              if (cm != null) {
-                model.add(cm);
-              } else {
-                throw new Exception("Invalid ConstitutiveModel");
-              }
-              cm = model.getConstitutiveModel(text);
-              elm.setConstitutiveModel(cm);
-            } // end of Read "<ConstitutiveModel...>"
-            // Read "<ElmDegenerations>"
-            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              elm.addDegeneration(model.getDegeneration(text));
-            } // end a Read "<ElmDegenerations>"
-
-            // Read "<AnalysisModel...>"
-            xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (model.getAnalysisModel(text) == null) {
-                model.add(AnalysisModel.createInstance(text));
-              }
-              elm.setAnalysisModel(model.getAnalysisModel(text));
-            } // end of Read "<AnalysisModel...>"
-
-            for (int i = 0; i < elementsIncidenceNew.getNumRow(); i++) {
-
-              int number = 1 + i;
-              String labelElm = "E" + Integer.toString(number);
-              elm.setLabel(labelElm);
-
-              for (int k = 0; k < elementsIncidenceNew.getNumCol(); k++) {
-
-                int value = (int) (1 + elementsIncidenceNew.getElement(i, k));
-                String node = Integer.toString(value);
-
-                elm.addNode(model.getNode(node));
-              }
-              ((QuadrilateralIga) elm).createWeightElementVector();
-              model.add(elm);
-            }
-
-          }
-        }
-
+    String elmId = null;
+    if (model instanceof IgaModel) {
+      if (model instanceof XigaModel) {
+        String elmIdAux = ((ParametricElement) elmOld).getParametricElm().getClass().getSimpleName();
+        elmId = "ParametricElement." + elmIdAux;
+      } else {
+        String elmIdAux = ((ParametricElement) elmOld).getClass().getSimpleName();
+        elmId = "ParametricElement." + elmIdAux;
       }
+    }
+
+    model.getElementsList().clear();
+
+    for (int i = 0; i < elementsIncidenceNew.getNumRow(); i++) {
+
+      Element elm;
+      elm = Element.createInstance(elmId);
+      /*
+       * if(model instanceof IgaModel) { if(model instanceof XigaModel) { }else
+       * { QuadrilateralIga elm = new QuadrilateralIga(); } }
+       */
+
+      if (this.getModel().getProblemDriver() instanceof XigaParametric) {
+        Element oldElm = elm;
+        elm = new XigaElement();
+        elm.setParametricElm(oldElm);
+      }
+
+      elm.setAnalysisModel(analysisModel);
+      elm.setConstitutiveModel(constitutiveModel);
+      elm.addDegeneration(degeneration);
+      elm.setProblemDriver(problemDriver);
+      elm.setShape(shape);
+      ((ParametricElement) elm).setIntegrationOrder(integrationOrder);
+
+      int number = 1 + i;
+      String labelElm = "E" + Integer.toString(number);
+      elm.setLabel(labelElm);
+
+      for (int k = 0; k < elementsIncidenceNew.getNumCol(); k++) {
+
+        int value = (int) (1 + elementsIncidenceNew.getElement(i, k));
+        String node = Integer.toString(value);
+
+        elm.addNode(model.getNode(node));
+      }
+
       if (model instanceof IgaModel) {
+        if (model instanceof XigaModel) {
 
-        for (int l = 0; l < model.getElementsList().size(); l++)
+          ((QuadrilateralIga) ((XigaElement) elm).getParametricElm()).createWeightElementVector();
 
-        {
-          if (model.getElementsList().get(l) instanceof QuadrilateralIga) {
-            IMatrix cE = new IMatrix();
-            cE = ((IgaModel) model).getcEs().get(l);
+          model.add(elm);
+        } else {
 
+          ((QuadrilateralIga) elm).createWeightElementVector();
+          model.add(elm);
+        }
+      }
+
+    }
+
+    ((IgaModel) model).getExtractionOperatorBivariate();
+
+    if (model instanceof IgaModel) {
+
+      for (int l = 0; l < model.getElementsList().size(); l++)
+
+      {
+        if (model.getElementsList().get(l) instanceof QuadrilateralIga || model.getElementsList().get(l).getParametricElm() instanceof QuadrilateralIga) {
+          IMatrix cE = new IMatrix();
+          cE = ((IgaModel) model).getcEs().get(l);
+
+          if (model instanceof IgaModel) {
+            if (model instanceof XigaModel) {
+
+              ((QuadrilateralIga) ((IgaModel) model).getElementsList().get(l).getParametricElm()).setcE(cE);
+            }
+          } else
             ((QuadrilateralIga) ((IgaModel) model).getElementsList().get(l)).setcE(cE);
 
+        }
+
+      }
+    }
+
+  }
+
+  public void fillIgaLoadingsNew() {
+
+    for (int l = 0; l < model.getLoadingList().size(); l++) {
+      ArrayList<Element> keys = new ArrayList<Element>();
+      keys.addAll(model.getLoadingList().get(l).getElmLineLoads().keySet());
+
+      for (int j = 0; j < keys.size(); j++) {
+        ListIterator<ElementLoad> elIter = model.getLoadingList().get(l).getElmLineLoads().get(keys.get(j)).listIterator();
+
+        while (elIter.hasNext()) {
+
+          ElementLineLoadIga el = (ElementLineLoadIga) elIter.next();
+
+          IPoint3d globalPIni = el.getPointLoadsList().get(0).getCoord();
+          IPoint3d globalPFin = el.getPointLoadsList().get(1).getCoord();
+
+          /*
+           * HalfEdgeDataStructure hedsCarga = new HalfEdgeDataStructure(); Edge
+           * edge = new Edge(); Vertex vStart = new Vertex(); Vertex vEnd = new
+           * Vertex(); vStart.setCoords(globalPIni); vEnd.setCoords(globalPFin);
+           * edge.setVStart(vStart); edge.setVEnd(vEnd);
+           * hedsCarga.addEdge(edge);
+           */
+
+          for (int i = 0; i < this.getModel().getElementsList().size(); i++) {
+
+            QuadrilateralIga elm = (QuadrilateralIga) this.getModel().getElementsList().get(i);
+
+            ArrayList<ElementNode> controlPoints = elm.getIncidence();
+
+            double[][] quinas = new double[4][2];
+
+            double[] rst = new double[2];
+
+            IMatrix cN = null;
+            IMatrix cE = elm.getcE();
+            IVector wE = elm.getWeightElement();
+
+            for (int h = 0; h < 4; h++) {
+
+              switch (h) {
+                case 0:
+                  rst[0] = -1;
+                  rst[1] = -1;
+                  break;
+                case 1:
+                  rst[0] = 1;
+                  rst[1] = -1;
+                  break;
+                case 2:
+                  rst[0] = -1;
+                  rst[1] = 1;
+                  break;
+                case 3:
+                  rst[0] = 1;
+                  rst[1] = 1;
+                  break;
+
+              }// end Switch
+
+              IVector shape = elm.getShape().getShapeFunction(rst, cN, cE, wE);
+
+              double[] n1 = new double[2];
+
+              for (int k = 0; k < shape.getSize(); k++) {
+                double nx = shape.getElement(k) * controlPoints.get(k).getX() + n1[0];
+                double ny = shape.getElement(k) * controlPoints.get(k).getY() + n1[1];
+
+                n1[0] = nx;
+                n1[1] = ny;
+
+                quinas[h] = n1;
+
+              }// end FOR
+            } // end FOR
+
+            HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+
+            for (int h = 0; h < 4; h++) {
+
+              Vertex vStart2 = new Vertex();
+              Vertex vEnd2 = new Vertex();
+              Edge edgeNew = new Edge();
+
+              switch (h) {
+                case 0:
+
+                  vStart2.setCoords(quinas[0]);
+
+                  vEnd2.setCoords(quinas[1]);
+
+                  edgeNew.setVStart(vStart2);
+                  edgeNew.setVEnd(vEnd2);
+
+                  heds.addEdge(edgeNew);
+
+                  break;
+
+                case 1:
+
+                  vStart2.setCoords(quinas[2]);
+
+                  vEnd2.setCoords(quinas[3]);
+
+                  edgeNew.setVStart(vStart2);
+                  edgeNew.setVEnd(vEnd2);
+
+                  heds.addEdge(edgeNew);
+
+                  break;
+
+                case 2:
+
+                  vStart2.setCoords(quinas[0]);
+
+                  vEnd2.setCoords(quinas[2]);
+
+                  edgeNew.setVStart(vStart2);
+                  edgeNew.setVEnd(vEnd2);
+
+                  heds.addEdge(edgeNew);
+
+                  break;
+
+                case 3:
+
+                  vStart2.setCoords(quinas[1]);
+
+                  vEnd2.setCoords(quinas[3]);
+
+                  edgeNew.setVStart(vStart2);
+                  edgeNew.setVEnd(vEnd2);
+
+                  heds.addEdge(edgeNew);
+
+                  break;
+              }// end Switch
+            }// end FOR
+
+            boolean isOuterEdge = false;
+
+            for (int m = 0; m < heds.getEdgesList().size(); m++) {
+              IPoint3d localPIni = heds.getEdgesList().get(m).getVerticesList().get(0).getCoords();
+              IPoint3d localPFin = heds.getEdgesList().get(m).getVerticesList().get(1).getCoords();
+
+              if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+                isOuterEdge = true;
+                System.out.println("N: " + isOuterEdge);
+                // break;
+              }
+
+              if (isOuterEdge == true) {
+                double xi = localPIni.getX();
+                double yi = localPIni.getY();
+                double xf = localPFin.getX();
+                double yf = localPFin.getY();
+
+                IPoint3d point = new IPoint3d();
+                // IPoint3d fin = new IPoint3d(xf, yf, 0);
+
+                double rst1[] = new double[2];
+                rst1[0] = xi;
+                rst1[1] = yi;
+
+                int dir = el.getDir();
+
+                switch (dir) {
+                  case 1:
+
+                    for (int inifin = 0; inifin < 2; inifin++) {
+
+                      switch (inifin) {
+                        case 1:
+                          point.setX(xi);
+                          point.setY(yi);
+                          point.setZ(0);
+                        case 2:
+                          point.setX(xf);
+                          point.setY(yf);
+                          point.setZ(0);
+
+                      }
+                      double[] natCoordInElement = elm.getNaturalCoords(point).getCoords();
+
+                      IVector loadFunction = (el.getShape()).getShapeFunction(natCoordInElement, null);
+                      int nloads = loadFunction.getSize();
+
+                      int ngdl = elm.getIncidence().get(0).getNumberOfDegreesOfFreedom();
+
+                      // int ngdl =
+                      // elm.getIncidence().get(0).getDofLables().getSize();
+                      IVector t = new IVector(ngdl);
+                      for (int count = 0; count < ngdl; count++) { // for all
+                                                                   // degrees of
+                                                                   // freedom
+                                                                   // (DOF)
+                        IVector tnodal = new IVector(nloads); // for each DOF,
+                                                              // stores the
+                                                              // values
+                                                              // of all point
+                                                              // loads
+                        ListIterator<PointLoad> pfs = el.getPointLoadsList().listIterator();
+                        int k = 0;
+                        while (pfs.hasNext()) {
+                          PointLoad pf;
+                          pf = pfs.next();
+                          tnodal.setElement(k, ((pf.getLoads()).getDoublePointValue(count)));
+                          // for all point loads, puts in k position of tNi the
+                          // values associated
+                          // with DOF i
+                          k++;
+                        }
+                        double ti = loadFunction.dot(tnodal);
+                        t.setElement(count, ti);
+                      }
+
+                      isOuterEdge = false;
+
+                      System.out.println("N: ");
+
+                    }
+
+                }
+              }
+
+              System.out.println("N: " + isOuterEdge);
+            }// end FOR
+            System.out.println("N: ");
+          }// end FOR
+        }// end WHILE
+      }// end FOR
+      System.out.println("N: ");
+    }// end FOR
+  }// end PUBLIC
+
+  public void fillIgaLoadings() {
+
+    FemLoading load = new FemLoading();
+    load.setLabel(model.getLoadingList().get(0).getLabel());
+
+    // ArrayList<FemLoading> loadListAux = new ArrayList<FemLoading>();
+
+    for (int i = 0; i < model.getLoadingList().size(); i++) {
+
+      // FemLoading load = new FemLoading();
+      // load.setLabel(model.getLoadingList().get(i).getLabel());
+
+      ArrayList<Element> keys = new ArrayList<Element>();
+      keys.addAll(model.getLoadingList().get(i).getElmLineLoads().keySet());
+      for (int j = 0; j < keys.size(); j++) {
+        ListIterator<ElementLoad> elIter = model.getLoadingList().get(i).getElmLineLoads().get(keys.get(j)).listIterator();
+
+        while (elIter.hasNext()) {
+
+          ElementLineLoadIga el = (ElementLineLoadIga) elIter.next();
+
+          for (int k = 0; k < model.getNumberOfElements(); k++) {
+            Element auxElm = model.getElementsList().get(k);
+            String name = "L" + Integer.toString(k);
+
+            // FemLoading load = new FemLoading();
+            // load.setLabel(name);
+
+            load.addLineLoad(auxElm, el);
+
+          }
+        }
+      }
+      // loadListAux.add(load);
+    }
+
+    model.getLoadingList().clear();
+
+    model.add(load);
+
+    /*
+     * for (int i = 0; i < loadListAux.size(); i++) { FemLoading load = new
+     * FemLoading(); load = loadListAux.get(i); model.add(load); }
+     */
+  }
+
+  public void fillIgaLoadingsOld() {
+
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+    heds = this.getModelHalfEdgeDataStructure(model);
+
+    for (int i = 0; i < model.getLoadingList().size(); i++) {
+      ArrayList<Element> keys = new ArrayList<Element>();
+      keys.addAll(model.getLoadingList().get(i).getElmLineLoads().keySet());
+      for (int j = 0; j < keys.size(); j++) {
+        ListIterator<ElementLoad> elIter = model.getLoadingList().get(i).getElmLineLoads().get(keys.get(j)).listIterator();
+
+        while (elIter.hasNext()) {
+          PRefinamentB ref = new PRefinamentB();
+          HRefinament1D refX = new HRefinament1D();
+          ElementLineLoadIga el = (ElementLineLoadIga) elIter.next();
+
+          for (int round = 1; round <= 2; round++) {
+
+            if (round == 1) {
+
+              int numPoints = (((IgaModel) model).getPoly() - ((IgaModel) model).getpRefinament() + 1);
+
+              IMatrix pW = new IMatrix(numPoints, 2);
+              IVector loadsX = new IVector(numPoints);
+              IVector loadsY = new IVector(numPoints);
+
+              for (int k = 0; k < el.getPointLoadsList().size(); k++) {
+
+                pW.setElement(k, 0, el.getPointLoadsList().get(k).getCoord().getX());
+                pW.setElement(k, 1, el.getPointLoadsList().get(k).getCoord().getY());
+                loadsX.setElement(k, el.getPointLoadsList().get(k).getLoads().getDoublePointValue(0));
+                loadsY.setElement(k, el.getPointLoadsList().get(k).getLoads().getDoublePointValue(1));
+              }
+
+              int t = ((IgaModel) model).getpRefinament();
+              int p = ((IgaModel) model).getPoly() - ((IgaModel) model).getpRefinament();
+
+              int total = pW.getNumRow() + p + 1;
+              IVector u = new IVector(total);
+              for (int in = 0; in < total / 2; in++) {
+                u.setElement(in, 0);
+              }
+              for (int in = total / 2; in < total; in++) {
+                u.setElement(in, 1);
+              }
+
+              ref.setpW(pW);
+              ref.setLoadsX(loadsX);
+              ref.setLoadsY(loadsY);
+              ref.setU(u);
+              ref.setT(t);
+              ref.setP(p);
+
+              ref.makePRefinamentBLoad();
+
+              System.out.println(ref.getqW());
+              System.out.println(ref.getuH());
+              System.out.println(ref.getLoadsXNew());
+              System.out.println(ref.getLoadsYNew());
+
+            }
+
+            if (round == 2) {
+
+              int p = ((IgaModel) model).getPoly();
+              int dir = 1;
+              int dimension = 1;
+
+              int end = 0;
+
+              if (dir == 1) {
+                end = ((IgaModel) model).getKnotsToBeInsertedX().getSize();
+              }
+              if (dir == 2) {
+                end = ((IgaModel) model).getKnotsToBeInsertedY().getSize();
+              }
+
+              for (int i1 = 0; i1 < end; i1++) {
+                if (i1 == 0) {
+                  IMatrix pW = new IMatrix(ref.getqW().getNumRow(), 2);
+                  pW.set(ref.getqW());
+
+                  IVector loadsX = new IVector(ref.getLoadsXNew().getSize());
+                  loadsX.set(ref.getLoadsXNew());
+
+                  IVector loadsY = new IVector(ref.getLoadsYNew().getSize());
+                  loadsY.set(ref.getLoadsYNew());
+
+                  IVector knotVectorOld = new IVector(ref.getuH().getSize());
+                  knotVectorOld.set(ref.getuH());
+
+                  double knotIns = 0;
+
+                  if (dir == 1) {
+                    knotIns = ((IgaModel) model).getKnotsToBeInsertedX().getElement(i1);
+                  }
+                  if (dir == 2) {
+                    knotIns = ((IgaModel) model).getKnotsToBeInsertedY().getElement(i1);
+                  }
+
+                  refX.setPoly(p);
+                  refX.setCoordinates(pW);
+                  refX.setLoadsX(loadsX);
+                  refX.setLoadsY(loadsY);
+                  refX.setKnotIns(knotIns);
+                  refX.setKnotVectorOld(knotVectorOld);
+
+                  refX.makeHRefinament1DLoad();
+
+                } else {
+                  IMatrix pW = new IMatrix(refX.getControlPointsNew().getNumRow(), 2);
+                  pW.set(refX.getControlPointsNew());
+
+                  IVector loadsX = new IVector(refX.getLoadsXNew().getSize());
+                  loadsX.set(refX.getLoadsXNew());
+
+                  IVector loadsY = new IVector(refX.getLoadsYNew().getSize());
+                  loadsY.set(refX.getLoadsYNew());
+
+                  IVector knotVectorOld = new IVector(refX.getKnotVectorNew().getSize());
+                  knotVectorOld.set(refX.getKnotVectorNew());
+
+                  double knotIns = 0;
+
+                  if (dir == 1) {
+                    knotIns = ((IgaModel) model).getKnotsToBeInsertedX().getElement(i1);
+                  }
+                  if (dir == 2) {
+                    knotIns = ((IgaModel) model).getKnotsToBeInsertedY().getElement(i1);
+                  }
+
+                  refX.setPoly(p);
+                  refX.setCoordinates(pW);
+                  refX.setLoadsX(loadsX);
+                  refX.setLoadsY(loadsY);
+                  refX.setKnotIns(knotIns);
+                  refX.setKnotVectorOld(knotVectorOld);
+
+                  refX.makeHRefinament1DLoad();
+                }
+              }
+
+            }
+
+          }
+
+          Mesh1D mesh = new Mesh1D();
+          mesh.setControlPointsNew(refX.getControlPointsNew());
+          mesh.setPoly(refX.getPoly());
+          mesh.setKnotVectorNew(refX.getKnotVectorNew());
+
+          int numElm = (refX.getKnotVectorNew().getSize() - refX.getPoly() - 1) - 1 * refX.getPoly();
+
+          IMatrix elementsIncidenceNew = new IMatrix(numElm, (refX.getPoly() + 1) * (refX.getPoly() + 1));
+
+          elementsIncidenceNew = mesh.mountMesh();
+          ArrayList<ElementLineLoadIga> loads = new ArrayList();
+
+          for (int l = 0; l < elementsIncidenceNew.getNumRow(); l++) {
+            ElementLineLoadIga lineLoad = new ElementLineLoadIga();
+            for (int k = 0; k < elementsIncidenceNew.getNumCol(); k++) {
+
+              int row = (int) elementsIncidenceNew.getElement(l, k);
+
+              double x = refX.getControlPointsNew().getElement(row, 0);
+              double y = refX.getControlPointsNew().getElement(row, 1);
+
+              double valueX = refX.getLoadsXNew().getElement(row);
+              double valueY = refX.getLoadsYNew().getElement(row);
+
+              PointLoad pointLoad = new PointLoad();
+              pointLoad.setCoord(x, y, 0);
+
+              DoublePointValues dpv = new DoublePointValues();
+
+              dpv.addPointValue(valueX);
+              dpv.addPointValue(valueY);
+
+              pointLoad.setLoad(dpv);
+              lineLoad.add(pointLoad);
+
+            }
+
+            Node nodeStart = new Node();
+            nodeStart = model.getNode(lineLoad.getPointLoadsList().get(0).getCoord().getX(), lineLoad.getPointLoadsList().get(0).getCoord().getY());
+
+            Vertex vStart = new Vertex();
+            vStart.setCoords(el.getPointLoadsList().get(0).getCoord());
+            vStart.setId(nodeStart.getLabel());
+
+            Node nodeEnd = new Node();
+            nodeEnd = model.getNode(lineLoad.getPointLoadsList().get(1).getCoord().getX(), lineLoad.getPointLoadsList().get(1).getCoord().getY());
+
+            Vertex vEnd = new Vertex();
+            vEnd.setCoords(el.getPointLoadsList().get(1).getCoord());
+            vEnd.setId(nodeEnd.getLabel());
+
+            Edge edgeNew = new Edge();
+            edgeNew.setVStart(vStart);
+            edgeNew.setVEnd(vEnd);
+
+            Boolean isHere = heds.verifyEdge(vStart, vEnd);
+
+            Edge egdeOld = heds.searchEdge(edgeNew, heds.getEdgesList());
+
+            ArrayList<Face> faceOld = heds.getFacesWithTheEdge(egdeOld);
+
+            String id = faceOld.toString();
+
+            System.out.println("Muita calma");
+
+            loads.add(lineLoad);
+
+          }
+
+          FemLoading load = new FemLoading();
+          // load.
+
+          // model.getLoadingList().clear();
+
+          System.out.println("End");
+
+        }
+      }
+    }
+
+    for (int i = 0; i < model.getLoadingList().size(); i++) {
+      ArrayList<Element> keys = new ArrayList<Element>();
+      keys.addAll(model.getLoadingList().get(i).getElmLineLoads().keySet());
+      for (int j = 0; j < keys.size(); j++) {
+        ListIterator<ElementLoad> elIter = model.getLoadingList().get(i).getElmLineLoads().get(keys.get(j)).listIterator();
+
+        while (elIter.hasNext()) {
+          ElementLineLoadIga el = (ElementLineLoadIga) elIter.next();
+          int count = 0;
+
+          for (int k = 0; k < el.getPointLoadsList().size(); k++) {
+
+            Node nodeStart = new Node();
+            nodeStart = model.getNode(el.getPointLoadsList().get(count).getCoord().getX(), el.getPointLoadsList().get(count).getCoord().getY());
+
+            Vertex vStart = new Vertex();
+            vStart.setCoords(el.getPointLoadsList().get(cont).getCoord());
+            vStart.setId(nodeStart.getLabel());
+
+            // heds.searchVertex(vStart, verticesList)
+
+            Node nodeEnd = new Node();
+            nodeEnd = model.getNode(el.getPointLoadsList().get(count + 1).getCoord().getX(), el.getPointLoadsList().get(count + 1).getCoord().getY());
+
+            Vertex vEnd = new Vertex();
+            vEnd.setCoords(el.getPointLoadsList().get(count + 1).getCoord());
+            vEnd.setId(nodeEnd.getLabel());
+
+            Edge edgeNew = new Edge();
+            edgeNew.setVStart(vStart);
+            edgeNew.setVEnd(vEnd);
+
+            Boolean isHere = heds.verifyEdge(vStart, vEnd);
+
+            Edge egdeOld = heds.searchEdge(edgeNew, heds.getEdgesList());
+
+            ArrayList<Face> faceOld = heds.getFacesWithTheEdge(egdeOld);
+
+            System.out.println("Muita calma");
+
           }
 
         }
       }
-    } catch (Exception e) {
-      System.out.println("Error fill Elements list.");
     }
-    
+
   }
 
+  public HalfEdgeDataStructure getModelHalfEdgeDataStructure(Model model) {
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+    // Fill vertices list
+    int numNodes = model.getNodesList().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = model.getNodesList().get(i).getLabel();
+      double[] coordsVector = model.getNodesList().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector);
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      heds.getVerticesList().add(i, vertex);
+    }
+
+    // Fill edge, loop and face lists
+    int numElem = model.getElementsList().size();
+    for (int i = 0; i < numElem; i++) {
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+      ArrayList<ElementNode> incidence = model.getElementsList().get(i).getIncidence();
+
+      for (int j = 0; j < incidence.size(); j++) {
+
+        // Vertex vertex =
+        // heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getNode().getLabel())
+        // - 1);
+
+        Vertex vertex = heds.getVertex(incidence.get(j).getLabel());
+        vertices.add(vertex);
+      }
+      heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
+    }
+
+    return heds;
+  }
+
+  public void fillIgaRestraints() {
+
+    FemValues restraints = new FemValues();
+
+    restraints.setLabel(((IgaModel) model).getRestraints().get(0).getLabel());
+
+    ArrayList<ElementLineValueIga> RestraintListAux = new ArrayList<ElementLineValueIga>();
+
+    int number = ((IgaModel) model).getRestraints().size();
+
+    for (int i = 0; i < number; i++) {
+      ArrayList<Element> keys = new ArrayList<Element>();
+      keys.addAll(((IgaModel) model).getRestraints().get(i).getElmLineValues().keySet());
+
+      for (int j = 0; j < keys.size(); j++) {
+        ListIterator<ElementValue> elIter = ((IgaModel) model).getRestraints().get(i).getElmLineValues().get(keys.get(j)).listIterator();
+
+        while (elIter.hasNext()) {
+
+          ElementLineValueIga el = (ElementLineValueIga) elIter.next();
+          for (int k = 0; k < model.getNumberOfElements(); k++) {
+            Element auxElm = model.getElementsList().get(k);
+            String name = "R" + Integer.toString(k);
+
+            // FemValues load = new FemValues();
+            // load.setLabel(name);
+
+            restraints.addLineValue(auxElm, el);
+
+            // load.addLineValue(auxElm, el);
+
+            // loadListAux.add(load);
+
+          }
+        }
+      }
+    }
+    ((IgaModel) model).getRestraints().clear();
+
+    /*
+     * Element elm; for (int k = 0; k < model.getNumberOfElements(); k++) { elm
+     * = model.getElementsList().get(k); for (int i = 0; i < loadListAux.size();
+     * i++) { ElementLineValueIga lineLoad = loadListAux.get(i);
+     * load.addLineValue(elm, load); ((IgaModel) model).add(load); } }
+     */
+
+    ((IgaModel) model).add(restraints);
+
+    System.out.println("Será?");
+  }
+
+  public void fillNodesEnriched() {
+
+    int totalNodes = model.getNodesList().size();
+    int totalEnr = ((XigaModel) model).getEnrichList().size();
+
+    for (int i = 0; i < totalNodes; i++) {
+
+      Node aux = model.getNodesList().get(i);
+      ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+
+      for (int j = 0; j < totalEnr; j++) {
+        EnrichmentType enrich = ((XigaModel) model).getEnrichList().get(j);
+        int totalNodesEnr = enrich.getNodesEnriched().size();
+        for (int k = 0; k < totalNodesEnr; k++) {
+
+          if (aux.equals(enrich.getNodesEnriched().get(k))) {
+
+            enrichList.add(enrich);
+            break;
+          }
+
+        }
+
+      }
+
+      if (enrichList.isEmpty() == false) {
+        model.getNodesList().get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+
+        int tamanho = enrichList.size();
+
+        StringPointValues spv = new StringPointValues();
+        BooleanPointValues bpv = new BooleanPointValues();
+
+        spv.addPointValue("Dx");
+        spv.addPointValue("Dy");
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+
+        int count = 0;
+
+        for (int j = 0; j < tamanho; j++) {
+
+          spv.addPointValue("e" + (count + 1));
+          spv.addPointValue("e" + (count + 2));
+          bpv.addPointValue(false);
+          bpv.addPointValue(false);
+
+          count++;
+          count++;
+        }
+        model.getNodesList().get(i).setNodeValues(Node.DOF_LABELS, spv);
+        model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
+      }
+
+      System.out.println("ok ok ok");
+    }
+
+    /*
+     * for (int i = 0; i < totalEnr; i++) { EnrichmentType enrich = ((XigaModel)
+     * model).getEnrichList().get(i); int totalNode =
+     * enrich.getNodesEnriched().size(); for (int j = 0; j < totalNode; j++) {
+     * enrich.getNodesEnriched().get(j).setNodeValues(Node.ENRICHMENT_TYPE,
+     * enrich); } }
+     */
+
+  }
   // Fim Karla Doutorado
 
 }

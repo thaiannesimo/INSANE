@@ -119,7 +119,7 @@ public class BernesteinBasis1D extends NcsUnidimensional implements IgaShape {
 	@Override
 	public int getIntegrationOrder() {
 		// TODO Auto-generated method stub
-		return 2;
+		return 1;
 	}
 
 	@Override

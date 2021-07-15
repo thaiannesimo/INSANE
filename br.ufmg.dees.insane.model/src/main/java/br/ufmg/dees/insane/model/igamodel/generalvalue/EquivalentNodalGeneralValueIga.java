@@ -147,52 +147,60 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
       // IMatrix n = this.getStateVariableFunctionMatrix(rst,
       // this.getElement().getIncidence());
 
-      IMatrix n = this.getStateVariableFunctionMatrix(rst);
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        //stiffnessMatrixPm = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+        stiffnessMatrixPm.setZero();
+        finalStiffnessMatrixPm.add(stiffnessMatrixPm);
+      } else {
 
-      // karla doutorado
+        IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-      boolean indicadorX = true;
-      boolean indicadorY = true;
-      IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+        // karla doutorado
 
-      for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+        boolean indicadorX = true;
+        boolean indicadorY = true;
+        IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
 
-        if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
-          indicadorX = false;
+        for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+
+          if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
+            indicadorX = false;
+          }
+          if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
+            indicadorY = false;
+          }
+
         }
-        if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
-          indicadorY = false;
+
+        int contador = n.getNumCol() / 2;
+        if (indicadorX == false) {
+          int marcador = 0;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
         }
 
+        if (indicadorY == false) {
+          int marcador = 1;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
+        }
+
+        // Karla doutorado
+
+        stiffnessMatrixPm.mulTransposeLeft(n, n);
+        stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+        finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the contribution
+                                                       // of
+                                                       // each Gauss point
       }
-
-      int contador = n.getNumCol() / 2;
-      if (indicadorX == false) {
-        int marcador = 0;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      if (indicadorY == false) {
-        int marcador = 1;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      // Karla doutorado
-
-      stiffnessMatrixPm.mulTransposeLeft(n, n);
-      stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
-      finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the contribution of
-                                                     // each Gauss point
     }
     return finalStiffnessMatrixPm;
   }
-  
+
   @Override
   public IMatrix getStiffnessMatrixNm() throws Exception {
     // todo
@@ -260,67 +268,75 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
       // IMatrix n = this.getStateVariableFunctionMatrix(rst,
       // this.getElement().getIncidence());
 
-      IMatrix n = this.getStateVariableFunctionMatrix(rst);
-      IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
-      
-      Degeneration gns = this.getElement().getDegenerations().get(0);
-      IMatrix matrixC = gns.mountC();
-      IVector normal = this.getNormal(rst);
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        stiffnessMatrixNm = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+        stiffnessMatrixNm.setZero();
+        finalStiffnessMatrixNm.add(stiffnessMatrixNm);
+      } else {
 
-      IMatrix normalMatrix = new IMatrix(2, 3);
-      System.out.println("Ver se vai ficar assim");
-      normalMatrix.setElement(0, 0, normal.getElement(0));
-      normalMatrix.setElement(1, 1, normal.getElement(1));
-      normalMatrix.setElement(0, 2, normal.getElement(1));
-      normalMatrix.setElement(1, 2, normal.getElement(0));
+        IMatrix n = this.getStateVariableFunctionMatrix(rst);
+        IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
 
-      // karla doutorado
+        Degeneration gns = this.getElement().getDegenerations().get(0);
+        IMatrix matrixC = gns.mountC();
+        IVector normal = this.getNormal(rst);
 
-      boolean indicadorX = true;
-      boolean indicadorY = true;
-      IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+        IMatrix normalMatrix = new IMatrix(2, 3);
+        System.out.println("Ver se vai ficar assim");
+        normalMatrix.setElement(0, 0, normal.getElement(0));
+        normalMatrix.setElement(1, 1, normal.getElement(1));
+        normalMatrix.setElement(0, 2, normal.getElement(1));
+        normalMatrix.setElement(1, 2, normal.getElement(0));
 
-      for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+        // karla doutorado
 
-        if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
-          indicadorX = false;
+        boolean indicadorX = true;
+        boolean indicadorY = true;
+        IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+
+        for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+
+          if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
+            indicadorX = false;
+          }
+          if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
+            indicadorY = false;
+          }
+
         }
-        if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
-          indicadorY = false;
+
+        int contador = n.getNumCol() / 2;
+        if (indicadorX == false) {
+          int marcador = 0;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
         }
 
+        if (indicadorY == false) {
+          int marcador = 1;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
+        }
+
+        // Karla doutorado
+
+        IMatrix db = matrixC.mul2(b);
+        IMatrix ndb = normalMatrix.mul2(db);
+        stiffnessMatrixNm.mulTransposeLeft(n, ndb);
+
+        stiffnessMatrixNm.scale(integrationPointsWeights.getElement(i) * (j));
+        finalStiffnessMatrixNm.add(stiffnessMatrixNm); // adds the contribution
+                                                       // of
+                                                       // each Gauss point
       }
-
-      int contador = n.getNumCol() / 2;
-      if (indicadorX == false) {
-        int marcador = 0;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      if (indicadorY == false) {
-        int marcador = 1;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      // Karla doutorado
-
-      IMatrix db = matrixC.mul2(b);
-      IMatrix ndb = normalMatrix.mul2(db);
-      stiffnessMatrixNm.mulTransposeLeft(n, ndb);
-      
-      stiffnessMatrixNm.scale(integrationPointsWeights.getElement(i) * (j));
-      finalStiffnessMatrixNm.add(stiffnessMatrixNm); // adds the contribution of
-                                                     // each Gauss point
     }
     return finalStiffnessMatrixNm;
   }
-  
+
   @Override
   public IMatrix getStiffnessMatrixPn() throws Exception {
 
@@ -388,63 +404,71 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
       // IMatrix n = this.getStateVariableFunctionMatrix(rst,
       // this.getElement().getIncidence());
 
-      IMatrix n = this.getStateVariableFunctionMatrix(rst);
-      IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
-      
-      Degeneration gns = this.getElement().getDegenerations().get(0);
-      IMatrix matrixC = gns.mountC();
-      IVector normal = this.getNormal(rst);
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        stiffnessMatrixPn = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+        stiffnessMatrixPn.setZero();
+        finalStiffnessMatrixPn.add(stiffnessMatrixPn);
+      } else {
 
-      IMatrix normalMatrix = new IMatrix(2, 3);
-      System.out.println("Ver se vai ficar assim");
-      normalMatrix.setElement(0, 0, normal.getElement(0));
-      normalMatrix.setElement(1, 1, normal.getElement(1));
-      normalMatrix.setElement(0, 2, normal.getElement(1));
-      normalMatrix.setElement(1, 2, normal.getElement(0));
+        IMatrix n = this.getStateVariableFunctionMatrix(rst);
+        IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
 
-      // karla doutorado
+        Degeneration gns = this.getElement().getDegenerations().get(0);
+        IMatrix matrixC = gns.mountC();
+        IVector normal = this.getNormal(rst);
 
-      boolean indicadorX = true;
-      boolean indicadorY = true;
-      IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+        IMatrix normalMatrix = new IMatrix(2, 3);
+        System.out.println("Ver se vai ficar assim");
+        normalMatrix.setElement(0, 0, normal.getElement(0));
+        normalMatrix.setElement(1, 1, normal.getElement(1));
+        normalMatrix.setElement(0, 2, normal.getElement(1));
+        normalMatrix.setElement(1, 2, normal.getElement(0));
 
-      for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+        // karla doutorado
 
-        if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
-          indicadorX = false;
+        boolean indicadorX = true;
+        boolean indicadorY = true;
+        IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+
+        for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+
+          if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
+            indicadorX = false;
+          }
+          if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
+            indicadorY = false;
+          }
+
         }
-        if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
-          indicadorY = false;
+
+        int contador = n.getNumCol() / 2;
+        if (indicadorX == false) {
+          int marcador = 0;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
         }
 
+        if (indicadorY == false) {
+          int marcador = 1;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
+        }
+
+        // Karla doutorado
+
+        IMatrix db = matrixC.mul2(b);
+        IMatrix ndb = normalMatrix.mul2(db);
+        stiffnessMatrixPn.mulTransposeLeft(ndb, n);
+
+        stiffnessMatrixPn.scale(integrationPointsWeights.getElement(i) * (j));
+        finalStiffnessMatrixPn.add(stiffnessMatrixPn); // adds the contribution
+                                                       // of
+                                                       // each Gauss point
       }
-
-      int contador = n.getNumCol() / 2;
-      if (indicadorX == false) {
-        int marcador = 0;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      if (indicadorY == false) {
-        int marcador = 1;
-        for (int col = 0; col < contador; col++) {
-          n.setColumn(col + marcador, VectorZero);
-          marcador++;
-        }
-      }
-
-      // Karla doutorado
-
-      IMatrix db = matrixC.mul2(b);
-      IMatrix ndb = normalMatrix.mul2(db);
-      stiffnessMatrixPn.mulTransposeLeft(ndb, n);
-      
-      stiffnessMatrixPn.scale(integrationPointsWeights.getElement(i) * (j));
-      finalStiffnessMatrixPn.add(stiffnessMatrixPn); // adds the contribution of
-                                                     // each Gauss point
     }
     return finalStiffnessMatrixPn;
   }

@@ -19,6 +19,12 @@ public class PRefinamentB {
 
   private IVector weights;
   private IVector weightsNew;
+  
+  private IVector loadsX;
+  private IVector loadsXNew;
+  
+  private IVector loadsY;
+  private IVector loadsYNew;
 
   public PRefinamentB() {
   }
@@ -279,6 +285,75 @@ public class PRefinamentB {
     this.setuH(u);
 
   }
+  
+  public void makePRefinamentBLoad() {
+    int n = this.getpW().getNumRow();
+    int t = this.getT();
+    int p = this.getP();
+
+    IMatrix pW = this.getpW();
+
+    IVector loadsX = this.getLoadsX();
+    IVector loadsXNew = new IVector(n + t);
+    
+    IVector loadsY = this.loadsY;
+    IVector loadsYNew = new IVector(n + t);
+
+    IMatrix qW = new IMatrix(n + t, 2);
+    qW.setZero();
+
+    for (int i = 0; i <= p; i++) {
+
+      qW.setElement(i, 0, pW.getElement(i, 0));
+      qW.setElement(i, 1, pW.getElement(i, 1));
+
+      loadsXNew.setElement(i, loadsX.getElement(i));
+      loadsYNew.setElement(i, loadsY.getElement(i));
+    }
+    int count = 0;
+    for (int j = 1; j <= t; j++) {
+      qW.setElement(p + j, 0, qW.getElement(p + j - 1, 0));
+      qW.setElement(p + j, 1, qW.getElement(p + j - 1, 1));
+
+      loadsXNew.setElement(p + j, loadsXNew.getElement(p + j - 1));
+      loadsYNew.setElement(p + j, loadsYNew.getElement(p + j - 1));
+
+      for (int k = p + j - 1; k >= 1; k--) {
+        double aux = p + count + 1;
+        double alfa = k / aux;
+        double auxX = alfa * qW.getElement(k - 1, 0) + (1 - alfa) * qW.getElement(k, 0);
+        double auxY = alfa * qW.getElement(k - 1, 1) + (1 - alfa) * qW.getElement(k, 1);
+
+        double loadX = alfa * loadsXNew.getElement(k - 1) + (1 - alfa) * loadsXNew.getElement(k);
+        double loadY = alfa * loadsYNew.getElement(k - 1) + (1 - alfa) * loadsYNew.getElement(k);
+
+        qW.setElement(k, 0, auxX);
+        qW.setElement(k, 1, auxY);
+
+        loadsXNew.setElement(k, loadX);
+        loadsYNew.setElement(k, loadY);
+      }
+      count++;
+
+    }
+
+    this.setqW(qW);
+
+    this.setLoadsXNew(loadsXNew);
+    this.setLoadsYNew(loadsYNew);
+
+    int total = this.getqW().getNumRow() + p + t + 1;
+    IVector u = new IVector(total);
+    for (int i = 0; i < total / 2; i++) {
+      u.setElement(i, 0);
+    }
+    for (int i = total / 2; i < total; i++) {
+      u.setElement(i, 1);
+    }
+
+    this.setuH(u);
+
+  }
 
   public int getP() {
     return p;
@@ -359,5 +434,38 @@ public class PRefinamentB {
   public void setWeightsNew(IVector weightsNew) {
     this.weightsNew = weightsNew;
   }
+
+  public IVector getLoadsX() {
+    return loadsX;
+  }
+
+  public void setLoadsX(IVector loadsX) {
+    this.loadsX = loadsX;
+  }
+
+  public IVector getLoadsXNew() {
+    return loadsXNew;
+  }
+
+  public void setLoadsXNew(IVector loadsXNew) {
+    this.loadsXNew = loadsXNew;
+  }
+
+  public IVector getLoadsY() {
+    return loadsY;
+  }
+
+  public void setLoadsY(IVector loadsY) {
+    this.loadsY = loadsY;
+  }
+
+  public IVector getLoadsYNew() {
+    return loadsYNew;
+  }
+
+  public void setLoadsYNew(IVector loadsYNew) {
+    this.loadsYNew = loadsYNew;
+  }
+  
 
 }

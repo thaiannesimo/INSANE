@@ -25,6 +25,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -38,6 +39,20 @@ import java.util.ArrayList;
  * @since October 2010, last modified May 2014
  */
 public abstract class EnrichmentType {
+  
+  //Karla doutorado
+  
+  public ArrayList<Node> nodesEnriched;
+  
+  //karla doutorado
+
+  public ArrayList<Node> getNodesEnriched() {
+    return nodesEnriched;
+  }
+
+  public void setNodesEnriched(ArrayList<Node> nodesEnriched) {
+    this.nodesEnriched = nodesEnriched;
+  }
 
   /**
    * setEnrichmentParameters.

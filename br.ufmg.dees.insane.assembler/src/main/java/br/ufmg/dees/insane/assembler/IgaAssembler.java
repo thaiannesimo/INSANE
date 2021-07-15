@@ -74,6 +74,10 @@ public class IgaAssembler extends FemAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
+      
+     // System.out.println("Matriz C: "+element.getLabel());
+     // System.out.println(c);
+      
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
@@ -116,6 +120,10 @@ public class IgaAssembler extends FemAssembler {
         IMatrix cpm = element.getCpm();
         cpm.scale(penaltyFactor);
         // Adding elements' stiffness matrix to model's stiffness matrix
+        
+        //System.out.println("Matriz Cpm: "+element.getLabel());
+        //System.out.println(cpm);
+        
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
             int a = redEquations[i];
@@ -127,6 +135,9 @@ public class IgaAssembler extends FemAssembler {
         }
       }
     }
+    
+   // System.out.println("Matriz kr: ");
+   // System.out.println(kr);
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 
@@ -298,6 +309,9 @@ public class IgaAssembler extends FemAssembler {
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
+      System.out.println("Matriz e: "+element.getLabel());
+      System.out.println(e);
+      
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         if (a > 0) {
@@ -647,6 +661,11 @@ public class IgaAssembler extends FemAssembler {
         rpm.scale(penaltyFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
+        
+        System.out.println("Matriz Rpm: "+element.getLabel());
+        System.out.println(rpm);
+        
+        
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
           if (a > 0) {

@@ -97,27 +97,36 @@ public abstract class EquivalentNodalGeneralValue {
                                                                    // element
                                                                    // system
 
-      IMatrix n = this.getStateVariableFunctionMatrix(rst);
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        IVector feqi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+        feqi.zero();
+        feq.add(feqi);
+      } else {
 
-      IVector value = this.getValueVector(naturalCoords); // Value vector as an
-                                                          // interpolation of
-                                                          // the
-                                                          // value function
+        IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-                                                              // transformation
-                                                              // factor between
-                                                              // global and
-                                                              // value natural
-                                                              // system
+        IVector value = this.getValueVector(naturalCoords); // Value vector as
+                                                            // an
+                                                            // interpolation of
+                                                            // the
+                                                            // value function
 
-      if (element.getAnalysisModel() instanceof Axisymmetric) {
-        j *= this.getAxisymmetricFactor(naturalCoords);
+        double j = this.getTransformationFactor(naturalCoords); // The
+                                                                // transformation
+                                                                // factor
+                                                                // between
+                                                                // global and
+                                                                // value natural
+                                                                // system
+
+        if (element.getAnalysisModel() instanceof Axisymmetric) {
+          j *= this.getAxisymmetricFactor(naturalCoords);
+        }
+        n.transpose();
+        IVector feqi = n.mul(value);
+        feqi.scale(integrationPointsWeights.getElement(i) * (j));
+        feq.add(feqi); // adds the contribution of each Gauss point
       }
-      n.transpose();
-      IVector feqi = n.mul(value);
-      feqi.scale(integrationPointsWeights.getElement(i) * (j));
-      feq.add(feqi); // adds the contribution of each Gauss point
     }
     return feq;
   }
@@ -149,59 +158,70 @@ public abstract class EquivalentNodalGeneralValue {
                                                                    // element
                                                                    // system
 
-      IMatrix n = this.getStateVariableFunctionMatrix(rst);
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        IVector feqi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+        feqi.zero();
+        feq.add(feqi);
+      } else {
 
-      /*
-       * IVector shapeFunction = shape.getShapeFunction(naturalCoords,
-       * cartesianNodalCoordsMatrix, cE, wE); IMatrix derivedShapeFunction =
-       * shape.getDerivedShapeFunction(naturalCoords,
-       * cartesianNodalCoordsMatrix, cE, wE); IMatrix secondDerivedShapeFunction
-       * = shape.getSecondDerivedShapeFunction(naturalCoords,
-       * cartesianNodalCoordsMatrix); IMatrix matrixB =
-       * analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-       * secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-       * matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-       * IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(),
-       * matrixB.getNumCol()); IMatrix matrixC = degeneration.mountC();
-       */
+        IMatrix n = this.getStateVariableFunctionMatrix(rst);
 
-      IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
+        /*
+         * IVector shapeFunction = shape.getShapeFunction(naturalCoords,
+         * cartesianNodalCoordsMatrix, cE, wE); IMatrix derivedShapeFunction =
+         * shape.getDerivedShapeFunction(naturalCoords,
+         * cartesianNodalCoordsMatrix, cE, wE); IMatrix
+         * secondDerivedShapeFunction =
+         * shape.getSecondDerivedShapeFunction(naturalCoords,
+         * cartesianNodalCoordsMatrix); IMatrix matrixB =
+         * analysisModel.getInternalVariablesOperator(derivedShapeFunction,
+         * secondDerivedShapeFunction, shapeFunction,
+         * cartesianNodalCoordsMatrix); matrixB =
+         * degeneration.internalVariableOperatorModifier(matrixB); IMatrix
+         * stiffnessMatrix = new IMatrix(matrixB.getNumCol(),
+         * matrixB.getNumCol()); IMatrix matrixC = degeneration.mountC();
+         */
 
-      Degeneration gns = this.element.getDegenerations().get(0);
-      IMatrix matrixC = gns.mountC();
-      IVector normal = this.getNormal(rst);
+        IMatrix b = this.getInternalVariablesOperatorMatrix(rst);
 
-      IMatrix normalMatrix = new IMatrix(2, 3);
-      System.out.println("Ver se vai ficar assim");
-      normalMatrix.setElement(0, 0, normal.getElement(0));
-      normalMatrix.setElement(1, 1, normal.getElement(1));
-      normalMatrix.setElement(0, 2, normal.getElement(1));
-      normalMatrix.setElement(1, 2, normal.getElement(0));
+        Degeneration gns = this.element.getDegenerations().get(0);
+        IMatrix matrixC = gns.mountC();
+        IVector normal = this.getNormal(rst);
 
-      IMatrix db = matrixC.mul2(b);
-      IMatrix ndb = normalMatrix.mul2(db);
+        IMatrix normalMatrix = new IMatrix(2, 3);
+        System.out.println("Ver se vai ficar assim");
+        normalMatrix.setElement(0, 0, normal.getElement(0));
+        normalMatrix.setElement(1, 1, normal.getElement(1));
+        normalMatrix.setElement(0, 2, normal.getElement(1));
+        normalMatrix.setElement(1, 2, normal.getElement(0));
 
-      IVector value = this.getValueVector(naturalCoords); // Value vector as an
-                                                          // interpolation of
-                                                          // the
-                                                          // value function
+        IMatrix db = matrixC.mul2(b);
+        IMatrix ndb = normalMatrix.mul2(db);
 
-      double j = this.getTransformationFactor(naturalCoords); // The
-                                                              // transformation
-                                                              // factor between
-                                                              // global and
-                                                              // value natural
-                                                              // system
+        IVector value = this.getValueVector(naturalCoords); // Value vector as
+                                                            // an
+                                                            // interpolation of
+                                                            // the
+                                                            // value function
 
-      if (element.getAnalysisModel() instanceof Axisymmetric) {
-        j *= this.getAxisymmetricFactor(naturalCoords);
+        double j = this.getTransformationFactor(naturalCoords); // The
+                                                                // transformation
+                                                                // factor
+                                                                // between
+                                                                // global and
+                                                                // value natural
+                                                                // system
+
+        if (element.getAnalysisModel() instanceof Axisymmetric) {
+          j *= this.getAxisymmetricFactor(naturalCoords);
+        }
+        // n.transpose();
+        // IVector feqi = n.mul(value);
+        ndb.transpose();
+        IVector feqi = ndb.mul(value);
+        feqi.scale(integrationPointsWeights.getElement(i) * (j));
+        feq.add(feqi); // adds the contribution of each Gauss point
       }
-      // n.transpose();
-      // IVector feqi = n.mul(value);
-      ndb.transpose();
-      IVector feqi = ndb.mul(value);
-      feqi.scale(integrationPointsWeights.getElement(i) * (j));
-      feq.add(feqi); // adds the contribution of each Gauss point
     }
     return feq;
   }
@@ -3484,9 +3504,9 @@ public abstract class EquivalentNodalGeneralValue {
     while (nds.hasNext()) {
       PointValue node = nds.next();
       cN.setElement(position, 0, node.getCoord().getX());
-      //cN.setElement(position, 0, node.getValues().getPointValue(0));
-     cN.setElement(position, 1, node.getCoord().getY());
-     // cN.setElement(position, 1, node.getValues().getPointValue(1));
+      // cN.setElement(position, 0, node.getValues().getPointValue(0));
+      cN.setElement(position, 1, node.getCoord().getY());
+      // cN.setElement(position, 1, node.getValues().getPointValue(1));
       // cN.setElement(2, i, node.getCoord().getZ());
 
       position++;
@@ -3499,6 +3519,7 @@ public abstract class EquivalentNodalGeneralValue {
     // todo
     return null;
   }
+
   public IMatrix getStiffnessMatrixNm() throws Exception {
     // todo
     return null;

@@ -1093,6 +1093,19 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemPlaneStress.class.getSimpleName())) {
       return new GFemPlaneStress();
     }
+    
+    //Karla doutorado
+    
+    if (s.equals(XigaPlaneStrain.class.getSimpleName())) {
+      return new XigaPlaneStrain();
+    }
+    if (s.equals(XigaPlaneStress.class.getSimpleName())) {
+      return new XigaPlaneStress();
+    }
+    
+    //Karla doutorado
+    
+    
     if (s.equals(GFemReissnerMindlinPlate.class.getSimpleName())) {
       return new GFemReissnerMindlinPlate();
     }
@@ -1248,6 +1261,16 @@ public abstract class AnalysisModel implements Serializable {
       am.setLabel(s);
       return am;
     }
+    
+    //karla doutorado inicio
+    
+    if (s.equals(XigaPlaneStrain.class.getSimpleName())) {
+      return new XigaPlaneStrain();
+    }
+    if (s.equals(XigaPlaneStress.class.getSimpleName())) {
+      return new XigaPlaneStress();
+    }
+    //karla doutorado fim
 
     return null;
   }

@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.assembler.XigaAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -57,6 +58,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
@@ -113,13 +115,11 @@ public class SolverClass implements Runnable {
         } else {
           a = new NonLocalFemAssembler();
         }
-       
+
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
-          if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201
-              || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201
-              || p.getSolution().getGlobalLocalSolverType() == 200
-              || p.getSolution().getGlobalLocalSolverType() == 201) {
+          if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201 || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201
+              || p.getSolution().getGlobalLocalSolverType() == 200 || p.getSolution().getGlobalLocalSolverType() == 201) {
             a = new GFemAssemblerSparse();
           } else {
             a = new GFemAssembler();
@@ -154,16 +154,21 @@ public class SolverClass implements Runnable {
           a = new BemImplicit();
         }
         // added || mesomodel check HM
-      } 
-      
-      //Karla doutorado inicio
-      	else if (p.getModel()instanceof IgaModel) {
-        a = new IgaAssembler();
       }
-      // Karla doutorado final    
-      
-      else if (p.getModel() instanceof FemModel 
-          || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
+
+      // Karla doutorado inicio
+      else if (p.getModel() instanceof IgaModel) {
+
+        if (p.getModel() instanceof XigaModel) {
+          a = new XigaAssembler();
+        } else {
+          a = new IgaAssembler();
+        }
+      }
+
+      // Karla doutorado final
+
+      else if (p.getModel() instanceof FemModel || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {
@@ -176,26 +181,29 @@ public class SolverClass implements Runnable {
       }
 
       p.setId("Main");
-      p.init(); 
+      p.init();
       // TODO tenho que passar o modelo ja configurado pro assembler
       // entao tenho que chamar o datamanager e o setupper fora do mesomodel
       if (p.getModel() instanceof RandomParticleDistributionModel) {
         ((RandomParticleDistributionModel) p.getModel()).initDataManager();
-        // ((RandomParticleDistributionModel) p.getModel()).setupNumericalModel();
+        // ((RandomParticleDistributionModel)
+        // p.getModel()).setupNumericalModel();
         ((RandomParticleDistributionModel) p.getModel()).mirror();
         a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
         ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
-        
+
       } else { // original
         a.setModel(p.getModel());
         p.getModel().addObserver(p);
-      }    
+      }
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
       p.getSolution().setAssembler(a);
-      
-      // chamar setuper aqui (após o setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+
+      // chamar setuper aqui (após o
+      // setAssembler->assembler.init->model.init->elem.init (cria
+      // degenearacoes)
       // Setting up the numerical model
       // RandomParticleDistributionModel
       if (p.isRandomParticleModel) {
@@ -264,8 +272,7 @@ public class SolverClass implements Runnable {
             ValueCombination restraintCombination;
 
             // adding restraints (related with penalty method)
-            if ((pl.getModel() instanceof GFemModel)
-                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+            if ((pl.getModel() instanceof GFemModel) && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
               ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
               restraintCombination = ite.next();
             } else {
@@ -285,8 +292,7 @@ public class SolverClass implements Runnable {
         p.getSolution().setLoadCombination(loadCombination);
 
         // applying penalty method (only in GFemModel)
-        if ((p.getModel() instanceof GFemModel)
-            && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
+        if ((p.getModel() instanceof GFemModel) && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
           Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
           ValueCombination restraintCombination = ite.next();
           p.getSolution().setRestraintCombination(restraintCombination);
@@ -301,13 +307,13 @@ public class SolverClass implements Runnable {
 
     } catch (Exception e) {
       Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
-          bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
   }
 
   /**
    * .
+   * 
    * @return true or false
    */
   public boolean isSynchSolver() {
@@ -316,6 +322,7 @@ public class SolverClass implements Runnable {
 
   /**
    * .
+   * 
    * @param isSynchSolver true or false
    */
   public void setSynchSolver(boolean isSynchSolver) {

@@ -5,7 +5,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class Mesh1D {
   
-  private IMatrix controPointsNew;
+  private IMatrix controlPointsNew;
   private IVector knotVectorNew;
   private int poly;
 
@@ -14,7 +14,7 @@ public class Mesh1D {
   }
 
   public Mesh1D(IMatrix controlPointsNew, IVector knotVectorNew, int poly) {
-    this.controPointsNew = controlPointsNew;
+    this.controlPointsNew = controlPointsNew;
     this.knotVectorNew = knotVectorNew;
     this.poly = poly;
   }
@@ -46,12 +46,12 @@ public class Mesh1D {
     return elementsIncidenceNew;
   }
 
-  public IMatrix getControPointsNew() {
-    return controPointsNew;
+  public IMatrix getControlPointsNew() {
+    return controlPointsNew;
   }
 
-  public void setControPointsNew(IMatrix controPointsNew) {
-    this.controPointsNew = controPointsNew;
+  public void setControlPointsNew(IMatrix controPointsNew) {
+    this.controlPointsNew = controPointsNew;
   }
 
   public IVector getKnotVectorNew() {
