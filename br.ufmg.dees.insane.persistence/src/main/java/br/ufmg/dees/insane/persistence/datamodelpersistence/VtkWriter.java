@@ -391,7 +391,8 @@ public class VtkWriter {
 
 		//Adding the labels of the constitutive variables
 		//TODO see how to generalise
-		Degeneration aux = ((SmoothingDomain) integrationDomains.get(0)).getDg();
+//		Degeneration aux = ((SmoothingDomain) integrationDomains.get(0)).getDg();
+		Degeneration aux = elements.get(0).getDegenerations().get(0);
 		if (aux.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
 			//The constitutive variables labels
@@ -509,9 +510,6 @@ public class VtkWriter {
 					femVariables.get(cvLabels[i]).SetValue(this.elementsIndices.get(element.getLabel()), value);
 				}
 			}
-
-			//Appending the constitutive variables
-			//TODO
 
 		}//End loop Elements
 
