@@ -2,7 +2,9 @@ package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -63,10 +65,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
         simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
-    if(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
+    if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
       this.setUpNumericalIntegrationDataManager(localModel);
     }
-   
+
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
@@ -83,8 +85,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
-    this.setGlobalElement();
-    this.setBoundaryInformation();
+
+    this.setGlobalElementAndBoundaryInfo();
     this.setLocalElementsStage2();
   }
 
@@ -155,6 +157,8 @@ public class LocalSetuperGfem extends LocalSetuper {
         }
       }
     }
+
+    this.simulationManager.getGlobalLocalDataManager().setLocalDomain(globalElementsForLocalModel);
     return globalElementsForLocalModel;
 
   }
@@ -192,80 +196,6 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Sets the field which determines the type of boundary conditions to be
-   * transferred to the edges of a local element. The numbering follows the
-   * order of the element's incidence.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void setBoundaryInformation() {
-
-    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
-
-      for (Element localElement : localModel.getElementsList()) {
-
-        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
-
-        // Heds of the local element
-        HalfEdgeDataStructure localElementHeds = simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(localElement);
-
-        // All the edges of the local element
-        LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
-
-        // All the boundary edges of the local models
-        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getAllLocalModelsBoundaryEdges();
-
-        // All the boundary edges of the global model
-        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
-
-        for (Edge localEdge : localElementEdges) {
-
-          for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
-
-            // If the edge does not belong to the local boundary, it will not
-            // receive the boundary conditions from the global problem:
-            if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
-              boundaryInformation.add(0);
-
-              // If the edge belongs to the local boundary, check if it also
-              // belongs to the global boundary:
-            } else {
-
-              IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
-              IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
-
-              boolean isOuterEdge = false;
-              for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
-
-                IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
-                IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
-
-                if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
-                  isOuterEdge = true;
-                  break;
-                }
-              }
-              // If the edge belongs to the global boundary, it will not receive
-              // the boundary conditions from the global problem.
-              if (isOuterEdge) {
-                boundaryInformation.add(0);
-                // If the edge does not belong to the global boundary, it will
-                // receive the boundary conditions from the global problem.
-              } else if (!isOuterEdge) {
-                boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
-              }
-            }
-
-          }
-
-        }
-        localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
-      }
-    }
-
-  }
-
-  /**
    * Checks whether an edge belongs to the boundary edges set of a local model.
    * 
    * @author Gabriela Fonseca
@@ -286,46 +216,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
     return a;
-  }
-
-  /**
-   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local
-   * model, stating the corresponding global (or "father") element.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void setGlobalElement() {
-
-    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
-      for (Element localElement : localModel.getElementsList()) {
-
-        for (Element globalElement : this.getGlobalElementsForLocalModel()) {
-          int cont = 0;
-
-          ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
-
-          for (int i = 0; i < localElement.getVertices2().size(); i++) {
-            IPoint3d localVertex = localElement.getVertices2().get(i);
-
-            // localElement is not contained in globalElement if at least one
-            // vertex is outside the polygon defined by the globalElement
-            // vertices.
-            if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
-              cont++;
-            }
-
-          }
-
-          if (cont == 0) {
-            localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
-            break;
-
-          }
-        }
-
-      }
-
-    }
   }
 
   /**
@@ -413,7 +303,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       crack.buildNotch();
     }
-    
+
     this.setUpElmsWithKinks(listOfCracks);
     this.enrichingNodesElmsWithKink(listOfCracks);
   }
@@ -550,8 +440,9 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
-    
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
+        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isGfemAnalysis());
+
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
@@ -578,11 +469,11 @@ public class LocalSetuperGfem extends LocalSetuper {
    * the nodes of these elements as "crackNodes" (these are all the global nodes
    * that will be enriched with the local solution); (3) The local domain is
    * defined by the union of global elements sharing a "crackNode".
-   * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
-   *        J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
-   *        <p>
-   *        NOTE: This method also sets the global enriched nodes.
    * 
+   * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
+   * J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
+   * <p>
+   * NOTE: This method also sets the global enriched nodes.
    * @author Gabriela Fonseca
    * @return globalElementsForLocalModel A list with global elements that will
    *         form the local model.
@@ -667,63 +558,64 @@ public class LocalSetuperGfem extends LocalSetuper {
     return globalElementsForLocalModel;
 
   }
-  
-  /** 
-   * Configuration of the numerical integration data manager for each local model.
-   * @param localModel
+
+  /**
+   * Configuration of the numerical integration data manager for each local
+   * model.
    * 
+   * @param localModel
    * @author Bruna Caroline
    */
   public void setUpNumericalIntegrationDataManager(GFemModel localModel) {
-    NumericalIntegrationDataManager numIntegrationDM = new NumericalIntegrationDataManager(localModel);   
+    NumericalIntegrationDataManager numIntegrationDM = new NumericalIntegrationDataManager(localModel);
     NumericalIntegrationDataManager globalNumIntegrationDM;
     globalNumIntegrationDM = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager();
-    
+
     String splitRedefinitionType = globalNumIntegrationDM.getSplitRedefinition().getClass().getSimpleName();
     NumericalIntegrationRedefinition splitStrategy = null;
     splitStrategy = NumericalIntegrationRedefinition.createInstance(splitRedefinitionType);
     numIntegrationDM.setSplitRedefinition(splitStrategy);
     splitStrategy.setModel(localModel);
     splitStrategy.setIPNumber(globalNumIntegrationDM.getSplitRedefinition().getIPNumber());
-    
+
     String crackTipRedefinitionType = globalNumIntegrationDM.getCrackTipRedefinition().getClass().getSimpleName();
     NumericalIntegrationRedefinition crackTipStrategy = null;
     crackTipStrategy = NumericalIntegrationRedefinition.createInstance(crackTipRedefinitionType);
     numIntegrationDM.setCrackTipRedefinition(crackTipStrategy);
     crackTipStrategy.setModel(localModel);
     crackTipStrategy.setIPNumber(globalNumIntegrationDM.getCrackTipRedefinition().getIPNumber());
-    
+
     localModel.setNumericalIntegrationDataManager(numIntegrationDM);
   }
-  
+
   /**
    * Sets elements that contains a kink inside.
-   * @param listOfCracks List of discontinuities
    * 
+   * @param listOfCracks List of discontinuities
    * @author Bruna Caroline
    */
   public void setUpElmsWithKinks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
-    
+
     // Single crack tip
-    if(simulationManager.getSingleOrDoubleCrackTip() == 1) {
+    if (simulationManager.getSingleOrDoubleCrackTip() == 1) {
       for (int i = 0; i < (listOfCracks.size() - 1); i++) {
         ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
-        while(elemsList.hasNext()) {
+        while (elemsList.hasNext()) {
           Element elem = elemsList.next();
-          if(elem.isCrackTipInside()) {
+          if (elem.isCrackTipInside()) {
             elem.setCrackTipInside(false);
             IPoint3d kink = listOfCracks.get(i).getLastPoint();
             listOfCracks.get(i);
-            IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-            if(intersection1.isTheSame(kink)) {
-              intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+            IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+            if (intersection1.isTheSame(kink)) {
+              intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
             }
-            listOfCracks.get(i+1);
-            IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-            if(intersection2.isTheSame(kink)) {
-              intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+            listOfCracks.get(i + 1);
+            IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+            if (intersection2.isTheSame(kink)) {
+              intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
             }
-            if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+            if (ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
               elem.setFullyDivided(true);
               System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
             } else {
@@ -737,33 +629,33 @@ public class LocalSetuperGfem extends LocalSetuper {
           }
         }
       }
-    } 
-    
+    }
+
     // Double crack tip
     else {
-      for (int i = 0; i<(listOfCracks.size() - 2); i++) {
-        
+      for (int i = 0; i < (listOfCracks.size() - 2); i++) {
+
         // First discontinuity
-        if(i == 0) {
-          if(listOfCracks.get(i).getFirstPoint().isTheSame(listOfCracks.get(i+1).getFirstPoint())) {
+        if (i == 0) {
+          if (listOfCracks.get(i).getFirstPoint().isTheSame(listOfCracks.get(i + 1).getFirstPoint())) {
             ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
-            while(elemsList.hasNext()) {
+            while (elemsList.hasNext()) {
               Element elem = elemsList.next();
-              if(elem.isCrackTipInside()) {
+              if (elem.isCrackTipInside()) {
                 elem.setCrackTipInside(false);
-                if(ComputationalGeometry.isPointInPolygon(listOfCracks.get(i).getFirstPoint(), elem.getParametricElm().getIncidence())) {
+                if (ComputationalGeometry.isPointInPolygon(listOfCracks.get(i).getFirstPoint(), elem.getParametricElm().getIncidence())) {
                   IPoint3d kink = listOfCracks.get(i).getFirstPoint();
                   listOfCracks.get(i);
-                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-                  if(intersection1.isTheSame(kink)) {
-                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  if (intersection1.isTheSame(kink)) {
+                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
                   }
-                  listOfCracks.get(i+1);
-                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-                  if(intersection2.isTheSame(kink)) {
-                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  listOfCracks.get(i + 1);
+                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+                  if (intersection2.isTheSame(kink)) {
+                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
                   }
-                  if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                  if (ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
                     System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
@@ -776,20 +668,19 @@ public class LocalSetuperGfem extends LocalSetuper {
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   }
-                }
-                else {
+                } else {
                   IPoint3d kink = listOfCracks.get(i).getLastPoint();
                   listOfCracks.get(i);
-                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-                  if(intersection1.isTheSame(kink)) {
-                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  if (intersection1.isTheSame(kink)) {
+                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
                   }
-                  listOfCracks.get(i+2);
-                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-                  if(intersection2.isTheSame(kink)) {
-                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  listOfCracks.get(i + 2);
+                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+                  if (intersection2.isTheSame(kink)) {
+                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
                   }
-                  if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                  if (ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
                     System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
@@ -801,25 +692,25 @@ public class LocalSetuperGfem extends LocalSetuper {
                     System.out.println("Set kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
-                    }
                   }
                 }
               }
             }
           }
+        }
         // Not first discontinuity
         else {
           ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
-          while(elemsList.hasNext()) {
+          while (elemsList.hasNext()) {
             Element elem = elemsList.next();
-            if(elem.isCrackTipInside()) {
+            if (elem.isCrackTipInside()) {
               elem.setCrackTipInside(false);
               IPoint3d kink = listOfCracks.get(i).getLastPoint();
               listOfCracks.get(i);
-              IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-              listOfCracks.get(i+2);
-              IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-              if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+              IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+              listOfCracks.get(i + 2);
+              IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i + 2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+              if (ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                 elem.setFullyDivided(true);
                 System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                 int[] integrationOrder = { 12, 12, 0 };
@@ -831,185 +722,312 @@ public class LocalSetuperGfem extends LocalSetuper {
                 System.out.println("Set kink inside on Element: " + elem.getLabel());
                 int[] integrationOrder = { 12, 12, 0 };
                 ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
-                }
               }
             }
           }
         }
       }
     }
-  
-  /** Enriching nodes on elements with kink inside that have not been enriched before. 
-   * @param listOfCracks
+  }
+
+  /**
+   * Enriching nodes on elements with kink inside that have not been enriched
+   * before.
    * 
+   * @param listOfCracks
    * @author Bruna Caroline
    */
   public void enrichingNodesElmsWithKink(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
     ArrayList<Node> nodesToBeEnrichedWithHeaviside = new ArrayList<Node>();
     ArrayList<Node> oldNodesHeaviside = new ArrayList<Node>();
     ArrayList<Node> oldNodesHeaviside2 = new ArrayList<Node>();
-    
+
     // Initializing only to set as parameter enrichingNodes method
     ArrayList<Node> nodesToBeEnrichedFirstCrackPoint = new ArrayList<Node>();
     ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
-    
+
     // Single crack tip
-    if(simulationManager.getSingleOrDoubleCrackTip() == 1) {
-      for(int i=0; i < (listOfCracks.size() - 1); i++) {
+    if (simulationManager.getSingleOrDoubleCrackTip() == 1) {
+      for (int i = 0; i < (listOfCracks.size() - 1); i++) {
         oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
-        ArrayList<Node> oldNodesCrackLastPoint = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrLastPoint();
-        
-        if(oldNodesCrackLastPoint.size()>0) {
-          if(listOfCracks.get(i+1).getElemDiscontinuity().get(0).isKinkInside()) {
-            for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-              Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-              if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
+        ArrayList<Node> oldNodesCrackLastPoint = listOfCracks.get(i + 1).getEnrichedNodesByCrackEnrLastPoint();
+
+        if (oldNodesCrackLastPoint.size() > 0) {
+          if (listOfCracks.get(i + 1).getElemDiscontinuity().get(0).isKinkInside()) {
+            for (int k = 0; k < listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+              Node node = listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+              if (!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
                 nodesToBeEnrichedWithHeaviside.add(node);
                 oldNodesHeaviside.add(node);
               }
             }
-            if(nodesToBeEnrichedWithHeaviside.size()>0) {
-              listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+            if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+              listOfCracks.get(i + 1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
             }
             break;
           }
-          
+
         } else {
           nodesToBeEnrichedWithHeaviside.clear();
-          oldNodesHeaviside2 = listOfCracks.get(i+1).getEnrichedNodesByHeaviside();
-          
-          if(listOfCracks.get(i+1).getElemDiscontinuity().get(0).isKinkInside()) {
-            for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-              Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-              if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+          oldNodesHeaviside2 = listOfCracks.get(i + 1).getEnrichedNodesByHeaviside();
+
+          if (listOfCracks.get(i + 1).getElemDiscontinuity().get(0).isKinkInside()) {
+            for (int k = 0; k < listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+              Node node = listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+              if (!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                 nodesToBeEnrichedWithHeaviside.add(node);
                 oldNodesHeaviside2.add(node);
               }
             }
-            if(nodesToBeEnrichedWithHeaviside.size()>0) {
-              listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+            if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+              listOfCracks.get(i + 1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
             }
             break;
-          }  
+          }
         }
       }
     }
-    
+
     // Double crack tip
     else {
-      for(int i=0; i < (listOfCracks.size() - 2); i++) {
-        
-        // First discontinuity
-        if(i == 0) {
-          oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
-          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrLastPoint();
-          ArrayList<Node> oldNodesCrackLastPointTip2 = listOfCracks.get(i+2).getEnrichedNodesByCrackEnrLastPoint();
+      for (int i = 0; i < (listOfCracks.size() - 2); i++) {
 
-          if(oldNodesCrackLastPointTip1.size()>0 && oldNodesCrackLastPointTip2.size()>0) {
-            if(listOfCracks.get(i+1).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
+        // First discontinuity
+        if (i == 0) {
+          oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
+          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i + 1).getEnrichedNodesByCrackEnrLastPoint();
+          ArrayList<Node> oldNodesCrackLastPointTip2 = listOfCracks.get(i + 2).getEnrichedNodesByCrackEnrLastPoint();
+
+          if (oldNodesCrackLastPointTip1.size() > 0 && oldNodesCrackLastPointTip2.size() > 0) {
+            if (listOfCracks.get(i + 1).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
             }
-                        
+
             nodesToBeEnrichedWithHeaviside.clear();
 
-            if(listOfCracks.get(i+2).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip2.contains(node)) {
+            if (listOfCracks.get(i + 2).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip2.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
-              }             
-            }   
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              }
+            }
           } else {
             nodesToBeEnrichedWithHeaviside.clear();
-            oldNodesHeaviside2 = listOfCracks.get(i+1).getEnrichedNodesByHeaviside();
-            
-            if(listOfCracks.get(i+1).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+            oldNodesHeaviside2 = listOfCracks.get(i + 1).getEnrichedNodesByHeaviside();
+
+            if (listOfCracks.get(i + 1).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 1).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside2.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
-              }             
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              }
             }
 
             nodesToBeEnrichedWithHeaviside.clear();
-            oldNodesHeaviside2 = listOfCracks.get(i+2).getEnrichedNodesByHeaviside();
-            
-            if(listOfCracks.get(i+2).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+            oldNodesHeaviside2 = listOfCracks.get(i + 2).getEnrichedNodesByHeaviside();
+
+            if (listOfCracks.get(i + 2).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside2.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
-            }            
+            }
           }
         }
-        
+
         // Not first discontinuity
         else {
           nodesToBeEnrichedWithHeaviside.clear();
-          
+
           oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
-          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i+2).getEnrichedNodesByCrackEnrLastPoint();
-          
-          if(oldNodesCrackLastPointTip1.size()>0) {
-            if(listOfCracks.get(i+2).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
+          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i + 2).getEnrichedNodesByCrackEnrLastPoint();
+
+          if (oldNodesCrackLastPointTip1.size() > 0) {
+            if (listOfCracks.get(i + 2).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
             }
-          }
-          else {
+          } else {
             nodesToBeEnrichedWithHeaviside.clear();
-            oldNodesHeaviside2 = listOfCracks.get(i+2).getEnrichedNodesByHeaviside();
-            if(listOfCracks.get(i+2).getElemDiscontinuity().get(0).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+            oldNodesHeaviside2 = listOfCracks.get(i + 2).getEnrichedNodesByHeaviside();
+            if (listOfCracks.get(i + 2).getElemDiscontinuity().get(0).isKinkInside()) {
+              for (int k = 0; k < listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i + 2).getElemDiscontinuity().get(0).getIncidence().get(k).getNode();
+                if (!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside2.add(node);
                 }
               }
-              if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              if (nodesToBeEnrichedWithHeaviside.size() > 0) {
+                listOfCracks.get(i + 2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
-            }         
+            }
           }
         }
       }
-    } 
-    
+    }
+
   }
+
+  /**
+   * Sets the "GLOBAL_ELEMENT" and "BOUNDARY_INFORMATION" of each local element.
+   * Modified in 01/21
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setGlobalElementAndBoundaryInfo() {
+    int boundaryInfo = this.simulationManager.getBoundaryInformationNumber();
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      // The HalfEdgeDataStructure of the local model
+      HalfEdgeDataStructure localHeds = simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(localModel);
+
+      // The boundary edges of the global model
+      ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
+      for (int a = 0; a < localModel.getElementsList().size(); a++) {
+
+        Element localElement = localModel.getElementsList().get(a);
+
+        // Setting the kappa parameter (if pre-defined):
+
+        if (!this.simulationManager.isKappaCalculation()) {
+          double kappa = this.simulationManager.getKappaParameter();
+          localElement.setElementValues("kappaParameter", kappa);
+        } else {
+          localElement.setElementValues("kappaParameter", 0.0);
+        }
+
+        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>(localElement.getIncidence().size());
+
+        // 1) Setting the GLOBAL_ELEMENT:
+
+        for (Element globalElement : simulationManager.getGlobalLocalDataManager().getLocalDomain()) {
+
+          int cont = 0;
+
+          ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
+
+          for (int i = 0; i < localElement.getVertices2().size(); i++) {
+            IPoint3d localVertex = localElement.getVertices2().get(i);
+
+            // localElement is not contained in globalElement if at least one
+            // vertex is outside the polygon defined by the globalElement
+            // vertices.
+            if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
+              cont++;
+            }
+
+          }
+
+          if (cont == 0) {
+            localElement.setElementValues(GFemElement.GLOBAL_ELEMENT, globalElement);
+            break;
+
+          }
+        }
+
+        // 2) Setting the BOUNDARY_INFORMATION:
+
+        LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(a));
+
+        for (Edge localEdge : localElementEdges) {
+
+          // Select the local edges outside the global boundary:
+
+          Boolean isLocalBoundaryEdge = false;
+          for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
+            HalfEdge halfEdge = localEdge.getHalfEdgesList().get(j);
+            Loop loop = halfEdge.getLoop();
+            if (loop == null) {
+              isLocalBoundaryEdge = true;
+              break;
+            }
+          }
+
+          if (!isLocalBoundaryEdge) {
+            // Not a boundary edge in the local model
+            boundaryInformation.add(0);
+
+          } else {
+
+            // The current edge is a boundary edge in the local model.
+            // Check if it also belongs to the global boundary
+
+            IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+            IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+            boolean isOuterEdge = false;
+            for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+              IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+              IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+              if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+                isOuterEdge = true;
+                break;
+              }
+            }
+
+            if (isOuterEdge) {
+
+              // If the local edge belongs to the global boundary, the
+              // boundary
+              // conditions will not be imposed:
+              boundaryInformation.add(0);
+
+            } else if (!isOuterEdge) {
+
+              // If the local edge does not belongs to the global boundary,
+              // the
+              // boundary conditions will be imposed:
+              boundaryInformation.add(boundaryInfo);
+
+            }
+
+          }
+        }
+        localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
+
+      }
+    }
+  }
+
   // # END LOCAL SETUPER METHODS #
 
 }// end class

@@ -37,43 +37,133 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /**
- * A class representing a crack enrichment for mode II.
+ * A class representing a crack enrichment for mode II. For more information see
+ * Felicio's PH thesis pg47 and "Finite Element Analysis" B. Szabo and I.
+ * Babuska 1991, pg. 170.
  * 
- * @author Mohammad Malekan, Felicio Barros
- * @since Aug 2015 Last modified June 2018
+ * @author Mohammad Malekan, Felicio Barros. Modified by Gabriela Fonseca
+ *         (10/2020)
+ * @since Aug 2015
  */
 public class CrackEnrichmentMode2 extends EnrichmentType {
 
+  // BEGIN ATTRIBUTES
+
+  /**
+   * The label of this enrichment.
+   */
   private String label;
+
+  /**
+   * The crack tip coordinates.
+   */
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
+
+  /**
+   * Parameter of the enrichment function (see "Finite Element Analysis" B.
+   * Szabo and I. Babuska 1991, pg. 170).
+   */
   private double q;
-  private double theta0; // distance between direction of the crack (in the
-  // way of crack growing) and cartesian coordinate x
-  // --> more information see pag 170 Finite Element
-  // Analysis B. Szabo and I. Babuska 1991
+
+  /**
+   * Angle between the direction of the crack (in the way of crack growing) and
+   * cartesian coordinate x.
+   */
+  private double theta0;
+
+  /**
+   * Parameter of the enrichment function (see "Finite Element Analysis" B.
+   * Szabo and I. Babuska 1991, pg. 170).
+   */
   private double lambda;
 
-  /** {@inheritDoc} */
-  public String getLabel() {
-    return this.label;
+  // END ATTRIBUTES
+
+  // BEGIN METHODS
+
+  /**
+   * Sets the discontinuity related to this enrichment function.
+   */
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d crackTip, double Q, double lambda, double theta) {
+    for (int i = 0; i < crackTip.getCoords().length; i++) {
+      this.initialPoint.add(i, crackTip.getCoords()[i]);
+    }
+    this.setQ(Q);
+    this.setLambda(lambda);
+    this.setTheta0(theta);
   }
 
-  /** {@inheritDoc} */
-  public void setLabel(String label) {
-    this.label = label;
+  /**
+   * Returns the polar coordinates (with origin at the crack tip) of the point.
+   */
+  public ArrayList<Double> geometricProperties(IVector coordinates) {
+
+    double r;
+    double theta;
+
+    double a = coordinates.getElement(0);
+    double b = coordinates.getElement(1);
+
+    double lx, ly;
+
+    double x0 = initialPoint.get(0);
+    double y0 = initialPoint.get(1);
+
+    lx = a - x0;
+    ly = b - y0;
+
+    // if (Math.abs(Math.abs(lx) - Math.abs(ly)) < 1E-10) {
+    // if (ly >= 0) {
+    // lx = Math.abs(lx);
+    // } else {
+    // lx = -Math.abs(lx);
+    // }
+    // //ly = lx;
+    // }
+
+    double temp = Math.pow(lx, 2.0) + Math.pow(ly, 2.0);
+    r = Math.sqrt(temp);
+
+    if (r == 0) {
+      theta = 0;
+    } else {
+      lx = lx / r;
+      ly = ly / r;
+
+      theta = Math.acos(lx);
+
+      if (lx > 0) {
+        if (ly * lx < 0) {
+          theta = 2.0 * Math.PI - theta; // 4th quadrant
+        }
+      } else if (lx < 0) {
+        if (ly * lx > 0) {
+          theta = 2.0 * Math.PI - theta; // 3rd quadrant
+        }
+      } else if (lx == 0) {
+        if (ly < 0) {
+          theta = 3.0 * Math.PI / 2.0;
+        }
+      }
+    }
+
+    // storing r and theta at ArrayList
+    ArrayList<Double> geoProp = new ArrayList<Double>();
+    geoProp.add(r);
+    geoProp.add(theta);
+
+    return geoProp;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
-      k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
-          / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+      k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
-      k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+      k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 
     double cost = Math.cos(this.theta0);
@@ -84,9 +174,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     IVector coordinates = new IVector(2);
@@ -98,20 +188,16 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     thetai = thetai - this.theta0;
     if (thetai > Math.PI) {
-      thetai = thetai - 2 * Math.PI;
+      thetai = thetai - 2.0 * Math.PI;
     } else if (thetai < (-Math.PI)) {
-      thetai = thetai + 2 * Math.PI;
+      thetai = thetai + 2.0 * Math.PI;
     }
 
-    double phiEps = ((Math.pow(r, lambda)) / (2 * g))
-        * (((k - q * (lambda + 1)) * Math.sin(lambda * theta)) - lambda * Math.sin((lambda - 2) * theta));
-    double phiIEps = ((Math.pow(ri, lambda)) / (2 * g))
-        * (((k - q * (lambda + 1)) * Math.sin(lambda * thetai)) - lambda * Math.sin((lambda - 2) * thetai));
+    double phiEps = ((Math.pow(r, lambda)) / (2.0 * g)) * (((k - q * (lambda + 1.0)) * Math.sin(lambda * theta)) - lambda * Math.sin((lambda - 2.0) * theta));
+    double phiIEps = ((Math.pow(ri, lambda)) / (2.0 * g)) * (((k - q * (lambda + 1.0)) * Math.sin(lambda * thetai)) - lambda * Math.sin((lambda - 2.0) * thetai));
 
-    double phiEta = ((-1) * (Math.pow(r, lambda)) / (2 * g))
-        * (((k + q * (lambda + 1)) * Math.cos(lambda * theta)) + lambda * Math.cos((lambda - 2) * theta));
-    double phiIEta = ((-1) * (Math.pow(ri, lambda)) / (2 * g))
-        * (((k + q * (lambda + 1)) * Math.cos(lambda * thetai)) + lambda * Math.cos((lambda - 2) * thetai));
+    double phiEta = ((-1.0) * (Math.pow(r, lambda)) / (2.0 * g)) * (((k + q * (lambda + 1.0)) * Math.cos(lambda * theta)) + lambda * Math.cos((lambda - 2.0) * theta));
+    double phiIEta = ((-1.0) * (Math.pow(ri, lambda)) / (2.0 * g)) * (((k + q * (lambda + 1.0)) * Math.cos(lambda * thetai)) + lambda * Math.cos((lambda - 2.0) * thetai));
 
     ArrayList<Double> multipliersX = new ArrayList<Double>();
     ArrayList<Double> multipliersY = new ArrayList<Double>();
@@ -122,7 +208,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     phi = phiEps * cost - phiEta * sint;
     phiI = phiIEps * cost - phiIEta * sint;
     if (phiI != 0) {
-      phi = (phi / phiI) - 1; // !Normalizing ad make zero on the point
+      phi = (phi / phiI) - 1.0; // !Normalizing ad make zero on the point
     }
     multipliersX.add(phi);
 
@@ -130,7 +216,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     phi = phiEps * sint + phiEta * cost;
     phiI = phiIEps * sint + phiIEta * cost;
     if (phiI != 0) {
-      phi = (phi / phiI) - 1; // !Normalizing ad make zero on the point
+      phi = (phi / phiI) - 1.0; // !Normalizing ad make zero on the point
     }
     multipliersY.add(phi);
 
@@ -142,7 +228,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     // For 3D problems
     ArrayList<Double> multipliersZ = new ArrayList<Double>();
-    double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
+    double phiZeta = Math.pow(r, (1.0 / lambda)) * Math.cos(theta / lambda) / (2.0 * g);
     if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
       multipliersZ.add(phiZeta);
       multipliers.add(multipliersZ);
@@ -152,8 +238,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /** {@inheritDoc} */
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
@@ -164,10 +249,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
-      k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
-          / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+      k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
-      k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+      k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 
     double sint = Math.sin(this.theta0);
@@ -178,9 +262,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
-    } else if (theta < ((-1) * Math.PI)) {
-      theta = theta + 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < ((-1.0) * Math.PI)) {
+      theta = theta + 2.0 * Math.PI;
     }
 
     IVector nodalPointCoordsInGlobalCoords = new IVector(2);
@@ -192,50 +276,41 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     thetaI = thetaI - this.theta0;
     if (thetaI > Math.PI) {
-      thetaI = thetaI - 2 * Math.PI;
+      thetaI = thetaI - 2.0 * Math.PI;
     } else if (thetaI < -Math.PI) {
-      thetaI = thetaI + 2 * Math.PI;
+      thetaI = thetaI + 2.0 * Math.PI;
     }
 
-    double phiIEps = ((Math.pow(ri, lambda)) / (2 * g))
-        * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+    double phiIEps = ((Math.pow(ri, lambda)) / (2.0 * g)) * (((k - q * (lambda + 1.0)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2.0) * thetaI));
 
-    double phiIEta = ((-1) * (Math.pow(ri, lambda)) / (2 * g))
-        * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+    double phiIEta = ((-1.0) * (Math.pow(ri, lambda)) / (2.0 * g)) * (((k + q * (lambda + 1.0)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2.0) * thetaI));
 
-    double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
-    double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
+    double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with
+                                                         // respect to epsilon
+    double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2.0);
 
-    double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2) * theta))
-        + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-            - lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeps = 1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k - q * (lambda + 1.0)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2.0) * theta))
+        + Math.pow(r, lambda) / (2.0 * g) * ((k - q * (lambda + 1.0)) * (lambda * Math.cos(lambda * theta)) - lambda * (lambda - 2.0) * Math.cos((lambda - 2.0) * theta)) * dtheta;
 
-    double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2) * theta))
-        - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-            - lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIetaDeps = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
+        - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
-    dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
-    dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
+    dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect
+                                                   // to eta
+    dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2.0);
 
-    double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2) * theta))
-        + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-            - lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeta = 1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k - q * (lambda + 1.0)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2.0) * theta))
+        + Math.pow(r, lambda) / (2.0 * g) * ((k - q * (lambda + 1.0)) * (lambda * Math.cos(lambda * theta)) - lambda * (lambda - 2.0) * Math.cos((lambda - 2.0) * theta)) * dtheta;
 
-    double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2) * theta))
-        - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-            - lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIetaDeta = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
+        - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
-    double phiI = 0;
-    double dPHIdx = 0;
+    double phiI = 0.0;
+    double dPHIdx = 0.0;
 
     // in X direction
     ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
-    dPHIdx = dPHIepsDeps * Math.pow(cost, 2) + dPHIetaDeta * Math.pow(sint, 2)
-        - (dPHIepsDeta + dPHIetaDeps) * sint * cost;
+    dPHIdx = dPHIepsDeps * Math.pow(cost, 2.0) + dPHIetaDeta * Math.pow(sint, 2.0) - (dPHIepsDeta + dPHIetaDeps) * sint * cost;
     phiI = phiIEps * cost - phiIEta * sint;
     if (phiI != 0) {
       dPHIdx = dPHIdx / phiI; // !Normalizing ad make zero on the point x_i,y_i
@@ -244,8 +319,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     // in Y direction
     ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-    dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIepsDeta * Math.pow(sint, 2)
-        + dPHIetaDeps * Math.pow(cost, 2);
+    dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIepsDeta * Math.pow(sint, 2.0) + dPHIetaDeps * Math.pow(cost, 2.0);
     phiI = phiIEps * sint + phiIEta * cost;
     if (phiI != 0) {
       dPHIdx = dPHIdx / phiI; // !Normalizing ad make zero on the point x_i,y_i
@@ -262,8 +336,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /** {@inheritDoc} */
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
@@ -274,10 +347,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
-      k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
-          / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+      k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
-      k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+      k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 
     double sint = Math.sin(this.theta0);
@@ -288,9 +360,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
-    } else if (theta < ((-1) * Math.PI)) {
-      theta = theta + 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < ((-1.0) * Math.PI)) {
+      theta = theta + 2.0 * Math.PI;
     }
 
     IVector nodalPointCoordsInGlobalCoords = new IVector(2);
@@ -302,50 +374,41 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     thetaI = thetaI - this.theta0;
     if (thetaI > Math.PI) {
-      thetaI = thetaI - 2 * Math.PI;
+      thetaI = thetaI - 2.0 * Math.PI;
     } else if (thetaI < -Math.PI) {
-      thetaI = thetaI + 2 * Math.PI;
+      thetaI = thetaI + 2.0 * Math.PI;
     }
 
-    double phiIEps = ((Math.pow(ri, lambda)) / (2 * g))
-        * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+    double phiIEps = ((Math.pow(ri, lambda)) / (2.0 * g)) * (((k - q * (lambda + 1.0)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2.0) * thetaI));
 
-    double phiIEta = (-1 * (Math.pow(ri, lambda)) / (2 * g))
-        * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+    double phiIEta = (-1 * (Math.pow(ri, lambda)) / (2.0 * g)) * (((k + q * (lambda + 1.0)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2.0) * thetaI));
 
-    double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
-    double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
+    double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with
+                                                         // respect to epsilon
+    double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2.0);
 
-    double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2) * theta))
-        + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-            - lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeps = 1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k - q * (lambda + 1.0)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2.0) * theta))
+        + Math.pow(r, lambda) / (2.0 * g) * ((k - q * (lambda + 1.0)) * (lambda * Math.cos(lambda * theta)) - lambda * (lambda - 2.0) * Math.cos((lambda - 2.0) * theta)) * dtheta;
 
-    double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2) * theta))
-        - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-            - lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIetaDeps = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
+        - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
-    dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
-    dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
+    dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect
+                                                   // to eta
+    dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2.0);
 
-    double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2) * theta))
-        + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta))
-            - lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
+    double dPHIepsDeta = 1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k - q * (lambda + 1.0)) * Math.sin(lambda * theta) - lambda * Math.sin((lambda - 2.0) * theta))
+        + Math.pow(r, lambda) / (2.0 * g) * ((k - q * (lambda + 1.0)) * (lambda * Math.cos(lambda * theta)) - lambda * (lambda - 2.0) * Math.cos((lambda - 2.0) * theta)) * dtheta;
 
-    double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr
-        * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2) * theta))
-        - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta))
-            - lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+    double dPHIetaDeta = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
+        - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
-    double phiI = 0;
-    double dPHIdy = 0;
+    double phiI = 0.0;
+    double dPHIdy = 0.0;
 
     // in X direction
     ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
-    dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIetaDeps * Math.pow(sint, 2)
-        + dPHIepsDeta * Math.pow(cost, 2);
+    dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIetaDeps * Math.pow(sint, 2.0) + dPHIepsDeta * Math.pow(cost, 2.0);
     phiI = phiIEps * cost - phiIEta * sint;
     if (phiI != 0) {
       dPHIdy = dPHIdy / phiI; // !Normalizing ad make zero on the point x_i,y_i
@@ -354,8 +417,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     // in Y direction
     ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-    dPHIdy = dPHIepsDeps * Math.pow(sint, 2) + dPHIetaDeta * Math.pow(cost, 2)
-        + (dPHIepsDeta + dPHIetaDeps) * sint * cost;
+    dPHIdy = dPHIepsDeps * Math.pow(sint, 2.0) + dPHIetaDeta * Math.pow(cost, 2.0) + (dPHIepsDeta + dPHIetaDeps) * sint * cost;
     phiI = phiIEps * sint + phiIEta * cost;
     if (phiI != 0) {
       dPHIdy = dPHIdy / phiI; // !Normalizing ad make zero on the point x_i,y_i
@@ -371,10 +433,8 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     return yDerivedMult;
   }
 
-  // enriquecimento de trinca para o metodo h-p cloud
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
     return null;
   }
 
@@ -446,71 +506,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     return zDerivedMult;
   }
 
-  /**
-   * geometricProperties.
-   * 
-   * @param coordinates coordinates.
-   * @return list.
-   */
-  public ArrayList<Double> geometricProperties(IVector coordinates) {
-
-    double r;
-    double theta;
-
-    double a = coordinates.getElement(0);
-    double b = coordinates.getElement(1);
-
-    double lx, ly;
-
-    double x0 = initialPoint.get(0);
-    double y0 = initialPoint.get(1);
-
-    lx = a - x0;
-    ly = b - y0;
-
-    // if (Math.abs(Math.abs(lx) - Math.abs(ly)) < 1E-10) {
-    // if (ly >= 0) {
-    // lx = Math.abs(lx);
-    // } else {
-    // lx = -Math.abs(lx);
-    // }
-    // //ly = lx;
-    // }
-
-    double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
-    r = Math.sqrt(temp);
-
-    if (r == 0) {
-      theta = 0;
-    } else {
-      lx = lx / r;
-      ly = ly / r;
-
-      theta = Math.acos(lx);
-
-      if (lx > 0) {
-        if (ly * lx < 0) {
-          theta = 2 * Math.PI - theta; // quarto quadrante
-        }
-      } else if (lx < 0) {
-        if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // terceiro quadrante
-        }
-      } else if (lx == 0) {
-        if (ly < 0) {
-          theta = 3 * Math.PI / 2; // terceiro quadrante
-        }
-      }
-    }
-
-    // storing r and theta at ArrayList
-    ArrayList<Double> geoProp = new ArrayList<Double>();
-    geoProp.add(r);
-    geoProp.add(theta);
-
-    return geoProp;
-  }
-
+  // BEGIN GETTERS AND SETTERS
   /**
    * getQ.
    * 
@@ -544,21 +540,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
-   * @return initialPoint
-   */
-  public ArrayList<Double> getInitialPoint() {
-    return initialPoint;
-  }
-
-  /**
-   * @param initialPoint points.
-   */
-  public void setInitialPoint(ArrayList<Double> initialPoint) {
-    this.initialPoint = initialPoint;
-  }
-
-  /**
-   * getLambda.
+   * F /** getLambda.
    * 
    * @return lambda.
    */
@@ -575,33 +557,40 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     this.lambda = lambda;
   }
 
-  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q,
-      double lambda, double theta) {
-    for (int i = 0; i < initialPoint.getCoords().length; i++) {
-      this.initialPoint.add(i, initialPoint.getCoords()[i]);
-    }
-    this.setQ(Q);
-    this.setLambda(lambda);
-    this.setTheta0(theta);
+  public String getLabel() {
+    return label;
   }
 
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  public ArrayList<Double> getInitialPoint() {
+    return initialPoint;
+  }
+
+  public void setInitialPoint(ArrayList<Double> crackTip) {
+    this.initialPoint = crackTip;
+  }
+
+  // END GETTERS AND SETTERS
+
+  // BEGIN METHODS FROM SUPER CLASS
+
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -631,8 +620,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     return null;
   }
 
@@ -645,28 +633,24 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
 
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -715,30 +699,27 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
+
 }

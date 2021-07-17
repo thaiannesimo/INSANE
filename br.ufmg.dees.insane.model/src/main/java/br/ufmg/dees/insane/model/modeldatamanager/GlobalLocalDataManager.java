@@ -47,6 +47,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /** A list of local models of a Global-Local analysis. */
   private ArrayList<Model> localModelsList;
+  
+  private ArrayList<Element> localDomain;
 
   // # END ATTRIBUTES #
 
@@ -949,5 +951,13 @@ public class GlobalLocalDataManager extends ModelDataManager {
     this.localModelsList = localModelsList;
   }
   // # END GETTERS AND SETTERS #
+
+  public ArrayList<Element> getLocalDomain() {
+    return localDomain;
+  }
+
+  public void setLocalDomain(ArrayList<Element> localDomain) {
+    this.localDomain = localDomain;
+  }
 
 } // end class

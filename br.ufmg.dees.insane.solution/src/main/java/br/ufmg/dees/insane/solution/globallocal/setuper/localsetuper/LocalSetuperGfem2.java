@@ -10,18 +10,16 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 public class LocalSetuperGfem2 extends LocalSetuperGfem {
-  
+
   /**
    * {@inheritDoc}
    */
   @Override
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
-    this.setGlobalElement();
-    this.setBoundaryInformation();
+    this.setGlobalElementAndBoundaryInfo();
     this.setLocalElementsStage2();
   }
-
 
   /**
    * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
@@ -34,18 +32,14 @@ public class LocalSetuperGfem2 extends LocalSetuperGfem {
     for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
       for (Element localElement : localModel.getElementsList()) {
         for (Degeneration globalLocaldegeneration : localElement.getDegenerations()) {
-          IVector nCgC = localElement
-              .getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
+          IVector nCgC = localElement.getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
           IPoint3d point = new IPoint3d(nCgC.toDoubleArray());
-          ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager()
-              .getGlobalElementsOfPoint3D(point);
+          ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getGlobalElementsOfPoint3D(point);
           if (globalElements.size() != 0) {
             Element globalElement = globalElements.get(0);
-            ((GlobalLocalDegeneration) globalLocaldegeneration)
-                .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
+            ((GlobalLocalDegeneration) globalLocaldegeneration).setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
           }
-          ((GlobalLocalDegeneration) globalLocaldegeneration)
-              .setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
+          ((GlobalLocalDegeneration) globalLocaldegeneration).setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
         }
       }
     }

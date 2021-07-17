@@ -167,31 +167,17 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean irregularMesh;
 
-  protected boolean imposeAsymptoticSolution;
-
-  protected boolean transferRecovSolution;
-  
-  public boolean transferDiscontinuousStresses;
-  
-  public boolean transferAverageStresses;
-
   protected boolean geometricalEnrichment;
 
   protected double enrichmentRadius;
 
   protected boolean onlyODenrichments;
 
-  protected boolean lins2019;
-
   protected boolean gfemAnalysis;
 
   protected int mode;
 
-  protected boolean removeCrackFunctionsEnrGlProblem;
-  
   protected boolean writeOutputFile;
-  
-  protected boolean linsMinimal;
 
   // END GMF - Crack Propagation
 
@@ -281,8 +267,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-       globalAssembler = new GFemAssembler();
-//      globalAssembler = new GFemAssemblerSparse();
+      // globalAssembler = new GFemAssembler();
+      globalAssembler = new GFemAssemblerSparse();
 
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
@@ -295,8 +281,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
-//      localAssembler = new GFemAssemblerSparse();
-       localAssembler = new GFemAssembler();
+      localAssembler = new GFemAssemblerSparse();
+      // localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -323,7 +309,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     }
 
     // GlobalLocalLinearSimulationManager
-    // "ESTE SIMULATION MANAGER Ã‰ REDUNDANTE. POR ENQUANTO VAMOS MANTÃŠ-LO" -
+    // "ESTE SIMULATION MANAGER Ãƒâ€° REDUNDANTE. POR ENQUANTO VAMOS
+    // MANTÃƒÅ -LO" -
     // HM
     if (glsmType.equals(GlobalLocalLinearSimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearSimulationManager();
@@ -824,22 +811,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.subdivisionIntegration = subdivisionIntegration;
   }
 
-  public boolean isImposeAsymptoticSolution() {
-    return imposeAsymptoticSolution;
-  }
-
-  public void setImposeAsymptoticSolution(boolean imposeAsymptoticSolution) {
-    this.imposeAsymptoticSolution = imposeAsymptoticSolution;
-  }
-
-  public boolean isTransferRecovSolution() {
-    return transferRecovSolution;
-  }
-
-  public void setTransferRecovSolution(boolean transferRecovSolution) {
-    this.transferRecovSolution = transferRecovSolution;
-  }
-
   public boolean isGeometricalEnrichment() {
     return geometricalEnrichment;
   }
@@ -864,14 +835,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.onlyODenrichments = onlyODenrichments;
   }
 
-  public boolean isLins2019() {
-    return lins2019;
-  }
-
-  public void setLins2019(boolean lins2019) {
-    this.lins2019 = lins2019;
-  }
-
   public boolean isGfemAnalysis() {
     return gfemAnalysis;
   }
@@ -888,14 +851,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.mode = mode;
   }
 
-  public boolean isRemoveCrackFunctionsEnrGlProblem() {
-    return removeCrackFunctionsEnrGlProblem;
-  }
-
-  public void setRemoveCrackFunctionsEnrGlProblem(boolean removeCrackFunctionsEnrGlProblem) {
-    this.removeCrackFunctionsEnrGlProblem = removeCrackFunctionsEnrGlProblem;
-  }
-
   public boolean isWriteOutputFile() {
     return writeOutputFile;
   }
@@ -904,30 +859,4 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.writeOutputFile = writeOutputFile;
   }
 
-  public boolean isTransferDiscontinuousStresses() {
-    return transferDiscontinuousStresses;
-  }
-
-  public void setTransferDiscontinuousStresses(boolean transferDiscontinuousStresses) {
-    this.transferDiscontinuousStresses = transferDiscontinuousStresses;
-  }
-
-  public boolean isTransferAverageStresses() {
-    return transferAverageStresses;
-  }
-
-  public void setTransferAverageStresses(boolean transferAverageStresses) {
-    this.transferAverageStresses = transferAverageStresses;
-  }
-
-  public boolean getLinsMinimal() {
-    return linsMinimal;
-  }
-
-  public void setLinsMinimal(boolean linsMinimal) {
-    this.linsMinimal = linsMinimal;
-  }
-
-
 } // end class
-

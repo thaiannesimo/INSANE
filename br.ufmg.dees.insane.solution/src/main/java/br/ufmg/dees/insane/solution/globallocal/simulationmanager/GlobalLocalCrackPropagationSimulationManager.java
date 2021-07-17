@@ -63,9 +63,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** The SIFs obtained after each Global-Local cycle. */
   ArrayList<Double> allkI = new ArrayList<Double>();
   ArrayList<Double> allkII = new ArrayList<Double>();
-  
-  /** The strain energy obtained after each global enriched solution. */
-  ArrayList<Double> allStrainEnergy = new ArrayList<Double>();
 
   // END ATTRIBUTES
 
@@ -100,8 +97,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // LOOP OVER CRACK PROPAGATION STEPS
 
       for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
-    	  this.allkI.clear();
-    	  this.allkII.clear();
+        this.allkI.clear();
+        this.allkII.clear();
         long parcialStartTime = System.currentTimeMillis();
 
         this.stepNumber = stepNumber;
@@ -116,7 +113,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
-          sendMessage();
+          if (this.isWriteOutputFile()) {
+            sendMessage();
+
+          }
 
         }
 
@@ -171,7 +171,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    sendMessage();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+
+    }
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -181,7 +184,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-    sendMessage();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+
+    }
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -208,7 +214,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-      sendMessage();
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+
+      }
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -218,48 +227,43 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
-      sendMessage();
+      if (this.isWriteOutputFile()) {
+        sendMessage();
 
-      //Convergence by strain energy
-      double strainEnergyCurrentCycle;
-      double strainEnergyPreviousCycle;
-      
-      strainEnergyCurrentCycle = this.allStrainEnergy.get(allStrainEnergy.size() -1);
-      strainEnergyPreviousCycle = this.allStrainEnergy.get(allStrainEnergy.size() -2);
-      tolerance = (strainEnergyCurrentCycle - strainEnergyPreviousCycle) / strainEnergyCurrentCycle;
-     
+      }
+
       // Updates the last values of kI (for convergence analysis):
-//      double kICurrentCycle;
-//      double kIPreviousCycle;
-//      double kIICurrentCycle;
-//      double kIIPreviousCycle;
-//      double tolerancekI;
-//      double tolerancekII;
-//
-//      // Mix mode analysis
-//      if (this.convergencekII == true) {
-//        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-//        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-//        tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
-//
-//        kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
-//        kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
-//        tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
-//
-//        if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
-//          tolerance = tolerancekI;
-//        } else {
-//          tolerance = tolerancekII;
-//        }
-//      }
-//
-//      else {
-//        // Mode I analysis
-//        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-//        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-//        tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
-//
-//      }
+      double kICurrentCycle;
+      double kIPreviousCycle;
+      double kIICurrentCycle;
+      double kIIPreviousCycle;
+      double tolerancekI;
+      double tolerancekII;
+
+      // Mix mode analysis
+      if (this.convergencekII == true) {
+        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+        tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+
+        kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
+        kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
+        tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
+
+        if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
+          tolerance = tolerancekI;
+        } else {
+          tolerance = tolerancekII;
+        }
+      }
+
+      else {
+        // Mode I analysis
+        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+        tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+
+      }
 
       // Prints the current values of kI and kII
       System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkI.get(this.allkI.size() - 1));
@@ -297,8 +301,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.execute();
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-      IVector displacements = globalAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+      // IVector displacements = globalAssembler.getXu();
+      // System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -333,7 +337,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+      // System.out.println("\nDisplacements: \n" + displacements);
 
       IVector forc = localAssembler.getFp();
       double strainEnergy = (displacements.dot(forc)) / 2;
@@ -370,9 +374,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       double strainEnergy = ((SteadyState) globalSolution).getStrainEnergy();
-      this.allStrainEnergy.add(strainEnergy);
-      IVector displacements = globalAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+      // IVector displacements = globalAssembler.getXu();
+      // System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -439,7 +442,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Creates a new crack:
       NewLefmCrackGrowthByGfem newCrack = new NewLefmCrackGrowthByGfem(listOfFirstPoints.get(i), listOfLastPoints.get(i), label, (GFemModel) globalLocalDataManager.getLocalModelsList().get(0),
-          listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement());
+          listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration(),
+          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isGfemAnalysis());
 
       if (this.getSingleOrDoubleCrackTip() == 2) {
         newCrack.setDoubleCrackTipAnalysis(true);
