@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.map.IHashMap;
@@ -134,19 +135,51 @@ public class VtkWriter {
 		this.integrationDomainsIndices = new HashMap<String, Integer>();
 		int integrationDomainCounter = 0;
 		for (IntegrationDomain integrationDomain : integrationDomains) {
-			vtkPolygon polygon = new vtkPolygon();
-			polygon.GetPointIds().SetNumberOfIds(integrationDomain.getIntegrationCells().size());
-			int vertexIdCounter = 0;
-			for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
-				//Get the second vertex of each integration cell
-				IntegrationCellVertex vertex = intCell.getIncidence().get(
-						intCell.getIncidence().size() - 1);
-				polygon.GetPointIds().SetId(vertexIdCounter, this.verticesIndices.get(vertex.getLabel()));
-				vertexIdCounter++;
+			if (integrationDomain instanceof NodeBasedSmoothingDomain) {
+				/*
+				 * If the integration domain is a node-based smoothing domain 
+				 * it's necessary to divide it into triangles in order to 
+				 * represent correctly the internal variables in Paraview
+				 */
+
+				//Adding the node to the list of vertices
+				Node node = ((NodeBasedSmoothingDomain) integrationDomain).getNode();
+				int position = this.verticesIndices.size();
+				String nodeLabel = "node-" + node.getLabel();
+				this.verticesIndices.put(nodeLabel, position);
+				this.verticesList.InsertNextPoint(node.getPoint().getX(), 
+						node.getPoint().getY(), node.getPoint().getZ());
+
+				int intCellCounter = 1;
+				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+					vtkPolygon polygon = new vtkPolygon();
+					polygon.GetPointIds().SetNumberOfIds(3);
+					polygon.GetPointIds().SetId(0, this.verticesIndices.get(intCell.getIncidence().get(0).getLabel()));
+					polygon.GetPointIds().SetId(1, this.verticesIndices.get(intCell.getIncidence().get(1).getLabel()));
+					polygon.GetPointIds().SetId(2, this.verticesIndices.get(nodeLabel));
+
+					String label = integrationDomain.getLabel() + "-" + intCellCounter;
+
+					this.integrationDomainsList.InsertNextCell(polygon);
+					this.integrationDomainsIndices.put(label, integrationDomainCounter);
+					integrationDomainCounter++;
+					intCellCounter++;
+				}
+			} else {
+				vtkPolygon polygon = new vtkPolygon();
+				polygon.GetPointIds().SetNumberOfIds(integrationDomain.getIntegrationCells().size());
+				int vertexIdCounter = 0;
+				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+					//Get the second vertex of each integration cell
+					IntegrationCellVertex vertex = intCell.getIncidence().get(
+							intCell.getIncidence().size() - 1);
+					polygon.GetPointIds().SetId(vertexIdCounter, this.verticesIndices.get(vertex.getLabel()));
+					vertexIdCounter++;
+				}
+				this.integrationDomainsList.InsertNextCell(polygon);
+				this.integrationDomainsIndices.put(integrationDomain.getLabel(), integrationDomainCounter);
+				integrationDomainCounter++;
 			}
-			this.integrationDomainsList.InsertNextCell(polygon);
-			this.integrationDomainsIndices.put(integrationDomain.getLabel(), integrationDomainCounter);
-			integrationDomainCounter++;
 		}
 
 	}
@@ -366,9 +399,10 @@ public class VtkWriter {
 		String[] dualInternalVariables = analysisModel.getDualInternalVariablesLabels();
 		HashMap<String, vtkDoubleArray> smoothingDomainsVariables = new HashMap<String, vtkDoubleArray>();
 		HashMap<String, vtkDoubleArray> femVariables = new HashMap<String, vtkDoubleArray>();
+
 		for (String variable : internalVariables) {
 			vtkDoubleArray spimVariablesArray = new vtkDoubleArray();
-			spimVariablesArray.SetNumberOfTuples(integrationDomains.size());
+			spimVariablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			spimVariablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, spimVariablesArray);
 
@@ -379,7 +413,7 @@ public class VtkWriter {
 		}
 		for (String variable : dualInternalVariables) {
 			vtkDoubleArray spimVariablesArray = new vtkDoubleArray();
-			spimVariablesArray.SetNumberOfTuples(integrationDomains.size());
+			spimVariablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			spimVariablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, spimVariablesArray);
 
@@ -391,7 +425,7 @@ public class VtkWriter {
 
 		//Adding the labels of the constitutive variables
 		//TODO see how to generalise
-//		Degeneration aux = ((SmoothingDomain) integrationDomains.get(0)).getDg();
+		//		Degeneration aux = ((SmoothingDomain) integrationDomains.get(0)).getDg();
 		Degeneration aux = elements.get(0).getDegenerations().get(0);
 		if (aux.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
@@ -399,10 +433,10 @@ public class VtkWriter {
 			String[] cvLabels = aux.getRepresentation().getCm().getConstitutiveVariablesLabels();
 			for (int i = 0; i < cvLabels.length; i++) {
 				vtkDoubleArray variablesArray = new vtkDoubleArray();
-				variablesArray.SetNumberOfTuples(integrationDomains.size());
+				variablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 				variablesArray.SetName(cvLabels[i]);
 				smoothingDomainsVariables.put(cvLabels[i], variablesArray);
-				
+
 				vtkDoubleArray femVariablesArray = new vtkDoubleArray();
 				femVariablesArray.SetNumberOfTuples(elements.size());
 				femVariablesArray.SetName(cvLabels[i]);
@@ -413,53 +447,113 @@ public class VtkWriter {
 
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
-				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
 
-				//Appending the internal variables
-				IVector intVar;
-				//				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
-				//						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
-				//					intVar = ((SmoothingDomain) integrationDomain).getGreenLagrangeStrainTensor();
-				//				} else {
-				intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
-				//				}
-				int internalVariablesCounter = 0;
-				for (double value : intVar.getVector()) {
-					smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
-					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-							value);
-					internalVariablesCounter++;
-				}
+				if (integrationDomain instanceof NodeBasedSmoothingDomain) {
+					Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
 
-				//Appending the dual internal variables
-				try {
-					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-					int dualInternalVariablesCounter = 0;
-					for (double value : dualIntVar.getVector()) {
-						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+					//Appending the internal variables
+					IVector intVar;
+					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
+					int internalVariablesCounter = 0;
+					for (double value : intVar.getVector()) {
+
+						int intCellCounter = 1;
+						for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+
+							String label = integrationDomain.getLabel() + "-" + intCellCounter;
+							smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+							.SetValue(this.integrationDomainsIndices.get(label), value);
+							intCellCounter++;
+						}
+						internalVariablesCounter++;
+					}
+					
+					//Appending the dual internal variables
+					try {
+						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+						int dualInternalVariablesCounter = 0;
+						for (double value : dualIntVar.getVector()) {
+							
+							int intCellCounter = 1;
+							for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+
+								String label = integrationDomain.getLabel() + "-" + intCellCounter;
+								smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+								.SetValue(this.integrationDomainsIndices.get(label), 
+										value);
+								intCellCounter++;
+							}
+							dualInternalVariablesCounter++;
+						}
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					
+					//Adding the value of the constitutive variables
+					//TODO see how to generalise
+					if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+						//The constitutive variables labels
+						String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+						for (int i = 0; i < cvLabels.length; i++) {
+							double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+							
+							int intCellCounter = 1;
+							for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+
+								String label = integrationDomain.getLabel() + "-" + intCellCounter;
+								smoothingDomainsVariables.get(cvLabels[i]).SetValue(
+										this.integrationDomainsIndices.get(label), value);
+								intCellCounter++;
+							}
+						}
+					}
+					
+				} else {
+
+					Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
+
+					//Appending the internal variables
+					IVector intVar;
+					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
+					int internalVariablesCounter = 0;
+					for (double value : intVar.getVector()) {
+						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
 						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
 								value);
-						dualInternalVariablesCounter++;
+						internalVariablesCounter++;
 					}
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
 
-				//Adding the value of the constitutive variables
-				//TODO see how to generalise
-				if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+					//Appending the dual internal variables
+					try {
+						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+						int dualInternalVariablesCounter = 0;
+						for (double value : dualIntVar.getVector()) {
+							smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+							.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+									value);
+							dualInternalVariablesCounter++;
+						}
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
 
-					//The constitutive variables labels
-					String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
-					for (int i = 0; i < cvLabels.length; i++) {
-						double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-						smoothingDomainsVariables.get(cvLabels[i]).SetValue(
-								this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-								value);
+					//Adding the value of the constitutive variables
+					//TODO see how to generalise
+					if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+						//The constitutive variables labels
+						String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+						for (int i = 0; i < cvLabels.length; i++) {
+							double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+							smoothingDomainsVariables.get(cvLabels[i]).SetValue(
+									this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+									value);
+						}
 					}
 				}
-
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
 			}
@@ -498,7 +592,7 @@ public class VtkWriter {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			
+
 			//Adding the value of the constitutive variables
 			//TODO see how to generalise
 			if (element.getDegenerations().get(0).getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
