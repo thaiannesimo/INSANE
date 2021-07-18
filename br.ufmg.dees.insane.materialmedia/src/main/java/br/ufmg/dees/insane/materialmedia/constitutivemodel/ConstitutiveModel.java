@@ -129,6 +129,9 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazarsDoubleEqvStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazarsDoubleEqvStrain2;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
@@ -640,6 +643,24 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_DeVree");
       SlfiCmNonLocalModifiedDeVree filter = new SlfiCmNonLocalModifiedDeVree();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_NonLocal_Modified_Mazars")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_Mazars");
+        SlfiCmNonLocalModifiedMazars filter = new SlfiCmNonLocalModifiedMazars();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_NonLocal_Modified_MazarsDbEqvStrain")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_MazarsDbEqvStrain");
+        SlfiCmNonLocalModifiedMazarsDoubleEqvStrain filter = new SlfiCmNonLocalModifiedMazarsDoubleEqvStrain();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFICM_NonLocal_Modified_MazarsDbEqvStrain2")) {
+        cm = new UcmSingleLoadingFunction();
+        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_MazarsDbEqvStrain2");
+        SlfiCmNonLocalModifiedMazarsDoubleEqvStrain2 filter = new SlfiCmNonLocalModifiedMazarsDoubleEqvStrain2();
+        ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree")) {
       cm = new UcmSingleLoadingFunction();

@@ -41,9 +41,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a isotropic de Vree constitutive model.
- * @author Samuel Silva Penna
- * @since 12/05/2010
+ * This class represents a non local isotropic modified de Vree constitutive model.
+ * @author Guilherme Ribeiro Caetano, Samuel Silva Penna
+ * @since 03/06/2021
  */
 public class SlfiCmNonLocalModifiedDeVree extends SlfiCmModifiedDeVree implements Serializable, NonLocalApproach {
 
