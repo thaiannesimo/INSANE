@@ -1060,7 +1060,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 //          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
           IMatrix P = this.getPolynomioP(x, y);
-          b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix()));
+          b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix().transpose3()));
         }
         IMatrix a = A.inverseJama().mul2(b);
         IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
