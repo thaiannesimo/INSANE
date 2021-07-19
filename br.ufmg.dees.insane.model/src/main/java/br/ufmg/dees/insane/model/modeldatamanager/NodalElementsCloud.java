@@ -164,8 +164,8 @@ public class NodalElementsCloud extends ModelDataManager {
             } else {
               nextNode = currentElementIncidence.get(0).getNode();
             }
-            this.updatingNodeCloude(currentNode, nextNode);
-            this.updatingNodeCloude(nextNode, currentNode);
+            this.updatingNodeCloud(currentNode, nextNode);
+            this.updatingNodeCloud(nextNode, currentNode);
           }
      }
      /*ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();  
@@ -185,7 +185,7 @@ public class NodalElementsCloud extends ModelDataManager {
    * @param referenceNode
    * @param nodeIntoNodeCloude
    */
-  public void updatingNodeCloude(Node referenceNode, Node nodeIntoNodeCloude){
+  public void updatingNodeCloud(Node referenceNode, Node nodeIntoNodeCloude){
     if(referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES) == null) {
       referenceNode.setNodeValues(Node.CONNECTED_NODES, new ArrayList<Node>());
       referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloude);

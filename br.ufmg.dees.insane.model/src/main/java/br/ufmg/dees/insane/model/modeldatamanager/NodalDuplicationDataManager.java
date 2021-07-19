@@ -93,7 +93,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   
 
 //@Override
-  public void computeOK() throws Exception {
+  public void computeok() throws Exception {
 	if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
 	    this.removingFreeElements();
 	    this.removingOverLimitElements();
@@ -258,6 +258,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       Tensor eigenValues = (Tensor) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.STRAIN_EIGENVALUES);
       double eps1 = eigenValues.getElement(0, 0);
       double eps2 = eigenValues.getElement(1, 1);
+      //double angle = 0.0;
       IMatrix eigenVectors = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.STRAIN_EIGENVECTORS);
       //We always selected the perpendicular eigenvector to the crack direction
       //(if a crack is observed, the crack propagation will be the crack perpendicular direction
@@ -276,6 +277,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
           sin = eigenVectors.getElement(0, 1);
         }
       }
+      //this condition is necessary to set the crack propagation direction in the first and fourth square
+      if((sin > 0.0 && cos < 0.0) || (sin < 0.0 && cos < 0.0)) {
+        sin = -sin;
+        cos = -cos;
+      }
       IMatrix rotationMatrix = new IMatrix(4, 4);
       rotationMatrix.setElement(0, 0, cos);
       rotationMatrix.setElement(0, 1, sin);
@@ -283,8 +289,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       rotationMatrix.setElement(1, 1, cos);
       rotationMatrix.setElement(2, 2, 1.0);
       rotationMatrix.setElement(3, 3, 1.0);
-      double angle = Math.acos(cos);
-      angle = Math.toDegrees(angle);
+      System.out.println("Sin: " + sin);
+      System.out.println("Cos: " + cos);
       return rotationMatrix;
     }
    
@@ -722,14 +728,72 @@ public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
          //updating the element list of the reference and the new node
          if(newElementNode.getNode() != null) { //only get into here if there is a new node
            this.newNodeElementList(referenceElementCloud, referenceElementCloudUpdated, newElementNode.getNode());
+           this.connectedNodes(newElementNode.getNode());
          }             
-         referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementCloudUpdated);             
+         referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementCloudUpdated);  
+         this.connectedNodes(referenceNode);          
       }
   }
 }
 this.newNodeList();
 }
 
+
+/**
+ * This method is responsible to fill the CONNECTED_NODES
+ * which are the nodes connected with the reference node by an edge
+ */
+public void connectedNodes(Node node) {
+    // Loop in the element list
+        node.setNodeValues(Node.CONNECTED_NODES, new ArrayList<Node>());
+        ListIterator<Element> elementsList = node.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).listIterator();
+        while (elementsList.hasNext()) {
+        Element currentElement = elementsList.next();
+        ArrayList<ElementNode> incidence = currentElement.getIncidence();
+        ListIterator<ElementNode> incidenceIterator = incidence.listIterator();
+        int i = 0;
+     // Loop in the incidence of the current element
+        while(incidenceIterator.hasNext()) {
+          //nodes connected by an edge: current node and  next node
+          Node currentNode = incidenceIterator.next().getNode();
+          Node nextNode = new Node();
+          Node previousNode = new Node();
+          if(node == currentNode) {
+            if(i == 0) {
+              nextNode = incidence.get(i+1).getNode();
+              previousNode = incidence.get(incidence.size() - 1).getNode();
+            }
+            else if (0 < i && i < incidence.size() - 1) {
+              nextNode = incidence.get(i+1).getNode();
+              previousNode = incidence.get(i-1).getNode();
+            } else if (i == incidence.size() - 1){
+              nextNode = incidence.get(0).getNode();
+              previousNode = incidence.get(i-1).getNode();
+            }
+            this.updatingNodeCloud(node, nextNode);
+            this.updatingNodeCloud(node, previousNode);
+          }
+          i = i + 1;
+        }
+   }
+     ArrayList<Node> nodeCloud = node.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+     ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+     String test = ": nodes associated --> ";
+     while(nodeCloudIterator.hasNext()) {
+       test = test + nodeCloudIterator.next().getLabel() + " ;";
+     }       
+     System.out.println("Node " + node.getLabel() + test);
+   }
+
+/** This method is responsible to add a node in the CONNECTED_NODES map
+ * @param referenceNode
+ * @param nodeIntoNodeCloude
+ */
+public void updatingNodeCloud(Node node, Node nodeIntoNodeCloude){
+  if(node.getArrayConnectedNodesList(Node.CONNECTED_NODES).contains(nodeIntoNodeCloude) == false) {
+    node.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloude);
+  }
+}
 
 public Node getNodeMaxPf(ArrayList<Node> nodeCloud) {
 	  ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
@@ -759,7 +823,7 @@ public IMatrix rotationMatrix(Node referenceNode) {
   matrixRotZ.setElement(0, 1, sen);
   matrixRotZ.setElement(1, 0, -sen);
   matrixRotZ.setElement(1, 1, cos);
-  matrixRotZ.setElement(2, 2, 0);
+  matrixRotZ.setElement(2, 2, 1.0);
   return matrixRotZ;
 }
 
