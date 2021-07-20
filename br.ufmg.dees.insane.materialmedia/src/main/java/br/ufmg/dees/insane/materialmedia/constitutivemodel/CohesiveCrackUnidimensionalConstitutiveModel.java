@@ -17,10 +17,25 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
   private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
   private static final String SECANT_MODULUS = "SECANT_MODULUS";
 
+ 
+  @Override
+  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+    IVector aux = (IVector) cv.get(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS);
+
+    IMatrix tangModulus = new IMatrix(aux.getSize(), aux.getSize());
+    for (int i = 0; i < aux.getSize(); i++) {
+      tangModulus.setElement(i, i, aux.getElement(i));
+    }
+    IMatrix ct = am.getDualInternalVariablesOperator(tangModulus);
+
+    return ct;
+  }
+  
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    IVector aux = (IVector) cv.get(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS);
+    IVector aux = (IVector) cv.get(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS);
 
     IMatrix tangModulus = new IMatrix(aux.getSize(), aux.getSize());
     for (int i = 0; i < aux.getSize(); i++) {
@@ -53,6 +68,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
 
     IVector s = new IVector(2);
+    //IVector s = new IVector(1);
     s.setElement(0, stress);
 
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
@@ -110,8 +126,12 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     // IVector(am.getNumberOfInternalVariables()));
     // cv.put(Degeneration.DIVAR, new
     // IVector(am.getNumberOfDualInternalVariables()));
+
+    IVector aux = new IVector(am.getNumberOfDualInternalVariables());
+    aux.setElement(0, 33800);
+
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, new IVector(am.getNumberOfDualInternalVariables()));
-    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, new IVector(am.getNumberOfDualInternalVariables()));
+    cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, aux);
 
   }
 

@@ -42,16 +42,20 @@ import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 public class FemModelDiscreteCrackCohesive extends FemModel {
 
@@ -207,12 +211,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.getNodesList().add(newNodelsList.get(i));
     }
-    
-    
-    
-    
-    
-    
+
   }
 
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
@@ -440,10 +439,38 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     cohesiveElm.init();
 
     this.getElementsList().add(cohesiveElm);
+
+    // IVector stress =
+    // dgn.mountDualInternalVariableVector(cohesiveElm.getDegenerationInternalVariables(dgn));
+    IVector stress = cohesiveElm.getDegenerationDualInternalVariables(cohesiveElm.getDegenerations().get(0));
+
+    // adicionando a força coesiva do nó já existente ao modelo
+    FemLoading load_1 = new FemLoading();
+    load_1.setLabel("CohesiveLoad" + labelCohesiveElm);
+    DoublePointValues dpv = new DoublePointValues();
+    dpv.addPointValue(stress.getElement(1));
+    dpv.addPointValue(0.0);
+    load_1.setNodalValues(elmNode.getNode(), dpv);
+    this.add(load_1);
+    ScalarFunction aux = this.getScalarFunctionsList().get(0);
+    LoadCase loadCase_1 = new LoadCase();
+    loadCase_1.setLabel("CohesiveLoad" + labelCohesiveElm);
+    loadCase_1.setIsIncremental(false);
+    loadCase_1.setScalarFunction(aux);
+
+    this.getLoadCombinationsList().get(0).add(loadCase_1);
+
+    // adicionando a força coesiva do novo nó ao modelo
+    FemLoading load_2 = new FemLoading();
+    load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+    load_2.setNodalValues(newElmNode.getNode(), dpv);
+    this.add(load_2);
+    LoadCase loadCase_2 = new LoadCase();
+    loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+    loadCase_2.setIsIncremental(false);
+    loadCase_2.setScalarFunction(aux);
     
-    
-    IVector stress = dgn.mountDualInternalVariableVector(cohesiveElm.getDegenerationInternalVariables(dgn));
-    
+    this.getLoadCombinationsList().get(0).add(loadCase_2);
 
   }
 

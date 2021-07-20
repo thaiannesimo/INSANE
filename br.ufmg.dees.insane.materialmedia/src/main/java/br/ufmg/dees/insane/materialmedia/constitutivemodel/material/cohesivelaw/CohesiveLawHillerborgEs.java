@@ -150,15 +150,15 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
 
     double kt = 1000000000;
 
-    if (w > we && w < wc) {
+    //if (w > we && w < wc) {
       kt = -(Math.pow(ft, 2) / gf) * Math.exp(-ft * (w - we) / gf);
-    }
-    if ((w < we && w >= 0)) {
-      kt = ft / we;
-    }
-    if (w > wc) {
-      kt = -0.0000001;
-    }
+   // }
+   // if ((w < we && w >= 0)) {
+   //   kt = ft / we;
+   // }
+   // if (w > wc) {
+   //   kt = -0.0000001;
+   // }
     return kt;
   }
 
@@ -171,15 +171,15 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
 
     double ks = 1000000000;
 
-    if (w > we && w < wc) {
+ //   if (w > we && w < wc) {
       ks = this.getStress(w) / w;
-    }
-    if ((w < we && w >= 0)) {
-      ks = ft / we;
-    }
-    if (w > wc) {
-      ks = -0.0000001;
-    }
+//    }
+//    if ((w < we && w >= 0)) {
+//      ks = ft / we;
+//    }
+//    if (w > wc) {
+//      ks = -0.0000001;
+//    }
 
     return ks;
   }
@@ -193,19 +193,19 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
 
     double stress = 0;
 
-    if (w > we) {
-      if (w < wc) {
+  //  if (w > we) {
+  //    if (w < wc) {
         stress = ft * Math.exp(-ft * (w - we) / gf);
-      } else {
-        stress = 0;
-      }
-    }
-    if ((w < we && w >= 0)) {
-      stress = w * (ft / we);
-    }
-    if (w < 0) {
-      stress = 0;
-    }
+//      } else {
+//        stress = 0;
+//      }
+//    }
+//    if ((w < we && w >= 0)) {
+//      stress = w * (ft / we);
+//    }
+//    if (w < 0) {
+//      stress = 0;
+//    }
     return stress;
   }
 
