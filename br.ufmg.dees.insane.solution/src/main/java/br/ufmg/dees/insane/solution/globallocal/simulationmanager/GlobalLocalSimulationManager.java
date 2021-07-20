@@ -211,7 +211,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean includeEnrichmentRadius = false;
 
-  protected boolean testsBC = false;
+//  protected boolean testsBC = false;
 
   protected boolean smallGeometricalEnrichment = false;
 
@@ -230,6 +230,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean propTestCycles = false;
   
   protected boolean adapTestCycles = false;
+  
+  protected boolean lPanel = false;
 
 
   // END GMF - Crack Propagation
@@ -1056,13 +1058,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.includeEnrichmentRadius = includeEnrichmentRadius;
   }
 
-  public boolean isTestsBC() {
-    return testsBC;
-  }
-
-  public void setTestsBC(boolean testsBC) {
-    this.testsBC = testsBC;
-  }
+//  public boolean isTestsBC() {
+//    return testsBC;
+//  }
+//
+//  public void setTestsBC(boolean testsBC) {
+//    this.testsBC = testsBC;
+//  }
 
   public boolean isSmallGeometricalEnrichment() {
     return smallGeometricalEnrichment;
@@ -1134,6 +1136,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setAdapTestCycles(boolean adapTestCycles) {
     this.adapTestCycles = adapTestCycles;
+  }
+
+  public boolean islPanel() {
+    return lPanel;
+  }
+
+  public void setlPanel(boolean lPanel) {
+    this.lPanel = lPanel;
   }
 
 } // end class

@@ -66,10 +66,10 @@ public class CrackErrorEstimation {
 
   private boolean lins2019 = false;
   
-  private boolean geometricalEnrichment = true;
+  private boolean geometricalEnrichment = false;
   
   /** The value of the enrichment radius (for geometrical enrichment). */
-  private double enrichmentRadius = 0.6;
+  private double enrichmentRadius;
 
   // ## END ATTRIBUTES #
 
@@ -96,6 +96,9 @@ public class CrackErrorEstimation {
     this.SingleOrDoubleCrackTip = crack.getSingleOrDoubleCrackTip();
 
     this.lins2019 = crack.isLins2019();
+    
+    this.geometricalEnrichment = crack.isGeometricalEnrichment();
+    this.enrichmentRadius = crack.getEnrichmentRadius();
 
   }
 
@@ -708,7 +711,7 @@ public class CrackErrorEstimation {
         }
 
       }
-      // System.out.println("Nodes enriched with branch functions:");
+       
       if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
         for (Node node : nodesToBeEnrichedWithHeaviside) {
           if (!this.nodesToBeEnriched.contains(node)) {
@@ -737,8 +740,11 @@ public class CrackErrorEstimation {
       }
 
     }
-    // Talvez não precise ser um atributo da classe. 06/01/20
 
+//    System.out.println("Nodes enriched with branch functions:");
+//    for(Node n: this.nodesToBeEnriched) {
+//      System.out.println(n.getLabel());
+//    }
     return nodesToBeEnriched;
   }
 

@@ -5,7 +5,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -13,6 +12,9 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -22,7 +24,9 @@ import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManage
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -96,6 +100,10 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     System.out.println("\nStarting setGlobalElementAndBoundaryInfo()...");
 
+    if (this.simulationManager.islPanel()) {
+//this.enrichingNodes();
+    }
+
     this.setGlobalElementAndBoundaryInfo();
 
     // Setting the element itself as the local element:
@@ -144,53 +152,96 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    // ********** ADAPTIVE LEFM:
-    if (simulationManager.isAdaptiveLEFMAnalysis()) {
+    if (simulationManager.islPanel()) {
+      Node cornerNode = null;
 
-      // 2) Adaptive tests:
+      for (Node node : simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
-      // 2.1) A1 or A2
-      if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
-        globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
+        double xNode = node.getX();
+        double yNode = node.getY();
 
-        // 2.2) CYCLES:
-      } else if (simulationManager.isAdaptiveCycles()) {
-        globalElementsForLocalModel = this.getGlobalElementsAdaptiveCycles();
+        double checkX = Math.abs(xNode - 250.0);
+        double checkY = Math.abs(yNode - 250.0);
+
+        if (checkX < 1e-6 && checkY < 1e-6) {
+          cornerNode = node;
+          System.out.println("\nCorner node = " + node.getLabel());
+          break;
+        }
       }
 
-      // 2.3 GLOBAL ERROR PERCENTAGE
-      else if (simulationManager.isGlobalErrorPercentage()) {
-        globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
-      }
+      // The cloud of the corner node:
 
-    }
+      ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(cornerNode);
 
-    // ********** AUTOMATED LEFM:
-    else if (simulationManager.isAdaptiveLocalModel()) {
+      for (Element cloudElement : cloud) {
 
-      globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
-      // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
-    }
+        for (ElementNode elmNode : cloudElement.getIncidence()) {
+          Node n = elmNode.getNode();
 
-    // ********** PRESCRIBED LOCAL DOMAIN
-    else {
+          ArrayList<Element> cloud2 = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(n);
 
-      ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
-
-      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
-
-      for (Element globalElement : globalElements) {
-
-        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-          // If the element has at least one node inside the polygon, it is
-          // added to globalElementsForLocalModel.
-
-          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-            globalElementsForLocalModel.add(globalElement);
-            break;
+          for (Element e : cloud2) {
+            if (!globalElementsForLocalModel.contains(e)) {
+              globalElementsForLocalModel.add(e);
+            }
           }
 
+        }
+      }
+
+    }
+
+    else {
+
+      // ********** ADAPTIVE LEFM:
+      if (simulationManager.isAdaptiveLEFMAnalysis()) {
+
+        // 2) Adaptive tests:
+
+        // 2.1) A1 or A2
+        if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
+          globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
+
+          // 2.2) CYCLES:
+        } else if (simulationManager.isAdaptiveCycles()) {
+          globalElementsForLocalModel = this.getGlobalElementsAdaptiveCycles();
+        }
+
+        // 2.3 GLOBAL ERROR PERCENTAGE
+        else if (simulationManager.isGlobalErrorPercentage()) {
+          globalElementsForLocalModel = this.getLocalDomain_GlobalErorPercentage();
+        }
+
+      }
+
+      // ********** AUTOMATED LEFM:
+      else if (simulationManager.isAdaptiveLocalModel()) {
+
+        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+        // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
+      }
+
+      // ********** PRESCRIBED LOCAL DOMAIN
+      else {
+
+        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+
+        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+
+        for (Element globalElement : globalElements) {
+
+          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+
+            // If the element has at least one node inside the polygon, it is
+            // added to globalElementsForLocalModel.
+
+            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+              globalElementsForLocalModel.add(globalElement);
+              break;
+            }
+
+          }
         }
       }
     }
@@ -1352,7 +1403,7 @@ public class LocalSetuperGfem extends LocalSetuper {
               // If the local edge belongs to the global boundary, the
               // boundary
               // conditions will not be imposed:
-              boundaryInformation.add(false);
+              boundaryInformation.add(true);
 
             } else if (!isOuterEdge) {
 
@@ -1443,7 +1494,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
       crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       crack.setEvaluationModel(simulationManager.getEvaluationModel());
-      crack.setAdaptiveLocalModel(true);
 
       // Sets the key to enable the crack enrichment functions (only for the
       // last crack of the list):
@@ -1477,14 +1527,12 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public HalfEdgeDataStructure getLocalModelPbmHeds() {
 
-    // GMF Global Elements
-    // ArrayList<Element> globalElements =
-    // this.getGlobalElementsForLocalModel();
+    this.getGlobalElementsForLocalModel();
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getLocalDomain();
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager().getElementsListHalfEdgeDataStructure(globalElements);
 
     // Mesh refinement around the crack tip
-    IPoint3d point = simulationManager.getInitialSecondPoint();
+    IPoint3d point = new IPoint3d(250.0, 250.0, 0.0);
 
     ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
     list.add(point);
@@ -1577,13 +1625,12 @@ public class LocalSetuperGfem extends LocalSetuper {
     if (simulationManager.isAdaptiveLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
-      firstCrack.setAdaptiveLocalModel(true);
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
 
     } else {
-      firstCrack.setAdaptiveLocalModel(false);
+      // firstCrack.setAdaptiveLocalModel(false);
       firstCrack.buildNotch();
     }
 
@@ -2656,20 +2703,312 @@ public class LocalSetuperGfem extends LocalSetuper {
     });
   }
 
-  // public void setCycle2() {
-  //
-  // for (Model localModel :
-  // simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
-  //
-  // for (Element localElement : localModel.getElementsList()) {
-  //
-  // ((GFemElement) localElement).setCycle2(true);
-  //
-  // }
-  //
-  // }
-  //
-  // }
+  /**
+   * Given a model and a node, returns the node cloud (all the elements that
+   * contain this node).
+   * 
+   * @author Humberto Monteiro
+   * @param node Some node.
+   * @param model A model.
+   * @return A list with the cloud elements.
+   */
+  public ArrayList<Element> getNodeCloud(Node node) {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    for (Element element : this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (node.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
+
+  public void enrichingNodes() {
+
+System.out.println("Nodes enriched with crack functions");
+    Model localModel = this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    Node cornerNode = null;
+
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+    for (Node node : localModel.getNodesList()) {
+
+      double xNode = node.getX();
+      double yNode = node.getY();
+
+      double checkX = Math.abs(xNode - 250.0);
+      double checkY = Math.abs(yNode - 250.0);
+
+      if (checkX < 1e-6 && checkY < 1e-6) {
+        cornerNode = node;
+        break;
+      }
+    }
+
+    // The cloud of the corner node:
+
+    ArrayList<Element> cloud = this.getNodeCloud(cornerNode);
+
+    System.out.println("\nEnriched nodes:");
+    for (Element cloudElement : cloud) {
+
+      for (ElementNode elmNode : cloudElement.getIncidence()) {
+        Node n = elmNode.getNode();
+        if (!nodesToBeEnriched.contains(n)) {
+          nodesToBeEnriched.add(n);
+          System.out.println(n.getLabel());
+        }
+      }
+    }
+
+    // Modifying the branch functions:
+
+    CrackEnrichmentMode1 enrichmentCrack1LastPoint = new CrackEnrichmentMode1();
+
+    ArrayList<Double> corner = new ArrayList<Double>();
+    corner.add(cornerNode.getX());
+    corner.add(cornerNode.getY());
+    corner.add(cornerNode.getZ());
+
+    enrichmentCrack1LastPoint.setCrackTip(corner);
+
+    enrichmentCrack1LastPoint.setTheta0(1.5 * Math.PI);
+
+    enrichmentCrack1LastPoint.setQ(0.543075579);
+    enrichmentCrack1LastPoint.setLambda(0.544483737);
+
+    CrackEnrichmentMode2 enrichmentCrack2LastPoint = new CrackEnrichmentMode2();
+
+    enrichmentCrack2LastPoint.setCrackTip(corner);
+
+    enrichmentCrack2LastPoint.setTheta0(1.5 * Math.PI);
+
+    enrichmentCrack2LastPoint.setQ(-0.218923236);
+    enrichmentCrack2LastPoint.setLambda(0.90852919);
+
+    ArrayList<String> dofLabels = localModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
+
+    // 4) For Crack Enrichment Mode I, last Point:
+
+    for (int i = 0; i < nodesToBeEnriched.size(); i++) {
+
+      // Assigns Crack Enrichment Mode I
+
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+        for (EnrichmentType enrichmentType : previousEnrichment) {
+          newEnrichment.add(enrichmentType);
+
+        }
+        newEnrichment.add(enrichmentCrack1LastPoint);
+        nodesToBeEnriched.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+
+      } else {
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(enrichmentCrack1LastPoint);
+        nodesToBeEnriched.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to Crack Enrichment Mode I
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue("-crackEnrModeILastP-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDOFLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDOFLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDOFLabels.addPointValue("-crackEnrModeILastP-" + dofLabels.get(j));
+        }
+        nodesToBeEnriched.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);
+      }
+
+      // Includes restraint relating to Crack Enrichment Mode I
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          // ((BooleanPointValues)
+          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          ((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
+              .addPointValue(((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+        }
+      }
+
+      // Includes spring relating to Crack Enrichment Mode I, if the node
+      // requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+        }
+      }
+
+      // Includes pre state variable relating to Crack Enrichment Mode I, if the
+      // node requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes state variable relating to Crack Enrichment Mode I, if the
+      // node requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes derived state variable relating to Crack Enrichment Mode I, if
+      // the node requires
+      // this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes second derived state variable relating to Crack Enrichment
+      // Mode I, if the node
+      // requires this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes unknown dual variable relating to Crack Enrichment Mode I, if
+      // the node requires
+      // this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // End of loop over Crack Enrichment Mode I
+    }
+
+    // 5) For Crack Enrichment Mode II, last Point
+
+    for (int i = 0; i < nodesToBeEnriched.size(); i++) {
+
+      // Assigns Crack Enrichment Mode II
+
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+        for (EnrichmentType enrichmentType : previousEnrichment) {
+          newEnrichment.add(enrichmentType);
+
+        }
+        newEnrichment.add(enrichmentCrack2LastPoint);
+        nodesToBeEnriched.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+      } else {
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(enrichmentCrack2LastPoint);
+        nodesToBeEnriched.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to Crack Enrichment Mode I
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue("-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue("-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+        nodesToBeEnriched.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to Crack Enrichment Mode II
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          // ((BooleanPointValues)
+          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          ((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS))
+              .addPointValue(((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+        }
+      }
+
+      // Includes spring relating to Crack Enrichment Mode II, if the node
+      // requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+        }
+      }
+
+      // Includes pre state variable relating to Crack Enrichment Mode II, if
+      // the node requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes state variable relating to Crack Enrichment Mode II, if the
+      // node requires this
+      // information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes derived state variable relating to Crack Enrichment Mode II,
+      // if the node requires
+      // this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes second derived state variable relating to Crack Enrichment
+      // Mode II, if the node
+      // requires this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes unknown dual variable relating to Crack Enrichment Mode II, if
+      // the node requires
+      // this information.
+      if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // End of loop over Crack Enrichment Mode II
+    }
+
+  }
 
   // # END LOCAL SETUPER METHODS #
 

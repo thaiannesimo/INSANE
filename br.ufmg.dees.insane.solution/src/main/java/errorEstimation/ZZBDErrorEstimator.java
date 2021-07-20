@@ -136,6 +136,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /** The minimum element error */
   private double recovSolutionError;
 
+  private boolean lPanel = false;
+
   // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
@@ -248,8 +250,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("\n EFFECTIVITY INDEX = " + theta);
 
       // Error of the recovered stresses:
-//      double recovSolutionError = this.getGlobalRecovSolutionError();
-//      System.out.println("\n ERROR OF THE RECOVERED STRESSES = " + recovSolutionError);
+      // double recovSolutionError = this.getGlobalRecovSolutionError();
+      // System.out.println("\n ERROR OF THE RECOVERED STRESSES = " +
+      // recovSolutionError);
 
       // Local effectivity index:
       // this.calculateDIndex();
@@ -451,6 +454,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // Corrigir aqui para os elementos filhos no GL 20/10/20
         IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+
         IVector exactStresses = null;
 
         // Calculating the recovered stresses error:
@@ -1156,7 +1160,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return relativeError;
   }
-  
 
   /**
    * Returns the energy norm of the approximated solution.
@@ -2316,126 +2319,202 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     GFemModel model = (GFemModel) this.getModel();
 
-    if (!this.enrichedGlobalProblem) {
-      // All the crack segments:
-      ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = model.getDiscontinuitiesNewLefmCrack();
+    if (this.islPanel()) {
 
-      if (!listOfCracks.isEmpty()) {
+      Node cornerNode = null;
 
-        // The last crack segment (contains the tip) // GMF: CONSIDERANDO TRINCA
-        // QUE
-        // CRESCE EM UMA PONTA APENAS!
-        NewLefmCrackGrowthByGfem tipSegment = listOfCracks.get(listOfCracks.size() - 1);
+      ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+      for (Node node : model.getNodesList()) {
 
-        BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+        double xNode = node.getX();
+        double yNode = node.getY();
 
-        branchFunctions.setCrackTip(tipSegment.getLastPoint());
-        branchFunctions.setTheta0(tipSegment.getLastTheta0());
-        branchFunctions.setLabel("BranchFunction");
+        double checkX = Math.abs(xNode - 250.0);
+        double checkY = Math.abs(yNode - 250.0);
 
-        for (NewLefmCrackGrowthByGfem crack : listOfCracks) {
-
-          // The nodes to be enriched with branch functions:
-          ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
-
-          // The nodes previously enriched with the Heaviside function:
-          ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
-          if (nodesEnrichedWithHeaviside.size() != 0) {
-            for (Node aux1 : nodesEnrichedWithHeaviside) {
-
-              if (!nodesToBeEnriched.contains(aux1)) {
-                nodesToBeEnriched.add(aux1);
-              }
-            }
-          }
-
-          // The nodes previously enriched with crack enrichment functions:
-          ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
-
-          if (nodesEnrichedWithCrackEnr.size() != 0) {
-
-            for (Node aux2 : nodesEnrichedWithCrackEnr) {
-              if (!nodesToBeEnriched.contains(aux2)) {
-                nodesToBeEnriched.add(aux2);
-              }
-            }
-          }
-
-          for (Node node : nodesToBeEnriched) {
-
-            // Adds the branch functions:
-
-            ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-            enrich.add(branchFunctions);
-            node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-
-            // Includes DOFLabels
-            // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-            // ((StringPointValues)
-            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-            // ((StringPointValues)
-            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-            // } else {
-            StringPointValues spv = new StringPointValues();
-            spv.addPointValue("D0");
-            spv.addPointValue("D1");
-            spv.addPointValue("D2");
-
-            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-            // }
-
-          }
+        if (checkX < 1e-6 && checkY < 1e-6) {
+          cornerNode = node;
+          System.out.println("\nCorner node = " + node.getLabel());
+          break;
         }
       }
-    } else { // Enriched global problem
 
-      ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
+      // The cloud of the corner node:
 
-      if (!crackList.isEmpty()) {
+      ArrayList<Element> cloud = this.getNodeCloud(cornerNode);
 
-        // The last crack segment (contains the tip) // GMF: CONSIDERANDO TRINCA
-        // QUE
-        // CRESCE EM UMA PONTA APENAS!
-        CrackErrorEstimation tipSegment = crackList.get(crackList.size() - 1);
+      System.out.println("\nEnriched nodes:");
+      for (Element cloudElement : cloud) {
 
-        BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
-
-        branchFunctions.setCrackTip(tipSegment.getLastPoint());
-        branchFunctions.setTheta0(tipSegment.getLastTheta0());
-        branchFunctions.setLabel("BranchFunction");
-
-        for (CrackErrorEstimation crack : crackList) {
-
-          // The nodes to be enriched with branch functions:
-          ArrayList<Node> nodesToBeEnriched = crack.selectNodes();
-
-          for (Node node : nodesToBeEnriched) {
-
-            // Adds the branch functions:
-
-            ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-            enrich.add(branchFunctions);
-            node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-
-            // // Includes DOFLabels
-            // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-            // ((StringPointValues)
-            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-            // ((StringPointValues)
-            // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-            // } else {
-            StringPointValues spv = new StringPointValues();
-            spv.addPointValue("D0");
-            spv.addPointValue("D1");
-            spv.addPointValue("D2");
-
-            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-            // }
-
+        for (ElementNode elmNode : cloudElement.getIncidence()) {
+          Node n = elmNode.getNode();
+          if (!nodesToBeEnriched.contains(n)) {
+            nodesToBeEnriched.add(n);
+            System.out.println(n.getLabel());
           }
         }
       }
 
+      // Modifying the branch functions:
+
+      BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+
+      branchFunctions.setCrackTip(cornerNode.getPoint());
+      branchFunctions.setTheta0(1.5 * Math.PI);
+
+      branchFunctions.setQ1(0.543075579);
+      branchFunctions.setLambda1(0.544483737);
+      branchFunctions.setQ2(-0.218923236);
+      branchFunctions.setLambda2(0.90852919);
+
+      branchFunctions.setLabel("BranchFunction");
+
+      // Adding the branch functions:
+      for (Node node : nodesToBeEnriched) {
+
+        // Adds the branch functions:
+
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(branchFunctions);
+        node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+        StringPointValues spv = new StringPointValues();
+        spv.addPointValue("D0");
+        spv.addPointValue("D1");
+        spv.addPointValue("D2");
+
+        node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+        // }
+
+      }
+
+    }
+
+    else {
+
+      if (!this.enrichedGlobalProblem) {
+        // All the crack segments:
+        ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = model.getDiscontinuitiesNewLefmCrack();
+
+        if (!listOfCracks.isEmpty()) {
+
+          // The last crack segment (contains the tip) // GMF: CONSIDERANDO
+          // TRINCA
+          // QUE
+          // CRESCE EM UMA PONTA APENAS!
+          NewLefmCrackGrowthByGfem tipSegment = listOfCracks.get(listOfCracks.size() - 1);
+
+          BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+
+          branchFunctions.setCrackTip(tipSegment.getLastPoint());
+          branchFunctions.setTheta0(tipSegment.getLastTheta0());
+          branchFunctions.setLabel("BranchFunction");
+
+          for (NewLefmCrackGrowthByGfem crack : listOfCracks) {
+
+            // The nodes to be enriched with branch functions:
+            ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+            // The nodes previously enriched with the Heaviside function:
+            ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
+            if (nodesEnrichedWithHeaviside.size() != 0) {
+              for (Node aux1 : nodesEnrichedWithHeaviside) {
+
+                if (!nodesToBeEnriched.contains(aux1)) {
+                  nodesToBeEnriched.add(aux1);
+                }
+              }
+            }
+
+            // The nodes previously enriched with crack enrichment functions:
+            ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
+
+            if (nodesEnrichedWithCrackEnr.size() != 0) {
+
+              for (Node aux2 : nodesEnrichedWithCrackEnr) {
+                if (!nodesToBeEnriched.contains(aux2)) {
+                  nodesToBeEnriched.add(aux2);
+                }
+              }
+            }
+
+            for (Node node : nodesToBeEnriched) {
+
+              // Adds the branch functions:
+
+              ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+              enrich.add(branchFunctions);
+              node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+              // Includes DOFLabels
+              // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+              // ((StringPointValues)
+              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+              // ((StringPointValues)
+              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+              // } else {
+              StringPointValues spv = new StringPointValues();
+              spv.addPointValue("D0");
+              spv.addPointValue("D1");
+              spv.addPointValue("D2");
+
+              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+              // }
+
+            }
+          }
+        }
+      } else { // Enriched global problem
+
+        ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
+
+        if (!crackList.isEmpty()) {
+
+          // The last crack segment (contains the tip) // GMF: CONSIDERANDO
+          // TRINCA
+          // QUE
+          // CRESCE EM UMA PONTA APENAS!
+          CrackErrorEstimation tipSegment = crackList.get(crackList.size() - 1);
+
+          BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+
+          branchFunctions.setCrackTip(tipSegment.getLastPoint());
+          branchFunctions.setTheta0(tipSegment.getLastTheta0());
+          branchFunctions.setLabel("BranchFunction");
+
+          for (CrackErrorEstimation crack : crackList) {
+
+            // The nodes to be enriched with branch functions:
+            ArrayList<Node> nodesToBeEnriched = crack.selectNodes();
+
+            for (Node node : nodesToBeEnriched) {
+
+              // Adds the branch functions:
+
+              ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+              enrich.add(branchFunctions);
+              node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+              // // Includes DOFLabels
+              // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+              // ((StringPointValues)
+              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+              // ((StringPointValues)
+              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+              // } else {
+              StringPointValues spv = new StringPointValues();
+              spv.addPointValue("D0");
+              spv.addPointValue("D1");
+              spv.addPointValue("D2");
+
+              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+              // }
+
+            }
+          }
+        }
+
+      }
     }
 
   }
@@ -3264,6 +3343,55 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setRecovSolutionError(double recovSolutionError) {
     this.recovSolutionError = recovSolutionError;
+  }
+
+  /**
+   * Enriches the recovered solution space with branch functions. The nodes to
+   * be enriched are the ones previously enriched with Heaviside and
+   * CrackEnrichment functions, according to the class NewLefmCrackGrowthByGfem.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void enrichWithBranchFunctions2() {
+
+    GFemModel model = (GFemModel) this.getModel();
+
+    Node edgeNode = model.getNodesList().get(80);
+    IPoint3d edgePoint = edgeNode.getPoint();
+    double theta = Math.PI * 1.5;
+
+    double radius = 70.0;
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+    BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
+
+    branchFunctions.setCrackTip(edgePoint);
+    branchFunctions.setTheta0(theta);
+    branchFunctions.setLabel("BranchFunction");
+
+    for (Node node : model.getNodesList()) {
+
+      double xp = node.getX();
+      double yp = node.getY();
+
+      double rad = Math.sqrt(Math.pow((edgeNode.getX() - xp), 2) + Math.pow((edgeNode.getY() - yp), 2));
+
+      if (rad <= radius) {
+
+        if (!nodesToBeEnriched.contains(node)) {
+          nodesToBeEnriched.add(node);
+          System.out.println(node.getLabel());
+        }
+      }
+    }
+
+  }
+
+  public boolean islPanel() {
+    return lPanel;
+  }
+
+  public void setlPanel(boolean lPanel) {
+    this.lPanel = lPanel;
   }
 
 } // end class

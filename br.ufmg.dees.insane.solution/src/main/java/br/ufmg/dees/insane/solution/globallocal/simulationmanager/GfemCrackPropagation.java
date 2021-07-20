@@ -124,6 +124,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         zz.setAsymptoticProblem(true);
       }
       
+      if(this.islPanel()) {
+        zz.setlPanel(true);
+      }
+      
       zz.calculateError();
 
     } catch (Exception e) {
