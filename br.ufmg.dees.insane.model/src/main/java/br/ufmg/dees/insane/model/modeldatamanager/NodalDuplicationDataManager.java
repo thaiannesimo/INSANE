@@ -660,10 +660,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
 @Override
 public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
-  if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
+  /*if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
     this.removingFreeElements();
     this.removingOverLimitElements();
-}
+  }*/
+  if(this.getModel().isFlag()) {// to start the erosion after a step defined previously
+    this.removingFreeElements();
+    this.removingOverLimitElements();
+  }
   //finding the elements that a specific node belong
   //list of all nodes of the model in the end of a step
   ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();

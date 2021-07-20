@@ -26,39 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -100,7 +67,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelO
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -225,11 +191,11 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -418,6 +384,40 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -1978,6 +1978,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
+        }
+        // Read "<StepFlag ...>"
+        OMElement stepFlagElement = modelElement.getFirstChildWithName(new QName(ns, "StepFlag"));
+        if(stepFlagElement != null) {
+          text = stepFlagElement.getText().trim();
+          model.setFlagStep(Integer.parseInt(text));
         }
       }
     } catch (Exception e) {

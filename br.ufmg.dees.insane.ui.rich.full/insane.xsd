@@ -259,6 +259,7 @@
   <xs:element name="Model">
     <xs:complexType>
       <xs:all>
+        <xs:element minOccurs="0" ref="StepFlag" />
         <xs:element minOccurs="0" ref="NonLocalParameters" />
         <xs:element minOccurs="0" ref="ContinuousDiscontinuousParameters" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
@@ -297,6 +298,11 @@
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for STEP_FLAG -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="StepFlag" type="xs:int" />
 
 
   <!-- ************************************************************************************************************************** -->

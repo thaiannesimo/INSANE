@@ -133,6 +133,12 @@ public abstract class Model extends Observable {
 
   /** Variable that warns if elements and nodes are indexed in its lists for faster search. */
   private boolean indexed;
+  
+  /** Variable that informs to an observer about some change in the model during the solution. */
+  private boolean flag = false;
+  
+  /** Variable the step which the flag becomes true. */
+  private int flagStep;
 
   /**
    * Returns the integration scheme.
@@ -919,6 +925,34 @@ public abstract class Model extends Observable {
    */
   public void setCurrentLoadCombination(String currentLoadCombination) {
     this.currentLoadCombination = currentLoadCombination;
+  }
+  
+    /** Returns the current flag
+     * @return flag
+     */
+    public boolean isFlag() {
+    return flag;
+  }
+
+  /** Sets the current flag that informs the observer class.
+   * @param flag
+   */
+  public void setFlag(boolean flag) {
+    this.flag = flag;
+  }
+
+  /** Returns the step which the flag becomes true.
+   * @return flagStep.
+   */
+  public int getFlagStep() {
+    return flagStep;
+  }
+
+  /** Sets the step which the flag becomes true.
+   * @param flagStep.
+   */
+  public void setFlagStep(int flagStep) {
+    this.flagStep = flagStep;
   }
 
   @Override
