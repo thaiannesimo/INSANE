@@ -86,9 +86,6 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBili
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffeaPsSecant;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
-import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -180,10 +177,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
-  
-  /** The bulk modulus of this Material. */
-  public static final String BULK_MODULUS = "BULK_MODULUS";
-
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
@@ -447,8 +440,6 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
     imats.add(new MazarsMisesDruckerPragerMaterial(20000.0, 0.2, 0.4));
-    imats.add(new PhaseFieldMaterial(0, 0, 0, 0, 0));
-    //Phase-field materials)
     return imats;
   }
 
@@ -756,9 +747,6 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (ExponentialDamage.class.getSimpleName().equals(mat)) {
     	material = new ExponentialDamage();
-    }
-    if (CompressibleIsotropicNeoHookeanMaterial.class.getSimpleName().equals(mat)) {
-    	material = new CompressibleIsotropicNeoHookeanMaterial();
     }
     return material;
   }
@@ -1322,24 +1310,6 @@ public abstract class Material implements Serializable, Documentable {
   public void setDamageLaw(InelasticLaw damageLaw) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-  
-  public EnergeticDegradationFunction getEnergeticDegradationFunction() {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  
-  public void setEnergeticDegradationFunction(EnergeticDegradationFunction energDegFunc) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  
-  public GeometricCrackFunction getGeometricCrackFunction() {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  
-  public void setGeometricCrackFunction(GeometricCrackFunction geoCrackFunc) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  
-  
 
   /**
    * Return the bulk modulus of this material according to the analysis model.
@@ -1371,19 +1341,4 @@ public abstract class Material implements Serializable, Documentable {
     this.microcontinuumGeometry = microcontinuumGeometry;
   }
 
-  public static boolean requiresEnergeticDegradationFunction(Material mat) {
-    if (mat instanceof PhaseFieldGeneralMaterial) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-  
-  public static boolean requiresGeometricCrackFunction(Material mat) {
-    if (mat instanceof PhaseFieldGeneralMaterial) {
-      return true;
-    } else {
-      return false;
-    }
-  }
 }

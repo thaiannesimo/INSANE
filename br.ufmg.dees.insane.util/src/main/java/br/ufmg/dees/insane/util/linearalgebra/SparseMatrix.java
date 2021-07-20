@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
-import java.util.LinkedList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -599,144 +599,5 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     }
     return vector;
   }
-  
-  /**
-   * Remove all columns from a columns array and return a new SparseMatrix sliced.
-   * @param columns array of int
-   * @return a new SparseMatrix
-   */
-  @Override
-  public SparseMatrix delCol(int[] columns) {
-    
-    if (columns.length == 0) {
-      return (SparseMatrix) this.clone();
-    }
-    
-    Arrays.sort(columns);
-    
-    List<Integer> colpointer = new LinkedList<>();
-    List<Integer> rowpointer = new LinkedList<>();
-    List<Double> values = new LinkedList<>();
-    
-    int aux = 0;
-    int aux2 = 0;
-    int cache = 0;
-    int it;
-
-    for (int i : columns) {
-      
-      for (it = aux; it < ap[i]; it++) {
-        values.add(ax[it]);
-        rowpointer.add(ai[it]);
-      }
-      
-      aux = ap[i + 1];
-      
-      for (it = aux2; it < i; it++) {
-        colpointer.add(ap[it] - cache);
-      }
-      
-      cache = cache + ap[i + 1] - ap[i];
-      aux2 = it + 1;
-    }
-    if (columns[columns.length - 1] < ap.length - 2) {
-      for (it = aux; it < ap[ap.length - 1]; it++) {
-        values.add(ax[it]);
-        rowpointer.add(ai[it]);
-      }
-      for (it = aux2; it < ap.length - 1; it++) {
-        colpointer.add(ap[it] - cache);
-      }
-    }
-    
-    colpointer.add(values.size());
-    
-    int[] newAp = new int[colpointer.size()];
-    Object[] colpointerArr = colpointer.toArray();
-    
-    for (int i = 0; i < newAp.length; i++) {
-      newAp[i] = (int) colpointerArr[i];
-    }
-    
-    double[] newAx = new double[values.size()];
-    Object[] valuesArr = values.toArray();
-    int[] newAi = new int[rowpointer.size()];
-    Object[] rowpointerArr = rowpointer.toArray();
-    
-    for (int i = 0; i < newAx.length; i++) {
-      newAx[i] = (double) valuesArr[i];
-      newAi[i] = (int) rowpointerArr[i];
-    }
-    
-    SparseMatrix slicedMatrix = new SparseMatrix(newAp,newAi,newAx);
-
-    return slicedMatrix;
-  }
-
-  /**
-   * Remove all rows from a row array and return a new SparseMatrix sliced.
-   * @param rows array of int
-   * @return a new SparseMatrix
-   */
-  @Override
-  public SparseMatrix delRow(int[] rows) {
-    
-    if (rows.length == 0) {
-      return (SparseMatrix) this.clone();
-    }
-    
-    Arrays.sort(rows);
-    
-    List<Integer> colpointer = new LinkedList<>();
-    List<Integer> rowpointer = new ArrayList<>();
-    List<Double> values = new LinkedList<>();
-    
-    int cache = 0;
-    
-    for (int i = 1; i < ap.length; i++) {
-      colpointer.add(ap[i - 1] - cache);
-      for (int j = ap[i - 1]; j < ap[i]; j++) {
-        if (!listContains(rows, ai[j])) {
-          rowpointer.add(ai[j]);
-          values.add(ax[j]);
-        } else {
-          cache++;
-        }
-      }
-    }
-    colpointer.add(values.size());
-    
-    cache = 0;
-    for (int i : rows) {
-      for (int j = 0; j < rowpointer.size(); j++) {
-        if (i - cache < rowpointer.get(j)) {
-          rowpointer.set(j, rowpointer.get(j) - 1);
-        }
-      }
-      cache++;
-    }
-    
-    int[] newAp = new int[colpointer.size()];
-    Object[] colpointerArr = colpointer.toArray();
-    
-    for (int i = 0; i < newAp.length; i++) {
-      newAp[i] = (int) colpointerArr[i];
-    }
-    
-    double[] newAx = new double[values.size()];
-    Object[] valuesArr = values.toArray();
-    int[] newAi = new int[rowpointer.size()];
-    Object[] rowpointerArr = rowpointer.toArray();
-    
-    for (int i = 0; i < newAx.length; i++) {
-      newAx[i] = (double) valuesArr[i];
-      newAi[i] = (int) rowpointerArr[i];
-    }
-    
-    SparseMatrix slicedMatrix = new SparseMatrix(newAp,newAi,newAx);
-
-    return slicedMatrix;
-  }
-  
   
 }

@@ -9,7 +9,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  *
  */
 public class KarmaCubicEnergeticFunction extends EnergeticDegradationFunction {
-  
+
   public KarmaCubicEnergeticFunction() {
   }
   

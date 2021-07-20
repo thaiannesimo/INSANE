@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.meshfreemodel.problemdriver;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
@@ -64,7 +63,7 @@ import org.junit.Test;
  * @since december 2017
  *
  */
-public class TestSmoothedPim {
+public class SmoothedPimTest {
 
   private SmoothedPimMeshfreeModel model;
 
@@ -162,16 +161,16 @@ public class TestSmoothedPim {
     node5 = new MeshfreeNode(new IPoint3d(0.05265965246595, 3.85451256125155));
     model.add(node5);
     
-    this.smoothingDomain = new NodeBasedSmoothingDomain();
+    smoothingDomain = new NodeBasedSmoothingDomain();
     intOrd = new int[3];
     intOrd[0] = 1;
-    this.smoothingDomain.setIntegrationOrder(intOrd);
-    this.smoothingDomain.setAnalysisModel(am);
-    this.smoothingDomain.setConstitutiveModel(cm);
-    this.smoothingDomain.setDg(dg);
-    this.smoothingDomain.setNode(node1);
-    this.smoothingDomain.setShapeFunction(shape);
-    model.addIntegrationDomain(this.smoothingDomain);
+    smoothingDomain.setIntegrationOrder(intOrd);
+    smoothingDomain.setAnalysisModel(am);
+    smoothingDomain.setConstitutiveModel(cm);
+    smoothingDomain.setDg(dg);
+    smoothingDomain.setNode(node1);
+    smoothingDomain.setShapeFunction(shape);
+    model.addIntegrationDomain(smoothingDomain);
     
     ic1 = new UnidimensionalIntCell();
     ic1.addDegeneration(dg);
@@ -179,7 +178,7 @@ public class TestSmoothedPim {
     ic1.setConstitutiveModel(cm);
     ic1.setMaterial(mat);
     ic1.setLabel("IC-1");
-    ic1.setIntegrationDomain(this.smoothingDomain);
+    ic1.setIntegrationDomain(smoothingDomain);
     ic1.setShape(new L2());
     ic1.addVertex(new IntegrationCellVertex("1", new IPoint3d(1.07765640571559, 3.00658054247359)));
     ic1.addVertex(new IntegrationCellVertex("2", new IPoint3d(2.17076615452569, 3.38933910014429)));
@@ -187,7 +186,7 @@ public class TestSmoothedPim {
     normal1[0] = -0.33048129643840;
     normal1[1] = 0.94381254108239;
     ic1.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
-    this.smoothingDomain.addIntegrationCell(ic1);
+    smoothingDomain.addIntegrationCell(ic1);
     
     ic2 = new UnidimensionalIntCell();
     ic2.addDegeneration(dg);
@@ -195,7 +194,7 @@ public class TestSmoothedPim {
     ic2.setConstitutiveModel(cm);
     ic2.setMaterial(mat);
     ic2.setLabel("IC-2");
-    ic2.setIntegrationDomain(this.smoothingDomain);
+    ic2.setIntegrationDomain(smoothingDomain);
     ic2.setShape(new L2());
     ic2.addVertex(new IntegrationCellVertex("1", new IPoint3d(2.17076615452569, 3.38933910014429)));
     ic2.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.22981940555556, 3.15675236959065)));
@@ -203,7 +202,7 @@ public class TestSmoothedPim {
     normal2[0] = 0.21450550999621;
     normal2[1] = 0.97672277857193;
     ic2.addValue(IntegrationCell.OUTWARD_NORMAL, normal2);
-    this.smoothingDomain.addIntegrationCell(ic2);
+    smoothingDomain.addIntegrationCell(ic2);
     
     ic3 = new UnidimensionalIntCell();
     ic3.addDegeneration(dg);
@@ -211,7 +210,7 @@ public class TestSmoothedPim {
     ic3.setConstitutiveModel(cm);
     ic3.setMaterial(mat);
     ic3.setLabel("IC-3");
-    ic3.setIntegrationDomain(this.smoothingDomain);
+    ic3.setIntegrationDomain(smoothingDomain);
     ic3.setShape(new L2());
     ic3.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.22981940555556, 3.15675236959065)));
     ic3.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.48207474122479, 2.14254343424907)));
@@ -219,7 +218,7 @@ public class TestSmoothedPim {
     normal3[0] = 0.97043377868494;
     normal3[1] = 0.24136752305824;
     ic3.addValue(IntegrationCell.OUTWARD_NORMAL, normal3);
-    this.smoothingDomain.addIntegrationCell(ic3);
+    smoothingDomain.addIntegrationCell(ic3);
     
     ic4 = new UnidimensionalIntCell();
     ic4.addDegeneration(dg);
@@ -227,7 +226,7 @@ public class TestSmoothedPim {
     ic4.setConstitutiveModel(cm);
     ic4.setMaterial(mat);
     ic4.setLabel("IC-4");
-    ic4.setIntegrationDomain(this.smoothingDomain);
+    ic4.setIntegrationDomain(smoothingDomain);
     ic4.setShape(new L2());
     ic4.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.48207474122479, 2.14254343424907)));
     ic4.addVertex(new IntegrationCellVertex("2", new IPoint3d(3.04461928576424, 1.13638704363076)));
@@ -235,7 +234,7 @@ public class TestSmoothedPim {
     normal4[0] = 0.91707133766263;
     normal4[1] = -0.39872316415989;
     ic4.addValue(IntegrationCell.OUTWARD_NORMAL, normal4);
-    this.smoothingDomain.addIntegrationCell(ic4);
+    smoothingDomain.addIntegrationCell(ic4);
     
     ic5 = new UnidimensionalIntCell();
     ic5.addDegeneration(dg);
@@ -243,7 +242,7 @@ public class TestSmoothedPim {
     ic5.setConstitutiveModel(cm);
     ic5.setMaterial(mat);
     ic5.setLabel("IC-5");
-    ic5.setIntegrationDomain(this.smoothingDomain);
+    ic5.setIntegrationDomain(smoothingDomain);
     ic5.setShape(new L2());
     ic5.addVertex(new IntegrationCellVertex("1", new IPoint3d(3.04461928576424, 1.13638704363076)));
     ic5.addVertex(new IntegrationCellVertex("2", new IPoint3d(2.07926727617137, 0.79947035857907)));
@@ -251,7 +250,7 @@ public class TestSmoothedPim {
     normal5[0] = 0.32951687946693;
     normal5[1] = -0.94414968418487;
     ic5.addValue(IntegrationCell.OUTWARD_NORMAL, normal5);
-    this.smoothingDomain.addIntegrationCell(ic5);
+    smoothingDomain.addIntegrationCell(ic5);
     
     ic6 = new UnidimensionalIntCell();
     ic6.addDegeneration(dg);
@@ -259,7 +258,7 @@ public class TestSmoothedPim {
     ic6.setConstitutiveModel(cm);
     ic6.setMaterial(mat);
     ic6.setLabel("IC-6");
-    ic6.setIntegrationDomain(this.smoothingDomain);
+    ic6.setIntegrationDomain(smoothingDomain);
     ic6.setShape(new L2());
     ic6.addVertex(new IntegrationCellVertex("1", new IPoint3d(2.07926727617137, 0.79947035857907)));
     ic6.addVertex(new IntegrationCellVertex("2", new IPoint3d(1.12560820797543, 1.14214275608566)));
@@ -267,7 +266,7 @@ public class TestSmoothedPim {
     normal6[0] = -0.33815605075954;
     normal6[1] = -0.94109005166068;
     ic6.addValue(IntegrationCell.OUTWARD_NORMAL, normal6);
-    this.smoothingDomain.addIntegrationCell(ic6);
+    smoothingDomain.addIntegrationCell(ic6);
     
     ic7 = new UnidimensionalIntCell();
     ic7.addDegeneration(dg);
@@ -275,7 +274,7 @@ public class TestSmoothedPim {
     ic7.setConstitutiveModel(cm);
     ic7.setMaterial(mat);
     ic7.setLabel("IC-7");
-    ic7.setIntegrationDomain(this.smoothingDomain);
+    ic7.setIntegrationDomain(smoothingDomain);
     ic7.setShape(new L2());
     ic7.addVertex(new IntegrationCellVertex("1", new IPoint3d(1.12560820797543, 1.14214275608566)));
     ic7.addVertex(new IntegrationCellVertex("2", new IPoint3d(0.76795868947227, 2.04626602447429)));
@@ -283,7 +282,7 @@ public class TestSmoothedPim {
     normal7[0] = -0.92988846039761;
     normal7[1] = -0.36784161159305;
     ic7.addValue(IntegrationCell.OUTWARD_NORMAL, normal7);
-    this.smoothingDomain.addIntegrationCell(ic7);
+    smoothingDomain.addIntegrationCell(ic7);
     
     ic8 = new UnidimensionalIntCell();
     ic8.addDegeneration(dg);
@@ -291,7 +290,7 @@ public class TestSmoothedPim {
     ic8.setConstitutiveModel(cm);
     ic8.setMaterial(mat);
     ic8.setLabel("IC-8");
-    ic8.setIntegrationDomain(this.smoothingDomain);
+    ic8.setIntegrationDomain(smoothingDomain);
     ic8.setShape(new L2());
     ic8.addVertex(new IntegrationCellVertex("1", new IPoint3d(0.76795868947227, 2.04626602447429)));
     ic8.addVertex(new IntegrationCellVertex("2", new IPoint3d(1.07765640571559, 3.00658054247359)));
@@ -299,7 +298,7 @@ public class TestSmoothedPim {
     normal8[0] = -0.95173211630080;
     normal8[1] = 0.30692992490404;
     ic8.addValue(IntegrationCell.OUTWARD_NORMAL, normal8);
-    this.smoothingDomain.addIntegrationCell(ic8);
+    smoothingDomain.addIntegrationCell(ic8);
     
     model.initKeys();
     model.initIntegrationDomains();
@@ -398,14 +397,14 @@ public class TestSmoothedPim {
     generalSd.setGlobalAnalysisModel(am);
     generalSd.setConstitutiveModel(cm);
     generalSd.setProblemDriver(pd);
-    generalSd.setDegeneration(this.smoothingDomain.getDg());
+    generalSd.setDegeneration(smoothingDomain.getDg());
     generalSd.addNode(node1);
     generalSd.addNode(node2);
     generalSd.addNode(node3);
     generalSd.addNode(node4);
     generalSd.addNode(node5);
-    this.smoothingDomain.setValue(this.smoothingDomain.SMOOTHING_AREA, 15.79588885892030);
-    this.smoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSd);
+    smoothingDomain.setValue(SmoothingDomain.SMOOTHING_AREA, 15.79588885892030);
+    smoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSd);
     
     //Compute the shape functions
     model.computeShapeFunctions();
@@ -416,7 +415,7 @@ public class TestSmoothedPim {
   public void testGetCSmoothingDomain() {
     
     try {
-      IMatrix k = this.pd.getC(this.smoothingDomain);
+      IMatrix k = this.pd.getC(smoothingDomain);
       
       assertEquals(9.0103E-27, k.getElement(0, 0), toll);
       assertEquals(0.0000E+00, k.getElement(0, 1), toll);

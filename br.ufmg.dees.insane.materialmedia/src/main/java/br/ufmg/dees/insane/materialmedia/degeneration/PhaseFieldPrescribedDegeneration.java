@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -20,15 +19,6 @@ public class PhaseFieldPrescribedDegeneration extends PrescribedDegeneration {
    * 
    */
   private static final long serialVersionUID = 1L;
-  
-  
-
-  /**
-   * 
-   */
-  public PhaseFieldPrescribedDegeneration() {
-    super();
-  }
 
   /**
    * This method mounts the phase-field constitutive matrix.
@@ -75,16 +65,6 @@ public class PhaseFieldPrescribedDegeneration extends PrescribedDegeneration {
     pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
-
-  @Override
-  public boolean isCombinable(AnalysisModel am) {
-    if(am instanceof PhaseFieldStaggeredAnalysisModel) {
-      return true;
-    }
-    return false;
-  }
-  
-  
   
 
 }

@@ -1,16 +1,12 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * This class calculates a step using the standard newton raphson method, for a phase field staggered solver.
@@ -20,22 +16,20 @@ import java.io.FileWriter;
  */
 public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewtonRaphson {
 
-  protected IVector xFi;
-  protected IVector initialXFi;
-  protected IVector dxFi;
-  protected IVector fFi;
-  protected int currentIterationFi;
-  protected int currentGlobalIteration;
-  protected IMatrix cuuFi;
-  private boolean convResultDisp;
-  protected boolean convResultFi;
+  private IVector xFi;
+  private IVector initialXFi;
+  private IVector dxFi;
+  private IVector fFi;
+  private int currentIterationFi;
+  private int currentGlobalIteration;
+  private IMatrix cuuFi;
+  private boolean convResultFi;
   private boolean bothConvergence;
   private double globalTolerance;
-  
+
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
 	  this.globalTolerance = -1;
-	  PhaseFieldStaggeredConstitutiveModel.historicSolver = true;
   }
 
 /**
@@ -60,7 +54,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
-    
     
     if (globalTolerance == -1) {
     	globalTolerance = tolerance;    	
@@ -107,11 +100,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private void convergeDisplacements() throws Exception {
     for (int j = 0; j < numMaxIterations; j++) {
 
-      setDispConvergence();
+      setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-      if (convResultDisp) {
+      if (convResult) {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         currentIteration = 1;
@@ -152,7 +145,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method converges the phase-field variables.
    * @throws Exception
    */
-  protected void convergePhaseField() throws Exception {
+  private void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
 
       // iterations phase field
@@ -187,38 +180,31 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.init();
     this.setPredictorState();
     currentGlobalIteration = 1;
-    
     for (int i = 0; i < numMaxIterations; i++) {
-      //Covnerge displacement
       this.convergeDisplacements();
-      if (!convResultDisp) {
-        convResult = false;
+      if (currentIteration >= numMaxIterations) {
         break;
       }
       
-      //Converge phase-field
       this.convergePhaseField();
-      if (!convResultFi) {
-        convResult = false;
+      if (currentIterationFi >= numMaxIterations) {
         break;
       }
       
-      //Verify the global convergence
       this.residue();
       this.getXpAndXq();
       this.assignStepState(is.getCorrector());
       this.setBothConvergence();
       currentGlobalIteration++;
       if (bothConvergence) {
-        convResult = true;
         currentGlobalIteration = 1;
       //Node test = this.getAssembler().getModel().getNodesList().get(122);
         //System.out.println(Math.abs(((DoublePointValues) test.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(1)) + "   ;  "  + this.initialLoadFactor);
         return;
       }
-    }
-    if (!bothConvergence) {
-      convResult = false;
+      if (currentGlobalIteration >= numMaxIterations) {
+        break;
+      }
     }
   }
   
@@ -227,23 +213,11 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   /**
    * Calculates the increment of phase-field.
    */
-  protected void getDxFi() {
+  private void getDxFi() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuuFi, fFi);
     sel.solveEquations();
     dxFi = sel.getXVector();
-  }
-  
-  public void setDispConvergence() {
-    Convergence conv = new Convergence(tolerance);
-    if (convType == FORCE) {
-      convResultDisp = conv.checkConvergence(q, r);
-    } else if (convType == DISPLACEMENT) {
-      convResultDisp = conv.checkConvergence(dx, x);
-    } else if (convType == BOTH) {
-      convResultDisp = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
-    }
-    this.currentError = conv.getError();
   }
 
   /**
@@ -268,7 +242,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     } else {
       bothConvergence = false;
     }
-    System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
+    //System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
   }
 
   /**
@@ -334,18 +308,4 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   public void setGlobalTolerance(double globalTolerance) {
 	this.globalTolerance = globalTolerance;
   }
-  
-  /**
-   * Verify if the displacement converged.
-   * @return boolean
-   */
-  public boolean isConvResultDisp() {
-    return convResultDisp;
-  }
-
-  public IVector getfFi() {
-    return fFi;
-  }
-  
-  
 }

@@ -65,7 +65,7 @@ public interface PhaseFieldStaggeredAnalysisModel {
    * @param tensor The constitutive tensor.
    * @return Matrix D
    */
-  public IMatrix reduceToVoigtMatrix(Tensor tensor);
+  public IMatrix reduceSolidToMatrix(Tensor tensor);
   
   /**
    * This method mounts the complete strain tensor.

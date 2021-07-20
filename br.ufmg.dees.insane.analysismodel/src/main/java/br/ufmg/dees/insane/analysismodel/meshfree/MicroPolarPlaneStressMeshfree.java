@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 import br.ufmg.dees.insane.analysismodel.MicroPolarPlaneStress;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * The class {@link MicroPolarPlaneStressMeshfree} represents a micropolar plane 
@@ -89,12 +88,6 @@ public class MicroPolarPlaneStressMeshfree extends MicroPolarPlaneStress {
     }
     
     return b;
-  }
-  
-  @Override
-  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords, 
-		  IVector nodalFieldVariables) {
-    return this.getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords);
   }
   
   @Override

@@ -95,7 +95,7 @@ public class PlaneStrainPhaseFieldStaggeredSolver extends PlaneStrain implements
   }
 
   @Override
-  public IMatrix reduceToVoigtMatrix(Tensor tensor) {
+  public IMatrix reduceSolidToMatrix(Tensor tensor) {
     IMatrix c = new IMatrix(3,3);
     double c11 = tensor.getValue(1, 1, 1, 1);
     double c12 = tensor.getValue(1, 1, 2, 2);

@@ -517,34 +517,45 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
-    if (MonPfIsotropicConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Mon_Pf_Isotropic")) {
-      cm = new MonPfIsotropicConstModel();
-    }
-    if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Isotropic")) {
+    if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfIsotropicConstModel();
     }
-    if (StgPfIsotropicConstModelKappa0.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Isotropic_Kappa0")) {
+    if (StgPfIsotropicConstModelKappa0.class.getSimpleName().equals(constModel)) {
       cm = new StgPfIsotropicConstModelKappa0();
     }
-    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Miehe")) {
+    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfMieheConstModel();
     }
-    if (StgPfLancioniConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Lancioni")) {
+    if (StgPfLancioniConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfLancioniConstModel();
     }
-    if (StgPfAmorConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Amor")) {
+    if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfAmorConstModel();
     }
-    if (StgPfWu2013ConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2013")) {
-      cm = new StgPfWu2013ConstModel();
+    if (MonPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new MonPfIsotropicConstModel();
+    }
+    if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModel();
+    }
+    if (StgPfIsotropicConstModelKappa0.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfIsotropicConstModelKappa0();
+    }
+    if (StgPfMieheConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfMieheConstModel();
+    }
+    if (StgPfLancioniConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfLancioniConstModel();
+    }
+    if (StgPfAmorConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfAmorConstModel();
+    }
+    if (StgPfWu2018ConstModel.class.getSimpleName().equals(constModel)) {
+      cm = new StgPfWu2018ConstModel();
     }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }
-    if (CompressiblePlaneStrainNeoHookeanConstitutiveModel.class.getSimpleName().equals(constModel)) {
-        cm = new CompressiblePlaneStrainNeoHookeanConstitutiveModel();
-    }
-    
     if (NeoHookeanConstModel.class.getSimpleName().equals(constModel)) {
       cm = new NeoHookeanConstModel();
     }

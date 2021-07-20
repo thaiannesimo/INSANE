@@ -2126,34 +2126,6 @@ public class IMatrix implements Serializable, Cloneable {
     }
     return mSel;
   }
-  
-  /**
-   * Delete a array of row indexes from current Matrix
-   * @param row a array of row indexes
-   * @return a new IMatrix
-   */
-  
-  public IMatrix delRow(int[] row) {
-    if (row.length == 0) {
-      return (IMatrix) this.clone();
-    }
-    IMatrix mSel = new IMatrix(this.numRow - row.length, this.numCol);
-    int p = 0;
-    for (int i = 0; i < this.numRow; ++i) {
-      if (listContains(row, i)) {
-        continue;
-      }
-      int q = 0;
-      for (int j = 0; j < this.numCol; ++j) {
-        mSel.matrix[p][q] = this.matrix[i][j];
-        ++q;
-      }
-      ++p;
-    }
-    return mSel;
-  }
-  
-  
 
   /**
    * Delete a specific Column from current Matrix.
@@ -2177,42 +2149,7 @@ public class IMatrix implements Serializable, Cloneable {
     }
     return mSel;
   }
-  
-  /**
-   * Delete a array of column indexes from current Matrix
-   * 
-   * @param col array of column indexes
-   * @return a new IMatrix
-   */
-  public IMatrix delCol(int[] col ) {
-    if (col.length == 0) {
-      return (IMatrix) this.clone();
-    }
-    IMatrix mSel = new IMatrix(this.numRow, this.numCol - col.length);
-    int q = 0;
-    for (int j = 0; j < this.numCol; j++) {
-      if (listContains(col, j)) {
-        continue;
-      }
-      int p = 0;
-      for (int i = 0; i < this.numRow; i++) {
-        mSel.matrix[p][q] = this.matrix[i][j];
-        ++p;
-      }
-      ++q;
-    }
-    return mSel;
-  }
 
-  protected boolean listContains(int[] list, int item) {
-    for (int i : list) {
-      if (i == item) {
-        return true;
-      }
-    }
-    return false;
-  }
-  
   /**
    * Matrix condition (2 norm).
    * 

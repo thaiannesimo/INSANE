@@ -256,8 +256,6 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
         } else {
           addRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
           addPreState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-          restraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
-          preState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
         }  
       }
       node.setNodeValues(Node.DOF_LABELS, dofLabels);
