@@ -435,7 +435,6 @@
         <xs:element minOccurs="0" ref="ShearModulus" />
         <xs:element minOccurs="0" ref="ShearModulus13" />
         <xs:element minOccurs="0" ref="ShearModulus23" />
-        <xs:element minOccurs="0" ref="BulkModulus" />
         <xs:element minOccurs="0" ref="ShearFactor" />
         <xs:element minOccurs="0" ref="ThermalCoeff" />
         <xs:element minOccurs="0" ref="Density" />
@@ -614,10 +613,8 @@
         <xs:element minOccurs="0" ref="BETHA_P" />
         <xs:element minOccurs="0" ref="W_0" />
         <xs:element minOccurs="0" ref="EnergeticDegradationFunction" />
-        <xs:element minOccurs="0" ref="EnergeticDegradationFunctionNew" />
         <xs:element minOccurs="0" ref="PlasticEnergeticDegradationFunction" />
         <xs:element minOccurs="0" ref="GeometricCrackFunction" />
-        <xs:element minOccurs="0" ref="GeometricCrackFunctionNew" />
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Mu" />
         <xs:element minOccurs="0" ref="Kappa" />
@@ -656,7 +653,6 @@
   <xs:element name="ShearModulus" type="xs:double" />
   <xs:element name="ShearModulus13" type="xs:double" />
   <xs:element name="ShearModulus23" type="xs:double" />
-  <xs:element name="BulkModulus" type="xs:double" />
   <xs:element name="ShearFactor" type="xs:double" />
   <xs:element name="ThermalCoeff" type="xs:double" />
   <xs:element name="Density" type="xs:double" />
@@ -822,39 +818,6 @@
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
   <xs:element name="CoupledDegradation" type="xs:boolean" />
-  
-  <xs:element name="EnergeticDegradationFunctionNew">
-  	<xs:complexType>
-  	  <xs:all>
-  	    <xs:element minOccurs="1" ref="EDFClass"/>
-  	    <xs:element minOccurs="0" ref="A1"/>
-  	    <xs:element minOccurs="0" ref="A2"/>
-  	    <xs:element minOccurs="0" ref="A3"/>
-  	    <xs:element minOccurs="0" ref="P"/>
-  	    <xs:element minOccurs="0" ref="K0"/>
-  	    <xs:element minOccurs="0" ref="eta1"/>
-  	    <xs:element minOccurs="0" ref="eta2"/>
-  	  </xs:all>
-  	</xs:complexType>
-  </xs:element>
-  <xs:element name="EDFClass" type="xs:string"/>
-  <xs:element name="A1" type="xs:double"/>
-  <xs:element name="A2" type="xs:double"/>
-  <xs:element name="A3" type="xs:double"/>
-  <xs:element name="P" type="xs:double"/>
-  <xs:element name="eta1" type="xs:double"/>
-  <xs:element name="eta2" type="xs:double"/>
-  
-  <xs:element name="GeometricCrackFunctionNew">
-  <xs:complexType>
-  	  <xs:all>
-		<xs:element minOccurs="1" ref="GCFClass"/>
-		<xs:element minOccurs="0" ref="XI"/>
-  	  </xs:all>
-  	</xs:complexType>
-  </xs:element> 
-  <xs:element name="GCFClass" type="xs:string"/>
-  <xs:element name="XI" type="xs:double"/>
 
   <xs:element name="ShearProperties">
     <xs:complexType>
