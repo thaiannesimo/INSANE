@@ -248,7 +248,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.subFromBVector(assembler.getNu());
 
       assembler.setNu(sel.getBVector());
-      assembler.setXp();
+      //assembler.setXp();
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
