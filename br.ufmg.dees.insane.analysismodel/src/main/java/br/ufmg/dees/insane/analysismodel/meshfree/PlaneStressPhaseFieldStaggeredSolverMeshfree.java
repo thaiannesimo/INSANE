@@ -157,8 +157,8 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
     // [ ni,y]
     for (int i = 0; i < columns; i++) {
       b.setElement(0, i, shape.getElement(0, i));
-      b.setElement(1, i, dg.getElement(0, 2 * i));
-      b.setElement(2, i, dg.getElement(1, 2 * i + 1));
+      b.setElement(1, i, dg.getElement(0, i));
+      b.setElement(2, i, dg.getElement(1, i));
     }
     
     return b;
@@ -168,7 +168,7 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
   public IMatrix getSmoothedMeshfreeReduccedAdditionalInternalVariablesOperator(IMatrix dg, IMatrix coords) {
     
     // Size
-    int columns = dg.getNumCol() / 2;
+    int columns = dg.getNumCol();
 
     // Initialization of the internal variables operator
     IMatrix b = new IMatrix(2, columns);
@@ -176,15 +176,15 @@ public class PlaneStressPhaseFieldStaggeredSolverMeshfree extends PlaneStressMes
     // [ ni,x]
     // [ ni,y]
     for (int i = 0; i < columns; i++) {
-      b.setElement(0, i, dg.getElement(0, 2 * i));
-      b.setElement(1, i, dg.getElement(1, 2 * i + 1));
+      b.setElement(0, i, dg.getElement(0, i));
+      b.setElement(1, i, dg.getElement(1, i));
     }
     
     return b;
   }
   
   @Override
-  public IMatrix reduceSolidToMatrix(Tensor tensor) {
+  public IMatrix reduceToVoigtMatrix(Tensor tensor) {
     IMatrix c = new IMatrix(3,3);
     double c11 = tensor.getValue(1, 1, 1, 1) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 1, 1)) / tensor.getValue(3, 3, 3, 3);
     double c12 = tensor.getValue(1, 1, 2, 2) - (tensor.getValue(1, 1, 3, 3) * tensor.getValue(3, 3, 2, 2)) / tensor.getValue(3, 3, 3, 3);

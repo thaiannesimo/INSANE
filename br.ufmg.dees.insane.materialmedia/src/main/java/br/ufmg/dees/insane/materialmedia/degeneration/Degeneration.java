@@ -93,6 +93,8 @@ public abstract class Degeneration implements Serializable {
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
   
+  public static final String LOCAL_SUPPORT_DOMAIN = "LOCAL_SUPPORT_DOMAIN";
+  
   public static final String INTEGRATION_CELL = "INTEGRATION_CELL";
   
   public static final String DOMAIN_VALUE = "DOMAIN_VALUE";
@@ -102,6 +104,8 @@ public abstract class Degeneration implements Serializable {
   public static final String MESHFREE_SHAPE_FUNCTIONS = "MESHFREE_SHAPE_FUNCTIONS";
   
   public static final String MESHFREE_SMOOTHED_INTVAR_OPERATOR = "MESHFREE_SMOOTHED_INTVAR_OPERATOR";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES = "MESHFREE_SHAPE_FUNCTIONS_SMOOTHED_DERIVATIVES";
   
   public static final String MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE = "MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE";
   
@@ -479,6 +483,7 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new PrescribedDegeneration());
     idgs.add(new Solid());
     idgs.add(new Thickness());
+    idgs.add(new PhaseFieldPrescribedDegeneration());
     return idgs;
   }
 

@@ -65,7 +65,7 @@ public class RPimShape extends MeshfreeShape {
     IVector aux = new IVector(supportNodes.size());
 
     //Computing the moment matrix and its inverse
-    IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverse();
+    IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverseJama();
 
     //The vector containing the basis functions evaluated at the informed point
     IVector p = this.getBasisFunction().getBasisFunctions(point);
@@ -89,7 +89,7 @@ public class RPimShape extends MeshfreeShape {
     ((RadialBasisFunctions) this.getBasisFunction()).setCenters(supportNodes);
 
     //Computing the moment matrix and its inverse
-    IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverse();
+    IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverseJama();
 
     //The shape functions vector
     IVector aux = this.getBasisFunction().getBasisFunctions(point);

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -191,7 +192,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * The discrete model.
    */
-  private MeshfreeModel discreteModel;
+  protected MeshfreeModel discreteModel;
 
   /**
    * A list of loadings.
@@ -243,6 +244,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   final String NEW_LINE_SEPARATOR = "\n";
 
   final String COMMA_DELIMITER = ",";
+  
+  private VtkWriter vtkWriter;
 
   /**
    * Default empty constructor.
@@ -5014,6 +5017,29 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 
   }
+  
+  public void fillVtkFilesFromInputData() {
+
+	  System.out.println("----------------------------------------------------");
+	  System.out.println("Fill the csv files of the discrete model");
+	  System.out.println("----------------------------------------------------");
+	  final long startTimeTot = System.currentTimeMillis();
+
+	  this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
+	  this.vtkWriter.SetNodesList(this.discreteModel.getNodesList());
+	  this.vtkWriter.SetVerticesList(this.discreteModel.getIntegrationCellsVertices());
+	  this.vtkWriter.setIntegrationDomainsList(this.discreteModel.getIntegrationDomains());
+	  this.vtkWriter.setBackgroundCellsList(this.discreteModel.getDomainTopology());
+	  
+	  this.vtkWriter.fillVtkIntegrationDomainsListFromInputData();
+	  this.vtkWriter.fillVtkBackgroundCellsListFromInputData();
+
+	  final long endTimeTot = System.currentTimeMillis();
+	  System.out.println("OPERATION SUCCEEDED");
+	  System.out.println("Total time:");
+	  System.out.println(endTimeTot - startTimeTot + " ms");
+	  System.out.println("----------------------------------------------------");
+  }
 
   /**
    * Fill a csv file containing the nodes of the model.
@@ -5967,7 +5993,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //          }
 
           //Appending the internal variables
-          IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          IVector intVar;
+          
+          if (((SmoothingDomain) intDom).getAnalysisModel() instanceof PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
+        	  intVar = ((SmoothingDomain) intDom).getGreenLagrangeStrainTensor();
+          } else {
+        	  intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          }
           for (int i = 0; i < intVar.getSize(); i++) {
             fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
             fileWriter.append(COMMA_DELIMITER);
@@ -6306,6 +6338,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    
+    //Fill vtk files
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    String step = "";
+    String loadFactor = "";
+    if (this.getSolution() instanceof SteadyState) {
+      step = "0";
+      loadFactor = "1";
+    } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+      step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
+    }
+    this.vtkWriter.fillNodalResults(this.discreteModel.getNodesList(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
+    this.vtkWriter.fillSmoothingDomainsResults(this.discreteModel.getIntegrationDomains(), 
+    		this.discreteModel.getGlobalAnalysisModel(), step);
     
     this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();

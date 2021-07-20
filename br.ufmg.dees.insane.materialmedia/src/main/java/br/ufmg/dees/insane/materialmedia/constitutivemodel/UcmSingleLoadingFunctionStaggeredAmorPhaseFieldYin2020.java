@@ -66,7 +66,7 @@ public class UcmSingleLoadingFunctionStaggeredAmorPhaseFieldYin2020 extends UcmS
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor c = this.mountCtTensor(am, mat, cv);
-    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceSolidToMatrix(c);
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceToVoigtMatrix(c);
     return resp;
   }
   

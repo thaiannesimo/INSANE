@@ -4248,6 +4248,56 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text);
               ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
             }
+            
+            //Read "<GeometricCrackFunctionNew ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunctionNew"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getFirstChildWithName(new QName(ns, "GCFClass")).getText().trim();
+              Iterator<Node> geoCrackItr = xmlElement.getChildElements();
+              HashMap<String, Double> geoCrackValues = new HashMap<>();
+              while (geoCrackItr.hasNext()) {
+                OMElement prop = (OMElement) geoCrackItr.next();
+                if (prop.getLocalName().trim().equals("GCFClass")){
+                  continue;
+                } else {
+                  geoCrackValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text, geoCrackValues);
+              ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
+            }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunctionNew"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getFirstChildWithName(new QName(ns, "EDFClass")).getText().trim();
+              Iterator<Node> energItr = xmlElement.getChildElements();
+              HashMap<String, Double> energDegValues = new HashMap<>();
+              while (energItr.hasNext()) {
+                OMElement prop = (OMElement) energItr.next();
+                if (prop.getLocalName().trim().equals("EDFClass")) {
+                  continue;
+                } else {
+                  energDegValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text, energDegValues);
+              if (g.requiresMatProperties()) {
+                try {
+                  g.setMaterialProperties(mat.getMaterialValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              if (g.requiresGeoCrackProperties()) {
+                try {
+                  g.setGeoCrackProperties(((PhaseFieldGeneralMaterial) mat).getAlpha().getGeoCrackFuncValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              g.initVariables();
+              ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
             //LIVIA PHASE-FIELD END
             
             // Read "<Lambda ...>"
