@@ -46,7 +46,8 @@ public interface PhaseFieldStaggeredAnalysisModelMeshfree {
    * according to the analysis model (the matrix B). This method receives 
    * as input a matrix containing the shape functions and their derivatives, 
    * and a matrix containing cartesian nodal coordinates.
-   * @param shape a matrix containing the shape functions and their derivatives
+   * @param shape a matrix containing the shape functions 
+   * @param dg a matrix containing the derivatives of the shape functions
    * @param coords a matrix containing cartesian nodal coordinates
    * @return the internal variables operator matrix
    */
@@ -62,7 +63,7 @@ public interface PhaseFieldStaggeredAnalysisModelMeshfree {
   
   /**
    * This method is used to get the reducced B matrix related with phase-field degrees of freedom.
-   * @param shape a matrix containing the shape functions and their derivatives
+   * @param dg a matrix containing the derivatives of the shape functions
    * @param coords a matrix containing cartesian nodal coordinates
    * @return the internal variables operator matrix
    */
@@ -98,7 +99,7 @@ public interface PhaseFieldStaggeredAnalysisModelMeshfree {
    * @param tensor The constitutive tensor.
    * @return Matrix D
    */
-  public IMatrix reduceSolidToMatrix(Tensor tensor);
+  public IMatrix reduceToVoigtMatrix(Tensor tensor);
   
   /**
    * This method mounts the complete strain tensor.

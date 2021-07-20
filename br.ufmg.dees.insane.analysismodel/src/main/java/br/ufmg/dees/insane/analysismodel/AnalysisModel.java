@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
@@ -42,7 +43,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -136,6 +136,28 @@ public abstract class AnalysisModel implements Serializable {
       IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the matrix representing the smoothed internal variables operator of 
+   * a smoothing domain. This method receives as input four matrices, containing 
+   * the shape functions, the smoothed shape functions, the coordinates 
+   * associated to the support nodes of the smoothing domain, and the nodal values 
+   * of the field variables.
+   * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
+   * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
+   * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
+   * @param nodalFieldVariables an instance of the class {@link IVector} containing the nodal values of the field variables
+   * @return an instance of the class {@link IMatrix}
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, 
+		  IMatrix coords, IVector nodalFieldVariables) {
+	  throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  public IVector getSmoothedGreenLagrangeStrainTensor(IMatrix shapeFunctions, IMatrix smoothedShapeFunctions,
+			IMatrix nodalCoordinates, IVector nodalFieldVariables) {
+	  throw new UnsupportedOperationException("Operation not supported");
+	}
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
@@ -932,6 +954,63 @@ public abstract class AnalysisModel implements Serializable {
 
   // Methods for nonlinear analysis
   /**
+   * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
+   * @param d The matrix containing local derivates of shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions in natural coordinates.
+   * @param c The matrix containing nodal coordinates in cartesian system.
+   * @return The matrix representing the transformation between internal variable and state variable (B)
+   */
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
+   * @param e The matrix representing the transformation between internal variable and state variable (B).
+   * @param p The matrix of material properties.
+   * @return The matrix B modified.
+   */
+  public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the dual internal variables matrix for a point used in non-linear analysis.
+   * @param a The IVector containing dual internal variables in the point.
+   * @return The dual internal variables matrix for a point used in non-linear analysis.
+   */
+  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the Almansi Internal Variables.
+   * @param d The matrix containing derivates of the shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions.
+   * @param c The matrix containing nodal coordinates.
+   * @param u The vector containing the nodal state variables
+   * @return the Almansi Internal Variables
+   */
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the Almansi Internal Variables.
+   * @param d The matrix containing derivates of the shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions.
+   * @param c The matrix containing nodal coordinates.
+   * @param u The vector containing the nodal state variables
+   * @return the Almansi Internal Variables
+   */
+  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
    * Returns the local Cartesian nodal coordinates matrix.
    * @param cn The Global Cartesian nodal coordinates matrix
    * @return The local Cartesian nodal coordinates matrix.
@@ -1083,7 +1162,6 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
-
     if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldStaggeredSolver();
     }
@@ -1093,6 +1171,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(PlaneStressPhaseFieldMonolithicSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldMonolithicSolver();
     }
+    if (s.equals(PlaneStrainPhaseFieldMonolithicSolver.class.getSimpleName())) {
+        return new PlaneStrainPhaseFieldMonolithicSolver();
+      }
     if (s.equals(Axisymmetric.class.getSimpleName())) {
       return new Axisymmetric();
     }
@@ -1350,6 +1431,12 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(EmbeddedBond.class.getSimpleName())) {
       return new EmbeddedBond();
+    }
+    if (s.equals(PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain();
+    }
+    if (s.equals(PlaneStrainTotalLagrangianGreenLagrangeStrain.class.getSimpleName())) {
+        return new PlaneStrainTotalLagrangianGreenLagrangeStrain();
     }
     if (s.equals("CompositeReinforcedConcrete_PlaneStress")) {
       CompositeReinforcedConcrete am = new CompositeReinforcedConcrete();
