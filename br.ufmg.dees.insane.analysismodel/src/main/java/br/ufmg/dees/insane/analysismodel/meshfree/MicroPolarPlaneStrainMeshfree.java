@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 import br.ufmg.dees.insane.analysismodel.MicroPolarPlaneStrain;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**MicroPolarPlaneStrainMeshfree.
  * @author lapo
@@ -88,12 +87,6 @@ public class MicroPolarPlaneStrainMeshfree extends MicroPolarPlaneStrain {
     }
 
     return b;
-  }
-  
-  @Override
-  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords, 
-		  IVector nodalFieldVariables) {
-    return this.getSmoothedInternalVariablesOperator(shapes, smoothedShapes, coords);
   }
 
   @Override
