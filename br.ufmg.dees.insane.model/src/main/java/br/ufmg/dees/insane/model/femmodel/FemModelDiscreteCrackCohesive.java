@@ -418,7 +418,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     cohesiveLaw.setFt(2.5);
     cohesiveLaw.setGf(0.00002);
     cohesiveLaw.setWe(0.0);
-    cohesiveLaw.setWc(0.00002);
+    cohesiveLaw.setWc(0.1);
     CohesiveMaterial material = new CohesiveMaterial();
 
     material.setCohesiveLaw(cohesiveLaw);
@@ -446,30 +446,37 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     // adicionando a força coesiva do nó já existente ao modelo
     FemLoading load_1 = new FemLoading();
-    load_1.setLabel("CohesiveLoad" + labelCohesiveElm);
-    DoublePointValues dpv = new DoublePointValues();
-    dpv.addPointValue(stress.getElement(1));
-    dpv.addPointValue(0.0);
-    load_1.setNodalValues(elmNode.getNode(), dpv);
+    load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
+    
+    DoublePointValues dpv1 = new DoublePointValues();
+    dpv1.addPointValue(stress.getElement(0));
+    dpv1.addPointValue(0.0);
+    load_1.setNodalValues(elmNode.getNode(), dpv1);
     this.add(load_1);
-    ScalarFunction aux = this.getScalarFunctionsList().get(0);
+    
     LoadCase loadCase_1 = new LoadCase();
-    loadCase_1.setLabel("CohesiveLoad" + labelCohesiveElm);
+    loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
     loadCase_1.setIsIncremental(false);
-    loadCase_1.setScalarFunction(aux);
-
-    this.getLoadCombinationsList().get(0).add(loadCase_1);
 
     // adicionando a força coesiva do novo nó ao modelo
     FemLoading load_2 = new FemLoading();
     load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-    load_2.setNodalValues(newElmNode.getNode(), dpv);
+   
+    DoublePointValues dpv2 = new DoublePointValues();
+    dpv2.addPointValue(-stress.getElement(0));
+    dpv2.addPointValue(0.0);
+    load_2.setNodalValues(newElmNode.getNode(), dpv2);
     this.add(load_2);
+    
     LoadCase loadCase_2 = new LoadCase();
     loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
     loadCase_2.setIsIncremental(false);
+  
+    ScalarFunction aux = this.getScalarFunctionsList().get(0);
+    loadCase_1.setScalarFunction(aux);
     loadCase_2.setScalarFunction(aux);
     
+    this.getLoadCombinationsList().get(0).add(loadCase_1);
     this.getLoadCombinationsList().get(0).add(loadCase_2);
 
   }
