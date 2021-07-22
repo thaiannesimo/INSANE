@@ -48,20 +48,20 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
   private static Double ly = 3200.0;    // -- length Y direction
   private static Double lz = 400.0;     // -- thickness Z direction
   private static Double span = 100.0;   // -- central top square span
-  private static Double notchY = 1575.0 - 0.5 * span;  // -- notch depth
+  private static Double notchY = 1575.0 - 0.5 * span;   // -- notch depth
   private static Double notchW = 20.0;                  // -- notch width (unavailable mesaure)
   private static Double bottonGap = 60.0;               // -- distance from without cells
   private static Double loadW = 20.0;                   // -- load area: length y
   
-  private static int nCellsY = 12;     //-- num. cells dir. y
-  private static int ndivNotchY = 3;   //-- num. divisions along notch length
+  private static int nCellsY = 25;     //-- num. cells dir. y
+  private static int ndivNotchY = 10;   //-- num. divisions along notch length
   private static int ndivXcenter = 2;  //-- num. vertical divisions far from notch
-  private static int ndivXout = 2;     //-- num. vertical divisions close from notch
+  private static int ndivXout = 3;     //-- num. vertical divisions close from notch
   private static int neZ = 4;          //-- num. cells dir. z = num. b.elem. dir. z
   
   private static Double[] dispCtrlParameters = new Double[] { 49., 1., +1.0 };
 
-  private static Double f = 10000.0;  //-- 1000 = 1 kN (Areias and Belytschko results ares between 0-160kN) 
+  private static Double f = 1000.0;  //-- 1000 = 1 kN (Areias and Belytschko results ares between 0-160kN) 
   
   // ----------------------------------------------
 
@@ -1018,9 +1018,10 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
 
     ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
 //    GeometryVolume volumA = new GeometryVolume("volumA", si5bc, si4bc, sib45, sLRc45, sRbc4, sLbc4);
-    GeometryVolume volumA = new GeometryVolume("volumA", si4bc, si5bc, sib45, sLRc45, sRbc4, sLbc4);
+//    GeometryVolume volumA = new GeometryVolume("volumA", si4bc, si5bc, sib45, sLRc45, sRbc4, sLbc4);
+//    GeometryVolume volumA = new GeometryVolume("volumA", sib45, sLRc45, sRbc4, sLbc4, si4bc, si5bc);
+    GeometryVolume volumA = new GeometryVolume("volumA", si5bc, si4bc, sLRc45, sib45, sRbc4, sLbc4);
     
-
     volumeGeometry.add(volumA);
     // -------------------------
 

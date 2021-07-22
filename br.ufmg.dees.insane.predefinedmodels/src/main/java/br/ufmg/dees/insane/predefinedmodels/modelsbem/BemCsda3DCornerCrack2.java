@@ -72,8 +72,8 @@ public class BemCsda3DCornerCrack2 extends BemModelInstance {
   private static double notchW = 0.50;      // -- between notches faces
   private static double notchA = 2.5;       // -- notch dimension
   // ----------------------------------------------
-  private static int nunDivRadial = 4;      // -- num divisions of notch A (numDivRadial x 2)
-  private static int nunDivNotchToCorner = 15;
+  private static int nunDivRadial = 5;      // -- num divisions of notch A (numDivRadial x 2)
+  private static int nunDivNotchToCorner = 20;
   private static int nunDivHigth = 3;       // -- num divisions from botton (top) to notch strip
   // ----------------------------------------------
   private static Double[] dispCtrlParameters = new Double[] { 31., 3., +0.4 };  // +0.5

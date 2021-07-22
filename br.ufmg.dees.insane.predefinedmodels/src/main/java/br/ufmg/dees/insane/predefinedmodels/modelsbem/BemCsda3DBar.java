@@ -76,8 +76,8 @@ public class BemCsda3DBar extends BemModelInstance {
   // ----------------------------------------------
   
   private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 1;
-  private static int nunFactorlessElementsZ = 1;
+  private static int nunFactorlessElementsY = 2;
+  private static int nunFactorlessElementsZ = 2;
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   
@@ -132,7 +132,7 @@ public class BemCsda3DBar extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
       boolean sd = true;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};  //{gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
+      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 1.0, 0.9};  //{gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }

@@ -53,7 +53,7 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  //public static final String MAIN_FOLDER = "K:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
   //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
   public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
@@ -61,13 +61,14 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
- // private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
@@ -75,9 +76,9 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
 
-  private static int threadsToAssembly = 4;  //@ default = 8
+  private static int threadsToAssembly = 8;  //@ default = 8
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;    // *
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -107,7 +108,7 @@ public class SolverPreDefinedModel {
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;  // C
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;  // NONE
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;  // NONE
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;   // C
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -131,7 +132,7 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;   // *
-  private static String shapeType3D = ShapeTypeSelector.CONSTANT;   // *
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
@@ -139,7 +140,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // *
 
-  private static boolean progressiveCellActivation = false;    // *
+  private static boolean progressiveCellActivation = true;    // *
 
   private static boolean allowStrayNodes = false;
   
@@ -1366,7 +1367,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_SURFACE_CRACK_1,
     BEM_CSDA_3D_ECHAVES2003,
     BEM_CSDA_3D_AREIAS_BELYTSCHKO2005,
-    BEM_CSDA_AREIAS_BELYTSCHKO2005
+    BEM_CSDA_AREIAS_BELYTSCHKO2005,
+    BEM_CSDA_ECHAVES2003
   }
 
 }

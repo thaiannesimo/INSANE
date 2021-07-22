@@ -16,19 +16,14 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
-import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
-import br.ufmg.dees.insane.predefinedmodels.meshing.StrayNodes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.util.ArrayList;
 
 /** This class reproduces the wedge splitting model presented as an example
@@ -52,18 +47,18 @@ public class BemCsdaAreiasBelytschko2005 extends BemModelInstance {
   private static Double lz = 400.0;     // -- thickness
   private static Double span = 100.0;   // -- central top square span
   private static Double notchY = 1575.0 - 0.5 * span;  // -- notch depth
-  private static Double notchW = 10.0;                  // -- notch width (unavailable mesaure)
+  private static Double notchW = 5.0;                  // -- notch width (unavailable mesaure)
   private static Double bottonGap = 60.0;               // -- distance from without cells
-  private static Double loadW = 10.0;                   // -- load area: length y
+  private static Double loadW = 20.0;                   // -- load area: length y
   
-  private static int nCellsY = 30;     //-- num. cells dir. y
+  private static int nCellsY = 100;     //-- num. cells dir. y
   private static int ndivNotchY = 20;   //-- num. divisions along notch length
-  private static int ndivXcenter = 8;  //-- num. vertical divisions far from notch
-  private static int ndivXout = 6;     //-- num. vertical divisions close from notch
+  private static int ndivXcenter = 10;  //-- num. vertical divisions far from notch
+  private static int ndivXout = 8;     //-- num. vertical divisions close from notch
   
   private static Double[] dispCtrlParameters = new Double[] { 17., 1., +1.0 };
 
-  private static Double f = 38931.03;  //-- 1000 = 1 kN (Areias and Belytschko results ares between 0-160kN) 38931.03 
+  private static Double f = 1000.0;  //-- 1000 = 1 kN (Areias and Belytschko results ares between 0-160kN) 38931.03 
   
   // ----------------------------------------------
 
@@ -207,8 +202,8 @@ public class BemCsdaAreiasBelytschko2005 extends BemModelInstance {
     edgesGeometry.add(ea56);
     edgesGeometry.add(ea67);
     edgesGeometry.add(ea78);
-    GeometryEdge e8ab = new GeometryLine("e8ab", Mesh.BPV_FF, v8a, v8b, 1, Shapes.LINEAR);
-    GeometryEdge e8bc = new GeometryLine("e8bc", Mesh.BPV_FF, v8b, v8c, nCellsY, Shapes.LINEAR);
+    GeometryEdge e8ab = new GeometryLine("e8ab", Mesh.BPV_FF, v8a, v8b, 2, Shapes.LINEAR);
+    GeometryEdge e8bc = new GeometryLine("e8bc", Mesh.BPV_FF, v8b, v8c, ndivNotchY, Shapes.LINEAR);
     GeometryEdge e8cd = new GeometryLine("e8cd", Mesh.BPV_FF, v8c, v8d, ndivNotchY, Shapes.LINEAR);
     GeometryEdge e8de = new GeometryLine("e8de", Mesh.BPV_FF, v8d, v8e, 1, Shapes.LINEAR);
     GeometryEdge e8ef = new GeometryLine("e8ef", Mesh.BPV_FF, v8e, v8f, 1, Shapes.LINEAR);
@@ -254,8 +249,8 @@ public class BemCsdaAreiasBelytschko2005 extends BemModelInstance {
     GeometryEdge e1fe = new GeometryLine("e1fe", Mesh.BPV_FF, v1f, v1e, 1, Shapes.LINEAR);
     GeometryEdge e1ed = new GeometryLine("e1ed", Mesh.BPV_FF, v1e, v1d, 1, Shapes.LINEAR);
     GeometryEdge e1dc = new GeometryLine("e1dc", Mesh.BPV_FF, v1d, v1c, ndivNotchY, Shapes.LINEAR);
-    GeometryEdge e1cb = new GeometryLine("e1cb", Mesh.BPV_FF, v1c, v1b, nCellsY, Shapes.LINEAR);
-    GeometryEdge e1ba = new GeometryLine("e1ba", Mesh.BPV_FF, v1b, v1a, 1, Shapes.LINEAR);
+    GeometryEdge e1cb = new GeometryLine("e1cb", Mesh.BPV_FF, v1c, v1b, ndivNotchY, Shapes.LINEAR);
+    GeometryEdge e1ba = new GeometryLine("e1ba", Mesh.BPV_FF, v1b, v1a, 2, Shapes.LINEAR);
     edgesGeometry.add(e1fe);
     edgesGeometry.add(e1ed);
     edgesGeometry.add(e1dc);
