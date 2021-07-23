@@ -193,7 +193,7 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
 
     double stress = 0;
 
-    if (w > we) {
+    if (w >= we) {
       if (w < wc) {
         stress = ft * Math.exp(-ft * (w - we) / gf);
       } else {

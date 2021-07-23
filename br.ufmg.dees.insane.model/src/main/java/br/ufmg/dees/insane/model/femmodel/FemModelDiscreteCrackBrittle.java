@@ -28,24 +28,11 @@ package br.ufmg.dees.insane.model.femmodel;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
-import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SiDamage2;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -65,7 +52,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     Iterator<Node> iterator = this.getNodesList().iterator();
     int nNewLabel = this.getNodesList().size();
-    int nlabelCohesiveElm = this.getNumberOfElements();
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
     ArrayList<Node> crackNodes = new ArrayList<Node>();
 
@@ -141,10 +127,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
 
-//          nlabelCohesiveElm += 1;
-//          String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-//          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
-
         }
 
         double cx = 0.0;
@@ -207,6 +189,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.getNodesList().add(newNodelsList.get(i));
     }
+
   }
 
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
@@ -384,57 +367,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return newElmnode;
   }
 
-  public void insertCohesiveElm(ElementNode newElmNode, ElementNode elmNode, String labelCohesiveElm) {
-
-    UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
-
-    // inserindo shape
-    L2 shp = new L2();
-    cohesiveElm.setShape(shp);
-
-    // inserindo ProblemDriver
-    cohesiveElm.setMyProblemDriver(this.getProblemDriver());
-
-    // dúvida IntegrationPointType(0)
-    cohesiveElm.setIntegrationPointType(0);
-
-    // label
-    cohesiveElm.setLabel(labelCohesiveElm);
-
-    ArrayList<ElementNode> incidence = new ArrayList();
-    incidence.add(newElmNode);
-    incidence.add(elmNode);
-    cohesiveElm.setIncidence(incidence);
-
-    CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
-    cohesiveElm.setConstitutiveModel(constmodel);
-
-    CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
-    cohesiveLaw.setFt(2.5);
-    cohesiveLaw.setGf(0.00002);
-    cohesiveLaw.setWe(0.0);
-    cohesiveLaw.setWc(0.00002);
-    CohesiveMaterial material = new CohesiveMaterial();
-
-    material.setCohesiveLaw(cohesiveLaw);
-
-    // degeneração
-    PrescribedDegeneration dgn = new PrescribedDegeneration();
-    dgn.setArea(1.0);
-    dgn.setMaterial(material);
-
-    cohesiveElm.addDegeneration(dgn);
-
-    // Line2D aModel = new Line2D();
-    ContactPointPlane aModel = new ContactPointPlane();
-    cohesiveElm.setAnalysisModel(aModel);
-
-    String aGlobalModel = this.getAnalysisModelsList().get(0).getLabel();
-    cohesiveElm.setGlobalAnalysisModel(this.getAnalysisModel(aGlobalModel));
-    cohesiveElm.init();
-
-    this.getElementsList().add(cohesiveElm);
-
-  }
+ 
 
 }

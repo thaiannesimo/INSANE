@@ -3152,6 +3152,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
               if (mat instanceof Concrete) {
                 mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              } else if (mat instanceof FractureMechanicsBasedMaterials) {
+                mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
               } else if (mat instanceof ExponentialDamage) {
                 mat.setMaterialValues(ExponentialDamage.F_T, Double.parseDouble(text));
               } else if (mat instanceof BrittleMaterial) {

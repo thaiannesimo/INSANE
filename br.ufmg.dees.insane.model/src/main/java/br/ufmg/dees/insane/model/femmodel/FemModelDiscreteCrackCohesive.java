@@ -415,8 +415,8 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     cohesiveElm.setConstitutiveModel(constmodel);
 
     CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
-    cohesiveLaw.setFt(2.5);
-    cohesiveLaw.setGf(0.00002);
+    cohesiveLaw.setFt(3.5);
+    cohesiveLaw.setGf(0.02);
     cohesiveLaw.setWe(0.0);
     cohesiveLaw.setWc(0.1);
     CohesiveMaterial material = new CohesiveMaterial();
@@ -453,6 +453,10 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     dpv1.addPointValue(0.0);
     load_1.setNodalValues(elmNode.getNode(), dpv1);
     this.add(load_1);
+    
+    
+    IVector f =cohesiveElm.getF();
+    f.scale(-1.0);
     
     LoadCase loadCase_1 = new LoadCase();
     loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
