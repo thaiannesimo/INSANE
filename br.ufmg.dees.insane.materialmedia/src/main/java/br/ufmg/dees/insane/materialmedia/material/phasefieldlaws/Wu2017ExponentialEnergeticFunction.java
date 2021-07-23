@@ -42,7 +42,7 @@ public class Wu2017ExponentialEnergeticFunction extends Wu2017EnergeticFunction 
     double k0 = this.getK0();
     double a1 = 2 * e0 * gf * xi / (ft * ft * c0 * l0);
     double p = this.getP();
-    double a2 = 1.0 / xi * (Math.pow(4 * Math.PI * xi * xi / c0, 2 / 3) + 1) - (p + 1);
+    double a2 = 1.0 / xi * (Math.pow(4 * Math.PI * xi * xi / c0, 2.0 / 3.0) + 1.0) - (p + 1.0);
     
     this.setA1(a1);
     this.setA2(a2);
