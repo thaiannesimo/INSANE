@@ -797,6 +797,7 @@
   	<xs:complexType>
   	  <xs:all>
   	    <xs:element minOccurs="1" ref="EDFClass"/>
+  	    <xs:element minOccurs="0" ref="Ft"/>
   	    <xs:element minOccurs="0" ref="A1"/>
   	    <xs:element minOccurs="0" ref="A2"/>
   	    <xs:element minOccurs="0" ref="A3"/>
