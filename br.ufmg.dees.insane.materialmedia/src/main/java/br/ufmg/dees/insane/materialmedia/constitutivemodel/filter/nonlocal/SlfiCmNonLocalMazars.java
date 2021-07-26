@@ -81,7 +81,7 @@ public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproa
 
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-    cv.put(SlfiCmMazars.STRESS_TENSOR, stress);
+    cv.put(SlfiCmMazars.STRESS_TENSOR_TRIAL, stress);
 
     Tensor principalStress = new Tensor(2);
     principalStress = elasticTensor.ijkldotkl(strainEigenvalues);

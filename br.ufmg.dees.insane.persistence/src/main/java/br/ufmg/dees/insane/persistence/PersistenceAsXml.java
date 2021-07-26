@@ -130,6 +130,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropola
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
@@ -9560,27 +9561,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_T)) {
+        if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_T)) {
           OMElement elmgf = fac.createOMElement("Aph_T", omNs);
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_T))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_T))));
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_C)) {
+        if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_C)) {
           OMElement elmgf = fac.createOMElement("Aph_C", omNs);
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_C))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_C))));
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_T)) {
+        if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_T)) {
           OMElement elmgf = fac.createOMElement("Betha_T", omNs);
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_T))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_T))));
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_C)) {
+        if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_C)) {
           OMElement elmgf = fac.createOMElement("Betha_C", omNs);
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_C))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_C))));
           elmMaterial.addChild(elmgf);
         }
         

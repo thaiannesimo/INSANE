@@ -69,24 +69,11 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
   /** The tension resistance limit of this Material . */
   public static final String KAPPA_0 = "KAPPA_0";
 
-  /** The tension resistance limit of this Material . */
-  public static final String KAPPA_0_T = "KAPPA_0_T";
-
-  /** The tension resistance limit of this Material . */
-  public static final String KAPPA_0_C = "KAPPA_0_C";
-
   /** The tension stretch limit of this Material. */
   public static final String ALPHA = "Aph";
-  public static final String ALPHA_T = "Aph_T";
-  public static final String ALPHA_C = "Aph_C";
 
   /** The tension stretch limit of this Material. */
   public static final String BETHA = "BETHA";
-
-  /** The tension stretch limit of this Material. */
-  public static final String BETHA_T = "BETHA_T";
-
-  public static final String BETHA_C = "BETHA_C";
 
   /** The zero value of this Material. */
   private static final double ZERO = 0.000000001;

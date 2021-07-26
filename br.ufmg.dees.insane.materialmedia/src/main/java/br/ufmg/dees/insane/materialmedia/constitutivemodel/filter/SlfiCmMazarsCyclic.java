@@ -82,7 +82,7 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
 
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-    cv.put(SlfiCmMazars.STRESS_TENSOR, stress);
+    cv.put(SlfiCmMazars.STRESS_TENSOR_TRIAL, stress);
 
     Tensor principalStress = new Tensor(2);
     principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
@@ -323,7 +323,7 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
     cv.put(SlfiCmMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazars.STRAIN_TENSOR, strcv);
-    cv.put(SlfiCmMazars.STRESS_TENSOR, strcv);
+    cv.put(SlfiCmMazars.STRESS_TENSOR_TRIAL, strcv);
     cv.put(SlfiCmMazars.STRAIN_EIGENVALUES, strcv);
     cv.put(SlfiCmMazars.STRESS_EIGENVALUES, strcv);
     cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
