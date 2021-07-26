@@ -26,7 +26,8 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
+  //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -88,6 +89,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
 
+    // Save file
+    simulationManager.setWriteOutputFile(true);
+
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
 
@@ -118,7 +122,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
+    deg.setThickness(8.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
@@ -156,17 +160,17 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(155.0, 40.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 4.71238898038;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(155.0, 25.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 4.71238898038;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;

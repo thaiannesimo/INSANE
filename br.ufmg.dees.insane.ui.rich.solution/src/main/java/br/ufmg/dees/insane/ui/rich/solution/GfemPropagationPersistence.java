@@ -15,7 +15,8 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
+  //static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4soGFEM";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -66,7 +67,7 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setGlobalSolverType(201);
 
     // Crack Propagation
 
@@ -78,17 +79,17 @@ public class GfemPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(7.0, 8.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(155.0, 40.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 3.14159265358;
+    double firstTheta = 4.71238898038;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(5.0, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(155.0, 25.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.14159265358;
+    double secondTheta = 4.71238898038;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
