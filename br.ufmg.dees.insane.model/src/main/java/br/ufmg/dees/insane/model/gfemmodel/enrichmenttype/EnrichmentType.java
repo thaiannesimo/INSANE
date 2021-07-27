@@ -429,4 +429,11 @@ public abstract class EnrichmentType {
    */
   public abstract void setOriginalShape(Shape originalShape);
 
+  public int getAddedDofs() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+  
+  
+
 }
