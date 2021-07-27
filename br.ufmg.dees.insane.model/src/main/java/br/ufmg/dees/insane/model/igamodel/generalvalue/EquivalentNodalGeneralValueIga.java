@@ -11,13 +11,18 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.EquivalentNodalGeneralValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
+
+import java.util.ArrayList;
 
 public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue {
 
@@ -89,7 +94,14 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
 
     int nrowns = 0;
     int ncol = 0;
-    int[] integrationOrder = ((QuadrilateralIga) this.getElement()).getIntegrationOrder();
+
+    int[] integrationOrder = null;
+    if (this.getElement() instanceof XigaElement) {
+      integrationOrder = ((QuadrilateralIga) this.getElement().getParametricElm()).getIntegrationOrder();
+    } else {
+      integrationOrder = ((QuadrilateralIga) this.getElement()).getIntegrationOrder();
+    }
+
     int iO = integrationOrder[0];
 
     if (this.getElement().elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
@@ -148,12 +160,143 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
       // this.getElement().getIncidence());
 
       if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
-        //stiffnessMatrixPm = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+        // stiffnessMatrixPm = new
+        // IMatrix(this.getElement().getNumberOfDegreesOfFreedom(),
+        // this.getElement().getNumberOfDegreesOfFreedom());
         stiffnessMatrixPm.setZero();
         finalStiffnessMatrixPm.add(stiffnessMatrixPm);
       } else {
 
         IMatrix n = this.getStateVariableFunctionMatrix(rst);
+
+        // karla doutorado
+
+        boolean indicadorX = true;
+        boolean indicadorY = true;
+        IVector VectorZero = new IVector(this.getElement().getNumberOfDegreesOfFreedom());
+
+        for (int in = 0; in < this.getElmValue().getPointValuesList().size(); in++) {
+
+          if (this.getElmValue().getPointValuesList().get(in).getNature(0) == false) {
+            indicadorX = false;
+          }
+          if (this.getElmValue().getPointValuesList().get(in).getNature(1) == false) {
+            indicadorY = false;
+          }
+
+        }
+
+        int contador = n.getNumCol() / 2;
+        if (indicadorX == false) {
+          int marcador = 0;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
+        }
+
+        if (indicadorY == false) {
+          int marcador = 1;
+          for (int col = 0; col < contador; col++) {
+            n.setColumn(col + marcador, VectorZero);
+            marcador++;
+          }
+        }
+
+        // Karla doutorado
+
+        stiffnessMatrixPm.mulTransposeLeft(n, n);
+        stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+        finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the contribution
+                                                       // of
+                                                       // each Gauss point
+      }
+    }
+    return finalStiffnessMatrixPm;
+  }
+  
+  public IMatrix getXigaStiffnessMatrixPm() {
+
+    IMatrix finalStiffnessMatrixPm;
+
+    finalStiffnessMatrixPm = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+
+    int nrowns = 0;
+    int ncol = 0;
+
+    int[] integrationOrder = null;
+    if (this.getElement() instanceof XigaElement) {
+      integrationOrder = ((QuadrilateralIga) this.getElement().getParametricElm()).getIntegrationOrder();
+    } else {
+      integrationOrder = ((QuadrilateralIga) this.getElement()).getIntegrationOrder();
+    }
+
+    int iO = integrationOrder[0];
+
+    if (this.getElement().elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      nrowns = 1;
+      ncol = iO;
+    }
+
+    IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+    IVector weight = new IVector(ncol);
+
+    if (this.getElement().elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      IntegrationPoint ip = new GaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+      }
+
+      for (int m = 0; m < (iO); m++) {
+        weight.setElement(m, ip.getWeight(iO - 1, m));
+      }
+    }
+
+    IMatrix integrationPointsNaturalCoords = ipMatrix;
+    IVector integrationPointsWeights = weight;
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double j = this.getTransformationFactor(naturalCoords); // The
+                                                              // transformation
+                                                              // factor between
+                                                              // global and
+                                                              // value natural
+                                                              // system
+
+      /*
+       * if (element.getAnalysisModel() instanceof Axisymmetric) { j *=
+       * this.getAxisymmetricFactor(naturalCoords); } if (this.element
+       * instanceof Tetrahedral) { j = j / 6; }
+       */
+
+      // IMatrix stiffnessMatrixPM = new
+      // IMatrix(this.element.getNumberOfDegreesOfFreedom(),
+      // this.element.getNumberOfDegreesOfFreedom());
+
+      IMatrix stiffnessMatrixPm;
+
+      stiffnessMatrixPm = new IMatrix(this.getElement().getNumberOfDegreesOfFreedom(), this.getElement().getNumberOfDegreesOfFreedom());
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
+                                                                   // coordinates
+                                                                   // in the
+                                                                   // parent
+                                                                   // element
+                                                                   // system
+      // IMatrix n = this.getStateVariableFunctionMatrix(rst,
+      // this.getElement().getIncidence());
+
+      if (rst[0] < -1 || rst[0] > 1 || rst[1] < -1 || rst[1] > 1) {
+        // stiffnessMatrixPm = new
+        // IMatrix(this.getElement().getNumberOfDegreesOfFreedom(),
+        // this.getElement().getNumberOfDegreesOfFreedom());
+        stiffnessMatrixPm.setZero();
+        finalStiffnessMatrixPm.add(stiffnessMatrixPm);
+      } else {
+
+        IMatrix n = this.getStateVariableFunctionMatrix(rst,this.getElement().getIncidence());
 
         // karla doutorado
 
@@ -472,4 +615,39 @@ public class EquivalentNodalGeneralValueIga extends EquivalentNodalGeneralValue 
     }
     return finalStiffnessMatrixPn;
   }
+
+  public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
+    int numberOfNodes = incidence.size();
+    int problemDimension = this.getElement().getNode(0).getDofLables().getSize(); // Attention!!
+    // Taking problem dimension from
+    // number of dof lables in the
+    // first node from element!!
+    //IMatrix cE=null;
+    //IVector wE=null;
+    //cE = ((QuadrilateralIga) this.getElement()).getcE();
+    //wE = ((QuadrilateralIga) this.getElement()).getWeightElement();
+    IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
+    for (int i = 0; i < numberOfNodes; i++) {
+      if (problemDimension == 1) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+      } else if (problemDimension == 2) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+      } else if (problemDimension == 3) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+        cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+      }
+    }
+
+    IVector naturalCoordsInGlobalCoords = this.getElement().getCartesianPointCoords(naturalCoords);
+    IMatrix localDerivates = this.getElement().getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
+    // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
+    // naturalCoordsInGlobalCoords, cN, incidence);
+    IMatrix shape = ((EnrichedShapeXiga) this.getElement().getShape()).getShapeFunction(naturalCoords, this.getElement());
+    IMatrix n = this.getElement().getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    return n;
+  }
+
 }
+

@@ -18346,9 +18346,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       }
 
+      model.getNodesList().get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
       if (enrichList.isEmpty() == false) {
-        model.getNodesList().get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
-
         int tamanho = enrichList.size();
 
         StringPointValues spv = new StringPointValues();

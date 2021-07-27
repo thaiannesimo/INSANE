@@ -23,6 +23,8 @@ package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.XigaPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.XigaPlaneStress;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -69,10 +71,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
-    if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
+    if (localElement.getAnalysisModel() instanceof GFemPlaneStress||localElement.getAnalysisModel() instanceof XigaPlaneStress) {
       k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
           / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
-    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain||localElement.getAnalysisModel() instanceof XigaPlaneStrain) {
       k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 
@@ -163,10 +165,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
-    if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
+    if (localElement.getAnalysisModel() instanceof GFemPlaneStress||localElement.getAnalysisModel() instanceof XigaPlaneStress) {
       k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
           / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
-    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain||localElement.getAnalysisModel() instanceof XigaPlaneStrain) {
       k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 
@@ -273,10 +275,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
     double k = 0;
-    if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
+    if (localElement.getAnalysisModel() instanceof GFemPlaneStress||localElement.getAnalysisModel() instanceof XigaPlaneStress) {
       k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
           / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
-    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+    } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain||localElement.getAnalysisModel() instanceof XigaPlaneStrain) {
       k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
     }
 

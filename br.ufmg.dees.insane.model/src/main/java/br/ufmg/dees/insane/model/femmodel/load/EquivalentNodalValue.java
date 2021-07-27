@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -390,6 +391,76 @@ public abstract class EquivalentNodalValue {
     }
     return feq;
   }
+  
+  
+  //Karla doutorado
+  /**
+   * Obtains the equivalente nodal values based on the integration of the state
+   * variable shape function matrix times the prescribed dual value vector.
+   * 
+   * @return A vector with the Equivalente Nodal value
+   */
+  public IVector getXigaEquivalentNodalValues() {
+
+    IVector feq;
+    if (((XigaElement) this.element).isStep3()) {
+      feq = new IVector(((XigaElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+    } else {
+      feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+    }
+
+    feq.zero();
+
+    // using same integration order from element to integrate elementLoad
+    int[] integrationOrder = ((XigaElement) this.element).getIntegrationOrder();
+    int iO = integrationOrder[0];
+
+    if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((XigaElement) this.element).getElm()) instanceof Triangular))
+        || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((XigaElement) this.element).getElm() instanceof Tetrahedral)))) {
+      if ((iO == 45) || (iO == 17) || (iO == 15) || (iO == 5) || (iO == 29) || (iO == 11)) {
+        // if ((iO==11)) {
+        iO = 13;
+      }
+    }
+
+    IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsNaturalCoords(iO);
+    IVector integrationPointsWeights = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsWeights(iO);
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
+                                                                   // coordinates
+                                                                   // in the
+                                                                   // parent
+                                                                   // element
+                                                                   // system
+
+      IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+
+      IVector load = this.getLoadVector(naturalCoords); // Load vector as an
+                                                        // interpolation of the
+                                                        // load function
+
+      double j = this.getTransformationFactor(naturalCoords); // The
+                                                              // transformation
+                                                              // factor between
+                                                              // global and load
+                                                              // natural system
+
+      if (element.getAnalysisModel() instanceof Axisymmetric || element.getAnalysisModel() instanceof HeatTransferAxisymmetric) {
+        j *= this.getAxisymmetricFactor(naturalCoords);
+      }
+
+      n.transpose();
+      IVector feqi = n.mul(load);
+      feqi.scale(integrationPointsWeights.getElement(i) * (j));
+      feq.add(feqi); // adds the contribution of each Gauss point
+    }
+    return feq;
+  }
+  
+  //Karla doutorado
 
   /**
    * Obtains the equivalente nodal values based on the integration of the state

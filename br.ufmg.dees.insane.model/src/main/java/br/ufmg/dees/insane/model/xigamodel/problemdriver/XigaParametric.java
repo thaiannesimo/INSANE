@@ -1,6 +1,8 @@
 package br.ufmg.dees.insane.model.xigamodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.XigaAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
@@ -19,6 +21,7 @@ import br.ufmg.dees.insane.model.igamodel.generalvalue.EquivalentNodalGeneralVal
 import br.ufmg.dees.insane.model.igamodel.generalvalue.LineEquivalentNodalGeneralValueIga;
 import br.ufmg.dees.insane.model.igamodel.load.EquivalentNodalValueIga;
 import br.ufmg.dees.insane.model.igamodel.load.LineEquivalentNodalValueIga;
+import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -51,45 +54,48 @@ public class XigaParametric extends SolidMech{
 
   @Override
   public IMatrix getC(Element e) throws Exception {
+    //ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    // ArrayList<Element> localElements = ((ArrayList<Element>)
+    // e.getElementValues("LOCAL_ELEMENTS"));
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    AnalysisModel analysisModel = e.getAnalysisModel();
-    EnrichedShape shape = (EnrichedShape) e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-
-    while (gns.hasNext()) {
-      Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-      // Talvez mudar isso
-      IMatrix cE = e.getcE();
-      IVector wE = e.getWeightElement();
-
-      // Talvez mudar isso final
-
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, cE, wE);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, cE, wE);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-      IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-      IMatrix matrixC = degeneration.mountC();
-      IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
-      k1.mulTransposeLeft(matrixB, matrixC);
-      stiffnessMatrix.mul(k1, matrixB);
-      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double coeff = e.getElmCoefficient();
-      stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      stiffnessMatrix.mul(matrixT);
-      matrixT.transpose();
-      matrixT.mul(stiffnessMatrix);
-      finalStiffnessMatrix.add(matrixT);
-    }
-
+   // while (le.hasNext()) {
+      //Element aux = le.next();
+    Element aux = e;
+      ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+      XigaAnalysisModel analysisModel = (XigaAnalysisModel) aux.getAnalysisModel();
+      // ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+      // incidence = e.getIncidence();
+      EnrichedShapeXiga shape = (EnrichedShapeXiga) e.getShape();
+      EnrichedShapeXiga shapeSon = (EnrichedShapeXiga) aux.getShape();
+      
+      IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+        IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
+        final IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, e.getParametricElm().getcE(),e.getParametricElm().getWeightElement());
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
+        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+        matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+        IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+        IMatrix matrixC = degeneration.mountC();
+        IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
+        k1.mulTransposeLeft(matrixB, matrixC);
+        stiffnessMatrix.mul(k1, matrixB);
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = aux.getElmCoefficient();
+        stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
+        IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        stiffnessMatrix.mul(matrixT);
+        matrixT.transpose();
+        matrixT.mul(stiffnessMatrix);
+        finalStiffnessMatrix.add(matrixT);
+      }
+    //}
     return (finalStiffnessMatrix);
   }
 
@@ -115,7 +121,7 @@ public class XigaParametric extends SolidMech{
       while (it.hasNext()) {
         ElementLoad el = it.next();
         EquivalentNodalValueIga equivalenteNodalValues = new LineEquivalentNodalValueIga(e, el);
-        e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+        e1.add(equivalenteNodalValues.getXigaEquivalentNodalValues());
 
       }
     }
@@ -180,7 +186,7 @@ public class XigaParametric extends SolidMech{
         // EquivalentNodalValueIga equivalenteNodalValues = new
         // LineEquivalentNodalValueIga(e, el);
         LineEquivalentNodalGeneralValueIga equivalenteNodalValues = new LineEquivalentNodalGeneralValueIga(e, el);
-        e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+        e1.add(equivalenteNodalValues.getXigaEquivalentNodalValues());
 
       }
     }
@@ -276,7 +282,7 @@ public class XigaParametric extends SolidMech{
       while (it.hasNext()) {
         ElementValue el = it.next();
         EquivalentNodalGeneralValueIga equivalenteNodalValues = new LineEquivalentNodalGeneralValueIga(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+        finalStiffnessMatrixPm.add(equivalenteNodalValues.getXigaStiffnessMatrixPm());
       }
     }
 

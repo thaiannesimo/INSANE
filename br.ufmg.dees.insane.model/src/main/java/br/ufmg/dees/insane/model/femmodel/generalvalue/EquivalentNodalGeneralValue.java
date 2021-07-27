@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -402,6 +403,176 @@ public abstract class EquivalentNodalGeneralValue {
     }
     return feq;
   }
+  
+  public IVector getXigaEquivalentNodalValues() {
+    IVector feq;
+    if (((XigaElement) this.element).isStep3()) {
+      feq = new IVector(((XigaElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+    } else {
+      feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+    }
+
+    // IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+    feq.zero();
+    // int problemDimension = element.getNode(0).getDofLables().getSize();
+    int nrowns = 0;
+    int ncol = 0;
+    int[] integrationOrder = ((XigaElement) this.element).getIntegrationOrder();
+    int iO = integrationOrder[0];
+
+    if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      nrowns = 1;
+      ncol = iO;
+    }
+
+    if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral))
+        || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+      nrowns = 2;
+      ncol = iO * iO;
+    }
+    if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+      nrowns = 2;
+      ncol = iO;
+    }
+    if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+      nrowns = 3;
+      ncol = iO * iO * iO;
+    }
+    if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+      nrowns = 3;
+      ncol = iO;
+    }
+
+    IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+    IVector weight = new IVector(ncol);
+
+    if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+      IntegrationPoint ip = new GaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+      }
+
+      for (int m = 0; m < (iO); m++) {
+        weight.setElement(m, ip.getWeight(iO - 1, m));
+      }
+    }
+
+    if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral))
+        || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+      IntegrationPoint ip = new GaussPoint();
+      int cont = 0;
+      for (int m = 0; m < (iO); m++) {
+        for (int q = 0; q < (iO); q++) {
+          ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+          ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+          cont++;
+        }
+      }
+      ip = new GaussPoint();
+      cont = 0;
+      for (int m = 0; m < (iO); m++) {
+        for (int q = 0; q < (iO); q++) {
+          weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q));
+          cont++;
+        }
+      }
+    }
+
+    if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+      IntegrationPoint ip = new AreaGaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+        ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+      }
+      ip = new AreaGaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        weight.setElement(m, ip.getWeight(iO - 1, m));
+      }
+    }
+
+    if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+      IntegrationPoint ip = new GaussPoint();
+      int cont = 0;
+      for (int m = 0; m < (iO); m++) {
+        for (int q = 0; q < (iO); q++) {
+          for (int r = 0; r < (iO); r++) {
+            ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+            ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+            ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+            cont++;
+          }
+        }
+      }
+
+      ip = new GaussPoint();
+      cont = 0;
+      for (int m = 0; m < (iO); m++) {
+        for (int q = 0; q < (iO); q++) {
+          for (int r = 0; r < (iO); r++) {
+            weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+            cont++;
+          }
+        }
+      }
+    }
+
+    if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+      IntegrationPoint ip = new VolumeGaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
+        ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 4 * m + 1));
+        ipMatrix.setElement(2, m, ip.getCoord(iO - 1, 4 * m + 2));
+      }
+
+      ip = new VolumeGaussPoint();
+      for (int m = 0; m < (iO); m++) {
+        weight.setElement(m, ip.getWeight(iO - 1, m));
+      }
+    }
+
+    IMatrix integrationPointsNaturalCoords = ipMatrix;
+    IVector integrationPointsWeights = weight;
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
+                                                                   // coordinates
+                                                                   // in the
+                                                                   // parent
+                                                                   // element
+                                                                   // system
+
+      IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+
+      double j = this.getTransformationFactor(naturalCoords); // The
+                                                              // transformation
+                                                              // factor between
+                                                              // global and
+                                                              // value natural
+                                                              // system
+
+      if (element.getAnalysisModel() instanceof Axisymmetric) {
+        j *= this.getAxisymmetricFactor(naturalCoords);
+      }
+      if (this.element instanceof Tetrahedral) {
+        j = j / 6;
+      }
+
+      IVector value = this.getValueVector(naturalCoords); // Value vector as an
+                                                          // interpolation of
+                                                          // the
+                                                          // value function
+
+      n.transpose();
+      IVector feqi = n.mul(value);
+      feqi.scale(integrationPointsWeights.getElement(i) * (j));
+      feq.add(feqi); // adds the contribution of each Gauss point
+    }
+    return feq;
+  }
+  
+  
 
   /**
    * Obtains the Equivalent nodal values based on the integration of the state

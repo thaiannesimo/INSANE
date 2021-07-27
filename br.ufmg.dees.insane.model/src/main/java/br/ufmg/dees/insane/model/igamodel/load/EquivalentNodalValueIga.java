@@ -7,15 +7,19 @@ import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 public class EquivalentNodalValueIga extends EquivalentNodalValue {
@@ -129,5 +133,45 @@ public class EquivalentNodalValueIga extends EquivalentNodalValue {
    * k position of tNi the values associated // with DOF i k++; } double ti =
    * loadFunction.dot(tnodal); t.setElement(i, ti); } return t; }
    */
+  
+  /**
+   * Mounts the state variable function matrix.
+   * 
+   * @param naturalCoords The natural coordinates of the a point
+   * @param incidence The incidence
+   * @return the state variable function matrix
+   */
+  public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
+    int numberOfNodes = incidence.size();
+    int problemDimension = this.getElement().getNode(0).getDofLables().getSize(); // Attention!!
+    // Taking problem dimension from
+    // number of dof lables in the
+    // first node from element!!
+    //IMatrix cE=null;
+    //IVector wE=null;
+    //cE = ((QuadrilateralIga) this.getElement()).getcE();
+    //wE = ((QuadrilateralIga) this.getElement()).getWeightElement();
+    IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
+    for (int i = 0; i < numberOfNodes; i++) {
+      if (problemDimension == 1) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+      } else if (problemDimension == 2) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+      } else if (problemDimension == 3) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+        cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+      }
+    }
+
+    IVector naturalCoordsInGlobalCoords = this.getElement().getCartesianPointCoords(naturalCoords);
+    IMatrix localDerivates = this.getElement().getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
+    // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
+    // naturalCoordsInGlobalCoords, cN, incidence);
+    IMatrix shape = ((EnrichedShapeXiga) this.getElement().getShape()).getShapeFunction(naturalCoords, this.getElement());
+    IMatrix n = this.getElement().getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    return n;
+  }
 
 }

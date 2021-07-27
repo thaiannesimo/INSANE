@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -36,19 +37,19 @@ public class EnrichedShapeXiga extends EnrichedShape {
     // verifying if is global-local step 3 analysis - if is step 3, now the
     // element is global - to verify if the element is in step 3, observe if
     // there is more than 1 element son
-    if (((GFemElement) elementSon).isStep3()) {
-      GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+    if (((XigaElement) elementSon).isStep3()) {
+      XigaElement elementFather = ((XigaElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
     }
     
-    IMatrix cE = e.getcE();
-    IVector wE = e.getWeightElement();
+    IMatrix cE = e.getParametricElm().getcE();
+    IVector wE = e.getParametricElm().getWeightElement();
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = this.getOriginalShape().getShapeFunction(g, cN,cE,wE);
     IVector nCgC = e.getCartesianPointCoords(g);
 
-    if (((GFemElement) elementSon).isStep3()) {
+    if (((XigaElement) elementSon).isStep3()) {
       nCgC = elementSon.getCartesianPointCoords(g);
       // transform global coordinate in local coordinate from father
       // element --> to get the partition of unity
@@ -284,25 +285,25 @@ public class EnrichedShapeXiga extends EnrichedShape {
 
     Element elementSon = e;
 
-    e = (GFemElement) elementSon;
+    e = (XigaElement) elementSon;
 
     // Verifing if the element is global local step 3 - if the element is in
     // step 3, now the element is global - to verify if the element is step
     // 3, look if the element has more than 1 element son
-    if (((GFemElement) elementSon).isStep3()) {
-      GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+    if (((XigaElement) elementSon).isStep3()) {
+      XigaElement elementFather = ((XigaElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
     }
     
-    IMatrix cE = e.getcE();
-    IVector wE = e.getWeightElement();
+    IMatrix cE = e.getParametricElm().getcE();
+    IVector wE = e.getParametricElm().getWeightElement();
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = this.getOriginalShape().getShapeFunction(g, cN,cE,wE);
     IVector nCgC = e.getCartesianPointCoords(g);
     IMatrix puLocalDerivedShapeFunction = this.getOriginalShape().getDerivedShapeFunction(g, cN,cE,wE);
 
-    if (((GFemElement) elementSon).isStep3()) {
+    if (((XigaElement) elementSon).isStep3()) {
       nCgC = elementSon.getCartesianPointCoords(g);
       // find global coordinate in local coordinate from father element
       // --> to get the pu

@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElementT6;
+import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -1593,6 +1594,22 @@ public abstract class Element implements Serializable, Comparable<Element> {
                                            // to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
     }
+    
+    //karla doutorado
+    else if(this.problemDriver.getLabel().equals("XigaParametric")) {
+      
+      // changing simple shape to enriched shape
+      Shape oldShape = this.getShape(); // store the old shape
+      Shape newShape = new EnrichedShapeXiga(); // make the new shape (now the shape
+                                            // is enriched)
+      newShape.setOriginalShape(oldShape); // store the old shape into the
+                                           // enrichedShape (will be important
+                                           // to construct the shapeFuction)
+      this.shape = newShape; // now the shape is enriched too
+      
+    }
+    
+    //karla doutorado
   }
 
   /**
