@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.model.igamodel.shape;
 
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsQuadrilateral;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -350,8 +351,10 @@ public class NurbsBasis2D extends NcsQuadrilateral implements IgaShape {
 	
 	@Override
 	public Shape getLineShape() {
-		//return new L2();
-		return null;
+		System.out.println("Olhar getLinesShape NurbsBasis2D");
+	  
+	  return new L2();
+		//return null;
 	}
 	
 	public int getPoly() {

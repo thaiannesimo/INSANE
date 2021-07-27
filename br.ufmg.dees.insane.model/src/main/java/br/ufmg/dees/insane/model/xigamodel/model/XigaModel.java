@@ -1,8 +1,11 @@
 package br.ufmg.dees.insane.model.xigamodel.model;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -12,7 +15,11 @@ public class XigaModel extends IgaModel {
   private static final long serialVersionUID = 1L;
 
   private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+  private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
 
+  /** DiscontinuityType. */
+  private String discontinuityType;
+  
   /**
    * getEnrichList.
    * 
@@ -59,6 +66,22 @@ public class XigaModel extends IgaModel {
       elem.init();
     }
   }
+  
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
+
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+    for (int i = 0; i < this.getNumberOfElements(); i++) {
+      ((XigaElement) this.getElementsList().get(i)).setDiscontinuityType(discontinuityType);
+    }
+  }
+
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
+    return discontinuities;
+  }
+  
   
 
 }

@@ -641,6 +641,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       fillLoadingsFromFile(fileName);
       fillRestraintsFromFile(fileName);
+      fillDiscontinuityByXigaListFromFile(fileName);
     }
 
     if (model instanceof XigaModel) {
@@ -18386,6 +18387,79 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
      */
 
   }
+
+  public void fillDiscontinuityByXigaListFromFile(String fileName) throws Exception {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement;
+
+      // Read "<DiscontinuityList ...>"
+      OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
+      if (!(discontinuityListElement == null)) {
+        Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
+        while (discontinuityListIter.hasNext()) {
+          OMElement discontinuityNode = discontinuityListIter.next();
+          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
+            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuityByGfem")) {
+              DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
+              String label = "";
+              IPoint3d firstPoint = null;
+              IPoint3d secondPoint = null;
+
+              // Read "<label ...>"
+              label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
+
+              // Read "<FirstPoint ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "FirstPoint"));
+              if (!(xmlElement == null)) {
+                OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateFirst"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  firstPoint = new IPoint3d();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  firstPoint.setX(Double.parseDouble(stk.nextToken()));
+                  firstPoint.setY(Double.parseDouble(stk.nextToken()));
+                  if (stk.hasMoreTokens()) {
+                    firstPoint.setZ(Double.parseDouble(stk.nextToken()));
+                  }
+                }
+              } // end of Read "<FirstPoint ...>"
+
+              // Read "<SecondPoint ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SecondPoint"));
+              if (!(xmlElement == null)) {
+                OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateSecond"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  secondPoint = new IPoint3d();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  secondPoint.setX(Double.parseDouble(stk.nextToken()));
+                  secondPoint.setY(Double.parseDouble(stk.nextToken()));
+                  if (stk.hasMoreTokens()) {
+                    secondPoint.setZ(Double.parseDouble(stk.nextToken()));
+                  }
+                }
+              } // end of Read "<SecondPoint ...>"
+
+              ((XigaModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+              ((XigaModel) model).setDiscontinuityType(DiscontinuityType);
+            }
+
+          }
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill discontinuity by XIGA List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
   // Fim Karla Doutorado
 
 }
