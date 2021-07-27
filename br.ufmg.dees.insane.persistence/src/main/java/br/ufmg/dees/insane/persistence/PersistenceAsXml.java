@@ -209,6 +209,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6Qp;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -216,6 +217,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
@@ -7747,6 +7749,96 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((StableCrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
               }
             }
+
+            // Karla doutorado
+
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("SignEnrichment")) {
+              enrich = new SignEnrichment();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Normal"));
+              IVector normal = new IVector(3);
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+
+                // ArrayList<Double> normal = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  normal.setElement(i, Double.parseDouble(stk.nextToken()));
+                  // normal.add(Double.parseDouble(stk.nextToken()));
+                }
+                // ((SignEnrichment3D)
+                // enrich).setInitialPoint(initialPointCoordinates);
+              }
+
+              // xmlElement = enrichNode.getFirstChildWithName(new QName(ns,
+              // "VerticesList"));
+
+              // String raiz = "Enrichment";
+              IPoint3d coord;
+              ArrayList<Node> vertices = new ArrayList<Node>();
+
+              OMElement listaVertices = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
+
+              /*
+               * OMElement enrichListElement =
+               * modelElement.getFirstChildWithName(new QName(ns,
+               * "EnrichmentList")); if (!(enrichListElement == null)) {
+               * Iterator<OMElement> enrichListIter =
+               * enrichListElement.getChildElements(); while
+               * (enrichListIter.hasNext()) { OMElement enrichNode =
+               * enrichListIter.next(); if (!(enrichNode == null) &&
+               * (enrichNode.getLocalName().trim().equals("Enrichment"))) {
+               * enrich = null; if (enrichNode.getAttributeValue(new QName(null,
+               * "class")).trim().equals("PolynomialEnrichment")) {
+               */
+
+              if (!(listaVertices == null)) {
+                Iterator<OMElement> iteradorVertice = listaVertices.getChildElements();
+                while (iteradorVertice.hasNext()) {
+                  OMElement noEnriquecido = iteradorVertice.next();
+                  if (!(noEnriquecido == null) && (noEnriquecido.getLocalName().trim().equals("Vertice"))) {
+                    text = noEnriquecido.getText().trim();
+                    Node node = new Node();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                    // int cont = stk.countTokens();
+                    coord = new IPoint3d();
+                    coord.setX(Double.parseDouble(stk.nextToken()));
+                    coord.setY(Double.parseDouble(stk.nextToken()));
+                    if (stk.hasMoreTokens()) {
+                      coord.setZ(Double.parseDouble(stk.nextToken()));
+                    }
+                    node.setPoint(coord);
+                    vertices.add(node);
+                  }
+                }
+              }
+
+              PlaneSurfaceDiscontinuityOnCentroid discontinuity = new PlaneSurfaceDiscontinuityOnCentroid(vertices, normal);
+
+              ((SignEnrichment) enrich).setDiscontinuityPlane(discontinuity);
+
+              if (model instanceof XigaModel) {
+
+                xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "NodesEnriched"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ArrayList<Node> enrichNodes = new ArrayList<Node>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    Node nodeAux = new Node();
+
+                    enrichNodes.add(model.getNode(stk.nextToken()));
+                  }
+                  enrich.setNodesEnriched(enrichNodes);
+
+                }
+
+              }
+
+            }
+
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
               enrich = new TrigonometricEnrichment();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());

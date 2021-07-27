@@ -128,8 +128,21 @@ public class SignEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+
+    xDerivedMult.add(0.0);
+
+    // all nodal dofs have the same multiplier, then:
+
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(xDerivedMult);
+    }
+
+    return generalXDerivedMult;
   }
 
   @Override
@@ -261,16 +274,14 @@ public class SignEnrichment extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public void setLabel(String label) {
-    // TODO Auto-generated method stub
-    
+
+
+  public String getLabel() {
+    return label;
   }
 
-  @Override
-  public String getLabel() {
-    // TODO Auto-generated method stub
-    return null;
+  public void setLabel(String label) {
+    this.label = label;
   }
 
   @Override
@@ -293,6 +304,14 @@ public class SignEnrichment extends EnrichmentType {
   @Override
   public int getAddedDofs() {
     return 2;
+  }
+
+  public PlaneSurfaceDiscontinuityOnCentroid getDiscontinuityPlane() {
+    return discontinuityPlane;
+  }
+
+  public void setDiscontinuityPlane(PlaneSurfaceDiscontinuityOnCentroid discontinuityPlane) {
+    this.discontinuityPlane = discontinuityPlane;
   }
   
   
