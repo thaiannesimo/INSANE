@@ -172,8 +172,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
       // //GMF
-      System.out.println("Cuu");
-      System.out.println(cuu);
+      //System.out.println("Cuu");
+      //System.out.println(cuu);
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
@@ -280,7 +280,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
           Element aux = this.getAssembler().getModel().getElementsList().get(i);
           ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-          PlaneStrain analysisModel = (PlaneStrain) aux.getAnalysisModel();
+          PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
           IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
           Shape shape = (Shape) aux.getShape();
           double strainEnergyElement = 0;
@@ -328,16 +328,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
           double strainEnergy2 = 0.0;
           IMatrix originalDerivedShapeFunction = new IMatrix();
           for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
-            QuadrilateralIga aux = (QuadrilateralIga) this.getAssembler().getModel().getElementsList().get(i).getParametricElm();
+            Element aux = this.getAssembler().getModel().getElementsList().get(i);
             ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-            XigaPlaneStress analysisModel = (XigaPlaneStress) aux.getAnalysisModel();
+            PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
             IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-            EnrichedShapeXiga shape = (EnrichedShapeXiga) aux.getShape();
+            Shape shape = (Shape) aux.getShape();
             double strainEnergyElement = 0;
             while (gns.hasNext()) {
               Degeneration degeneration = gns.next();
               double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-              originalDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+              originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, aux.getParametricElm().getcE(), aux.getParametricElm().getWeightElement());
               double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
               double weight = degeneration.getRepresentation().getWeight();
               double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);

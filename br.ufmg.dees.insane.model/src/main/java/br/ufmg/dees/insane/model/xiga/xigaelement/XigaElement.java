@@ -23,6 +23,7 @@ package br.ufmg.dees.insane.model.xiga.xigaelement;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.XigaAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
+import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -173,10 +175,10 @@ public class XigaElement extends ParametricElement {
 
     // Aqui o filho tem que chamar os métodos, para calcular B do pai
     IMatrix matrixB;
-    IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
+    IMatrix dG = ((EnrichedShapeXiga) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
-    IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    IMatrix n = ((EnrichedShapeXiga) this.getShape()).getShapeFunction(a, this);
+    matrixB = ((XigaAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
     // Aqui são os deslocamentos do elemento pai
