@@ -275,6 +275,8 @@ public abstract class Solution extends Observable {
         return new NonLinearWilsonTheta();
       } else if (solutionName.equals(GlobalLocal.class.getSimpleName())) {
         return new GlobalLocal();
+      }else if (solutionName.equals(TunnelExcavation.class.getSimpleName())) {
+        return new TunnelExcavation();
       } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
         return new BemSteadyState();
       } else {
