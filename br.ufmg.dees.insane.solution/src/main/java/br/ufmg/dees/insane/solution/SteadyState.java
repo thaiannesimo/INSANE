@@ -119,6 +119,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
     if (assembler.getSizeOfXu() != 0) {
       LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
       sel.setBVector(new IVector(assembler.getSizeOfXu()));
+      assembler.initLoading();
       assembler.addLoading(loadCombination);
       if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
         ((GFemAssembler) assembler).addRestraints(restraintCombination);

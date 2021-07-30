@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -128,6 +129,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     step.getAssembler().update();
     this.setCurrentStep(1);
 
+//    step.getAssembler().initLoading();
     step.getAssembler().addLoading(loadCombination);
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -144,7 +146,8 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         }
       } else {
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
-        this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+        IVector constatLoad = this.getAssembler().setConstantLoad();
+        this.step.setConstantLoad(constatLoad);
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
@@ -160,6 +163,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         break;
       } else {
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+//        step.getAssembler().initLoading();
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);

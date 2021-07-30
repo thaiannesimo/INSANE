@@ -147,7 +147,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
           nlabelCohesiveElm += 1;
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
+         // insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
         }
 
@@ -416,7 +416,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
     cohesiveLaw.setFt(3.5);
-    cohesiveLaw.setGf(0.02);
+    cohesiveLaw.setGf(0.1);
     cohesiveLaw.setWe(0.0);
     cohesiveLaw.setWc(0.1);
     CohesiveMaterial material = new CohesiveMaterial();
@@ -425,12 +425,13 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
-    dgn.setArea(1.0);
+    double area = 1.0;
+    dgn.setArea(area);
     dgn.setMaterial(material);
 
     cohesiveElm.addDegeneration(dgn);
 
-    // Line2D aModel = new Line2D();
+//     Line2D aModel = new Line2D();
     ContactPointPlane aModel = new ContactPointPlane();
     cohesiveElm.setAnalysisModel(aModel);
 
@@ -442,22 +443,24 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     // IVector stress =
     // dgn.mountDualInternalVariableVector(cohesiveElm.getDegenerationInternalVariables(dgn));
-    IVector stress = cohesiveElm.getDegenerationDualInternalVariables(cohesiveElm.getDegenerations().get(0));
+//    IVector stress = cohesiveElm.getDegenerationDualInternalVariables(cohesiveElm.getDegenerations().get(0));
 
+    
+    IVector f = cohesiveElm.getF();
+    f.scale(-1.0);
+    
     // adicionando a força coesiva do nó já existente ao modelo
     FemLoading load_1 = new FemLoading();
     load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
     
     DoublePointValues dpv1 = new DoublePointValues();
-    dpv1.addPointValue(stress.getElement(0));
-    dpv1.addPointValue(0.0);
+//    dpv1.addPointValue(stress.getElement(0));
+//    dpv1.addPointValue(0.0);
+    dpv1.addPointValue(f.getElement(0));
+    dpv1.addPointValue(f.getElement(1));
     load_1.setNodalValues(elmNode.getNode(), dpv1);
     this.add(load_1);
-    
-    
-    IVector f =cohesiveElm.getF();
-    f.scale(-1.0);
-    
+       
     LoadCase loadCase_1 = new LoadCase();
     loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
     loadCase_1.setIsIncremental(false);
@@ -467,8 +470,10 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
    
     DoublePointValues dpv2 = new DoublePointValues();
-    dpv2.addPointValue(-stress.getElement(0));
-    dpv2.addPointValue(0.0);
+//    dpv2.addPointValue(-stress.getElement(0));
+//    dpv2.addPointValue(0.0);
+    dpv2.addPointValue(f.getElement(2));
+    dpv2.addPointValue(f.getElement(3));
     load_2.setNodalValues(newElmNode.getNode(), dpv2);
     this.add(load_2);
     

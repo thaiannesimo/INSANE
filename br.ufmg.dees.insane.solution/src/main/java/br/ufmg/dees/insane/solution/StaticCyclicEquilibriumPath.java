@@ -73,6 +73,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
     step.getAssembler().update();
     this.setCurrentStep(1);
 
+    step.getAssembler().initLoading();
     step.getAssembler().addLoading(loadCombination);
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -110,6 +111,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       } else {
         // corrigir System.out.println(step.getAssembler().getModel().getElementsList().get(0).getDegenerations().get(0).EIGENVALUES_DIVAR.get + " ; " + step.getIterativeStrategy().getLoadFactor());
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+        step.getAssembler().initLoading();
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);

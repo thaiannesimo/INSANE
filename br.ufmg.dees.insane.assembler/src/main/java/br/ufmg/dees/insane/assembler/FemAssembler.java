@@ -1201,7 +1201,7 @@ public class FemAssembler implements Assembler, Serializable {
       Node node = iter.next();
       DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
       dpv.scale(lcase.getValue(time));
-      node.initNodeValues(Node.DUAL_VARIABLE, dpv);
+      node.addNodeValues(Node.DUAL_VARIABLE, dpv);
     }
     // Setting initial equivalent nodal loads
     ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
@@ -1468,7 +1468,7 @@ public class FemAssembler implements Assembler, Serializable {
       LoadCase lcase = ite.next();
       if (lcase.isIncremental()) {
         this.setLoading(lcase, 0.0);
-        efv = this.getEp();
+        efv.add(this.getEp());
         IVector aux = new IVector(this.getSizeOfXu());
         //aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be fixed to perform non linear analysis with prescribed displacements
         aux.sub(this.getNp(), new IVector(this.getSizeOfXu())); 
@@ -1512,7 +1512,7 @@ public class FemAssembler implements Assembler, Serializable {
       LoadCase lcase = ite.next();
       if (!lcase.isIncremental()) {
         this.setLoading(lcase, time);
-        efv = this.getEp();
+        efv.add(this.getEp());
         IVector aux = new IVector(this.getSizeOfXu());
         aux.sub(this.getNp(), this.getCupXp());
         efv.add(aux);

@@ -357,9 +357,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @param dpv The node point values to set.
    */
   public void addNodeValues(String key, DoublePointValues dpv) {
-    DoublePointValues pv = (DoublePointValues) this.getNodeValues(key);
-    pv.add(dpv);
-    this.setNodeValues(key, pv);
+    this.setNodeValues(key, dpv);
   }
 
   /**
@@ -368,9 +366,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @param dpv The node point values to set.
    */
   public void initNodeValues(String key, DoublePointValues dpv) {
-    DoublePointValues pv = (DoublePointValues) this.getNodeValues(key);
-    pv.set(dpv);
-    this.setNodeValues(key, pv);
+    this.setNodeValues(key, dpv);
   }
 
   /**
