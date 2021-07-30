@@ -846,6 +846,11 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
           String text = maximumNumberOfRefinements.getText().trim();
           ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setMaxNumberOfRefinements(Integer.valueOf(text));
         }
+        OMElement shapeOfSubstitutionArea = aCMPElement.getFirstChildWithName(new QName(ns, "ShapeOfSubstitutionArea"));
+        if (shapeOfSubstitutionArea != null) {
+          String text = shapeOfSubstitutionArea.getText().trim();
+          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setShapeOfSubstitutionArea(text);
+        }
         OMElement scaleOfSubstitutionArea = aCMPElement.getFirstChildWithName(new QName(ns, "ScaleOfSubstitutionArea"));
         if (scaleOfSubstitutionArea != null) {
           String text = scaleOfSubstitutionArea.getText().trim();

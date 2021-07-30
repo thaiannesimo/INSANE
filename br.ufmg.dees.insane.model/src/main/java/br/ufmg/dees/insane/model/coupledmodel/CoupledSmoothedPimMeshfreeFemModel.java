@@ -108,6 +108,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private boolean refineMeshfreeArea = true; // use refinements
   private boolean convertIntegrationPoint = true; // convert the integration point to a new node
   private int maxNumberOfRefinements = 100; // define the maximum number of successive refinements
+  private String shapeOfSubstitutionArea = "Circle"; // shape of area used to replace the elements for meshfree region
   private double scale = 2.0; // increase the area used to replace the elements for meshfree region
   private double factorCriticalValue = 0.0; // factor to scale the critical value
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
@@ -279,8 +280,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         // get the element list due the region previously determined.
 //        HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
         
-//        this.elementList = this.getElementListBySquare(sLElementList);
-        this.elementList = this.getElementListByCircle(sLElementList);
+        if (this.shapeOfSubstitutionArea.equals("Square")) {
+          this.elementList = this.getElementListBySquare(sLElementList);
+        } else if (this.shapeOfSubstitutionArea.equals("Circle")) {
+          this.elementList = this.getElementListByCircle(sLElementList);
+        }
 
         // extrapolate the internal variables to nodes of the element list.
         this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);   
@@ -1891,6 +1895,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     this.convertIntegrationPoint = convertIntegrationPoint;
   }
 
-  
+  public String getShapeOfSubstitutionArea() {
+    return shapeOfSubstitutionArea;
+  }
+
+  public void setShapeOfSubstitutionArea(String shapeOfSubstitutionArea) {
+    this.shapeOfSubstitutionArea = shapeOfSubstitutionArea;
+  }
   
 }
