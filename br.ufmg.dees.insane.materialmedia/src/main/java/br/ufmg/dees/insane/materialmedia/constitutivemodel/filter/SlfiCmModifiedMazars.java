@@ -62,7 +62,7 @@ public class SlfiCmModifiedMazars extends IsotropicConstitutiveModelFilter imple
 
 	  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-	  public static final String STRESS_TENSOR = "STRESS_TENSOR";
+	  public static final String STRESS_TENSOR_TRIAL = "STRESS_TENSOR_TRIAL";
 
 	  public static final String ALPHA_T = "ALPHA_S_T";
 
@@ -336,7 +336,7 @@ public class SlfiCmModifiedMazars extends IsotropicConstitutiveModelFilter imple
 
 	    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 	    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-	    cv.put(SlfiCmModifiedMazars.STRESS_TENSOR, stress);
+	    cv.put(SlfiCmModifiedMazars.STRESS_TENSOR_TRIAL, stress);
 
 	    Tensor principalStress = new Tensor(2);
 	    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
@@ -549,7 +549,7 @@ public class SlfiCmModifiedMazars extends IsotropicConstitutiveModelFilter imple
 	    cv.put(SlfiCmModifiedMazars.TDAMAGE, 0.0);
 	    Tensor strcv = new Tensor(2);
 	    cv.put(SlfiCmModifiedMazars.STRAIN_TENSOR, strcv);
-	    cv.put(SlfiCmModifiedMazars.STRESS_TENSOR, strcv);
+	    cv.put(SlfiCmModifiedMazars.STRESS_TENSOR_TRIAL, strcv);
 	    cv.put(SlfiCmModifiedMazars.STRAIN_EIGENVALUES, strcv);
 	    cv.put(SlfiCmModifiedMazars.STRESS_EIGENVALUES, strcv);
 	    cv.put(SlfiCmModifiedMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));

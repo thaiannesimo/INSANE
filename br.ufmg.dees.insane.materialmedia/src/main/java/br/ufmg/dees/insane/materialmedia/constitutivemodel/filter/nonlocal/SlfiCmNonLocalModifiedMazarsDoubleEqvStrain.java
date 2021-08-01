@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDoubleEqvStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -51,17 +51,17 @@ import java.util.HashMap;
  */
 public class SlfiCmNonLocalModifiedMazarsDoubleEqvStrain extends SlfiCmModifiedMazarsDoubleEqvStrain implements NonLocalApproach, Serializable {
 
-  private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-  /** Constructs this Constitutive Model. */
-  public SlfiCmNonLocalModifiedMazarsDoubleEqvStrain() {
+	  /** Constructs this Constitutive Model. */
+	  public SlfiCmNonLocalModifiedMazarsDoubleEqvStrain() {
 
-  }
+	  }
 
-  @Override
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-	  Tensor strainTensor = new Tensor(2);
-	    IMatrix acv = am.getActiveInternalVariablesTensor(e); 
+	  @Override
+	  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	    Tensor strainTensor = new Tensor(2);
+	    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
 	    strainTensor.setTensor(acv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.STRAIN_TENSOR, strainTensor);
 
@@ -78,76 +78,73 @@ public class SlfiCmNonLocalModifiedMazarsDoubleEqvStrain extends SlfiCmModifiedM
 
 	    double eqvs = this.getEquivalentStrain(strainEigenvalues);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.EQUIVALENT_STRAIN, eqvs);
-  }
 
-  @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    this.updateNonLocalVariables(e, am, mat, cv, previous);
-    Tensor strainTensor = new Tensor(2);
-    strainTensor = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.STRAIN_TENSOR);
-    
-    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.STRESS_TENSOR, stress);
-    
-    Tensor strainEigenvalues = new Tensor(2);
-    strainEigenvalues = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.STRAIN_EIGENVALUES);
-    Tensor principalStress = new Tensor(2);
-    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.STRESS_EIGENVALUES, principalStress);
+	    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+	    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.STRESS_TENSOR_TRIAL, stress);
 
-    Tensor positiveStress = getDecomposedStress(principalStress, 1);
-    Tensor negativeStress = getDecomposedStress(principalStress, -1);
+	    Tensor principalStress = new Tensor(2);
+	    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.STRESS_EIGENVALUES, principalStress);
 
-    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
-    Tensor tStrains = compliance.ijkldotkl(positiveStress);
-    Tensor cStrains = compliance.ijkldotkl(negativeStress);
+	    Tensor positiveStress = getDecomposedStress(principalStress, 1);
+	    Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
-    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
-    double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);
-    if (alphaT > 1.0) {
-      alphaT = 1.0;
-      dAlphaT = 0.0;
-    } else if (alphaT < 0) {
-      alphaT = 0.0;
-      dAlphaT = 0.0;
-    }
+	    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
+	    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+	    Tensor cStrains = compliance.ijkldotkl(negativeStress);
 
-    double alphaC = 1.0 - alphaT;
-    double dAlphaC = -dAlphaT;
+	    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+	    double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);
+	    if (alphaT > 1.0) {
+	      alphaT = 1.0;
+	      dAlphaT = 0.0;
+	    } else if (alphaT < 0) {
+	      alphaT = 0.0;
+	      dAlphaT = 0.0;
+	    }
 
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.ALPHA_T, alphaT);
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.ALPHA_C, alphaC);
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.D_ALPHA_T, dAlphaT);
-    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.D_ALPHA_C, dAlphaC);
-    
-    double fInvariant = this.getFirstInvariant(strainTensor);
-    double eqvs = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.EQUIVALENT_STRAIN);
- // Computing the historical variable.
-    if(fInvariant >= 0) {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T);
-    	if (preMaxStrain <= eqvs) {
-    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T, eqvs);
-    	} else {
-    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T, preMaxStrain);
-    	}
-    }else {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C);
-    	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C, Math.abs(eqvs));
-    	} else {
-    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C, Math.abs(preMaxStrain));
-    	}
-    }
-    this.unLoadLaw(e, am, mat, cv, previous, fInvariant);
-    Tensor stressTensor = computeStress(am, mat, cv);
-    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor); 
-  }
+	    double alphaC = 1.0 - alphaT;
+	    double dAlphaC = -dAlphaT;
 
-  @SuppressWarnings("unchecked")
-  @Override
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-	  ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.ALPHA_T, alphaT);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.ALPHA_C, alphaC);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.D_ALPHA_T, dAlphaT);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.D_ALPHA_C, dAlphaC);
+	  }
+
+	  @Override
+	  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	    this.updateNonLocalVariables(e, am, mat, cv, previous);
+	    
+	    Tensor strainTensor = (Tensor) cv.get(SlfiCmMazars.STRAIN_TENSOR);
+	    double fInvariant = this.getFirstInvariant(strainTensor);
+	    
+	    double eqvs = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain.EQUIVALENT_STRAIN);
+	    
+		 // Computing the historical variable.
+		    if(fInvariant >= 0) {
+		    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T);
+		    	if (preMaxStrain <= eqvs) {
+		    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T, eqvs);
+		    	} else {
+		    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_T, preMaxStrain);
+		    	}
+		    }else {
+		    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C);
+		    	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+		    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C, Math.abs(eqvs));
+		    	} else {
+		    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.KAPPA_C, Math.abs(preMaxStrain));
+		    	}
+		    }
+		    this.unLoadLaw(e, am, mat, cv, previous, fInvariant);
+	  }
+
+	  @SuppressWarnings("unchecked")
+	  @Override
+	  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 	    ArrayList<Object> values = new ArrayList<Object>();
 	    ArrayList<Object> weights = new ArrayList<Object>();
 	    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
@@ -175,6 +172,6 @@ public class SlfiCmNonLocalModifiedMazarsDoubleEqvStrain extends SlfiCmModifiedM
 	    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
 	    IVector nonLocalValues = nlocal.getSpatialAverageVector();
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-  }
+	  }
 
 }

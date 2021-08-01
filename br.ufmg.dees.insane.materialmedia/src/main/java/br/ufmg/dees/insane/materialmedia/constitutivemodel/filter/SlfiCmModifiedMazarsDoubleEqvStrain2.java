@@ -62,7 +62,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 
 	  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-	  public static final String STRESS_TENSOR = "STRESS_TENSOR";
+	  public static final String STRESS_TENSOR_TRIAL = "STRESS_TENSOR_TRIAL";
 
 	  public static final String ALPHA_T = "ALPHA_S_T";
 
@@ -109,7 +109,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 
 	    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 	    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_TENSOR, stress);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_TENSOR_TRIAL, stress);
 
 	    Tensor principalStress = new Tensor(2);
 	    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
@@ -249,7 +249,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.TDAMAGE, 0.0);
 	    Tensor strcv = new Tensor(2);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_TENSOR, strcv);
-	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_TENSOR, strcv);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_TENSOR_TRIAL, strcv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVALUES, strcv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES, strcv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVECTORS, new IMatrix(3, 3));

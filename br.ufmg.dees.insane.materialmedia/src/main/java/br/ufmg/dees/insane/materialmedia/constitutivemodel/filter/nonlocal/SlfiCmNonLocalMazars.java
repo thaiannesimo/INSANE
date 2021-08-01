@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -121,9 +119,9 @@ public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproa
     double preMaxStrain = (Double) previous.get(SlfiCmMazars.KAPPA);
     double curEqvs = eqvStrain;
     if (preMaxStrain <= curEqvs) {
-      cv.put(SlfiCmJu.KAPPA, curEqvs);
+      cv.put(SlfiCmMazars.KAPPA, curEqvs);
     } else {
-      cv.put(SlfiCmJu.KAPPA, preMaxStrain);
+      cv.put(SlfiCmMazars.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -158,7 +156,7 @@ public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproa
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }
