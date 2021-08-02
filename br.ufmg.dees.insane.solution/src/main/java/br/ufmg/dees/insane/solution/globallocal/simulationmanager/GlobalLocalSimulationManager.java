@@ -232,6 +232,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean adapTestCycles = false;
   
   protected boolean lPanel = false;
+  
+  protected boolean cisalhamento = false;
+  
+  protected boolean cisalhamentoInclinada = false;
 
 
   // END GMF - Crack Propagation
@@ -1144,6 +1148,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setlPanel(boolean lPanel) {
     this.lPanel = lPanel;
+  }
+
+  public boolean isCisalhamento() {
+    return cisalhamento;
+  }
+
+  public void setCisalhamento(boolean cisalhamento) {
+    this.cisalhamento = cisalhamento;
+  }
+
+  public boolean isCisalhamentoInclinada() {
+    return cisalhamentoInclinada;
+  }
+
+  public void setCisalhamentoInclinada(boolean cisalhamentoInclinada) {
+    this.cisalhamentoInclinada = cisalhamentoInclinada;
   }
 
 } // end class

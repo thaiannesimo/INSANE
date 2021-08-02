@@ -101,7 +101,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     System.out.println("\nStarting setGlobalElementAndBoundaryInfo()...");
 
     if (this.simulationManager.islPanel()) {
-//this.enrichingNodes();
+      // this.enrichingNodes();
     }
 
     this.setGlobalElementAndBoundaryInfo();
@@ -306,11 +306,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The initial boundary layer around the enrichment zone:
     ArrayList<Element> initialboundaryLayer = this.getBoundaryLayer(enrichmentZone);
-
-    // System.out.println("Initial boundary:");
-    // for (Element e : initialboundaryLayer) {
-    // System.out.println(e.getLabel());
-    // }
 
     // The total estimated error in the boundary layer:
     double initialBoundaryError = zz.getEstimatedError(initialboundaryLayer);
@@ -679,7 +674,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
       // Storing the enrichment zone in the data manager:
-      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
       this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
 
       ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
@@ -689,8 +683,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       // Storing the boundary elements in the data manager:
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary);
+      simulationManager.getGlobalLocalDataManager().setBoundaryElements(boundary);
 
     }
     // 2) ENRICHMENT ZONE + 1 LAYER
@@ -1403,7 +1396,7 @@ public class LocalSetuperGfem extends LocalSetuper {
               // If the local edge belongs to the global boundary, the
               // boundary
               // conditions will not be imposed:
-              boundaryInformation.add(true);
+              boundaryInformation.add(false);
 
             } else if (!isOuterEdge) {
 
@@ -1988,19 +1981,13 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> selectEnrichmentZone() {
+  public ArrayList<Element> selectEnrichmentZone2() {
 
     ArrayList<Element> enrZoneElements = new ArrayList<Element>();
 
     ArrayList<Element> maxErrorElements = new ArrayList<Element>();
 
     ArrayList<Element> globalElements = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList();
-
-    ZZBDErrorEstimator zz_globalProblem = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_GlobalProblem();
-
-    double maxError = zz_globalProblem.getMaxError();
-
-    double enrichmentZoneParam = 0.25 * maxError;
 
     // 1)GETTING THE CRACKED ELEMENTS:
 
@@ -2014,16 +2001,24 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // Getting the initial global problem error estimator:
     ZZBDErrorEstimator zz_global = ((GlobalLocalCrackPropagationSimulationManager) this.simulationManager).getZz_GlobalProblem();
+    double maxError = zz_global.getMaxError();
+    double enrichmentZoneParam = 0.25 * maxError;
 
-    // Getting the error of each global element:
-    ArrayList<Double> errorList = zz_global.getErrorList();
+    // Global elements sorted (in ascendent order) by the estimated error:
+    this.sortByError(globalElements);
+
+    int numberOfGlobalElements = globalElements.size();
 
     // 1) Selecting the elements with the highest errors:
-    for (int i = 0; i < errorList.size(); i++) {
-      double currentError = errorList.get(i);
-      if (currentError > enrichmentZoneParam) {
-        maxErrorElements.add(globalElements.get(i));
+    for (int i = 1; i < numberOfGlobalElements; i++) {
+      Element currentElement = globalElements.get(numberOfGlobalElements - i);
+      double currentElementError = ((GFemElement) currentElement).getEstimatedErrorZZBD();
+      if (currentElementError > enrichmentZoneParam) {
+        maxErrorElements.add(currentElement);
 
+      } else {
+        // All the other errors are smaller than the error parameter:
+        break;
       }
 
     }
@@ -2050,6 +2045,122 @@ public class LocalSetuperGfem extends LocalSetuper {
     simulationManager.setGlobalEnrichedNodes(nodesToBeEnriched);
 
     System.out.println("Elements in the enrichment zone: " + enrZoneElements.size());
+    for (Element e : enrZoneElements) {
+      System.out.println(e.getLabel());
+    }
+    return enrZoneElements;
+
+  }
+
+  public ArrayList<Element> selectEnrichmentZone() {
+
+    ArrayList<Element> enrZoneElements = new ArrayList<Element>();
+
+    ArrayList<Element> previousEnrichmentZone = this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements();
+
+    // SELECTING THE ENRICHMENT ZONE IN THE FIRST GLOBAL-LOCAL CYCLE;
+
+    // Select the cracked elements
+
+    if (previousEnrichmentZone.isEmpty()) {
+
+      ZZBDErrorEstimator zz_globalProblem = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_GlobalProblem();
+
+      // 1)Getting the cracked elements
+
+      ArrayList<Element> crackElements = this.getCrackedElements();
+
+      for (Element e : crackElements) {
+        if (!enrZoneElements.contains(e)) {
+          enrZoneElements.add(e);
+        }
+      }
+
+      // // Getting the initial global problem error estimator:
+      // ZZBDErrorEstimator zz_global =
+      // ((GlobalLocalCrackPropagationSimulationManager)
+      // this.simulationManager).getZz_GlobalProblem();
+      //
+      // // Getting the error of each global element:
+      // ArrayList<Double> errorList = zz_global.getErrorList();
+      //
+      // // 1) Selecting the elements with the highest errors:
+      // for (int i = 0; i < errorList.size(); i++) {
+      // double currentError = errorList.get(i);
+      // if (currentError > enrichmentZoneParam) {
+      //
+      // if (!enrZoneElements.contains(globalElements.get(i))) {
+      // enrZoneElements.add(globalElements.get(i));
+      // System.out.println("Adding element " +
+      // globalElements.get(i).getLabel());
+      // }
+      //
+      // }
+      //
+      // }
+
+      // Setting the nodes to be enriched with global-local functions:
+      ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+      for (Element e : enrZoneElements) {
+        for (ElementNode elmNode : e.getIncidence()) {
+          Node n = elmNode.getNode();
+          if (!nodesToBeEnriched.contains(n)) {
+            nodesToBeEnriched.add(n);
+          }
+        }
+      }
+      simulationManager.setGlobalEnrichedNodes(nodesToBeEnriched);
+
+      System.out.println("\nNumber of Elements in the enrichment zone: " + enrZoneElements.size());
+    }
+
+    // SELECTING THE ENRICHMENT ZONE IN THE GLOBAL-LOCAL CYCLE NUMBER i (i>0):
+    else {
+
+      // Starting with the enrichment zone of the previous global-local cycle:
+      enrZoneElements.addAll(previousEnrichmentZone);
+
+      ArrayList<Element> globalElements = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList();
+
+      ZZBDErrorEstimator zz_global = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_EnrichedGlobalProblem();
+
+      double maxError = zz_global.getMaxError();
+
+      double enrichmentZoneParam = 0.25 * maxError;
+
+
+      // Getting the error of each global element:
+      ArrayList<Double> errorList = zz_global.getErrorList();
+
+      // 1) Selecting the elements with the highest errors:
+      for (int i = 0; i < errorList.size(); i++) {
+        double currentError = errorList.get(i);
+        if (currentError > enrichmentZoneParam) {
+
+          if (!enrZoneElements.contains(globalElements.get(i))) {
+            enrZoneElements.add(globalElements.get(i));
+            System.out.println("Adding element " + globalElements.get(i).getLabel());
+          }
+
+        }
+
+      }
+
+      // Setting the nodes to be enriched with global-local functions:
+      ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+      for (Element e : enrZoneElements) {
+        for (ElementNode elmNode : e.getIncidence()) {
+          Node n = elmNode.getNode();
+          if (!nodesToBeEnriched.contains(n)) {
+            nodesToBeEnriched.add(n);
+          }
+        }
+      }
+      simulationManager.setGlobalEnrichedNodes(nodesToBeEnriched);
+
+      System.out.println("\nNumber of Elements in the enrichment zone: " + enrZoneElements.size());
+
+    }
 
     return enrZoneElements;
 
@@ -2097,6 +2208,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     if (simulationManager.isLins2019()) {
 
+//      crackElements = this.getCrackedElementsWithoutRadius();
       crackElements = this.getCrackedElementsWithoutRadius_Plus1();
 
       // if (this.simulationManager.isIncludeEnrichmentRadius()) {
@@ -2730,7 +2842,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   public void enrichingNodes() {
 
-System.out.println("Nodes enriched with crack functions");
+    System.out.println("Nodes enriched with crack functions");
     Model localModel = this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
     Node cornerNode = null;

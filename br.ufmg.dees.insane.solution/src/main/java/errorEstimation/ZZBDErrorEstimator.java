@@ -138,6 +138,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   private boolean lPanel = false;
 
+  private ArrayList<Node> nodesEnrichedWithGL;
+
   // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
@@ -330,8 +332,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     double globalError = 0.0;
 
-    double errorSum = 0.0;
-
     int numberOfElements = this.getModel().getElementsList().size();
 
     // A list with the element's errors:
@@ -343,13 +343,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       double e = this.getElementEstimatedEnergyNormError((GFemElement) element);
 
       errorList.add(e);
-
-      errorSum += e;
-
-      //// Printing the error in each element:
-      // System.out.println("Estimated Error in element " + element.getLabel() +
-      // " = "
-      // + e);
 
       double e2 = Math.pow(e, 2.0);
 
@@ -366,39 +359,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     this.setMaxError(maximumError);
     this.setMinError(minimumError);
-    //
-    // System.out.println("Min error = " + minimumError);
-    // System.out.println("Max error = " + maximumError);
-    //
-    // // Setting the average error:
-    // double averageError = errorSum / numberOfElements;
-    // System.out.println("Average error = " + averageError);
-    //
-    // System.out.println("\nTop 20:");
-    // System.out.println(sortedErrorList.get(numberOfElements - 1));
-    // System.out.println(sortedErrorList.get(numberOfElements - 2));
-    // System.out.println(sortedErrorList.get(numberOfElements - 3));
-    // System.out.println(sortedErrorList.get(numberOfElements - 4));
-    // System.out.println(sortedErrorList.get(numberOfElements - 5));
-    // System.out.println(sortedErrorList.get(numberOfElements - 6));
-    // System.out.println(sortedErrorList.get(numberOfElements - 7));
-    // System.out.println(sortedErrorList.get(numberOfElements - 8));
-    // System.out.println(sortedErrorList.get(numberOfElements - 9));
-    // System.out.println(sortedErrorList.get(numberOfElements - 10));
-    // System.out.println(sortedErrorList.get(numberOfElements - 11));
-    // System.out.println(sortedErrorList.get(numberOfElements - 12));
-    // System.out.println(sortedErrorList.get(numberOfElements - 13));
-    // System.out.println(sortedErrorList.get(numberOfElements - 14));
-    // System.out.println(sortedErrorList.get(numberOfElements - 15));
-    // System.out.println(sortedErrorList.get(numberOfElements - 16));
-    // System.out.println(sortedErrorList.get(numberOfElements - 17));
-    // System.out.println(sortedErrorList.get(numberOfElements - 18));
-    // System.out.println(sortedErrorList.get(numberOfElements - 19));
-    // System.out.println(sortedErrorList.get(numberOfElements - 20));
-
-    // for(int i = 0; i < sortedErrorList.size(); i++) {
-    // System.out.println(sortedErrorList.get(i));
-    // }
 
     // Setting the error list:
     this.setErrorList(errorList);
@@ -2466,53 +2426,95 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       } else { // Enriched global problem
 
-        ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
+        ArrayList<Node> nodesEnrichedWithGL = this.getNodesEnrichedWithGL();
 
+//        Used only to define the crack tip and angle:
+        ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
         if (!crackList.isEmpty()) {
 
           // The last crack segment (contains the tip) // GMF: CONSIDERANDO
-          // TRINCA
-          // QUE
-          // CRESCE EM UMA PONTA APENAS!
+          // // TRINCA
+          // // QUE
+          // // CRESCE EM UMA PONTA APENAS!
           CrackErrorEstimation tipSegment = crackList.get(crackList.size() - 1);
-
           BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
-
           branchFunctions.setCrackTip(tipSegment.getLastPoint());
           branchFunctions.setTheta0(tipSegment.getLastTheta0());
           branchFunctions.setLabel("BranchFunction");
 
-          for (CrackErrorEstimation crack : crackList) {
+          
+          for (Node node : nodesEnrichedWithGL) {
+            // Adds the branch functions:
+            
+             ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+             enrich.add(branchFunctions);
+             node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+             
+             StringPointValues spv = new StringPointValues();
+             spv.addPointValue("D0");
+             spv.addPointValue("D1");
+             spv.addPointValue("D2");
 
-            // The nodes to be enriched with branch functions:
-            ArrayList<Node> nodesToBeEnriched = crack.selectNodes();
-
-            for (Node node : nodesToBeEnriched) {
-
-              // Adds the branch functions:
-
-              ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-              enrich.add(branchFunctions);
-              node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-
-              // // Includes DOFLabels
-              // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
-              // ((StringPointValues)
-              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
-              // ((StringPointValues)
-              // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
-              // } else {
-              StringPointValues spv = new StringPointValues();
-              spv.addPointValue("D0");
-              spv.addPointValue("D1");
-              spv.addPointValue("D2");
-
-              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-              // }
-
-            }
+             node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+            
+            
           }
         }
+
+        
+
+        // ArrayList<CrackErrorEstimation> crackList =
+        // model.getCrackErrorEstimation();
+
+        // if (!crackList.isEmpty()) {
+        //
+        // // The last crack segment (contains the tip) // GMF: CONSIDERANDO
+        // // TRINCA
+        // // QUE
+        // // CRESCE EM UMA PONTA APENAS!
+        // CrackErrorEstimation tipSegment = crackList.get(crackList.size() -
+        // 1);
+        //
+        // BranchFunctionsEnrichment branchFunctions = new
+        // BranchFunctionsEnrichment();
+        //
+        // branchFunctions.setCrackTip(tipSegment.getLastPoint());
+        // branchFunctions.setTheta0(tipSegment.getLastTheta0());
+        // branchFunctions.setLabel("BranchFunction");
+        //
+        // for (CrackErrorEstimation crack : crackList) {
+        //
+        // // The nodes to be enriched with branch functions:
+        // ArrayList<Node> nodesToBeEnriched = crack.selectNodes();
+        //
+        // for (Node node : nodesToBeEnriched) {
+        //
+        // // Adds the branch functions:
+        //
+        // ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        // enrich.add(branchFunctions);
+        // node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+        //
+        // // // Includes DOFLabels
+        // // if (node.nodeValuesContainsKey(Node.DOF_LABELS_ERROR)) {
+        // // ((StringPointValues)
+        // //
+        // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D1");
+        // // ((StringPointValues)
+        // //
+        // node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("D2");
+        // // } else {
+        // StringPointValues spv = new StringPointValues();
+        // spv.addPointValue("D0");
+        // spv.addPointValue("D1");
+        // spv.addPointValue("D2");
+        //
+        // node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+        // // }
+        //
+        // }
+        // }
+        // }
 
       }
     }
@@ -3392,6 +3394,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setlPanel(boolean lPanel) {
     this.lPanel = lPanel;
+  }
+
+  public ArrayList<Node> getNodesEnrichedWithGL() {
+    return nodesEnrichedWithGL;
+  }
+
+  public void setNodesEnrichedWithGL(ArrayList<Node> nodesEnrichedWithGL) {
+    this.nodesEnrichedWithGL = nodesEnrichedWithGL;
   }
 
 } // end class

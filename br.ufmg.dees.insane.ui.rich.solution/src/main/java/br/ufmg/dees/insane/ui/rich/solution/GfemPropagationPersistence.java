@@ -75,7 +75,7 @@ public class GfemPropagationPersistence {
       System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
     }
     
-    simulationManager.setlPanel(true);
+    simulationManager.setlPanel(false);
 
   }
 

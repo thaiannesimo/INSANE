@@ -77,29 +77,33 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager = (GlobalLocalLinearWithCyclesSimulationManager) GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-    // Alterar aqui:
-
-    // Local Model properties
     simulationManager.setDivisionsNumber(3);
-    simulationManager.setBoundaryInformationNumber(3); // manter=3
-    simulationManager.setLocalSolverType(1); // manter = 201
-    simulationManager.setGlobalSolverType(1); // manter = 201
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setGlobalSolverType(201);
 
-    simulationManager.setPenaltyParameter(1E10); //  Dirichlet
-//    simulationManager.setKappaParameter(0.0); //Manter = 0
+    // simulationManager.setKappaCalculation(true);
 
-    simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
+    simulationManager.setKappaCalculation(false);
+    simulationManager.setKappaParameter(1e10);
+
+    simulationManager.setTransferDiscontinuousStresses(true);
+    simulationManager.setTransferAverageStresses(false);
+    simulationManager.setTransferRecovSolution(false);
+    simulationManager.setTransferExactStresses(false);
+
+    simulationManager.setMeshRefinementType("TransfiniteMapping"); 
 
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(false); // manter como false
+    simulationManager.setAdaptiveLocalModel(false); 
+    
+    simulationManager.setlPanel(true);
 
-    // Polígono do problema local:
+   
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.5, 8.0, 0.0));
-    simulationManager.setLocalProblemHeight(3.0);
-    simulationManager.setLocalProblemWidth(2.0);
+//    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.5, 8.0, 0.0));
+//    simulationManager.setLocalProblemHeight(3.0);
+//    simulationManager.setLocalProblemWidth(2.0);
 
-    // NÃºmero de ciclos:
 
     simulationManager.setGlobalLocalCycles(1);
 
@@ -110,7 +114,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = global.getGlobalAnalysisModel();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
