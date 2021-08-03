@@ -22,12 +22,7 @@ public class ElementErosionObserver implements Observer {
     int stepFlag = sol.getAssembler().getModel().getFlagStep();
     if(step == stepFlag) {
       sol.getAssembler().getModel().setFlag(true);
-    }
-    
-    System.out.println("Solução atualizada: passo " + step);
-    
-    
-    
+    } 
   }
 
 }

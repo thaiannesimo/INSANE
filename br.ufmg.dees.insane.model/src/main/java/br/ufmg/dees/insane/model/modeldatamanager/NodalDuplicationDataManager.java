@@ -440,7 +440,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 				Node currentNode = nodeListIterator.next().getNode();
 				double phaseField = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
 				//Checking if the current phase-field is bigger than the crack limit
-				if(phaseField < ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
+				if(phaseField < 0.99) {
 					remove = false;
 					break;
 				} 
@@ -483,8 +483,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 		if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
 			if(referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE) != null) {
 				double phaseField = (Double) referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-				if(phaseField >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
-					isCracked = true;
+				double limit = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit();
+				if(phaseField >= limit) {
+				  isCracked = true;
 				}
 			} else {
 				System.out.println("Phase-field is not an availabe crack criterion!");
