@@ -28,8 +28,12 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Crout;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -39,6 +43,9 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Observable;
 
 /**
@@ -80,32 +87,243 @@ public class TunnelExcavation extends Solution {
     s.setLoadCombination(loadCombination);
     s.execute();
 
-    /**
-     * TODO Auto-generated method stub File stage2 = new
-     * File("C:\\Users\\mathe\\OneDrive\\Documentos\\Teste 2 - Escavação\\Teste
-     * 2 - Escavação\\Processing-01\\stage2.xml"); try { stage2.createNewFile();
-     * } catch (IOException e2) { // TODO Auto-generated catch block
-     * e2.printStackTrace(); } FileWriter st2FW = null; try { st2FW = new
-     * FileWriter("C:\\Users\\mathe\\OneDrive\\Documentos\\Teste 2 -
-     * Escavação\\Teste 2 - Escavação\\Processing-01\\stage2.xml"); } catch
-     * (IOException e1) { // TODO Auto-generated catch block
-     * e1.printStackTrace(); }
-     */
+    // Generation of geometric elements.
+    ArrayList<Edge> allEdges = new ArrayList<Edge>();
+    ArrayList<Vertex> allVertices = new ArrayList<Vertex>();
+    ArrayList<Edge> grountEdges = new ArrayList<Edge>();
+    ArrayList<Vertex> grountVertices = new ArrayList<Vertex>();
+    ArrayList<Edge> excavationEdges = new ArrayList<Edge>();
+    ArrayList<Vertex> excavationVertices = new ArrayList<Vertex>();
+    String excavationId = "ExcavationRegion";
 
-    /**
-     * SteadyState p = new SteadyState(); Assembler a =
-     * Assembler.AssemblerFactory.createInstance(p.getModel(),
-     * p.getSolution().getSolverType(),
-     * p.getSolution().getClass().getSimpleName()); ArrayList<Assembler> al =
-     * new ArrayList<Assembler>(); for (Element el :
-     * this.p.getModel().getElementsList()) { String idLabel = el.getLabel();
-     * String regionId = el.getDegenerations().get(0).getOriginalLabel(); String
-     * sExcId = "ExcavationRegion"; if (!regionId.equals(sExcId)) { try {
-     * st2FW.write("<ElementLabel=" + idLabel + ">\n"); } catch (IOException e)
-     * { // TODO Auto-generated catch block e.printStackTrace(); } } } try {
-     * st2FW.close(); } catch (IOException e) { // TODO Auto-generated catch
-     * block e.printStackTrace(); }
-     */
+    for (Element el : this.getAssembler().getModel().getElementsList()) {
+      String elementLabel = el.getLabel();
+      String regionId = el.getDegenerations().get(0).getOriginalLabel();
+
+      if (!regionId.equals(excavationId)) {
+        ArrayList<ElementNode> elementNodes = el.getIncidence();
+
+        for (int i = 0; i < elementNodes.size(); i++) {
+          double[] v1;
+          String v1Id;
+
+          if (i == 0) {
+            v1 = elementNodes.get(elementNodes.size() - 1).getCoords();
+            v1Id = elementNodes.get(elementNodes.size() - 1).getLabel();
+          } else {
+            v1 = elementNodes.get(i - 1).getCoords();
+            v1Id = elementNodes.get(i - 1).getLabel();
+          }
+
+          double[] v2 = elementNodes.get(i).getCoords();
+          String v2Id = elementNodes.get(i).getLabel();
+          IPoint3d ip1 = new IPoint3d(v1);
+          IPoint3d ip2 = new IPoint3d(v2);
+
+          // String vertexIId = "x,y,z" + ip1.getX() + "," + ip1.getY() + "," +
+          // ip1.getZ();
+          // String vertexFId = "x,y,z" + ip2.getX() + "," + ip2.getY() + "," +
+          // ip2.getZ();
+          Vertex vI = new Vertex(v1Id, ip1);
+          Vertex vF = new Vertex(v2Id, ip2);
+
+          if (idCheckerInVertexArrayList(grountVertices, v2Id) == false) {
+            grountVertices.add(vF);
+          }
+          if (idCheckerInVertexArrayList(allVertices, v2Id) == false) {
+            allVertices.add(vF);
+          }
+
+          /**
+           * orders the vertices in the ascending y direction followed by the
+           * ascending x direction
+           */
+          if (vI.getCoords().getY() > vF.getCoords().getY()) {
+            Vertex jk = vI;
+            vI = vF;
+            vF = jk;
+            jk = null;
+          } else if (vI.getCoords().getY() == vF.getCoords().getY()) {
+            if (vI.getCoords().getX() > vF.getCoords().getX()) {
+              Vertex jk = vI;
+              vI = vF;
+              vF = jk;
+              jk = null;
+            }
+          }
+
+          String edgeId = vI.getId() + "-" + vF.getId();
+          Edge e = new Edge(edgeId, vI, vF);
+          if (idCheckerInEdgesArrayList(grountEdges, edgeId) == false) {
+            grountEdges.add(e);
+          }
+          if (idCheckerInEdgesArrayList(allEdges, edgeId) == false) {
+            allEdges.add(e);
+          }
+        }
+      } else {
+        ArrayList<ElementNode> elementNodes = el.getIncidence();
+
+        for (int i = 0; i < elementNodes.size(); i++) {
+          double[] v1;
+          String v1Id;
+
+          if (i == 0) {
+            v1 = elementNodes.get(elementNodes.size() - 1).getCoords();
+            v1Id = elementNodes.get(elementNodes.size() - 1).getLabel();
+          } else {
+            v1 = elementNodes.get(i - 1).getCoords();
+            v1Id = elementNodes.get(i - 1).getLabel();
+          }
+
+          double[] v2 = elementNodes.get(i).getCoords();
+          String v2Id = elementNodes.get(i).getLabel();
+
+          IPoint3d ip1 = new IPoint3d(v1);
+          IPoint3d ip2 = new IPoint3d(v2);
+
+          // String vertexIId = "x,y,z" + ip1.getX() + "," + ip1.getY() + "," +
+          // ip1.getZ();
+          // String vertexFId = "x,y,z" + ip2.getX() + "," + ip2.getY() + "," +
+          // ip2.getZ();
+          Vertex vI = new Vertex(v1Id, ip1);
+          Vertex vF = new Vertex(v2Id, ip2);
+          if (idCheckerInVertexArrayList(excavationVertices, v2Id) == false) {
+            excavationVertices.add(vF);
+          }
+          if (idCheckerInVertexArrayList(allVertices, v2Id) == false) {
+            allVertices.add(vF);
+          }
+
+          /**
+           * orders the vertices in the ascending y direction followed by the
+           * ascending x direction
+           */
+          if (vI.getCoords().getY() > vF.getCoords().getY()) {
+            Vertex jk = vI;
+            vI = vF;
+            vF = jk;
+            jk = null;
+          } else if (vI.getCoords().getY() == vF.getCoords().getY()) {
+            if (vI.getCoords().getX() > vF.getCoords().getX()) {
+              Vertex jk = vI;
+              vI = vF;
+              vF = jk;
+              jk = null;
+            }
+          }
+
+          String edgeId = vI.getId() + "-" + vF.getId();
+          Edge e = new Edge(edgeId, vI, vF);
+
+          if (idCheckerInEdgesArrayList(excavationEdges, edgeId) == false) {
+            excavationEdges.add(e);
+          }
+          if (idCheckerInEdgesArrayList(allEdges, edgeId) == false) {
+            allEdges.add(e);
+          }
+        }
+      }
+    }
+    ArrayList<Vertex> excavationContourVertices = new ArrayList<Vertex>();
+    for (int i = 0; i < excavationVertices.size(); i++) {
+      if (idCheckerInVertexArrayList(grountVertices, excavationVertices.get(i).getId()) == true) {
+        excavationContourVertices.add(excavationVertices.get(i));
+      }
+    }
+
+    ArrayList<Edge> excavationContourEdges = new ArrayList<Edge>();
+    for (int i = 0; i < excavationEdges.size(); i++) {
+      if (idCheckerInEdgesArrayList(grountEdges, excavationEdges.get(i).getId()) == true) {
+        excavationContourEdges.add(excavationEdges.get(i));
+      }
+    }
+
+  }
+
+  /**
+   * Returns false if the proposed id for the vertex is not contained in the
+   * array
+   */
+  private static boolean idCheckerInVertexArrayList(ArrayList<Vertex> arrayToAnalyze, String idProposal) {
+    int v = 0;
+    for (int i = 0; i < arrayToAnalyze.size(); i++) {
+      if (arrayToAnalyze.get(i).getId().equals(idProposal)) {
+        v = v + 1;
+      }
+    }
+    if (v != 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  /**
+   * Returns false if the proposed id for the edge is not contained in the
+   * ArrayList<Edge>.
+   */
+  private static boolean idCheckerInEdgesArrayList(ArrayList<Edge> arrayToAnalyze, String idProposal) {
+    int v = 0;
+    for (int i = 0; i < arrayToAnalyze.size(); i++) {
+      if (arrayToAnalyze.get(i).getId().equals(idProposal)) {
+        v = v + 1;
+      }
+    }
+    if (v != 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  private static boolean stringCheckerInArrayList(ArrayList<String> arrayToAnalyze, String idProposal) {
+    int v = 0;
+    for (int i = 0; i < arrayToAnalyze.size(); i++) {
+      if (arrayToAnalyze.get(i).equals(idProposal)) {
+        v = v + 1;
+      }
+    }
+    if (v != 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  private static Vertex setVertex(Vertex v) {
+    return v;
+  }
+
+  // generates the degeneration labels array
+  private static ArrayList<String> degenarationLabelsArray(Assembler assembler) {
+    ArrayList<String> arrayToBeFilled = new ArrayList<String>();
+    for (Element el : assembler.getModel().getElementsList()) {
+      String did = el.getDegenerations().get(0).getLabel();
+      if (stringCheckerInArrayList(arrayToBeFilled, did) == false) {
+        arrayToBeFilled.add(did);
+      }
+    }
+    return arrayToBeFilled;
+  }
+  
+  
+  private void orderVertices(Vertex vI, Vertex vF) {
+    if (vI.getCoords().getY() > vF.getCoords().getY()) {
+      Vertex jk = vI;
+      vI = vF;
+      vF = jk;
+      jk = null;
+    } else if (vI.getCoords().getY() == vF.getCoords().getY()) {
+      if (vI.getCoords().getX() > vF.getCoords().getX()) {
+        Vertex jk = vI;
+        vI = vF;
+        vF = jk;
+        jk = null;
+      }
+    }
+    vI = setVertex(vI);
+    vF = setVertex(vF);
   }
 
   @Override
