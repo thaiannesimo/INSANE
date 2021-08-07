@@ -29,24 +29,19 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Crout;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Observable;
+import java.util.LinkedList;
 
 /**
  * @author
@@ -55,6 +50,7 @@ public class TunnelExcavation extends Solution {
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
+  String excavationId = "ExcavationRegion";
 
   @Override
   public Assembler getAssembler() {
@@ -87,165 +83,100 @@ public class TunnelExcavation extends Solution {
     s.setLoadCombination(loadCombination);
     s.execute();
 
-    // Generation of geometric elements.
-    ArrayList<Edge> allEdges = new ArrayList<Edge>();
-    ArrayList<Vertex> allVertices = new ArrayList<Vertex>();
-    ArrayList<Edge> grountEdges = new ArrayList<Edge>();
-    ArrayList<Vertex> grountVertices = new ArrayList<Vertex>();
-    ArrayList<Edge> excavationEdges = new ArrayList<Edge>();
-    ArrayList<Vertex> excavationVertices = new ArrayList<Vertex>();
-    String excavationId = "ExcavationRegion";
+    /**
+     * Creates an ArrayList<String> for each one degeneration labels at assembler
+     */
 
-    for (Element el : this.getAssembler().getModel().getElementsList()) {
-      String elementLabel = el.getLabel();
-      String regionId = el.getDegenerations().get(0).getOriginalLabel();
+    ArrayList<String> degenerationlabels = degenarationLabelsArray(this.assembler);
+    
+    
+    /**
+     * Creates an instance of HalfEdgeDataStructure (HEDS) for each degeneration
+     * label found in the assembler. These HEDS are stored in a HashMap whose keys
+     * are the degeneration labels, also stored as the HEDS id.
+     */
+    HashMap<String, HalfEdgeDataStructure> mapHEDS = new HashMap<>();
+    for (String dl : degenerationlabels) {
+      mapHEDS.put(dl, new HalfEdgeDataStructure());
+      mapHEDS.get(dl).setId(dl);
+    }
+    
+    HalfEdgeDataStructure allModelHEDS = new HalfEdgeDataStructure();
+    HashMap<String,Vertex> checkVertexAllModelHEDS = new HashMap<String, Vertex>();
+    
 
-      if (!regionId.equals(excavationId)) {
-        ArrayList<ElementNode> elementNodes = el.getIncidence();
-
-        for (int i = 0; i < elementNodes.size(); i++) {
-          double[] v1;
-          String v1Id;
-
-          if (i == 0) {
-            v1 = elementNodes.get(elementNodes.size() - 1).getCoords();
-            v1Id = elementNodes.get(elementNodes.size() - 1).getLabel();
-          } else {
-            v1 = elementNodes.get(i - 1).getCoords();
-            v1Id = elementNodes.get(i - 1).getLabel();
-          }
-
-          double[] v2 = elementNodes.get(i).getCoords();
-          String v2Id = elementNodes.get(i).getLabel();
-          IPoint3d ip1 = new IPoint3d(v1);
-          IPoint3d ip2 = new IPoint3d(v2);
-
-          // String vertexIId = "x,y,z" + ip1.getX() + "," + ip1.getY() + "," +
-          // ip1.getZ();
-          // String vertexFId = "x,y,z" + ip2.getX() + "," + ip2.getY() + "," +
-          // ip2.getZ();
-          Vertex vI = new Vertex(v1Id, ip1);
-          Vertex vF = new Vertex(v2Id, ip2);
-
-          if (idCheckerInVertexArrayList(grountVertices, v2Id) == false) {
-            grountVertices.add(vF);
-          }
-          if (idCheckerInVertexArrayList(allVertices, v2Id) == false) {
-            allVertices.add(vF);
-          }
-
-          /**
-           * orders the vertices in the ascending y direction followed by the
-           * ascending x direction
-           */
-          if (vI.getCoords().getY() > vF.getCoords().getY()) {
-            Vertex jk = vI;
-            vI = vF;
-            vF = jk;
-            jk = null;
-          } else if (vI.getCoords().getY() == vF.getCoords().getY()) {
-            if (vI.getCoords().getX() > vF.getCoords().getX()) {
-              Vertex jk = vI;
-              vI = vF;
-              vF = jk;
-              jk = null;
+    //read degenerationlabels 
+    for (String dl : degenerationlabels) {
+      HashMap<String, Vertex> checkVertexDLHEDS = new HashMap<>();
+      //System.out.println(dl);
+      
+      //read the element list of assembler and add each one vertex at correspondent HEDS 
+      for (Element element : this.assembler.getModel().getElementsList()) {
+        String rid = element.getDegenerations().get(0).getOriginalLabel();
+        //System.out.println("Elemento" + element.getLabel());
+  
+        if (rid.equals(dl)) {
+          br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
+          LinkedList<Vertex> elementVertexList = new LinkedList<>();
+          
+          for (ElementNode node : element.getIncidence()) {
+            Vertex v = new Vertex();
+            v.setId(node.getLabel());
+            v.setCoords(node.getCoords());
+            
+            if (!checkVertexDLHEDS.containsKey(v.getId())) {
+              mapHEDS.get(dl).addVertex(v);
             }
-          }
-
-          String edgeId = vI.getId() + "-" + vF.getId();
-          Edge e = new Edge(edgeId, vI, vF);
-          if (idCheckerInEdgesArrayList(grountEdges, edgeId) == false) {
-            grountEdges.add(e);
-          }
-          if (idCheckerInEdgesArrayList(allEdges, edgeId) == false) {
-            allEdges.add(e);
-          }
-        }
-      } else {
-        ArrayList<ElementNode> elementNodes = el.getIncidence();
-
-        for (int i = 0; i < elementNodes.size(); i++) {
-          double[] v1;
-          String v1Id;
-
-          if (i == 0) {
-            v1 = elementNodes.get(elementNodes.size() - 1).getCoords();
-            v1Id = elementNodes.get(elementNodes.size() - 1).getLabel();
-          } else {
-            v1 = elementNodes.get(i - 1).getCoords();
-            v1Id = elementNodes.get(i - 1).getLabel();
-          }
-
-          double[] v2 = elementNodes.get(i).getCoords();
-          String v2Id = elementNodes.get(i).getLabel();
-
-          IPoint3d ip1 = new IPoint3d(v1);
-          IPoint3d ip2 = new IPoint3d(v2);
-
-          // String vertexIId = "x,y,z" + ip1.getX() + "," + ip1.getY() + "," +
-          // ip1.getZ();
-          // String vertexFId = "x,y,z" + ip2.getX() + "," + ip2.getY() + "," +
-          // ip2.getZ();
-          Vertex vI = new Vertex(v1Id, ip1);
-          Vertex vF = new Vertex(v2Id, ip2);
-          if (idCheckerInVertexArrayList(excavationVertices, v2Id) == false) {
-            excavationVertices.add(vF);
-          }
-          if (idCheckerInVertexArrayList(allVertices, v2Id) == false) {
-            allVertices.add(vF);
-          }
-
-          /**
-           * orders the vertices in the ascending y direction followed by the
-           * ascending x direction
-           */
-          if (vI.getCoords().getY() > vF.getCoords().getY()) {
-            Vertex jk = vI;
-            vI = vF;
-            vF = jk;
-            jk = null;
-          } else if (vI.getCoords().getY() == vF.getCoords().getY()) {
-            if (vI.getCoords().getX() > vF.getCoords().getX()) {
-              Vertex jk = vI;
-              vI = vF;
-              vF = jk;
-              jk = null;
+            
+            if (!checkVertexAllModelHEDS.containsKey(v.getId())) {
+              allModelHEDS.addVertex(v); 
             }
+                   
+            checkVertexDLHEDS.put(v.getId(), v);
+            checkVertexAllModelHEDS.put(v.getId(), v);
+            allModelHEDS.getVertex(v.getId()).getFacesId().add(element.getLabel());
+            mapHEDS.get(dl).getVertex(v.getId()).getFacesId().add(element.getLabel());
+            
+            elementVertexList.add(v);
           }
-
-          String edgeId = vI.getId() + "-" + vF.getId();
-          Edge e = new Edge(edgeId, vI, vF);
-
-          if (idCheckerInEdgesArrayList(excavationEdges, edgeId) == false) {
-            excavationEdges.add(e);
-          }
-          if (idCheckerInEdgesArrayList(allEdges, edgeId) == false) {
-            allEdges.add(e);
-          }
+          
+          
+          
+          
+          // Verificar  pois o fillModelFromAFace preenche a lista de vértices com repetições
+          allModelHEDS.fillModelFromAFace(elementVertexList, element.getLabel(), solid);
+          allModelHEDS.getSolidsList().add(solid);
+          mapHEDS.get(dl).fillModelFromAFace(elementVertexList, element.getLabel(), solid);
+          mapHEDS.get(dl).getSolidsList().add(solid);
         }
       }
     }
-    ArrayList<Vertex> excavationContourVertices = new ArrayList<Vertex>();
-    for (int i = 0; i < excavationVertices.size(); i++) {
-      if (idCheckerInVertexArrayList(grountVertices, excavationVertices.get(i).getId()) == true) {
-        excavationContourVertices.add(excavationVertices.get(i));
+    for (String degenerationLabel: degenerationlabels) {
+      HalfEdgeDataStructure heds = mapHEDS.get(degenerationLabel);
+      System.out.println("");
+      System.out.println(degenerationLabel);
+      System.out.print("Lista de Vértices:");
+      for (Vertex v: heds.getVerticesList()) {
+        System.out.print(" ["+v.getId()+"] ");
+      }
+      System.out.println("");
+      System.out.print("Lista de Elementos:");
+      for (Face f: heds.getFacesList()) {
+        System.out.print(" [" + f.getId() +"(" + f.getVertices().get(0).getId()+ ")" + "] ");
+      }
+      System.out.println("");
+      System.out.print("Lista de Arestas:");
+      for (Edge e: heds.getEdgesList()) {
+        System.out.print(" [" + e.getId() + "|"+ e.getLeftHalfEdge().getId()+"] ");
       }
     }
-
-    ArrayList<Edge> excavationContourEdges = new ArrayList<Edge>();
-    for (int i = 0; i < excavationEdges.size(); i++) {
-      if (idCheckerInEdgesArrayList(grountEdges, excavationEdges.get(i).getId()) == true) {
-        excavationContourEdges.add(excavationEdges.get(i));
-      }
-    }
-
   }
 
   /**
    * Returns false if the proposed id for the vertex is not contained in the
    * array
    */
-  private static boolean idCheckerInVertexArrayList(ArrayList<Vertex> arrayToAnalyze, String idProposal) {
+  private static boolean idCheckerInVertexArrayList(LinkedList<Vertex> arrayToAnalyze, String idProposal) {
     int v = 0;
     for (int i = 0; i < arrayToAnalyze.size(); i++) {
       if (arrayToAnalyze.get(i).getId().equals(idProposal)) {
@@ -299,7 +230,7 @@ public class TunnelExcavation extends Solution {
   private static ArrayList<String> degenarationLabelsArray(Assembler assembler) {
     ArrayList<String> arrayToBeFilled = new ArrayList<String>();
     for (Element el : assembler.getModel().getElementsList()) {
-      String did = el.getDegenerations().get(0).getLabel();
+      String did = el.getDegenerations().get(0).getOriginalLabel();
       if (stringCheckerInArrayList(arrayToBeFilled, did) == false) {
         arrayToBeFilled.add(did);
       }
@@ -308,6 +239,7 @@ public class TunnelExcavation extends Solution {
   }
   
   
+
   private void orderVertices(Vertex vI, Vertex vF) {
     if (vI.getCoords().getY() > vF.getCoords().getY()) {
       Vertex jk = vI;
