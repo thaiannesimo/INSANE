@@ -63,7 +63,7 @@ import java.util.Arrays;
  * @since 22/04/2008
  * @version 27/11/2012, last modification april 2016
  */
-public class Tensor implements Serializable {
+public class Tensor implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
   private int order;
@@ -3187,6 +3187,12 @@ public class Tensor implements Serializable {
     }
     
     return 0;
+  }
+  
+  @Override
+  public Object clone() {
+    Tensor ten = new Tensor(this);
+    return ten;
   }
 
 }

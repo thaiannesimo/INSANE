@@ -179,70 +179,70 @@ public class TestNsPim2DStrategy {
     for (IntegrationDomain domain : this.model.getIntegrationDomains()) {
     	if (domain.getLabel().equals("SD-v1")) {
     		//Testing the first smoothing domain
-    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(4.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(4.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(4.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(4.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
     	}
     	if (domain.getLabel().equals("SD-v2")) {
     		//Testing the second smoothing domain
-    		assertEquals(4.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(9.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(9.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(6.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(6.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(4.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(4.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    assertEquals(9.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(6.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(6.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(4.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(0.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+
+  	    assertEquals(4.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+        assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+        assertEquals(9.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+        assertEquals(0.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
     	}
     	
     	if (domain.getLabel().equals("SD-v3")) {
     		//Testing the third smoothing domain
-    		assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(4.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(6.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(6.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(3.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(3.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
-    	    
-    	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
-    	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
-    	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
+        assertEquals(3.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getX(), tollerance);
+        assertEquals(3.0, domain.getIntegrationCells().get(0).getIncidence().get(0).getPoint().getY(), tollerance);
+        assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getX(), tollerance);
+        assertEquals(1.5, domain.getIntegrationCells().get(0).getIncidence().get(1).getPoint().getY(), tollerance);
+
+        assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(1).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(4.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(1).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(4.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.0, domain.getIntegrationCells().get(2).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(6.0, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(2).getIncidence().get(1).getPoint().getY(), tollerance);
+  	    
+  	    assertEquals(6.0, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getX(), tollerance);
+  	    assertEquals(1.5, domain.getIntegrationCells().get(3).getIncidence().get(0).getPoint().getY(), tollerance);
+  	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getX(), tollerance);
+  	    assertEquals(3.0, domain.getIntegrationCells().get(3).getIncidence().get(1).getPoint().getY(), tollerance);
     	}
     }
   }

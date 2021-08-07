@@ -41,8 +41,8 @@ import Jama.Matrix;
  * A double precision, general, dynamically re-sizable, two-dimensional matrix class. Row and column numbering begins with zero. The representation is
  * row major.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna, Felipe Felix, Alexandre Lopes, Marcella Andrade, Ramon P Silva
- * @since May 2004, last modified June 2015.
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna, Felipe Felix, Alexandre Lopes, Marcella Andrade, Ramon P Silva, Samir Saliba
+ * @since May 2004, last modified December 2020.
  */
 public class IMatrix implements Serializable, Cloneable {
 
@@ -1527,6 +1527,21 @@ public class IMatrix implements Serializable, Cloneable {
       }
     }
     return d;
+  }
+  
+  /**
+   * Places the matrix values into a vector row by row.
+   * 
+   * @return The vector containing the matrix values row by row (but not modified)
+   */
+  public final Tensor toSecondOrderTensor() {
+    Tensor t = new Tensor(2);
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        t.setElement(i, j, this.getElement(i, j));
+      }
+    }
+    return t;
   }
 
   /**

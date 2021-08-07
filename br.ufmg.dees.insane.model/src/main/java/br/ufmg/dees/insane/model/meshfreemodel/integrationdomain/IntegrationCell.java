@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -87,7 +88,7 @@ public abstract class IntegrationCell {
   /**
    * A map containing a set of values associated to this integration cell.
    */
-  private HashMap<String, Object> values = new HashMap<>();
+  private IHashMap<String, Object> values = new IHashMap<>();
   
   /**
    * The integration domain which this integration cell belongs to.
@@ -246,7 +247,7 @@ public abstract class IntegrationCell {
    * Returns the set of values associated to this integration cell.
    * @return the values associated to this integration cell
    */
-  public HashMap<String, Object> getValues() {
+  public IHashMap<String, Object> getValues() {
     return values;
   }
 
@@ -254,7 +255,7 @@ public abstract class IntegrationCell {
    * Set the set of values associated to this integration cell.
    * @param values the values to set
    */
-  public void setValues(HashMap<String, Object> values) {
+  public void setValues(IHashMap<String, Object> values) {
     this.values = values;
   }
   

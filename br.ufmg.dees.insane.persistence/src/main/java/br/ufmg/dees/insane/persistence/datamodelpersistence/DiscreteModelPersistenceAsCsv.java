@@ -154,7 +154,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
 
       //Setting the geometric model into the discrete model
-      this.discreteModel.setDomainTopology(this.getGeometricModel());
+      //this.discreteModel.setDomainTopology(this.getGeometricModel());
 
       //Fill the discrete model parameters
       this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
@@ -230,11 +230,11 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
       //Set vertex
       if (nodalHead.contains("Vertex")) {
         text = map.get("Vertex");
-        Vertex vertex = this.discreteModel.getDomainTopology().getVertex(text);
+        //Vertex vertex = this.discreteModel.getDomainTopology().getVertex(text);
         //Set the vertex into the node
-        ((MeshfreeNode) node).setVertex(vertex);
+        //((MeshfreeNode) node).setVertex(vertex);
         //Set the node into the vertex
-        vertex.setValue(MeshfreeModel.NODE, node);
+        //vertex.setValue(MeshfreeModel.NODE, node);
       }
       
       //Set dof-labels
@@ -326,12 +326,12 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
           //The <Edge>
           String edge = map1.get("Edge");
           text = edge.trim();
-          ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+          //((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
         } else if (intDom instanceof CellBasedSmoothingDomain) {
           //The <Face>
           String face = map1.get("Face");
           text = face.trim();
-          ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
+          //((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
         }
 
         //The <Degeneration>
@@ -427,8 +427,8 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
         if (elementHead2.contains("Face")) {
           text = map2.get("Face");
           text = text.trim();
-          Face face = this.getDiscreteModel().getDomainTopology().getFace(text);
-          intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, face);
+          //Face face = this.getDiscreteModel().getDomainTopology().getFace(text);
+          //intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE, face);
         }
         
         //The <Incidence>
@@ -520,7 +520,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
     if (geomModelElement != null) {
 
       //Initialization of the half-edge data structure
-      this.geometricModel = new HalfEdgeDataStructure();
+      //this.geometricModel = new HalfEdgeDataStructure();
 
       //Fill the vertex list
       this.fillGeoVertexListFromCsvFile(geomModelElement, ns);
@@ -577,7 +577,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
         coord.setZ(Double.parseDouble(stk.nextToken()));
       }
       vertex.setCoords(coord);
-      this.geometricModel.addVertex(vertex);
+      //this.geometricModel.addVertex(vertex);
       verticesMap.put(vertex.getId(), vertex);      
     }
                    
@@ -600,7 +600,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
     }
       
     String text;
-    ConstructEdge opMe = new ConstructEdge(this.geometricModel);
+    //ConstructEdge opMe = new ConstructEdge(this.geometricModel);
     
     //Filling the map
     HashMap<String,String> map;
@@ -630,18 +630,18 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
       if (shape.equals(Persistence.EDGE)) {
 
         //Vertex start = verticesMap.get(stk.nextToken());
-        Vertex start = this.geometricModel.getVertex(stk.nextToken());
+        //Vertex start = this.geometricModel.getVertex(stk.nextToken());
                         
-        Vertex end = this.geometricModel.getVertex(stk.nextToken());
+        //Vertex end = this.geometricModel.getVertex(stk.nextToken());
 
-        LinearCurve linearCurve = new LinearCurve(start.getCoords(), end.getCoords());
+        //LinearCurve linearCurve = new LinearCurve(start.getCoords(), end.getCoords());
 
-        opMe.addEdge(start, end, linearCurve, edgeLabel);
+        //opMe.addEdge(start, end, linearCurve, edgeLabel);
         
-        edge = opMe.getEdge();
+        //edge = opMe.getEdge();
         
         //this.geometricModel.addEdge(edge);
-        edgesMap.put(edgeLabel, opMe.getEdge());
+        //edgesMap.put(edgeLabel, opMe.getEdge());
       }    
     }                   
   }
@@ -679,7 +679,7 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
       text = map.get("EdgeIncidence");
       String edgeIncidence = text.trim();
 
-      ConstructFace opMf = new ConstructFace(this.geometricModel);
+      //ConstructFace opMf = new ConstructFace(this.geometricModel);
 
       if (!(edgeIncidence == null)) {
         
@@ -690,10 +690,10 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
         int i = stk.countTokens();
         if (i == 1) {
           String auxEdgeString = stk.nextToken();
-          Edge edge = this.geometricModel.getEdge(auxEdgeString);
-          edgesList.add(edge);
+          //Edge edge = this.geometricModel.getEdge(auxEdgeString);
+          //edgesList.add(edge);
           // Adds the original face to the HEDS.
-          opMf.addCircularFace(edge);
+          //opMf.addCircularFace(edge);
 
         } else {
 
@@ -701,16 +701,16 @@ public class DiscreteModelPersistenceAsCsv extends DiscreteModelPersistenceAsXml
 
           while (j < i) {
             String auxEdgeString = stk.nextToken();
-            Edge edge = this.geometricModel.getEdge(auxEdgeString);
-            edgesList.add(edge);
+            //Edge edge = this.geometricModel.getEdge(auxEdgeString);
+            //edgesList.add(edge);
             j++;
           }
 
           // Adds the original face to the HEDS.
-          LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
-          opMf.addFace(hEdgesOriginalFaceList);
+          //LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
+          //opMf.addFace(hEdgesOriginalFaceList);
           //Adding this line to maintain the original labelling of the faces
-          this.geometricModel.getFacesList().getLast().setId(faceLabel);
+          //this.geometricModel.getFacesList().getLast().setId(faceLabel);
 
         }
         // end of Read "<Incidence>"
