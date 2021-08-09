@@ -120,8 +120,9 @@ public class TunnelExcavation extends Solution {
 
         if (elementDegenerationLabel.equals(dl)) {
           br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
-          LinkedList<Vertex> elementVertexList = new LinkedList<>();
+          //LinkedList<Vertex> elementVertexList = new LinkedList<>();
           Loop loop = new Loop(element.getLabel());
+          Face face = new Face(element.getLabel(), loop);
 
           int auxIndex2Edges = 0;
           for (ElementNode node : element.getIncidence()) {
@@ -142,10 +143,10 @@ public class TunnelExcavation extends Solution {
             allModelHEDS.getVertex(v.getId()).getFacesId().add(element.getLabel());
             mapHEDS.get(dl).getVertex(v.getId()).getFacesId().add(element.getLabel());
 
-            elementVertexList.add(v);
+            // elementVertexList.add(v);
 
             int il;
-            if (auxIndex2Edges == element.getIncidence().size()-1) {
+            if (auxIndex2Edges == element.getIncidence().size() - 1) {
               il = 0;
             } else {
               il = auxIndex2Edges + 1;
@@ -183,16 +184,24 @@ public class TunnelExcavation extends Solution {
             }
 
             if (v.getId().equals(edge.getVStart().getId())) {
-              edge.getLeftHalfEdge().setLoop(loop);
-              loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+              mapHEDS.get(dl).searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge().setLoop(loop);
+              loop.getHalfEdgeList().add(mapHEDS.get(dl).searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge());
             } else if (v.getId().equals(edge.getVEnd().getId())) {
               edge.getRightHalfEdge().setLoop(loop);
               loop.getHalfEdgeList().add(edge.getRightHalfEdge());
+              allModelHEDS.searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge().setLoop(loop);
+              loop.getHalfEdgeList().add(allModelHEDS.searchEdgeByLabel(edge, allModelHEDS.getEdgesList()).getLeftHalfEdge());
             }
 
             auxIndex2Edges = auxIndex2Edges + 1;
             checkEdgesDLHEDS.put(edgeId, edge);
           }
+
+          face.setSolid(solid);
+          loop.setFace(face);
+          solid.getFacesList().add(face);
+          mapHEDS.get(dl).getFacesList().add(face);
+          allModelHEDS.getFacesList().add(face);
 
           // allModelHEDS.fillModelFromAFace(elementVertexList,
           // element.getLabel(), solid);
@@ -201,6 +210,7 @@ public class TunnelExcavation extends Solution {
           // element.getLabel(), solid);
           // mapHEDS.get(dl).getSolidsList().add(solid);
         }
+
       }
     }
     for (String degenerationLabel : degenerationlabels) {
@@ -212,7 +222,7 @@ public class TunnelExcavation extends Solution {
         System.out.print(" [" + v.getId() + "] ");
       }
       System.out.println("");
-      System.out.print("Lista de Elementos:");
+      System.out.print("Lista de Faces:");
       for (Face f : heds.getFacesList()) {
         System.out.print(" [" + f.getId() + "(" + f.getVertices().get(0).getId() + ")" + "] ");
       }
