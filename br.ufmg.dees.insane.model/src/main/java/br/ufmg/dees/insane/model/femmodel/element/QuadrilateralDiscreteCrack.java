@@ -52,7 +52,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     Iterator<ElementNode> iterator = this.getIncidence().iterator();
     while (iterator.hasNext()) {
       ElementNode elmNode = iterator.next();
-      IPoint3d naturalCoordsC = this.getNaturalCoords(elmNode);         
+      IPoint3d naturalCoordsC = this.getNaturalCoords(elmNode.getPoint());         
       double [] coords = naturalCoordsC.getCoords();
       PrescribedDegeneration degeneration = new PrescribedDegeneration();
       Representation representation = new Representation();
@@ -60,7 +60,7 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
       nc.setCsi1(coords[0]);
       nc.setCsi2(coords[1]);
       representation.setNaturalcoords(nc);
-      representation.setCartesianCoords(new IPoint3d (elmNode.getCoords()));
+      representation.setCartesianCoords(new IPoint3d (elmNode.getPoint().getCoords()));
       representation.setAnalysisModel(this.getAnalysisModel());
       representation.setCm(this.getConstitutiveModel());
       degeneration.setRepresentation(representation);

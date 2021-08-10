@@ -190,7 +190,12 @@ public class IntPointValues extends PointValues implements Serializable, Cloneab
     for(int i=0;i<this.intPointValue.size();i++) {
       array.add(i, this.intPointValue.get(i));
     }
-    IPoint3d point = (IPoint3d) this.getPoint().clone();
+
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+    
     IntPointValues ndpv = new IntPointValues();
     ndpv.setPoint(point);
     ndpv.setPointValueAsInt(array);

@@ -206,7 +206,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) throws CloneNotSupportedException {
 
-    IPoint3d coords = (IPoint3d) elmNode.getNode().getPoint().clone();
+    double x = elmNode.getNode().getPoint().getX();
+    double y = elmNode.getNode().getPoint().getY();
+    double z = elmNode.getNode().getPoint().getZ();
+    IPoint3d coords = new IPoint3d(x,y,z);
 
     // clonagem do Node
     Node newNode = new Node();

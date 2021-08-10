@@ -67,9 +67,11 @@ public class ShowNodesLabelsCommand implements Command {
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
     if (this.state.getVertexVisualizable().isLabelOn()) {
       this.state.getVertexVisualizable().setLabelOn(false);
+      this.state.getVertexStateVisualizable().setLabelOn(false);
       GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(c);
     } else {
       this.state.getVertexVisualizable().setLabelOn(true);
+      this.state.getVertexStateVisualizable().setLabelOn(true);
       GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();

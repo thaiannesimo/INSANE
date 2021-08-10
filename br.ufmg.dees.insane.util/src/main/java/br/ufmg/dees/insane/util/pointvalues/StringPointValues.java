@@ -182,7 +182,12 @@ public class StringPointValues extends PointValues implements Serializable, Clon
     for(int i=0;i<this.stringPointValue.size();i++) {
       array.add(i, this.stringPointValue.get(i));
     }
-    IPoint3d point = (IPoint3d) this.getPoint().clone();
+
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+    
     StringPointValues ndpv = new StringPointValues();
     ndpv.setPoint(point);
     ndpv.setPointValueAsString(array);

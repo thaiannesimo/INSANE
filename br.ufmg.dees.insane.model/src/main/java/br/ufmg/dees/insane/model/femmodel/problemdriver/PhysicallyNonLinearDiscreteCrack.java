@@ -20,13 +20,21 @@ public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
   }
 
   public IVector getF(Element e) throws Exception {
-    IVector internalForce = super.getF(e);
+    
+    IVector internalForce = null;
+    if(!(e instanceof UnidimensionalCohesiveElement)) {
+      internalForce = super.getF(e);
+    }else {
+      internalForce = super.getF(e);
+    }
+    
+//    IVector internalForce = super.getF(e);
     
     if(!(e instanceof UnidimensionalCohesiveElement)) {
       Iterator<ElementNode> iterator = e.getIncidence().iterator();
       while (iterator.hasNext()) {
         ElementNode elmNode = iterator.next();
-        IPoint3d naturalCoordsC = e.getNaturalCoords(elmNode);
+        IPoint3d naturalCoordsC = e.getNaturalCoords(elmNode.getPoint());
         double[] coords = naturalCoordsC.getCoords();
         IVector strain = e.getPointInternalVariables(coords);
         PrescribedDegeneration dgn = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);

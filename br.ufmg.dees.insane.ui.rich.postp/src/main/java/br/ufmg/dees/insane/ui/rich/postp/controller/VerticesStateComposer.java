@@ -220,18 +220,18 @@ public class VerticesStateComposer implements Composable {
         glut.glutBitmapString(vertexVisualizable.getFontOpenGl(), ((Vertex) pD.getRepresents()).getId());
       }
 
-//      if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-//        float x = (float) (v.getCoords().getX());
-//        float y = (float) (v.getCoords().getY());
-//        float z = (float) (v.getCoords().getZ());
-//
-//        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-//        numberFormat.setMaximumFractionDigits(3);
-//
-//        gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-//        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
-//            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-//      }
+      if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+        float x = (float) (v.getCoords().getX());
+        float y = (float) (v.getCoords().getY());
+        float z = (float) (v.getCoords().getZ());
+
+        NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+        numberFormat.setMaximumFractionDigits(3);
+
+        gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+        glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+      }
     }
   }
 

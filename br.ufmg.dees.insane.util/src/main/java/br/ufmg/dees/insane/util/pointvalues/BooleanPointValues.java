@@ -182,8 +182,13 @@ public class BooleanPointValues extends PointValues implements Serializable, Clo
     for(int i=0;i<this.booleanPointValue.size();i++) {
       array.add(i, this.booleanPointValue.get(i));
     }
-    IPoint3d point = (IPoint3d) this.getPoint().clone();
-   BooleanPointValues ndpv = new BooleanPointValues();
+    
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+
+    BooleanPointValues ndpv = new BooleanPointValues();
     ndpv.setPoint(point);
     ndpv.setPointValueAsBoolean(array);
     return ndpv;

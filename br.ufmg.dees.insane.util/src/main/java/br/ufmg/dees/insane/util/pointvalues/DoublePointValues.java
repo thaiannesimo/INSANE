@@ -258,7 +258,12 @@ public class DoublePointValues extends PointValues implements Serializable, Clon
     for(int i=0;i<this.doublePointValue.size();i++) {
       array.add(i, this.doublePointValue.get(i));
     }
-    IPoint3d point = (IPoint3d) this.getPoint().clone();
+
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+    
     DoublePointValues ndpv = new DoublePointValues();
     ndpv.setPoint(point);
     ndpv.setPointValueAsDouble(array);

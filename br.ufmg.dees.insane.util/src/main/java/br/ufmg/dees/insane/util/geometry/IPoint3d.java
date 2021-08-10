@@ -258,12 +258,11 @@ public class IPoint3d implements Serializable, Cloneable {
 
   @Override
   public Object clone() {
-    try {
-      IPoint3d newP3d = (IPoint3d) super.clone();
+      double x = this.getX();
+      double y = this.getY();
+      double z = this.getZ();
+      IPoint3d newP3d = new IPoint3d(x,y,z);
       return newP3d;
-    } catch (CloneNotSupportedException e) {
-      throw new Error("Clonning ERROR - This should never happen!");
-    }
   }
 
 
