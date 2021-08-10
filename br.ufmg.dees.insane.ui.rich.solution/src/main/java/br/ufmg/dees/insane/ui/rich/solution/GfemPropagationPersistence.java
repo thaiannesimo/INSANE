@@ -16,7 +16,7 @@ public class GfemPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4soGFEM";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloMultidimensionalQ4GFEMConv";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -67,7 +67,7 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setGlobalSolverType(1);
 
     // Crack Propagation
 

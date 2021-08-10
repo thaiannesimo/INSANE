@@ -27,7 +27,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloMultidimensionalQ4GFEMGL";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -83,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -160,16 +160,20 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
+    //IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
     IPoint3d firstPoint = new IPoint3d(155.0, 40.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
+    //double firstTheta = 0.0;
     double firstTheta = 4.71238898038;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
+    //IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
     IPoint3d secondPoint = new IPoint3d(155.0, 25.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
+    //double secondTheta = 0.0;
     double secondTheta = 4.71238898038;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 

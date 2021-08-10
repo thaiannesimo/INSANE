@@ -500,8 +500,9 @@ public class LocalSetuperGfem extends LocalSetuper {
         boolean crackSegmentIntersectsElement = false;
 
         ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
+        
 
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxFirstPoint) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+        if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygon(auxLastPoint, globalVertices)) {
           crackTipInsideElement = true;
         }
 

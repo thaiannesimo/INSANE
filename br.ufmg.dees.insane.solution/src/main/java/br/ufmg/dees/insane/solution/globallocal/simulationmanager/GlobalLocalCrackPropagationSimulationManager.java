@@ -295,6 +295,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
+    
+    globalSolution.setIsGlobalAnalysis(true);
 
     try {
 
@@ -330,6 +332,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
+    
+    globalSolution.setIsGlobalAnalysis(false);
 
     try {
 
@@ -367,6 +371,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
+    
+    globalSolution.setIsGlobalAnalysis(true);
 
     try {
 
