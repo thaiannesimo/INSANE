@@ -31,13 +31,13 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -83,93 +83,30 @@ public class TunnelExcavation extends Solution {
     s.setLoadCombination(loadCombination);
     s.execute();
 
-    /**
-     * Creates an ArrayList<String> for each one degeneration labels at assembler
-     */
+    HalfEdgeDataStructure masterHEDS = new HalfEdgeDataStructure();
 
-    ArrayList<String> degenerationlabels = degenarationLabelsArray(this.assembler);
-    
-    
     /**
-     * Creates an instance of HalfEdgeDataStructure (HEDS) for each degeneration
-     * label found in the assembler. These HEDS are stored in a HashMap whose keys
-     * are the degeneration labels, also stored as the HEDS id.
+     * fills the HEDS by reading the elements present in assembler
      */
-    HashMap<String, HalfEdgeDataStructure> mapHEDS = new HashMap<>();
-    for (String dl : degenerationlabels) {
-      mapHEDS.put(dl, new HalfEdgeDataStructure());
-      mapHEDS.get(dl).setId(dl);
-    }
-    
-    HalfEdgeDataStructure allModelHEDS = new HalfEdgeDataStructure();
-    HashMap<String,Vertex> checkVertexAllModelHEDS = new HashMap<String, Vertex>();
-    
+    for (Element element : this.assembler.getModel().getElementsList()) {
+      br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
+      solid.setValue(element.getLabel(), element);
+      LinkedList<Vertex> elementVerticesList = new LinkedList<>();
 
-    //read degenerationlabels 
-    for (String dl : degenerationlabels) {
-      HashMap<String, Vertex> checkVertexDLHEDS = new HashMap<>();
-      //System.out.println(dl);
-      
-      //read the element list of assembler and add each one vertex at correspondent HEDS 
-      for (Element element : this.assembler.getModel().getElementsList()) {
-        String rid = element.getDegenerations().get(0).getOriginalLabel();
-        //System.out.println("Elemento" + element.getLabel());
-  
-        if (rid.equals(dl)) {
-          br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
-          LinkedList<Vertex> elementVertexList = new LinkedList<>();
-          
-          for (ElementNode node : element.getIncidence()) {
-            Vertex v = new Vertex();
-            v.setId(node.getLabel());
-            v.setCoords(node.getCoords());
-            
-            if (!checkVertexDLHEDS.containsKey(v.getId())) {
-              mapHEDS.get(dl).addVertex(v);
-            }
-            
-            if (!checkVertexAllModelHEDS.containsKey(v.getId())) {
-              allModelHEDS.addVertex(v); 
-            }
-                   
-            checkVertexDLHEDS.put(v.getId(), v);
-            checkVertexAllModelHEDS.put(v.getId(), v);
-            allModelHEDS.getVertex(v.getId()).getFacesId().add(element.getLabel());
-            mapHEDS.get(dl).getVertex(v.getId()).getFacesId().add(element.getLabel());
-            
-            elementVertexList.add(v);
-          }
-          
-          
-          
-          
-          // Verificar  pois o fillModelFromAFace preenche a lista de vértices com repetições
-          allModelHEDS.fillModelFromAFace(elementVertexList, element.getLabel(), solid);
-          allModelHEDS.getSolidsList().add(solid);
-          mapHEDS.get(dl).fillModelFromAFace(elementVertexList, element.getLabel(), solid);
-          mapHEDS.get(dl).getSolidsList().add(solid);
+      for (ElementNode node : element.getIncidence()) {
+        Vertex v = new Vertex();
+        v.setId(node.getLabel());
+        v.setCoords(node.getCoords());
+        if (masterHEDS.checkVertexByLabel(v, masterHEDS.getVerticesList())) {
+          elementVerticesList.add(masterHEDS.searchVertexByLabel(v, masterHEDS.getVerticesList()));
+        } else {
+          elementVerticesList.add(v);
         }
       }
+      masterHEDS.fillModelFromAFace(elementVerticesList, element.getLabel(), solid);
+      masterHEDS.getSolidsList().add(solid);
     }
-    for (String degenerationLabel: degenerationlabels) {
-      HalfEdgeDataStructure heds = mapHEDS.get(degenerationLabel);
-      System.out.println("");
-      System.out.println(degenerationLabel);
-      System.out.print("Lista de Vértices:");
-      for (Vertex v: heds.getVerticesList()) {
-        System.out.print(" ["+v.getId()+"] ");
-      }
-      System.out.println("");
-      System.out.print("Lista de Elementos:");
-      for (Face f: heds.getFacesList()) {
-        System.out.print(" [" + f.getId() +"(" + f.getVertices().get(0).getId()+ ")" + "] ");
-      }
-      System.out.println("");
-      System.out.print("Lista de Arestas:");
-      for (Edge e: heds.getEdgesList()) {
-        System.out.print(" [" + e.getId() + "|"+ e.getLeftHalfEdge().getId()+"] ");
-      }
-    }
+
   }
 
   /**
@@ -237,8 +174,6 @@ public class TunnelExcavation extends Solution {
     }
     return arrayToBeFilled;
   }
-  
-  
 
   private void orderVertices(Vertex vI, Vertex vF) {
     if (vI.getCoords().getY() > vF.getCoords().getY()) {
