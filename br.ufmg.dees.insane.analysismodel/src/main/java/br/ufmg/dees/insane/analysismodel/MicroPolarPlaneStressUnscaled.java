@@ -43,7 +43,7 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 	public String[] getInternalVariablesLabels() {
 		String[] dLabels = { "Strain_gxx", "Strain_gxy", 
 				"Strain_gyx", "Strain_gyy", 
-				"Strain_gxz", "Strain_gyz" };
+				"Strain_kxz", "Strain_kyz" };
 		return dLabels;
 	}
 
@@ -51,7 +51,7 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
 	public String[] getDualInternalVariablesLabels() {
 		String[] dLabels = { "Stress_Sxx", "Stress_Sxy", 
 				"Stress_Syx", "Stress_Syy", 
-				"Stress_Sxz", "Stress_Syz" };
+				"Stress_mxz", "Stress_myz" };
 		return dLabels;
 	}
 
