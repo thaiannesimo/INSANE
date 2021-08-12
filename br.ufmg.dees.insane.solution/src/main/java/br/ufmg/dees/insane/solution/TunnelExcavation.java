@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -102,11 +103,22 @@ public class TunnelExcavation extends Solution {
       mapHEDS.get(dl).setId(dl);
     }
 
+    /**
+     * Creates a HEDS for entire domain
+     */
     HalfEdgeDataStructure allModelHEDS = new HalfEdgeDataStructure();
-    HashMap<String, Vertex> checkVertexAllModelHEDS = new HashMap<String, Vertex>();
-    HashMap<String, Vertex> checkEdgeAllModelHEDS = new HashMap<String, Vertex>();
 
-    // read degenerationlabels
+    /**
+     * Auxiliary HashMap for checking the edges and vertices already created
+     */
+    HashMap<String, Vertex> checkVertexAllModelHEDS = new HashMap<String, Vertex>();
+    HashMap<String, Edge> checkEdgeAllModelHEDS = new HashMap<String, Edge>();
+
+    /**
+     * it reads the ArrayList that contains all the degeneration labels and
+     * fills, from the reading of the mesh elements, one HEDS for each one, in
+     * addition to filling the HEDS of the entire domain simultaneously
+     */
     for (String dl : degenerationlabels) {
       HashMap<String, Vertex> checkVertexDLHEDS = new HashMap<>();
       HashMap<String, Edge> checkEdgesDLHEDS = new HashMap<String, Edge>();
@@ -120,11 +132,11 @@ public class TunnelExcavation extends Solution {
 
         if (elementDegenerationLabel.equals(dl)) {
           br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
-          //LinkedList<Vertex> elementVertexList = new LinkedList<>();
+          // LinkedList<Vertex> elementVertexList = new LinkedList<>();
           Loop loop = new Loop(element.getLabel());
           Face face = new Face(element.getLabel(), loop);
 
-          int auxIndex2Edges = 0;
+          int auxIndexEdges = 0;
           for (ElementNode node : element.getIncidence()) {
             Vertex v = new Vertex();
             v.setId(node.getLabel());
@@ -146,10 +158,10 @@ public class TunnelExcavation extends Solution {
             // elementVertexList.add(v);
 
             int il;
-            if (auxIndex2Edges == element.getIncidence().size() - 1) {
+            if (auxIndexEdges == element.getIncidence().size() - 1) {
               il = 0;
             } else {
-              il = auxIndex2Edges + 1;
+              il = auxIndexEdges + 1;
             }
 
             Vertex v2 = new Vertex();
@@ -186,15 +198,20 @@ public class TunnelExcavation extends Solution {
             if (v.getId().equals(edge.getVStart().getId())) {
               mapHEDS.get(dl).searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge().setLoop(loop);
               loop.getHalfEdgeList().add(mapHEDS.get(dl).searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge());
+              allModelHEDS.searchEdgeByLabel(edge, allModelHEDS.getEdgesList()).getLeftHalfEdge().setLoop(loop);
+              loop.getHalfEdgeList().add(allModelHEDS.searchEdgeByLabel(edge, allModelHEDS.getEdgesList()).getLeftHalfEdge());
+              
             } else if (v.getId().equals(edge.getVEnd().getId())) {
               edge.getRightHalfEdge().setLoop(loop);
               loop.getHalfEdgeList().add(edge.getRightHalfEdge());
-              allModelHEDS.searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getLeftHalfEdge().setLoop(loop);
-              loop.getHalfEdgeList().add(allModelHEDS.searchEdgeByLabel(edge, allModelHEDS.getEdgesList()).getLeftHalfEdge());
+              allModelHEDS.searchEdgeByLabel(edge, mapHEDS.get(dl).getEdgesList()).getRightHalfEdge().setLoop(loop);
+              loop.getHalfEdgeList().add(allModelHEDS.searchEdgeByLabel(edge, allModelHEDS.getEdgesList()).getRightHalfEdge());
             }
 
-            auxIndex2Edges = auxIndex2Edges + 1;
             checkEdgesDLHEDS.put(edgeId, edge);
+            checkEdgeAllModelHEDS.put(edgeId, edge);
+            auxIndexEdges = auxIndexEdges + 1;
+
           }
 
           face.setSolid(solid);
@@ -209,6 +226,16 @@ public class TunnelExcavation extends Solution {
           // mapHEDS.get(dl).fillModelFromAFace(elementVertexList,
           // element.getLabel(), solid);
           // mapHEDS.get(dl).getSolidsList().add(solid);
+        }
+
+      }
+
+      for (Face face : mapHEDS.get(dl).getFacesList()) {
+        System.out.println(face.getId());
+        for (Loop loop: face.getLoopList()) {
+          for(HalfEdge he: loop.getHalfEdgeList()) {
+            System.out.println(he.getId());
+          }
         }
 
       }
