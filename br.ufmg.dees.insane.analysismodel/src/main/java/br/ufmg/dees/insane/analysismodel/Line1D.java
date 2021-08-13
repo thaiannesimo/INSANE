@@ -48,7 +48,7 @@ public class Line1D extends Line {
 
   @Override
   public String getLabel() {
-    return "Line_1D";
+    return this.getClass().getSimpleName();
   }
 
   @Override

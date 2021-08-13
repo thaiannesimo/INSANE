@@ -263,7 +263,7 @@ public abstract class Solution extends Observable {
         return new NewmarkBeta();
       } else if (solutionName.equals(AccelerationSuperposition.class.getSimpleName())) {
         return new AccelerationSuperposition();
-      } else if (solutionName.equals(DisplacementSuperposition.class.getName())) {
+      } else if (solutionName.equals(DisplacementSuperposition.class.getSimpleName())) {
         return new DisplacementSuperposition();
       } else if (solutionName.equals(CentralDifference.class.getSimpleName())) {
         return new CentralDifference();
