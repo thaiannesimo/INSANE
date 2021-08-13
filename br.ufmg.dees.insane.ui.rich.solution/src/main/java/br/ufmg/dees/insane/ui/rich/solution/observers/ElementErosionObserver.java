@@ -16,13 +16,16 @@ public class ElementErosionObserver implements Observer {
   @Override
   public void update(Observable o, Object arg) {
     
-    StaticEquilibriumPath sol = (StaticEquilibriumPath)o;
-    int step = sol.getCurrentStep();
-    
-    int stepFlag = sol.getAssembler().getModel().getFlagStep();
-    if(step == stepFlag) {
-      sol.getAssembler().getModel().setFlag(true);
-    } 
-  }
+    if(o instanceof StaticEquilibriumPath) {
+      StaticEquilibriumPath sol = (StaticEquilibriumPath)o;
+      int step = sol.getCurrentStep();
+      
+      int stepFlag = sol.getAssembler().getModel().getFlagStep();
+      if(step == stepFlag) {
+        sol.getAssembler().getModel().setFlag(true);
+      } 
+    }
+    }
+
 
 }
