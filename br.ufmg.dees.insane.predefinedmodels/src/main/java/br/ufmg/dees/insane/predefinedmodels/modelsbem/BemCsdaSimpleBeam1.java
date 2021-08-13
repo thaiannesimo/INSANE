@@ -60,24 +60,24 @@ public class BemCsdaSimpleBeam1 extends BemModelInstance {
   private static double dE = 25000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 3.0;
-  private static double gf = 0.50;  
+  private static double ft = 1000.0;  //3.0
+  private static double gf = 0.10;   //0.50
 
-  private static Double l = 2000.0;   // comprimento
-  private static Double h = 200.0;    // altura
-  private static double w = 10.0;     // strip width
-  private static double b = 497.5;    // distancia de pto de divisão até a strip
-  private static double t = 100.0;    // espessura
+  private static Double l = 300.0;   // comprimento
+  private static Double h = 50.0;    // altura
+  private static double w = 5.0;     // strip width
+  private static double b = 73.75;   // distancia de pto de divisão até a strip
+  private static double t = 25.0;    // espessura
 
-  private static int neL = 10;   // num elem entre corner e 1a divisao
-  private static int neH = 10;   // num elem borda vertical
-  private static int neB = 10;   // num elem entre 1a divisao e strip
+  private static int neL = 32;   // num elem entre corner e 1a divisao
+  private static int neB = 32;   // num elem entre 1a divisao e strip
   private static int neW = 1;   // num elem dentro da strip
-  private static int neHim = 20; // núm células
+  private static int neH = 32;   // num elem borda vertical
+  private static int neHim = 32; // núm células
 
-  private static double q = 10.0;
+  private static double q = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 6., 1., +1.5 };
+  private static Double[] dispCtrlParameters = new Double[] { 6., 1., +1.0 };
 
   // ---------------------------------------------------------------------------------------------------------------
 
@@ -118,10 +118,10 @@ public class BemCsdaSimpleBeam1 extends BemModelInstance {
     GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neL, Shapes.LINEAR); edgesGeometryI.add(edgeC11C12);
     GeometryEdge edgeC12C01 = new GeometryLine("edgeC12C01", Mesh.BPV_FF, c12, c01, neH, Shapes.LINEAR); edgesGeometryI.add(edgeC12C01);
 
-    GeometryEdge edgeC02C11 = new GeometryLine("edgeC02C11", c02, c11, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC02C11);
+//    GeometryEdge edgeC02C11 = new GeometryLine("edgeC02C11", c02, c11, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC02C11);
     GeometryEdge edgeC03C10 = new GeometryLine("edgeC03C10", c03, c10, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC03C10);
     GeometryEdge edgeC04C09 = new GeometryLine("edgeC04C09", c04, c09, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC04C09);
-    GeometryEdge edgeC05C08 = new GeometryLine("edgeC05C08", c05, c08, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC05C08);
+//    GeometryEdge edgeC05C08 = new GeometryLine("edgeC05C08", c05, c08, neHim, Shapes.LINEAR); edgesGeometryI.add(edgeC05C08);
 
     // Instantiating geometry surfaces:
 
@@ -156,8 +156,9 @@ public class BemCsdaSimpleBeam1 extends BemModelInstance {
     double force = q / (w * t);
     double[] dload = new double[] {0.0, -1.0 * force};
     
-    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC07C08", boundaryGeometry), model);
-    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC08C09", boundaryGeometry), model);
+//    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC07C08", boundaryGeometry), model);
+//    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC08C09", boundaryGeometry), model);
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC09C10", boundaryGeometry), model);
 
   }
   
@@ -165,7 +166,7 @@ public class BemCsdaSimpleBeam1 extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = w * 0.00001;
+    double tol = w * 0.0001;
     double x1 = 0.5 * (l - w) - tol;
     double x2 = 0.5 * (l + w) + tol;
     double y1 = 0.0 - tol;
@@ -273,7 +274,7 @@ public class BemCsdaSimpleBeam1 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
       boolean sd = true;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.0001, 0.9};    //  {gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
+      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};    //  {gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }

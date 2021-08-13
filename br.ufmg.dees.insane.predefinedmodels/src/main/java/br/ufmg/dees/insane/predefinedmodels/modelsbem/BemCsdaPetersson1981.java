@@ -64,7 +64,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double dE = 30000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 3.33;
+  private static double ft = 333.0; //3.33;
   private static double gf = 0.124; 
 
   private static Double l = 2000.0;
@@ -76,14 +76,14 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double loadSize = 8.0;   //@  2.0
   private static double meshSize = 4.0;   //@  1.0
 
-  private static int neH = 16;       //@  20
-  private static int neL01 = 32;    //@  50
-  private static int neL02 = 32;    //@  98
-  private static int neL03 = 32;   //@ 100
-  private static int neA = 8;      //@ 30
+  private static int neH = 4;       //@  20
+  private static int neL01 = 8;    //@  50
+  private static int neL02 = 8;    //@  98
+  private static int neL03 = 8;   //@ 100
+  private static int neA = 2;      //@ 30
   private static int neW2 = 1;      //@ 3
   private static int neLoad2 = 1;
-  private static int nCells = 24;
+  private static int nCells = 6;
 
   private static double q = 1000.0;
 
@@ -209,12 +209,12 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
   
   @Override
-  public void setUpLoadings(ArrayList<BemMesh> mesh) {
-    BemModel model = mesh.get(0).getModel();
+  public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+    BemModel model = bemMesh.get(0).getModel();
     double force = q / (loadSize * t);
     double[] dload = new double[] { 0.0, -1.0 * force };
-    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC13C14", mesh.get(0).getEdgesGeometry()), model);
-    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC14C15", mesh.get(0).getEdgesGeometry()), model);
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC13C14", bemMesh.get(0).getEdgesGeometry()), model);
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC14C15", bemMesh.get(0).getEdgesGeometry()), model);
   }
 
   
