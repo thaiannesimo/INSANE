@@ -57,7 +57,6 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
 import java.util.ArrayList;
 
 /**

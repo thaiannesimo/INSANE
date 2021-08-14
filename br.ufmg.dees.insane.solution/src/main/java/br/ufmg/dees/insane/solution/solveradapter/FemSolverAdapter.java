@@ -54,4 +54,8 @@ public class FemSolverAdapter extends SolverAdapter {
     return sel.getXVector();
   }
 
+  @Override
+  public IVector getXpXq(IMatrix c, IVector p, IVector q) {
+    return null;
+  }
 }

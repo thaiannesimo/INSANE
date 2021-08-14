@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -80,6 +79,9 @@ public class SequenceOutput {
    */
   public static void printBoundarySequences(BemModel model, String subPath) {
 
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (SolverPreDefinedModel.getWrite()) {
 
       // sequenceOutputFilesInformation.clear();
@@ -90,8 +92,8 @@ public class SequenceOutput {
 
         try {
 
-          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
-          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep + "Sequences" + fsep)).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep + "Sequences" + fsep, s + ".txts");
           setFileInformation(file, subPath);
 
           FileWriter fstream;
@@ -187,10 +189,13 @@ public class SequenceOutput {
    */
   private static void setFileInformation(File file, String subPath) {
 
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (!file.exists()) {
-      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     } else {
-      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     }
 
   }

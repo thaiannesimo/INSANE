@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.assembler.BemAssemblerPotential;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.NonLocalBemImplicit;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -52,18 +53,32 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+  
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
+  
   private static MethodSelector method = MethodSelector.AUTO;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
 
-  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
-  private static int threadsToAssembly = 8;
+  private static int threadsToAssembly = 8;  //@ default = 8
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -73,11 +88,11 @@ public class SolverPreDefinedModel {
   
   private static String analysis = AnalysisSelector.AUTO;
 
-  private static String solverType = AnalysisSelector.CROUT;
+  private static String solverType = AnalysisSelector.FLAME;
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 100000;
+  private static int maxNumberOfIterations = 9000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -89,21 +104,21 @@ public class SolverPreDefinedModel {
   private static boolean jumpStartLoad = false;
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
-  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;  // ICPV
+  private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;  // C
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
-  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;  // NONE
+  private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;   // C
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 2;
-  private static Integer discretizationFactorFinal = 2;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -116,16 +131,16 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
-  private static String shapeType3D = ShapeTypeSelector.NONE;
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // *
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
-  private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
+  private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.HEXAHEDRAL;
 
-  private static boolean domainDiscretization = false;
+  private static boolean domainDiscretization = true;    // *
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;    // *
 
   private static boolean allowStrayNodes = false;
   
@@ -154,6 +169,18 @@ public class SolverPreDefinedModel {
    */
   public static void main(String[] args) {
 
+
+    //Wait 1 minute until I get ready to setup the profiling tool
+
+    //try {
+    //  System.out.println("Start..." + new Date());
+    //  TimeUnit.MINUTES.sleep(1);
+    //  System.out.println("End....." + new Date());
+    //} catch (InterruptedException ie) {
+    //Thread.currentThread().interrupt();
+    //System.err.format("IOException: %s%n", ie);
+    //}
+    
     SolverPreDefinedModel.execute();
 
   }
@@ -1187,7 +1214,7 @@ public class SolverPreDefinedModel {
    * Options for 3D elements geometry.
    */
   public enum ElementsGeometry3DSelector {
-    NONE;
+    HEXAHEDRAL, NONE;
   }
 
   /**
@@ -1195,7 +1222,7 @@ public class SolverPreDefinedModel {
    */
   public enum AssemblerSelector {
 
-    POTENTIAL,EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT;
+    POTENTIAL, EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT, IMPLICIT_FLAME;
 
     /**
      * create.
@@ -1211,6 +1238,9 @@ public class SolverPreDefinedModel {
       }
       if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICIT)) {
         return new BemImplicit(new BemImplicitAdapterStandard());
+      }
+      if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICIT_FLAME)) {
+        return new BemImplicit(new BemImplicitAdapterFlame());
       }
       if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICITR)) {
         return new BemImplicit(new BemImplicitAdapterMukherjee());
@@ -1232,7 +1262,7 @@ public class SolverPreDefinedModel {
   public enum ConstModelType {
 
     LOCAL,
-    NON_LOCAL,
+    NON_LOCAL;
 
   }
   
@@ -1246,7 +1276,7 @@ public class SolverPreDefinedModel {
     GAUSSIAN,
     LINEAR,
     STEP,
-    NONE,
+    NONE;
 
   }
 
@@ -1316,14 +1346,29 @@ public class SolverPreDefinedModel {
 
     // - 3D Elasticity
 
-    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4,
+    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4, BEM_3D_BAR, BEM_3D_SIMPLE_BEAM_1,
 
     // - Strong Discontinuity analysis
 
-    BEM_CSDA_PETERSSON1981,
-    BEM_CSDA_ARREAINGRAFFEA1982,
-    BEM_CSDA_SHI2000
-
+    BEM_CSDA_PETERSSON1981, BEM_CSDA_ARREAINGRAFFEA1982, BEM_CSDA_SHI2000,
+    BEM_CSDA_RECTANGULAR_STRIP_4,
+    BEM_CSDA_3D_RECTANGULAR_STRIP_8,
+    BEM_CSDA_3D_BAR,
+    BEM_CSDA_EX00,
+    BEM_CSDA_3D_SIMPLE_BEAM_1,
+    BEM_CSDA_3D_SIMPLE_BEAM_2,
+    BEM_CSDA_SIMPLE_BEAM_1,
+    BEM_CSDA_3D_PETERSSON_2,
+    BEM_CSDA_3D_KORMELING,
+    BEM_CSDA_3D_CORNER_CRACK_2,
+    BEM_CSDA_3D_BAR2,
+    BEM_CSDA_3D_KORMELING2,
+    BEM_CSDA_3D_KORMELING3,
+    BEM_CSDA_3D_SURFACE_CRACK_1,
+    BEM_CSDA_3D_ECHAVES2003,
+    BEM_CSDA_3D_AREIAS_BELYTSCHKO2005,
+    BEM_CSDA_AREIAS_BELYTSCHKO2005,
+    BEM_CSDA_ECHAVES2003
   }
 
 }

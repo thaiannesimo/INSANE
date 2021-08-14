@@ -121,11 +121,13 @@ public class BemAnalysis implements Observer {
 
     String label = modelId2;
     String path = subPath;
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (solution instanceof StaticEquilibriumPath) {
       if (((StaticEquilibriumPath) solution).getCurrentStep() != ((StaticEquilibriumPath) solution).getNumMaxSteps()) {
         label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_" + ((StaticEquilibriumPath) solution).getCurrentStep();
-        path = subPath + "\\" + modelId2 + "\\compactOutputPerStep";
+        path = subPath + fsep + modelId2 + fsep + "compactOutputPerStep";
       }
     }
 
@@ -136,13 +138,13 @@ public class BemAnalysis implements Observer {
 
     // Nodes results prints:
     if (solution instanceof StaticEquilibriumPath) {
-      CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults", ((StaticEquilibriumPath) solution).getCurrentStep(),
+      CompactOutput.writeNodalResults(model, solution, subPath + fsep + modelId2 + fsep + "nodalResults", ((StaticEquilibriumPath) solution).getCurrentStep(),
           ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
     }
 
     // Summary results for linear elastic analysis:
     if (solution instanceof BemSteadyState) {
-      CompactOutput.writeMaxMinMeanResults(model, solution, subPath + "\\" + modelId2);
+      CompactOutput.writeMaxMinMeanResults(model, solution, subPath + fsep + modelId2);
     }
 
   }
@@ -160,7 +162,9 @@ public class BemAnalysis implements Observer {
     }
 
     String path = subPath;
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     modelId1 = BemModelInstance.getModelLabel(model);
 
     //modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N"
@@ -171,7 +175,7 @@ public class BemAnalysis implements Observer {
 
     if (solution instanceof StaticEquilibriumPath) {
       modelId2 += "_" + currentNumberOfSteps + "steps";
-      path = subPath + "\\" + modelId2;
+      path = subPath + fsep + modelId2;
     }
 
     persistence.init();

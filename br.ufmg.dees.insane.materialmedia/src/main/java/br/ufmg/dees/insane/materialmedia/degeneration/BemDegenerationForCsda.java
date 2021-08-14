@@ -54,7 +54,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private boolean discontActive = false;
 
-  private IVector displJump = new IVector(2);
+  private IVector displJump = new IVector(2);   // correção para 3 é feita em método "init", para caso tridimensional
 
   private IVector geometricGradient = new IVector(2);
 
@@ -66,7 +66,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private double tolerance = 0.0001;
 
-  private int maxIter = 1000;
+  private int maxIter = 2000;
 
   private boolean conv = false;
 
@@ -307,7 +307,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     do {
       j++;
       if (j > maxIter) {
-        System.out.print("\n Non-convergence during displacement jump evaluation. \n\n");
+        System.out.print("\n\n Non-convergence during displacement jump evaluation. \n\n");
         break;
       }
 
@@ -425,6 +425,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
       updateBandwidthFromInelasticLaw();
       this.updateDiplacementJump(strain);
+      
+      if (!this.getConvergence()) {     // this is used to force the analysis to be interrupted, imposing a hight strains
+        IVector aux = new IVector(strain.getSize());
+        aux.setAllElements(9.9e99);
+        strain.set(aux);
+      }
+      
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
       IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
@@ -507,8 +514,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             IMatrix eigenvalues = new IMatrix(ievd.getD());
 
             int maxEingevaluePos = 0;
-            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
-              maxEingevaluePos = 1;
+            
+            if ((eigenvalues.getElement(1, 1)) > (eigenvalues.getElement(0, 0)) 
+                && (eigenvalues.getElement(1, 1)) > (eigenvalues.getElement(2, 2))) {
+              maxEingevaluePos = 1;            
+            } else if ((eigenvalues.getElement(2, 2)) > (eigenvalues.getElement(0, 0)) 
+                && (eigenvalues.getElement(2, 2)) > (eigenvalues.getElement(1, 1))) {
+              maxEingevaluePos = 2;
             }
 
             IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
@@ -517,6 +529,20 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
             this.setDiscontActiveStatus(true);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            
+            
+            
+            
+            // ********************************************************************************************
+            // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
+            // Para retornar, apagar a sequencia abaixo
+            double[] vector1 = {1.0 , 0.0 , 0.0};
+            firstPrincipalDir.set(vector1);
+            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            // ********************************************************************************************
+            
+            
+            
             this.updateBandwidthFromInelasticLaw();
 
           } else {
@@ -689,14 +715,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-
-    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
-
-    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
-
     IVector normal = new IVector(am.getDominion());
+    
+    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
+    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     normal.setElement(0, n1);
     normal.setElement(1, n2);
+    
+    if (firstPrincipalStrainDir.getSize() == 3) {
+      double n3 = firstPrincipalStrainDir.getElement(2);    //@****** revise for 3D analysis, if DirectStrongDiscontRegime = false.  
+      normal.setElement(2, n3);       //@ ***** included to contemplate 3D analysis
+    }
 
     normal.scale(1.0 / normal.norm());
 
@@ -720,4 +749,5 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     }
 
   }
+  
 }

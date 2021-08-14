@@ -26,9 +26,14 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.solution.iterativestrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import java.util.Iterator;
 
 /**
  * A class defining a Standard Newton-Raphson.
@@ -80,6 +85,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     q = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
@@ -105,7 +111,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       }
 
       this.getXpXq();
-      // this.getXPandXQ();
+      // this.getXpAndXq();
 
       double lf;
       if (currentIteration == 1) {
@@ -121,38 +127,51 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
       this.f = assembler.getFp();
 
-      boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+      boolean newDiscontinuityActivationAfterUpdateAssembler = false;
 
-      if (updatedAssembler) {
-        this.setProportionalLoad(this.getAssembler().setProportionalLoad());
-        this.setConstantLoad(this.getAssembler().setConstantLoad());
-        this.setR(p.scale2(loadFactorTotal));
-        this.setX(assembler.getXu());
-        if (r.getSize() != f.getSize()) {
-          f.setSize(r.getSize());
-        }
-        if (r.getSize() != q.getSize()) {
-          q.setSize(r.getSize());
-        }
-        if (x.getSize() != dx.getSize()) {
-          dx.setSize(x.getSize());
-        }
-        if (x.getSize() != dxp.getSize()) {
-          dxp.setSize(x.getSize());
-        }
-        if (x.getSize() != dxq.getSize()) {
-          dxq.setSize(x.getSize());
-        }
-        if (is instanceof ArcLengthControl) {
-          if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
-            ((ArcLengthControl) is).getIncX().setSize(x.getSize());
+      do {
+
+        boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+
+        int numberOfActivatedDiscontinuity = this.getNumberOfCellsWithActivatedDiscontinuity();
+        newDiscontinuityActivationAfterUpdateAssembler = false;
+
+        if (updatedAssembler) {
+          this.setProportionalLoad(this.getAssembler().setProportionalLoad());
+          this.setConstantLoad(this.getAssembler().setConstantLoad());
+          this.setR(p.scale2(loadFactorTotal));
+          this.setX(assembler.getXu());
+          if (r.getSize() != f.getSize()) {
+            f.setSize(r.getSize());
           }
-          if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
-            ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
+          if (r.getSize() != q.getSize()) {
+            q.setSize(r.getSize());
           }
+          if (x.getSize() != dx.getSize()) {
+            dx.setSize(x.getSize());
+          }
+          if (x.getSize() != dxp.getSize()) {
+            dxp.setSize(x.getSize());
+          }
+          if (x.getSize() != dxq.getSize()) {
+            dxq.setSize(x.getSize());
+          }
+          if (is instanceof ArcLengthControl) {
+            if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
+              ((ArcLengthControl) is).getIncX().setSize(x.getSize());
+            }
+            if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
+              ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
+            }
+          }
+          this.f = assembler.getFp();
+
+          if (numberOfActivatedDiscontinuity < this.getNumberOfCellsWithActivatedDiscontinuity()) {
+            newDiscontinuityActivationAfterUpdateAssembler = true;
+          }
+
         }
-        this.f = assembler.getFp();
-      }
+      } while (newDiscontinuityActivationAfterUpdateAssembler);
 
       q.sub(r, this.f);
 
@@ -176,6 +195,23 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         return;
       }
     }
+  }
+    
+  /**
+   * Get the number of cells with activated discontinuity in the model.
+   * @return An int
+   */
+  public int getNumberOfCellsWithActivatedDiscontinuity() {
+    int numActivatedDisc = 0;
+
+    for (Iterator<Element> el = this.getAssembler().getModel().getElementsList().iterator(); el.hasNext();) {
+      BemElement element = (BemElement) el.next();
+      if (element instanceof Bem3dCellWithEmbeddedDiscont 
+          && ((BemDegenerationForCsda) element.getDegenerations().get(0)).getDiscontActiveStatus()) {
+        numActivatedDisc++;
+      }
+    }
+    return numActivatedDisc;
   }
 
 }

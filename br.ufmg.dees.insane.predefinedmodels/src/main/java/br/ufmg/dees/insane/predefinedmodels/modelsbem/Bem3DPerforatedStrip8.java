@@ -37,15 +37,17 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 
 /**
@@ -53,23 +55,30 @@ import java.util.ArrayList;
  **/
 public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
-  private static double w = 1000.0;
+  private static double w = 1.0;
 
   private static double dE = 70000.0;
   private static double dNu = 0.2;
+  private static double ft = 243.0;   // 2.0
+  private static double gf = 0.1;
+  private static double chLength = 40.0;
 
-  private static Double thickness = 0.5 * w;
-  private static Double radius = 2.5 * w;
-  private static Double halfbase = 2.5 * w;
-  private static Double halfheight = 9.0 * w;
+  private static Double thickness = 1.0 * w;      // 0.5 * w
+  private static Double radius = 5.0 * w;         // 2.5 * w
+  private static Double halfbase = 5.0 * w;       // 2.5 * w
+  private static Double halfheight = 18.0 * w;     // 9.0 * w
 
-  private static Double q = 10.0;
+  private static Double q = 0.47 * 243.0;
+
+  private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE};    //{ 243.0, +0.032 * dE }
+  
+  private static Double[] dispCtrlParameters = new Double[] { 10., 2., 0.1 };  // {9., 2., 0.051}
 
   private static int numberElementsHalfSemiCircle = 3;
   private static int numberElementsBases = 3;
   private static int numberElementsHalfHeights = 3;
   private static int numberElementsThickness = 1;
-
+ 
   @Override
   public void setModelIdentification(BemModel model) {
 
@@ -98,11 +107,23 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       return true;
     }
-
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10000.0, 1.0, 3000.0 });
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, chLength * ft / (gf * Math.sqrt(dE))};
+      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
+      return true;
+    }
     return false;
-
   }
 
+  
   @Override
   public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
@@ -227,7 +248,14 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     GeometrySurface bfaceB = new GeometrySurface("bfaceB", Mesh.BPV_FFT, bedge78, bedge67, bedge63, bedge83, -1, -1, +1, -1);
     GeometrySurface bfaceC = new GeometrySurface("bfaceC", Mesh.BPV_FFT, bedge63, bedge56, bedge45, bedge34, -1, -1, -1, -1);
 
+    // ------------------------- internal surfaces that delimit a volume
+    String internal = new String();
+    GeometrySurface faceInternal1 = new GeometrySurface("faceInternal1", sedge8, fedge83, sedge3, bedge83, 1, 1, -1, -1, internal);
+    GeometrySurface faceInternal2 = new GeometrySurface("faceInternal1", sedge6, fedge63, sedge3, bedge63, 1, 1, -1, -1, internal);
+    
+    
     ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
+    
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);
     surfaceGeometry.add(faceC);
@@ -244,7 +272,44 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     surfaceGeometry.add(ffaceC);
     surfaceGeometry.add(bfaceC);
 
-    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
+    surfaceGeometry.add(faceInternal1);
+    surfaceGeometry.add(faceInternal2);
+    
+    // ------------------------- volumes (to be discretized in cells) : in order: a surface and its opposite surfface
+    
+    ArrayList<GeometryVolume> volumeGeometry = new ArrayList<GeometryVolume>();
+    
+//v1
+//    GeometryVolume volumA = new GeometryVolume("volumA", faceH, faceB, ffaceA, bfaceA, faceA, faceInternal1);
+//    GeometryVolume volumB = new GeometryVolume("volumB", faceG, faceInternal2, ffaceB, bfaceB, faceInternal1, faceF);
+//    GeometryVolume volumC = new GeometryVolume("volumC", faceInternal2, faceD, ffaceC, bfaceC, faceC, faceE);
+
+//v2    
+    GeometryVolume volumA = new GeometryVolume("volumA", faceB, faceH, bfaceA, ffaceA, faceInternal1, faceA);
+    GeometryVolume volumB = new GeometryVolume("volumB", faceInternal2, faceG, bfaceB, ffaceB, faceF, faceInternal1);
+    GeometryVolume volumC = new GeometryVolume("volumC", faceD, faceInternal2, bfaceC, ffaceC, faceE, faceC);
+    
+//v3    
+//    GeometryVolume volumA = new GeometryVolume("volumA", bfaceA, ffaceA, faceInternal1, faceA, faceB, faceH);
+//    GeometryVolume volumB = new GeometryVolume("volumB", bfaceB, ffaceB, faceF, faceInternal1, faceInternal2, faceG);
+//    GeometryVolume volumC = new GeometryVolume("volumC", bfaceC, ffaceC, faceE, faceC, faceD, faceInternal2);    
+    
+    
+//v4    
+//  GeometryVolume volumA = new GeometryVolume("volumA", ffaceA, bfaceA, faceA, faceInternal1, faceH, faceB);
+//  GeometryVolume volumB = new GeometryVolume("volumB", ffaceB, bfaceB, faceInternal1, faceF, faceG, faceInternal2);
+//  GeometryVolume volumC = new GeometryVolume("volumC", ffaceC, bfaceC, faceC, faceE, faceInternal2, faceD);
+    
+    
+    volumeGeometry.add(volumA);
+    volumeGeometry.add(volumB);
+    volumeGeometry.add(volumC);
+    
+    //  ----------------------
+    
+    BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry, volumeGeometry);
+    // -- This can be used instead, if no domain discretization is wanted
+    //BemMesh boundaryI = new BemMesh3D(model, discretizationFactor, cornersGeometry, edgesGeometry, surfaceGeometry);
 
     // ------------------------------------
 
@@ -267,4 +332,30 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   }
 
+  
+//  @Override
+//  public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
+//
+//    BemModel model = mesh.get(0).getModel();
+//    
+//    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+//        new IPoint3d(radius + halfbase, halfheight, 0.5 * -thickness), Mesh.BPV_FFT);
+//    
+//  }
+  
+  
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      return true;
+    }
+
+    return false;
+
+  }
+  
+  
+  
 }

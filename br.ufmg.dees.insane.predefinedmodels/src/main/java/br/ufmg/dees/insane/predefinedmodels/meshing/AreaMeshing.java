@@ -43,13 +43,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainContinuity;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -96,6 +96,35 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * createSurfaceMesh : for 3d models
+   * @param model A BemModel
+   * @param surfaceGeometry An ArrayList of GeometrySurface
+   */
+  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, String location) {
+            
+    for (int i = 0; i < surfaceGeometry.size(); i++) {
+
+      boolean nodesinternal = false;
+      boolean nodesactive = true;
+      boolean elementsinternal = false;
+      boolean elementsactive = true;
+      
+      GeometrySurface s = surfaceGeometry.get(i);
+      
+      if ((!s.isInternal() && location == Geometry.BOUNDARY) || (s.isInternal() && location == Geometry.DOMAIN)) {
+
+        if (s.isInternal()) {     //-- no boundary conditions for these temporary elements
+          elementsinternal = true;
+          nodesinternal = true;
+        }
+        s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal, elementsactive);
+      }
+      
+    }
+
+  }
+  
+  /**
    * createSurfaceMesh.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
@@ -123,6 +152,10 @@ public abstract class AreaMeshing {
 
     Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, elementGeometry, model);
 
+    if (surfaceGeometry.isInternal() && surfaceGeometry.isSurface3d()) {  //-- internal surfaces whch delimitate an internal volume
+      internal = true;
+    }
+    
     int elementsCount = model.getElementsList().size();
 
     int aux = 0;
@@ -325,6 +358,10 @@ public abstract class AreaMeshing {
         ((BemElement) e).setInternal(internal);
         ((BemElement) e).setActive(active);
         ((BemElement) e).initDefaultLambdaValues();
+        
+        if (surfaceGeometry.isSurface3d() && surfaceGeometry.isInternal()) {   // --- deactivate surface elements if is an internal element
+          ((BemElement) e).setActive(false);
+        }
 
         if (!internal) {
           for (int k = 0; k < e.getIncidence().size(); k++) {

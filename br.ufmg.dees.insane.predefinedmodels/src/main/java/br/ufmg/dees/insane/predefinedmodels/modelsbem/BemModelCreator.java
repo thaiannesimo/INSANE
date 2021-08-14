@@ -169,7 +169,13 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
       modI = new Bem3DPressurizedCylinder4();
     }
-
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_BAR)) {
+      modI = new Bem3DBar();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_SIMPLE_BEAM_1)) {
+      modI = new Bem3DSimpleBeam1();
+    }
+    
     // ----------------------------------------------------------------
 
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {
@@ -181,7 +187,62 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
       modI = new BemCsdaShi2000();
     }
-
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4)) {
+      modI = new BemCsdaRectangularStrip4();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BEAM_1)) {
+      modI = new BemCsdaSimpleBeam1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) {
+      modI = new BEM_CSDA_ex00();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_RECTANGULAR_STRIP_8)) {
+      modI = new BemCsda3DRectangularStrip8();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_BAR)) {
+      modI = new BemCsda3DBar();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_BAR2)) {
+      modI = new BemCsda3DBar2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1)) {
+      modI = new BemCsda3DSimpleBeam1();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_2)) {
+      modI = new BemCsda3DSimpleBeam2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_PETERSSON_2)) {
+      modI = new BemCsda3DPetersson2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING)) {
+      modI = new BemCsda3DKormeling();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING2)) {
+      modI = new BemCsda3DKormeling2();
+    } 
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_KORMELING3)) {
+      modI = new BemCsda3DKormeling3();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2)) {
+      modI = new BemCsda3DCornerCrack2();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SURFACE_CRACK_1)) {
+      modI = new BemCsda3DSurfaceCrack1();
+    }    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_ECHAVES2003)) {
+      modI = new BemCsda3DEChaves2003();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005)) {
+      modI = new BemCsda3DAreiasBelytschko2005();
+    }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005)) {
+      modI = new BemCsdaAreiasBelytschko2005();
+    }       
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_ECHAVES2003)) {
+      modI = new BemCsdaEChaves2003();
+    }       
+    
+    
     // ----------------------------------------------------------------
 
     if (modI == null) {

@@ -108,5 +108,15 @@ public abstract class SolverAdapter {
   public SolverType getSolverType() {
     return this.solverType;
   }
+
+  /**
+   * Evaluates and returns both xp and xq vectors when solving simultaneously for 2 right hand sides by using <b>libFlame</b>.
+   * The caller method knows this beforehand. <b>-rps</b>
+   * @param c The current equation system matrix.
+   * @param p The vector p.
+   * @param q The vector q.
+   * @return The xpxq vector (xp | xq).
+   */
+  public abstract IVector getXpXq(IMatrix c, IVector p, IVector q);
   
 }

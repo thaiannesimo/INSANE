@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -148,7 +149,8 @@ public class BH8 extends H8 implements SubElementable, Serializable {
     return elmsNaturalCoords;
 
   }
-
+  
+  
   @Override
   public Shape getBoundaryShape() {
     return new BQ4();

@@ -106,7 +106,7 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
   public double getPredictor() {
     eqCtrl = this.getDisplacementControlEquation();
     IVector xp = this.step.getDxp();
-    lambda = (loadFactor/ xp.getElement(eqCtrl - 1));
+    lambda = (loadFactor / xp.getElement(eqCtrl - 1));
     return lambda;
   }
 
@@ -116,7 +116,7 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
     eqCtrl = this.getDisplacementControlEquation();
     double control = this.getLoadFactorControl();
     lambda = (-this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1));
-    lambda = lambda*control;
+    lambda = lambda * control;
     return lambda;
   }
 

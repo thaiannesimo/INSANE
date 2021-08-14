@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
@@ -92,6 +93,8 @@ public class BemMesh2D extends BemMesh {
   @Override
   public void createDomainNodesAndElements() {
 
+    int numBoundaryNodes = this.getModel().getNodesList().size();
+    
     LineMeshing.createCornersNodes(getModel(), getCornersGeometry(), getEdgesGeometry(), Geometry.DOMAIN);
     LineMeshing.createEdgesNodes(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
     LineMeshing.createEdgesElements(getModel(), getEdgesGeometry(), getOverallFactor(), Geometry.DOMAIN);
@@ -103,6 +106,13 @@ public class BemMesh2D extends BemMesh {
 
     AreaMeshing.createSurfaceMesh(getModel(), getSurfaceGeometry(), nodesinternal, nodesactive, elementsinternal, elementsactive);
 
+    for (int i = numBoundaryNodes; i < this.getModel().getNodesList().size(); i++) {
+      BooleanPointValues aux = new BooleanPointValues();                  //@ inserida condição de restrição nula em ponto interno, para
+      aux.addPointValue(false);                                           //@ tentar eliminar problema na extrapolação de valores para os 
+      aux.addPointValue(false);                                           //@ nós geométricos em elem. constantes (03nov20)
+      this.getModel().getNodesList().get(i).setNodeValues(Node.RESTRAINTS, aux);
+    }
+    
   }
 
   @Override

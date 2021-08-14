@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
@@ -81,11 +82,22 @@ public abstract class LineMeshing {
 
         referenceCornerNodeToEdges(c, edges);
 
+        //if (!c.isInternal()) {
+        //  n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+        //}
         if (!c.isInternal()) {
           n.setNodeValues(Node.RESTRAINTS, c.displacementPrescribed());
+        } else if (c.isInternal()) {
+          BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+          aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+          aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (10abr21)
+          aux.addPointValue(false);
+          n.setNodeValues(Node.RESTRAINTS, aux);
         }
+
         if (c.isInternal()) {
           n.setInternal(true);
+
         }
       }
     }
@@ -151,6 +163,13 @@ public abstract class LineMeshing {
           }
           if (g.isInternal()) {
             n.setInternal(true);
+            
+            BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+            aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+            aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (10abr21)
+            aux.addPointValue(false);
+            n.setNodeValues(Node.RESTRAINTS, aux);
+            
           }
 
         }

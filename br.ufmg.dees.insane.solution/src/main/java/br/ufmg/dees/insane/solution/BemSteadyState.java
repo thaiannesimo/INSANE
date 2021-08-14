@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -62,8 +63,12 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
       sel = new LinearEquationSystems(this.getSolverType());
       sel.setBVector(getCupXp().add2(assembler.getNu()));
       sel.setAMatrix(assembler.getCuu());
-      sel.solveEquations();
 
+      if(this.getSolverType().name().equals("Flame")) {
+        sel.setAMatrix(new FlameMatrix(sel.getAMatrix()));     // teste 03jul21  
+      }
+      
+      sel.solveEquations();
       assembler.setXu(sel.getXVector());
 
       assembler.evaluateVariables(1.0, 1.0);

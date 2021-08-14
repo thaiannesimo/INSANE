@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
 import java.io.Serializable;
 import java.util.Observable;
 
@@ -190,35 +189,40 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   /**
-   * Evaluates XP and XQ.
+   * Evaluates XP and XQ for BemImplicit.
    **/
   protected void getXpXq() {
-    Thread[] threads = new Thread[2];
-    threads[0] = new Thread() {
-      @Override
-      public void run() {
-        dxp = solverAdapter.getXp(cuu, p);
-      }
-    };
+    //Thread[] threads = new Thread[2];
+    //threads[0] = new Thread() {
+    //  @Override
+    //  public void run() {
+    int n = p.getSize();
+    IVector dx = solverAdapter.getXpXq(cuu, p, q);
+    n = dx.getSize() / 2;
+    dxp = dx.getVector(0, n);
+    dxq = dx.getVector(n, n);
+    //dxp = solverAdapter.getXp(cuu, p);
+    //  }
+    //};
 
-    threads[1] = new Thread() {
-      @Override
-      public void run() {
-        dxq = solverAdapter.getXq(cuu, q);
-      }
-    };
+    //threads[1] = new Thread() {
+    // @Override
+    //  public void run() {
+    //dxq = solverAdapter.getXq(cuu, q);
+    //  }
+    //};
 
-    try {
-      for (int i = 0; i < 2; i++) {
-        threads[i].start();
-      }
-      for (int i = 0; i < 2; i++) {
-        threads[i].join();
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
+    //try {
+    //  for (int i = 0; i < 2; i++) {
+    //    threads[i].start();
+    //  }
+    //  for (int i = 0; i < 2; i++) {
+    //    threads[i].join();
+    //  }
+    //} catch (Exception e) {
+    //  e.printStackTrace();
+    //}
+ 
   }
 
   /**

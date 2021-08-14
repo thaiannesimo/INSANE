@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
@@ -52,7 +53,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -82,11 +82,13 @@ public class CompactOutput {
     if (SolverPreDefinedModel.getWrite()) {
 
       String name = model.getLabel();
+      String fsep = System.getProperty("file.separator");
+      fsep = fsep.concat(fsep);
 
       try {
 
-        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs();
-        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\", name + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep)).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + subPath + fsep, name + ".txt");
         if (file.exists()) {
           (file).delete();
         }
@@ -462,12 +464,16 @@ public class CompactOutput {
    * @param subPath A String.
    */
   private static void setFileInformation(File file, String subPath) {
+    
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     if (!file.exists()) {
       compactOutputFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     } else {
       compactOutputFilesInformation
-          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep, fsep));
     }
   }
 
@@ -645,13 +651,15 @@ public class CompactOutput {
 
     writeDiscontElemFile(model, path, currentStep, loadFactorTotal);
 
-    writeTempFile(model, path, currentStep, loadFactorTotal);
+    //writeTempFile(model, path, currentStep, loadFactorTotal);
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     for (Node n : model.getNodesList()) {
 
       int numberOfDoF = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size();
@@ -728,8 +736,8 @@ public class CompactOutput {
 
       try {
 
-        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "node" + n.getLabel() + ".txt");
 
         if (file.exists() && currentStep == 0) {
           file.delete();
@@ -746,6 +754,11 @@ public class CompactOutput {
           if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
             out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1" + spaces22 + "U2" + spaces22 + "E11" + spaces21
                 + "E22" + spaces21 + "E12" + spaces21 + "S11" + spaces21 + "S22" + spaces21 + "S12" + spaces21 + "\n");
+          }
+          if (numberOfDoF == 3 && numberOfIntVar == 6 && numberOfDualIntVar == 6) {
+            out.write(" " + "Step" + "    " + "LF" + spaces22 + "U1" + spaces22 + "U2" + spaces22 + "U3" 
+                + spaces22 + "E11" + spaces21 + "E22" + spaces21 + "E33" + spaces21 + "E12" + spaces21 + "E13" + spaces21 + "E23" + spaces21
+                + "S11" + spaces21 + "S22" + spaces21 + "S33" + spaces21 + "S12" + spaces21 + "S13" + spaces21 + "S23" + spaces21 + "\n");
           }
           out.close();
 
@@ -778,15 +791,17 @@ public class CompactOutput {
    */
   private static void writeDiscontElemFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
-    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
+    DecimalFormat fmt = new DecimalFormat("0.00000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "Discontinuity_track.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -795,83 +810,164 @@ public class CompactOutput {
       FileWriter fstream = new FileWriter(file, true);
       BufferedWriter out = new BufferedWriter(fstream);
 
-      out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***"
-          + "\n\n Active cells with embedded discontinuity:\n");
+      out.write(" ********** Step:  " + currentStep + ";    LF: " + fmt.format(loadFactorTotal) + " **********"
+          + "\n\n Active cells with embedded discontinuity:");
 
       for (int i = 0; i < model.getElementsList().size(); i++) {
 
         Element elem = model.getElementsList().get(i);
 
-        if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) {
+        if ((((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) 
+            || (((BemElement) elem).isActive() && elem instanceof Bem3dCellWithEmbeddedDiscont)) {
 
-          out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
+          out.write("\n\n ******* Element: " + elem.getLabel() + "    \t" + "Incidence:");
 
           for (int j = 0; j < elem.getIncidence().size(); j++) {
             out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
-                + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
+                + ",   " + elem.getIncidence().get(j).getNode().getY());
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(",   " + elem.getIncidence().get(j).getNode().getZ());
+            }
+            out.write(")\n");
           }
 
-          out.write("\n  Geometric Incidences:\n");
+          
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            out.write("   Geometric Incidences:\n");
 
-          for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
-            out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
+            for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
+              out.write("     " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")   ");
+              j++;
+              out.write(" \t" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")\n");
+            }
           }
 
-          out.write("\n  Discontinuity activated = "
+          out.write("   Discontinuity activated =   >>>>>>>>>>>>>  "
               + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontActiveStatus()
-              + "\n");
+              + "   <<< \n");
 
-          out.write("\n  Discontinuity bandwidth = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityBandwidth());
 
-          out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(1)));
-
-          out.write("\n\n  Initial discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
-            out.write(
-                "   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+          BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+          IVector damg = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES);
+          out.write("   Damage D(r) =  " + fmt.format(damg.getElement(0)) + "\n");
+          
+          
+          String divar = "";
+          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+            out.write("   Stress:" + "\t" + "S11" + "             " + "S22" + "             " + "S33" + "             " 
+                + "S12" + "             " + "S13" + "             " + "S23" + "\n");
+            //BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+              for (int ii = 0; ii < v.getSize(); ii++) {
+                divar += fmt.format(v.getElement(ii)) + "   ";
+              }
+              out.write("          " + divar);
+            }
           }
-          out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
-
-          out.write("\n\n  Final discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
+            out.write("   Stress:" + "\t" + "S11" + "             " + "S22" + "             " + "S12" + "\n");
+            //BemNode bn = (BemNode) elem.getIncidence().get(0).getNode();
+            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+              for (int ii = 0; ii < v.getSize(); ii++) {
+                divar += fmt.format(v.getElement(ii)) + "   ";
+              }
+              out.write("          " + divar);
+            }
           }
-          out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+          
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            
+            //out.write("\n  Discontinuity bandwidth = "
+            //    + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityBandwidth());
+            
+            out.write("\n   Discontinuity normal dir = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                      .getDiscontinuityNormalVector().getElement(2)));
+            }
 
-          out.write("\n\n  Affected incidences =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n   Initial discont. edge =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+              }
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("\n   Initial discont. face =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
+              }
+            }
+
+//            if (elem instanceof BemElementWithEmbeddedDiscont) {
+//              out.write("\n   Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
+//            }
+            
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n   Final discont. edge =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+              }
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + "   Final discont. face =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
+              }
+            }
+            
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n   Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+            }
+                
+            if (elem instanceof BemElementWithEmbeddedDiscont) {
+              out.write("\n   Affected incidences =");
+              for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+                out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+              }  
+            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write("\n   Affected incidences =");
+              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+              }
+            }
+
+            out.write("\n   Geometric Grad vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().getElement(2)));
+            }
+            
+            out.write("\n   Displacement jump vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(1)));
+            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+              out.write(" \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getDisplacementJumpVector().getElement(2)) + "\n");
+            }
           }
-
-          out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)));
-
-          out.write("\n\n  Displacement jump vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(1))
-              + "\n");
-
         }
-
       }
 
-      out.write("\n----------------------------------------------------------------------------------------------\n\n");
+      //out.write("\n----------------------------------------------------------------------------------------------\n\n");
+      out.write("\n==================================================================================================================\n\n\n");
 
       out.close();
 
@@ -902,7 +998,9 @@ public class CompactOutput {
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
+    
     double[] reaction = new double[model.getGlobalAnalysisModel().getDominion()];
 
     String r = "";
@@ -966,8 +1064,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "reaction_results.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -1014,6 +1112,8 @@ public class CompactOutput {
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt2.setDecimalFormatSymbols(fsym);
+    String fsep = System.getProperty("file.separator");
+    fsep = fsep.concat(fsep);
 
     double[] uMin = new double[model.getGlobalAnalysisModel().getDominion()];
     double[] uMax = new double[model.getGlobalAnalysisModel().getDominion()];
@@ -1198,8 +1298,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "ResultsSummary.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep)).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS" + fsep + path + fsep, "ResultsSummary.txt");
 
       if (file.exists()) {
         file.delete();

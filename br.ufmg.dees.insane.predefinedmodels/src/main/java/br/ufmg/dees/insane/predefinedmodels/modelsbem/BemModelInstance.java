@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainCon
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh3D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -88,7 +90,7 @@ public abstract class BemModelInstance {
       throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
-    // ---------------------------------------------------------------
+    // --------------------------------------------------------------- BOUNDARY
 
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
 
@@ -98,7 +100,7 @@ public abstract class BemModelInstance {
 
     setParticularBoundaryConditions(bemMesh);
 
-    // ---------------------------------------------------------------
+    // --------------------------------------------------------------- DOMAIN
 
     if (SolverPreDefinedModel.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
@@ -106,6 +108,18 @@ public abstract class BemModelInstance {
         bemMesh.get(i).createDomainNodesAndElements();
       }
     }
+    
+    // Remove internal surface elements from a 3D BemModel (keep internal 3d cells)
+    if (bemMesh.get(0) instanceof BemMesh3D) {
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        BemElement anElement = (BemElement) model.getElementsList().get(i);
+        if (anElement.isInternal() && !anElement.isActive()) {
+          model.getElementsList().remove(i);
+          i--;
+        }
+      } //-- end for (each elemen)
+    } //-- end if (3D)
+    
 
     AnalysisSelector.changeModelDueToChosenSolution(model, SolverPreDefinedModel.getProgressiveCellActivation());
 
@@ -135,7 +149,7 @@ public abstract class BemModelInstance {
       setModelParticularBoundaryDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();
+        bemMesh.get(i).setImposedElementDiscontinuities();      //@------------------------- verificar: sem ação no BemMesh3D
       }
     }
 
@@ -143,7 +157,7 @@ public abstract class BemModelInstance {
       setModelParticularDomainDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();
+        bemMesh.get(i).setImposedElementDiscontinuities();    //@------------------------- verificar: sem ação no BemMesh3D
       }
     }
 
@@ -274,6 +288,12 @@ public abstract class BemModelInstance {
    * @param model A BemModel.
    */
   public void activateParticularCells(BemModel model) {
+    if (!SolverPreDefinedModel.getSolve()) {
+      // Activating all automatic generated internal cells, if the model has not being solved, for beter visualization.
+      String fieldLabel = "field";
+      fieldLabel = BemElement.INITIAL_FIELD;
+      model.activateAllInternalElements(fieldLabel);
+    }
   }
 
   // --------------------------------------------------------------------------------------------

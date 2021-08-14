@@ -58,18 +58,30 @@ public class IMatrixTestInverse {
     this.mat.setElement(1, 1, 3.0);
 
     this.mat2 = new IMatrix(3, 3);
-    this.mat2.setElement(0, 0, 1.0);
-    this.mat2.setElement(0, 1, 1.0);
-    this.mat2.setElement(0, 2, 0.5);
+//    this.mat2.setElement(0, 0, 1.0);
+//    this.mat2.setElement(0, 1, 1.0);
+//    this.mat2.setElement(0, 2, 0.5);
+//
+//    this.mat2.setElement(1, 0, 1.0);
+//    this.mat2.setElement(1, 1, 1.0);
+//    this.mat2.setElement(1, 2, 0.6);
+//
+//    this.mat2.setElement(2, 0, 1.0);
+//    this.mat2.setElement(2, 1, 0.934);
+//    this.mat2.setElement(2, 2, 0.547);
+    this.mat2.setElement(0, 0, -1.5E-1);
+    this.mat2.setElement(0, 1, 0.0);
+    this.mat2.setElement(0, 2, 0.0);
 
-    this.mat2.setElement(1, 0, 1.0);
-    this.mat2.setElement(1, 1, 1.0);
-    this.mat2.setElement(1, 2, 0.6);
+    this.mat2.setElement(1, 0, 0.0);
+    this.mat2.setElement(1, 1, 0.0);
+    this.mat2.setElement(1, 2, -0.5);
 
-    this.mat2.setElement(2, 0, 1.0);
-    this.mat2.setElement(2, 1, 0.934);
-    this.mat2.setElement(2, 2, 0.547);
-
+    this.mat2.setElement(2, 0, 0.0);
+    this.mat2.setElement(2, 1, -0.5);
+    this.mat2.setElement(2, 2, 0.0);
+    
+    
   }
 
   /**
@@ -107,6 +119,7 @@ public class IMatrixTestInverse {
     System.out.println(this.mat2);
     System.out.println("Inverse:");
     IMatrix pseudoInv2 = this.mat2.inverseJama();
+    // IMatrix pseudoInv2 = this.mat2.inverse();
     // IMatrix pseudoInv2 = this.mat2.pseudoInverse();
     System.out.println(pseudoInv2);
 

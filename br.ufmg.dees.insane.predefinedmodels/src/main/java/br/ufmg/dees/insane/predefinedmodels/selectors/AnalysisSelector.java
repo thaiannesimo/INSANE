@@ -26,14 +26,17 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.AssemblerSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapterFlame;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
@@ -53,6 +56,7 @@ public abstract class AnalysisSelector {
   public static final String CHOLESKY = "CHOLESKY";
   public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
   public static final String BABUSKA = "BABUSKA";
+  public static final String FLAME = "FLAME";
 
   /**
    * create method.
@@ -84,7 +88,7 @@ public abstract class AnalysisSelector {
       step.setTolerance(SolverPreDefinedModel.getConvergenceTolerance());
       step.setConvType((byte) SolverPreDefinedModel.getConvergenceType());
       step.setNumMaxIterations(SolverPreDefinedModel.getMaxNumberOfIterations());
-
+            
       if (SolverPreDefinedModel.getToleranceControl()) {
         step.getToleranceControl().setCurrentTolerance(SolverPreDefinedModel.getConvergenceTolerance());
         step.getToleranceControl().setControled(SolverPreDefinedModel.getToleranceControl());
@@ -97,13 +101,18 @@ public abstract class AnalysisSelector {
         step.setSolverAdapter(new FemSolverAdapter());
       }
       if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
-        step.setSolverAdapter(new BemSolverAdapter());
+        if (SolverPreDefinedModel.getSolverType().equals(AnalysisSelector.FLAME)) {
+          step.setSolverAdapter(new BemSolverAdapterFlame());
+        } else {
+          step.setSolverAdapter(new BemSolverAdapter());
+        }
       }
 
       StaticEquilibriumPath solution = new StaticEquilibriumPath();
+      solution.setSolverType(selectSolver());
       solution.setStep(step);
       solution.setNumMaxSteps(currentNumberOfSteps);
-
+                  
       return solution;
 
     }
@@ -134,7 +143,9 @@ public abstract class AnalysisSelector {
       //TODO: verify if BABUSKA refers to BabuskaPccgDiag
       solverType = SolverType.BabuskaPccgDiag;
     }
-
+    if (SolverPreDefinedModel.getSolverType().equals(FLAME)) {
+      solverType = SolverType.Flame;
+    }
     return solverType;
 
   }
@@ -151,8 +162,9 @@ public abstract class AnalysisSelector {
       // (* Deactivating all automatic generated internal elements.
       // They are still used to interpolate nodal evaluated
       // variables during visual post-processing. *)
-      model.deactivateAllInternalElements();
-
+      if (SolverPreDefinedModel.getSolve()) {
+//        model.deactivateAllInternalElements();
+      }
     }
 
     if (SolverPreDefinedModel.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {

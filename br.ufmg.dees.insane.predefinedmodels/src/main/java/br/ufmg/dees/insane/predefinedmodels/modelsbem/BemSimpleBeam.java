@@ -85,10 +85,7 @@ public class BemSimpleBeam extends BemModelInstance {
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(
-        model.getLabel() + "_" + "l" + l.intValue() + "h" 
-            + h.intValue() + "t" + t.intValue());
-
+    model.setLabel(model.getLabel() + "_" + "l" + l.intValue() + "h" + h.intValue() + "t" + t.intValue());
     setFactorLessCode("" + neL + neH);
 
   }
@@ -134,31 +131,22 @@ public class BemSimpleBeam extends BemModelInstance {
 
     GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF, new IPoint3d(0.0, 0.0)); 
     cornersGeometryI.add(c01);
-    
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(lb, 0.0)); 
     cornersGeometryI.add(c02);
-    
     GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(0.5 * l, 0.0)); 
     cornersGeometryI.add(c03);
-    
     GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(l - lb, 0.0)); 
     cornersGeometryI.add(c04);
-    
     GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(l, 0.0)); 
     cornersGeometryI.add(c05);
-    
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l, h)); 
     cornersGeometryI.add(c06);
-    
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(l - lb, h)); 
     cornersGeometryI.add(c07);
-    
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(0.5 * l, h)); 
     cornersGeometryI.add(c08);
-    
     GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, new IPoint3d(lb, h)); 
     cornersGeometryI.add(c09);
-    
     GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c10);
        
@@ -166,52 +154,30 @@ public class BemSimpleBeam extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL, 
-        Shapes.LINEAR);
+    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL, Shapes.LINEAR);
     edgesGeometryI.add(edgeC01C02);
-    
-    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neW, 
-        Shapes.LINEAR);
+    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neW, Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C03);
-    
-    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neW, 
-        Shapes.LINEAR);
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neW, Shapes.LINEAR);
     edgesGeometryI.add(edgeC03C04);
-    
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neL, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neL, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC04C05);
-    
-    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neH, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neH, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC05C06);
-    
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neL, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neL, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
-    
-    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neW, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neW, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
-    
-    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neW, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neW, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
-    
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neL, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neL, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
-    
-    GeometryEdge edgeC10C01 = new GeometryLine("edgeC10C01", Mesh.BPV_FF, c10, c01, neH, 
-        Shapes.LINEAR); 
+    GeometryEdge edgeC10C01 = new GeometryLine("edgeC10C01", Mesh.BPV_FF, c10, c01, neH, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C01);
-    
-    GeometryEdge edgeC02C09 = new GeometryLine("edgeC02C09", c02, c09, neH, Shapes.LINEAR); 
+    GeometryEdge edgeC02C09 = new GeometryLine("edgeC02C09", c02, c09, neH, Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C09);
-    
     GeometryEdge edgeC03C08 = new GeometryLine("edgeC03C08", c03, c08, neH, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC03C08);
-    
     GeometryEdge edgeC04C07 = new GeometryLine("edgeC04C07", c04, c07, neH, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC04C07);
        
@@ -219,17 +185,10 @@ public class BemSimpleBeam extends BemModelInstance {
     
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface internalFaceA = new GeometrySurface("surfacefA", 
-        edgeC01C02, edgeC02C09, edgeC09C10, edgeC10C01, +1, +1, +1, +1);
-    
-    GeometrySurface internalFaceB = new GeometrySurface("surfaceB", 
-        edgeC02C03, edgeC03C08, edgeC08C09, edgeC02C09, +1, +1, +1, -1);
-
-    GeometrySurface internalFaceC = new GeometrySurface("surfacefC", 
-        edgeC03C04, edgeC04C07, edgeC07C08, edgeC03C08, +1, +1, +1, -1);
-    
-    GeometrySurface internalFaceD = new GeometrySurface("surfacefD", 
-        edgeC04C05, edgeC05C06, edgeC06C07, edgeC04C07, +1, +1, +1, -1);
+    GeometrySurface internalFaceA = new GeometrySurface("surfacefA", edgeC01C02, edgeC02C09, edgeC09C10, edgeC10C01, +1, +1, +1, +1);
+    GeometrySurface internalFaceB = new GeometrySurface("surfaceB", edgeC02C03, edgeC03C08, edgeC08C09, edgeC02C09, +1, +1, +1, -1);
+    GeometrySurface internalFaceC = new GeometrySurface("surfacefC", edgeC03C04, edgeC04C07, edgeC07C08, edgeC03C08, +1, +1, +1, -1);
+    GeometrySurface internalFaceD = new GeometrySurface("surfacefD", edgeC04C05, edgeC05C06, edgeC06C07, edgeC04C07, +1, +1, +1, -1);
 
     surfacesGeometryI.add(internalFaceA);
     surfacesGeometryI.add(internalFaceB);
@@ -249,12 +208,8 @@ public class BemSimpleBeam extends BemModelInstance {
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
     BemModel model = mesh.get(0).getModel();
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(l, 0.0), Mesh.BPV_FT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(l, 0.0), Mesh.BPV_FT);
 
   }
   
@@ -269,11 +224,8 @@ public class BemSimpleBeam extends BemModelInstance {
     double force = q / (w * t);
     double[] dload = new double[] {0.0, -1.0 * force};
     
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC07C08", boundaryGeometry), model);
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC08C09", boundaryGeometry), model);
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC07C08", boundaryGeometry), model);
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC08C09", boundaryGeometry), model);
 
     // ------------------------------------
 
@@ -283,8 +235,7 @@ public class BemSimpleBeam extends BemModelInstance {
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector
-        .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }
 

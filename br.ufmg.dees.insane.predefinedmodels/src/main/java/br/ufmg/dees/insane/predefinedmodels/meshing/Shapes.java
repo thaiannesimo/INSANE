@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.predefinedmodels.meshing;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.shape.BH1;
+import br.ufmg.dees.insane.model.femmodel.shape.BH20;
+import br.ufmg.dees.insane.model.femmodel.shape.BH8;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
@@ -38,6 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry3DSelector;
 
 /**
  * Shapes class.
@@ -51,10 +55,12 @@ public class Shapes {
 
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
-
+  private static final String HEXAHEDRAL = "HEXAHEDRAL";
+  
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
-
+  public static final String VOLUME = "VOLUME";
+  
   /**
    * getShapeForMeshGeneration.
    * @param loc A String.
@@ -146,6 +152,36 @@ public class Shapes {
       }
 
     }
+    
+    if (loc.equals(Shapes.VOLUME)) {
+
+      if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        shape = model.getShape(BH1.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH1();
+          model.add(shape);
+        }
+        return shape;
+      }
+      if (elemType.equals(Shapes.LINEAR)) {
+        shape = model.getShape(BH8.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH8();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+      if (elemType.equals(Shapes.QUADRATIC)) {
+        shape = model.getShape(BH20.class.getSimpleName());
+        if (shape == null) {
+          shape = new BH20();
+          model.add(shape);
+        }
+        return shape;
+      }
+
+    }
 
     System.out.print("\nError defining shape function while generating mesh.\n\n");
 
@@ -222,6 +258,9 @@ public class Shapes {
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
+      return CELL_WITH_EMBEDDED_DISCONT;
+    }
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
     }
@@ -250,4 +289,22 @@ public class Shapes {
     throw new UnsupportedOperationException();
   }
 
+  /**
+   * get3DElementGeometry.
+   * @param elemGeometry A String
+   * @return A Sring
+   */
+  public static String get3DElementGeometry(String elemGeometry) {
+
+    if (SolverPreDefinedModel.getElementsGeometry3D().equals(ElementsGeometry3DSelector.HEXAHEDRAL)) {
+      return HEXAHEDRAL;
+    }
+
+    System.out.print("\nError defining 3D Elements geometry while generating mesh.\n" + "<< "
+        + SolverPreDefinedModel.getElementsGeometry3D() + " >> is not a valid option.\n\n");
+
+    throw new UnsupportedOperationException();
+  }
+  
+  
 }

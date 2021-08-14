@@ -152,8 +152,9 @@ public class BemSolidElasticity extends BemSolid {
 
     double m2 = Math.pow(jac12 * jac12 + jac22 * jac22 + jac32 * jac32, 0.5);
 
-    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
-
+//    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
+    double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac32);
+    
     double sin = Math.sin(Math.acos(cos));
 
     double xsi1xl1 = 1 / m1;
@@ -519,7 +520,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(3, 0, tensor.getElement(0, 3));
     s.setElement(3, 1, tensor.getElement(1, 4));
     s.setElement(3, 2, tensor.getElement(2, 5));
-    s.setElement(3, 3, tensor.getElement(0, 4));
+    s.setElement(3, 3, tensor.getElement(0, 4) + tensor.getElement(4, 0));  //  s.setElement(3, 3, tensor.getElement(0, 4));
     s.setElement(3, 4, tensor.getElement(0, 5));
     s.setElement(3, 5, tensor.getElement(1, 5));
 
@@ -527,7 +528,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(4, 1, tensor.getElement(1, 7));
     s.setElement(4, 2, tensor.getElement(2, 8));
     s.setElement(4, 3, tensor.getElement(0, 7));
-    s.setElement(4, 4, tensor.getElement(0, 8));
+    s.setElement(4, 4, tensor.getElement(0, 8) + tensor.getElement(8, 0));  //  s.setElement(4, 4, tensor.getElement(0, 8)); 
     s.setElement(4, 5, tensor.getElement(1, 8));
 
     s.setElement(5, 0, tensor.getElement(3, 6));
@@ -535,7 +536,7 @@ public class BemSolidElasticity extends BemSolid {
     s.setElement(5, 2, tensor.getElement(5, 8));
     s.setElement(5, 3, tensor.getElement(3, 7));
     s.setElement(5, 4, tensor.getElement(3, 8));
-    s.setElement(5, 5, tensor.getElement(4, 8));
+    s.setElement(5, 5, tensor.getElement(4, 8) + tensor.getElement(8, 4));  //  s.setElement(5, 5, tensor.getElement(4, 8)); 
 
     return s;
 
@@ -671,8 +672,8 @@ public class BemSolidElasticity extends BemSolid {
     double delta = (1.0 - vxy * vyx - vyz * vzy - vzx * vxz - 2 * vxy * vyz * vzx) / (ex * ey * ez);
 
     s.setElement(0, 0, (1 - vyz * vzy) / (ey * ez * delta));
-    s.setElement(1, 1, (vyx + -vzx * vyz) / (ey * ez * delta));
-    s.setElement(2, 2, (vzx + -vyx * vzy) / (ey * ez * delta));
+    s.setElement(1, 1, (vyx + vzx * vyz) / (ey * ez * delta)); // s.setElement(1, 1, (vyx + -vzx * vyz) / (ey * ez * delta));
+    s.setElement(2, 2, (vzx + vyx * vzy) / (ey * ez * delta)); // s.setElement(2, 2, (vzx + -vyx * vzy) / (ey * ez * delta));
 
     s.setElement(3, 3, (vxy + vxz * vzy) / (ez * ex * delta));
     s.setElement(4, 4, (1 - vzx * vxz) / (ez * ex * delta));
@@ -712,4 +713,108 @@ public class BemSolidElasticity extends BemSolid {
     return e;
   }
 
+  @Override
+  public IMatrix getActiveInternalVariablesTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(3) / 2.0);
+    tensor.setElement(0, 2, a.getElement(4) / 2.0);
+
+    tensor.setElement(1, 0, a.getElement(3) / 2.0);
+    tensor.setElement(1, 1, a.getElement(1));
+    tensor.setElement(1, 2, a.getElement(5) / 2.0);
+
+    tensor.setElement(2, 0, a.getElement(4) / 2.0);
+    tensor.setElement(2, 1, a.getElement(5) / 2.0);
+    tensor.setElement(2, 2, a.getElement(2));
+
+    return tensor;
+  }
+  
+  
+  @Override
+  public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+
+    // [ l1 m1 n1 ] eigenvector 1
+    // eigenVectors = [ l2 m2 n2 ] eigenvector 2
+    // [ l3 m3 n3 ] eigenvector 3
+
+    // transfomation = [ l1*l1 m1*m1 n1*n1 l1*m1 l1*n1 m1*n1 ]
+    // [ l2*l2 m2*m2 n2*n2 l2*m2 l2*n2 m2*n2 ]
+    // [ l3*l3 m3*m3 n3*n3 l3*m3 l3*n3 m3*n3 ]
+    // [ 2*l1*l2 2*m1*m2 2*n1*n2 l1*m2+l2*m1 n1*l2+n2*l1 m1*n2+m2*n1 ]
+    // [ 2*l3*l1 2*m3*m1 2*n3*n1 l3*m1+l1*m3 n3*l1+n1*l3 m3*n1+m1*n3 ]
+    // [ 2*l2*l3 2*m2*m3 2*n2*n3 l2*m3+l3*m2 n2*l3+n3*l2 m2*n3+m3*n2 ]
+
+    IMatrix te = new IMatrix(6, 6);
+    te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+    te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+    te.setElement(0, 2, eigenVectors.getElement(0, 2) * eigenVectors.getElement(0, 2));
+    te.setElement(0, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(0, 4, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 2));
+    te.setElement(0, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 2));
+
+    te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(1, 2, eigenVectors.getElement(1, 2) * eigenVectors.getElement(1, 2));
+    te.setElement(1, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+    te.setElement(1, 4, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 2));
+    te.setElement(1, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 2));
+
+    te.setElement(2, 0, eigenVectors.getElement(2, 0) * eigenVectors.getElement(2, 0));
+    te.setElement(2, 1, eigenVectors.getElement(2, 1) * eigenVectors.getElement(2, 1));
+    te.setElement(2, 2, eigenVectors.getElement(2, 2) * eigenVectors.getElement(2, 2));
+    te.setElement(2, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(2, 1));
+    te.setElement(2, 4, eigenVectors.getElement(2, 0) * eigenVectors.getElement(2, 2));
+    te.setElement(2, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(2, 2));
+
+    te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(3, 2, 2.0 * eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 2));
+    te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(3, 4, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0) + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
+    te.setElement(3, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2) + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
+
+    te.setElement(4, 0, 2.0 * eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 0));
+    te.setElement(4, 1, 2.0 * eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 1));
+    te.setElement(4, 2, 2.0 * eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 2));
+    te.setElement(4, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1) + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
+    te.setElement(4, 4, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0) + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
+    te.setElement(4, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2) + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
+
+    te.setElement(5, 0, 2.0 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 0));
+    te.setElement(5, 1, 2.0 * eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 1));
+    te.setElement(5, 2, 2.0 * eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 2));
+    te.setElement(5, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1) + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
+    te.setElement(5, 4, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0) + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
+    te.setElement(5, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2) + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
+
+    return te;
+  }
+ 
+  @Override
+  public IVector getActiveInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(6);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(2, 2));
+    vec.setElement(3, a.getElement(0, 1) * 2.0);
+    vec.setElement(4, a.getElement(0, 2) * 2.0);
+    vec.setElement(5, a.getElement(1, 2) * 2.0);
+    return vec;
+  }
+  
+  
+  @Override
+  public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(6);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(2, 2));
+    vec.setElement(3, a.getElement(0, 1));
+    vec.setElement(4, a.getElement(0, 2));
+    vec.setElement(5, a.getElement(1, 2));
+    return vec;
+  }
+  
 }

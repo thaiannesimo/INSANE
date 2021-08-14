@@ -278,8 +278,8 @@ public class H8 extends NcsHexahedral implements Serializable {
   @Override
   protected ArrayList<ElementNode> getNodesOfL8(ArrayList<ElementNode> incidence) {
     ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(2);
-    nodes.add(incidence.get(0));
-    nodes.add(incidence.get(1));
+    nodes.add(incidence.get(7));                                    //@ alterado: estava com> incidence.get(0) e .get(1), igual L1 - 29out 
+    nodes.add(incidence.get(4)); 
     return nodes;
   }
 
