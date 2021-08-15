@@ -129,6 +129,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazarsDoubleEqvStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalModifiedMazarsDoubleEqvStrain2;
@@ -700,6 +702,18 @@ public abstract class ConstitutiveModel {
       SlfiCmNonLocalLemaitreChaboche filter = new SlfiCmNonLocalLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_NonLocal_Modified_LemaitreChaboche")) {
+	  cm = new UcmSingleLoadingFunction();
+	  ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_LemaitreChaboche");
+	  SlfiCmNonLocalModifiedLemaitreChaboche filter = new SlfiCmNonLocalModifiedLemaitreChaboche();
+	  ((UnifiedConstitutiveModel) cm).setFilter(filter);
+	}
+    if (constModel.equals("SLFICM_NonLocal_Modified_LemaitreChabocheDbEqvStrain")) {
+  	  cm = new UcmSingleLoadingFunction();
+  	  ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Modified_LemaitreChabocheDbEqvStrain");
+  	  SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain filter = new SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain();
+  	  ((UnifiedConstitutiveModel) cm).setFilter(filter);
+  	}
     if (constModel.equals("SLFICM_MazarsLemaitre")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsLemaitre");
