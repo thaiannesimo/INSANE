@@ -84,14 +84,21 @@ public class TunnelExcavation extends Solution {
     s.execute();
 
     HalfEdgeDataStructure masterHEDS = new HalfEdgeDataStructure();
+    ArrayList<String> degenerationLabels = new ArrayList<>();
 
     /**
      * fills the HEDS by reading the elements present in assembler
      */
     for (Element element : this.assembler.getModel().getElementsList()) {
       br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
-      solid.setValue(element.getLabel(), element);
+      solid.setValue(element.getLabel(), element.getDegenerations().get(0).getOriginalLabel());
       LinkedList<Vertex> elementVerticesList = new LinkedList<>();
+
+      // preenche a lista com as degenerações presentes no modelo
+      String did = element.getDegenerations().get(0).getOriginalLabel();
+      if (stringCheckerInArrayList(degenerationLabels, did) == false) {
+        degenerationLabels.add(did);
+      }
 
       for (ElementNode node : element.getIncidence()) {
         Vertex v = new Vertex();
@@ -107,6 +114,76 @@ public class TunnelExcavation extends Solution {
       masterHEDS.getSolidsList().add(solid);
     }
 
+    // cria uma HEDS para cada umas das degenerações presentes
+    HashMap<String, HalfEdgeDataStructure> mapHEDS = mapHEDSCreator(degenerationLabels, masterHEDS);
+    String b = "b";
+    // HalfEdgeDataStructure heds = masterHEDS;
+    // for (String dlal: degenerationLabels) {
+    // mapHEDS.get(dlal)= masterHEDS.clone();
+    // }
+
+    // for (br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid :
+    // masterHEDS.getSolidsList()) {
+    // for (Face face : solid.getFacesList()) {
+    // Element element = null;
+    // if (solid.getValue(face.getId()).getClass().equals(element)) {
+    // element = (Element) solid.getValue(face.getId());
+    // String dle = element.getDegenerations().get(0).getOriginalLabel();
+    // for (String dlal : degenerationLabels) {
+    // if (dlal.equals(dle)) {
+    //
+    //
+    // }
+    // }
+    //
+    // }
+    //
+    // }
+    // }
+
+  }
+
+  /**
+   * Cria um hashmap contendo uma HEDS para cada String da lista
+   * 
+   * @param ArrayList<String>
+   * @return HashMap <String, HalfEdgeDataStructure>
+   */
+  private static HashMap<String, HalfEdgeDataStructure> mapHEDSCreator(ArrayList<String> degenerationLabels, HalfEdgeDataStructure baseHEDS) {
+    HashMap<String, HalfEdgeDataStructure> mapHEDS = new HashMap<>();
+    HashMap<String, LinkedList<Face>> mapDLFacesToRemove = identifyFacesToRemove(baseHEDS, degenerationLabels);
+    for (String dl : degenerationLabels) {
+      mapHEDS.put(dl, baseHEDS.clone());
+      mapHEDS.get(dl).setId(dl);
+      for (Face face: mapDLFacesToRemove.get(dl)) {
+        mapHEDS.get(dl).removeFace(face.getId());
+      }
+    }
+    return mapHEDS;
+  }
+/**
+ * Identifica as faces para serem removidas de uma HEDS com base na degeneração
+ * @param h
+ * @param dl
+ * @return
+ */
+  private static HashMap<String, LinkedList<Face>> identifyFacesToRemove(HalfEdgeDataStructure h, ArrayList<String> dl) {
+    HashMap<String, LinkedList<Face>> facesToRemove = new HashMap<>();
+    for (String deg: dl) {
+      facesToRemove.put(deg, new LinkedList<Face>());
+    }
+    for (br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid : h.getSolidsList()) {
+      String solidDL = solid.getValue(solid.getId()).toString();
+      for (String dlid : dl) {
+        if (!solidDL.equals(dlid)) {
+          for (Face solidFace : solid.getFacesList()) {
+            facesToRemove.get(dlid).add(solidFace);
+          }
+        }
+
+      }
+    }
+    return facesToRemove;
   }
 
   /**
