@@ -772,10 +772,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
     this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
     this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
-    if (isLocalization) {
+    if (isLocalization || this.regionForReplacement != null || this.elementListForReplacement != null) {
       this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
     }
-	  
+      
 //	  this.getVtkWriter().fillVtkIntegrationDomainsListFromInputData();
 //	  this.getVtkWriter().fillVtkBackgroundCellsListFromInputData();
 

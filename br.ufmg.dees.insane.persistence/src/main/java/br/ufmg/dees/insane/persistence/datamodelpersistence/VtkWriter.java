@@ -315,7 +315,7 @@ public class VtkWriter {
 		displacements.SetNumberOfTuples(nodesList.size());
 
 		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
-		for (String fieldVarLabel : analysisModel.getDofLabels().getStringPointValue()) {
+		for (String fieldVarLabel : this.getNodeDofLabels(analysisModel)) {
 			if ((!fieldVarLabel.equals("Dx")) && (!fieldVarLabel.equals("Dy")) 
 					&& (!fieldVarLabel.equals("Dz"))) {
 				vtkDoubleArray otherFieldVariable = new vtkDoubleArray();
@@ -324,20 +324,11 @@ public class VtkWriter {
 				otherFieldVariables.add(otherFieldVariable);
 			}
 		}
-		
-		// PhaseField
-		vtkDoubleArray phaseField = new vtkDoubleArray();
-		if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
-		  phaseField.SetNumberOfComponents(1);
-		  phaseField.SetName("PF");
-		  phaseField.SetNumberOfTuples(nodesList.size());
-    }
 
-		ArrayList<String> fieldVarLabel = analysisModel.getDofLabels().getStringPointValue();
+		ArrayList<String> fieldVarLabel = this.getNodeDofLabels(analysisModel);
 		int nodeCounter = 0;
 		for (Node node : nodesList) {
-			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE)
-					.getDoublePointValue();
+			ArrayList<Double> stateVariables = this.getNodeStateVariables(node);
 			int nodeIndex = this.nodesIndices.get(node.getLabel());
 			int variableCounter = 0;
 			int otherVariablesCounter = 0;
@@ -359,12 +350,6 @@ public class VtkWriter {
 			}
 			displacements.SetTuple3(nodeIndex, dx, dy, dz);
 			
-			// Phase Field
-			if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
-			  double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-			  phaseField.SetTuple1(nodeIndex, addStateVariables);
-	    }
-			
 			nodeCounter++;
 		}
 
@@ -375,10 +360,6 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			polydata.GetPointData().AddArray(value);
 		}
-	  // Phase Field
-    if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
-      polydata.GetPointData().AddArray(phaseField);
-    }
 
 		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
@@ -410,15 +391,14 @@ public class VtkWriter {
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
-		
-	  // Phase Field
-    if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
-      //String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
-      //String pfInternalVariables = additionalInternalVariables[0];
+				
+    if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+      String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+      String pfInternalVariables = additionalInternalVariables[0];
       vtkDoubleArray variablesArray = new vtkDoubleArray();
       variablesArray.SetNumberOfTuples(integrationDomains.size());
-      variablesArray.SetName("phi");
-      smoothingDomainsVariables.put("phi", variablesArray);   
+      variablesArray.SetName(pfInternalVariables);
+      smoothingDomainsVariables.put(pfInternalVariables, variablesArray);   
     }
 
 		for (IntegrationDomain integrationDomain : integrationDomains) {
@@ -457,14 +437,16 @@ public class VtkWriter {
 				}
 				
 				// Appending the phase field
-				if (analysisModel instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || analysisModel instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+				if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+				  String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+		      String pfInternalVariables = additionalInternalVariables[0];
 				  double value = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
-				  smoothingDomainsVariables.get("phi")
+				  smoothingDomainsVariables.get(pfInternalVariables)
           .SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
               value);
 		    }
 				
-				
+								
 				//Appending the constitutive variables
 				//TODO
 				
@@ -542,7 +524,21 @@ public class VtkWriter {
 				femVariables.put(cvLabels[i], femVariablesArray);
 			}
 		}
+		
+		if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+      String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+      String pfInternalVariables = additionalInternalVariables[0];
+      
+      vtkDoubleArray spimVariablesArray = new vtkDoubleArray();
+      spimVariablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
+      spimVariablesArray.SetName(pfInternalVariables);
+      smoothingDomainsVariables.put(pfInternalVariables, spimVariablesArray);
 
+      vtkDoubleArray femVariablesArray = new vtkDoubleArray();
+      femVariablesArray.SetNumberOfTuples(elements.size());
+      femVariablesArray.SetName(pfInternalVariables);
+      femVariables.put(pfInternalVariables, femVariablesArray);
+    }
 
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
@@ -652,6 +648,16 @@ public class VtkWriter {
 									value);
 						}
 					}
+					
+				// Appending the phase field
+	        if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+	          String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+	          String pfInternalVariables = additionalInternalVariables[0];
+	          double pfvalue = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+	          smoothingDomainsVariables.get(pfInternalVariables)
+	          .SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+	              pfvalue);
+	        }
 				}
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
@@ -703,6 +709,16 @@ public class VtkWriter {
 					femVariables.get(cvLabels[i]).SetValue(this.elementsIndices.get(element.getLabel()), value);
 				}
 			}
+			
+		// Appending the phase field
+      if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+        String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+        String pfInternalVariables = additionalInternalVariables[0];
+        double pfvalue = (double) element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+        femVariables.get(pfInternalVariables)
+        .SetValue(this.elementsIndices.get(element.getLabel()), 
+            pfvalue);
+      }
 
 		}//End loop Elements
 
@@ -734,7 +750,7 @@ public class VtkWriter {
 		displacements.SetNumberOfTuples(nodesList.size());
 
 		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
-		for (String fieldVarLabel : analysisModel.getDofLabels().getStringPointValue()) {
+		for (String fieldVarLabel : this.getNodeDofLabels(analysisModel)) {
 			if ((!fieldVarLabel.equals("Dx")) && (!fieldVarLabel.equals("Dy")) 
 					&& (!fieldVarLabel.equals("Dz"))) {
 				vtkDoubleArray otherFieldVariable = new vtkDoubleArray();
@@ -744,11 +760,10 @@ public class VtkWriter {
 			}
 		}
 
-		ArrayList<String> fieldVarLabel = analysisModel.getDofLabels().getStringPointValue();
+		ArrayList<String> fieldVarLabel = this.getNodeDofLabels(analysisModel);
 		int nodeCounter = 0;
 		for (Node node : nodesList) {
-			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE)
-					.getDoublePointValue();
+			ArrayList<Double> stateVariables = this.getNodeStateVariables(node);
 			int nodeIndex = this.nodesIndices.get(node.getLabel());
 			int variableCounter = 0;
 			int otherVariablesCounter = 0;
@@ -769,6 +784,7 @@ public class VtkWriter {
 				variableCounter++;
 			}
 			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+
 			nodeCounter++;
 		}
 
@@ -781,6 +797,7 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			femPolyData.GetPointData().AddArray(value);
 		}
+		
 		multiBlocks.SetBlock(0, femPolyData);
 
 		vtkPolyData spimPolyData = new vtkPolyData();
@@ -790,6 +807,7 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			spimPolyData.GetPointData().AddArray(value);
 		}
+	  
 		multiBlocks.SetBlock(1, spimPolyData);
 
 
