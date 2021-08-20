@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
@@ -108,6 +105,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPragerMixH;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicromorphicVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicropolarVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMohrCoulomb;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmOttosen;
@@ -137,6 +135,9 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -809,6 +810,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Plasticity_VonMises");
       SlfepCmVonMises filter = new SlfepCmVonMises();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFOCM_Micromorphic_Plasticity_VonMises")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Micromorphic_Plasticity_VonMises");
+      SlfepCmMicromorphicVonMises filter = new SlfepCmMicromorphicVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Tresca")) {

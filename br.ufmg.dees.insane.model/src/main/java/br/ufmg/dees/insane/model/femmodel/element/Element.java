@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.HomogenizedMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
@@ -1553,7 +1554,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
         Microcontinuum microcontinuum;
         for (int i = 0; i < this.degenerations.size(); i++) {
           dgn = this.degenerations.get(i);
-          if (dgn.getMaterial() instanceof HomogenizedMaterial ) {
+          if (dgn.getMaterial() instanceof HomogenizedMaterial) {
             Tensor elasticTensorHomogenized = ((HomogenizedMaterial) dgn.getMaterial()).getElasticTensorHomogenized();
             if (elasticTensorHomogenized != null) {
               dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, elasticTensorHomogenized);
@@ -1581,8 +1582,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
             microcontinuum = Microcontinuum.createInstance(description, dgn);
             dgn.getRepresentation().setCm(this.getConstitutiveModel());
 
-            try {
-              dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR,dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC()));
+            try {             
+              if (!(dgn.getMaterial() instanceof ElastoPlasticMaterial)) {
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC())); 
+              } else {
+                IMatrix constitutiveModule = microcontinuum.mountC();
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(constitutiveModule));
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.COMPLIANCE_MATRIX, dgn.getRepresentation().getAnalysisModel().getCompliance(constitutiveModule));
+              }
             } catch (Exception e) {
               e.printStackTrace();
             }

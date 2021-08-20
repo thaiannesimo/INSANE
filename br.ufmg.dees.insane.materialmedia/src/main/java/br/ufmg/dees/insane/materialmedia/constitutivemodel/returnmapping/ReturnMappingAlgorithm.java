@@ -91,6 +91,12 @@ public abstract class ReturnMappingAlgorithm {
     } else if (rm.equals("MicromorphicClosetPointProjection")) {
       returnMappingAlgorithm = new MicromorphicClosetPointProjection();
       return returnMappingAlgorithm;
+    } else if (rm.equals("MicromorphicMediaClosestPointProjection")) {
+      returnMappingAlgorithm = new MicromorphicMediaClosestPointProjection();
+      return returnMappingAlgorithm;
+    } else if (rm.equals("MicromorphicMediaCuttingPlane")) {
+      returnMappingAlgorithm = new MicromorphicMediaCuttingPlane();
+      return returnMappingAlgorithm;      
     } else {
       returnMappingAlgorithm = new ClosestPointProjection();
       return returnMappingAlgorithm;

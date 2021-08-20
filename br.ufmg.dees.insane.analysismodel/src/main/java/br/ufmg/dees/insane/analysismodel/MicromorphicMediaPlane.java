@@ -438,8 +438,6 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
 
-    IMatrix s = new IMatrix(16, 16);
-
     /*
      * Reduces a fourth-order generalized tensor with dimension equal to 9 to a
      * 16 x 16 matrix containing the constitutive matrixes A, E, B e C.
@@ -667,6 +665,8 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     }
 
     // set the constitutive matrixes on the 16x16 matrix
+    
+    IMatrix s = new IMatrix(16, 16);
 
     s.set(matrixA, 0, 0);
 
@@ -712,7 +712,64 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     tensor.setElement(7, 0, a.getElement(15)); // Gamma_xyx
 
     return tensor;
-
+  }
+  
+  @Override
+  public IVector getActiveInternalVariablesVector(IMatrix a) {
+    
+    /*
+     * Returns the vetor taking the 16 non-zero values from the strain matrix
+     */
+    
+    IVector vector = new IVector(16);
+    
+    vector.setElement(0, a.getElement(0, 0)); // Epsilon_xx
+    vector.setElement(1, a.getElement(1, 1)); // Epsilon_yy
+    vector.setElement(2, a.getElement(0, 1)); // Epsilon_xy
+    vector.setElement(3, a.getElement(1, 0)); // Epsilon_yx
+    vector.setElement(4, a.getElement(3, 3)); // e_xx
+    vector.setElement(5, a.getElement(4, 4)); // e_yy
+    vector.setElement(6, a.getElement(3, 4)); // e_xy
+    vector.setElement(7, a.getElement(4, 3)); // e_yx
+    vector.setElement(8, a.getElement(6, 0)); // Gamma_xxx
+    vector.setElement(9, a.getElement(7, 3)); // Gamma_yyx
+    vector.setElement(10, a.getElement(7, 1)); // Gamma_xyy
+    vector.setElement(11, a.getElement(6, 4)); // Gamma_yxy
+    vector.setElement(12, a.getElement(7, 4)); // Gamma_yyy
+    vector.setElement(13, a.getElement(6, 1)); // Gamma_xxy
+    vector.setElement(14, a.getElement(6, 3)); // Gamma_yxx
+    vector.setElement(15, a.getElement(7, 0)); // Gamma_xyx
+     
+    return vector;
+  }
+  
+  @Override
+  public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+    
+    /*
+     * Returns the vetor taking the 16 non-zero values from the stress matrix
+     */
+    
+    IVector vector = new IVector(16);
+    
+    vector.setElement(0, a.getElement(0, 0)); // t_xx
+    vector.setElement(1, a.getElement(1, 1)); // t_yy
+    vector.setElement(2, a.getElement(0, 1)); // t_xy
+    vector.setElement(3, a.getElement(1, 0)); // t_yx
+    vector.setElement(4, a.getElement(3, 3)); // s_xx
+    vector.setElement(5, a.getElement(4, 4)); // s_yy
+    vector.setElement(6, a.getElement(3, 4)); // s_xy
+    vector.setElement(7, a.getElement(4, 3)); // s_yx
+    vector.setElement(8, a.getElement(6, 0)); // m_xxx
+    vector.setElement(9, a.getElement(7, 3)); // m_yyx
+    vector.setElement(10, a.getElement(7, 1)); // m_xyy
+    vector.setElement(11, a.getElement(6, 4)); // m_yxy
+    vector.setElement(12, a.getElement(7, 4)); // m_yyy
+    vector.setElement(13, a.getElement(6, 1)); // m_xxy
+    vector.setElement(14, a.getElement(6, 3)); // m_yxx
+    vector.setElement(15, a.getElement(7, 0)); // m_xyx
+     
+    return vector;
   }
   
   //////////////////////////////////////////////////////////////////////////////////////
@@ -738,6 +795,56 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     return te;
+  }
+  
+  @Override
+  public IMatrix getCompliance(IMatrix e) {
+    IMatrix auxSub11 = new IMatrix(7, 7);
+    e.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
+
+    IMatrix auxSub12 = new IMatrix(7, 8);
+    e.copySubMatrix(0, 8, 7, 8, 0, 0, auxSub12);
+
+    IMatrix auxSub21 = new IMatrix(8, 7);
+    e.copySubMatrix(8, 0, 8, 7, 0, 0, auxSub21);
+
+    IMatrix auxSub22 = new IMatrix(8, 8);
+    e.copySubMatrix(8, 8, 8, 8, 0, 0, auxSub22);
+
+    IMatrix constitutiveModule = new IMatrix(15, 15);    
+    constitutiveModule.set(auxSub11, 0, 0);
+    constitutiveModule.set(auxSub12, 0, 7);
+    constitutiveModule.set(auxSub21, 7, 0);
+    constitutiveModule.set(auxSub22, 7, 7);
+    
+    IMatrix aux = constitutiveModule.pseudoInverse();
+    
+    auxSub11.setZero();
+    aux.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
+
+    auxSub12.setZero();
+    aux.copySubMatrix(0, 7, 7, 8, 0, 0, auxSub12);
+
+    auxSub21.setZero();
+    aux.copySubMatrix(7, 0, 8, 7, 0, 0, auxSub21);
+
+    auxSub22.setZero();
+    aux.copySubMatrix(7, 7, 8, 8, 0, 0, auxSub22);
+    
+    IMatrix compliance = new IMatrix(16,16);
+    
+    compliance.set(auxSub11, 0, 0);
+    compliance.set(auxSub12, 0, 8);
+    compliance.set(auxSub21, 8, 0);
+    compliance.set(auxSub22, 8, 8);   
+    compliance.setRow(7, compliance.getRowInVectorForm(6));
+    compliance.setColumn(7, compliance.getColumn(6));
+    
+    return compliance;
+  }
+  
+  public Tensor getComplianceTensor(IMatrix e) {
+    return this.getDualInternalVariablesOperatorTensor(e);
   }
 
 }
