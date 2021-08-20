@@ -278,6 +278,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
+import br.ufmg.dees.insane.model.gfemmodel.model.NonLocalGFemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -1914,8 +1915,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				mfs = null;
 				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					model = new FemModel();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
-						.equals("NonLocalFemModel")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
 					model = new NonLocalFemModel();
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")
 						|| (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
@@ -2015,10 +2015,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					model = new XFemModel();
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
 					model = new GFemModel();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
-						.equals("GFemModelDiscreteCrack")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
+          model = new GFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModelDiscreteCrack")) {
 					model = new GFemModelDiscreteCrack();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalGFemModelDiscreteCrack")) {
+          model = new NonLocalGFemModelDiscreteCrack();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
 					model = new BemModel();
 				} else {
 					Exception e = new Exception("Invalid Model Class");
