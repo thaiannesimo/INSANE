@@ -469,6 +469,17 @@ public abstract class AnalysisModel implements Serializable {
   public double getPrincipalDirection(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Return the angle of orthogonal direction to the principal one in plane case.
+   * 
+   * @param s The values of stress or strain.
+   * @return the angle.
+   */
+  
+  public double getOrthogonalToPrincipalDirection(IVector s) {
+	  throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Return the strain transformation matrix in plane case.

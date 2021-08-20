@@ -38,426 +38,476 @@ import java.util.ArrayList;
 
 /**
  * A class representing Plane.
+ * 
  * @author Jamile Fuina
  * @since 05/05/2005
  */
 public abstract class Plane extends AnalysisModel {
 
-  private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-  protected static final double ZERO = 0.000000001;
+	protected static final double ZERO = 0.000000001;
 
-  /**
-   * Constructs a Plane Analysis Model.
-   */
-  public Plane() {
-  }
+	/**
+	 * Constructs a Plane Analysis Model.
+	 */
+	public Plane() {
+	}
 
-  @Override
-  public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-    IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
-    for (int i = 0; i < (n.getSize()); i++) {
-      for (int j = 0; j < 2; j++) {
-        matrixN.setElement(j, (2 * i) + j, n.getElement(i));
-      }
-    }
-    return matrixN;
-  }
+	@Override
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+		IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
+		for (int i = 0; i < (n.getSize()); i++) {
+			for (int j = 0; j < 2; j++) {
+				matrixN.setElement(j, (2 * i) + j, n.getElement(i));
+			}
+		}
+		return matrixN;
+	}
 
-  @Override
-  public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-    return (gps.getThickness());
-  }
+	@Override
+	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
+		return (gps.getThickness());
+	}
 
-  @Override
-  public int getDominion() {
-    return 2;
-  }
+	@Override
+	public int getDominion() {
+		return 2;
+	}
 
-  @Override
-  public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
-    return e;
-  }
+	@Override
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		return e;
+	}
 
-  @Override
-  public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-    return s;
-  }
+	@Override
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+		return s;
+	}
 
-  @Override
-  public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-    return e;
-  }
+	@Override
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
 
-  /**
-   * Returns Deviatoric Internal Variables.
-   * @param e e
-   * @param b b
-   * @return Deviatoric Internal Variables
-   */
-  public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
+	/**
+	 * Returns Deviatoric Internal Variables.
+	 * 
+	 * @param e e
+	 * @param b b
+	 * @return Deviatoric Internal Variables
+	 */
+	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
-  @Override
-  public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-    IMatrix jacobian = new IMatrix(2, 2);
-    jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLu();
-    return detJ;
-  }
+	@Override
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+		IMatrix jacobian = new IMatrix(2, 2);
+		jacobian.mul(dl, cN);
+		double detJ = jacobian.determinantLu();
+		return detJ;
+	}
 
-  /**
-   * Returns the jacobian matrix.
-   * @param dl The matrix of local derivates
-   * @param cN The matrix of nodal coordinates.
-   * @return dl * cN The jacobian matrix.
-   */
-  public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-    IMatrix jacobian = new IMatrix(2, 2);
-    jacobian.mul(dl, cN);
-    return jacobian;
-  }
+	/**
+	 * Returns the jacobian matrix.
+	 * 
+	 * @param dl The matrix of local derivates
+	 * @param cN The matrix of nodal coordinates.
+	 * @return dl * cN The jacobian matrix.
+	 */
+	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
+		IMatrix jacobian = new IMatrix(2, 2);
+		jacobian.mul(dl, cN);
+		return jacobian;
+	}
 
-  /**
-   * Returns the inverse of jacobian matrix.
-   * @param a The jacobian matrix.
-   * @return the inverse of jacobian matrix.
-   */
-  public IMatrix invertJacobian(IMatrix a) {
-    IMatrix b = new IMatrix(2, 2);
-    b.setElement(0, 0, a.getElement(1, 1));
-    b.setElement(0, 1, -1.0 * a.getElement(1, 0));
-    b.setElement(1, 0, -1.0 * a.getElement(0, 1));
-    b.setElement(1, 1, a.getElement(0, 0));
-    b.transpose();
-    b.setScale(1.0 / a.determinantLu());
-    return b;
-  }
+	/**
+	 * Returns the inverse of jacobian matrix.
+	 * 
+	 * @param a The jacobian matrix.
+	 * @return the inverse of jacobian matrix.
+	 */
+	public IMatrix invertJacobian(IMatrix a) {
+		IMatrix b = new IMatrix(2, 2);
+		b.setElement(0, 0, a.getElement(1, 1));
+		b.setElement(0, 1, -1.0 * a.getElement(1, 0));
+		b.setElement(1, 0, -1.0 * a.getElement(0, 1));
+		b.setElement(1, 1, a.getElement(0, 0));
+		b.transpose();
+		b.setScale(1.0 / a.determinantLu());
+		return b;
+	}
 
-  @Override
-  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-    transf.setIdentity();
-    return transf;
-  }
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
+		transf.setIdentity();
+		return transf;
+	}
 
-  @Override
-  public IVector getPrincipalValues(IVector s) {
-    double ex = s.getElement(0);
-    double ey = s.getElement(1);
-    double exy = s.getElement(2) * 0.5;
+	@Override
+	public IVector getPrincipalValues(IVector s) {
+		double ex = s.getElement(0);
+		double ey = s.getElement(1);
+		double exy = s.getElement(2) * 0.5;
 
-    double em = (ex + ey) * 0.5;
+		double em = (ex + ey) * 0.5;
 
-    double p1 = Math.pow((ex - ey) * 0.5, 2);
-    double p2 = exy * exy;
-    double rr = Math.sqrt(p1 + p2);
+		double p1 = Math.pow((ex - ey) * 0.5, 2);
+		double p2 = exy * exy;
+		double rr = Math.sqrt(p1 + p2);
 
-    double e1 = em + rr;
-    double e2 = em - rr;
+		double e1 = em + rr;
+		double e2 = em - rr;
 
-    double[] r = new double[3];
-    r[0] = e1;
-    r[1] = e2;
-    r[2] = 0.0;
-    IVector res = new IVector(r);
+		double[] r = new double[3];
+		r[0] = e1;
+		r[1] = e2;
+		r[2] = 0.0;
+		IVector res = new IVector(r);
 
-    return res;
-  }
+		return res;
+	}
 
-  @Override
-  public double getPrincipalDirection(IVector s) {
-    double ex = s.getElement(0);
-    double ey = s.getElement(1);
-    double exy = s.getElement(2);
-    double angle = 0.0;
+	@Override
+	public double getPrincipalDirection(IVector s) {
+		double ex = s.getElement(0);
+		double ey = s.getElement(1);
+		double exy = s.getElement(2);
+		double angle = 0.0;
 
-    angle = 0.5 * Math.atan2(exy,(ex - ey));
-    
-    return angle;
-  }
+//    angle = 0.5 * Math.atan2(exy,(ex - ey));
 
-  @Override
-  public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+		double delta = (ex - ey) / 2;
+		double tg = exy / delta;
+		angle = 0.5 * Math.atan(tg);
 
-    IMatrix te = new IMatrix(3, 3);
-    te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-    te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
-    te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+		// 4th quadrant
+		if (angle < 0) {
+			angle = angle + 2 * Math.PI;
+		}
 
-    te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-    te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		double sigmaMed = (ex + ey) / 2;
+		double sigma1 = sigmaMed + Math.sqrt(delta * delta + exy * exy);
+		double tol = 1e-6;
+		double sigmaX = sigmaMed + delta * Math.cos(2 * angle) + exy * Math.sin(2 * angle);
+		// Principal values are on first or third quadrants
 
-    te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-    te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+		if (!(Math.abs(sigmaX - sigma1) < tol) && angle < Math.PI) {
+			angle += Math.PI / 2;
+		} else if (!(Math.abs(sigmaX - sigma1) < tol) && angle > Math.PI) {
+			angle -= Math.PI / 2;
+		}
+		return angle;
+	}
 
-    return te;
-  }
+	@Override
+	public double getOrthogonalToPrincipalDirection(IVector s) {
+		double ex = s.getElement(0);
+		double ey = s.getElement(1);
+		double exy = s.getElement(2);
+		double angle = 0.0;
+		double delta = (ex - ey) / 2;
+		double tg = exy / delta;
+		angle = 0.5 * Math.atan(tg);
 
-  @Override
-  public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
+		double sigmaMed = (ex + ey) / 2;
+		double sigma1 = sigmaMed + Math.sqrt(delta * delta + exy * exy);
+		double tol = 1e-6;
+		double sigmaX = sigmaMed + delta * Math.cos(2 * angle) + exy * Math.sin(2 * angle);
+		// Principal values are on first or third quadrants
 
-    IMatrix ts = new IMatrix(3, 3);
-    ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-    ts.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
-    ts.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+		if (Math.abs(sigmaX - sigma1) < tol) {
+			angle += Math.PI / 2;
+		}
 
-    ts.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-    ts.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-    ts.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		return angle;
+	}
 
-    ts.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-    ts.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-    ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+	@Override
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
-    ts.transpose();
-    return ts;
-  }
+		IMatrix te = new IMatrix(3, 3);
+		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
 
-  @Override
-  public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix r = new IMatrix(3, 3);
-    r.setIdentity();
-    return r;
-  }
+		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
 
-  /**
-   * Returns the rotation matrix of an edge in a frame in the space.
-   * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The rotation matrix of an edge for the type of AnalysisModel.
-   */
-  public IMatrix getEdgeRotationMatrix(IMatrix cN) {
-    // Calculating element length, cos and sin
-    IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-    IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
-    double l = point1.distance(point2);
-    double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
-    double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
+		te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
+				+ eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
-    // "Default" transformation matrix
-    IMatrix t = new IMatrix(3, 3);
-    t.setElement(0, 0, cos);
-    t.setElement(0, 1, sin);
-    t.setElement(1, 0, -sin);
-    t.setElement(1, 1, cos);
-    t.setElement(2, 2, 1.0);
-    return t;
-  }
+		return te;
+	}
 
-  @Override
-  public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix r = new IMatrix(3, 3);
-    return r;
-  }
+	@Override
+	public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
 
-  @Override
-  public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    double[] angles = { 0, 0, 0 };
-    return angles;
-  }
+		IMatrix ts = new IMatrix(3, 3);
+		ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		ts.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		ts.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
 
-  @Override
-  public StringPointValues getDofLabels() {
-    StringPointValues spv = new StringPointValues();
-    spv.addPointValue("Dx");
-    spv.addPointValue("Dy");
-    return spv;
-  }
+		ts.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		ts.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		ts.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
 
-  @Override
-  public ArrayList<StringPointValues> getDofLabels(int n) {
-    ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDofLabels();
-    for (int i = 0; i < n; i++) {
-      al.add(i, spv);
-    }
-    return al;
-  }
+		ts.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		ts.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
+				+ eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
-  @Override
-  public int getDofIndex(String s, int nDof) {
-    if (s.trim().equals("Dx")) {
-      return 0;
-    } else if (s.trim().equals("Dy")) {
-      return 1;
-    } else {
-      return -1;
-    }
-  }
+		ts.transpose();
+		return ts;
+	}
 
-  @Override
-  public boolean containsDofLabel(String s) {
-    boolean b = false;
-    if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
-      b = true;
-    }
-    return b;
-  }
+	@Override
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix r = new IMatrix(3, 3);
+		r.setIdentity();
+		return r;
+	}
 
-  @Override
-  public int getNumberOfDof(int n) {
-    return 2 * n;
-  }
+	/**
+	 * Returns the rotation matrix of an edge in a frame in the space.
+	 * 
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The rotation matrix of an edge for the type of AnalysisModel.
+	 */
+	public IMatrix getEdgeRotationMatrix(IMatrix cN) {
+		// Calculating element length, cos and sin
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+		double l = point1.distance(point2);
+		double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
+		double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
 
-  @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    int nNos = d.getNumCol();
-    IMatrix dG = new IMatrix(2, d.getNumCol());
-    IMatrix b = new IMatrix(4, 2 * nNos);
-    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
-    dG.mul(j1, d);
-    for (int i = 0; i < nNos; i++) {
-      b.setElement(0, 2 * i, dG.getElement(0, i));
-      b.setElement(1, 2 * i, dG.getElement(1, i));
-      b.setElement(2, 2 * i + 1, dG.getElement(0, i));
-      b.setElement(3, 2 * i + 1, dG.getElement(1, i));
-    }
-    return b;
-  }
+		// "Default" transformation matrix
+		IMatrix t = new IMatrix(3, 3);
+		t.setElement(0, 0, cos);
+		t.setElement(0, 1, sin);
+		t.setElement(1, 0, -sin);
+		t.setElement(1, 1, cos);
+		t.setElement(2, 2, 1.0);
+		return t;
+	}
 
-  @Override
-  public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-    return e;
-  }
+	@Override
+	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix r = new IMatrix(3, 3);
+		return r;
+	}
 
-  @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
-    ucn.add(c, u);
-    IVector displ = new IVector(u.getNumRow() * u.getNumCol());
-    int k = 0;
-    for (int i = 0; i < u.getNumRow(); i++) {
-      for (int j = 0; j < u.getNumCol(); j++) {
-        displ.setElement(k, u.getElement(i, j));
-        k++;
-      }
-    }
-    IMatrix t = this.getTransformationMatrix(d, ucn);
-    IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, ucn);
-    this.modifyInternalVariablesOperator(matrixB, null);
-    IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, ucn, u);
-    this.modifyInternalVariablesOperator(matrixB1, null);
+	@Override
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		double[] angles = { 0, 0, 0 };
+		return angles;
+	}
 
-    IVector displ2 = t.mul(displ);
-    IVector linearIntVar = new IVector(matrixB.getNumRow());
-    linearIntVar = matrixB.mul(displ2);
-    IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
-    nonLinearIntVar = matrixB1.mul(displ2);
-    nonLinearIntVar.scale(-0.5);
-    linearIntVar.add(nonLinearIntVar);
+	@Override
+	public StringPointValues getDofLabels() {
+		StringPointValues spv = new StringPointValues();
+		spv.addPointValue("Dx");
+		spv.addPointValue("Dy");
+		return spv;
+	}
 
-    return linearIntVar;
+	@Override
+	public ArrayList<StringPointValues> getDofLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDofLabels();
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
+		}
+		return al;
+	}
 
-  }
+	@Override
+	public int getDofIndex(String s, int nDof) {
+		if (s.trim().equals("Dx")) {
+			return 0;
+		} else if (s.trim().equals("Dy")) {
+			return 1;
+		} else {
+			return -1;
+		}
+	}
 
-  @Override
-  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    IVector displ = new IVector(u.getNumRow() * u.getNumCol());
-    int k = 0;
-    for (int i = 0; i < u.getNumRow(); i++) {
-      for (int j = 0; j < u.getNumCol(); j++) {
-        displ.setElement(k, u.getElement(i, j));
-        k++;
-      }
-    }
-    IMatrix t = this.getTransformationMatrix(d, c);
-    IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, c);
-    this.modifyInternalVariablesOperator(matrixB, null);
-    IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, c, u);
-    this.modifyInternalVariablesOperator(matrixB1, null);
+	@Override
+	public boolean containsDofLabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
+			b = true;
+		}
+		return b;
+	}
 
-    IVector displ2 = t.mul(displ);
-    IVector linearIntVar = new IVector(matrixB.getNumRow());
-    linearIntVar = matrixB.mul(displ2);
-    IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
-    nonLinearIntVar = matrixB1.mul(displ2);
-    nonLinearIntVar.scale(0.5);
-    linearIntVar.add(nonLinearIntVar);
+	@Override
+	public int getNumberOfDof(int n) {
+		return 2 * n;
+	}
 
-    return linearIntVar;
+	@Override
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		int nNos = d.getNumCol();
+		IMatrix dG = new IMatrix(2, d.getNumCol());
+		IMatrix b = new IMatrix(4, 2 * nNos);
+		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(j1, d);
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, 2 * i, dG.getElement(0, i));
+			b.setElement(1, 2 * i, dG.getElement(1, i));
+			b.setElement(2, 2 * i + 1, dG.getElement(0, i));
+			b.setElement(3, 2 * i + 1, dG.getElement(1, i));
+		}
+		return b;
+	}
 
-  }
+	@Override
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
 
-  @Override
-  public IVector getPrincipalDualInternalVariables(IVector s) {
-    IVector principalStress = new IVector(3);
-    double a = -this.getI1(s);
-    double b = this.getI2(s);
-    double c = -this.getI3(s);
-    if (a == 0.0 & b == 0.0 & c == 0.0) {
-      return principalStress;
-    }
-    LinearEquationSystems sel = new LinearEquationSystems();
-    principalStress = sel.cardanMethod(a, b, c);
-    return principalStress;
-  }
+	@Override
+	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
+		ucn.add(c, u);
+		IVector displ = new IVector(u.getNumRow() * u.getNumCol());
+		int k = 0;
+		for (int i = 0; i < u.getNumRow(); i++) {
+			for (int j = 0; j < u.getNumCol(); j++) {
+				displ.setElement(k, u.getElement(i, j));
+				k++;
+			}
+		}
+		IMatrix t = this.getTransformationMatrix(d, ucn);
+		IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, ucn);
+		this.modifyInternalVariablesOperator(matrixB, null);
+		IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, ucn, u);
+		this.modifyInternalVariablesOperator(matrixB1, null);
 
-  @Override
-  public boolean checksStrainLocalization(IMatrix ct) {
-    double tolerance = 1.0e-6;
+		IVector displ2 = t.mul(displ);
+		IVector linearIntVar = new IVector(matrixB.getNumRow());
+		linearIntVar = matrixB.mul(displ2);
+		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
+		nonLinearIntVar = matrixB1.mul(displ2);
+		nonLinearIntVar.scale(-0.5);
+		linearIntVar.add(nonLinearIntVar);
 
-    double c1111 = ct.getElement(0, 0);
-    double c1212;
-    if (!(this instanceof Axisymmetric)) {
-      c1212 = ct.getElement(2, 2);
-    } else {
-      c1212 = ct.getElement(3, 3);
-    }
-    double c1122 = ct.getElement(0, 1);
-    double c1221 = c1212;
-    double c2112 = c1212;
-    double c2211 = ct.getElement(1, 0);
-    double c2121 = c1212;
-    double c2222 = ct.getElement(1, 1);
+		return linearIntVar;
 
-    double a1 = c1111;
-    double b1 = c1212;
-    double c1 = c2121;
-    double d1 = c2222;
-    double e1 = c1122 + c1221;
-    double f1 = c2112 + c2211;
+	}
 
-    // a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 +
-    // b * x + c = 0.0
+	@Override
+	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IVector displ = new IVector(u.getNumRow() * u.getNumCol());
+		int k = 0;
+		for (int i = 0; i < u.getNumRow(); i++) {
+			for (int j = 0; j < u.getNumCol(); j++) {
+				displ.setElement(k, u.getElement(i, j));
+				k++;
+			}
+		}
+		IMatrix t = this.getTransformationMatrix(d, c);
+		IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, c);
+		this.modifyInternalVariablesOperator(matrixB, null);
+		IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, c, u);
+		this.modifyInternalVariablesOperator(matrixB1, null);
 
-    double a = (a1 - b1) * (c1 - d1) + e1 * f1;
-    double b = a1 * d1 + b1 * c1 - 2 * b1 * d1 - e1 * f1;
-    double c = b1 * d1;
+		IVector displ2 = t.mul(displ);
+		IVector linearIntVar = new IVector(matrixB.getNumRow());
+		linearIntVar = matrixB.mul(displ2);
+		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
+		nonLinearIntVar = matrixB1.mul(displ2);
+		nonLinearIntVar.scale(0.5);
+		linearIntVar.add(nonLinearIntVar);
 
-    double delta = Math.pow(b, 2) - 4 * a * c;
-    double x1 = (-b - Math.sqrt(delta)) / (2 * a);
-    double x2 = (-b + Math.sqrt(delta)) / (2 * a);
-    double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
-    double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
+		return linearIntVar;
 
-    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
-      return true;
-    }
-    return false;
-  }
-  
-  @Override
-  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
-    double a = s.getValue(1, 1, 1, 1);
-    double b = s.getValue(1, 1, 2, 2);
-    double c = s.getValue(1, 2, 1, 2);
-    s.setValue(3, 3, 3, 3, a);
-    s.setValue(1, 1, 3, 3, b);
-    s.setValue(2, 2, 3, 3, b);
-    s.setValue(3, 3, 1, 1, b);
-    s.setValue(3, 3, 2, 2, b);
-    s.setValue(1, 3, 1, 3, c);
-    s.setValue(1, 3, 3, 1, c);
-    s.setValue(2, 3, 2, 3, c);
-    s.setValue(2, 3, 3, 2, c);
-    s.setValue(3, 1, 1, 3, c);
-    s.setValue(3, 1, 3, 1, c);
-    s.setValue(3, 2, 2, 3, c);
-    s.setValue(3, 2, 3, 2, c);
-    return s;
-  }
+	}
+
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		IVector principalStress = new IVector(3);
+		double a = -this.getI1(s);
+		double b = this.getI2(s);
+		double c = -this.getI3(s);
+		if (a == 0.0 & b == 0.0 & c == 0.0) {
+			return principalStress;
+		}
+		LinearEquationSystems sel = new LinearEquationSystems();
+		principalStress = sel.cardanMethod(a, b, c);
+		return principalStress;
+	}
+
+	@Override
+	public boolean checksStrainLocalization(IMatrix ct) {
+		double tolerance = 1.0e-6;
+
+		double c1111 = ct.getElement(0, 0);
+		double c1212;
+		if (!(this instanceof Axisymmetric)) {
+			c1212 = ct.getElement(2, 2);
+		} else {
+			c1212 = ct.getElement(3, 3);
+		}
+		double c1122 = ct.getElement(0, 1);
+		double c1221 = c1212;
+		double c2112 = c1212;
+		double c2211 = ct.getElement(1, 0);
+		double c2121 = c1212;
+		double c2222 = ct.getElement(1, 1);
+
+		double a1 = c1111;
+		double b1 = c1212;
+		double c1 = c2121;
+		double d1 = c2222;
+		double e1 = c1122 + c1221;
+		double f1 = c2112 + c2211;
+
+		// a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 +
+		// b * x + c = 0.0
+
+		double a = (a1 - b1) * (c1 - d1) + e1 * f1;
+		double b = a1 * d1 + b1 * c1 - 2 * b1 * d1 - e1 * f1;
+		double c = b1 * d1;
+
+		double delta = Math.pow(b, 2) - 4 * a * c;
+		double x1 = (-b - Math.sqrt(delta)) / (2 * a);
+		double x2 = (-b + Math.sqrt(delta)) / (2 * a);
+		double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
+		double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
+
+		if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+		double a = s.getValue(1, 1, 1, 1);
+		double b = s.getValue(1, 1, 2, 2);
+		double c = s.getValue(1, 2, 1, 2);
+		s.setValue(3, 3, 3, 3, a);
+		s.setValue(1, 1, 3, 3, b);
+		s.setValue(2, 2, 3, 3, b);
+		s.setValue(3, 3, 1, 1, b);
+		s.setValue(3, 3, 2, 2, b);
+		s.setValue(1, 3, 1, 3, c);
+		s.setValue(1, 3, 3, 1, c);
+		s.setValue(2, 3, 2, 3, c);
+		s.setValue(2, 3, 3, 2, c);
+		s.setValue(3, 1, 1, 3, c);
+		s.setValue(3, 1, 3, 1, c);
+		s.setValue(3, 2, 2, 3, c);
+		s.setValue(3, 2, 3, 2, c);
+		return s;
+	}
 
 }

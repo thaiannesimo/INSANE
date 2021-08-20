@@ -80,6 +80,8 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	 * one crack will be nucleated.
 	 */
 	private boolean onlyOneCrack = false;
+	
+	private double crackIncrement = 0.0;
 
 	public GFemModelDiscreteCrack() {
 
@@ -290,6 +292,24 @@ public class GFemModelDiscreteCrack extends GFemModel {
 			}
 		}
 	}
+	
+	/**
+	 * @return crackIncrement provided by user
+	 */
+
+	public double getCrackIncrement() {
+		return crackIncrement;
+	}
+	
+	/**
+	 * @param crackIncrement provided by user
+	 */
+
+	public void setCrackIncrement(double crackIncrement) {
+		this.crackIncrement = crackIncrement;
+	}
+	
+	
 
 
 }

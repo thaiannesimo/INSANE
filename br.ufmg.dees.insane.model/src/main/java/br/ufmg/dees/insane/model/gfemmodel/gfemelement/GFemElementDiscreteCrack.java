@@ -161,37 +161,87 @@ public class GFemElementDiscreteCrack extends GFemElement {
 	 * 
 	 * @return True if the strain localization phenomenon occurs in any Gauss point.
 	 */
-	public boolean checksStrainLocalizationForPropagation(int pos) {
-		if (this.crackTipIntegPoints.get(pos).getMaterial() instanceof ConcreteCohesiveCrack) {
-			double ft = this.crackTipIntegPoints.get(pos).getMaterial()
-					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-			IVector stress = null;
-			try {
-				stress = this.crackTipIntegPoints.get(pos).mountDualInternalVariableVector(
-						this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-			IMatrix eigenvalues = ievd.getD();
-			for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-				if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-					return true;
+//	public boolean checksStrainLocalizationForPropagation(int pos) {
+//		if (this.crackTipIntegPoints.get(pos).getMaterial() instanceof ConcreteCohesiveCrack) {
+//			double ft = this.crackTipIntegPoints.get(pos).getMaterial()
+//					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+//			IVector stress = null;
+//			try {
+//				stress = this.crackTipIntegPoints.get(pos).mountDualInternalVariableVector(
+//						this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
+//			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+//			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+//			IMatrix eigenvalues = ievd.getD();
+//			for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+//				if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+//					return true;
+//				}
+//			}
+//			return false;
+//		} else {
+//			try {
+//				if (getAnalysisModel().checksStrainLocalization(this.crackTipIntegPoints.get(pos).mountCt())) {
+//					return true;
+//				}
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//				return false;
+//			}
+//		}
+//		return false;
+//	}
+	
+	/**
+	 * Checks, by singularity of acoustical tensor, if the strain localization
+	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
+	 * (ConcreteCohesiveCrack), checks by tensile strength.
+	 * 
+	 * @param degenerations ArrayList of degenerations where the localization
+	 *                      phenomenon should be investigated
+	 * 
+	 * @return True if the strain localization phenomenon occurs in any Gauss point.
+	 */
+	public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
+		if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
+			double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			ListIterator<Degeneration> mps = degenerations.listIterator();
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				IVector stress = null;
+				try {
+					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+				stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
+				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+				IMatrix eigenvalues = ievd.getD();
+				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+						return true;
+					}
 				}
 			}
 			return false;
 		} else {
-			try {
-				if (getAnalysisModel().checksStrainLocalization(this.crackTipIntegPoints.get(pos).mountCt())) {
-					return true;
+			ListIterator<Degeneration> mps = degenerations.listIterator();
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				try {
+					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+						return true;
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+					return false;
 				}
-			} catch (Exception e) {
-				e.printStackTrace();
-				return false;
 			}
+			return false;
 		}
-		return false;
 	}
 	
 	/**

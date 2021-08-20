@@ -8644,7 +8644,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					heavisideApproach = xmlElement.getText().trim();
 					((GFemModelDiscreteCrack) model).setCohesiveCrackHeavisideApproach(heavisideApproach);
 				} // end of Read "<HeavisideType ... >
+				xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "CrackIncrement"));
+				if (!(xmlElement == null)) {
+					double increment = Double.parseDouble(xmlElement.getText().trim());
+					((GFemModelDiscreteCrack) model).setCrackIncrement(increment);
+				} // end of Read "<HeavisideType ... >
 			} // end of if (!(xmlElement==null))
+			
 		} catch (Exception e) {
 			System.out.println("Error fill Is With Crack Propagation!");
 			System.out.println(e.getLocalizedMessage());
