@@ -2297,18 +2297,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return True if the strain localization phenomenon occurs in any Gauss point.
 	 */
 	public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
-		ListIterator<Degeneration> mps = degenerations.listIterator();
 		if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
 			double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			ListIterator<Degeneration> mps = degenerations.listIterator();
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				IVector stress = null;
 				try {
-					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+//					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
 				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+				stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
 				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
 				IMatrix eigenvalues = ievd.getD();
 				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
@@ -2319,6 +2321,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 			}
 			return false;
 		} else {
+			ListIterator<Degeneration> mps = degenerations.listIterator();
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				try {

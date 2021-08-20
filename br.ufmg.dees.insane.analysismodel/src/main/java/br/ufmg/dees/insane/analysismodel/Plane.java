@@ -171,39 +171,59 @@ public abstract class Plane extends AnalysisModel {
 
   @Override
   public double getPrincipalDirection(IVector s) {
-    double ex = s.getElement(0);
-    double ey = s.getElement(1);
-    double exy = s.getElement(2);
-    double angle = 0.0;
-
-    if (Math.abs(ex) < Plane.ZERO) {
-      ex = 0.0;
-    }
-    if (Math.abs(ey) < Plane.ZERO) {
-      ey = 0.0;
-    }
-    if (Math.abs(exy) < Plane.ZERO) {
-      exy = 0.0;
-    }
-
-    if (exy > 0.0 && ex > ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy < 0.0 && ex > ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy > 0.0 && ex < ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy == 0.0 && ex > ey) {
-      angle = 0.0;
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy < 0.0 && ex < ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    }
-
-    return angle;
-  }
+	  	double ex = s.getElement(0);
+	    double ey = s.getElement(1);
+	    double exy = s.getElement(2);
+	    double angle = 0.0;
+	    double delta = (ex - ey)/2;
+	    double tg = exy/delta;
+	    angle = 0.5 * Math.atan(tg);
+	    
+	    //4th quadrant
+	    if (angle < 0) {
+	    	angle = angle + 2 * Math.PI;
+	    }
+	    
+	    double sigmaMed = (ex + ey)/2;
+	    double sigma1 = sigmaMed + Math.sqrt(delta * delta + exy * exy);
+	    double tol = 1e-6;
+	    double sigmaX = sigmaMed + delta * Math.cos(2 * angle) + exy * Math.sin(2 * angle);
+	    // Principal values are on first or third quadrants
+	    
+	    if (!(Math.abs(sigmaX - sigma1) < tol) && angle < Math.PI) {
+	    	angle += Math.PI/2;
+	    } else if (!(Math.abs(sigmaX - sigma1) < tol) && angle > Math.PI) {
+	    	angle -= Math.PI/2;
+	    }
+	    
+	    return angle;
+}
+  @Override
+  public double getOrthogonalToPrincipalDirection(IVector s) {
+	  	double ex = s.getElement(0);
+	    double ey = s.getElement(1);
+	    double exy = s.getElement(2);
+	    double angle = 0.0;
+	    double delta = (ex - ey)/2;
+	    double tg = exy/delta;
+	    angle = 0.5 * Math.atan(tg);
+	    
+	    double sigmaMed = (ex + ey)/2;
+	    double sigma1 = sigmaMed + Math.sqrt(delta * delta + exy * exy);
+	    double tol = 1e-6;
+	    double sigmaX = sigmaMed + delta * Math.cos(2 * angle) + exy * Math.sin(2 * angle);
+	    // Principal values are on first or third quadrants
+	    
+	    if (Math.abs(sigmaX - sigma1) < tol) {
+//	    	if (!isForthQuadrant) {
+	    		angle += Math.PI/2;
+//	    	} else {
+//	    		angle -= Math.PI/2;
+//	    	}
+	    } 
+	    
+	    return angle;
+}
 
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
