@@ -1534,7 +1534,8 @@
         <xs:element minOccurs="0" ref="OnlyOneCrack" />
 		<xs:element minOccurs="0" ref="crackPropagationType"/>
 		<xs:element minOccurs="0" ref="EnrichmentMethod" />
-		<xs:element minOccurs="0" ref="HeavisideType" />												
+		<xs:element minOccurs="0" ref="HeavisideType" />
+		<xs:element minOccurs="0" ref="CrackIncrement" />	
       </xs:sequence>
       <xs:attribute name="boolean" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -1543,7 +1544,8 @@
   <xs:element name="OnlyOneCrack" type="xs:string" />
   <xs:element name="crackPropagationType" type="xs:string"/>
   <xs:element name="EnrichmentMethod" type="xs:string" />  
-  <xs:element name="HeavisideType" type="xs:string" /> 													   
+  <xs:element name="HeavisideType" type="xs:string" />
+  <xs:element name="CrackIncrement" type="xs:string" />  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->
