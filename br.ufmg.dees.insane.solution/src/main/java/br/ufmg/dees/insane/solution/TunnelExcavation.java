@@ -61,7 +61,7 @@ import java.util.Observer;
  * @author
  */
 @SuppressWarnings("deprecation")
-public class TunnelExcavation extends Solution implements Observer, Serializable{
+public class TunnelExcavation extends Solution implements Observer, Serializable {
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
@@ -139,7 +139,6 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
     int numberOfExcavationsRegions = quantifyStringsContaining(degenerationLabels, "ExcavationRegion.");
     double[] lambdas = { 1.0, 0.75, 0.5, 0.25, 0.0 };
     LoadCombination ldc = loadCombination;
-
     if (numberOfExcavationsRegions < 1) {
       System.out.println("No excavation regions were identified ");
     } else {
@@ -169,6 +168,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
           ss.setAssembler(as);
           ss.setLoadCombination(ldc);
           ss.execute();
+
         }
       }
     }
@@ -472,7 +472,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
   @Override
   public void update(Observable o, Object arg) {
     // TODO Auto-generated method stub
-    
+
   }
 
   /**
