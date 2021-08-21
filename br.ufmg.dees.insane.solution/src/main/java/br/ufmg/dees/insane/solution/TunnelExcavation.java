@@ -30,23 +30,38 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Observable;
+import java.util.Observer;
 
 /**
  * @author
  */
-public class TunnelExcavation extends Solution {
+@SuppressWarnings("deprecation")
+public class TunnelExcavation extends Solution implements Observer, Serializable{
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
@@ -91,7 +106,8 @@ public class TunnelExcavation extends Solution {
      */
     for (Element element : this.assembler.getModel().getElementsList()) {
       br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid = new br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid(element.getLabel());
-      solid.setValue(element.getLabel(), element.getDegenerations().get(0).getOriginalLabel());
+      solid.setValue("Degeneration", element.getDegenerations().get(0).getOriginalLabel());
+      solid.setValue("Element", element);
       LinkedList<Vertex> elementVerticesList = new LinkedList<>();
 
       // preenche a lista com as degenerações presentes no modelo
@@ -116,31 +132,47 @@ public class TunnelExcavation extends Solution {
 
     // cria uma HEDS para cada umas das degenerações presentes
     HashMap<String, HalfEdgeDataStructure> mapHEDS = mapHEDSCreator(degenerationLabels, masterHEDS);
-    String b = "b";
-    // HalfEdgeDataStructure heds = masterHEDS;
-    // for (String dlal: degenerationLabels) {
-    // mapHEDS.get(dlal)= masterHEDS.clone();
-    // }
+    HalfEdgeDataStructure masterHEDS2 = masterHEDS.clone();
 
-    // for (br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid :
-    // masterHEDS.getSolidsList()) {
-    // for (Face face : solid.getFacesList()) {
-    // Element element = null;
-    // if (solid.getValue(face.getId()).getClass().equals(element)) {
-    // element = (Element) solid.getValue(face.getId());
-    // String dle = element.getDegenerations().get(0).getOriginalLabel();
-    // for (String dlal : degenerationLabels) {
-    // if (dlal.equals(dle)) {
-    //
-    //
-    // }
-    // }
-    //
-    // }
-    //
-    // }
-    // }
+    // cria outra instância de assembler a ser modificada
+    Assembler as = s.getAssembler();
+    int numberOfExcavationsRegions = quantifyStringsContaining(degenerationLabels, "ExcavationRegion.");
+    double[] lambdas = { 1.0, 0.75, 0.5, 0.25, 0.0 };
+    LoadCombination ldc = loadCombination;
 
+    if (numberOfExcavationsRegions < 1) {
+      System.out.println("No excavation regions were identified ");
+    } else {
+      for (int i = 1; i <= numberOfExcavationsRegions; i++) {
+        String excavationRegionId = "ExcavationRegion." + i;
+        HashMap<String, IVector> nodalBoundaryForces = nodalBoundaryForces(mapHEDS.get(excavationRegionId), as);
+        as.getModel().getElementsList().removeIf(e -> e.getDegenerations().get(0).getOriginalLabel().equals(excavationRegionId));
+        FemLoading load = nodalForcesAsFemLoading(nodalBoundaryForces, as, 1.0);
+        load.setLabel("loading" + i);
+        as.getModel().getLoadingList().add(load);
+        for (LoadCase loadCase : ldc.getLoadCasesList()) {
+          Loading l = nodalForcesAsLoading(nodalBoundaryForces, as, 1.0);
+          l.setId(load.getLabel());
+          loadCase.setLoading(l);
+        }
+        for (double lambda : lambdas) {
+          FemLoading aload = nodalForcesAsFemLoading(nodalBoundaryForces, as, (-1) * lambda);
+          aload.setLabel("aloading" + i);
+          as.getModel().getLoadingList().add(aload);
+          for (LoadCase loadCase : ldc.getLoadCasesList()) {
+            Loading al = nodalForcesAsLoading(nodalBoundaryForces, as, (-1) * lambda);
+            al.setId(load.getLabel());
+            loadCase.setLoading(al);
+          }
+          SteadyState ss = new SteadyState();
+          ss.setSolverType(this.getSolverType());
+          ss.setAssembler(as);
+          ss.setLoadCombination(ldc);
+          ss.execute();
+
+        }
+      }
+    }
   }
 
   /**
@@ -151,39 +183,174 @@ public class TunnelExcavation extends Solution {
    */
   private static HashMap<String, HalfEdgeDataStructure> mapHEDSCreator(ArrayList<String> degenerationLabels, HalfEdgeDataStructure baseHEDS) {
     HashMap<String, HalfEdgeDataStructure> mapHEDS = new HashMap<>();
-    HashMap<String, LinkedList<Face>> mapDLFacesToRemove = identifyFacesToRemove(baseHEDS, degenerationLabels);
+    HashMap<String, LinkedList<String>> mapDLFacesToRemove = identifyFacesToRemove(baseHEDS, degenerationLabels);
     for (String dl : degenerationLabels) {
       mapHEDS.put(dl, baseHEDS.clone());
       mapHEDS.get(dl).setId(dl);
-      for (Face face: mapDLFacesToRemove.get(dl)) {
-        mapHEDS.get(dl).removeFace(face.getId());
+      for (String faceId : mapDLFacesToRemove.get(dl)) {
+        mapHEDS.get(dl).removeFace(faceId);
+      }
+    }
+    // identify outer vertices and outer faces at each one of HEDS
+    for (String dl : degenerationLabels) {
+      for (Face face : mapHEDS.get(dl).getFacesList()) {
+        boolean isOuterFace = false;
+        LinkedList<Vertex> outerVertices = new LinkedList<>();
+        for (Loop loop : face.getLoopList()) {
+          for (HalfEdge halfEdge : loop.getHalfEdgeList()) {
+            if (halfEdge.isOuter()) {
+              isOuterFace = true;
+              if (!outerVertices.contains(halfEdge.getEdge().getVStart())) {
+                outerVertices.add(halfEdge.getEdge().getVStart());
+              }
+              if (!outerVertices.contains(halfEdge.getEdge().getVEnd())) {
+                outerVertices.add(halfEdge.getEdge().getVEnd());
+              }
+            }
+          }
+        }
+        face.setValue("isOuterFace", isOuterFace);
+        face.setValue("outerVertices", outerVertices);
       }
     }
     return mapHEDS;
   }
-/**
- * Identifica as faces para serem removidas de uma HEDS com base na degeneração
- * @param h
- * @param dl
- * @return
- */
-  private static HashMap<String, LinkedList<Face>> identifyFacesToRemove(HalfEdgeDataStructure h, ArrayList<String> dl) {
-    HashMap<String, LinkedList<Face>> facesToRemove = new HashMap<>();
-    for (String deg: dl) {
-      facesToRemove.put(deg, new LinkedList<Face>());
+
+  /**
+   * Identifica as faces para serem removidas de uma HEDS com base na
+   * degeneração
+   * 
+   * @param h
+   * @param dl
+   * @return
+   */
+  private static HashMap<String, LinkedList<String>> identifyFacesToRemove(HalfEdgeDataStructure h, ArrayList<String> dl) {
+    HashMap<String, LinkedList<String>> facesToRemove = new HashMap<>();
+    for (String deg : dl) {
+      facesToRemove.put(deg, new LinkedList<String>());
     }
     for (br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid solid : h.getSolidsList()) {
-      String solidDL = solid.getValue(solid.getId()).toString();
+      String solidDL = (String) solid.getValue("Degeneration");
       for (String dlid : dl) {
         if (!solidDL.equals(dlid)) {
           for (Face solidFace : solid.getFacesList()) {
-            facesToRemove.get(dlid).add(solidFace);
+            facesToRemove.get(dlid).add(solidFace.getId());
           }
         }
 
       }
     }
     return facesToRemove;
+  }
+
+  /**
+   * Cria um HashMap realizando o somatório das forças nodas das bordas de
+   * região alocados em vetores Fx,Fy cujas chaves são a identificação do
+   * vértice
+   * 
+   * @param regionHEDS
+   * @param assembler
+   * @return
+   * @throws Exception
+   */
+  private static HashMap<String, IVector> nodalBoundaryForces(HalfEdgeDataStructure regionHEDS, Assembler assembler) throws Exception {
+    HashMap<String, IVector> nodalForcesSomatory = new HashMap<>();
+    for (Face face : regionHEDS.getFacesList()) {
+      if ((boolean) face.getValue("isOuterFace") == true) {
+        Element element = assembler.getModel().getElement(face.getId());
+        HashMap<String, IVector> nodalForces = mapCreatorNodalElementForces(element);
+        for (Vertex vertex : extractedOuterVertices(face)) {
+          if (nodalForcesSomatory.containsKey(vertex.getId())) {
+            nodalForcesSomatory.get(vertex.getId()).add(nodalForces.get(vertex.getId()));
+          } else {
+            nodalForcesSomatory.put(vertex.getId(), nodalForces.get(vertex.getId()));
+          }
+        }
+      }
+    }
+
+    return nodalForcesSomatory;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static LinkedList<Vertex> extractedOuterVertices(Face face) {
+    LinkedList<Vertex> value = (LinkedList<Vertex>) face.getValue("outerVertices");
+    return value;
+  }
+
+  /**
+   * Cria um hashmap contendo o vetor de forças de um nó do elemento cuja chava
+   * é a identificação do nó
+   * 
+   * @param element
+   * @return
+   * @throws Exception
+   */
+  private static HashMap<String, IVector> mapCreatorNodalElementForces(Element element) throws Exception {
+    HashMap<String, IVector> nodalForcesMap = new HashMap<String, IVector>();
+    IVector f = element.getF();
+    ArrayList<ElementNode> nodes = element.getIncidence();
+    for (ElementNode node : nodes) {
+      int i = nodes.indexOf(node) * 2;
+      IVector nf = f.getVector(i, 2);
+      nodalForcesMap.put(node.getLabel(), new IVector(nf));
+    }
+    return nodalForcesMap;
+  }
+
+  /**
+   * Contabiliza quantas Strings da lista de caracteres têm determinada
+   * sequência de caracteres
+   * 
+   * @param al
+   * @param st
+   * @return
+   */
+  private static int quantifyStringsContaining(ArrayList<String> al, String st) {
+    int number = 0;
+    for (String s : al) {
+      if (s.contains(st)) {
+        number++;
+      }
+    }
+    return number;
+  }
+
+  /**
+   * Transforma um HashMap de String, IVector em carregamento
+   * 
+   * @param
+   */
+  private static FemLoading nodalForcesAsFemLoading(HashMap<String, IVector> nodalBoundaryForces, Assembler as, double scalar) {
+    FemLoading load = new FemLoading();
+    for (String boundaryVertexLabel : nodalBoundaryForces.keySet()) {
+      DoublePointValues dpv = new DoublePointValues();
+      double[] bnf = nodalBoundaryForces.get(boundaryVertexLabel).toDoubleArray();
+      ArrayList<Double> nf = new ArrayList<>();
+      for (int i = 0; i < bnf.length; i++) {
+        nf.add(bnf[i] * scalar);
+      }
+      dpv.setPointValueAsDouble(nf);
+      load.setNodalValues(as.getModel().getNode(boundaryVertexLabel), dpv);
+    }
+    return load;
+  }
+
+  private static Loading nodalForcesAsLoading(HashMap<String, IVector> nodalBoundaryForces, Assembler as, double scalar) {
+    Loading load = new Loading();
+    HashMap<String, DoublePointValues> nfd = new HashMap<>();
+    for (String boundaryVertexLabel : nodalBoundaryForces.keySet()) {
+      DoublePointValues dpv = new DoublePointValues();
+      double[] bnf = nodalBoundaryForces.get(boundaryVertexLabel).toDoubleArray();
+      ArrayList<Double> nf = new ArrayList<>();
+      for (int i = 0; i < bnf.length; i++) {
+        nf.add(bnf[i] * scalar);
+      }
+      dpv.setPointValueAsDouble(nf);
+      nfd.put(as.getModel().getNode(boundaryVertexLabel).getLabel(), dpv);
+    }
+    load.setNodalLoads(nfd);
+    return load;
   }
 
   /**
@@ -301,6 +468,12 @@ public class TunnelExcavation extends Solution {
       return true;
     }
     return false;
+  }
+
+  @Override
+  public void update(Observable o, Object arg) {
+    // TODO Auto-generated method stub
+    
   }
 
   /**
