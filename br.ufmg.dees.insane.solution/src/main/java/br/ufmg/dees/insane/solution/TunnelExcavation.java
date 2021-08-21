@@ -169,7 +169,6 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
           ss.setAssembler(as);
           ss.setLoadCombination(ldc);
           ss.execute();
-
         }
       }
     }
