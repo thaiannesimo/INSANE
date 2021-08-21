@@ -115,6 +115,8 @@ public class VtkWriter {
 	}
 
 	public void SetNodesList(ArrayList<Node> nodesList) {
+	  this.nodesList = new vtkPoints();
+    this.nodesIndices = new HashMap<String, Integer>();
 		int nodeCounter = 0;
 		for (Node node : nodesList) {
 			this.nodesIndices.put(node.getLabel(), nodeCounter);
@@ -124,6 +126,8 @@ public class VtkWriter {
 	}
 
 	public void SetVerticesList(ArrayList<IntegrationCellVertex> verticesList) {
+	  this.verticesList = new vtkPoints();
+    this.verticesIndices = new HashMap<String, Integer>();
 		int vertexCounter = 0;
 		for (IntegrationCellVertex vertex : verticesList) {
 			this.verticesIndices.put(vertex.getLabel(), vertexCounter);
@@ -134,7 +138,9 @@ public class VtkWriter {
 	}
 	
 	public void setIntegrationDomainsList(ArrayList<IntegrationDomain> integrationDomains) {
-		int integrationDomainCounter = 0;
+	  this.integrationDomainsList = new vtkCellArray();
+    this.integrationDomainsIndices = new HashMap<String, Integer>();
+	  int integrationDomainCounter = 0;
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof NodeBasedSmoothingDomain) {
 				/*
@@ -186,7 +192,9 @@ public class VtkWriter {
 	}
 
 	public void setBackgroundCellsList(IHashMap<String, HalfEdgeDataStructure> topologicalDomains) {
-		int backgroundCellCounter = 0;
+	  this.backgroundCellsList = new vtkCellArray();
+    this.backgroundCellsIndices = new HashMap<String, Integer>();
+	  int backgroundCellCounter = 0;
 		for (HalfEdgeDataStructure heds : topologicalDomains.values()) {
 			for (Face backgroundCell : heds.getFacesList()) {
 				vtkPolygon polygon = new vtkPolygon();
@@ -205,6 +213,8 @@ public class VtkWriter {
 	}
 
 	public void setFiniteElementsList(ArrayList<Element> elementsList) {
+	  this.elementsList = new vtkCellArray();
+    this.elementsIndices = new HashMap<String, Integer>();
 		int finiteElementsCounter = 0;
 		for (Element element : elementsList) {
 			vtkPolygon polygon = new vtkPolygon();
