@@ -32,6 +32,8 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -47,6 +49,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -59,7 +62,7 @@ import javax.swing.event.ChangeListener;
  * @author Rafael Bayao
  * @since 2020
  */
-public class GmshAttributesAssistantDialog extends JDialog implements ActionListener, ChangeListener {
+public class GmshAttributesAssistantDialog extends JFrame implements ActionListener, ChangeListener {
 
   /**
    * 
@@ -120,9 +123,11 @@ public class GmshAttributesAssistantDialog extends JDialog implements ActionList
     init();
     this.enableSelectionButtons(false);
     this.setDimensionComponent(this, new Dimension(width, 430));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
     this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
     this.setResizable(false);
-    this.setModal(false);
+    this.setTitle("Gmsh Attributs Assistant");
     this.validate();
     this.setVisible(false);
     this.setTitle("Attributes Assistent");
