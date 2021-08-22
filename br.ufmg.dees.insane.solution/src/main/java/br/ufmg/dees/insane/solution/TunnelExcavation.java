@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -90,6 +92,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
     return keys;
   }
 
+  @SuppressWarnings("serial")
   @Override
   public void execute() throws Exception {
     SteadyState s = new SteadyState();
@@ -97,6 +100,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
     s.setAssembler(assembler);
     s.setLoadCombination(loadCombination);
     s.execute();
+    //ScalarFunction sf = s.getAssembler().getModel().getLoadCombinationsList().get(0).getLoadCasesList().get(0).getScalarFunction();
 
     HalfEdgeDataStructure masterHEDS = new HalfEdgeDataStructure();
     ArrayList<String> degenerationLabels = new ArrayList<>();
@@ -149,23 +153,51 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
         FemLoading load = nodalForcesAsFemLoading(nodalBoundaryForces, as, 1.0);
         load.setLabel("loading" + i);
         as.getModel().getLoadingList().add(load);
-        for (LoadCase loadCase : ldc.getLoadCasesList()) {
-          Loading l = nodalForcesAsLoading(nodalBoundaryForces, as, 1.0);
-          l.setId(load.getLabel());
-          loadCase.setLoading(l);
-        }
+        LoadCase loadCase = new LoadCase();
+        Loading l = nodalForcesAsLoading(nodalBoundaryForces, as, 1.0);
+        l.setId(load.getLabel());
+        loadCase.setLoading(l);
+        ScalarFunction sf = new ScalarFunction() {
+          
+          @Override
+          public double getValue(double time) {
+            // TODO Auto-generated method stub
+            return 0;
+          }
+        };
+        sf.setAmplitude(1.0);
+        sf.setLabel(load.getLabel());
+        loadCase.setScalarFunction(sf);
+        loadCase.getScalarFunction().setAmplitude(1.0);
+        loadCase.setLabel(load.getLabel());
+        ldc.add(loadCase);
+
         for (double lambda : lambdas) {
           FemLoading aload = nodalForcesAsFemLoading(nodalBoundaryForces, as, (-1) * lambda);
           aload.setLabel("aloading" + i);
           as.getModel().getLoadingList().add(aload);
-          for (LoadCase loadCase : ldc.getLoadCasesList()) {
-            Loading al = nodalForcesAsLoading(nodalBoundaryForces, as, (-1) * lambda);
-            al.setId(load.getLabel());
-            loadCase.setLoading(al);
-          }
+          LoadCase aLoadCase = new LoadCase();
+          Loading al = nodalForcesAsLoading(nodalBoundaryForces, as, (-1) * lambda);
+          al.setId(aload.getLabel());
+          aLoadCase.setLoading(al);
+          ScalarFunction asf = new ScalarFunction() {
+            
+            @Override
+            public double getValue(double time) {
+              // TODO Auto-generated method stub
+              return 0;
+            }
+          };
+          asf.setAmplitude(1.0);
+          asf.setLabel(aload.getLabel());
+          aLoadCase.setScalarFunction(sf);
+          aLoadCase.setLabel(aload.getLabel());
+          ldc.add(aLoadCase);
           SteadyState ss = new SteadyState();
           ss.setSolverType(this.getSolverType());
-          ss.setAssembler(as);
+          Assembler as2 = new FemAssembler();
+          as2.setModel(as.getModel());
+          ss.setAssembler(as2);
           ss.setLoadCombination(ldc);
           ss.execute();
 
