@@ -247,7 +247,7 @@ public class Ckz extends NcsTriangular implements Serializable {
 
   @Override
   public String getType() {
-    return "CKZ";
+    return "Ckz";
   }
 
   @Override

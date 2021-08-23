@@ -51,7 +51,7 @@ public class CkzKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public String getLabel() {
-    return "CKZKirchhoffPlate";
+    return this.getClass().getSimpleName();
   }
 
   @Override
