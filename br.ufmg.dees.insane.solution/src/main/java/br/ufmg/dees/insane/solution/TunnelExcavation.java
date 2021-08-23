@@ -197,6 +197,8 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
           ss.setSolverType(this.getSolverType());
           Assembler as2 = new FemAssembler();
           as2.setModel(as.getModel());
+          as2.getModel().getScalarFunctionsList().add(sf);
+          as2.getModel().getScalarFunctionsList().add(asf);
           ss.setAssembler(as2);
           ss.setLoadCombination(ldc);
           ss.execute();
