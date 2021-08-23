@@ -302,6 +302,7 @@ import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.TunnelExcavation;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.DisplacementCycleControl;
@@ -14851,6 +14852,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
+      } else if (solution instanceof TunnelExcavation) {
+    	  if (q == 0) {
+    		  this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-Initial_analysis" + ".xml");
+              q++;
+    	  } else {
+    		  this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q - 1)) + ".xml");
+              q++;
+    	  }
       }
 
       this.setChanged();
