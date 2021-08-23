@@ -61,7 +61,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	private static final String PLASTIC_HARDENING = "PLASTIC_HARDENING";
 	private static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
 	private static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
-	private static final double ZERO = 1e-10;
+	private static final double ZERO = 1e-12;
 
 	private static final double a_1 = 0.25;
 	private static final double a_2 = 0.25;
@@ -192,10 +192,10 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double plasticMultiplier = 0.0;
 //		int counter = 0;
 		boolean plasticCorrector = false;
-		while (plasticLoadingFunction > 0.0) {//Check the onset of plasticity
+		while (plasticLoadingFunction > this.ZERO) {//Check the onset of plasticity
 
 			plasticCorrector = true;
-//			System.out.println("Entering plastic correction phase: " + counter);
+			System.out.println("Entering plastic correction phase - fp = " + plasticLoadingFunction);
 //			counter++;
 
 			/*
@@ -226,6 +226,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 					plasticMultiplier,
 					j2
 					);
+			
+			//Get the inverse of the Hessian matrix
 			IMatrix inverseHessian = hessianMatrix.inverse();
 			//			IMatrix inverseHessian = hessianMatrix.inverseJama();
 
@@ -242,8 +244,6 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 						i, plasticLoadingFuncGradient.getElement(i));
 			}
 			plasticLoadingFuncGradientWithHardening.setElement(6, -1);
-			//			double aux1 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector));
-			//			double aux2 = plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow));
 			double plasticMultiplierIncrement  = (plasticLoadingFunction 
 					- plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(residualVector))) 
 					/ (plasticLoadingFuncGradientWithHardening.dot(inverseHessian.mul(plasticFlow)));
@@ -252,8 +252,6 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			IVector effectiveStressAndThermForceIncrement = inverseHessian.mul(residualVector);
 			effectiveStressAndThermForceIncrement.scale(-1.0);
 			effectiveStressAndThermForceIncrement.sub((inverseHessian.mul(plasticFlow)).scale2(plasticMultiplierIncrement));
-//			IVector effectiveStressAndThermForceIncrement = (inverseHessian.mul(residualVector).scale2(-1.0)).
-//					sub2(inverseHessian.mul(plasticFlow).scale2(plasticMultiplierIncrement));
 
 			//Get the plastic strain and hardening parameters increment
 			IMatrix inverseSecantOp = this.getInverseSecantOperator(am, mat, damage, hardeningModulus);
@@ -273,7 +271,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			plasticHardening += plasticStateIncrement.getElement(am.getNumberOfInternalVariables());
 
 			//Update the effective stress and thermodynamical force
-			stress= elasticMatrix.mul(e.sub2(plasticStrain)).scale2(Math.pow(1.0 - damage, 2));
+			stress= (elasticMatrix.mul(e.sub2(plasticStrain))).scale2(Math.pow(1.0 - damage, 2));
 			effectiveStress = stress.scale2(1.0 / (1.0 - damage));
 			//Get the trial thermodynamical force associated to the plastic hardening
 			hardeningModulus = ((MicropolarElastoplasticDamage) mat).getHardeningModulus();
@@ -316,7 +314,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 				damageHardeningThForce);
 
 		double damageMultiplier = 0.0;
-		while (damageLoadingFunction > 0.0) {
+		while (damageLoadingFunction > this.ZERO) {
 
 			System.out.println("Entering damage correction phase");
 
@@ -395,7 +393,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	}
 
 	/**
-	 * Revised.
+	 * Revised2.
 	 * 
 	 * @param eS
 	 * @param j2
@@ -422,37 +420,48 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			double m13 = eS.getElement(4);
 			double m23 = eS.getElement(5);
 			
-			double coeff_1 = (a_2 * ( 
-					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-					+ 2*s12*s21) 
-					+ a_1 * ( 
-					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-					+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23)) 
-					/ (bendingLength * bendingLength));
+//			double coeff_1 = (a_2 * ( 
+//					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//					+ 2*s12*s21) 
+//					+ a_1 * ( 
+//					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//					+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23)) 
+//					/ (bendingLength * bendingLength));
+//			
+//			double coeff_2 = (a_2 * (
+//					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//					+ 2 * s12 * s21) 
+//					+ a_1 * ( 
+//					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//					+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2);
+//			
+//			double coeff_3 = (((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_1);
+//			double coeff_4 = ((- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_2 + (- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_1);
+//			double coeff_5 = (((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_1);
+//			double coeff_6 = (((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_1);
+//			
+			double coeff_1 = (2 * Math.pow((a_2 * (2 * s12 * s21 + (s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+					+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3)) 
+					+ a_1 * ((s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+					+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3) 
+					+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23)) / bL2), 0.5));
+			double coeff_2 = (bL2 * Math.pow((a_2 * (2 * s12 * s21 + (s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+					+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3)) 
+					+ a_1 * ((s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+					+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3) 
+					+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23)) / bL2), 0.5));
 			
-			double coeff_2 = (a_2 * (
-					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-					+ 2 * s12 * s21) 
-					+ a_1 * ( 
-					(s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-					+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-					+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2);
-			
-			double coeff_3 = (((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_1);
-			double coeff_4 = ((- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_2 + (- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_1);
-			double coeff_5 = (((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_1);
-			double coeff_6 = (((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_1);
-			
-			df.setElement(0, -(Math.pow(3.0, 0.5) * coeff_4)/(2* Math.pow(coeff_1, 0.5)));
-			df.setElement(1, -(Math.pow(3.0, 0.5) * coeff_5)/(2* Math.pow(coeff_1, 0.5)));
-			df.setElement(2, -(Math.pow(3.0, 0.5) * coeff_6)/(2* Math.pow(coeff_1, 0.5) ));
-			df.setElement(3, -(Math.pow(3.0, 0.5) * coeff_3)/(2* Math.pow(coeff_1, 0.5)));
+			df.setElement(0, (Math.pow(3, 0.5)* (((10*s11)/9 - (8*s22)/9)*a_2 + ((10*s11)/9 - (8*s22)/9)*a_1)) / coeff_1);
+			df.setElement(1, (Math.pow(3, 0.5)*(2*a_2*s21 + 2*a_1*s12))/coeff_1);
+			df.setElement(2, (Math.pow(3, 0.5)*(2*a_1*s21 + 2*a_2*s12))/coeff_1);
+			df.setElement(3, -(Math.pow(3, 0.5)*(((8*s11)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 - (10*s22)/9)*a_1))/coeff_1);
 
-			df.setElement(4, (Math.pow(3.0, 0.5) * a_3 * m13) / (bL2 * Math.pow(coeff_2, 0.5)));
-			df.setElement(5, (Math.pow(3.0, 0.5) * a_3 * m23) / (bL2 * Math.pow(coeff_2, 0.5)));
+			df.setElement(4, (Math.pow(3, 0.5)*a_3*m13)/coeff_2);
+			df.setElement(5, (Math.pow(3, 0.5)*a_3*m23)/coeff_2);
 			  
 			
 			return df;
@@ -461,7 +470,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	}
 
 	/**
-	 * Revised.
+	 * Revised2.
 	 * @param eS
 	 * @param j2
 	 * @param mat
@@ -482,77 +491,92 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double m13 = eS.getElement(4);
 		double m23 = eS.getElement(5);
 		
-		double coeff_1 = (2 * Math.pow((a_2 * ( (s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ 2*s12*s21) + a_1*( (s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23))/bL2), 0.5));
-		double coeff_2 = (4 * Math.pow((a_2 * ((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 3.0/2.0));
-		double coeff_3 = (2 * bL2 * Math.pow((a_2*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 3.0/2.0));
-		double coeff_4 = (((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_1);
-		double coeff_5 = (bL2 * Math.pow((a_2 * ((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
-				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
-				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 0.5));
-		double coeff_6 = (bL2 * bL2 * Math.pow((a_2*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
-				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
-				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
-				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 *m23))/bL2), 3.0/2.0));
-		double coeff_7 = ((- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_2 + (- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_1);
-		double coeff_8 = (((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_1);
-		double coeff_9 = (((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_1);
+		double coeff_4 = (a_2 * (2 * s12 * s21 
+				+ (s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+				+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3)) 
+				+ a_1 * ((s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3) 
+				+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3) 
+				+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23)) / bL2);
+		double coeff_1 = (2 * Math.pow(coeff_4, 0.5));
+		double coeff_2 = (4 * Math.pow(coeff_4, 3.0/2.0));
+		double coeff_3 = (2 * bL2 * Math.pow(coeff_4, 3.0/2.0));
+		double coeff_5 = (((10*s11)/9 - (8*s22)/9)*a_2 + ((10*s11)/9 - (8*s22)/9)*a_1);
+		double coeff_6 = (Math.pow(3, 0.5)*((8*a_2)/9 + (8*a_1)/9));
+		double coeff_7 = (2 * a_2 * s21 + 2 * a_1 * s12);
+		double coeff_8 = (2 * a_1 * s21 + 2 * a_2 * s12);
+		double coeff_9 = (((8*s11)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 - (10*s22)/9)*a_1);
 		
-		ddfp.setElement(0, 0, (Math.pow(3, 0.5)*((10*a_2)/9 + (10*a_1)/9))/coeff_1 - (Math.pow(3, 0.5) * coeff_7 * coeff_7)/coeff_2);
-		ddfp.setElement(0, 1, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_7*coeff_8)/coeff_2);
-		ddfp.setElement(0, 2, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_7*coeff_9)/coeff_2);
-		ddfp.setElement(0, 3, - (Math.pow(3, 0.5)*((8*a_2)/9 + (8*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_7)/coeff_2);
-		ddfp.setElement(0, 4, (Math.pow(3, 0.5)*a_3*m13*coeff_7)/coeff_3);
-		ddfp.setElement(0, 5, (Math.pow(3, 0.5)*a_3*m23*coeff_7)/coeff_3);
+//		double coeff_1 = (2 * Math.pow((a_2 * ( (s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ 2*s12*s21) + a_1*( (s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ s12 * s12 + s21 * s21) + (a_3 * (m13 * m13 + m23 * m23))/bL2), 0.5));
+//		double coeff_2 = (4 * Math.pow((a_2 * ((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 3.0/2.0));
+//		double coeff_3 = (2 * bL2 * Math.pow((a_2*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 3.0/2.0));
+//		double coeff_4 = (((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_2 + ((8*s11)/9 + (2*s12)/9 + (2*s21)/9 - (10*s22)/9)*a_1);
+//		double coeff_5 = (bL2 * Math.pow((a_2 * ((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3)
+//				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
+//				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 * m23))/bL2), 0.5));
+//		double coeff_6 = (bL2 * bL2 * Math.pow((a_2*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3)
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
+//				+ 2*s12*s21) + a_1*((s11/3 + s12/3 + s21/3 - (2*s22)/3) * (s11/3 + s12/3 + s21/3 - (2*s22)/3) 
+//				+ (- (2*s11)/3 + s12/3 + s21/3 + s22/3) * (- (2*s11)/3 + s12/3 + s21/3 + s22/3) 
+//				+ s12 * s12 + s21 * s21) + (a_3*(m13 * m13 + m23 *m23))/bL2), 3.0/2.0));
+//		double coeff_7 = ((- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_2 + (- (10*s11)/9 + (2*s12)/9 + (2*s21)/9 + (8*s22)/9)*a_1);
+//		double coeff_8 = (((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_1);
+//		double coeff_9 = (((2*s11)/9 - (22*s12)/9 - (4*s21)/9 + (2*s22)/9)*a_2 + ((2*s11)/9 - (4*s12)/9 - (22*s21)/9 + (2*s22)/9)*a_1);
 		
-		ddfp.setElement(1, 0, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_7*coeff_8)/coeff_2);
-		ddfp.setElement(1, 1, (Math.pow(3, 0.5)*((4*a_2)/9 + (22*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_8 * coeff_8)/coeff_2);
-		ddfp.setElement(1, 2, (Math.pow(3, 0.5)*((22*a_2)/9 + (4*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_9*coeff_8)/coeff_2);
-		ddfp.setElement(1, 3, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_8)/coeff_2);
-		ddfp.setElement(1, 4, (Math.pow(3, 0.5)*a_3*m13*coeff_8)/coeff_3);
-		ddfp.setElement(1, 5, (Math.pow(3, 0.5)*a_3*m23*coeff_8)/coeff_3);
+		ddfp.setElement(0, 0, (Math.pow(3, 0.5) * ((10*a_2)/9 + (10*a_1)/9)) / coeff_1 - (Math.pow(3, 0.5) * coeff_5 * coeff_5) / coeff_2);
+		ddfp.setElement(0, 1, -(Math.pow(3, 0.5)*coeff_7*coeff_5)/coeff_2);
+		ddfp.setElement(0, 2, -(Math.pow(3, 0.5)*coeff_8*coeff_5)/coeff_2);
+		ddfp.setElement(0, 3, (Math.pow(3, 0.5)*coeff_9*coeff_5)/coeff_2 - coeff_6/coeff_1);
+		ddfp.setElement(0, 4, -(Math.pow(3, 0.5)*a_3*m13*coeff_5) / coeff_3);
+		ddfp.setElement(0, 5, -(Math.pow(3, 0.5)*a_3*m23*coeff_5)/coeff_3);
 		
-		ddfp.setElement(2, 0, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_7*coeff_9)/coeff_2);
-		ddfp.setElement(2, 1, (Math.pow(3, 0.5)*((22*a_2)/9 + (4*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_9*coeff_8)/coeff_2);
-		ddfp.setElement(2, 2, (Math.pow(3, 0.5)*((4*a_2)/9 + (22*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_9 * coeff_9)/coeff_2);
-		ddfp.setElement(2, 3, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_9)/coeff_2);
-		ddfp.setElement(2, 4, (Math.pow(3, 0.5)*a_3*m13*coeff_9)/coeff_3);
-		ddfp.setElement(2, 5, (Math.pow(3, 0.5)*a_3*m23*coeff_9)/coeff_3); 
+		ddfp.setElement(1, 0, -(Math.pow(3, 0.5)*coeff_7*coeff_5)/coeff_2);
+		ddfp.setElement(1, 1, (Math.pow(3, 0.5)*a_1) / Math.pow(coeff_4, 0.5) - (Math.pow(3, 0.5) * coeff_7 * coeff_7)/coeff_2);
+		ddfp.setElement(1, 2, (Math.pow(3, 0.5)*a_2) / Math.pow(coeff_4, 0.5) - (Math.pow(3, 0.5)*coeff_7 * coeff_8)/coeff_2);
+		ddfp.setElement(1, 3, (Math.pow(3, 0.5)*coeff_7*coeff_9)/coeff_2);
+		ddfp.setElement(1, 4, -(Math.pow(3, 0.5)*a_3*m13*coeff_7)/coeff_3);
+		ddfp.setElement(1, 5, -(Math.pow(3, 0.5)*a_3*m23*coeff_7)/coeff_3);
 		
-		ddfp.setElement(3, 0, - (Math.pow(3, 0.5)*((8*a_2)/9 + (8*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_7)/coeff_2);
-		ddfp.setElement(3, 1, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_8)/coeff_2);
-		ddfp.setElement(3, 2, - (Math.pow(3, 0.5)*((2*a_2)/9 + (2*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4*coeff_9)/coeff_2);
-		ddfp.setElement(3, 3, (Math.pow(3, 0.5)*((10*a_2)/9 + (10*a_1)/9))/coeff_1 - (Math.pow(3, 0.5)*coeff_4 * coeff_4)/coeff_2);
-		ddfp.setElement(3, 4, (Math.pow(3, 0.5)*a_3*m13*coeff_4)/coeff_3);
-		ddfp.setElement(3, 5, (Math.pow(3, 0.5)*a_3*m23*coeff_4)/coeff_3);
+		ddfp.setElement(2, 0, -(Math.pow(3, 0.5)*coeff_8*coeff_5)/coeff_2);
+		ddfp.setElement(2, 1, (Math.pow(3, 0.5)*a_2)/Math.pow(coeff_4, 0.5) - (Math.pow(3, 0.5) * coeff_7 * coeff_8) / coeff_2);
+		ddfp.setElement(2, 2, (Math.pow(3, 0.5)*a_1)/Math.pow(coeff_4, 0.5) - (Math.pow(3, 0.5) * coeff_8 * coeff_8) / coeff_2);
+		ddfp.setElement(2, 3, (Math.pow(3, 0.5)*coeff_8*coeff_9)/coeff_2);
+		ddfp.setElement(2, 4, -(Math.pow(3, 0.5)*a_3*m13*coeff_8)/coeff_3);
+		ddfp.setElement(2, 5, -(Math.pow(3, 0.5)*a_3*m23*coeff_8)/coeff_3); 
 		
-		ddfp.setElement(4, 0, (Math.pow(3, 0.5)*a_3*m13*coeff_7)/coeff_3);
-		ddfp.setElement(4, 1, (Math.pow(3, 0.5)*a_3*m13*coeff_8)/coeff_3);
-		ddfp.setElement(4, 2, (Math.pow(3, 0.5)*a_3*m13*coeff_9)/coeff_3);
-		ddfp.setElement(4, 3, (Math.pow(3, 0.5)*a_3*m13*coeff_4)/coeff_3);
-		ddfp.setElement(4, 4, (Math.pow(3, 0.5)*a_3)/coeff_5 - (Math.pow(3, 0.5) * a_3 * a_3 * m13 * m13)/coeff_6);
-		ddfp.setElement(4, 5, -(Math.pow(3, 0.5) * a_3 * a_3 * m13*m23)/coeff_6);
+		ddfp.setElement(3, 0, (Math.pow(3, 0.5)*coeff_9*coeff_5)/coeff_2 - coeff_6/coeff_1);
+		ddfp.setElement(3, 1, (Math.pow(3, 0.5)*coeff_7*coeff_9)/coeff_2);
+		ddfp.setElement(3, 2, (Math.pow(3, 0.5)*coeff_8*coeff_9)/coeff_2);
+		ddfp.setElement(3, 3, (Math.pow(3, 0.5)*((10*a_2)/9 + (10*a_1)/9))/coeff_1 - (Math.pow(3, 0.5) * coeff_9 * coeff_9)/coeff_2);
+		ddfp.setElement(3, 4, (Math.pow(3, 0.5)*a_3*m13*coeff_9)/coeff_3);
+		ddfp.setElement(3, 5, (Math.pow(3, 0.5)*a_3*m23*coeff_9)/coeff_3);
 		
-		ddfp.setElement(5, 0, (Math.pow(3, 0.5)*a_3*m23*coeff_7)/coeff_3);
-		ddfp.setElement(5, 1, (Math.pow(3, 0.5)*a_3*m23*coeff_8)/coeff_3);
-		ddfp.setElement(5, 2, (Math.pow(3, 0.5)*a_3*m23*coeff_9)/coeff_3);
-		ddfp.setElement(5, 3, (Math.pow(3, 0.5)*a_3*m23*coeff_4)/coeff_3);
-		ddfp.setElement(5, 4, -(Math.pow(3, 0.5) * a_3 * a_3 * m13*m23)/coeff_6);
-		ddfp.setElement(5, 5, (Math.pow(3, 0.5)*a_3)/coeff_5 - (Math.pow(3, 0.5) * a_3 * a_3 * m23 * m23)/coeff_6);
+		ddfp.setElement(4, 0, -(Math.pow(3, 0.5)*a_3*m13*coeff_5)/coeff_3);
+		ddfp.setElement(4, 1, -(Math.pow(3, 0.5)*a_3*m13*coeff_7)/coeff_3);
+		ddfp.setElement(4, 2, -(Math.pow(3, 0.5)*a_3*m13*coeff_8)/coeff_3);
+		ddfp.setElement(4, 3, (Math.pow(3, 0.5)*a_3*m13*coeff_9)/coeff_3);
+		ddfp.setElement(4, 4, (Math.pow(3, 0.5)*a_3)/(bL2 * Math.pow(coeff_4, 0.5)) - (Math.pow(3, 0.5) * a_3 * a_3 * m13 * m13)/(bL2 * bL2 * Math.pow(coeff_4, 3.0/2.0)));
+		ddfp.setElement(4, 5, -(Math.pow(3, 0.5) * a_3 * a_3 * m13 * m23)/(bL2 * bL2 * Math.pow(coeff_4, 3.0/2.0)));
+		
+		ddfp.setElement(5, 0, -(Math.pow(3, 0.5)*a_3*m23*coeff_5)/coeff_3);
+		ddfp.setElement(5, 1, -(Math.pow(3, 0.5)*a_3*m23*coeff_7)/coeff_3);
+		ddfp.setElement(5, 2, -(Math.pow(3, 0.5)*a_3*m23*coeff_8)/coeff_3);
+		ddfp.setElement(5, 3, (Math.pow(3, 0.5)*a_3*m23*coeff_9)/coeff_3);
+		ddfp.setElement(5, 4, -(Math.pow(3, 0.5) * a_3 * a_3 * m13 * m23)/(bL2 * bL2 * Math.pow(coeff_4, 3.0/2.0)));
+		ddfp.setElement(5, 5, (Math.pow(3, 0.5)*a_3)/(bL2 * Math.pow(coeff_4, 0.5)) - (Math.pow(3, 0.5) * a_3 * a_3 * m23 * m23)/(bL2 * bL2 * Math.pow(coeff_4, 3.0/2.0)));
 
 		return ddfp;
 	}
@@ -573,11 +597,11 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		/////////////////////////////////////////
 		//1 - Mount the block containing "a", "b", "c" and "d", with size 6 x 6
 
-		//Getting the secant constitutive matrix 
-		//		IMatrix secantConstMat = am.getDualInternalVariablesOperator(mat.getPs());
-		IMatrix invSecantConstMat = am.getCompliance(mat.getPs());
-		//Scale the secant constitutive matrix by the scalar damage
-		invSecantConstMat.scale(1.0 / (1.0 - damage));
+		//Getting the inverse of the elastic constitutive matrix
+		IMatrix invElasticConstMatrix = am.getCompliance(mat.getPs());
+		//Scale the inverse of the elastic constitutive matrix by the 
+		//scalar damage
+		invElasticConstMatrix.scale(1.0 / (1.0 - damage));
 
 		//Getting the second gradient of the plastic loading function
 		IMatrix loadFunc2Grad = this.getPlasticLoadingFunctionSecondGradient(
@@ -587,11 +611,11 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		loadFunc2Grad.scale(plasticMultiplier / (1.0 - damage));
 		//Add the second gradient of the loading function to the inverse of the
 		//secant constitutive matrix
-		invSecantConstMat.add(loadFunc2Grad);
+		invElasticConstMatrix.add(loadFunc2Grad);
 
 		/////////////////////////////////////////
 		//2 - Copy the block above into the hessian matrix and add the plastic hardening
-		invSecantConstMat.copySubMatrix(0, 0, 6, 6, 0, 0, hessian);
+		invElasticConstMatrix.copySubMatrix(0, 0, 6, 6, 0, 0, hessian);
 		hessian.setElement(6, 6, 1.0 / hardeningModulus);
 
 		return hessian;
@@ -631,32 +655,6 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		
 		residual.add(plasticFlow);
 
-//		//Mount the part associated to the micropolar strain measures, i.e. the first six terms of 
-//		//the residual vector
-//		IVector plasticFlowPart = new IVector(6);
-//		//The derivative of the plastic loading function w.r.t. J2
-//		double df_dJ2 = 3.0 / (2.0 * Math.pow(3.0 * j2, 0.5));
-//
-//		plasticFlowPart.setElement(0, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* (a_1 + a_2) * (10.0 * effS.getElement(0) - 8.0 * effS.getElement(3)) / 9.0); 
-//		plasticFlowPart.setElement(1, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* (2.0 * a_1 * effS.getElement(1) + 2.0 * a_2 * effS.getElement(2))); 
-//		plasticFlowPart.setElement(2, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* (2.0 * a_2 * effS.getElement(1) + 2.0 * a_1 * effS.getElement(2))); 
-//		plasticFlowPart.setElement(3, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* (a_1 + a_2) * (10.0 * effS.getElement(3) - 8.0 * effS.getElement(0)) / 9.0); 
-//		plasticFlowPart.setElement(4, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* 2.0 * a_3 * effS.getElement(4) / Math.pow(bendingLength, 2)); 
-//		plasticFlowPart.setElement(5, plasticMultiplier * df_dJ2 / (1.0 - damage) 
-//				* 2.0 * a_3 * effS.getElement(5) / Math.pow(bendingLength, 2)); 
-//
-//		IVector strainResidual = plasticStrain.scale2(-1.0).add2(previousPlasticStrain).add2(plasticFlowPart);
-//		IVector residual = new IVector(7);
-//		for (int i = 0; i < 6; i++) {
-//			residual.setElement(i, strainResidual.getElement(i));
-//		}
-//		residual.setElement(6, -plasticHardening + previousPlasticHardening - plasticMultiplier);
-
 		return residual;
 	}
 
@@ -683,7 +681,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 	 * Returns the second invariant of the generalised stress tensor of the 
 	 * micropolar formulation, defined as:
 	 * 
-	 * Revised
+	 * Revised2
 	 * 
 	 * @param eS the effective stress vector, ordered as sxx sxy syx syy mxz myz
 	 * @param mat the material
@@ -699,22 +697,29 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double m13 = eS.getElement(4);
 		double m23 = eS.getElement(5);
 		
-		double j2 = a_2 * ( 
-				(- (2*s22)/3 + s21/3 + s12/3 + s11/3) * (- (2*s22)/3 + s21/3 + s12/3 + s11/3)
-				+ (- (2*s11)/3 + s22/3 + s21/3 + s12/3) * (- (2*s11)/3 + s22/3 + s21/3 + s12/3)
-				+ 2*s12*s21
-				) 
-				+ a_1 * (
-				(- (2*s22)/3 + s21/3 + s12/3 + s11/3) * (- (2*s22)/3 + s21/3 + s12/3 + s11/3)
-				+ (- (2*s11)/3 + s22/3 + s21/3 + s12/3) * (- (2*s11)/3 + s22/3 + s21/3 + s12/3)
-				+ s12 * s12 + s21 * s21
-				) 
-				+ ( a_3 * (m23 * m23 + m13 * m13) ) / (bendingLength * bendingLength);
+		double j2 = a_2 * ((s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3)
+				+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3) 
+				+ 2*s12*s21) + a_1 * ((s11/3 - (2*s22)/3) * (s11/3 - (2*s22)/3)
+				+ ((2*s11)/3 - s22/3) * ((2*s11)/3 - s22/3) 
+				+ s21 * s21 + s12 * s12) + (a_3 * (m23 * m23 + m13 * m13)) 
+				/ (bendingLength * bendingLength);
+
+//		double j2 = a_2 * ( 
+//				(- (2*s22)/3 + s21/3 + s12/3 + s11/3) * (- (2*s22)/3 + s21/3 + s12/3 + s11/3)
+//				+ (- (2*s11)/3 + s22/3 + s21/3 + s12/3) * (- (2*s11)/3 + s22/3 + s21/3 + s12/3)
+//				+ 2*s12*s21
+//				) 
+//				+ a_1 * (
+//				(- (2*s22)/3 + s21/3 + s12/3 + s11/3) * (- (2*s22)/3 + s21/3 + s12/3 + s11/3)
+//				+ (- (2*s11)/3 + s22/3 + s21/3 + s12/3) * (- (2*s11)/3 + s22/3 + s21/3 + s12/3)
+//				+ s12 * s12 + s21 * s21
+//				) 
+//				+ ( a_3 * (m23 * m23 + m13 * m13) ) / (bendingLength * bendingLength);
 		return j2;
 	}
 
 	/**
-	 * Revised.
+	 * Revised2.
 	 * 
 	 * @param eS
 	 * @param mat
@@ -731,18 +736,25 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double m13 = eS.getElement(4);
 		double m23 = eS.getElement(5);
 		
-		dj2.setElement(0, ((10*s11)/9 - (2*s12)/9 - (2*s21)/9 - (8*s22)/9)*a_2 + ((10*s11)/9 - (2*s12)/9 - (2*s21)/9 - (8*s22)/9)*a_1);
-		dj2.setElement(1, (- (2*s11)/9 + (4*s12)/9 + (22*s21)/9 - (2*s22)/9)*a_2 + (- (2*s11)/9 + (22*s12)/9 + (4*s21)/9 - (2*s22)/9)*a_1);
-		dj2.setElement(2, (- (2*s11)/9 + (22*s12)/9 + (4*s21)/9 - (2*s22)/9)*a_2 + (- (2*s11)/9 + (4*s12)/9 + (22*s21)/9 - (2*s22)/9)*a_1);
-		dj2.setElement(3, (- (8*s11)/9 - (2*s12)/9 - (2*s21)/9 + (10*s22)/9)*a_2 + (- (8*s11)/9 - (2*s12)/9 - (2*s21)/9 + (10*s22)/9)*a_1);
+		dj2.setElement(0, ((10*s11)/9 - (8*s22)/9)*a_2 + ((10*s11)/9 - (8*s22)/9)*a_1);
+		dj2.setElement(1, 2*a_2*s21 + 2*a_1*s12);
+		dj2.setElement(2, 2*a_1*s21 + 2*a_2*s12);
+		dj2.setElement(3, (- (8*s11)/9 + (10*s22)/9)*a_2 + (- (8*s11)/9 + (10*s22)/9)*a_1);
 		dj2.setElement(4, (2*a_3*m13) / (bendingLength * bendingLength));
 		dj2.setElement(5, (2*a_3*m23) / (bendingLength * bendingLength));
+		
+//		dj2.setElement(0, ((10*s11)/9 - (2*s12)/9 - (2*s21)/9 - (8*s22)/9)*a_2 + ((10*s11)/9 - (2*s12)/9 - (2*s21)/9 - (8*s22)/9)*a_1);
+//		dj2.setElement(1, (- (2*s11)/9 + (4*s12)/9 + (22*s21)/9 - (2*s22)/9)*a_2 + (- (2*s11)/9 + (22*s12)/9 + (4*s21)/9 - (2*s22)/9)*a_1);
+//		dj2.setElement(2, (- (2*s11)/9 + (22*s12)/9 + (4*s21)/9 - (2*s22)/9)*a_2 + (- (2*s11)/9 + (4*s12)/9 + (22*s21)/9 - (2*s22)/9)*a_1);
+//		dj2.setElement(3, (- (8*s11)/9 - (2*s12)/9 - (2*s21)/9 + (10*s22)/9)*a_2 + (- (8*s11)/9 - (2*s12)/9 - (2*s21)/9 + (10*s22)/9)*a_1);
+//		dj2.setElement(4, (2*a_3*m13) / (bendingLength * bendingLength));
+//		dj2.setElement(5, (2*a_3*m23) / (bendingLength * bendingLength));
 
 		return dj2;
 	}
 
 	/**
-	 * Revised.
+	 * Revised2.
 	 * 
 	 * @param eS
 	 * @param mat
@@ -753,23 +765,23 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double lb = mat.getPs().getElement(0, 3);
 		
 		ddj2.setElement(0, 0, (10*a_2)/9 + (10*a_1)/9);
-		ddj2.setElement(0, 1, - (2*a_1)/9 - (2*a_2)/9);
-		ddj2.setElement(0, 2, - (2*a_1)/9 - (2*a_2)/9);
+		ddj2.setElement(0, 1, 0);
+		ddj2.setElement(0, 2, 0);
 		ddj2.setElement(0, 3, - (8*a_1)/9 - (8*a_2)/9);
 		
-		ddj2.setElement(1, 0, - (2*a_1)/9 - (2*a_2)/9);
-		ddj2.setElement(1, 1, (4*a_2)/9 + (22*a_1)/9);
-		ddj2.setElement(1, 2, (22*a_2)/9 + (4*a_1)/9);
-		ddj2.setElement(1, 3, - (2*a_1)/9 - (2*a_2)/9);
+		ddj2.setElement(1, 0, 0);
+		ddj2.setElement(1, 1, 2*a_1);
+		ddj2.setElement(1, 2, 2*a_2);
+		ddj2.setElement(1, 3, 0);
 		
-		ddj2.setElement(2, 0, - (2*a_1)/9 - (2*a_2)/9);
-		ddj2.setElement(2, 1, (22*a_2)/9 + (4*a_1)/9);
-		ddj2.setElement(2, 2, (4*a_2)/9 + (22*a_1)/9);
-		ddj2.setElement(2, 3, - (2*a_1)/9 - (2*a_2)/9);
+		ddj2.setElement(2, 0, 0);
+		ddj2.setElement(2, 1, 2*a_2);
+		ddj2.setElement(2, 2, 2*a_1);
+		ddj2.setElement(2, 3, 0);
 		
 		ddj2.setElement(3, 0, - (8*a_1)/9 - (8*a_2)/9);
-		ddj2.setElement(3, 1, - (2*a_1)/9 - (2*a_2)/9);
-		ddj2.setElement(3, 2, - (2*a_1)/9 - (2*a_2)/9);
+		ddj2.setElement(3, 1, 0);
+		ddj2.setElement(3, 2, 0);
 		ddj2.setElement(3, 3, (10*a_2)/9 + (10*a_1)/9);
 		
 		ddj2.setElement(4, 4, 2.0 * a_3 / (lb * lb));

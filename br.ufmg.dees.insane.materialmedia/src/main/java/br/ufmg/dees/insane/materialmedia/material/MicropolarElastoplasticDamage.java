@@ -18,9 +18,9 @@ public class MicropolarElastoplasticDamage extends PolarLinearElasticIsotropic {
 	 * 
 	 */
 	public MicropolarElastoplasticDamage() {
-		this.hardeningModulus = 7500.0;
+		this.hardeningModulus = 15000;
 		this.damageHardeningModulus = 100.0;
-		this.yieldStress = 10.0;
+		this.yieldStress = 1.0;
 		this.yieldDamageThForce = 5.0e-2;
 	}
 
