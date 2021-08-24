@@ -57,9 +57,8 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
    * 
    */
   private static final long serialVersionUID = 1L;
-  
+
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
-  
 
   public void update() throws Exception {
     super.update();
@@ -69,6 +68,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     int nlabelCohesiveElm = this.getNumberOfElements();
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
     ArrayList<Node> crackNodes = new ArrayList<Node>();
+    boolean aux1 = false;
 
     // percorre a lista de nós do modelo e adiciona os nós trincados a
     // crackNodes
@@ -94,13 +94,20 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
             }
 
             if (isCrack && !isRestricted && nodalCloud.size() > 1 && (!node.nodeValuesContainsKey("Duplicated"))) {
-              crackNodes.add(node);
-              IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
-              node.getNodeValues().put("PrincipalDirection", principalD);
+              for (int k = 0; k < crackNodes.size(); k++) {
+                if (crackNodes.get(k) == node) {
+                  aux1 = true;
+                }
+              }
 
+              if (!aux1) {
+                crackNodes.add(node);
+                IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
+                node.getNodeValues().put("PrincipalDirection", principalD);
+              }
             }
 
-            break;
+            // break;
           }
         }
       }
@@ -209,10 +216,8 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
       this.getNodesList().add(newNodelsList.get(i));
     }
 
-    
     updateCohesiveForces();
-    
-    
+
   }
 
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
@@ -226,13 +231,13 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     }
     return contains;
   }
- 
+
   public ElementNode nodalDuplication(ElementNode elmNode, String newlabel) throws CloneNotSupportedException {
 
     double x = elmNode.getNode().getPoint().getX();
     double y = elmNode.getNode().getPoint().getY();
     double z = elmNode.getNode().getPoint().getZ();
-    IPoint3d coord = new IPoint3d(x,y,z);
+    IPoint3d coord = new IPoint3d(x, y, z);
 
     // clonagem do Node
     Node newNode = new Node();
@@ -435,7 +440,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     cohesiveElm.addDegeneration(dgn);
 
-//     Line2D aModel = new Line2D();
+    // Line2D aModel = new Line2D();
     ContactPointPlane aModel = new ContactPointPlane();
     cohesiveElm.setAnalysisModel(aModel);
 
@@ -445,23 +450,21 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     this.getElementsList().add(cohesiveElm);
 
-    
     elementList.add(cohesiveElm);
-    
-    
+
     IVector f = cohesiveElm.getF();
     f.scale(-1.0);
-    
+
     // adicionando a força coesiva do nó já existente ao modelo
     FemLoading load_1 = new FemLoading();
     load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
-    
+
     DoublePointValues dpv1 = new DoublePointValues();
     dpv1.addPointValue(f.getElement(0));
     dpv1.addPointValue(f.getElement(1));
     load_1.setNodalValues(elmNode.getNode(), dpv1);
     this.add(load_1);
-       
+
     LoadCase loadCase_1 = new LoadCase();
     loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
     loadCase_1.setIsIncremental(false);
@@ -469,24 +472,24 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     // adicionando a força coesiva do novo nó ao modelo
     FemLoading load_2 = new FemLoading();
     load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-   
+
     DoublePointValues dpv2 = new DoublePointValues();
     dpv2.addPointValue(f.getElement(2));
     dpv2.addPointValue(f.getElement(3));
     load_2.setNodalValues(newElmNode.getNode(), dpv2);
     this.add(load_2);
-    
+
     LoadCase loadCase_2 = new LoadCase();
     loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
     loadCase_2.setIsIncremental(false);
-  
+
     ScalarFunction aux = this.getScalarFunctionsList().get(0);
     loadCase_1.setScalarFunction(aux);
     loadCase_2.setScalarFunction(aux);
-    
+
     this.getLoadCombinationsList().get(0).add(loadCase_1);
     this.getLoadCombinationsList().get(0).add(loadCase_2);
-    
+
     FemLoading[] cohesiveForce = new FemLoading[2];
     cohesiveForce[0] = load_1;
     cohesiveForce[1] = load_2;
@@ -494,30 +497,36 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
   }
 
-  
   public void updateCohesiveForces() throws Exception {
-    
-    for(int i = 0;i<elementList.size();i++) {
+
+    for (int i = 0; i < elementList.size(); i++) {
       UnidimensionalCohesiveElement elem = elementList.get(i);
+
+      double[] desloc = elem.getStateVariables();
       
+      double a = Math.abs(desloc[1] - desloc[3]);
+      double b = Math.abs(desloc[0] - desloc[2]);
+      
+      double theta = Math.atan2((Math.abs(desloc[1] - desloc[3])), (Math.abs(desloc[0] - desloc[2])));
+      elem.setOrientation(theta);
+
       IVector f = elem.getF();
       f.scale(-1.0);
-      
-      FemLoading load_1 =elem.getCohesiveForce()[0];
+
+      FemLoading load_1 = elem.getCohesiveForce()[0];
       DoublePointValues dpv1 = new DoublePointValues();
       dpv1.addPointValue(f.getElement(0));
       dpv1.addPointValue(f.getElement(1));
       load_1.setNodalValues(elem.getIncidence().get(0).getNode(), dpv1);
-      
-      FemLoading load_2 =elem.getCohesiveForce()[1];
+
+      FemLoading load_2 = elem.getCohesiveForce()[1];
       DoublePointValues dpv2 = new DoublePointValues();
       dpv2.addPointValue(f.getElement(2));
       dpv2.addPointValue(f.getElement(3));
       load_2.setNodalValues(elem.getIncidence().get(1).getNode(), dpv2);
-      
+
     }
-    
-    
+
   }
-  
+
 }
