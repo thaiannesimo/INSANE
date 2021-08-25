@@ -2428,11 +2428,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         ArrayList<Node> nodesEnrichedWithGL = this.getNodesEnrichedWithGL();
 
-//        Used only to define the crack tip and angle:
+        // Used only to define the crack tip and angle:
         ArrayList<CrackErrorEstimation> crackList = model.getCrackErrorEstimation();
         if (!crackList.isEmpty()) {
 
-          // The last crack segment (contains the tip) // GMF: CONSIDERANDO
+          // The last crack segment (contains the tip) CONSIDERANDO
           // // TRINCA
           // // QUE
           // // CRESCE EM UMA PONTA APENAS!
@@ -2442,26 +2442,22 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           branchFunctions.setTheta0(tipSegment.getLastTheta0());
           branchFunctions.setLabel("BranchFunction");
 
-          
           for (Node node : nodesEnrichedWithGL) {
             // Adds the branch functions:
-            
-             ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-             enrich.add(branchFunctions);
-             node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
-             
-             StringPointValues spv = new StringPointValues();
-             spv.addPointValue("D0");
-             spv.addPointValue("D1");
-             spv.addPointValue("D2");
 
-             node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
-            
-            
+            ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+            enrich.add(branchFunctions);
+            node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+            StringPointValues spv = new StringPointValues();
+            spv.addPointValue("D0");
+            spv.addPointValue("D1");
+            spv.addPointValue("D2");
+
+            node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+
           }
         }
-
-        
 
         // ArrayList<CrackErrorEstimation> crackList =
         // model.getCrackErrorEstimation();
