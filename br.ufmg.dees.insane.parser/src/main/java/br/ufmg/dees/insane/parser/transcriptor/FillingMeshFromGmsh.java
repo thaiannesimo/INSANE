@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.BufferedReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
@@ -157,7 +158,8 @@ public class FillingMeshFromGmsh {
             faceEdges[nodes - 1] = (String) edge.getId();
 
             // Creates the Face
-            GmshFaceTranscription newFace = new GmshFaceTranscription(faceEdges, Integer.parseInt(splitLine[0]), block);
+            GmshFaceTranscription newFace = new GmshFaceTranscription(faceEdges, Integer.parseInt(splitLine[0]), block,
+                Arrays.copyOfRange(splitLine, 1, splitLine.length));
             faceList.add(newFace);
             block.addElementEntity(newFace);
           }

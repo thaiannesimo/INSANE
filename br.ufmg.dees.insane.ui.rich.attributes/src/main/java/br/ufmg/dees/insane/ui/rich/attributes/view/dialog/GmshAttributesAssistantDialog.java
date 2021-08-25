@@ -7,10 +7,13 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
@@ -24,6 +27,8 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -39,6 +44,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -289,7 +295,35 @@ public class GmshAttributesAssistantDialog extends JFrame implements ActionListe
     this.btnElementsAreaLoadsCmd.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
     this.btnElementsAreaLoadsCmd.setText("Area Loads at Plane Elements");
     this.makeTabCmdBtn(btnElementsAreaLoadsCmd);
-    this.btnElementsAreaLoadsCmd.setCommand(new ElementsAreaLoadsCommand(intFrame));
+    this.btnElementsAreaLoadsCmd.setCommand(new ElementsAreaLoadsCommand(intFrame) {
+      @Override
+      public void execute() {
+        controller = (AttributesController) ((IView) intFrame.getView()).getController();
+        this.selected = controller.getSelectedFacesList();
+        new LoadingElementsAreaDialog(intFrame, selected) {
+          /**
+           * Overriding coordinates getter to new geometry data
+           */
+          private static final long serialVersionUID = 1L;
+
+          @Override
+          protected void setLoadsForFacesNodes(DoublePointValues values, ArrayList<Face> faceList2, ArrayList<PointLoad> list, int i) {
+            Face face = faceList2.get(i);
+            String[] s = ((GmshFaceTranscription) face).getNodes();
+            for (String id : s) {
+              PointLoad pointLoad = new PointLoad();
+              pointLoad.setLoad(values);
+              for (GmshNodeTranscription n : transcriptor.getMesh().getNodes()) {
+                if ((int) n.getIdGmsh() == Integer.parseInt(id)) {
+                  pointLoad.setCoord(n.getCoords());
+                  list.add(pointLoad);
+                }
+              }
+            }
+          }
+        };
+      }
+    });
     panelLoads.add(btnElementsAreaLoadsCmd);
 
     // Button Select Nodes
