@@ -205,38 +205,31 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean a2Strategy = false;
 
-  protected boolean adaptiveCycles = false;
-
   protected boolean linsMinimal1Edge = false;
 
   protected boolean includeEnrichmentRadius = false;
 
-//  protected boolean testsBC = false;
+  // protected boolean testsBC = false;
 
   protected boolean smallGeometricalEnrichment = false;
 
   protected double errorParam = 0.0;
 
-  protected boolean globalErrorPercentage = false;
-
-  protected boolean propTest = false;
-
   protected boolean oneCycle = false;
 
-  protected boolean bufferPlusCycles = false;
-  
-  protected boolean a2Gupta = false;
-  
-  protected boolean propTestCycles = false;
-  
-  protected boolean adapTestCycles = false;
-  
-  protected boolean lPanel = false;
-  
-  protected boolean cisalhamento = false;
-  
-  protected boolean cisalhamentoInclinada = false;
+  protected boolean adaptiveGlobalLocalCycles = false;
 
+  protected boolean a2Gupta = false;
+
+  protected boolean propTestCycles = false;
+
+  protected boolean adapTestCycles = false;
+
+  protected boolean lPanel = false;
+
+  protected boolean cisalhamento = false;
+
+  protected boolean cisalhamentoInclinada = false;
 
   // END GMF - Crack Propagation
 
@@ -1038,14 +1031,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.a2Strategy = a2Strategy;
   }
 
-  public boolean isAdaptiveCycles() {
-    return adaptiveCycles;
-  }
-
-  public void setAdaptiveCycles(boolean adaptiveCycles) {
-    this.adaptiveCycles = adaptiveCycles;
-  }
-
   public boolean getLinsMinimal1Edge() {
     return linsMinimal1Edge;
   }
@@ -1062,13 +1047,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.includeEnrichmentRadius = includeEnrichmentRadius;
   }
 
-//  public boolean isTestsBC() {
-//    return testsBC;
-//  }
-//
-//  public void setTestsBC(boolean testsBC) {
-//    this.testsBC = testsBC;
-//  }
+  // public boolean isTestsBC() {
+  // return testsBC;
+  // }
+  //
+  // public void setTestsBC(boolean testsBC) {
+  // this.testsBC = testsBC;
+  // }
 
   public boolean isSmallGeometricalEnrichment() {
     return smallGeometricalEnrichment;
@@ -1086,22 +1071,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.errorParam = errorParam;
   }
 
-  public boolean isGlobalErrorPercentage() {
-    return globalErrorPercentage;
-  }
-
-  public void setGlobalErrorPercentage(boolean testeJoao) {
-    this.globalErrorPercentage = testeJoao;
-  }
-
-  public boolean isPropTest() {
-    return propTest;
-  }
-
-  public void setPropTest(boolean secondCycleTest) {
-    this.propTest = secondCycleTest;
-  }
-
   public boolean isOneCycle() {
     return oneCycle;
   }
@@ -1110,12 +1079,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.oneCycle = oneCycle;
   }
 
-  public boolean isBufferPlusCycles() {
-    return bufferPlusCycles;
+  public boolean isAdaptiveGlobalLocalCycles() {
+    return adaptiveGlobalLocalCycles;
   }
 
-  public void setBufferPlusCycles(boolean bufferPlusCycles) {
-    this.bufferPlusCycles = bufferPlusCycles;
+  public void setAdaptiveGlobalLocalCycles(boolean adaptiveGlobalLocalCycles) {
+    this.adaptiveGlobalLocalCycles = adaptiveGlobalLocalCycles;
   }
 
   public boolean isA2Gupta() {
