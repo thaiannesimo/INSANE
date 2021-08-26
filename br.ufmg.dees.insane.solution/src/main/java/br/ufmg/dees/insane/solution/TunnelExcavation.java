@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -105,7 +106,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
     //ScalarFunction sf = s.getAssembler().getModel().getLoadCombinationsList().get(0).getLoadCasesList().get(0).getScalarFunction();
 
     HalfEdgeDataStructure masterHEDS = new HalfEdgeDataStructure();
-    ArrayList<String> degenerationLabels = new ArrayList<>();
+    ArrayList<String> excavationDegenerationLabels = new ArrayList<>();
 
     /**
      * fills the HEDS by reading the elements present in assembler
@@ -118,9 +119,12 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 
       // preenche a lista com as degenerações presentes no modelo
       String did = element.getDegenerations().get(0).getOriginalLabel();
-      if (stringCheckerInArrayList(degenerationLabels, did) == false) {
-        degenerationLabels.add(did);
+      if (did.contains("ExcavationRegion.")) {
+        if (stringCheckerInArrayList(excavationDegenerationLabels, did) == false) {
+          excavationDegenerationLabels.add(did);
+        }
       }
+      
 
       for (ElementNode node : element.getIncidence()) {
         Vertex v = new Vertex();
@@ -137,13 +141,13 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
     }
 
     // cria uma HEDS para cada umas das degenerações presentes
-    HashMap<String, HalfEdgeDataStructure> mapHEDS = mapHEDSCreator(degenerationLabels, masterHEDS);
-    HalfEdgeDataStructure masterHEDS2 = masterHEDS.clone();
+    HashMap<String, HalfEdgeDataStructure> mapHEDS = mapHEDSCreator(excavationDegenerationLabels, masterHEDS);
+    //HalfEdgeDataStructure masterHEDS2 = masterHEDS.clone();
 
     // cria outra instância de assembler a ser modificada
     Assembler as = s.getAssembler();
-    int numberOfExcavationsRegions = quantifyStringsContaining(degenerationLabels, "ExcavationRegion.");
-    double[] lambdas = { 1.0, 0.75, 0.5, 0.25, 0.0 };
+    int numberOfExcavationsRegions = quantifyStringsContaining(excavationDegenerationLabels, "ExcavationRegion.");
+    double[] lambdas = { 0.0 , 0.5 , 1.0 };
     LoadCombination ldc = loadCombination;
     if (numberOfExcavationsRegions < 1) {
       System.out.println("No excavation regions were identified ");
@@ -152,57 +156,51 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
         String excavationRegionId = "ExcavationRegion." + i;
         HashMap<String, IVector> nodalBoundaryForces = nodalBoundaryForces(mapHEDS.get(excavationRegionId), as);
         as.getModel().getElementsList().removeIf(e -> e.getDegenerations().get(0).getOriginalLabel().equals(excavationRegionId));
-        FemLoading load = nodalForcesAsFemLoading(nodalBoundaryForces, as, 1.0);
-        load.setLabel("loading" + i);
+        FemLoading load = nodalForcesAsFemLoading(nodalBoundaryForces, as, (-1));
+        load.setLabel("nloading" + i);
         as.getModel().getLoadingList().add(load);
         LoadCase loadCase = new LoadCase();
-        Loading l = nodalForcesAsLoading(nodalBoundaryForces, as, 1.0);
-        l.setId(load.getLabel());
-        loadCase.setLoading(l);
-        ScalarFunction sf = new ScalarFunction() {
-          
-          @Override
-          public double getValue(double time) {
-            // TODO Auto-generated method stub
-            return 0;
-          }
-        };
+        loadCase.setLabel(load.getLabel());
+        //Loading l = nodalForcesAsLoading(nodalBoundaryForces, as, (-1));
+        //l.setId(load.getLabel());
+        //loadCase.setLoading(l);
+        loadCase.setIsIncremental(false);
+        ConstantFunction sf = new ConstantFunction();
         sf.setAmplitude(1.0);
         sf.setLabel(load.getLabel());
         loadCase.setScalarFunction(sf);
         loadCase.getScalarFunction().setAmplitude(1.0);
         loadCase.setLabel(load.getLabel());
         ldc.add(loadCase);
+        as.getModel().getScalarFunctionsList().add(sf);
 
         for (double lambda : lambdas) {
-          FemLoading aload = nodalForcesAsFemLoading(nodalBoundaryForces, as, (-1) * lambda);
+          FemLoading aload = nodalForcesAsFemLoading(nodalBoundaryForces, as, (1)*lambda);
           aload.setLabel("aloading" + i);
+          as.getModel().getLoadingList().removeIf(x -> x.getLabel().equals(aload.getLabel()));
           as.getModel().getLoadingList().add(aload);
           LoadCase aLoadCase = new LoadCase();
-          Loading al = nodalForcesAsLoading(nodalBoundaryForces, as, (-1) * lambda);
-          al.setId(aload.getLabel());
-          aLoadCase.setLoading(al);
-          ScalarFunction asf = new ScalarFunction() {
-            
-            @Override
-            public double getValue(double time) {
-              // TODO Auto-generated method stub
-              return 0;
-            }
-          };
+          //Loading al = nodalForcesAsLoading(nodalBoundaryForces, as, (1)*lambda);
+          //al.setId(aload.getLabel());
+          aLoadCase.setLabel(aload.getLabel());
+          //aLoadCase.setLoading(al);
+          aLoadCase.setIsIncremental(false);
+          ConstantFunction asf = new ConstantFunction();
           asf.setAmplitude(1.0);
           asf.setLabel(aload.getLabel());
           aLoadCase.setScalarFunction(sf);
           aLoadCase.setLabel(aload.getLabel());
+          ldc.getLoadCasesList().removeIf(x -> x.getLabel().equals(aLoadCase.getLabel()));
           ldc.add(aLoadCase);
           as.getModel().getLoadCombinationsList().add(ldc);
           SteadyState ss = new SteadyState();
           ss.setSolverType(this.getSolverType());
           Assembler as2 = new FemAssemblerSparse();
+          as.getModel().getScalarFunctionsList().removeIf(x -> x.getLabel().equals(asf.getLabel()));
+          as.getModel().getScalarFunctionsList().add(asf);
           as2.setModel(as.getModel());
-          as2.getModel().getScalarFunctionsList().add(sf);
-          as2.getModel().getScalarFunctionsList().add(asf);
           ss.setAssembler(as2);
+          ldc.setLabel("LoadCombination - ExcavationRegion: " + i + " - Lambda: " + lambda);
           ss.setLoadCombination(ldc);
           ss.execute();
 
