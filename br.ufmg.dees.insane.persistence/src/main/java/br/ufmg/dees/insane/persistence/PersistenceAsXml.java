@@ -14792,6 +14792,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      } else if (solution instanceof TunnelExcavation) {
+    	  if (q == 0) {
+    		  this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + fileName + "-Initial_analysis-LOAD_COMBINATION-000" + ".xml");
+              q++;
+    	  } else {
+    		  this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q - 1)) + ".xml");
+              q++;
+    	  }
       }
     } else {
 
@@ -14854,7 +14862,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileName += "-GlobalEnriched";
       } else if (solution instanceof TunnelExcavation) {
     	  if (q == 0) {
-    		  this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-Initial_analysis" + ".xml");
+    		  this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-Initial_analysis-LOAD_COMBINATION-000" + ".xml");
               q++;
     	  } else {
     		  this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q - 1)) + ".xml");
