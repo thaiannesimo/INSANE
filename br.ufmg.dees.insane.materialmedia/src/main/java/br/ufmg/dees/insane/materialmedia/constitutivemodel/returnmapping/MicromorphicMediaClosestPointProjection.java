@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
 /**
- * This class represents Closest point projection algorithm for a Micromorphic Media.
+ * This class represents Closest point projection algorithm for a Micromorphic Media Plane.
  * @author Aílton Cândido, Leandro Silva
  * @since 12/08/2021
  */
@@ -72,10 +72,7 @@ public class MicromorphicMediaClosestPointProjection extends ReturnMappingAlgori
     IVector q = null;
 
     do {
-      // 2. - Checking the yielding condition and evaluating the residuals flow
-      // rule and the
-      // hardening law
-      // computing the elastic stresses
+      // 2. - Checking the yielding condition and evaluating the residuals flow rule and the hardening law computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
@@ -108,25 +105,24 @@ public class MicromorphicMediaClosestPointProjection extends ReturnMappingAlgori
         conv = false;
       }
 
-      // 3. Computing the elastic moduli and the tangent consistent moduli and
-      // the inverse of
-      // [A] matrix
+      // 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
       IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);
       IMatrix invA = filter.getHeissianMatrix(d, am, mat, cv, previous);
       
+      // It is limited to planar problems!
       IMatrix auxSub11 = new IMatrix(7, 7);
       invA.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
 
-      IMatrix auxSub12 = new IMatrix(7, 9);
-      invA.copySubMatrix(0, 8, 7, 9, 0, 0, auxSub12);
+      IMatrix auxSub12 = new IMatrix(7, 1);
+      invA.copySubMatrix(0, 8, 7, 1, 0, 0, auxSub12);
 
-      IMatrix auxSub21 = new IMatrix(9, 7);
-      invA.copySubMatrix(8, 0, 9, 7, 0, 0, auxSub21);
+      IMatrix auxSub21 = new IMatrix(1, 7);
+      invA.copySubMatrix(8, 0, 1, 7, 0, 0, auxSub21);
 
-      IMatrix auxSub22 = new IMatrix(9, 9);
-      invA.copySubMatrix(8, 8, 9, 9, 0, 0, auxSub22);
+      IMatrix auxSub22 = new IMatrix(1, 1);
+      invA.copySubMatrix(8, 8, 1, 1, 0, 0, auxSub22);
       
-      IMatrix matrixAux1 = new IMatrix(16,16);
+      IMatrix matrixAux1 = new IMatrix(8,8);
       matrixAux1.set(auxSub11, 0, 0);
       matrixAux1.set(auxSub12, 0, 7);
       matrixAux1.set(auxSub21, 7, 0);
@@ -138,15 +134,15 @@ public class MicromorphicMediaClosestPointProjection extends ReturnMappingAlgori
       matrixAux2.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
 
       auxSub12.setZero();
-      matrixAux2.copySubMatrix(0, 7, 7, 9, 0, 0, auxSub12);
+      matrixAux2.copySubMatrix(0, 7, 7, 1, 0, 0, auxSub12);
 
       auxSub21.setZero();
-      matrixAux2.copySubMatrix(7, 0, 9, 7, 0, 0, auxSub21);
+      matrixAux2.copySubMatrix(7, 0, 1, 7, 0, 0, auxSub21);
 
       auxSub22.setZero();
-      matrixAux2.copySubMatrix(7, 7, 9, 9, 0, 0, auxSub22);
+      matrixAux2.copySubMatrix(7, 7, 1, 1, 0, 0, auxSub22);
       
-      IMatrix a = new IMatrix(17,17);
+      IMatrix a = new IMatrix(9,9);
       
       a.set(auxSub11, 0, 0);
       a.set(auxSub12, 0, 8);
@@ -172,7 +168,11 @@ public class MicromorphicMediaClosestPointProjection extends ReturnMappingAlgori
       IVector internalVariablesInc = filter.getInternalVariblesIncrements(aux6, am);
 
       // 6. Updating the state variables and the consistency parameters
-      plasticStrain = plasticStrain.add2(plasticStrainsInc);
+      for (int i = 1; i <= 6; i++) {
+        for (int j = 1; j <= 6; j++) {
+          plasticStrain.setValue(i, j, plasticStrain.getValue(i, j) + plasticStrainsInc.getValue(i, j));
+        }
+      }      
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
       alpha = alpha.add2(internalVariablesInc);
@@ -180,10 +180,6 @@ public class MicromorphicMediaClosestPointProjection extends ReturnMappingAlgori
 
       dGamma += d2Gamma;
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
-      
-//      if (Double.isNaN(dGamma)) {
-//        System.out.println("Teste");
-//      }
 
       k++;
     } while (!conv);

@@ -1445,10 +1445,97 @@ public class Tensor implements Serializable {
    */
   public final Tensor add2(Tensor t2) {
     IMatrix aux1 = new IMatrix(this.tensor);
-    IMatrix aux2 = new IMatrix(t2.getTensor());
-    IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
-    aux3.add(aux1, aux2);
-    return this.toTensor(aux3, this.getOrder(), this.getDimension());
+    IMatrix aux2 = new IMatrix(t2.getTensor()); 
+    try {
+      
+      IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol()); 
+      aux3.add(aux1, aux2);
+      return this.toTensor(aux3, this.getOrder(), this.getDimension());
+      
+    } catch (Exception e) { // Applicable to cases where the dimension of this tensor is greater than that of tensor t2 and the order is equal.
+      
+      if (this.getOrder() == t2.getOrder()) {
+        int dim;
+        Tensor aux3;
+        if (this.getDimension()[0] > t2.getDimension()[0]) {
+          aux3 = new Tensor(this.getOrder(), this.getDimension()[0]);
+          aux3.setTensor(aux1);
+          dim = t2.getDimension()[0];
+        } else {
+          throw (new MismatchedSizeException());
+        }
+       
+        switch (this.getOrder()) {
+          case 1:
+            for (int i = 1; i <= dim; i++) {
+              aux3.setValue(i, aux3.getValue(i) + t2.getValue(i));
+            }            
+            break;
+          case 2:
+            for (int i = 1; i <= dim; i++) {
+              for (int j = 1; j <= dim; j++) {
+                aux3.setValue(i, j, aux3.getValue(i,j) + t2.getValue(i,j));
+              }
+            }
+            break;
+          case 3:
+            for (int i = 1; i <= dim; i++) {
+              for (int j = 1; j <= dim; j++) {
+                for (int k = 1; k <= dim; k++) {
+                  aux3.setValue(i, j, k, aux3.getValue(i,j,k) + t2.getValue(i,j,k));
+                }
+              }
+            }
+            break;
+          case 4:
+            for (int i = 1; i <= dim; i++) {
+              for (int j = 1; j <= dim; j++) {
+                for (int k = 1; k <= dim; k++) {
+                  for (int l = 1; l <= dim; l++) {
+                    aux3.setValue(i, j, k, l, aux3.getValue(i,j,k,l) + t2.getValue(i,j,k,l));
+                  }
+                }
+              }
+            }
+            break;
+          case 5:
+            for (int i = 1; i <= dim; i++) {
+              for (int j = 1; j <= dim; j++) {
+                for (int k = 1; k <= dim; k++) {
+                  for (int l = 1; l <= dim; l++) {
+                    for (int m = 1; m <= dim; m++) {
+                      aux3.setValue(i, j, k, l, m, aux3.getValue(i,j,k,l,m) + t2.getValue(i,j,k,l,m));
+                    }
+                  }
+                }
+              }
+            }
+            break;
+          case 6:
+            for (int i = 1; i <= dim; i++) {
+              for (int j = 1; j <= dim; j++) {
+                for (int k = 1; k <= dim; k++) {
+                  for (int l = 1; l <= dim; l++) {
+                    for (int m = 1; m <= dim; m++) {
+                      for (int n = 1; n <= dim; n++) {
+                        aux3.setValue(i, j, k, l, m, n, aux3.getValue(i,j,k,l,m,n) + t2.getValue(i,j,k,l,m,n));
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            break;
+          default:
+            break;
+        }
+        
+        return aux3;
+        
+      } else {
+        throw (new MismatchedSizeException());
+      }
+    }
   }
 
   /**

@@ -57,7 +57,7 @@ public class MicromorphicMediaCuttingPlane extends ReturnMappingAlgorithm {
   @Override
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
       throws ReturnNotAchieved {
-    // Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
+    // Simo and Hughes "Cutting Plane" Algorithm pag. 149.
     Tensor totalStrain = new Tensor(2,9);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
 
@@ -98,7 +98,9 @@ public class MicromorphicMediaCuttingPlane extends ReturnMappingAlgorithm {
 
       // 3. Compute increment to plastic consistency parameter
       IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);
-      IMatrix compliance = (IMatrix) cv.get("COMPLIANCE_MATRIX");
+      IMatrix totalCompliance = (IMatrix) cv.get("COMPLIANCE_MATRIX");
+      IMatrix compliance = new IMatrix(8,8);
+      totalCompliance.copySubMatrix(0, 0, 8, 8, 0, 0, compliance);
       IVector yieldGradStress = filter.getYieldGradStress(am, mat, cv, previous);
       IVector yieldGradInternalVar = filter.getYieldGradInternalVar(am, mat, cv, previous);
       double aux1 = yieldGradStress.dot(compliance.mul(yieldGradStress));
@@ -110,7 +112,11 @@ public class MicromorphicMediaCuttingPlane extends ReturnMappingAlgorithm {
 
       // 4. Update state variables and consistency parameter
       Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);
-      plasticStrain = plasticStrain.add2(plasticStrainsInc);
+      for (int i = 1; i <= 6; i++) {
+        for (int j = 1; j <= 6; j++) {
+          plasticStrain.setValue(i, j, plasticStrain.getValue(i, j) + plasticStrainsInc.getValue(i, j));
+        }
+      }
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
       // IVector internalVariablesINC =
