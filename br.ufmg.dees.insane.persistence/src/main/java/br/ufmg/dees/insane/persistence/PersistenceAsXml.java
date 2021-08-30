@@ -12310,6 +12310,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String auxElm = elm.getClass().getSimpleName();
             if (model instanceof GFemModel) {
               auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
+              if (((GFemElement) elm).simplifiedIsStep3()) {
+                auxShape = elm.getShape().getOriginalShape().getOriginalShape().getClass().getSimpleName();
+              }
               auxElm = ((GFemElement) elm).getElm().getClass().getSimpleName();
             }
             if (model instanceof XFemModel) {
@@ -13525,40 +13528,40 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   exactElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(exactError.get(0)))));
                   elmNode.addChild(exactElmNodalError);
                 }
-                  if (elm instanceof GFemElement && ((GFemElement) elm).elementValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
+                if (elm instanceof GFemElement && ((GFemElement) elm).elementValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
 
-                    OMElement nodalLocalDomain = fac.createOMElement("NodalLocalDomain", omNs);
-                    fmt.applyPattern("0.000000000E00"); // rps
+                  OMElement nodalLocalDomain = fac.createOMElement("NodalLocalDomain", omNs);
+                  fmt.applyPattern("0.000000000E00"); // rps
 
-                    ArrayList<Double> localD = en.getElementNodeValues(ElementNode.LOCAL_DOMAIN).getDoublePointValue();
-                    nodalLocalDomain.addChild(fac.createOMText(String.valueOf(fmt.format(localD.get(0)))));
-                    elmNode.addChild(nodalLocalDomain);
+                  ArrayList<Double> localD = en.getElementNodeValues(ElementNode.LOCAL_DOMAIN).getDoublePointValue();
+                  nodalLocalDomain.addChild(fac.createOMText(String.valueOf(fmt.format(localD.get(0)))));
+                  elmNode.addChild(nodalLocalDomain);
 
-                  }
-                  // if (((GFemModel) model).isEnergyNormErrorEstimation()) {
-                  //
-                  //// // Creating elements "NodalLocalEffectivityIndex"
-                  // OMElement nodalLocalEffectivityIndex =
-                  // fac.createOMElement("NodalLocalEffectivityIndex", omNs);
-                  // fmt.applyPattern("0.000000000E00"); // rps
-                  //
-                  // ArrayList<Double> localeff =
-                  // en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
-                  // nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
-                  // elmNode.addChild(nodalLocalEffectivityIndex);
-                  //
-                  //
-                  // // Creating elements "NodalRecovSolutionError"
-                  // OMElement nodalRecovSolutionError =
-                  // fac.createOMElement("NodalRecovSolutionError", omNs);
-                  // fmt.applyPattern("0.000000000E00"); // rps
-                  //
-                  // ArrayList<Double> recovError =
-                  // en.getElementNodeValues(ElementNode.RECOV_ERROR).getDoublePointValue();
-                  // nodalRecovSolutionError.addChild(fac.createOMText(String.valueOf(fmt.format(recovError.get(0)))));
-                  // elmNode.addChild(nodalRecovSolutionError);
-                  //
-                  // }
+                }
+                // if (((GFemModel) model).isEnergyNormErrorEstimation()) {
+                //
+                //// // Creating elements "NodalLocalEffectivityIndex"
+                // OMElement nodalLocalEffectivityIndex =
+                // fac.createOMElement("NodalLocalEffectivityIndex", omNs);
+                // fmt.applyPattern("0.000000000E00"); // rps
+                //
+                // ArrayList<Double> localeff =
+                // en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
+                // nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
+                // elmNode.addChild(nodalLocalEffectivityIndex);
+                //
+                //
+                // // Creating elements "NodalRecovSolutionError"
+                // OMElement nodalRecovSolutionError =
+                // fac.createOMElement("NodalRecovSolutionError", omNs);
+                // fmt.applyPattern("0.000000000E00"); // rps
+                //
+                // ArrayList<Double> recovError =
+                // en.getElementNodeValues(ElementNode.RECOV_ERROR).getDoublePointValue();
+                // nodalRecovSolutionError.addChild(fac.createOMText(String.valueOf(fmt.format(recovError.get(0)))));
+                // elmNode.addChild(nodalRecovSolutionError);
+                //
+                // }
 
                 // GMF END
 

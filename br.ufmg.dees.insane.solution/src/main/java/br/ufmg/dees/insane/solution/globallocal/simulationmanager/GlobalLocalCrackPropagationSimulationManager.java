@@ -900,7 +900,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // *********************************** LOCAL PROBLEM
     // ***********************************
 
-    IPoint3d newSecondP = new IPoint3d(2.0, 4.0, 0.0);
+    IPoint3d newSecondP = new IPoint3d(2.0001, 4.0001, 0.0);
     this.setInitialSecondPoint(newSecondP);
     // Builds a new local model at the beginning of each global-local cycle:
     localSetuper.buildLocalProblem();

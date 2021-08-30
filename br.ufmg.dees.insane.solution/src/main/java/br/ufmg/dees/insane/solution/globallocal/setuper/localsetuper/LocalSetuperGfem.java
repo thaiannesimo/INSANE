@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.RmThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
@@ -518,7 +519,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     return localDomain;
 
   }
-  
+
   /**
    * Returns a list with global elements for the adaptive local domain. This
    * list includes only the elements with the highest estimated errors. .
@@ -557,20 +558,77 @@ public class LocalSetuperGfem extends LocalSetuper {
       // Starting with the enrichment zone of the previous global-local cycle:
       enrZoneElements.addAll(previousEnrichmentZone);
 
+      // this.sortByError(enrZoneElements);
+      //
+      // Element highestElement = null;
+      //
+      // highestElement = enrZoneElements.get(enrZoneElements.size() - 1);
+      // System.out.println("Element with the highest error = " +
+      // highestElement.getLabel());
+      //
+      // double highestElementError = (double)
+      // highestElement.getElementValues(GFemElement.ERROR_ZZBD);
+      //
+      // // The percentage of the global error:
+      // double errorParam = this.simulationManager.getErrorParam();
+      //
+      // // The error tolerance:
+      // double tol = errorParam * highestElementError;
+      // System.out.println("Tolerance = " + tol);
+
       this.sortByError(enrZoneElements);
+      double cloudError = 0.0;
+      if (this.simulationManager.getGlobalLocalDataManager().getCloudError() == 0.0) {
+        ArrayList<Element> cloud = new ArrayList<Element>();
+        Element crackElement = this.getCrackTipElement();
 
-      Element highestElement = null;
+        // Crack tip inside an element
+        if (crackElement != null) {
+          cloud.add(crackElement);
 
-      highestElement = enrZoneElements.get(enrZoneElements.size() - 1);
-      System.out.println("Element with the highest error = " + highestElement.getLabel());
+          for (ElementNode n : crackElement.getIncidence()) {
+            ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
+            for (Element auxElem : auxCloud) {
+              if (!cloud.contains(auxElem)) {
+                cloud.add(auxElem);
 
-      double highestElementError = (double) highestElement.getElementValues(GFemElement.ERROR_ZZBD);
+              }
+            }
+
+          }
+
+        }
+        // Crack tip lies in a node:
+        else {
+          cloud = this.getCrackNodeCloud();
+
+        }
+        System.out.println("Cloud:");
+        for (Element e : cloud) {
+          System.out.println(e.getLabel());
+        }
+
+        cloudError = zz_globalProblem.getEstimatedErrorWithoutSquare(cloud);
+
+        cloudError = cloudError / (cloud.size());
+        System.out.println("Cloud error = " + cloudError);
+        this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+      } else {
+        cloudError = this.simulationManager.getGlobalLocalDataManager().getCloudError();
+      }
+
+      double maxError = (double) enrZoneElements.get(enrZoneElements.size() - 1).getElementValues(GFemElement.ERROR_ZZBD);
+      System.out.println("Max error = " + maxError);
+
+      double enrZoneError = zz_globalProblem.getEstimatedErrorWithoutSquare(enrZoneElements);
+      enrZoneError = enrZoneError / (enrZoneElements.size());
+      System.out.println("Average error in the enrichment zone = " + enrZoneError);
 
       // The percentage of the global error:
       double errorParam = this.simulationManager.getErrorParam();
 
       // The error tolerance:
-      double tol = errorParam * highestElementError;
+      double tol = errorParam * cloudError;
       System.out.println("Tolerance = " + tol);
 
       int step = 0;
@@ -786,7 +844,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     return enrZoneElements;
 
   }
-  
+
   /**
    * Selects the elements and nodes intersecting the crack segment.
    * 
@@ -1971,17 +2029,17 @@ public class LocalSetuperGfem extends LocalSetuper {
     IPoint3d lastCrackTip = simulationManager.getInitialSecondPoint();
 
     ListIterator<Element> elements = simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().listIterator();
-
     while (elements.hasNext()) {
       Element globalElement = elements.next();
 
       // First crack tip
-      if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(lastCrackTip.getX(), lastCrackTip.getY()), globalElement.getVertices())) {
+      if (ComputationalGeometry.isPointInPolygon(new IPoint3d(lastCrackTip.getX(), lastCrackTip.getY()), globalElement.getVertices())) {
         lastCrackTipElement = globalElement;
         break;
       }
 
     }
+
     return lastCrackTipElement;
   }
 
@@ -2362,8 +2420,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
-  
-
   /**
    * This method returns the layer adjacent to the list of global elements
    * provided.
@@ -2394,8 +2450,6 @@ public class LocalSetuperGfem extends LocalSetuper {
     return newLayer;
 
   }
-
- 
 
   /**
    * Returns the sorted error list (ascending order)
@@ -2489,7 +2543,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @param model A model.
    * @return A list with the cloud elements.
    */
-  public ArrayList<Element> getNodeCloud(Node node) {
+  public ArrayList<Element> getLocalNodeCloud(Node node) {
     ArrayList<Element> cloud = new ArrayList<Element>();
 
     for (Element element : this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
@@ -2497,6 +2551,55 @@ public class LocalSetuperGfem extends LocalSetuper {
         // Comparing the node coordinates instead of the labels
         IPoint3d nodeCoords = elementNode.getNode().getPoint();
         if (node.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
+
+  /**
+   * Given a model and a node, returns the node cloud (all the elements that
+   * contain this node).
+   * 
+   * @author Humberto Monteiro
+   * @param node Some node.
+   * @param model A model.
+   * @return A list with the cloud elements.
+   */
+  public ArrayList<Element> getGlobalNodeCloud(Node node) {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    for (Element element : this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (node.getPoint().equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
+
+  /**
+   * Returns the cloud of elements containing the crack tip. Works only if the
+   * crack tip lies in a node.
+   * 
+   * @return
+   */
+  public ArrayList<Element> getCrackNodeCloud() {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    IPoint3d crackTip = this.simulationManager.getInitialSecondPoint();
+
+    for (Element element : this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (crackTip.equals(nodeCoords)) {
           cloud.add(element);
 
         }
@@ -2529,7 +2632,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // The cloud of the corner node:
 
-    ArrayList<Element> cloud = this.getNodeCloud(cornerNode);
+    ArrayList<Element> cloud = this.getLocalNodeCloud(cornerNode);
 
     System.out.println("\nEnriched nodes:");
     for (Element cloudElement : cloud) {

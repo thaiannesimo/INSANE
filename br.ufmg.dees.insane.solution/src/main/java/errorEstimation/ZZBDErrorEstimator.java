@@ -2960,6 +2960,25 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     return errorSum;
 
   }
+
+  /**
+   * Returns the sum of the estimated errors in each element of the list.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getEstimatedErrorWithoutSquare(ArrayList<Element> elemList) {
+
+    double errorSum = 0.0;
+
+    for (Element e : elemList) {
+      double errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.ERROR_ZZBD);
+
+      errorSum += errorNorm;
+    }
+
+    return errorSum;
+
+  }
   // END METHODS
 
   // BEGIN METHODS FROM SUPERCLASS
