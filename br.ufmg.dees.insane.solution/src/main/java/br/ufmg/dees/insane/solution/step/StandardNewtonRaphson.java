@@ -229,7 +229,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     sel.setSystem(cuu, p);
     sel.solveEquations();
     dxp = sel.getXVector();
-
+   
+//    sel.setBVector(this.constantLoad);
+//    sel.solveEquations();
+//    IVector dc = sel.getXVector();
+//    dxp.add(dc); 
+    
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();

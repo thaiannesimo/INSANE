@@ -1,19 +1,19 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
-import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import java.util.HashMap;
-
 public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveModel {
+  
   private static final long serialVersionUID = 1L;
+  
   private String label = this.getClass().getSimpleName();
+  
   private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
   private static final String SECANT_MODULUS = "SECANT_MODULUS";
 
@@ -63,24 +63,34 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
 
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     CohesiveMaterial cohesiveMat = (CohesiveMaterial) mat;
+    
+    //CMOD
     double stress;
     double w = e.getElement(0);
     stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
+    
+    //CMSD
+//    double t;
+//    double ws = e.getElement(1);
+//    t = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(ws));
 
     IVector s = new IVector(2);
-    //IVector s = new IVector(1);
     s.setElement(0, stress);
-
+    s.setElement(1, 0);
+    
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
     IVector tangModulus = new IVector(am.getNumberOfDualInternalVariables());
 
     IMatrix aux1 = cohesiveMat.getPs(w);
     secModulus.setElement(0, aux1.getElement(0, 0));
+    secModulus.setElement(1, aux1.getElement(1, 1));
     IMatrix aux2 = cohesiveMat.getPt(w);
     tangModulus.setElement(0, aux2.getElement(0, 0));
+    tangModulus.setElement(1, aux2.getElement(1, 1));
+    
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, secModulus);
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, tangModulus);
-
+    
     return s;
   }
 

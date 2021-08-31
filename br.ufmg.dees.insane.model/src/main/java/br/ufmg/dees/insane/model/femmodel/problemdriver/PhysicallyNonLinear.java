@@ -93,6 +93,7 @@ public class PhysicallyNonLinear extends Parametric {
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+      
       finalStiffnessMatrix.add(stiffnessMatrix);
     }
     return (finalStiffnessMatrix);

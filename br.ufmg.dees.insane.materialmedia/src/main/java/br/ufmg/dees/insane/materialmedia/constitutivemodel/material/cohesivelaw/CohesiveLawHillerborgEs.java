@@ -159,6 +159,10 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
     if (w > wc) {
       kt = -0.0000001;
     }
+    if (w < 0.0) {
+      kt = 1000000000.0;
+    }
+    
     return kt;
   }
 
@@ -179,6 +183,12 @@ public class CohesiveLawHillerborgEs implements BondLaw, CohesiveLaw, Serializab
     }
     if (w > wc) {
       ks = -0.0000001;
+    }
+    if (w > wc) {
+      ks = -0.0000001;
+    }
+    if (w < 0.0) {
+      ks = 10000000000000.0;
     }
 
     return ks;

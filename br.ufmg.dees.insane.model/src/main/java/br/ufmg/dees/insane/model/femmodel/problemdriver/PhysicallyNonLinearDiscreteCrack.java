@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -9,6 +10,7 @@ import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
@@ -44,7 +46,6 @@ public class PhysicallyNonLinearDiscreteCrack extends PhysicallyNonLinear{
     }
 
     return internalForce;
-
   }
   
 }
