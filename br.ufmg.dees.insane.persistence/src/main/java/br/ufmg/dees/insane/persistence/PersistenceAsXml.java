@@ -8227,7 +8227,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 						}
 						// ---------------------------------------------------------
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim()
-								.equals("CrackEnrichmentModeI")) {
+								.equals(CrackEnrichmentMode1.class.getSimpleName())) {
 							enrich = new CrackEnrichmentMode1();
 							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
@@ -8294,7 +8294,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 							}
 						}
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim()
-								.equals("CrackEnrichmentModeII")) {
+								.equals(CrackEnrichmentMode2.class.getSimpleName())) {
 							enrich = new CrackEnrichmentMode2();
 							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
@@ -12386,7 +12386,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			fsym.setDecimalSeparator('.');
 			fmt.setDecimalFormatSymbols(fsym);
 
-			if (DiscontinuityType.equals("DiscontinuityByGfem")) {
+			if (DiscontinuityType.equals(DiscontinuityByGfem.class.getSimpleName())) {
 				// All the objects which will be serializes are referenced here
 				DiscontinuityByGfem discontinuity;
 
@@ -12572,6 +12572,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			heavisideApproachTitle.addChild(
 					fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackHeavisideApproach().trim()));
 			elmIsWithCrackPropagation.addChild(heavisideApproachTitle);
+			
+			OMElement crackIncrTitle = fac.createOMElement("CrackIncrement", omNs);
+			crackIncrTitle.addChild(
+					fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).getCrackIncrement())));
+			elmIsWithCrackPropagation.addChild(crackIncrTitle);
 
 			elmModel.addChild(elmIsWithCrackPropagation);
 			docOutput = root;
