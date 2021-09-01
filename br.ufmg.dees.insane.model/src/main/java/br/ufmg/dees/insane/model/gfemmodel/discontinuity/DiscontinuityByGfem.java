@@ -136,7 +136,7 @@ public class DiscontinuityByGfem {
 	 * Crack size increment, prescribed by the user
 	 */
 
-	private double increment;
+	private double increment = 0.0;
 	
 	private double integRadius = 30;
 
@@ -1934,6 +1934,11 @@ public class DiscontinuityByGfem {
 		IPoint3d firstElementPoint;
 		IPoint3d secondElementPoint;
 		IPoint3d directionVector;
+		
+		//Initializing crack increment for notches
+		if (this.increment == 0.0) {
+			this.increment = ((GFemModelDiscreteCrack) model).getCrackIncrement();
+		}
 
 		// Update first point.
 		if (isThisTheFirstCrackSegment) {
