@@ -1285,6 +1285,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(MicroPolarPlaneStressUnscaled.class.getSimpleName())) {
         return new MicroPolarPlaneStressUnscaled();
       }
+    if (s.equals(MicroPolarPlaneStrainUnscaled.class.getSimpleName())) {
+    	return new MicroPolarPlaneStrainUnscaled();
+    }
     if (s.equals(MicroPolarPlaneStressMfree.class.getSimpleName())) {
       return new MicroPolarPlaneStressMfree();
     }

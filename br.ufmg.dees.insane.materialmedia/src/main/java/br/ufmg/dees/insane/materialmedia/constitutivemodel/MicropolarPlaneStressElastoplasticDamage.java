@@ -170,8 +170,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 //		cv.put(Degeneration.IVAR, e);
 
 		//Get the trial plastic and damage states
-		IVector plasticStrain = (IVector) previous.get(
-				MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN);
+		IVector plasticStrain = new IVector((IVector) previous.get(
+				MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN));
 		double plasticHardening = (double) previous.get(
 				MicropolarPlaneStressElastoplasticDamage.PLASTIC_HARDENING);
 		double damage = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
@@ -671,7 +671,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		previous.put(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING, 
 				cv.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING));
 		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN, 
-				cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN));
+				new IVector((IVector) cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_STRAIN)));
 		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_MULTIPLIER, 
 				cv.get(MicropolarPlaneStressElastoplasticDamage.PLASTIC_MULTIPLIER));
 		previous.put(MicropolarPlaneStressElastoplasticDamage.PLASTIC_HARDENING, 
