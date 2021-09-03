@@ -292,6 +292,11 @@ public abstract class LineMeshing {
       return;
     }
 
+    //* added ago2021
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.AS_DEFINED_BY_MODEL)) {
+      return;
+    }
+    
     System.out.print("\nError defining elements discontinuities. " + "<< " + SolverPreDefinedModel.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
@@ -445,18 +450,36 @@ public abstract class LineMeshing {
     double[] flb = new double[2];
     flb[0] = dmlb;
     flb[1] = dflb;
-
-    for (int j = 0; j < edge.getElementsList().size(); j++) {
-
-      if (j == 0) {
-        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, ilb);
-      } else if (j == edge.getElementsList().size() - 1) {
-        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, flb);
-      } else {
-        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, mlb);
+    
+    double[] iflb = new double[2];
+    iflb[0] = dilb;
+    iflb[1] = dflb;
+        
+    if (edge.getElementsList().size() == 1) {
+      edge.getElementsList().get(0).setElementValues(BemElement.LAMBDA, iflb);
+    } else {
+      for (int j = 0; j < edge.getElementsList().size(); j++) {
+        if (j == 0) {
+          edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, ilb);
+        } else if (j == edge.getElementsList().size() - 1) {
+          edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, flb);
+        } else {
+          edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, mlb);
+        }
       }
-
     }
+
+//    for (int j = 0; j < edge.getElementsList().size(); j++) {
+//
+//      if (j == 0) {
+//        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, ilb);
+//      } else if (j == edge.getElementsList().size() - 1) {
+//        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, flb);
+//      } else {
+//        edge.getElementsList().get(j).setElementValues(BemElement.LAMBDA, mlb);
+//      }
+//
+//    }
 
   }
 

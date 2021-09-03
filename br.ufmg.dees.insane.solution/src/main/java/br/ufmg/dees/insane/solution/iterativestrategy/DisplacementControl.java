@@ -191,12 +191,19 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
    * @return the eqCtrl.
    */
   public int getDisplacementControlEquation() {
-    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    // checar se o nó de controle está na lista de nós, se não, tentar transferir para outro próximo
+    int eqNumber = 0;
+    try {
+      eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+    } catch (NullPointerException e) {
+      System.out.print("\n\n   Error : check if the defined control node exists!\n\n");
+    }
+//    int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
     if (this.step.getAssembler().getModel() instanceof BemModel) {
       return eqNumber - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
     } else {
       return eqNumber;
     }
   }
-
+  
 }

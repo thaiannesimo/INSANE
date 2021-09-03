@@ -126,17 +126,28 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     IMatrix natCoords = new IMatrix(2, 4);
 
     // xi1
+//    natCoords.setElement(0, 0, -d1);
+//    natCoords.setElement(0, 1, +d2);
+//    natCoords.setElement(0, 2, +d2);
+//    natCoords.setElement(0, 3, -d1);
+//---------------------------------------------------------apc
     natCoords.setElement(0, 0, -d1);
     natCoords.setElement(0, 1, +d2);
-    natCoords.setElement(0, 2, +d2);
-    natCoords.setElement(0, 3, -d1);
-
+    natCoords.setElement(0, 2, +d3);
+    natCoords.setElement(0, 3, -d4);
+//---------------------------------------------------------    
+    
     // xi2
-    natCoords.setElement(1, 0, -d3);
-    natCoords.setElement(1, 1, -d3);
-    natCoords.setElement(1, 2, +d4);
+//    natCoords.setElement(1, 0, -d3);
+//    natCoords.setElement(1, 1, -d3);
+//    natCoords.setElement(1, 2, +d4);
+//    natCoords.setElement(1, 3, +d4);
+//---------------------------------------------------------apc
+    natCoords.setElement(1, 0, -d1);
+    natCoords.setElement(1, 1, -d2);
+    natCoords.setElement(1, 2, +d3);
     natCoords.setElement(1, 3, +d4);
-
+//---------------------------------------------------------
     return natCoords;
 
   }

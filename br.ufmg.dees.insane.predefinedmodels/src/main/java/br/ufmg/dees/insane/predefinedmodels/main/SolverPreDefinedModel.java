@@ -61,28 +61,30 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BAR;
   
   private static MethodSelector method = MethodSelector.AUTO;
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 8;  //@ default = 8
+  private static int threadsToAssembly = 4;  //@ default = 8
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // *
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -121,9 +123,9 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
-  private static Integer numberOfStepsStep = 40;
+  private static Integer numberOfStepsInitial = 50;  //100
+  private static Integer numberOfStepsFinal = 50;    //100
+  private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
   private static Integer sizeFactorFinal = 1;
@@ -135,24 +137,24 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // *
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // *
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // LINEAR
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // CELL_WITH_EMBEDDED_DISCONT
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.HEXAHEDRAL;
 
-  private static boolean domainDiscretization = true;    // *
+  private static boolean domainDiscretization = true;    // true
 
-  private static boolean progressiveCellActivation = false;    // *
+  private static boolean progressiveCellActivation = false;    // true
 
   private static boolean allowStrayNodes = false;
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;
-  private static Double boundaryLambda = 0.7;
-  private static Double boundaryDeltaTheta = Math.PI / 8.0;
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda... ver ex. BemCsdaRectangularStrip4.java
+  private static Double boundaryLambda = 0.7;   //0.7
+  private static Double boundaryDeltaTheta = Math.PI / 8.0; 
 
   private static DomainContinuity domainElementsContinuity = DomainContinuity.IMPOSE_CONTINUITY;
   private static Double domainLambda = 0.6;
@@ -314,8 +316,8 @@ public class SolverPreDefinedModel {
       }
 
       if (!getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
-        System.out.print("\nYou better not allow DOMAIN_DISCRETIZATION " + "and BOUNDARY ELEMENTS DISCONTINUITY. \n\n");
-        throw new UnsupportedOperationException();
+        System.out.print("\n\nYou better not allow DOMAIN_DISCRETIZATION " + "and BOUNDARY ELEMENTS DISCONTINUITY. (?) \n");
+//        throw new UnsupportedOperationException();
       }
 
       if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES) && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
@@ -1373,6 +1375,7 @@ public class SolverPreDefinedModel {
     BEM_CSDA_3D_AREIAS_BELYTSCHKO2005,
     BEM_CSDA_AREIAS_BELYTSCHKO2005,
     BEM_CSDA_ECHAVES2003,
+    BEM_CSDA_SIMPLE_BAR,
     BEM_CSDA_3D_PETERSSON_3
   }
 

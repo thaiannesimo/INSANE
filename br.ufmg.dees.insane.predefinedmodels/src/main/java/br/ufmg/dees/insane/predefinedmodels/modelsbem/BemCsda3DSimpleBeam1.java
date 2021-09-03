@@ -78,9 +78,9 @@ public class BemCsda3DSimpleBeam1 extends BemModelInstance {
   
   // ----------------------------------------------
 
-  private static int ndivX = 30;
-  private static int ndivY = 10;
-  private static int ndivZ = 5;
+  private static int ndivX = 1;
+  private static int ndivY = 1;
+  private static int ndivZ = 1;
   private static int ndivStrip = 1;
 
   // ----------------------------------------------

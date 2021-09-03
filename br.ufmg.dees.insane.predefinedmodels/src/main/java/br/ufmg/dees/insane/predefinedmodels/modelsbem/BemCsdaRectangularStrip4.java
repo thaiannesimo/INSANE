@@ -36,23 +36,22 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /** A class to represent a rectangular strip under traction and a cell with embedded discontinuity. */
-    
 public class BemCsdaRectangularStrip4 extends BemModelInstance {    
 
   private static double a = 1.0;
 
-  private static double dE = 100.0 * a;
+  private static double dE = 10.0 * a;   // 100.0 * a
   private static double dNu = 0.2;
     
-  private static double ft = 1.0;
-  private static double gf = 0.02;
-  private static double chLength = 400.0;
+  private static double ft = 2.0;   // 1.0
+  private static double gf = 0.1;    // 0.02
+  private static double chLength = 40.0;   // 400.0
 
-  private static Double length = 1.0 * a;
-  private static Double height = 1.0 * a;
+  private static Double length = 10.0 * a;   // 1.0 * a
+  private static Double height = 10.0 * a;   // 1.0 * a
 
-  private static int nunFactorlessElementsL = 1;
-  private static int nunFactorlessElementsH = 1;
+  private static int nunFactorlessElementsL = 2;
+  private static int nunFactorlessElementsH = 2;
 
   private static double q = 1.0 * a;
 
@@ -118,8 +117,25 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
 
     }
 
+//  @Override
+//  public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+//
+//  }
   @Override
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+    double lambda = SolverPreDefinedModel.getBoundaryLambda();
+    
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), 1., SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDA", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.);
+
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), 1.0, 1.0, lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDA", edgesGeometryI), 1.);
 
   }
 

@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
@@ -141,9 +142,12 @@ public class BemMesh3D extends BemMesh {
 
 
   @Override
-  public void setImposedElementDiscontinuities() {
-    // TODO Auto-generated method stub
-
+  public void setImposedElementDiscontinuities() {  // ***************************************************** ?????
+//
+//    BemModel model = getModel();
+//    LineMeshing.setImposedElementDiscontinuities(model);
+//    AreaMeshing.setImposedElementDiscontinuities(model);
+//
   }
 
   @Override

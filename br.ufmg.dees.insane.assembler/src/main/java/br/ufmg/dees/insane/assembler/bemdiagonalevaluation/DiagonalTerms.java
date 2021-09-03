@@ -173,34 +173,34 @@ public abstract class DiagonalTerms {
    */
   public void contributionForBoundaryDiagonal(IMatrix matMij, IMatrix matCuu, IMatrix matCup, 
       BemNode ccp, ArrayList<BemElement> nbnElements) {
-
+                                          // (mTij.scale2(-1.0),   mAdisp,      mBdisp,      ccp, nbnElements)
     int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
     ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
     for (int j = 0; j < ccpDoF; j++) {
       for (int k = 0; k < ccpDoF; k++) {
 
-        double coefficient = matMij.getElement(k, j);
+        double coefficient = matMij.getElement(k, j);               // um termo de mTij
 
-        if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+        if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {   // se incógnita é deslocam., soma à matriz mBdisp
 
           coefficient = coefficient / nbnElements.size();
 
-          for (int t = 0; t < nbnElements.size(); t++) {
+          for (int t = 0; t < nbnElements.size(); t++) {      //  loop para cada elemento que compartilha o nó
 
-            int nodeLocId = nbnElements.get(t).coincidesWithWhichIncidence(ccp);
-            ElementNode cen = nbnElements.get(t).getIncidence().get(nodeLocId);
-            ArrayList<Integer> cenExpEquations = cen
+            int nodeLocId = nbnElements.get(t).coincidesWithWhichIncidence(ccp);      // posição do nó na incidenca do elem.
+            ElementNode cen = nbnElements.get(t).getIncidence().get(nodeLocId);       // ElementNode com nó da incidencia
+            ArrayList<Integer> cenExpEquations = cen                                  // lista de cenExpEquations de nós do elem.
                 .getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
             matCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, -coefficient);
-
+                // posição : linha do pto de coloc. , coluna da equação do nó nos elementos ===>> alterar p/ desocntinhidade ???
           }
 
-        } else {
+        } else {                                                            // se incógnita é traction, soma à matriz mAdisp
 
           matCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, coefficient);
-
+                // posição :  linha do pto de colocação , coluna do pto de colocação (situação mais simples)
         }
       }
     }

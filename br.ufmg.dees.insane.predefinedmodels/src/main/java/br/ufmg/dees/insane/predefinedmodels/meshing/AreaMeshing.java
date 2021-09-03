@@ -724,5 +724,78 @@ public abstract class AreaMeshing {
     return n;
 
   }
+  
+   /**
+   * Set pre-defined value of lambda for the elements wich have nodes at the surface boards
+   * @param model A BemModel
+   * @param surface A GeometrySurface
+   * @param lambda A double
+   */
+  public static void setSurfaceEdgesElementsLambdas(BemModel model, GeometrySurface surface, double lambda) {
 
+    ArrayList <Node> nodesList = new ArrayList<Node>();
+    
+    for (int i = 0; i < surface.getSurfaceBoundaries().size(); i++) {
+      GeometryEdge boundary = surface.getSurfaceBoundaries().get(i);
+      for (int j = 0; j < boundary.getNodesList().size(); j++) {
+        Node node = boundary.getNodesList().get(j);
+        if (!nodesList.contains(node)) {
+          nodesList.add(node);          
+        }
+      } // each edge
+    }   // each surface edge
+    
+    for (int k = 0; k < model.getElementsList().size(); k++) {
+      double[] lb = new double[4];
+      BemElement elem = (BemElement) model.getElementsList().get(k);
+      boolean affected = false;
+      if (!elem.isInternal()) {
+        for (int l = 0; l < elem.getIncidence().size(); l++) {
+          if (nodesList.contains(elem.getIncidence().get(l).getNode())) {
+            lb[l] = lambda;
+            affected = true;
+          } else {
+            lb[l] = 1.0;
+          }
+        }
+        if (affected) {
+          elem.getElementValues().put(Element.LAMBDA, lb);
+        }
+      } // if boundary element
+    } // each element from model
+
+//    for (int i = 0; i < surface.getSurfaceBoundaries().size(); i++) {
+//      GeometryEdge boundary = surface.getSurfaceBoundaries().get(i);
+//      for (int j = 0; j < boundary.getNodesList().size(); j++) {
+//        BemNode node = (BemNode) boundary.getNodesList().get(j);
+//        for (int k = 0; k < model.getElementsList().size(); k++) {
+//          BemElement elem = (BemElement) model.getElementsList().get(k);
+//          boolean affected = false;
+//          for (int l = 0; l < elem.getIncidence().size(); l++) {
+//            double [] n1 = node.getCoords();
+//            double [] n2 = elem.getIncidence().get(l).getCoords();
+//            if (n1[0] == n2[0] && n1[1] == n2[1] && n1[2] == n2[2]) {
+//              affected = true;
+//              l = elem.getIncidence().size();
+//            }
+//          }
+//          if (affected) {
+//            for (int l = 0; l < elem.getIncidence().size(); l++) {
+//              double [] n1 = node.getCoords();
+//              double [] n2 = elem.getIncidence().get(l).getCoords();
+//              if (n1[0] == n2[0] && n1[1] == n2[1] && n1[2] == n2[2]) {
+//                lb[l] = lambda;
+//              } else {
+//                lb[l] = 1.0;
+//              }
+//            }
+//            elem.setElementValues(BemElement.LAMBDA, lb);
+//          }
+//        }   // para cada elemento do modelo 
+//      }  // for: para nó da borda da superfície
+//    }   //  for: para cada borda da superficie
+  }   // end of method
+
+  
+  
 }

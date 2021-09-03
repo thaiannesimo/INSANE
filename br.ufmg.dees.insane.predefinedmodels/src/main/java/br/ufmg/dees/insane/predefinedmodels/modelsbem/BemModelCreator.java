@@ -244,6 +244,10 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_PETERSSON_3)) {
       modI = new BemCsda3DPetersson3();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BAR)) {
+      modI = new BemCsdaSimpleBar();
+    }    
+       
     
     // ----------------------------------------------------------------
 

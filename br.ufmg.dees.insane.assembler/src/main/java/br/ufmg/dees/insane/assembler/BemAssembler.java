@@ -409,34 +409,28 @@ public abstract class BemAssembler implements Assembler {
         // (* 'cen' = current element node. *)
         ElementNode cen = element.getIncidence().get(alpha);
 
-        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS)
-            .getIntPointValue();
-        
-        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS)
-            .getIntPointValue();
+        ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
+        ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
         for (int k = 0; k < ccpEquations.size(); k++) {
           for (int r = 0; r < cenExpEquations.size(); r++) {
 
-            // --------------------------------------------------------------------------------
-            // (* Checking if the element node "alpha"'s node is restrained in
-            //    the "r" DOF direction. *)
+            // -----------------------------------------------------------------------------------------
+            // (* Checking if the element node "alpha"'s node is restrained in the "r" DOF direction. *)
 
             // >> (* DISPLACEMENT PRESCRIBED. *)
             if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
               matB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1,
                   -matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
-
             // >> (* DISPLACEMENT NOT PRESCRIBED. *)
             if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
               matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,
                   sign * matT.getElement(k, cenExpEquations.size() * alpha + r));
             }
 
-            // --------------------------------------------------------------------------------
-            // (* Checking if the element node "alpha" has tractions prescribed
-            //    in the "r" DOF direction. *)
+            // ---------------------------------------------------------------------------------------------
+            // (* Checking if the element node "alpha" has tractions prescribed in the "r" DOF direction. *)
 
             // >> (* TRACTION PRESCRIBED. *)
             if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
@@ -445,7 +439,6 @@ public abstract class BemAssembler implements Assembler {
                     matU.getElement(k, cenExpEquations.size() * alpha + r));
               }
             }
-
             // >> (* TRACTION NOT PRESCRIBED. *)
             if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
               matA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1,

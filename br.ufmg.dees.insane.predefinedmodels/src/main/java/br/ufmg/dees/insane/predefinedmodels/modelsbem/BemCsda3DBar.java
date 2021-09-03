@@ -44,6 +44,8 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -58,35 +60,32 @@ import java.util.ArrayList;
 
 public class BemCsda3DBar extends BemModelInstance {
 
-  private static double dE = 100.0;  //* 100
+  private static double dE = 100.0;   //* 100
   private static double dNu = 0.0;
-  private static double ft = 1.0;      //* 1.0   
+  private static double ft = 1.0;     //* 1.0   
   private static double gf = 0.02;
   private static double chLength = 400.0;
   // ----------------------------------------------
-
   private static Double lengthx = 1.0;
   private static Double lengthy = 1.0;
   private static Double lengthz = 1.0;
   private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };   // { 13., 1., +0.10 };
-  
-  private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
+  //private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
+  private static String nodeControl = "13E5";  // 13E17
+  private static int directionControl = 1; 
+  private static Double dispTotalFactor = +0.10; 
   // ----------------------------------------------
-  
-  private static int nunFactorlessElementsX = 1;
-  private static int nunFactorlessElementsY = 2;
-  private static int nunFactorlessElementsZ = 2;
+  private static int nunFactorlessElementsX = 1;   //3
+  private static int nunFactorlessElementsY = 2;   //4
+  private static int nunFactorlessElementsZ = 2;   //4
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
-  
   private static boolean tensionLoad = true;
   private static Double f1 = 1.0 / (lengthy * lengthz);
 
   private static boolean shearLoad = false;              // *************** carga vertical na extremidade
   private static Double f2 = -10.0 / (lengthy * lengthz);
-
   // ----------------------------------------------
 
   @Override
@@ -118,21 +117,12 @@ public class BemCsda3DBar extends BemModelInstance {
       MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10.0, 1.0, 3.0 });  //* { 0.0001, 0.95, 10000.0, 1.0, 3000.0 }
       return true;
     }
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
-      return true;
-    }
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, chLength * ft / (gf * Math.sqrt(dE))};
-      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
-      return true;
-    }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) 
         || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after the elastic regime and no bifurcation analysis is performed.
       boolean sd = true;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 1.0, 0.9};  //{gf, (ft / Math.sqrt(dE)), 0.01, 0.9}
+      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};  //{gf, (ft / Math.sqrt(dE)), 1.00, 0.9}
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }
@@ -152,42 +142,30 @@ public class BemCsda3DBar extends BemModelInstance {
     GeometryCorner vlb1 = new GeometryCorner("vlb1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.5 * -lengthy, 0.5 * -lengthz));
     GeometryCorner vrt1 = new GeometryCorner("vrt1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * +lengthz));
     GeometryCorner vlt1 = new GeometryCorner("vlt1", Mesh.BPV_TTT, new IPoint3d(0.0, 0.5 * +lengthy, 0.5 * -lengthz));
-
-    GeometryCorner vrb2 = new GeometryCorner("vrb2", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb2 = new GeometryCorner("vlb2", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
-    GeometryCorner vrt2 = new GeometryCorner("vrt2", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
-    GeometryCorner vlt2 = new GeometryCorner("vlt2", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
-    
-    GeometryCorner vrb3 = new GeometryCorner("vrb3", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb3 = new GeometryCorner("vlb3", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
-    GeometryCorner vrt3 = new GeometryCorner("vrt3", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
-    GeometryCorner vlt3 = new GeometryCorner("vlt3", Mesh.BPV_FFF, new IPoint3d(
-        0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));  
-    
-    GeometryCorner vrb4 = new GeometryCorner("vrb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb4 = new GeometryCorner("vlb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
-    GeometryCorner vrt4 = new GeometryCorner("vrt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
-    GeometryCorner vlt4 = new GeometryCorner("vlt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
-        
     cornersGeometry.add(vrb1);
     cornersGeometry.add(vlb1);
     cornersGeometry.add(vlt1);
     cornersGeometry.add(vrt1);
+    GeometryCorner vrb2 = new GeometryCorner("vrb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb2 = new GeometryCorner("vlb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrt2 = new GeometryCorner("vrt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
+    GeometryCorner vlt2 = new GeometryCorner("vlt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
     cornersGeometry.add(vrb2);
     cornersGeometry.add(vlb2);
     cornersGeometry.add(vlt2);
     cornersGeometry.add(vrt2);
+    GeometryCorner vrb3 = new GeometryCorner("vrb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb3 = new GeometryCorner("vlb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrt3 = new GeometryCorner("vrt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
+    GeometryCorner vlt3 = new GeometryCorner("vlt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));  
     cornersGeometry.add(vrb3);
     cornersGeometry.add(vlb3);
     cornersGeometry.add(vlt3);
     cornersGeometry.add(vrt3);
+    GeometryCorner vrb4 = new GeometryCorner("vrb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb4 = new GeometryCorner("vlb4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrt4 = new GeometryCorner("vrt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
+    GeometryCorner vlt4 = new GeometryCorner("vlt4", Mesh.BPV_FFF, new IPoint3d(lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
     cornersGeometry.add(vrb4);
     cornersGeometry.add(vlb4);
     cornersGeometry.add(vlt4);
@@ -201,22 +179,34 @@ public class BemCsda3DBar extends BemModelInstance {
     GeometryEdge ledge1 = new GeometryLine("ledge1", Mesh.BPV_TTT, vlb1, vlt1, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge1 = new GeometryLine("tedge1", Mesh.BPV_TTT, vlt1, vrt1, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge1 = new GeometryLine("redge1", Mesh.BPV_TTT, vrt1, vrb1, nunFactorlessElementsY, Shapes.LINEAR);
-
+    edgesGeometry.add(bedge1);
+    edgesGeometry.add(ledge1);
+    edgesGeometry.add(tedge1);
+    edgesGeometry.add(redge1);
     GeometryEdge bedge2 = new GeometryLine("bedge2", Mesh.BPV_FFF, vrb2, vlb2, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge ledge2 = new GeometryLine("ledge2", Mesh.BPV_FFF, vlb2, vlt2, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge2 = new GeometryLine("tedge2", Mesh.BPV_FFF, vlt2, vrt2, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge2 = new GeometryLine("redge2", Mesh.BPV_FFF, vrt2, vrb2, nunFactorlessElementsY, Shapes.LINEAR);   
-    
+    edgesGeometry.add(bedge2);
+    edgesGeometry.add(ledge2);
+    edgesGeometry.add(tedge2);
+    edgesGeometry.add(redge2);
     GeometryEdge bedge3 = new GeometryLine("bedge3", Mesh.BPV_FFF, vrb3, vlb3, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge ledge3 = new GeometryLine("ledge3", Mesh.BPV_FFF, vlb3, vlt3, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge3 = new GeometryLine("tedge3", Mesh.BPV_FFF, vlt3, vrt3, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge3 = new GeometryLine("redge3", Mesh.BPV_FFF, vrt3, vrb3, nunFactorlessElementsY, Shapes.LINEAR);    
-    
+    edgesGeometry.add(bedge3);
+    edgesGeometry.add(ledge3);
+    edgesGeometry.add(tedge3);
+    edgesGeometry.add(redge3);
     GeometryEdge bedge4 = new GeometryLine("bedge4", Mesh.BPV_FFF, vrb4, vlb4, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge ledge4 = new GeometryLine("ledge4", Mesh.BPV_FFF, vlb4, vlt4, nunFactorlessElementsY, Shapes.LINEAR);
     GeometryEdge tedge4 = new GeometryLine("tedge4", Mesh.BPV_FFF, vlt4, vrt4, nunFactorlessElementsZ, Shapes.LINEAR);
     GeometryEdge redge4 = new GeometryLine("redge4", Mesh.BPV_FFF, vrt4, vrb4, nunFactorlessElementsY, Shapes.LINEAR);
-    
+    edgesGeometry.add(bedge4);
+    edgesGeometry.add(ledge4);
+    edgesGeometry.add(tedge4);
+    edgesGeometry.add(redge4);
     GeometryEdge rbedge12 = new GeometryLine("rbedge12", Mesh.BPV_FFF, vrb1, vrb2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge rbedge23 = new GeometryLine("rbedge23", Mesh.BPV_FFF, vrb2, vrb3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge rbedge34 = new GeometryLine("rbedge34", Mesh.BPV_FFF, vrb3, vrb4, nunFactorlessElementsX, Shapes.LINEAR);
@@ -229,23 +219,6 @@ public class BemCsda3DBar extends BemModelInstance {
     GeometryEdge rtedge12 = new GeometryLine("rtedge12", Mesh.BPV_FFF, vrt1, vrt2, nunFactorlessElementsX, Shapes.LINEAR);
     GeometryEdge rtedge23 = new GeometryLine("rtedge23", Mesh.BPV_FFF, vrt2, vrt3, nunFactorlessElemAlongStrip, Shapes.LINEAR);
     GeometryEdge rtedge34 = new GeometryLine("rtedge34", Mesh.BPV_FFF, vrt3, vrt4, nunFactorlessElementsX, Shapes.LINEAR);
-    
-    edgesGeometry.add(bedge1);
-    edgesGeometry.add(ledge1);
-    edgesGeometry.add(tedge1);
-    edgesGeometry.add(redge1);
-    edgesGeometry.add(bedge2);
-    edgesGeometry.add(ledge2);
-    edgesGeometry.add(tedge2);
-    edgesGeometry.add(redge2);
-    edgesGeometry.add(bedge3);
-    edgesGeometry.add(ledge3);
-    edgesGeometry.add(tedge3);
-    edgesGeometry.add(redge3);
-    edgesGeometry.add(bedge4);
-    edgesGeometry.add(ledge4);
-    edgesGeometry.add(tedge4);
-    edgesGeometry.add(redge4);
     edgesGeometry.add(rbedge12);
     edgesGeometry.add(rbedge23);
     edgesGeometry.add(rbedge34);
@@ -258,7 +231,6 @@ public class BemCsda3DBar extends BemModelInstance {
     edgesGeometry.add(rtedge12);
     edgesGeometry.add(rtedge23);
     edgesGeometry.add(rtedge34);
-
     
     // ------------------------- boundary surfaces
     
@@ -307,10 +279,9 @@ public class BemCsda3DBar extends BemModelInstance {
     
     //  GeometryVolume volumA = new GeometryVolume("volumA", faceInternal1, faceInternal2, faceL2, faceR2, faceT2, faceB2);   //wrong version
     GeometryVolume volumA = new GeometryVolume("volumA", faceInternal2, faceInternal1, faceR2, faceL2, faceB2, faceT2);
+    volumeGeometry.add(volumA);
     //  GeometryVolume volumB = new GeometryVolume("volumB", faceInternal1, faceBack, faceR1, faceL1, faceB1, faceT1);
     //  GeometryVolume volumC = new GeometryVolume("volumC", faceFront, faceInternal2, faceR3, faceL3, faceB3, faceT3);
-  
-    volumeGeometry.add(volumA);
     //  volumeGeometry.add(volumB);
     //  volumeGeometry.add(volumC);
   
@@ -321,6 +292,19 @@ public class BemCsda3DBar extends BemModelInstance {
 
   } // ------------------------- end of:  setUpGeometryAndDiscretizationParameters
 
+  
+  @Override
+  public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+
+    ArrayList<GeometrySurface> surfaceGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    double lambda = SolverPreDefinedModel.getBoundaryLambda();
+    BemModel model = bemMesh.get(0).getModel();
+    AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("faceFront", surfaceGeometryI), lambda);    
+    AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("faceBack", surfaceGeometryI), lambda);    
+
+    // acrescentar especificação através da edge, para o caso de apoio da viga simples, por exemplo.    
+  }
+  
   
   @Override
   public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
@@ -340,11 +324,21 @@ public class BemCsda3DBar extends BemModelInstance {
   }  // ------------------------ end setUpLoadings
 
   
+//  @Override
+//  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+//
+//    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+//      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+//      return true;
+//    }
+//    return false;
+//  }
+  
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, nodeControl, directionControl, dispTotalFactor);
       return true;
     }
     return false;

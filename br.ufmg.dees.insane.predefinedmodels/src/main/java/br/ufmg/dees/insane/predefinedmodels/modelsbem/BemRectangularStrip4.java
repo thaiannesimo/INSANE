@@ -70,8 +70,8 @@ public class BemRectangularStrip4 extends BemModelInstance {
   private static Double length = 10.0 * a;
   private static Double height = 10.0 * a;
 
-  private static int nunFactorlessElementsL = 1;
-  private static int nunFactorlessElementsH = 1;
+  private static int nunFactorlessElementsL = 2;
+  private static int nunFactorlessElementsH = 2;
 
   private static double q = 1.0 * a;
 

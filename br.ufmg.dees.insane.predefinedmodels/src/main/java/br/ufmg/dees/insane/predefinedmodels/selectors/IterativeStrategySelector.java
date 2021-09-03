@@ -110,6 +110,19 @@ public class IterativeStrategySelector {
     IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 
   }
+  
+/**
+ * setUpDisplacementControlIterativeStrategy2 (alternative)
+ * @param solution A StaticEquilibriumPath.
+ * @param nodeControl A String with node control label
+ * @param directionControl An int
+ * @param dispTotalFactor A Double
+ */
+  public static void setUpDisplacementControlIterativeStrategy(StaticEquilibriumPath solution, String nodeControl, int directionControl, Double dispTotalFactor) {
+
+    IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+
+  }
 
   /**
    * setUpStrainControlIterativeStrategy.

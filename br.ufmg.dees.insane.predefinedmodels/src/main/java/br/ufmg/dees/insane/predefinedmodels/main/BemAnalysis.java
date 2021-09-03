@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.output.CompactOutput;
 import br.ufmg.dees.insane.predefinedmodels.output.MaxValuesOutput;
 import br.ufmg.dees.insane.predefinedmodels.output.SequenceOutput;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -281,5 +282,25 @@ public class BemAnalysis implements Observer {
   public BemModel getBemModel() {
     return model;
   }
+  
+//  public void checkNodeControlForBEWithDiscontinuity(Solution solution) {
+//    if (solution instanceof StaticEquilibriumPath) {
+//
+//      String ctrlNode = ((StaticEquilibriumPath) solution).getStep().getIterativeStrategy().nodeControl;
+//          
+//      for (int i = 0; i < model.getGeometricNodesList().size() ; i++) {
+//        if (ctrlNode.equals(model.getGeometricNodesList().get(i).getLabel())) {
+//          // encontra o novo nó mais p´roximo e guarda a label do nó numa variavel string
+//          // altera  solution.iteractiveStrategy[0].nodeControl["label"]
+//          // retorna, sem fazer mais nada        
+//        }
+//      }
+//      Double[] params = new Double[] { ctrlNode, 1., +1.0 };
+//      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy((StaticEquilibriumPath)solution, params);
+//      return;
+//    }
+//  }
+  
+  
 
 }

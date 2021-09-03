@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.SubElementable;
@@ -355,6 +356,7 @@ public class BemModel extends Model implements java.io.Serializable {
       if (!node.isDetached()) {
         ArrayList<BemElement> nodeElements = getNodeElements(node);
         if (nodeElements.size() == 0) {
+          // if the currente node was defined as displacement control node, shift the control to a new discontinuous node (to be done). 
           geometricNodes.add(node);
           nodesList.remove();
         }
@@ -366,12 +368,18 @@ public class BemModel extends Model implements java.io.Serializable {
               setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.coincidesWithWhichIncidence(node)));
             }
           }
+          //------------------------------------------------------------------------------apc
+          if (be.getShape() instanceof BQ4) {
+            setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.coincidesWithWhichIncidence(node)));
+          }
+          //---------------------------------------------------------------------------------
         }
       }
 
     }
   }
-
+  
+ 
   /** Checks and adds element incidences in model as nodes. */
   public void addBoundaryElementsIncidencesAsModelNodes() {
 
@@ -909,6 +917,35 @@ public class BemModel extends Model implements java.io.Serializable {
   }
 
   /**
+   * This method returns the list of boundary nodes originated from a geometric node for traction discontinuity at boundary 
+   * @param geomNode A geometric BemNode
+   * @return A list of BemNodes
+   */
+  public ArrayList<BemNode> getListOfDiscontinuousNodesOriginated(BemNode geomNode) {
+
+    ArrayList<BemNode> discontNodes = new ArrayList<BemNode>();
+    String geomNodeLabel = geomNode.getLabel();
+    
+    ListIterator<Node> nodes = getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      BemNode node = (BemNode) nodes.next();
+      if (!node.isInternal()) {
+        String nodeLabel = node.getLabel();
+        int pos = nodeLabel.indexOf('E');
+        if (pos >= 0) {
+          String n = nodeLabel.substring(0, pos);
+          if (n.equals(geomNodeLabel)) {
+//            System.out.print(nodeLabel + " * ");
+            discontNodes.add(node);
+          }
+        }
+      }
+    }    
+    return discontNodes;
+  }
+  
+  
+  /**
    * This method extrapolates to geometric nodes (nodes which defines the geometry of constant elements, but is not an
    * incidence) the second and third BIE results evaluated at domain cells.
    */
@@ -960,7 +997,7 @@ public class BemModel extends Model implements java.io.Serializable {
    * incidence) the displacements results evaluated at domain cells.
    */
   public void extrapolateToGeometricNodesStateVariables() {
-
+    
     ListIterator<Node> nodes = geometricNodes.listIterator();
 
     while (nodes.hasNext()) {
@@ -975,41 +1012,43 @@ public class BemModel extends Model implements java.io.Serializable {
 
       double avrgR = 0.0;
 
-      ListIterator<BemElement> constElems = getListOfConstantElementsSharingANode(node).listIterator();
+      if (node.isInternal()) {
 
-      while (constElems.hasNext()) {
-
-        BemElement element = (BemElement) constElems.next();
-
-        if (element.isActive()) {
-
-          double dist = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-
-          avrgR = avrgR + dist;
-
-          for (int i = 0; i < exDispl.getSize(); i++) {
-            double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-            exDispl.addElement(i, du * dist);
+        ListIterator<BemElement> constElems = getListOfConstantElementsSharingANode(node).listIterator();
+        while (constElems.hasNext()) {
+          BemElement element = (BemElement) constElems.next();
+          if (element.isActive()) {
+            double dist = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+            avrgR = avrgR + dist;
+            for (int i = 0; i < exDispl.getSize(); i++) {
+              double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+              exDispl.addElement(i, du * dist);
+            }
           }
-
         }
-
-      }
-
-      if (avrgR != 0.0) {
-        exDispl.scale(1.0 / avrgR);
-      }
-
-      for (int k = 0; k < exDispl.getSize(); k++) {
-        if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
-          exDispl.setElement(k, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
+        if (avrgR != 0.0) {
+          exDispl.scale(1.0 / avrgR);
         }
+        for (int k = 0; k < exDispl.getSize(); k++) {
+          if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
+            exDispl.setElement(k, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
+          }
+        }
+        setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
+      } else {
+        
+        ListIterator<BemNode> discontNodes = getListOfDiscontinuousNodesOriginated(node).listIterator();
+        while (discontNodes.hasNext()) {
+          BemNode discontNode = (BemNode) discontNodes.next();
+          for (int i = 0; i < exDispl.getSize(); i++) {
+            double du = discontNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+            exDispl.addElement(i, du);
+          }
+        }
+        exDispl.scale(1.0 / (exDispl.getSize()));
+        setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
       }
-
-      setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
-
-    }
-
+    }   //. end while (nodes.hasNext())
   }
 
   // ------------------------------------------------------------------------------------
@@ -1826,4 +1865,69 @@ public class BemModel extends Model implements java.io.Serializable {
     return (geometricNodes);
   }
 
+  
+// orginal method, modified in 23ago21 to include geometric nodes from boundary, when using b.e. with discontinuity
+//----------------------------------------------------------------------------------------------------------------------
+//  /**
+//   * This method extrapolates to geometric nodes (nodes which defines the geometry of constant elements, but is not an
+//   * incidence) the displacements results evaluated at domain cells.
+//   */
+//  public void extrapolateToGeometricNodesStateVariables() {
+//
+//    ListIterator<Node> nodes = geometricNodes.listIterator();
+//
+//    while (nodes.hasNext()) {
+//
+//      BemNode node = (BemNode) nodes.next();
+//
+//      IVector exDispl = new IVector(getGlobalAnalysisModel().getDominion());
+//
+//      if (this.getGlobalAnalysisModel() instanceof BemPlanePotential) {
+//        exDispl.setSize(1);
+//      }
+//
+//      double avrgR = 0.0;
+//
+//      ListIterator<BemElement> constElems = getListOfConstantElementsSharingANode(node).listIterator();
+//
+//      while (constElems.hasNext()) {
+//
+//        BemElement element = (BemElement) constElems.next();
+//
+//        if (element.isActive()) {
+//
+//          double dist = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+//
+//          avrgR = avrgR + dist;
+//
+//          for (int i = 0; i < exDispl.getSize(); i++) {
+//            double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+//            exDispl.addElement(i, du * dist);
+//          }
+//
+//        }
+//
+//      }
+//
+//      if (avrgR != 0.0) {
+//        exDispl.scale(1.0 / avrgR);
+//      }
+//
+//      for (int k = 0; k < exDispl.getSize(); k++) {
+//        if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
+//          exDispl.setElement(k, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
+//        }
+//      }
+//
+//      setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
+//
+//    }
+//
+//  }
+  
+  
+  
+  
+  
+  
 }
