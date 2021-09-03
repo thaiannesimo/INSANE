@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.MicromorphicClosetPointProjection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -52,7 +53,7 @@ public class SlfepCmMicropolarVonMises extends MicromorphicElastoPlasticConstitu
 
   /** Constructs this Constitutive Model. */
   public SlfepCmMicropolarVonMises() {
-
+	  this.setReturnMappingAlgorithm(new MicromorphicClosetPointProjection());
   }
 
   @Override

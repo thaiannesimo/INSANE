@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.MicromorphicClosetPointProjection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -51,8 +52,12 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
   /** The number maximum of iteractions. */
   private final int maxIte = 1000;
   private boolean conv = false;
+  
+  public MicromorphicElastoPlasticConstitutiveModelFilter() {
+	this.setReturnMappingAlgorithm(new MicromorphicClosetPointProjection());
+}
 
-  /**
+/**
    * returnMappingAlgorithm.
    * @param e e
    * @param am am
