@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -86,7 +87,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 //  private CoupledMeshfreeFemDataManager coupledMeshfreeFemDataManager;
   private CoupledMeshfreeFemModification coupledMeshfreeFemModification;
   private CoupledMeshfreeFemRefinement coupledMeshfreeFemRefinement;
-  private boolean detectedLocalization = false;
+  private boolean substitutionRealized = false;
   private boolean refined = false; // StandardNewtonRapshon solution use this attribute to update the matrix and vector
 //  private int numberOfElementsChanged = 0;
   private IHashMap<String, Object> values;
@@ -102,9 +103,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 
   private int numberOfRefinements = 0; // the number of successive refinements
   
-  // This parameters are setting by the user
+  // This parameters are setting by the user when employ adaptive analysis
+  private boolean isAdaptive = false;
   private String substitutionMethod = ""; // substitution method that will be employed
+  private String type = "Mazars"; // define the equivalent strain to be used
   private double factorCriteria = 1.0; // factor to scale the substitution criterion
+  private double thresholdValue = 1.0; // threshold value used as substitution criterion
   private boolean refineMeshfreeArea = true; // use refinements
   private boolean convertIntegrationPoint = true; // convert the integration point to a new node
   private int maxNumberOfRefinements = 100; // define the maximum number of successive refinements
@@ -113,10 +117,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private double factorCriticalValue = 0.0; // factor to scale the critical value
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
     
-  private ArrayList<Double> strainEnergyList;
-  private ArrayList<Double> nodalStrainEnergyList;
-  private ArrayList<Double> nodalStrainList;
+//  private ArrayList<Double> strainEnergyList;
+//  private ArrayList<Double> nodalStrainEnergyList;
+//  private ArrayList<Double> nodalStrainList;
   
+  /**
+   * Constructor of this class.
+   */
   public CoupledSmoothedPimMeshfreeFemModel() {
     super();
 //    this.meshfreeHE = new HashMap<String, HalfEdgeDataStructure>();
@@ -138,11 +145,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
-   * Return the initial heds of the FEM domain.
-   * @return Initial FEM half-edge data structure
+   * Set the initial heds of the FEM domain.
+   * @param FEM half-edge data structure
    */
-  public HalfEdgeDataStructure setInitialFemHeds(HalfEdgeDataStructure femHeds) {
-    return initialFemHeds = femHeds.clone();
+  public void setInitialFemHeds(HalfEdgeDataStructure femHeds) {
+    this.initialFemHeds = femHeds.clone();
   }
 
   /**
@@ -167,22 +174,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public IntegrationDomainStrategy getIntegrationDomainStrategy() {
     return intDomainStrategy;
   }
-  
-//  /**
-//   * Return the map with halfedge data structures.
-//   * @return HashMap of halfedge
-//   */
-//  public HashMap<String, HalfEdgeDataStructure> getMeshfreeHE() {
-//    return meshfreeHE;
-//  }
-//
-//  /**
-//   * Set the map with halfedge data structure.
-//   * @param meshfreeHE half-edge data structure
-//   */
-//  public void setMeshfreeHE(HashMap<String, HalfEdgeDataStructure> meshfreeHE) {
-//    this.meshfreeHE = meshfreeHE;
-//  }
   
   /**
    * Set the integration domain strategy of the FEM domain.
@@ -221,19 +212,20 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
   }
   
+  @SuppressWarnings("deprecation")
   @Override
   public void update() throws Exception {
     this.setChanged();
     this.hasChanged();
     this.notifyObservers(this);
-    this.detectedLocalization = false;
+    this.substitutionRealized = false;
     this.refined = false;
 
     //Update the integration domains
     ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
     while (intDomains.hasNext()) {
       IntegrationDomain intDomain = intDomains.next();
-      intDomain.update();
+      ((SmoothingDomain) intDomain).update();
     }
 
     ListIterator<Element> elements = this.getElementsList().listIterator();
@@ -241,8 +233,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       Element elm = elements.next();
       elm.update();
     }
-    
-    if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
+
+    if (this.isAdaptive) {
       
       HashSet<Element> sLElementList = new HashSet<>();
       
@@ -250,36 +242,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.getLocalizationDataManager().compute();
         sLElementList = this.getLocalizationDataManager().getElementList();
       } else if (this.substitutionMethod.equals("StrainEnergy")) {
-        sLElementList = this.averageStrainEnergyCriteria();
+        sLElementList = this.averageStrainEnergyCriteria(); 
       } else if (this.substitutionMethod.equals("EquivalentStrain")) {
         sLElementList = this.equivalentStrainCriteria();
       }
       
-      /* comentado para testar outra maneira de substituir os elementos */
-//      this.getLocalizationDataManager().compute();
-      /* adicionado para testar outra maneira de substituir os elementos */
-//      HashSet<Element> sLElementList = this.triggerStrainEnergy(); /* usa a energia de deformação */
-//      HashSet<Element> sLElementList = this.trigger(); /* usa a deformação equivalente */
-      
       if (!sLElementList.isEmpty()) {
 
-        /* comentado para testar outra maneira de substituir os elementos */
-//      if (this.getLocalizationDataManager().getElementList().size() != 0) {
-        
         System.out.println("#####################################################################################");
         System.out.println("Substituição FEM -> MESHFREE");
         System.out.println("#####################################################################################");
         
-        
-//        this.numberOfElementsChanged = this.getLocalizationDataManager().getElementList().size();
-        this.detectedLocalization = true;
+        this.substitutionRealized = true;
         
         this.numberOfRefinements = 0;
 
-        /* comentado para testar outra maneira de substituir os elementos */
-        // get the element list due the region previously determined.
-//        HashSet<Element> sLElementList = this.getLocalizationDataManager().getElementList();
-        
         if (this.shapeOfSubstitutionArea.equals("Square")) {
           this.elementList = this.getElementListBySquare(sLElementList);
         } else if (this.shapeOfSubstitutionArea.equals("Circle")) {
@@ -323,7 +300,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemModification.getEdgeBoundary());
         
         // clear the fem element list substituted by meshfree.
-        this.getLocalizationDataManager().getElementList().clear();
+        if (this.substitutionMethod.equals("AcousticTensor")) {
+          this.getLocalizationDataManager().getElementList().clear();
+        }
       } 
       
       // this code is responsible to perform the refinement process.
@@ -339,7 +318,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           String key = (String) keyListIterator.next();
           
           // find the faces (background cells) that meet the requirements for refinement
-          List<Face> faceList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
+//          List<Face> faceList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
+          List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList());
           
           // remove from the list the faces that was refined
           this.updateFaceList(faceList);
@@ -403,9 +383,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             }
           }
 
-          
-//        }
-//        if (wasRefined) {
           // initializes the integration domains
           this.initIntegrationDomains();
           
@@ -449,49 +426,69 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     this.newNodesList = newNodesList;
   }
 
-
+  /**
+   * Returns the values contained in the map.
+   * @return a map with values
+   */
   public IHashMap<String, Object> getValues() {
     return values;
   }
 
-
+  /**
+   * Set a complete map inside the map values.
+   * @param values a map
+   */
   public void setValues(IHashMap<String, Object> values) {
     this.values = values;
   }
 
-  
+  /**
+   * Set a specific value based on key. 
+   * @param key key used in the map
+   * @param object new object to be insert in the map
+   */
   public void setValues(String key, Object object) {
     this.values.put(key, object);
   }
 
-  
-  public boolean isDetectedLocalization() {
-    return detectedLocalization;
+  /**
+   * Returns status regarding substitution between methods.
+   * @return a boolean
+   */
+  public boolean isSubstitutionRealized() {
+    return substitutionRealized;
   }
 
-
-  public void setDetectedLocalization(boolean detectedLocalization) {
-    this.detectedLocalization = detectedLocalization;
+  /**
+   * Set status regarding substitution between methods.
+   * @param substitutionRealized boolean informing the status
+   */
+  public void setSubstitutionRealized(boolean substitutionRealized) {
+    this.substitutionRealized = substitutionRealized;
   }
 
-
+  /**
+   * Returns if the model was refined.
+   * @return a boolean
+   */
   public boolean isRefined() {
     return refined;
   }
 
-
+  /**
+   * Set the refined status.
+   * @param refined boolean informing the status
+   */
   public void setRefined(boolean refined) {
-    this.detectedLocalization = refined;
+    this.refined = refined;
   }
 
-//  public int getNumberOfElementsChanged() {
-//    return numberOfElementsChanged;
-//  }
 
   /**
-   * Update the meshfree nodes internal variables.
+   * Updates meshfree nodes' internal variables using an average of neighboring values.
    */
-  private void updateInternalVariablesInMeshfreenodes() {
+  @SuppressWarnings("unused")
+  private void updateInternalVariablesInMeshfreeNodes() {
     HashSet<Node> meshfreeNodeUpdate = this.removeNodesListFromMeshfreeNodesList(this.meshfreeNodesList, this.nodesList);
 
     for (Node node : meshfreeNodeUpdate) {
@@ -532,9 +529,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
-   * Update the meshfree nodes internal variables by least squares approach.
+   * Update the meshfree nodes' internal variables using a least squares approach.
    */
-  private void updateInternalVariablesInMeshfreenodesByLeastSquares() {
+  @SuppressWarnings("unused")
+  private void updateInternalVariablesInMeshfreeNodesByLeastSquares() {
     HashSet<Node> meshfreeNodeUpdate = this.removeNodesListFromMeshfreeNodesList(this.meshfreeNodesList, this.nodesList);
     for (Node node : meshfreeNodeUpdate) {
       ArrayList<Degeneration> degenerationList = new ArrayList<Degeneration>();
@@ -554,7 +552,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       }
       
-      // add the meshfree's degenerations to the list - at this moment this code works only for cell based
+      // add the meshfree's degenerations to the list
       for (String key : updatedMeshfreeHEKeys) {
         Vertex meshfreeVertex = this.getDomainTopologies().get(key).getVertex(node.getLabel());
         if (meshfreeVertex != null) {
@@ -576,8 +574,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       }
       if (degenerationList.size() >= 2) {
-        this.leastSquaresInternalVariable(node, degenerationList, Node.PREVIOUS_VARIABLE);
-        this.leastSquaresInternalVariable(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+        this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
       }
     }
   }  
@@ -675,6 +673,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         isInsideRegion = centerPoint.distance(ipCoord) <= radius;
         if (isInsideRegion && elem.getShape() instanceof T3) {
           newElementList.add(elem);
+          
+//          System.out.println("======================================================================");
+//          System.out.println("Elemento: " + elem.getLabel());
+//          System.out.println("======================================================================");
+          
           Iterator<ElementNode> insideNodesIterator = elem.getVertices().iterator();
           while (insideNodesIterator.hasNext()) {
             ElementNode elementNode = (ElementNode) insideNodesIterator.next();
@@ -692,8 +695,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
-   * Perform a mean of the internal variables (constitutive and previous variables) and extrapolate it to nodes of the model.
+   * Perform a average of the internal variables and extrapolate it to nodes of the model.
    */
+  @SuppressWarnings("unused")
   private void extrapolateInternalVariablesToNodes() {
     // go through the node list
     Iterator<Node> nodesIterator = this.nodesList.iterator();
@@ -766,10 +770,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
 
-      System.out.println("******************************************************************************************************");
-      System.out.println("Nó: " + node.getLabel());
-      System.out.println("******************************************************************************************************");
-      
       // get the fem vertex
       Vertex femVertex = this.getFemHeds().getVertex(node.getLabel());
       if (femVertex != null) {
@@ -820,24 +820,24 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           
       // extrapolate to node
       if (degenerationList.size() > 2) {
-        this.leastSquaresInternalVariable(node, degenerationList, Node.PREVIOUS_VARIABLE);
-        this.leastSquaresInternalVariable(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+//**        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+        this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
       } else if (degenerationList.size() == 2) {
-        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
+//**        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
         HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
         boolean isFirst = true;
         for (Degeneration dg : degenerationList) {
-          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+//**          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
           HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
+//**          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, 2, isFirst);
           isFirst = false;
         }
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
+//**        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else {
         System.out.println("Node" + node.getLabel());
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
+//**        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
     }
@@ -970,10 +970,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
   }
   
-  private void leastSquaresInternalVariable(Node interestPoint, ArrayList<Degeneration> degenerationList, String variables) {
+  /**
+   * Perform the least squares analysis to extrapolate the internal variables.
+   * @param interestPoint node of interest
+   * @param degenerationList list of degenerations
+   * @param variables internal variable name
+   */
+  private void leastSquaresInternalVariables(Node interestPoint, ArrayList<Degeneration> degenerationList, String variables) {
     
-    // get the minimum and maximum values of the coordinates
-    IVector minMax = this.minimumAndMaximumValuesOfCoordinates(degenerationList);
+//    // get the minimum and maximum values of the coordinates
+//    IVector minMax = this.minimumAndMaximumValuesOfCoordinates(degenerationList);
     
     IMatrix A = new IMatrix(this.numberOfMonomials, this.numberOfMonomials);
     A.setZero();
@@ -982,7 +988,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       double y = dg.getRepresentation().getCartesianCoords().getY();
 //      double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //      double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
-      IMatrix P = this.getPolynomioP(x, y);
+      IMatrix P = this.getPolynomialP(x, y);
       A.add(P.transpose3().mul2(P));
     }
 
@@ -1017,11 +1023,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           double y = dg.getRepresentation().getCartesianCoords().getY();
 //          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
-          IMatrix P = this.getPolynomioP(x, y);
+          IMatrix P = this.getPolynomialP(x, y);
           b.add(P.transpose3().scale2(intVarValue));
         }
         IMatrix a = A.inverseJama().mul2(b);
-        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
+        IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
         IMatrix intVar = p.mul2(a);
         newVariables.put(key, intVar.getElement(0, 0));
 
@@ -1040,11 +1046,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           double y = dg.getRepresentation().getCartesianCoords().getY();
 //          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
-          IMatrix P = this.getPolynomioP(x, y);
+          IMatrix P = this.getPolynomialP(x, y);
           b.add(P.transpose3().mul2(intVarValue.toMatrix().transpose3()));
         }
         IMatrix a = A.inverseJama().mul2(b);
-        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
+        IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
         IMatrix intVar = p.mul2(a);
         newVariables.put(key, intVar.transpose3().toVector());
         
@@ -1063,11 +1069,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           double y = dg.getRepresentation().getCartesianCoords().getY();
 //          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
-          IMatrix P = this.getPolynomioP(x, y);
+          IMatrix P = this.getPolynomialP(x, y);
           b.add(P.transpose3().mul2(intVarValue.toVectorByRow().toMatrix().transpose3()));
         }
         IMatrix a = A.inverseJama().mul2(b);
-        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
+        IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
         IMatrix intVar = p.mul2(a);
         newVariables.put(key, intVar.transpose3().toVector().toMatrixByRow());
         
@@ -1086,11 +1092,11 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           double y = dg.getRepresentation().getCartesianCoords().getY();
 //          double x = -1 + 2 * ((xDg - minMax.getElement(0)) / (minMax.getElement(1) - minMax.getElement(0)));
 //          double y = -1 + 2 * ((yDg - minMax.getElement(2)) / (minMax.getElement(3) - minMax.getElement(2)));
-          IMatrix P = this.getPolynomioP(x, y);
+          IMatrix P = this.getPolynomialP(x, y);
           b.add(P.transpose3().mul2(intVarValue.secondOrderToVector().transpose3()));
         }
         IMatrix a = A.inverseJama().mul2(b);
-        IMatrix p = this.getPolynomioP(interestPoint.getX(), interestPoint.getY());
+        IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
         IMatrix intVar = p.mul2(a);
         newVariables.put(key, intVar.transpose3().toVector().toMatrixByRow().toSecondOrderTensor());
         
@@ -1103,7 +1109,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           if (variables.equals(Node.PREVIOUS_VARIABLE)) {
             intVarValue = (Boolean) dg.getRepresentation().getPreviousVariables((String) key);
           } else if (variables.equals(Node.CONSTITUTIVE_VARIABLE)) {
-            intVarValue = (Boolean) dg.getRepresentation().getPreviousVariables((String) key);
+            intVarValue = (Boolean) dg.getRepresentation().getConstitutiveVariables((String) key);
           }
         }
         newVariables.put(key, intVarValue);
@@ -1203,77 +1209,55 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   @SuppressWarnings("unchecked")
   private void setInternalVariablesToMeshfreeDomains() {
 
-//    for (String key : this.getDomainTopologies().keySet()) {
-//      HalfEdgeDataStructure heds = this.getDomainTopologies().get(key);
       if (this.getIntegrationDomainStrategy() instanceof CsPimTriangular2dStrategy) {
         for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
           Face face = ((CellBasedSmoothingDomain) intDomain).getFace();
-
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+          
+//**          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
           
           double numberOfNodes = face.getVertices().size();
           boolean isFirst = true;
           for (Vertex vertex : face.getVertices()) {
             Node node = this.getNode(vertex.getId());
-            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//**            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
             HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
+//**            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
             this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfNodes, isFirst);
             isFirst = false;
           }
           
           ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-          ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
-          
-        }          
-//        for (Face face : heds.getFacesList()) {
-//          double numberOfNodes = face.getVertices().size();
-//          boolean isFirst = true;
-//          for (Vertex vertex : face.getVertices()) {
-//            Node node = this.getNode(vertex.getId());
-//            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
-//            HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-//            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
-//            this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfNodes, isFirst);
-//            isFirst = false;
-//          }
-//          
-//          for (IntegrationCell cell : this.getIntegrationDomain("SD-" + face.getId()).getIntegrationCells()) {
-//            cell.getDegenerations().get(0).getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-//            cell.getDegenerations().get(0).getRepresentation().setPreviousVariables(meshfreePreviousVariables);
-//          }
-//          
-//          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-//          ((CellBasedSmoothingDomain) this.getIntegrationDomain("SD-" + face.getId())).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
-//        }          
+//**          ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
+        }   
+        
       } else if (this.getIntegrationDomainStrategy() instanceof EsPim2dStrategy) {
         for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
           Edge edge = ((EdgeBasedSmoothingDomain) intDomain).getEdge();
 
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+//***          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
           
           Node nodeStart = this.getNode(edge.getVStart().getId());
-          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//***          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
+//***          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesStart, 2, true);
           
           Node nodeEnd = this.getNode(edge.getVEnd().getId());
-          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//***          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
+//***          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesEnd, 2, false);
           
           ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
-          ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
+//***          ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables(meshfreePreviousVariables);
           
         }
       } else if (this.getIntegrationDomainStrategy() instanceof NsPim2dStrategy) {
         for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
           MeshfreeNode node = ((NodeBasedSmoothingDomain) intDomain).getNode();
-          ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE));
+//***          ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setPreviousVariables((HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE));
           ((NodeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables((HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
         }
       }
@@ -1314,7 +1298,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
   }
   
-  
+  /**
+   * This method updates the meshfree boundary regions.
+   * @param edgeBoundaryListMap map to be updated
+   */
   private void updateMeshfreeBoundaryRegions(IHashMap<String, LinkedList<Edge>> edgeBoundaryListMap) {
     // list of the keys
     Set<String> keyList = edgeBoundaryListMap.keySet();
@@ -1374,7 +1361,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
   }
   
-  
+  /**
+   * Returns the minimum and maximum values of coordinates.
+   * @param internalVariable list of degeneration
+   * @return a vector with the values
+   */
+  @SuppressWarnings("unused")
   private IVector minimumAndMaximumValuesOfCoordinates(ArrayList<Degeneration> internalVariable) {
     IVector minMaxCoords = new IVector(4);
     double xmin = 1e20;
@@ -1405,7 +1397,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return minMaxCoords;
   }
   
-  private IMatrix getPolynomioP(double xi, double yi) {
+  /**
+   * Returns a polynomial representing P.
+   * @param xi x value
+   * @param yi y value
+   * @return a matrix with the monomials
+   */
+  private IMatrix getPolynomialP(double xi, double yi) {
     IMatrix p = new IMatrix(1, numberOfMonomials);
     int i = 1;
     int r = 0;
@@ -1426,6 +1424,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return p;
   }
   
+  /**
+   * Update the elements and nodes list.
+   * @param complementaryList list to be updated
+   */
   public void updateElementListAndNodesList(HashSet<Element> complementaryList) {
     for (Element element : complementaryList) {
       this.elementList.add(element);
@@ -1447,126 +1449,130 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   
-  private HashSet<Element> equivalentStrainCriteria(){
-    HashSet<Element> elemList = new HashSet<Element>();
-    for (Element element : this.getElementsList()) {
-      for (Degeneration dg : element.getDegenerations()) {
-        double eq = (Double) dg.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
-        double k = (Double) dg.getRepresentation().getConstitutiveVariables("KAPPA");
-        
-        if (eq >= (this.factorCriteria * k)) {
-          elemList.add(element);
-        }
-      }
-    }
-    
-    return elemList;
-  }
+//  private HashSet<Element> equivalentStrainCriteria(){
+//    HashSet<Element> elemList = new HashSet<Element>();
+//    for (Element element : this.getElementsList()) {
+//      for (Degeneration dg : element.getDegenerations()) {
+//        double eq = (Double) dg.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+//        double k = (Double) dg.getRepresentation().getConstitutiveVariables("KAPPA");
+//        
+//        if (eq >= (this.factorCriteria * k)) {
+//          elemList.add(element);
+//        }
+//      }
+//    }
+//    
+//    return elemList;
+//  }
   
-  private HashSet<Element> averageStrainEnergyCriteria(){
-    HashSet<Element> elemList = new HashSet<Element>();
-    IHashMap<Element, Double> strainEnergyMap = new IHashMap<>(); 
-    double totalArea = 0.0;
-    double strainEnergyArea = 0.0;
-    
-    for (Element element : this.getElementsList()) {
-      double strainEnergy = 0.0;
-      double area = 0.0;
-      
-      for (Degeneration dg : element.getDegenerations()) {
-        IVector stress = (IVector) dg.getRepresentation().getConstitutiveVariables("DIVAR");
-        IVector strain = (IVector) dg.getRepresentation().getConstitutiveVariables("IVAR");
-        area = this.femHeds.getFace(element.getLabel()).faceToPolygon().getArea();
-        strainEnergy = 0.5 * stress.dot(strain);
-      }
-      
-      totalArea = totalArea + area;
-      strainEnergyArea = strainEnergyArea + (strainEnergy * area);
-      strainEnergyMap.put(element, strainEnergy);
-    }
-
-    if (!this.getIntegrationDomains().isEmpty()) {
-      for (IntegrationDomain intDom : this.getIntegrationDomains()) {
-        double strainEnergy = 0.0;
-        double area = 0.0;
-        IVector stress = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("DIVAR");
-        IVector strain = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("IVAR");
-        area = (Double)((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA);
-        strainEnergy = 0.5 * stress.dot(strain);
-        
-        totalArea = totalArea + area;
-        strainEnergyArea = strainEnergyArea + (strainEnergy * area);
-      }
-    }
-    
-    double averageStrainEnergy = strainEnergyArea / totalArea;
-    
-    if (averageStrainEnergy != 0.0) {
-      Set<Element> strainEnergyMapKey = strainEnergyMap.keySet();
-      if (strainEnergyMapKey != null) {
-        if (strainEnergyMapKey.size() > 0) {
-          Iterator<Element> keyIterator = strainEnergyMapKey.iterator();
-          while (keyIterator.hasNext()) {
-            Element element = (Element) keyIterator.next();
-            if (strainEnergyMap.get(element) >= this.factorCriteria * averageStrainEnergy) {
-              elemList.add(element);
-            }
-          }
-        }
-      }
-    }
-    
-    return elemList;
-  }
+//  private HashSet<Element> averageStrainEnergyCriteria(){
+//    HashSet<Element> elemList = new HashSet<Element>();
+//    IHashMap<Element, Double> strainEnergyMap = new IHashMap<>(); 
+//    double totalArea = 0.0;
+//    double strainEnergyArea = 0.0;
+//    
+//    for (Element element : this.getElementsList()) {
+//      double strainEnergy = 0.0;
+//      double area = 0.0;
+//      
+//      for (Degeneration dg : element.getDegenerations()) {
+//        IVector stress = (IVector) dg.getRepresentation().getConstitutiveVariables("DIVAR");
+//        IVector strain = (IVector) dg.getRepresentation().getConstitutiveVariables("IVAR");
+//        area = this.femHeds.getFace(element.getLabel()).faceToPolygon().getArea();
+//        strainEnergy = 0.5 * stress.dot(strain);
+//      }
+//      
+//      totalArea = totalArea + area;
+//      strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+//      strainEnergyMap.put(element, strainEnergy);
+//    }
+//
+//    if (!this.getIntegrationDomains().isEmpty()) {
+//      for (IntegrationDomain intDom : this.getIntegrationDomains()) {
+//        double strainEnergy = 0.0;
+//        double area = 0.0;
+//        IVector stress = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("DIVAR");
+//        IVector strain = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables("IVAR");
+//        area = (Double)((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA);
+//        strainEnergy = 0.5 * stress.dot(strain);
+//        
+//        totalArea = totalArea + area;
+//        strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+//      }
+//    }
+//    
+//    double averageStrainEnergy = strainEnergyArea / totalArea;
+//    
+//    if (averageStrainEnergy != 0.0) {
+//      Set<Element> strainEnergyMapKey = strainEnergyMap.keySet();
+//      if (strainEnergyMapKey != null) {
+//        if (strainEnergyMapKey.size() > 0) {
+//          Iterator<Element> keyIterator = strainEnergyMapKey.iterator();
+//          while (keyIterator.hasNext()) {
+//            Element element = (Element) keyIterator.next();
+//            if (strainEnergyMap.get(element) >= this.factorCriteria * averageStrainEnergy) {
+//              elemList.add(element);
+//            }
+//          }
+//        }
+//      }
+//    }
+//    
+//    return elemList;
+//  }
   
   
   
-  private double cellErrorIndicator(List<Node> nodeList) {
-    double e1 = (Double) ((HashMap) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
-    double e2 = (Double) ((HashMap) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
-    double e3 = (Double) ((HashMap) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
-    
-    double e12 = Math.abs(e1 - e2);
-    double e23 = Math.abs(e2 - e3);
-    double e13 = Math.abs(e1 - e3);
-    
-    return Math.max(e13, Math.max(e12, e23));
-  }
+//  private double cellErrorIndicator(List<Node> nodeList) {
+//    double e1 = (Double) ((HashMap) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
+//    double e2 = (Double) ((HashMap) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
+//    double e3 = (Double) ((HashMap) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("EQUIVALENT_STRAIN");
+//    
+//    double e12 = Math.abs(e1 - e2);
+//    double e23 = Math.abs(e2 - e3);
+//    double e13 = Math.abs(e1 - e3);
+//    
+//    return Math.max(e13, Math.max(e12, e23));
+//  }
+//  
+//
+//  private List<Face> findCriticalFaces(List<Face> faceList) {
+//    IHashMap<Face, Double> cellsErrorIndicator = new IHashMap<>();
+//    List<Face> criticalFacesList = new ArrayList<>();
+//    List<Node> nodeList;
+//    double localCriticalValue = 0.0;
+//    double totalArea = 0.0;
+//    
+//    for (Face face : faceList) {
+//      double area = face.faceToPolygon().getArea();
+//      totalArea = totalArea + area;
+//      nodeList = new ArrayList<>();
+//      for (Vertex vertex : face.getVertices()) {
+//        nodeList.add(this.getNode(vertex.getId()));
+//      }
+//      double cellErrorIndicator = this.cellErrorIndicator(nodeList);
+//      cellsErrorIndicator.put(face, cellErrorIndicator);
+//      localCriticalValue = localCriticalValue + cellErrorIndicator * area;
+//    }
+//    
+//    localCriticalValue = localCriticalValue / totalArea;
+//    
+//    Set<Face> keyList = cellsErrorIndicator.keySet();
+//    Iterator<Face> keyListIterator = keyList.iterator();
+//    while (keyListIterator.hasNext()) {
+//      Face face = (Face) keyListIterator.next();
+//      if (cellsErrorIndicator.get(face) >= localCriticalValue * this.factorCriticalValue) {
+//        criticalFacesList.add(face);
+//      }
+//    }
+//    
+//    return criticalFacesList;
+//  }
   
-
-  private List<Face> findCriticalFaces(List<Face> faceList) {
-    IHashMap<Face, Double> cellsErrorIndicator = new IHashMap<>();
-    List<Face> criticalFacesList = new ArrayList<>();
-    List<Node> nodeList;
-    double localCriticalValue = 0.0;
-    double totalArea = 0.0;
-    
-    for (Face face : faceList) {
-      double area = face.faceToPolygon().getArea();
-      totalArea = totalArea + area;
-      nodeList = new ArrayList<>();
-      for (Vertex vertex : face.getVertices()) {
-        nodeList.add(this.getNode(vertex.getId()));
-      }
-      double cellErrorIndicator = this.cellErrorIndicator(nodeList);
-      cellsErrorIndicator.put(face, cellErrorIndicator);
-      localCriticalValue = localCriticalValue + cellErrorIndicator * area;
-    }
-    
-    localCriticalValue = localCriticalValue / totalArea;
-    
-    Set<Face> keyList = cellsErrorIndicator.keySet();
-    Iterator<Face> keyListIterator = keyList.iterator();
-    while (keyListIterator.hasNext()) {
-      Face face = (Face) keyListIterator.next();
-      if (cellsErrorIndicator.get(face) >= localCriticalValue * this.factorCriticalValue) {
-        criticalFacesList.add(face);
-      }
-    }
-    
-    return criticalFacesList;
-  }
-  
+  /**
+   * Update the faces list.
+   * @param faceList list of faces to be updated.
+   */
   private void updateFaceList(List<Face> faceList) {
     List<Face> aux = new ArrayList<>();
     
@@ -1612,6 +1618,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     faceList.addAll(aux);
   }
   
+  /**
+   * Set the state and internal variables to new nodes.
+   * @param facesList list of faces to be updated
+   */
   @SuppressWarnings("unchecked")
   private void setStateAndInternalVariableToNewNodes(List<Face> facesList) {
     ArrayList<Node> newNodesList = new ArrayList<>();
@@ -1694,211 +1704,519 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     this.setNewNodesList(newNodesList);
   }
   
+
   
-  
-  private double elementStrainEnergy(Element e) {
-    double strainEnergy = 0.0;
+  /**
+   * This method return a list of elements based on a strain energy criterion. 
+   * @return a list of elements
+   */
+  public HashSet<Element> averageStrainEnergyCriteria(){
+    HashSet<Element> elemList = new HashSet<Element>();
+    IHashMap<Element, Double> strainEnergyMap = new IHashMap<>(); 
+    double totalArea = 0.0;
+    double strainEnergyArea = 0.0;
     
-    for (Degeneration dg : e.getDegenerations()) {
-      strainEnergy = strainEnergy + 0.5 * ((IVector) dg.getRepresentation().getConstitutiveVariables().get("DIVAR")).dot((IVector) dg.getRepresentation().getConstitutiveVariables().get("IVAR"));
+    for (Element element : this.getElementsList()) {
+      double strainEnergy = 0.0;
+      double area = 0.0;
+      
+      for (Degeneration dg : element.getDegenerations()) {
+        IVector stress = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+        IVector strain = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+        area = this.getFemHeds().getFace(element.getLabel()).faceToPolygon().getArea();
+        strainEnergy = 0.5 * stress.dot(strain);
+      }
+      
+      totalArea = totalArea + area;
+      strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+      strainEnergyMap.put(element, strainEnergy);
     }
+
+    if (!this.getIntegrationDomains().isEmpty()) {
+      for (IntegrationDomain intDom : this.getIntegrationDomains()) {
+        double strainEnergy = 0.0;
+        double area = 0.0;
+        IVector stress = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+        IVector strain = (IVector)((SmoothingDomain) intDom).getDg().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+        area = (Double)((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA);
+        strainEnergy = 0.5 * stress.dot(strain);
         
-    return strainEnergy/e.getDegenerations().size();
-  }
-  
-  private double localCriticalValue(ArrayList<Element> elementList) {
-    double eAreaNumerator = 0.0;
-    double eAreaDenominator = 0.0;
-    
-    for (Element e : elementList) {
-      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
-      System.out.println(e.getLabel());
-      double strainEnergy = this.elementStrainEnergy(e);
-      this.strainEnergyList.add(strainEnergy);
-      eAreaDenominator = eAreaDenominator + area;
-      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+        totalArea = totalArea + area;
+        strainEnergyArea = strainEnergyArea + (strainEnergy * area);
+      }
     }
     
-    return (eAreaNumerator / eAreaDenominator);
-  }
-
-  private double nodalElementStrainEnergy(Element e) {
-    IVector dS1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
-    IVector dS2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
-    IVector dS3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+    double averageStrainEnergy = strainEnergyArea / totalArea;
     
-    IVector dE1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
-    IVector dE2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
-    IVector dE3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
-    
-    IVector dS12 = dS1.sub2(dS2);
-    IVector dS23 = dS2.sub2(dS3);
-    IVector dS31 = dS3.sub2(dS1);
-    
-    IVector dE12 = dE1.sub2(dE2);
-    IVector dE23 = dE2.sub2(dE3);
-    IVector dE31 = dE3.sub2(dE1);
-    
-    double E12 = 0.5 * dS12.dot(dE12);
-    double E23 = 0.5 * dS23.dot(dE23);
-    double E31 = 0.5 * dS31.dot(dE31);
-    
-    double Ei = E12 > E23 && E12 > E31 ? E12 : E23 > E12 && E23 > E31 ? E23 : E31;
-
-    return Ei;
-  }
-  
-  private double nodalLocalCriticalValue(ArrayList<Element> elementList) {
-    double eAreaNumerator = 0.0;
-    double eAreaDenominator = 0.0;
-    
-    for (Element e : elementList) {
-      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
-      System.out.println(e.getLabel());
-      double strainEnergy = this.nodalElementStrainEnergy(e);
-      this.nodalStrainEnergyList.add(strainEnergy);
-      eAreaDenominator = eAreaDenominator + area;
-      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+    if (averageStrainEnergy != 0.0) {
+      Set<Element> strainEnergyMapKey = strainEnergyMap.keySet();
+      if (strainEnergyMapKey != null) {
+        if (strainEnergyMapKey.size() > 0) {
+          Iterator<Element> keyIterator = strainEnergyMapKey.iterator();
+          while (keyIterator.hasNext()) {
+            Element element = (Element) keyIterator.next();
+            if (strainEnergyMap.get(element) >= this.getFactorCriteria() * averageStrainEnergy) {
+              elemList.add(element);
+            }
+          }
+        }
+      }
     }
     
-    return (eAreaNumerator / eAreaDenominator);
+    return elemList;
   }
-  
-  
-  private double nodalElementStrain(Element e) {
-    IVector dE1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
-    IVector dE2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
-    IVector dE3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
 
-    IVector dE = (IVector) e.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get("IVAR");
-    
-    IVector dE12 = dE1.sub2(dE);
-    IVector dE23 = dE2.sub2(dE);
-    IVector dE31 = dE3.sub2(dE);
-    
-    double E12 = Math.sqrt(dE12.dot(dE12));
-    double E23 = Math.sqrt(dE23.dot(dE23));
-    double E31 = Math.sqrt(dE31.dot(dE31));
-    
-    double Ei = E12 > E23 && E12 > E31 ? E12 : E23 > E12 && E23 > E31 ? E23 : E31;
-
-    return Ei;
-  }
   
-  private double nodalLocalCriticalValueStrain(ArrayList<Element> elementList) {
-    double eAreaNumerator = 0.0;
-    double eAreaDenominator = 0.0;
-    
-    for (Element e : elementList) {
-      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
-      System.out.println(e.getLabel());
-      double strainEnergy = this.nodalElementStrain(e);
-      this.nodalStrainList.add(strainEnergy);
-      eAreaDenominator = eAreaDenominator + area;
-      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+  /**
+   * This method return a list of elements based on a equivalent strain criterion. 
+   * @return a list of elements
+   */
+  private HashSet<Element> equivalentStrainCriteria() {
+    HashSet<Element> elemList = new HashSet<Element>();
+    for (Element element : this.getElementsList()) {
+      for (Degeneration dg : element.getDegenerations()) {
+        double eq = equivalentStrain((HashMap<?, ?>) dg.getRepresentation().getConstitutiveVariables());
+        
+        if (eq >= this.getThresholdValue()) {
+          elemList.add(element);
+        }
+      }
     }
     
-    return (eAreaNumerator / eAreaDenominator);
+    return elemList;
   }
+  
+  
+  /**
+   * This method calculates the equivalent strain.
+   * @param the HashMap with the constitutive variables
+   * @return equivalent strain
+   */
+  private double equivalentStrain(HashMap<?, ?> cv) {
+    double equivalentStrain = 0.0;
+    
+    if (this.getType().equals("Mazars")) {
+      SlfiCmSiDamageMazars mazars = new SlfiCmSiDamageMazars();
+      equivalentStrain = mazars.getEquivalentStrain((Tensor) cv.get(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES));
+    }
+    
+    return equivalentStrain;
+  }
+  
 
+  /**
+   * This method return a list of faces based on a equivalent strain criterion.  
+   * @param faceList list of faces to be analyzed
+   * @return list of faces that meet the criteria
+   */
+  private List<Face> equivalentStrainCriteria (List<Face> faceList) {
+    IHashMap<Face, Double> cellsErrorIndicator = new IHashMap<>();
+    List<Face> criticalFacesList = new ArrayList<>();
+    List<Node> nodeList;
+    double localCriticalValue = 0.0;
+    double totalArea = 0.0;
+    
+    for (Face face : faceList) {
+      double area = face.faceToPolygon().getArea();
+      totalArea = totalArea + area;
+      nodeList = new ArrayList<>();
+      for (Vertex vertex : face.getVertices()) {
+        nodeList.add(this.getNode(vertex.getId()));
+      }
+      double cellErrorIndicator = cellErrorIndicator(nodeList);
+      cellsErrorIndicator.put(face, cellErrorIndicator);
+      localCriticalValue = localCriticalValue + cellErrorIndicator * area;
+    }
+    
+    localCriticalValue = localCriticalValue / totalArea;
+    
+    Set<Face> keyList = cellsErrorIndicator.keySet();
+    Iterator<Face> keyListIterator = keyList.iterator();
+    while (keyListIterator.hasNext()) {
+      Face face = (Face) keyListIterator.next();
+      if (cellsErrorIndicator.get(face) >= localCriticalValue * this.getFactorCriticalValue()) {
+        criticalFacesList.add(face);
+      }
+    }
+    
+    return criticalFacesList;
+  }
+  
+  /**
+   * This method calculates an error based on the equivalent nodal strain of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return cell error
+   */
+  private double cellErrorIndicator(List<Node> nodeList) {
+    double e1 = equivalentStrain((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    double e2 = equivalentStrain((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    double e3 = equivalentStrain((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    
+    double e12 = Math.abs(e1 - e2);
+    double e23 = Math.abs(e2 - e3);
+    double e13 = Math.abs(e1 - e3);
+    
+    return Math.max(e13, Math.max(e12, e23));
+  }
+  
+  
+  
+//  /**
+//   *   
+//   * @param e
+//   * @return
+//   */
+//  private double elementStrainEnergy(Element e) {
+//    double strainEnergy = 0.0;
+//    
+//    for (Degeneration dg : e.getDegenerations()) {
+//      strainEnergy = strainEnergy + 0.5 * ((IVector) dg.getRepresentation().getConstitutiveVariables().get("DIVAR")).dot((IVector) dg.getRepresentation().getConstitutiveVariables().get("IVAR"));
+//    }
+//        
+//    return strainEnergy/e.getDegenerations().size();
+//  }
+  
+//  private double localCriticalValue(ArrayList<Element> elementList) {
+//    double eAreaNumerator = 0.0;
+//    double eAreaDenominator = 0.0;
+//    
+//    for (Element e : elementList) {
+//      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
+//      System.out.println(e.getLabel());
+//      double strainEnergy = this.elementStrainEnergy(e);
+//      this.strainEnergyList.add(strainEnergy);
+//      eAreaDenominator = eAreaDenominator + area;
+//      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+//    }
+//    
+//    return (eAreaNumerator / eAreaDenominator);
+//  }
+
+//  private double nodalElementStrainEnergy(Element e) {
+//    IVector dS1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+//    IVector dS2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+//    IVector dS3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+//    
+//    IVector dE1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//    IVector dE2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//    IVector dE3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//    
+//    IVector dS12 = dS1.sub2(dS2);
+//    IVector dS23 = dS2.sub2(dS3);
+//    IVector dS31 = dS3.sub2(dS1);
+//    
+//    IVector dE12 = dE1.sub2(dE2);
+//    IVector dE23 = dE2.sub2(dE3);
+//    IVector dE31 = dE3.sub2(dE1);
+//    
+//    double E12 = 0.5 * dS12.dot(dE12);
+//    double E23 = 0.5 * dS23.dot(dE23);
+//    double E31 = 0.5 * dS31.dot(dE31);
+//    
+//    double Ei = E12 > E23 && E12 > E31 ? E12 : E23 > E12 && E23 > E31 ? E23 : E31;
+//
+//    return Ei;
+//  }
+//  
+//  private double nodalLocalCriticalValue(ArrayList<Element> elementList) {
+//    double eAreaNumerator = 0.0;
+//    double eAreaDenominator = 0.0;
+//    
+//    for (Element e : elementList) {
+//      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
+//      System.out.println(e.getLabel());
+//      double strainEnergy = this.nodalElementStrainEnergy(e);
+//      this.nodalStrainEnergyList.add(strainEnergy);
+//      eAreaDenominator = eAreaDenominator + area;
+//      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+//    }
+//    
+//    return (eAreaNumerator / eAreaDenominator);
+//  }
+//  
+//  
+//  private double nodalElementStrain(Element e) {
+//    IVector dE1 = ((HashMap<String, IVector>) e.getNode(0).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//    IVector dE2 = ((HashMap<String, IVector>) e.getNode(1).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//    IVector dE3 = ((HashMap<String, IVector>) e.getNode(2).getNode().getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+//
+//    IVector dE = (IVector) e.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get("IVAR");
+//    
+//    IVector dE12 = dE1.sub2(dE);
+//    IVector dE23 = dE2.sub2(dE);
+//    IVector dE31 = dE3.sub2(dE);
+//    
+//    double E12 = Math.sqrt(dE12.dot(dE12));
+//    double E23 = Math.sqrt(dE23.dot(dE23));
+//    double E31 = Math.sqrt(dE31.dot(dE31));
+//    
+//    double Ei = E12 > E23 && E12 > E31 ? E12 : E23 > E12 && E23 > E31 ? E23 : E31;
+//
+//    return Ei;
+//  }
+//  
+//  private double nodalLocalCriticalValueStrain(ArrayList<Element> elementList) {
+//    double eAreaNumerator = 0.0;
+//    double eAreaDenominator = 0.0;
+//    
+//    for (Element e : elementList) {
+//      double area = this.getFemHeds().getFace(e.getLabel()).faceToPolygon().getArea();
+//      System.out.println(e.getLabel());
+//      double strainEnergy = this.nodalElementStrain(e);
+//      this.nodalStrainList.add(strainEnergy);
+//      eAreaDenominator = eAreaDenominator + area;
+//      eAreaNumerator = eAreaNumerator + (strainEnergy * area);
+//    }
+//    
+//    return (eAreaNumerator / eAreaDenominator);
+//  }
+
+  /**
+   * Returns the list of nodes whose values were extrapolated.
+   * @return list of nodes
+   */
   public HashSet<Node> getExtrapolateNodesList() {
     return extrapolateNodesList;
   }
 
+  /**
+   * Set the list of nodes whose values were extrapolated.
+   * @param extrapolateNodesList list of nodes
+   */
   public void setExtrapolateNodesList(HashSet<Node> extrapolateNodesList) {
     this.extrapolateNodesList = extrapolateNodesList;
   }
   
+  /**
+   * Adds a new node to the list of nodes whose values were extrapolated. 
+   * @param node node to be added
+   */
   public void addExtrapolateNodesList(Node node) {
     this.extrapolateNodesList.add(node);
   }
   
+  /**
+   * Updates the list of nodes whose values were extrapolated.
+   * @param nodesList a new list of nodes
+   */
   private void updateExtrapolateNodesList(HashSet<Node> nodesList) {
     for (Node node : nodesList) {
       this.addExtrapolateNodesList(node);
     }
   }
 
+  /**
+   * Returns the list of outer edges of the domain boundary.
+   * @return
+   */
   public LinkedList<Edge> getOuterDomainEdgeBoundaryList() {
     return outerDomainEdgeBoundaryList;
   }
+  
+  /**
+   * Returns if adaptive analysis will be used.
+   * @return a boolean
+   */
+  public boolean isAdaptive() {
+    return isAdaptive;
+  }
+  
+  /**
+   * Set if adaptive analysis will be used.
+   * @param isAdaptive a boolean
+   */
+  public void setAdaptive(boolean isAdaptive) {
+    this.isAdaptive = isAdaptive;
+  }
 
+  /**
+   * Returns if integration point will be converted.
+   * @return a boolean
+   */
   public boolean isConvertIntegrationPoint() {
     return convertIntegrationPoint;
   }
 
+  /**
+   * Returns the substitution method employed.
+   * @return substitution method label
+   */
   public String getSubstitutionMethod() {
     return substitutionMethod;
   }
 
+  /**
+   * Set the substitution method.
+   * @param substitutionMethod label of substitution method
+   */
   public void setSubstitutionMethod(String substitutionMethod) {
     this.substitutionMethod = substitutionMethod;
   }
 
+  /**
+   * Returns the theory employed to calculate the equivalent strain.
+   * @return the theory used to calculate the equivalent strain
+   */
+  public String getType() {
+    return type;
+  }
+
+  /**
+   * Set the theory employed to calculate the equivalent strain.
+   * @param the name of the theory used to calculate the equivalent strain
+   */
+  public void setType(String type) {
+    this.type = type;
+  }
+
+  /**
+   * Returns the factor criteria used when the StrainEnergy substitution method is employed.
+   * @return the factor criteria
+   */
   public double getFactorCriteria() {
     return factorCriteria;
   }
 
+  /**
+   * Set the factor criteria used when the StrainEnergy substitution method is employed.
+   * @param factorCriteria factor criteria
+   */
   public void setFactorCriteria(double factorCriteria) {
     this.factorCriteria = factorCriteria;
   }
 
+  /**
+   * Returns the threshold value used when the EquivalentStrain substitution method is employed.
+   * @return the threshold value
+   */
+  public double getThresholdValue() {
+    return thresholdValue;
+  }
+
+  /**
+   * Set the threshold value used when the EquivalentStrain substitution method is employed.
+   * @param thresholdValue threshold value
+   */
+  public void setThresholdValue(double thresholdValue) {
+    this.thresholdValue = thresholdValue;
+  }
+
+  /**
+   * Returns if the meshfree area will be refined.
+   * @return a boolean
+   */
   public boolean isRefineMeshfreeArea() {
     return refineMeshfreeArea;
   }
 
+  /**
+   * Set if the meshfree area will be refined.
+   * @param refine a boolean
+   */
   public void setRefineMeshfreeArea(boolean refine) {
     this.refineMeshfreeArea = refine;
   }
 
+  /**
+   * Returns the number of refinements.
+   * @return number of refinements
+   */
   public int getNumberOfRefinements() {
     return numberOfRefinements;
   }
 
+  /**
+   * Set the number of refinements.
+   * @param numberOfRefinements number of refinements
+   */
   public void setNumberOfRefinements(int numberOfRefinements) {
     this.numberOfRefinements = numberOfRefinements;
   }
 
+  /**
+   * Returns the maximum number of refinements allowed.
+   * @return maximum number of refinements
+   */
   public int getMaxNumberOfRefinements() {
     return maxNumberOfRefinements;
   }
 
+  /**
+   * Set the maximum number of refinements allowed.
+   * @param numberOfRefinements number of refinements
+   */
   public void setMaxNumberOfRefinements(int maxNumberOfRefinements) {
     this.maxNumberOfRefinements = maxNumberOfRefinements;
   }
 
+  /**
+   * Returns the scale factor used to modify the size of the substitution area.
+   * @return scale factor
+   */
   public double getScale() {
     return scale;
   }
 
+  /**
+   * Set the scale factor used to modify the size of the substitution area.
+   * @param scale
+   */
   public void setScale(double scale) {
     this.scale = scale;
   }
 
+  /**
+   * Returns the factor used to calculate the value considered critical for performing the refinements.
+   * @return factor used in critical value
+   */
   public double getFactorCriticalValue() {
     return factorCriticalValue;
   }
 
+  /**
+   * Set the factor used to calculate the value considered critical for carrying out the refinements.
+   * @param factorCriticalValue factor used in critical value
+   */
   public void setFactorCriticalValue(double factorCriticalValue) {
     this.factorCriticalValue = factorCriticalValue;
   }
 
+  /**
+   * Returns the number of monomials used to extrapolate the internal variables using the least square approach.
+   * @return number of monomials
+   */
   public int getNumberOfMonomials() {
     return numberOfMonomials;
   }
 
+  /**
+   * Set the number of monomials used to extrapolate the internal variables using the least square approach.
+   * @param numberOfMonomials number of monomials
+   */
   public void setNumberOfMonomials(int numberOfMonomials) {
     this.numberOfMonomials = numberOfMonomials;
   }
 
+  /**
+   * Sets the option to convert integration points to new nodes during the substitution process.
+   * @param convertIntegrationPoint a boolean informing the option
+   */
   public void setConvertIntegrationPoint(boolean convertIntegrationPoint) {
     this.convertIntegrationPoint = convertIntegrationPoint;
   }
 
+  /**
+   * Returns the shape used in the substitution area.
+   * @return substitution area label
+   */
   public String getShapeOfSubstitutionArea() {
     return shapeOfSubstitutionArea;
   }
 
+  /**
+   * Set the shape used in the substitution area.
+   * @param shapeOfSubstitutionArea substitution area label
+   */
   public void setShapeOfSubstitutionArea(String shapeOfSubstitutionArea) {
     this.shapeOfSubstitutionArea = shapeOfSubstitutionArea;
   }

@@ -9,7 +9,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -21,7 +20,13 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-public abstract class CoupledMeshfreeFemDataManager extends ModelDataManager {
+/**
+ * This class provides the processes for modifying and refining the coupled models   
+ * @author Samir Silva Saliba
+ * @since 
+ *
+ */
+public class CoupledMeshfreeFemDataManager extends ModelDataManager {
 
   // attributes for CoupledMeshfreeFemModification
   protected HalfEdgeDataStructure boundaryHE;
@@ -40,19 +45,16 @@ public abstract class CoupledMeshfreeFemDataManager extends ModelDataManager {
   public static final String VERTEX_END_POINTS = "VERTEX_END_POINTS";
   public static final String VERTEX_REFINED = "VERTEX_REFINED";
   
-  
-  public CoupledMeshfreeFemDataManager(Model model) {
-    this.setModel(model);
-  }
-  
-  public CoupledMeshfreeFemDataManager() {
-  }
-  
-  @Override
-  public void init() {
-    // TODO Auto-generated method stub
-    
-  }
+//  /**
+//   * Constructor of this class
+//   * @param model
+//   */
+//  public CoupledMeshfreeFemDataManager(Model model) {
+//    this.setModel(model);
+//  }
+//  
+//  public CoupledMeshfreeFemDataManager() {
+//  }
   
   /**
    * This method creates the meshfree half-edge data structure.
@@ -139,8 +141,18 @@ public abstract class CoupledMeshfreeFemDataManager extends ModelDataManager {
     ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getIntegrationDomainStrategy().generateIntegrationDomains();
   }
 
+  /**
+   * Get the edge boundary map.
+   * @return edge boundary map.
+   */
   public IHashMap<String, LinkedList<Edge>> getEdgeBoundary() {
     return edgeBoundary;
+  }
+
+  @Override
+  public void init() {
+    // TODO Auto-generated method stub
+    
   }
 
 //  public void setEdgeBoundary(IHashMap<String, LinkedList<Edge>> edgeBoundary) {

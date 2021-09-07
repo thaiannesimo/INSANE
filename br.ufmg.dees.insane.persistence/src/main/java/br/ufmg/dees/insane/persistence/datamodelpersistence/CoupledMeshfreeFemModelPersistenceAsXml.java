@@ -105,7 +105,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   
   private DataModelPersistenceAsXml dataModelPersistence;
   
-  private boolean isLocalization;
+//  private boolean isLocalization;
+  private boolean isAdaptive;
 
   private String saveName;  
   
@@ -167,12 +168,20 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
     OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    //Fill the localization analysis
-    this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
+    
+    //Fill the adaptive analysis
+    OMElement xmlElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "AdaptiveAnalysis"));
+    if (!(xmlElement == null)) {
+      this.isAdaptive = Boolean.parseBoolean(xmlElement.getText().trim());
+    }
+    
+//    //Fill the localization analysis
+//    this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
 
-    if (this.isLocalization && regionForReplacement == null && elmElementListForReplacement == null) {
-      this.fillLocalizationDiscreteModelFromFile(omElement, ns);
-    } else if (!this.isLocalization && regionForReplacement == null && elmElementListForReplacement == null) {
+    if (this.isAdaptive && regionForReplacement == null && elmElementListForReplacement == null) {
+      this.fillAdaptiveDiscreteModelFromFile(omElement, ns);
+      this.fillAdaptiveCoupledModelParameters(elmDiscreteModel, ns);
+    } else if (!this.isAdaptive && regionForReplacement == null && elmElementListForReplacement == null) {
       this.fillCombinedDiscreteModelFromFile(omElement, ns);
     } else {
       aux = true;
@@ -195,8 +204,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Fill the loading combinations
     this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
     this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
-    
-    this.fillAdaptiveCoupledModelParameters(elmDiscreteModel, ns);
     
     if (aux) {
       //Remove the objects (elements and integration domains) from list
@@ -271,7 +278,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     }
   }
   
-  private void fillLocalizationDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+  private void fillAdaptiveDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       System.out.println("Loading the discrete model");
@@ -299,12 +306,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.fillNodesListFromFile(elmDiscreteModel, ns);
     
       ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new IHashMap<String, HalfEdgeDataStructure>());
-  
-      // setting the localization analysis in the model
-      LocalizationAnalysisDataManager localizationDm = null;
-      localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
-      localizationDm.setActive(isLocalization);
-      this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setAdaptive(isAdaptive);
+      
+//      // setting the localization analysis in the model
+//      LocalizationAnalysisDataManager localizationDm = null;
+//      localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+//      localizationDm.setActive(isLocalization);
+//      this.getDiscreteModel().setLocalizationDataManager(localizationDm);
     }
   }
   
@@ -772,7 +780,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
     this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
     this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
-    if (isLocalization) {
+//    if (isLocalization) {
+    if (isAdaptive) {
       this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
     }
 	  
@@ -801,7 +810,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       OMElement xmlElement = omElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        isLocalization = Boolean.parseBoolean(text);
+//        isLocalization = Boolean.parseBoolean(text);
 //        localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
 //        localizationDm.setActive(isLocalization);
 //        this.getDiscreteModel().setLocalizationDataManager(localizationDm);
@@ -825,11 +834,23 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         if (substitutionMethod != null) {
           String text = substitutionMethod.getText().trim();
           ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setSubstitutionMethod(text);
+          if (text.equals("AcousticTensor")) {
+            // setting the localization analysis in the model
+            LocalizationAnalysisDataManager localizationDm = null;
+            localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+            localizationDm.setActive(true);
+            this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+          }
         }
         OMElement factorCriteria = aCMPElement.getFirstChildWithName(new QName(ns, "FactorCriteria"));
         if (factorCriteria != null) {
           String text = factorCriteria.getText().trim();
           ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriteria(Double.parseDouble(text));
+        }
+        OMElement thresholdValue = aCMPElement.getFirstChildWithName(new QName(ns, "ThresholdValue"));
+        if (thresholdValue != null) {
+          String text = thresholdValue.getText().trim();
+          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setThresholdValue(Double.parseDouble(text));
         }
         OMElement refineMeshfreeArea = aCMPElement.getFirstChildWithName(new QName(ns, "RefineMeshfreeArea"));
         if (refineMeshfreeArea != null) {
@@ -1075,7 +1096,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   public void update(Observable o, Object arg) {
     this.init();
     
-    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization();
+//    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization();
+//    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isSubstitutionRealized();
 
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
@@ -1085,12 +1107,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillCsvFilesFromInputData();
     
     //Fill vtk files
-    if (isLocalization) {
-    this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 
-    		this.getDiscreteModel().getElementsList(),
-    		this.getDiscreteModel().getDomainTopologies(),
-    		this.getDiscreteModel().getIntegrationCellsVertices(), 
-    		this.getDiscreteModel().getIntegrationDomains());
+//    if (isLocalization) {
+    if (isAdaptive) {
+      this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 
+      		this.getDiscreteModel().getElementsList(),
+      		this.getDiscreteModel().getDomainTopologies(),
+      		this.getDiscreteModel().getIntegrationCellsVertices(), 
+      		this.getDiscreteModel().getIntegrationDomains());
     }
     
     DecimalFormat fmt = new DecimalFormat();

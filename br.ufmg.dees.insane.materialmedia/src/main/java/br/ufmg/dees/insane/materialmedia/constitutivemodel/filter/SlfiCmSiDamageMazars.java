@@ -101,7 +101,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
    * @param strainTensor strain
    * @return eqv strain
    */
-  protected double getEquivalentStrain(Tensor strainTensor) {
+  public double getEquivalentStrain(Tensor strainTensor) {
     double es = 0.0;
     for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
       double aux = strainTensor.getTensor().getElement(i, i);

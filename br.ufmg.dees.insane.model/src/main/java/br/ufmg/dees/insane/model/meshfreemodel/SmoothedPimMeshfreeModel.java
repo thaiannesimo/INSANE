@@ -597,6 +597,19 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	//
 	//	}
 
+  @Override
+  public void update() throws Exception {
+    this.setChanged();
+    this.hasChanged();
+    this.notifyObservers(this);
+
+    //Update the integration domains
+    ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      ((SmoothingDomain) intDomain).update();
+    }
+  }
 
 
 }

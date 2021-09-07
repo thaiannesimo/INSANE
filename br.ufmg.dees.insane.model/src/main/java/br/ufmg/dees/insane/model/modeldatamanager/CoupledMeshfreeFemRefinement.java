@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * This class refines the 2D meshfree models. 
+ * This class refines the 2D coupled FEM-meshfree models. 
  *  
  * @author Samir Silva Saliba
  * @since April 2021
@@ -40,22 +40,34 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //  private List<Vertex> newVerticesList;
 //  private List<Edge> edgesSplitedList;
   
+  /**
+   * Constructor of this class.
+   * @param model CoupledSmoothedPimMeshfreeFemModel
+   */
   public CoupledMeshfreeFemRefinement(Model model) {
-    super(model);
-//    this.setModel(model);
+//    super(model);
+    this.setModel(model);
     this.newNodesList = new ArrayList<>();
     this.edgesSplitedList = new ArrayList<>();
 //    this.edgeBoundary = new IHashMap<>();
   }
   
+  /**
+   * Constructor of this class.
+   */
   public CoupledMeshfreeFemRefinement() {
-    super();
+//    super();
     this.newNodesList = new ArrayList<>();
     this.edgesSplitedList = new ArrayList<>();
 //    this.edgeBoundary = new IHashMap<>();
   }
   
-  
+  /**
+   * This method refines the domain formed by the faces, create a new halfedge data structure
+   * and create the integration domains based on the new halfedge. 
+   * @param faceList list of faces to be refine
+   * @param key map key referring to face list
+   */
   public void refineModelByListOfFaces(List<Face> faceList, String key) {
     this.edgesSplitedList.clear();
     this.newVerticesList = new ArrayList<>();    
@@ -84,6 +96,11 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
   }
   
 
+  /**
+   * This method adds new nodes on the centroid of the faces or on the edges of the domain boundary.
+   * @param faceList list of faces to be refine
+   * @param key map key referring to face list
+   */
   public void addVerticesMeshfreeRegion(List<Face> faceList, String key) {
     int auxId = this.getModel().getNodesList().size() + 1;
     IHashMap<String, LinkedList<Edge>> edgeBoundaryLists = this.getEdgeBoundary();
@@ -112,7 +129,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
             }
           }
         if (!isOuter && !isTransition) {
-          face.setIValue(VERTEX_CENTROID, this.addVertexToCentroidOfFace(face, String.valueOf(auxId)));
+          face.setIValue(VERTEX_CENTROID, this.createVertexToCentroidOfFace(face, String.valueOf(auxId)));
           auxId ++;
           for (Vertex v : face.getVertices()) {
             vertexList.add(v);
@@ -185,14 +202,25 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     this.setNewFaceAttributes(key, replacedFaceList);
   }
   
-  public Vertex addVertexToCentroidOfFace(Face face) {
-    IPoint3d point = face.faceToPolygon().getCentroid();
-    Vertex vertex = new Vertex();
-    vertex.setCoords(point);
-    return vertex;
-  }
+//  /**
+//   * This method create a new vertex on the centroid of the face.
+//   * @param face face used to create a new vertex
+//   * @return a new vertex
+//   */
+//  private Vertex createVertexToCentroidOfFace(Face face) {
+//    IPoint3d point = face.faceToPolygon().getCentroid();
+//    Vertex vertex = new Vertex();
+//    vertex.setCoords(point);
+//    return vertex;
+//  }
 
-  public Vertex addVertexToCentroidOfFace(Face face, String id) {
+  /**
+   * This method create a new vertex on the centroid of the face.
+   * @param face face used to create a new vertex
+   * @param id id to be used in a new vertex
+   * @return a new vertex
+   */
+  private Vertex createVertexToCentroidOfFace(Face face, String id) {
     IPoint3d point = face.faceToPolygon().getCentroid();
     Vertex vertex = new Vertex(id, point);
 //    vertex.getValues().put("VERTEX_REFINED", true);
@@ -200,7 +228,15 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     return vertex;
   }
 
-  public List<Face> addVertexToMidPointOfEdge(Set<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, String key, int auxId) {
+  /**
+   * This method adds a new vertex on the mid point of the edges localized on the domain boundary.
+   * @param vertexList list of the vertices
+   * @param edgeBoundaryList edge boundary list
+   * @param key map key referring to vertex list
+   * @param id initial id to be used in a new vertices
+   * @return a list of face
+   */
+  public List<Face> addVertexToMidPointOfEdge(Set<Vertex> vertexList, LinkedList<Edge> edgeBoundaryList, String key, int id) {
     List<Edge> updatedRefineEdgeList = new ArrayList<>();
     
     HalfEdgeDataStructure heds = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key));
@@ -272,11 +308,11 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
               List<Vertex> vList = new ArrayList<>();
               vList.add(edge.getVStart());
               vList.add(edge.getVEnd());
-              face.setIValue(VERTEX_MID_POINT, this.addVertexToMidPointOfEdge(edge, String.valueOf(auxId)));
+              face.setIValue(VERTEX_MID_POINT, this.createVertexToMidPointOfEdge(edge, String.valueOf(id)));
               face.setIValue(VERTEX_END_POINTS, vList);
               fList.add(face);
               this.edgesSplitedList.add(edge);
-              auxId ++;
+              id ++;
               for (Vertex v : face.getVertices()) {
                 vertexList.add(v);
               }
@@ -376,11 +412,19 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //    edgeList.addAll(aux);
 //  }
   
-  public Vertex addVertexToMidPointOfEdge(Edge edge) {
-    return edge.getMidPoint();
-  }
   
-  public Vertex addVertexToMidPointOfEdge(Edge edge, String id) {
+//  public Vertex addVertexToMidPointOfEdge(Edge edge) {
+//    return edge.getMidPoint();
+//  }
+  
+  
+  /**
+   * This method create a new vertex on the mid point of the edge.
+   * @param edge edge used to create a new vertex
+   * @param id id to be used in a new vertex
+   * @return a new vertex
+   */
+  private Vertex createVertexToMidPointOfEdge(Edge edge, String id) {
     Vertex vertex = edge.getMidPoint(); 
     vertex.setId(id);
     this.newVerticesList.add(vertex);
@@ -388,6 +432,11 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     return vertex;
   }
 
+  /**
+   * This method updates the face list including the new faces contained in the second list. 
+   * @param faceList list to be updated
+   * @param newFaceList list with new faces
+   */
   private void updateFaceList(List<Face> faceList, List<Face> newFaceList) {
     Set<Face> auxNew = new HashSet<>(newFaceList);
     auxNew.removeAll(faceList);
@@ -447,9 +496,14 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //    return isInternalEdge;
 //  }
   
-  
+
+  /**
+   * This method updates the edge boundary list including the new edges contained in the second list.
+   * @param edgeBoundaryList list to be updated
+   * @param edgesSplitedList list with new edges
+   */
   private void editEdgeBoundaryList(LinkedList<Edge> edgeBoundaryList, List<Edge> edgesSplitedList) {
-    int n = edgeBoundaryList.size();
+//    int n = edgeBoundaryList.size();
     if (edgeBoundaryList.size() > 0) {
       for (Edge edge : edgesSplitedList) {
         boolean aux = false;
@@ -515,27 +569,32 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
 //  }  
  
   
-  private void verifyBoundaryRegion (String key, LinkedList<Edge> edgeBoundaryList) {
-    LinkedList<Face> faceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(key).getFacesList();
-    LinkedList<Edge> newEdgeBoundaryList = new LinkedList<>();
-    for (Face face : faceList) {
-      this.findEdgeBoundaryMeshfreeRegion(face, newEdgeBoundaryList);
-    }
-    
-    for (Edge oldEdge : edgeBoundaryList) {
-      boolean isEquals = false;
-      Iterator<Edge> newEdgeIterator = newEdgeBoundaryList.iterator();
-      while (newEdgeIterator.hasNext() && !isEquals) {
-        Edge newEdge = (Edge) newEdgeIterator.next();
-        if(oldEdge.isSimilarTo(newEdge)) {
-          isEquals = true;
-          newEdgeBoundaryList.remove(newEdge);
-        }
-      }
-    }
-  }
+//  private void verifyBoundaryRegion (String key, LinkedList<Edge> edgeBoundaryList) {
+//    LinkedList<Face> faceList = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(key).getFacesList();
+//    LinkedList<Edge> newEdgeBoundaryList = new LinkedList<>();
+//    for (Face face : faceList) {
+//      this.findEdgeBoundaryMeshfreeRegion(face, newEdgeBoundaryList);
+//    }
+//    
+//    for (Edge oldEdge : edgeBoundaryList) {
+//      boolean isEquals = false;
+//      Iterator<Edge> newEdgeIterator = newEdgeBoundaryList.iterator();
+//      while (newEdgeIterator.hasNext() && !isEquals) {
+//        Edge newEdge = (Edge) newEdgeIterator.next();
+//        if(oldEdge.isSimilarTo(newEdge)) {
+//          isEquals = true;
+//          newEdgeBoundaryList.remove(newEdge);
+//        }
+//      }
+//    }
+//  }
   
   
+  /**
+   * Set the attributes to new faces.
+   * @param key map key referring to face list
+   * @param fList face list
+   */
   private void setNewFaceAttributes(Integer key, List<Face> fList) {
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
@@ -555,6 +614,10 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
   }  
   
   
+  /**
+   * This method creates and adds new nodes to the model based on a vertex list.
+   * @param verticesList vertex list used to create the new nodes
+   */
   private void createAndAddNewNodesToModel(List<Vertex> verticesList) {
     for (Vertex vertex : verticesList) {
       Node node = new MeshfreeNode();
