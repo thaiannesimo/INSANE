@@ -267,7 +267,6 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 		
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, plasticStrain);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_HARDENING, plasticHardening);
-		System.out.println("Plastic hardening: " + plasticHardening);
 
 		//		if (plasticCorrector) {
 		//			System.out.println("Plastic corrector phase:");
