@@ -152,7 +152,7 @@ public class SolverPreDefinedModel {
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda... ver ex. BemCsdaRectangularStrip4.java
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_DISCONTINUITY;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda... ver ex. BemCsdaRectangularStrip4.java
   private static Double boundaryLambda = 0.7;   //0.7
   private static Double boundaryDeltaTheta = Math.PI / 8.0; 
 

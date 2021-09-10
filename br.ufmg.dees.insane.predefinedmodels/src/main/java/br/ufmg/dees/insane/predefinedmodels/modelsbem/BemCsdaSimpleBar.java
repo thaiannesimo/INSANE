@@ -73,11 +73,11 @@ public class BemCsdaSimpleBar extends BemModelInstance {
   private static double b = (l - w) / 4.0;    // distancia de pto de divisão até a strip
   private static double t = 1.0;             //25 espessura
 
-  private static int neL = 4;   // num elem entre corner e 1a divisao
-  private static int neB = 4;   // num elem entre 1a divisao e strip
-  private static int neW = 1;   // num elem dentro da strip
-  private static int neH = 4;   // num elem borda vertical
-  private static int neHim = 6; // núm células
+  private static int neL = 1;   //4 num elem entre corner e 1a divisao
+  private static int neB = 1;   //4 num elem entre 1a divisao e strip
+  private static int neW = 1;   //1 num elem dentro da strip
+  private static int neH = 2;   //4 num elem borda vertical
+  private static int neHim = 2; //6 núm células
 
   private static double q = 1.0;
   // ----------------------------------------------
@@ -87,7 +87,7 @@ public class BemCsdaSimpleBar extends BemModelInstance {
   private static Double f2 = q / (h * t);
   // ----------------------------------------------
 
-  private static String nodeControl = "6E17";  // 6
+  private static String nodeControl = "6E5";  // 6E17  6E5
   private static int directionControl = 1; 
   private static Double dispTotalFactor = +0.1; 
 //  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +1.0 };
@@ -337,19 +337,14 @@ public class BemCsdaSimpleBar extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
     double lambda = SolverPreDefinedModel.getBoundaryLambda();
-    
-//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), 1., SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
-//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-//  LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-//  LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDA", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.);
 
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC12C01", edgesGeometryI), lambda);
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC06C07", edgesGeometryI), lambda);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC12C01", edgesGeometryI), lambda, 1., lambda);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC06C07", edgesGeometryI), lambda, 1., lambda);
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC01C02", edgesGeometryI), lambda, 1., 1.);
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC11C12", edgesGeometryI), 1., 1., lambda);
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC05C06", edgesGeometryI), 1., 1., lambda);
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC07C08", edgesGeometryI), lambda, 1., 1.);
-
+    
   }
   
   

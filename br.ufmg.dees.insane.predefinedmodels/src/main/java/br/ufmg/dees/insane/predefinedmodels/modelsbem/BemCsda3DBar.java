@@ -72,13 +72,13 @@ public class BemCsda3DBar extends BemModelInstance {
   private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
   //private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
-  private static String nodeControl = "13E5";  // 13E17
+  private static String nodeControl = "36";  // 13E17  13E5
   private static int directionControl = 1; 
   private static Double dispTotalFactor = +0.10; 
   // ----------------------------------------------
-  private static int nunFactorlessElementsX = 1;   //3
-  private static int nunFactorlessElementsY = 2;   //4
-  private static int nunFactorlessElementsZ = 2;   //4
+  private static int nunFactorlessElementsX = 2;   //1
+  private static int nunFactorlessElementsY = 4;   //2
+  private static int nunFactorlessElementsZ = 4;   //2
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   private static boolean tensionLoad = true;

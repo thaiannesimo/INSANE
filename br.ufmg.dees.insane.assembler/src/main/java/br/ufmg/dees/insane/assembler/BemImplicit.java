@@ -1840,8 +1840,6 @@ public class BemImplicit extends BemAssembler {
 
     int nunEqInternalDoF = 0;
     int nunBoundaryAndInternalDiv = 0;
-
-    boolean boundaryTractionDiscont = this.checkUseOfBoundaryTractionDiscontinuity(model);      //. avalia se há BE com descontinuidade
     
     for (Node n : model.getNodesList()) {
       BemNode bn = (BemNode) n;
@@ -1849,43 +1847,11 @@ public class BemImplicit extends BemAssembler {
       if (bn.isActive()) {
 
         if (!bn.isInternal()) {
-          if (!boundaryTractionDiscont ) {                                    //..................... se não tem BE com descont.
-            for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
-              nunEqBoundaryDoF++;
-              bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
-            }
-          } else {                                                            //..................... se tem BE com descont.  
-            ArrayList<BemNode> brothersNodes = getListOfDiscontinuousBrothersNodes(bn, model);   
-            if (brothersNodes.size() == 0) {                                                   
-              for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
-                nunEqBoundaryDoF++;
-                bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
-              }
-            } else {                                                                                             
-              int sum = 0;
-              for (int i = 0; i < brothersNodes.size(); i++) {
-                for (int j = 0; j < brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue().size(); j++) {
-                  sum = sum + brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-                }
-              }
-              if (sum == 0) {
-                for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
-                  nunEqBoundaryDoF++;
-                  bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
-                }
-              } else {
-                for (int i = 0; i < brothersNodes.size(); i++) {
-                  for (int j = 0; j < bn.getNodeValues(Node.EQUATIONS).getSize(); j++) {
-                    if (!(brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j) == 0)) {
-                      int neq = brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-                      bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(j, neq);
-                    }
-                  } //. each NodeValue
-                } //. each brotherNode
-              } //. if-else -> some brother node with Equations numbers
-            }  //. end if-else (null brotherNodes)
-          }  //. end if-else (null BE traction discontinuity)
-        }  //. if is a boundary node (not internal)
+          for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+            nunEqBoundaryDoF++;
+            bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+          }
+        }
 
         if (bn.isInternal()) {
           for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
@@ -1904,6 +1870,7 @@ public class BemImplicit extends BemAssembler {
       } //. end if active node
     } //. each node from model
 
+    boolean boundaryTractionDiscont = this.checkUseOfBoundaryTractionDiscontinuity(model);      //. avalia se há BE com descontinuidade
     ListIterator<Element> elements = getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       BemElement element = (BemElement) elements.next();
@@ -1912,49 +1879,56 @@ public class BemImplicit extends BemAssembler {
           ElementNode elmnode = element.getIncidence().get(i);
 
           if (!element.isInternal()) {
-            if (!boundaryTractionDiscont ) {                    // se modelo sem descontinuidade ...
+            if (!boundaryTractionDiscont ) {                                    //. if imposed traction continuity ...
               for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
                 nunExpEqElementNodesDoF++;
                 elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
               }
             }
-            if (boundaryTractionDiscont ) {                                            // se modelo com descontinuidade
-              ArrayList<BemElement> elemSharingNode = getListOfElementsWhichShareANode(elmnode, model);   
-              if (elemSharingNode.size() == 1) {                                                           // se é nó descontinuo
-                for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   // para cada direção
-                  nunExpEqElementNodesDoF++;
-                  elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
-                }
-              } 
-              if (elemSharingNode.size() > 1) {                   // se é nó comum
-                
-                int numE = -1;
-                int numN = -1;
-                for (int j = 0; j < elemSharingNode.size(); j++) {              //. test if elmnode have equation numbers
-                  for (int l = 0; l < elemSharingNode.get(j).getIncidence().size(); l++) {
-                    ElementNode elemShNode = elemSharingNode.get(j).getIncidence().get(l);
-                    if (elmnode.getLabel().equals(elemShNode.getNode().getLabel())) {
-                      if (elemShNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(0) != 0) { 
-                        numE = j;
-                        numN = l;
-                      }
-                    }
-                  }
-                } //. end test if elmnode have equation numbers
-                if (numE < 0) {         //. if elmnode without equatin numbers
-                  for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   // para cada direção
-                    nunExpEqElementNodesDoF++;
-                    elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
-                  }
-                }
-                if (numE >= 0) {        //. se já tem um número de equação no elemento numE da lista de compartilhadores
-                  ElementNode elemShNode = elemSharingNode.get(numE).getIncidence().get(numN);
-                  for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   // para cada direção
-                    int num = elemShNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-                    elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, num);
-                  }
-                }
-              } //. end if a common node
+            if (boundaryTractionDiscont ) {                                     //. else, if model with traction discontinuity ...
+//              ArrayList<BemElement> elemSharingNode = getListOfElementsWhichShareANode(elmnode, model);   
+//              if (elemSharingNode.size() == 1) {                                         //. if traction discontinyuity node
+//                for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   //. each DoF direction
+//                  nunExpEqElementNodesDoF++;
+//                  elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
+//                }
+//              } 
+//              if (elemSharingNode.size() > 1) {                                          //. else, if node shared by multiple elements
+//                
+//                int numE = -1;
+//                int numN = -1;
+//                for (int j = 0; j < elemSharingNode.size(); j++) {             //. test if elmnode have equation numbers
+//                  for (int l = 0; l < elemSharingNode.get(j).getIncidence().size(); l++) {
+//                    ElementNode elemShNode = elemSharingNode.get(j).getIncidence().get(l);
+//                    if (elmnode.getLabel().equals(elemShNode.getNode().getLabel())) {
+//                      if (elemShNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(0) != 0) { 
+//                        numE = j;
+//                        numN = l;
+//                      }
+//                    }
+//                  }
+//                } //. end test if elmnode have equation numbers
+//                if (numE < 0) {         //. if elmnode without equation numbers
+//                  for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   //. each DoF direction
+//                    nunExpEqElementNodesDoF++;
+//                    elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
+//                  }
+//                }
+//                if (numE >= 0) {        //. if elmnode already with an eq. number numE from the list os shared elements
+//                  ElementNode elemShNode = elemSharingNode.get(numE).getIncidence().get(numN);
+//                  for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {   //. each DoF direction
+//                    int num = elemShNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+//                    elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, num);
+//                  }
+//                }
+//              } //. end if a common node
+
+              for (int j = 0; j < elmnode.getNodeValues(Node.EQUATIONS).getSize(); j++) {
+                BemNode currentNode = (BemNode) elmnode.getNode(); 
+                nunExpEqElementNodesDoF = currentNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+                elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
+              }
+
             } //. end if model with traction discontinuity
              
 // alternativa para numeração convencional, em que matriz [A] fica do mesmo tamanho da matriz [B]              
@@ -3025,4 +2999,81 @@ public class BemImplicit extends BemAssembler {
 //      setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
 //
 //    }
+
+
+// versão que considera uma unica equação para nós duplicados, ao se percorrer os nós, i.e. para numEqBoundaryDoF
+//................................................................................................................
+//@Override
+//public void numberEquations() {
+//
+//  BemModel model = ((BemModel) getModel());
+//
+//  int nunEqBoundaryDoF = 0;
+//  int nunExpEqElementNodesDoF = 0;
+//
+//  int nunEqInternalDoF = 0;
+//  int nunBoundaryAndInternalDiv = 0;
+//
+//  boolean boundaryTractionDiscont = this.checkUseOfBoundaryTractionDiscontinuity(model);      //. avalia se há BE com descontinuidade
+//  
+//  for (Node n : model.getNodesList()) {
+//    BemNode bn = (BemNode) n;
+//
+//    if (bn.isActive()) {
+//
+//      if (!bn.isInternal()) {
+//        if (!boundaryTractionDiscont ) {                                    //..................... se não tem BE com descont.
+//          for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+//            nunEqBoundaryDoF++;
+//            bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+//          }
+//        } else {                                                            //..................... se tem BE com descont.  
+//          ArrayList<BemNode> brothersNodes = getListOfDiscontinuousBrothersNodes(bn, model);   
+//          if (brothersNodes.size() == 0) {                                                   
+//            for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+//              nunEqBoundaryDoF++;
+//              bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+//            }
+//          } else {                                                                                             
+//            int sum = 0;
+//            for (int i = 0; i < brothersNodes.size(); i++) {
+//              for (int j = 0; j < brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue().size(); j++) {
+//                sum = sum + brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+//              }
+//            }
+//            if (sum == 0) {
+//              for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+//                nunEqBoundaryDoF++;
+//                bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+//              }
+//            } else {
+//              for (int i = 0; i < brothersNodes.size(); i++) {
+//                for (int j = 0; j < bn.getNodeValues(Node.EQUATIONS).getSize(); j++) {
+//                  if (!(brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j) == 0)) {
+//                    int neq = brothersNodes.get(i).getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+//                    bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(j, neq);
+//                  }
+//                } //. each NodeValue
+//              } //. each brotherNode
+//            } //. if-else -> some brother node with Equations numbers
+//          }  //. end if-else (null brotherNodes)
+//        }  //. end if-else (null BE traction discontinuity)
+//      }  //. if is a boundary node (not internal)
+//
+//      if (bn.isInternal()) {
+//        for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+//          nunEqInternalDoF++;
+//          bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
+//        }
+//      }
+//
+//      if (model.nodeActiveInitialField(bn)) {   //@ verifies if the second variable field is to be controlled in the given node
+//        for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
+//          nunBoundaryAndInternalDiv++;
+//          bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDiv);
+//        }
+//      }
+//
+//    } //. end if active node
+//  } //. each node from model
 
