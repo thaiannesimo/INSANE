@@ -258,6 +258,7 @@ public class Parametric extends SolidMech {
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
         matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+        matrixT.transpose();
       } else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }

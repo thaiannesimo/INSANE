@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.model.femmodel;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
@@ -35,21 +34,18 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimen
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 public class FemModelDiscreteCrackCohesive extends FemModel {
 
@@ -423,26 +419,23 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
     cohesiveElm.setConstitutiveModel(constmodel);
 
+  
+    
     CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
     cohesiveLaw.setFt(3.5);
     cohesiveLaw.setGf(0.07);
     cohesiveLaw.setWe(0.0);
     cohesiveLaw.setWc(0.1);
     CohesiveMaterial material = new CohesiveMaterial();
+    material.setCohesiveLawI(cohesiveLaw);
     
     
-//    CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
-//    cohesiveLaw.setFt(0.25);
-//    cohesiveLaw.setGf(2);
-//    cohesiveLaw.setWe(0.0);
-//    cohesiveLaw.setWc(0.1);
-//    CohesiveMaterial material = new CohesiveMaterial();
-
-    material.setCohesiveLaw(cohesiveLaw);
+   // CohesiveMaterial material = this.getCohesiveMaterial();
+   
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
-    double area = 50.0;
+    double area = 100.0;
     dgn.setArea(area);
     dgn.setMaterial(material);
 
@@ -503,6 +496,17 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 //    cohesiveForce[1] = load_2;
 //    cohesiveElm.setCohesiveForce(cohesiveForce);
 
+  }
+  
+  private Material getCohesiveMaterial() {
+    CohesiveMaterial mat = null;
+    for(int i=0;i<this.getMaterialsList().size();i++) {
+      Material aux = this.getMaterialsList().get(i);
+      if(aux instanceof CohesiveMaterial)
+      mat = (CohesiveMaterial)aux;
+      break;
+    }
+    return mat;
   }
 
   public void updateCohesiveForces() throws Exception {

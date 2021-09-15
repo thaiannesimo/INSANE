@@ -67,7 +67,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     //CMOD
     double stress;
     double w = e.getElement(0);
-    stress = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(w));
+    stress = (((CohesiveMaterial) mat).getCohesiveLawI().getStress(w));
     
     //CMSD
 //    double t;

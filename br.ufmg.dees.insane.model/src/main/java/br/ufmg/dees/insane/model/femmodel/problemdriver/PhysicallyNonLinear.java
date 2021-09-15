@@ -78,6 +78,7 @@ public class PhysicallyNonLinear extends Parametric {
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
         matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+        matrixT.transpose();
       } else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
@@ -118,6 +119,8 @@ public class PhysicallyNonLinear extends Parametric {
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
         matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+        matrixT.transpose();
+        
       } else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }

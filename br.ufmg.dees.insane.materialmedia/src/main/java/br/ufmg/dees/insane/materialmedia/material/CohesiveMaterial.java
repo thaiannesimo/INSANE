@@ -46,7 +46,8 @@ public class CohesiveMaterial extends Material implements Serializable, Document
 
   private static final long serialVersionUID = 1L;
 
-  private CohesiveLaw cohesiveLaw;
+  private CohesiveLaw cohesiveLawI;
+  private CohesiveLaw cohesiveLawII;
 
   /**
    * 
@@ -125,7 +126,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
 
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(3, 3);
-    pt.setElement(0, 0, this.getCohesiveLaw().getTangentModulus(0.0));
+    pt.setElement(0, 0, this.getCohesiveLawI().getTangentModulus(0.0));
     return null;
 
   }
@@ -137,7 +138,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
 
   public IMatrix getPt(double w) {
     IMatrix pt = new IMatrix(3, 3);
-    pt.setElement(0, 0, this.getCohesiveLaw().getTangentModulus(w));
+    pt.setElement(0, 0, this.getCohesiveLawI().getTangentModulus(w));
     // pt.setElement(1, 1, this.getLawY().getTangentModulus(e.getElement(1,
     // 1)));
     // pt.setElement(2, 2, this.getLawZ().getTangentModulus(e.getElement(2,
@@ -147,7 +148,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
 
   public IMatrix getPs(double w) {
     IMatrix ps = new IMatrix(3, 3);
-    ps.setElement(0, 0, this.getCohesiveLaw().getSecantModulus(w));
+    ps.setElement(0, 0, this.getCohesiveLawI().getSecantModulus(w));
     // ps.setElement(0, 0, this.getLawX().getSecantModulus(e.getElement(0, 0)));
     // ps.setElement(1, 1, this.getLawY().getSecantModulus(e.getElement(1, 1)));
     // ps.setElement(2, 2, this.getLawZ().getSecantModulus(e.getElement(2, 2)));
@@ -170,12 +171,20 @@ public class CohesiveMaterial extends Material implements Serializable, Document
     return false;
   }
 
-  public CohesiveLaw getCohesiveLaw() {
-    return cohesiveLaw;
+  public CohesiveLaw getCohesiveLawI() {
+    return cohesiveLawI;
   }
 
-  public void setCohesiveLaw(CohesiveLaw cohesiveLaw) {
-    this.cohesiveLaw = cohesiveLaw;
+  public void setCohesiveLawI(CohesiveLaw cohesiveLaw) {
+    this.cohesiveLawI = cohesiveLaw;
+  }
+
+  public CohesiveLaw getCohesiveLawII() {
+    return cohesiveLawII;
+  }
+
+  public void setCohesiveLawII(CohesiveLaw cohesiveLawII) {
+    this.cohesiveLawII = cohesiveLawII;
   }
 
 }
