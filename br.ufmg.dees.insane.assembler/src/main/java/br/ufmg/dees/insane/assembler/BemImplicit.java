@@ -1925,8 +1925,8 @@ public class BemImplicit extends BemAssembler {
 
               for (int j = 0; j < elmnode.getNodeValues(Node.EQUATIONS).getSize(); j++) {
                 BemNode currentNode = (BemNode) elmnode.getNode(); 
-                nunExpEqElementNodesDoF = currentNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-                elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
+                int nunExpEqElementNodesDoF2 = currentNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+                elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF2);
               }
 
             } //. end if model with traction discontinuity
@@ -1951,7 +1951,10 @@ public class BemImplicit extends BemAssembler {
         }   //. each node from element incidence
       }   // . if active 
     }   //. each element of the model
-    
+    if (boundaryTractionDiscont) {
+      nunExpEqElementNodesDoF = nunEqBoundaryDoF;
+    }
+
     //---------------------------------------------------------------------------------------
 
     setSizeOfXu(nunEqBoundaryDoF);
@@ -2852,7 +2855,7 @@ public class BemImplicit extends BemAssembler {
         double[] lb = be.getShiftLambda();
         for (int i = 0; i < lb.length; i++) {
           if (lb[i] != 1.0) {
-            discont = true;
+            return true;
           }
         }   //. each lb[i] value
       }   //. if boundary element 

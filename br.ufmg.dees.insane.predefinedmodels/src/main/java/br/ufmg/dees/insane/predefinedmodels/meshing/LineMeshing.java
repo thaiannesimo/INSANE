@@ -468,7 +468,7 @@ public abstract class LineMeshing {
         }
       }
     }
-
+    
 //    for (int j = 0; j < edge.getElementsList().size(); j++) {
 //
 //      if (j == 0) {
@@ -482,5 +482,44 @@ public abstract class LineMeshing {
 //    }
 
   }
+  
+  
+  public static void setEdgeSharedElementsLambdas(BemModel model, GeometryEdge edge, double lambda) {
+
+    ArrayList <Node> nodesList = new ArrayList<Node>();
+
+    for (int j = 0; j < edge.getNodesList().size(); j++) {
+      Node node = edge.getNodesList().get(j);
+      if (!nodesList.contains(node)) {
+        nodesList.add(node);          
+      }
+    } //. each edge node
+    for (int k = 0; k < model.getElementsList().size(); k++) {
+      double[] lb = new double[4];
+      BemElement elem = (BemElement) model.getElementsList().get(k);
+      boolean affected = false;
+      if (!elem.isInternal()) {
+        for (int l = 0; l < elem.getIncidence().size(); l++) {
+          if (nodesList.contains(elem.getIncidence().get(l).getNode())) {
+            lb[l] = lambda;
+            affected = true;
+          } else {
+            lb[l] = 1.0;
+          }
+        }
+        if (affected) {
+          elem.getElementValues().put(Element.LAMBDA, lb);
+        }
+      } //. if boundary element
+    } //. each element from model
+
+  } //. end method
+  
+  
+  
+  
+  
+  
+  
 
 }

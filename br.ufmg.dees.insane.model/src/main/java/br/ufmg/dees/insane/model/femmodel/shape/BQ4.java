@@ -377,5 +377,10 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  @Override
+  public int getNumberOfNodes() {
+    return 4;
+  }
 
 }

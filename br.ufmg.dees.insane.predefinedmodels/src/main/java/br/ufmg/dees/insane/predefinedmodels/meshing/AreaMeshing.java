@@ -742,8 +742,8 @@ public abstract class AreaMeshing {
         if (!nodesList.contains(node)) {
           nodesList.add(node);          
         }
-      } // each edge
-    }   // each surface edge
+      } //. each edge
+    }   //. each surface edge
     
     for (int k = 0; k < model.getElementsList().size(); k++) {
       double[] lb = new double[4];
@@ -761,8 +761,8 @@ public abstract class AreaMeshing {
         if (affected) {
           elem.getElementValues().put(Element.LAMBDA, lb);
         }
-      } // if boundary element
-    } // each element from model
+      } //. if boundary element
+    } //. each element from model
 
 //    for (int i = 0; i < surface.getSurfaceBoundaries().size(); i++) {
 //      GeometryEdge boundary = surface.getSurfaceBoundaries().get(i);

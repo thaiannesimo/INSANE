@@ -18,6 +18,8 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -51,15 +53,18 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
   private static Double strip = 4.0;    //-- w2: central strip width (strip < notchW)
   private static Double gapY = 4.0;     //-- w4: distance between discretized domain and top of the beam (> 0.0)
   
-  private static int neY = 20;    //-- num. cells dir. y
-  private static int neX = 5;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
+  private static int neY = 12;    //-- num. cells dir. y
+  private static int neX = 4;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
   private static int ndivX2 = 2;  //-- num. b. elem. dir. x superior (internal subdivision)
-  private static int neA = 5;     //-- num. b.elem. dir. y, from notch bottom to notch top
-  private static int neZ = 8;    //-- num. cells dir. z = num. b.elem. dir. z
+  private static int neA = 4;     //-- num. b.elem. dir. y, from notch bottom to notch top
+  private static int neZ = 4;    //-- num. cells dir. z = num. b.elem. dir. z
   private static double lYdiv = ly / (neA+1);
   
-  private static Double[] dispCtrlParameters = new Double[] { 30., 2., -2.0 };
-
+//  private static Double[] dispCtrlParameters = new Double[] { 30., 2., -2.0 };
+  private static String nodeControl = "30E65";  // 30
+  private static int directionControl = 2; 
+  private static Double dispTotalFactor = -2.0; 
+  
   private static Double q = 1000.0;
   
   // ----------------------------------------------
@@ -509,6 +514,19 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
 
 
   @Override
+  public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+
+    ArrayList<GeometrySurface> surfaceGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+    double lambda = SolverPreDefinedModel.getBoundaryLambda();
+    BemModel model = bemMesh.get(0).getModel();
+    AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("sT34", surfaceGeometryI), lambda);    
+    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("eBlr1", edgesGeometryI), lambda);
+    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("eBlr6", edgesGeometryI), lambda);
+  
+  }
+  
+  @Override
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
     BemModel model = mesh.get(0).getModel();
@@ -603,15 +621,25 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
   }  // ------------------------- end activateParticularCells
 
 
+//  @Override
+//  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+//
+//    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+//      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+//      return true;
+//    }
+//    return false;
+//  }
+
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, nodeControl, directionControl, dispTotalFactor);
       return true;
     }
     return false;
   }
-
+  
   
 }  // ======================================================================  end of class BemCsda3DPetersson3

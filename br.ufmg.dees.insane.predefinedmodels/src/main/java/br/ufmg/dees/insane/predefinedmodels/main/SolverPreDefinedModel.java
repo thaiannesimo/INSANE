@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -72,7 +72,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
@@ -152,12 +152,12 @@ public class SolverPreDefinedModel {
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_DISCONTINUITY;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda... ver ex. BemCsdaRectangularStrip4.java
-  private static Double boundaryLambda = 0.7;   //0.7
-  private static Double boundaryDeltaTheta = Math.PI / 8.0; 
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda...
+  private static Double boundaryLambda = 0.8;   //0.7
+  private static Double boundaryDeltaTheta = Math.PI / 8.0;
 
   private static DomainContinuity domainElementsContinuity = DomainContinuity.IMPOSE_CONTINUITY;
-  private static Double domainLambda = 0.6;
+  private static Double domainLambda = 1.0;
 
   private static boolean print = true;
 

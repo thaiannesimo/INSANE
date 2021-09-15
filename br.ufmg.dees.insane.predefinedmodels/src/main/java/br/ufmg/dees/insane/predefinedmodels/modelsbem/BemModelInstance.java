@@ -149,16 +149,16 @@ public abstract class BemModelInstance {
       setModelParticularBoundaryDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();      //@------------------------- verificar: sem ação no BemMesh3D
+        bemMesh.get(i).setImposedElementDiscontinuities();
       }
     }
 
     if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.AS_DEFINED_BY_MODEL)) {
       setModelParticularDomainDiscontinuity(bemMesh);
-    } else {
-      for (int i = 0; i < bemMesh.size(); i++) {
-        bemMesh.get(i).setImposedElementDiscontinuities();    //@------------------------- verificar: sem ação no BemMesh3D
-      }
+//    } else {
+//      for (int i = 0; i < bemMesh.size(); i++) {
+//        bemMesh.get(i).setImposedElementDiscontinuities();
+//      }
     }
 
     if (!SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {

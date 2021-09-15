@@ -29,12 +29,16 @@ package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainContinuity;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
@@ -44,6 +48,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 /**
  * BemMesh3D class.
@@ -140,15 +145,29 @@ public class BemMesh3D extends BemMesh {
     
   } // end of :  createDomainNodesAndElements   ----------------------------------
 
+  
 
   @Override
-  public void setImposedElementDiscontinuities() {  // ***************************************************** ?????
-//
-//    BemModel model = getModel();
-//    LineMeshing.setImposedElementDiscontinuities(model);
-//    AreaMeshing.setImposedElementDiscontinuities(model);
-//
+  public void setImposedElementDiscontinuities() {
+
+    BemModel model = getModel();
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+      for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
+        BemElement be = (BemElement) el.next();
+        if (!be.isInternal()) {
+          int numNodes = be.getShape().getNumberOfNodes();
+          double[] lb = new double[numNodes];
+          for (int i = 0; i < numNodes; i++) {
+            lb[i] = SolverPreDefinedModel.getBoundaryLambda();
+          }
+          be.getElementValues().put(Element.LAMBDA, lb);          
+        }
+      }
+    }
+    return;
   }
+  
+  
 
   @Override
   public double locateAllNodesOnPerimeter(double accumlatedPerimeter) {
