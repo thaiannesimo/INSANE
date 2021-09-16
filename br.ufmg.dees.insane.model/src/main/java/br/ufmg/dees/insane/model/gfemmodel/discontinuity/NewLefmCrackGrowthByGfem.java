@@ -2976,7 +2976,7 @@ public class NewLefmCrackGrowthByGfem {
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
         ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithHeaviside.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
-
+//CHECAR? GMF 14-09-21
         // Se o nó já tiver Heaviside, tiro para colocar um novo
         for (EnrichmentType enrichmentType : previousEnrichment) {
           // if

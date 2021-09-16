@@ -208,6 +208,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public ArrayList<ArrayList<Double>> xDevmultSGFEM;
 
   public ArrayList<ArrayList<Double>> yDevmultSGFEM;
+  
+  public int polynomialOrder = 0;
+  
+  public double cloudError;
+
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -544,25 +549,25 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public void init(PointValues dofLabels) {
     this.setNodeValues(DOF_LABELS, dofLabels);
     DoublePointValues stateVar = new DoublePointValues();
-    DoublePointValues derivedStateVar = new DoublePointValues();
-    DoublePointValues secondDerivedStateVar = new DoublePointValues();
-    DoublePointValues dualVar = new DoublePointValues();
+//    DoublePointValues derivedStateVar = new DoublePointValues();
+//    DoublePointValues secondDerivedStateVar = new DoublePointValues();
+//    DoublePointValues dualVar = new DoublePointValues();
     DoublePointValues unknowDualVar = new DoublePointValues();
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabels.getSize(); i++) {
       stateVar.addPointValue(0.0);
-      derivedStateVar.addPointValue(0.0);
-      secondDerivedStateVar.addPointValue(0.0);
-      dualVar.addPointValue(0.0);
+//      derivedStateVar.addPointValue(0.0);
+//      secondDerivedStateVar.addPointValue(0.0);
+//      dualVar.addPointValue(0.0);
       unknowDualVar.addPointValue(0.0);
       equations.addPointValue(0);
     }
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
-    this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
-    this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+//    this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+//    this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
     this.setNodeValues(Node.EQUATIONS, equations);
-    this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+//    this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
   }
 
   /**
@@ -695,6 +700,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   public void setyDevmultSGFEM(ArrayList<ArrayList<Double>> yDevmultSGFEM) {
     this.yDevmultSGFEM = yDevmultSGFEM;
+  }
+
+  public int getPolynomialOrder() {
+    return polynomialOrder;
+  }
+
+  public void setPolynomialOrder(int polynomialOrder) {
+    this.polynomialOrder = polynomialOrder;
+  }
+
+  public double getCloudError() {
+    return cloudError;
+  }
+
+  public void setCloudError(double cloudError) {
+    this.cloudError = cloudError;
   }
 
 }

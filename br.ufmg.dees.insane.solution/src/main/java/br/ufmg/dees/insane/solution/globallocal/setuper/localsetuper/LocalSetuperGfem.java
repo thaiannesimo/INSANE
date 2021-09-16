@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfe
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -109,6 +110,17 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // Setting the element itself as the local element:
     this.setLocalElementsStage2();
+  }
+
+  /**
+   * This method prepares the local model to be solved in each iteration of the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setUpLocalProblemAdaptivity() {
+    this.removeDegenerations();
+
   }
 
   /**
@@ -532,14 +544,12 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> previousEnrichmentZone = this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements();
 
-    // SELECTING THE ENRICHMENT ZONE IN THE FIRST GLOBAL-LOCAL CYCLE;
-
-    // Select the cracked elements
+    // Getting the cracked elements
     ZZBDErrorEstimator zz_globalProblem = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_GlobalProblem();
 
-    if (previousEnrichmentZone.isEmpty()) {
+    // 1) SELECTING THE ENRICHMENT ZONE IN THE FIRST GLOBAL-LOCAL CYCLE:
 
-      // 1)Getting the cracked elements
+    if (previousEnrichmentZone.isEmpty()) {
 
       ArrayList<Element> crackElements = this.getCrackedElements();
 
@@ -552,33 +562,19 @@ public class LocalSetuperGfem extends LocalSetuper {
       System.out.println("\nNumber of Elements in the enrichment zone: " + enrZoneElements.size());
     }
 
-    // SELECTING THE ENRICHMENT ZONE IN THE GLOBAL-LOCAL CYCLE NUMBER i (i>0):
+    // 2) SELECTING THE ENRICHMENT ZONE IN GLOBAL-LOCAL CYCLE t >0
     else {
 
       // Starting with the enrichment zone of the previous global-local cycle:
       enrZoneElements.addAll(previousEnrichmentZone);
 
-      // this.sortByError(enrZoneElements);
-      //
-      // Element highestElement = null;
-      //
-      // highestElement = enrZoneElements.get(enrZoneElements.size() - 1);
-      // System.out.println("Element with the highest error = " +
-      // highestElement.getLabel());
-      //
-      // double highestElementError = (double)
-      // highestElement.getElementValues(GFemElement.ERROR_ZZBD);
-      //
-      // // The percentage of the global error:
-      // double errorParam = this.simulationManager.getErrorParam();
-      //
-      // // The error tolerance:
-      // double tol = errorParam * highestElementError;
-      // System.out.println("Tolerance = " + tol);
-
-      this.sortByError(enrZoneElements);
       double cloudError = 0.0;
+
+      // Calculating the average error in the crack tip - will be stored in the
+      // data manager:
+
       if (this.simulationManager.getGlobalLocalDataManager().getCloudError() == 0.0) {
+
         ArrayList<Element> cloud = new ArrayList<Element>();
         Element crackElement = this.getCrackTipElement();
 
@@ -608,26 +604,22 @@ public class LocalSetuperGfem extends LocalSetuper {
           System.out.println(e.getLabel());
         }
 
+        // Simple average: error sum / number of elements
         cloudError = zz_globalProblem.getEstimatedErrorWithoutSquare(cloud);
 
         cloudError = cloudError / (cloud.size());
         System.out.println("Cloud error = " + cloudError);
+
         this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+
       } else {
         cloudError = this.simulationManager.getGlobalLocalDataManager().getCloudError();
       }
 
-      double maxError = (double) enrZoneElements.get(enrZoneElements.size() - 1).getElementValues(GFemElement.ERROR_ZZBD);
-      System.out.println("Max error = " + maxError);
+      // Calculating the tolerance:
 
-      double enrZoneError = zz_globalProblem.getEstimatedErrorWithoutSquare(enrZoneElements);
-      enrZoneError = enrZoneError / (enrZoneElements.size());
-      System.out.println("Average error in the enrichment zone = " + enrZoneError);
-
-      // The percentage of the global error:
       double errorParam = this.simulationManager.getErrorParam();
 
-      // The error tolerance:
       double tol = errorParam * cloudError;
       System.out.println("Tolerance = " + tol);
 
@@ -635,13 +627,15 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       boolean stop = false;
 
+      // Loop over the boundary of the enrichment zone:
       do {
 
         step++;
 
-        // The additional boundary layer:
+        // The boundary layer:
         ArrayList<Element> boundaryLayer = this.getBoundaryLayer(enrZoneElements);
-        // Sorting the element list by the error:
+
+        // Sorting the boundary list by the error:
         this.sortByError(boundaryLayer);
 
         // Finding the highest error:
@@ -652,7 +646,9 @@ public class LocalSetuperGfem extends LocalSetuper {
         double newElementError = (double) newElement.getElementValues(GFemElement.ERROR_ZZBD);
 
         if (newElementError > tol) {
-          // Adding the element in the local domain:
+
+          // Adding the element to the enrichment zone:
+
           enrZoneElements.add(newElement);
           System.out.println("STEP " + (step + 1));
           System.out.println("Adding element " + newElement.getLabel() + " error = " + newElementError);
@@ -661,6 +657,8 @@ public class LocalSetuperGfem extends LocalSetuper {
           stop = true;
         }
 
+        // Continues until the error in the boundary does not exceed the
+        // tolerance:
       } while (!stop);
 
       System.out.println("\nNumber of Elements in the enrichment zone: " + enrZoneElements.size());
@@ -1882,8 +1880,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(localElement);
         ((Element) localElement).setElementValues("LOCAL_ELEMENTS", localElements);
-      }
 
+        localElement.setElementValues(GFemElement.STEP_GL, 2);
+
+      }
     }
 
   }
@@ -2608,6 +2608,24 @@ public class LocalSetuperGfem extends LocalSetuper {
     return cloud;
   }
 
+  public ArrayList<Element> getCrackNodeLocalCloud() {
+    ArrayList<Element> cloud = new ArrayList<Element>();
+
+    IPoint3d crackTip = this.simulationManager.getInitialSecondPoint();
+
+    for (Element element : this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
+      for (ElementNode elementNode : element.getIncidence()) {
+        // Comparing the node coordinates instead of the labels
+        IPoint3d nodeCoords = elementNode.getNode().getPoint();
+        if (crackTip.equals(nodeCoords)) {
+          cloud.add(element);
+
+        }
+      }
+    }
+    return cloud;
+  }
+
   public void enrichingNodes() {
 
     System.out.println("Nodes enriched with crack functions");
@@ -2889,6 +2907,92 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
   }
+
+  /**
+   * This method creates polynomial enrichment functions to be used in the adaptivity procedure.
+   * @author Gabriela Fonseca
+   */
+  public void setPolynomialEnrichments() {
+    PolynomialEnrichment poly1 = new PolynomialEnrichment();
+    PolynomialEnrichment poly2 = new PolynomialEnrichment();
+    PolynomialEnrichment poly3 = new PolynomialEnrichment();
+
+    ArrayList<Integer> enrichmentParametersX_1 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_1 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_1 = new ArrayList<Integer>();
+
+    ArrayList<Integer> enrichmentParametersX_2 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_2 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_2 = new ArrayList<Integer>();
+
+    ArrayList<Integer> enrichmentParametersX_3 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_3 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_3 = new ArrayList<Integer>();
+
+    // POLY 1
+
+    poly1.setLabel("Poly1");
+
+    enrichmentParametersX_1.add(1);
+    enrichmentParametersX_1.add(0);
+
+    enrichmentParametersY_1.add(0);
+    enrichmentParametersY_1.add(1);
+
+    enrichmentParametersZ_1.add(0);
+    enrichmentParametersZ_1.add(0);
+
+    poly2.setLabel("Poly2");
+
+    enrichmentParametersX_2.add(1);
+    enrichmentParametersX_2.add(0);
+    enrichmentParametersX_2.add(2);
+    enrichmentParametersX_2.add(0);
+
+    enrichmentParametersY_2.add(0);
+    enrichmentParametersY_2.add(1);
+    enrichmentParametersY_2.add(0);
+    enrichmentParametersY_2.add(2);
+
+    enrichmentParametersZ_2.add(0);
+    enrichmentParametersZ_2.add(0);
+    enrichmentParametersZ_2.add(0);
+    enrichmentParametersZ_2.add(0);
+
+    poly3.setLabel("Poly3");
+
+    enrichmentParametersX_3.add(1);
+    enrichmentParametersX_3.add(0);
+    enrichmentParametersX_3.add(2);
+    enrichmentParametersX_3.add(0);
+    enrichmentParametersX_3.add(3);
+    enrichmentParametersX_3.add(0);
+
+    enrichmentParametersY_3.add(0);
+    enrichmentParametersY_3.add(1);
+    enrichmentParametersY_3.add(0);
+    enrichmentParametersY_3.add(2);
+    enrichmentParametersY_3.add(0);
+    enrichmentParametersY_3.add(3);
+
+    enrichmentParametersZ_3.add(0);
+    enrichmentParametersZ_3.add(0);
+    enrichmentParametersZ_3.add(0);
+    enrichmentParametersZ_3.add(0);
+    enrichmentParametersZ_3.add(0);
+    enrichmentParametersZ_3.add(0);
+
+    poly1.setEnrichmentParameters(enrichmentParametersX_1, enrichmentParametersY_1, enrichmentParametersZ_1);
+    poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
+    poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
+    
+    
+
+    this.simulationManager.setPoly1(poly1);
+    this.simulationManager.setPoly2(poly2);
+    this.simulationManager.setPoly3(poly3);
+  }
+  
 
   // # END LOCAL SETUPER METHODS #
 

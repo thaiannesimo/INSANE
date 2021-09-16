@@ -330,7 +330,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x = ui.toDoubleArray(); // x = ui
       t = new IVector(kn.vecMul(x)); // t = kn ui
       eps /= t.dot(ui); // eps = (kn ei).ei / (kn ui).ui;
-      System.out.println(" Babuska= " + Math.abs(eps));
+//      System.out.println(" Babuska= " + Math.abs(eps));
     }
 
     // Solution vector

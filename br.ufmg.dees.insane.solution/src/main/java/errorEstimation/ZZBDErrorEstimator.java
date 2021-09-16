@@ -236,30 +236,32 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the global error in energy norm:
 
     double estimatedGlobalError = this.getGlobalEstimatedEnergyNormError();
-    System.out.println("\n GLOBAL ESTIMATED ERROR = " + estimatedGlobalError);
+    System.out.println("\nGLOBAL ESTIMATED ERROR = " + estimatedGlobalError);
     this.setGlobalEstError(estimatedGlobalError);
 
     if (this.asymptoticProblem) {
 
       // Exact global error:
       double exactGlobalError = this.getGlobalExactEnergyNormError();
-      System.out.println("\n EXACT GLOBAL ERROR = " + exactGlobalError);
+      System.out.println("EXACT GLOBAL ERROR = " + exactGlobalError);
       this.setGlobalExactError(exactGlobalError);
 
       // Effectivity index:
 
       double theta = estimatedGlobalError / exactGlobalError;
-      System.out.println("\n EFFECTIVITY INDEX = " + theta);
+      System.out.println("EFFECTIVITY INDEX = " + theta);
+
+      // Local effectivity index:
+      this.calculateDIndex();
 
       // Error of the recovered stresses:
       // double recovSolutionError = this.getGlobalRecovSolutionError();
       // System.out.println("\n ERROR OF THE RECOVERED STRESSES = " +
       // recovSolutionError);
 
-      // Local effectivity index:
-      // this.calculateDIndex();
-
     }
+    
+//    this.getExactGlobalEnergyNormErrorCantileverBeam();
 
     // Relative error:
 
@@ -271,21 +273,43 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // Exact relative error:
       double exactRelativeError = this.getGlobalExactRelativeError();
       this.setRelativeExactError(exactRelativeError);
-      System.out.println("\nRelative global error (exact) = " + exactRelativeError);
+      System.out.println("Relative global error (exact) = " + exactRelativeError);
 
       // Exact strain energy:
-      double exactStrainEnergy = this.getExactStrainEnergy();
-      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
+//      double exactStrainEnergy = this.getExactStrainEnergy();
+//      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
       //
       // double aproxStrainEnergy = this.getAproximatedStrainEnergy();
       // System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
+    
+    this.setCloudError();
 
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
-    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
+//    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
 
   }
+  
+  public void setCloudError() {
+    
+    for(Node node: this.getModel().getNodesList()) {
+      double cloudError = 0.0;
+      ArrayList<Element> nodalCloud = this.getNodeCloud(node);
+      
+      for(Element cloudElement: nodalCloud) {
+        double estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.ERROR_ZZBD);
+        cloudError += estError;
+      }
+      cloudError = cloudError/nodalCloud.size();
+      
+      
+      node.setCloudError(cloudError);
+      
+    }
+  }
+  
+
 
   /**
    * Returns the nodal parameters of the recovered stresses. Integer d
@@ -604,7 +628,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
-   * Returns the exact error in energy norm of the element. Cantilever beam:
+   * Returns the exact error in energy norm of the element. 
    * Lins et al. 2019
    * 
    * @author Gabriela Fonseca
@@ -1020,7 +1044,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     try {
       aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
-      System.out.println("\nEnergy norm of the aprox. solution = " + aproxSolutionEnergyNorm);
+//      System.out.println("\nEnergy norm of the aprox. solution = " + aproxSolutionEnergyNorm);
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -2912,6 +2936,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void calculateDIndex() {
 
     double d = 0;
+    
+    double averageD = 0.0;
 
     for (Element element : this.getModel().getElementsList()) {
 
@@ -2922,7 +2948,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       if (effectivityIndex >= 1.0) {
         d = effectivityIndex - 1.0;
       } else {
-        d = 1 - (1 / effectivityIndex);
+        d = 1.0 - (1.0 / effectivityIndex);
       }
 
       ((GFemElement) element).setElementValues(GFemElement.LOCAL_EFFECTIVITY, d);
@@ -2936,7 +2962,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       for (ElementNode n : element.getIncidence()) {
         n.setElementNodeValues(ElementNode.LOCAL_EFFECTIVITY, aux);
       }
+      
+      averageD +=d;
     }
+    
+    
+    averageD = averageD/this.getModel().getElementsList().size();
+    System.out.println("MEAN D INDEX = " + averageD);
   }
 
   /**
@@ -3418,5 +3450,137 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setNodesEnrichedWithGL(ArrayList<Node> nodesEnrichedWithGL) {
     this.nodesEnrichedWithGL = nodesEnrichedWithGL;
   }
+  
+  public double getExactEnergyNormErrorCantileverBeam(GFemElement element) throws Exception {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // 1) Getting the GFEM stresses:
+
+        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon); // filho
+
+        // 2) Getting the exact stresses:
+
+        // Corrigindo o eixo y para a equação das tensões:
+        double x = cartesianCoords.getElement(0);
+        double y = cartesianCoords.getElement(1) - 0.5;
+
+        double sigma_xx = 12.0 * x * y;
+        double sigma_yy = 0.0;
+        double sigma_xy = 1.5 - 6.0 * y * y;
+
+        IVector exactStresses = new IVector(3);
+        exactStresses.setElement(0, sigma_xx);
+        exactStresses.setElement(1, sigma_yy);
+        exactStresses.setElement(2, sigma_xy);
+
+        // 3) Subtracting Sigma* - Sigma
+
+        IVector diff = exactStresses.sub2(stresses);
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector diffxD = new IVector(diff.getSize());
+        diffxD.mul(diff, C); // Stores the multiplication in diffxD
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(diffxD, diff);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        if (element.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+  
+  /**
+   * Exact global error for the cantilever beam.
+   * 
+   * @throws Exception
+   */
+  public double getExactGlobalEnergyNormErrorCantileverBeam() throws Exception {
+
+    double globalError = 0.0;
+
+    // Calculating the error in each element:
+    for (Element element : this.getModel().getElementsList()) {
+
+      double e = this.getExactEnergyNormErrorCantileverBeam((GFemElement) element);
+
+      // Printing the error in each element:
+      // System.out.println("\n Exact Error in element " + element.getLabel() +
+      // " = " + e);
+
+      double e2 = Math.pow(e, 2);
+
+      // Adding the contribution of each element
+      globalError += e2;
+
+    }
+
+    double globalErrorNorm = Math.sqrt(globalError);
+    
+    System.out.println("Exact error beam = " + globalErrorNorm);
+
+    return globalErrorNorm;
+  }
+
+
+
 
 } // end class

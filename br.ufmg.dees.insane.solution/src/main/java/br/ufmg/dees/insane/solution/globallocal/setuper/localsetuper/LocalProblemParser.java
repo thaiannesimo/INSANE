@@ -166,6 +166,9 @@ public class LocalProblemParser {
       node.setLabel(vertex.getId());
       node.setPoint(vertex.getCoords());
 
+      StringPointValues spvDofLabels = new StringPointValues();
+      spvDofLabels.setPoint(vertex.getCoords());
+
       BooleanPointValues restraints = new BooleanPointValues();
       restraints.setPoint(vertex.getCoords());
 
@@ -173,6 +176,8 @@ public class LocalProblemParser {
       preDisplacements.setPoint(vertex.getCoords());
 
       for (int j = 0; j < dofLabels.size(); j++) {
+
+        spvDofLabels.addPointValue(dofLabels.get(j));
         try {
           restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
@@ -187,10 +192,29 @@ public class LocalProblemParser {
 
       }
 
-      // EnrichmentType - Only one enrichment type for all nodes!
-      if (localEnrichmentsList != null) {
+      // Scaling factor:
+      DoublePointValues dpv = new DoublePointValues();
+      double h = 0.0;
+      for (int j = 0; j < localHeds.getFacesList().size(); j++) {
+        Face face = localHeds.getFacesList().get(j);
+        if (face.contains(vertex)) {
+          for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+            double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
+            if (dist > h) {
+              h = dist;
+            }
+          }
+        }
+      }
 
-        node.setNodeValues(Node.ENRICHMENT_TYPE, localEnrichmentsList);
+      dpv.addPointValue(h);
+      node.setNodeValues(Node.SCALING_FACTOR, dpv);
+
+      // EnrichmentType - Only one enrichment type for all nodes!
+
+      node.setNodeValues(Node.ENRICHMENT_TYPE, localEnrichmentsList);
+
+      if (!localEnrichmentsList.isEmpty()) {
 
         EnrichmentType enrichment;
         try {
@@ -199,57 +223,39 @@ public class LocalProblemParser {
           enrichment = null;
         }
 
-        // Scaling factor
-        DoublePointValues dpv = new DoublePointValues();
-        double h = 0.0;
         if (enrichment instanceof PolynomialEnrichment) {
-          for (int j = 0; j < localHeds.getFacesList().size(); j++) {
-            Face face = localHeds.getFacesList().get(j);
-            if (face.contains(vertex)) {
-              for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
-                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
-                if (dist > h) {
-                  h = dist;
-                }
-              }
-            }
-          }
-        } else {
-          h = 1.0;
-        }
-        dpv.addPointValue(h);
-        node.setNodeValues(Node.SCALING_FACTOR, dpv);
 
-        ArrayList<String> enrichmentDofLabels = new ArrayList<String>();
-        enrichmentDofLabels.addAll(dofLabels);
-
-        if (enrichment instanceof PolynomialEnrichment) {
+          ArrayList<String> enrichmentDofLabels = new ArrayList<String>();
+          enrichmentDofLabels.addAll(dofLabels);
 
           // creates additional degrees of freedom
           for (int j = 0; j < dofLabels.size() * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
             enrichmentDofLabels.add("e" + (j + 1));
           }
-        }
-        StringPointValues spvDofLabels = new StringPointValues();
-        for (int j = 0; j < enrichmentDofLabels.size(); j++) {
-          spvDofLabels.addPointValue(enrichmentDofLabels.get(j));
 
-          try {
-            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + enrichmentDofLabels.get(j)));
-          } catch (NullPointerException e) {
-            restraints.addPointValue(false);
+          StringPointValues newSpvDofLabels = new StringPointValues();
+          for (int j = 0; j < enrichmentDofLabels.size(); j++) {
+            newSpvDofLabels.addPointValue(enrichmentDofLabels.get(j));
+
+            try {
+              restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + enrichmentDofLabels.get(j)));
+            } catch (NullPointerException e) {
+              restraints.addPointValue(false);
+            }
+
+            try {
+              preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + enrichmentDofLabels.get(j)));
+            } catch (NullPointerException e) {
+              preDisplacements.addPointValue(0.0);
+            }
           }
 
-          try {
-            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + enrichmentDofLabels.get(j)));
-          } catch (NullPointerException e) {
-            preDisplacements.addPointValue(0.0);
-          }
+          node.setNodeValues(Node.DOF_LABELS, newSpvDofLabels);
         }
+      }
 
+      else {
         node.setNodeValues(Node.DOF_LABELS, spvDofLabels);
-      } else {
-        node.setNodeValues(Node.DOF_LABELS, dofLabels);
       }
 
       node.setNodeValues(Node.RESTRAINTS, restraints);
@@ -302,22 +308,22 @@ public class LocalProblemParser {
         int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
 
-         if (localEnrichmentsList != null) {
-         for (int j = 0; j < defaultIntegrationOrder.length; j++) {
-         integrationOrder[j] = 2 * defaultIntegrationOrder[j];
-         }
-         } else {
-         integrationOrder[0] = defaultIntegrationOrder[0];
-         integrationOrder[1] = defaultIntegrationOrder[0];
-         integrationOrder[2] = 0;
-        
-         }
+        if (localEnrichmentsList != null) {
+          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+            integrationOrder[j] = 2 * defaultIntegrationOrder[j];
+          }
+        } else {
+          integrationOrder[0] = defaultIntegrationOrder[0];
+          integrationOrder[1] = defaultIntegrationOrder[0];
+          integrationOrder[2] = 0;
 
-//        if (lins2019) {
-//          integrationOrder[0] = 8;
-//          integrationOrder[1] = 8;
-//          integrationOrder[2] = 0;
-//        }
+        }
+
+        // if (lins2019) {
+        // integrationOrder[0] = 8;
+        // integrationOrder[1] = 8;
+        // integrationOrder[2] = 0;
+        // }
 
         element.setIntegrationOrder(integrationOrder);
       }
@@ -408,8 +414,9 @@ public class LocalProblemParser {
             dualVariables.add(elLoad);
 
             element.setElementValues(Element.LINE_DUAL_VARIABLE, dualVariables);
-//            int[] integrationOrderCrack = { 8, 8, 0 };
-//            ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
+            // int[] integrationOrderCrack = { 8, 8, 0 };
+            // ((ParametricElement)
+            // element).setIntegrationOrder(integrationOrderCrack);
           }
 
         } else if (transferExactStresses) {

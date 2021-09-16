@@ -12309,11 +12309,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String auxShape = elm.getShape().getClass().getSimpleName();
             String auxElm = elm.getClass().getSimpleName();
             if (model instanceof GFemModel) {
-              auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
-              if (((GFemElement) elm).simplifiedIsStep3()) {
-                auxShape = elm.getShape().getOriginalShape().getOriginalShape().getClass().getSimpleName();
-              }
               auxElm = ((GFemElement) elm).getElm().getClass().getSimpleName();
+//              GMF BEGIN: Correcting enrichedShape in the output file:
+              auxShape = "Q4";
+//              GMF END
+              
             }
             if (model instanceof XFemModel) {
               auxShape = auxElm;
@@ -12544,29 +12544,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             // Creating elements "LocalEffectivity"
             // MUDAR - GMF
-            // if ( ((GFemElement) elm).isAsymptoticProblemBoundaryConditions())
-            // {
-            // OMElement localEffectivity =
-            // fac.createOMElement("LocalEffectivityLabels", omNs);
-            // String[] localEffectivity2 = new String[1];
-            // localEffectivity2[0] = "LocalEffectivityIndex";
-            // for (int i = 0; i < localEffectivity2.length; i++) {
-            // localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
-            // }
-            // elmInternalValues.addChild(localEffectivity);
-            // }
-            // //MUDAR - GMF
-            // if ( ((GFemElement) elm).isAsymptoticProblemBoundaryConditions())
-            // {
-            // OMElement recovError =
-            // fac.createOMElement("RecovSolutionErrorLabels", omNs);
-            // String[] recovError2 = new String[1];
-            // recovError2[0] = "RecovSolutionError";
-            // for (int i = 0; i < recovError2.length; i++) {
-            // recovError.addChild(fac.createOMText(recovError2[i]));
-            // }
-            // elmInternalValues.addChild(recovError);
-            // }
+             if ( elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions())
+             {
+             OMElement localEffectivity =
+             fac.createOMElement("LocalEffectivityLabels", omNs);
+             String[] localEffectivity2 = new String[1];
+             localEffectivity2[0] = "LocalEffectivityIndex";
+             for (int i = 0; i < localEffectivity2.length; i++) {
+             localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
+             }
+             elmInternalValues.addChild(localEffectivity);
+             }
+             // //MUDAR - GMF
+             // if ( ((GFemElement)
+             // elm).isAsymptoticProblemBoundaryConditions())
+             // {
+             // OMElement recovError =
+             // fac.createOMElement("RecovSolutionErrorLabels", omNs);
+             // String[] recovError2 = new String[1];
+             // recovError2[0] = "RecovSolutionError";
+             // for (int i = 0; i < recovError2.length; i++) {
+             // recovError.addChild(fac.createOMText(recovError2[i]));
+             // }
+             // elmInternalValues.addChild(recovError);
+             // }
           }
 
           // GMF END
@@ -13538,19 +13539,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   elmNode.addChild(nodalLocalDomain);
 
                 }
-                // if (((GFemModel) model).isEnergyNormErrorEstimation()) {
-                //
-                //// // Creating elements "NodalLocalEffectivityIndex"
-                // OMElement nodalLocalEffectivityIndex =
-                // fac.createOMElement("NodalLocalEffectivityIndex", omNs);
-                // fmt.applyPattern("0.000000000E00"); // rps
-                //
-                // ArrayList<Double> localeff =
-                // en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
-                // nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
-                // elmNode.addChild(nodalLocalEffectivityIndex);
-                //
-                //
+                 if (((GFemModel) model).isAsymptoticProblem()) {
+                
+                // // Creating elements "NodalLocalEffectivityIndex"
+                 OMElement nodalLocalEffectivityIndex =
+                 fac.createOMElement("NodalLocalEffectivityIndex", omNs);
+                 fmt.applyPattern("0.000000000E00"); // rps
+                
+                 ArrayList<Double> localeff =
+                 en.getElementNodeValues(ElementNode.LOCAL_EFFECTIVITY).getDoublePointValue();
+                 nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
+                 elmNode.addChild(nodalLocalEffectivityIndex);
+                
+                
                 // // Creating elements "NodalRecovSolutionError"
                 // OMElement nodalRecovSolutionError =
                 // fac.createOMElement("NodalRecovSolutionError", omNs);
@@ -13561,7 +13562,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // nodalRecovSolutionError.addChild(fac.createOMText(String.valueOf(fmt.format(recovError.get(0)))));
                 // elmNode.addChild(nodalRecovSolutionError);
                 //
-                // }
+                 }
 
                 // GMF END
 

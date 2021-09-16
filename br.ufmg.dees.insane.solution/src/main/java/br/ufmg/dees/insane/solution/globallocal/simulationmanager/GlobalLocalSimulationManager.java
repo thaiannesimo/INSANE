@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -221,16 +222,27 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean a2Gupta = false;
 
-  protected boolean propTestCycles = false;
-
-  protected boolean adapTestCycles = false;
-
   protected boolean lPanel = false;
 
   protected boolean cisalhamento = false;
 
   protected boolean cisalhamentoInclinada = false;
 
+  protected boolean localProblemAdaptivity = false;
+
+  protected double enrichmentController;
+
+  protected int iterMax;
+
+  protected double globalErrorTolerance;
+
+  protected PolynomialEnrichment poly1;
+  protected PolynomialEnrichment poly2;
+  protected PolynomialEnrichment poly3;
+
+protected double cyclesErrorTolerance;
+
+protected boolean stopCyclesCriterion = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1095,22 +1107,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.a2Gupta = a2Gupta;
   }
 
-  public boolean isPropTestCycles() {
-    return propTestCycles;
-  }
-
-  public void setPropTestCycles(boolean propTestCycles) {
-    this.propTestCycles = propTestCycles;
-  }
-
-  public boolean isAdapTestCycles() {
-    return adapTestCycles;
-  }
-
-  public void setAdapTestCycles(boolean adapTestCycles) {
-    this.adapTestCycles = adapTestCycles;
-  }
-
   public boolean islPanel() {
     return lPanel;
   }
@@ -1133,6 +1129,80 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setCisalhamentoInclinada(boolean cisalhamentoInclinada) {
     this.cisalhamentoInclinada = cisalhamentoInclinada;
+  }
+
+
+
+  public double getEnrichmentController() {
+    return enrichmentController;
+  }
+
+  public void setEnrichmentController(double enrichmentController) {
+    this.enrichmentController = enrichmentController;
+  }
+
+  public int getIterMax() {
+    return iterMax;
+  }
+
+  public void setIterMax(int iterMax) {
+    this.iterMax = iterMax;
+  }
+
+  public double getGlobalErrorTolerance() {
+    return globalErrorTolerance;
+  }
+
+  public void setGlobalErrorTolerance(double globalErrorTolerance) {
+    this.globalErrorTolerance = globalErrorTolerance;
+  }
+
+  public PolynomialEnrichment getPoly1() {
+    return poly1;
+  }
+
+  public void setPoly1(PolynomialEnrichment poly1) {
+    this.poly1 = poly1;
+  }
+
+  public PolynomialEnrichment getPoly2() {
+    return poly2;
+  }
+
+  public void setPoly2(PolynomialEnrichment poly2) {
+    this.poly2 = poly2;
+  }
+
+  public PolynomialEnrichment getPoly3() {
+    return poly3;
+  }
+
+  public void setPoly3(PolynomialEnrichment poly3) {
+    this.poly3 = poly3;
+  }
+
+  public boolean isLocalProblemAdaptivity() {
+    return localProblemAdaptivity;
+  }
+
+  public void setLocalProblemAdaptivity(boolean localProblemAdaptivity) {
+    this.localProblemAdaptivity = localProblemAdaptivity;
+  }
+
+  public double getCyclesErrorTolerance() {
+    return cyclesErrorTolerance;
+  }
+
+  public void setCyclesErrorTolerance(double cyclesErrorTolerance) {
+    this.cyclesErrorTolerance = cyclesErrorTolerance;
+  }
+
+  public boolean isStopCyclesCriterion() {
+    return stopCyclesCriterion;
+  }
+
+  public void setStopCyclesCriterion(boolean stopCyclesCriterion) {
+    this.stopCyclesCriterion = stopCyclesCriterion;
   }
 
 } // end class

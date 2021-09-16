@@ -92,6 +92,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
   private double strainEnergy;
   // BRUNA END
 
+  // gmf:
+  private int ngl;
+
   @Override
   public Assembler getAssembler() {
     return this.assembler;
@@ -146,6 +149,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
+
+      this.ngl = cuu.getNumRow();
       // //GMF
       // System.out.println(cuu);
       long endTime = System.currentTimeMillis();
@@ -207,13 +212,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
         double[] w = new double[sel.getBVector().getSize()];
         w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
         sel.setXVector(new IVector(w));
-        
 
       } else {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-//      System.out.println("\nSolver type: " + solverName);
+      // System.out.println("\nSolver type: " + solverName);
       sel.setAMatrix(cuu);
 
       IVector xuEn = sel.getXVector();
@@ -233,32 +237,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
-//      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-//        IVector desl = null;
-//        IVector desl1 = null;
-//        if (this.assembler.getModel() instanceof HpCloudModel) {
-//          desl = xuEn;
-//          IConsole.println("Displacement parameter = [" + xuEn + "]");
-//          desl1 = assembler.getX();
-//          IConsole.println("Displacement = [" + desl1 + "]");
-//        } else {
-//          desl = assembler.getX();
-//        }
-//
-//        // IVector forc = assembler.getE();
-//
-//        IVector forc = this.getEVector(ep, eu);
-//
-//        forc.add(assembler.getN());
-//        double strainEnergy = (desl.dot(forc)) / 2;
-//        this.setStrainEnergy(strainEnergy);
-//        int ngl = forc.getSize();
-//        System.out.println("\nStrain Energy = " + strainEnergy);
-//        System.out.println("Degrees of freedom = " + ngl);
-      
-      
-      
-//      DO MASTER: BEGIN
+      // if (this.assembler.getModel() instanceof GFemModel ||
+      // this.assembler.getModel() instanceof MfreeModel) {
+      // IVector desl = null;
+      // IVector desl1 = null;
+      // if (this.assembler.getModel() instanceof HpCloudModel) {
+      // desl = xuEn;
+      // IConsole.println("Displacement parameter = [" + xuEn + "]");
+      // desl1 = assembler.getX();
+      // IConsole.println("Displacement = [" + desl1 + "]");
+      // } else {
+      // desl = assembler.getX();
+      // }
+      //
+      // // IVector forc = assembler.getE();
+      //
+      // IVector forc = this.getEVector(ep, eu);
+      //
+      // forc.add(assembler.getN());
+      // double strainEnergy = (desl.dot(forc)) / 2;
+      // this.setStrainEnergy(strainEnergy);
+      // int ngl = forc.getSize();
+      // System.out.println("\nStrain Energy = " + strainEnergy);
+      // System.out.println("Degrees of freedom = " + ngl);
+
+      // DO MASTER: BEGIN
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
@@ -279,50 +282,49 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Strain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
       }
-//DO MASTER: END
-      
+      // DO MASTER: END
 
-        // double strainEnergy2 = 0.0;
-        // IMatrix originalDerivedShapeFunction = new IMatrix();
-        // for (int i = 0; i <
-        // this.getAssembler().getModel().getElementsList().size(); i++) {
-        // Element aux =
-        // this.getAssembler().getModel().getElementsList().get(i);
-        // ListIterator<Degeneration> gns =
-        // aux.getDegenerations().listIterator();
-        // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
-        // aux.getAnalysisModel();
-        // IMatrix cartesianNodalCoordsMatrix =
-        // aux.getLocalCartesianNodalCoordsMatrix();
-        // EnrichedShape shape = (EnrichedShape) aux.getShape();
-        // double strainEnergyElement = 0;
-        // while (gns.hasNext()) {
-        // Degeneration degeneration = gns.next();
-        // double[] naturalCoords =
-        // degeneration.getRepresentation().getNaturalcoords().toDouble();
-        // originalDerivedShapeFunction =
-        // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-        // cartesianNodalCoordsMatrix);
-        // double integrationFactor = analysisModel.getIntegrationFactor(null,
-        // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-        // double weight = degeneration.getRepresentation().getWeight();
-        // double jac =
-        // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
-        // cartesianNodalCoordsMatrix);
-        // double coeff = aux.getElmCoefficient();
-        // IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
-        // IVector strains = aux.getPointInternalVariables(naturalCoords);
-        // double u = stresses.getElement(0) * strains.getElement(0) +
-        // stresses.getElement(1) * strains.getElement(1) +
-        // stresses.getElement(2) * strains.getElement(2);
-        // u = u * 0.5 * jac * weight * coeff * integrationFactor;
-        // strainEnergy2 += u;
-        // strainEnergyElement += u;
-        // }
-        // System.out.println(strainEnergyElement);
-        // }
-        // System.out.println("Strain Energy new = " + strainEnergy2);
-//      }
+      // double strainEnergy2 = 0.0;
+      // IMatrix originalDerivedShapeFunction = new IMatrix();
+      // for (int i = 0; i <
+      // this.getAssembler().getModel().getElementsList().size(); i++) {
+      // Element aux =
+      // this.getAssembler().getModel().getElementsList().get(i);
+      // ListIterator<Degeneration> gns =
+      // aux.getDegenerations().listIterator();
+      // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+      // aux.getAnalysisModel();
+      // IMatrix cartesianNodalCoordsMatrix =
+      // aux.getLocalCartesianNodalCoordsMatrix();
+      // EnrichedShape shape = (EnrichedShape) aux.getShape();
+      // double strainEnergyElement = 0;
+      // while (gns.hasNext()) {
+      // Degeneration degeneration = gns.next();
+      // double[] naturalCoords =
+      // degeneration.getRepresentation().getNaturalcoords().toDouble();
+      // originalDerivedShapeFunction =
+      // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+      // cartesianNodalCoordsMatrix);
+      // double integrationFactor = analysisModel.getIntegrationFactor(null,
+      // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      // double weight = degeneration.getRepresentation().getWeight();
+      // double jac =
+      // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
+      // cartesianNodalCoordsMatrix);
+      // double coeff = aux.getElmCoefficient();
+      // IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+      // IVector strains = aux.getPointInternalVariables(naturalCoords);
+      // double u = stresses.getElement(0) * strains.getElement(0) +
+      // stresses.getElement(1) * strains.getElement(1) +
+      // stresses.getElement(2) * strains.getElement(2);
+      // u = u * 0.5 * jac * weight * coeff * integrationFactor;
+      // strainEnergy2 += u;
+      // strainEnergyElement += u;
+      // }
+      // System.out.println(strainEnergyElement);
+      // }
+      // System.out.println("Strain Energy new = " + strainEnergy2);
+      // }
 
     } else {
 
@@ -464,8 +466,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
   }
 
   /**
-   * Returns the E vector. This method was copied from FemAssembler class,
-   * used here to avoid repeating calculations.
+   * Returns the E vector. This method was copied from FemAssembler class, used
+   * here to avoid repeating calculations.
    * 
    * @author Gabriela Fonseca
    */
@@ -493,4 +495,15 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return this.strainEnergy;
   }
   // BRUNA END
+
+  // GMF:
+
+  public int getNgl() {
+    return ngl;
+  }
+
+  public void setNgl(int ngl) {
+    this.ngl = ngl;
+  }
+
 }
