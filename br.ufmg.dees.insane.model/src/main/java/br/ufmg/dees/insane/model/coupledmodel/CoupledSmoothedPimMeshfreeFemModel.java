@@ -109,12 +109,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private String type = "Mazars"; // define the equivalent strain to be used
   private double factorCriteria = 1.0; // factor to scale the substitution criterion
   private double thresholdValue = 1.0; // threshold value used as substitution criterion
-  private boolean refineMeshfreeArea = true; // use refinements
-  private boolean convertIntegrationPoint = true; // convert the integration point to a new node
+  private boolean refineMeshfreeArea = false; // use refinements
+  private boolean convertIntegrationPoint = false; // convert the integration point to a new node
   private int maxNumberOfRefinements = 100; // define the maximum number of successive refinements
   private String shapeOfSubstitutionArea = "Circle"; // shape of area used to replace the elements for meshfree region
   private double scale = 2.0; // increase the area used to replace the elements for meshfree region
   private double factorCriticalValue = 0.0; // factor to scale the critical value
+  private String variableTransferStrategy = "";
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
     
 //  private ArrayList<Double> strainEnergyList;
@@ -233,7 +234,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       Element elm = elements.next();
       elm.update();
     }
-
+    
     if (this.isAdaptive) {
       
       HashSet<Element> sLElementList = new HashSet<>();
@@ -406,7 +407,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           this.updateMeshfreeNodesList();
         }
       }
-    } 
+    }
   }
   
   /**
@@ -509,7 +510,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       }
       
-      HashMap<Object, Object> nodePreviousVariables = new HashMap<Object, Object>();
+//**      HashMap<Object, Object> nodePreviousVariables = new HashMap<Object, Object>();
       HashMap<Object, Object> nodeConstitutiveVariables = new HashMap<Object, Object>();
       // update the previous variable with the meshfree contribution - at this moment this code works only for cell based
       for (String key : updatedMeshfreeHEKeys) {
@@ -517,12 +518,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         for (int i = 0; i < meshfreeVertex.getFacesId().size(); i++) {
           String faceId = meshfreeVertex.getFacesId().get(i);
           IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + faceId);
-          HashMap<Object, Object> elementPreviousVariables = (HashMap<Object, Object>) ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().getPreviousVariables();
+//**          HashMap<Object, Object> elementPreviousVariables = (HashMap<Object, Object>) ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().getPreviousVariables();
           HashMap<Object, Object> elementConstitutiveVariables = (HashMap<Object, Object>) ((CellBasedSmoothingDomain) intDomain).getDg().getRepresentation().getConstitutiveVariables();
-          this.averageInternalVariables(nodePreviousVariables, elementPreviousVariables, numberOfAdjacentsElements, isFirst);
+//**          this.averageInternalVariables(nodePreviousVariables, elementPreviousVariables, numberOfAdjacentsElements, isFirst);
           this.averageInternalVariables(nodeConstitutiveVariables, elementConstitutiveVariables, numberOfAdjacentsElements, isFirst);
         }
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, nodePreviousVariables);
+//**        node.setNodeValues(Node.PREVIOUS_VARIABLE, nodePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, nodeConstitutiveVariables);
       }
     }
@@ -574,7 +575,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       }
       if (degenerationList.size() >= 2) {
-        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+//**        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
         this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
       }
     }
@@ -1262,6 +1263,27 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
       }
     }
+  
+  
+  
+  
+//  private void setPreviousVariables() {
+//    for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+//      Iterator<Object> keyIterator = ((SmoothingDomain) intDomain).getDg().getRepresentation().getPreviousVariables().keySet().iterator();
+//      while (keyIterator.hasNext()) {
+//        Object key = (Object) keyIterator.next();
+//        ((SmoothingDomain) intDomain).getDg().getRepresentation().getPreviousVariables().put(key, ((SmoothingDomain) intDomain).getDg().getRepresentation().getConstitutiveVariables((String) key));
+//      }
+//    }
+//  }
+  
+    private void udateDg() {
+      for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+        ((SmoothingDomain) intDomain).getDg().update();
+      }
+    }
+  
+  
   
   /**
    * Removes the nodes contained in the nodesList from the meshfreeNodesList. 
@@ -2179,6 +2201,22 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   public void setFactorCriticalValue(double factorCriticalValue) {
     this.factorCriticalValue = factorCriticalValue;
+  }
+
+  /**
+   * Get the strategy used to transfer the internal variables.
+   * @return name of strategy
+   */
+  public String getVariableTransferStrategy() {
+    return variableTransferStrategy;
+  }
+
+  /**
+   * Set the strategy to be used to transfer the internal variables.
+   * @param variableTransferStrategy name of strategy
+   */
+  public void setVariableTransferStrategy(String variableTransferStrategy) {
+    this.variableTransferStrategy = variableTransferStrategy;
   }
 
   /**
