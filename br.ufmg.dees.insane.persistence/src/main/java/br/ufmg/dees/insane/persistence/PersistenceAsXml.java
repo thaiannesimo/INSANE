@@ -594,6 +594,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			fillDiscontinuityByGfemListFromFile(fileName);
 			fillIsWithCrackPropagationFromFile(fileName);
 		}
+		if (model instanceof NonLocalGFemModelDiscreteCrack) {
+			fillNonLocalGFemParametersFromFile(fileName);
+		}
 	}
 
 	/**
@@ -1915,7 +1918,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				mfs = null;
 				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					model = new FemModel();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
+						.equals("NonLocalFemModel")) {
 					model = new NonLocalFemModel();
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")
 						|| (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
@@ -2015,13 +2019,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					model = new XFemModel();
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
 					model = new GFemModel();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
-          model = new GFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModelDiscreteCrack")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
+						.equals("GFemModelDiscreteCrack")) {
 					model = new GFemModelDiscreteCrack();
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalGFemModelDiscreteCrack")) {
-          model = new NonLocalGFemModelDiscreteCrack();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim()
+						.equals("NonLocalGFemModelDiscreteCrack")) {
+					model = new NonLocalGFemModelDiscreteCrack();
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
 					model = new BemModel();
 				} else {
 					Exception e = new Exception("Invalid Model Class");
@@ -2043,6 +2047,103 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	public void fillNonLocalParametersFromFile(String fileName) throws Exception {
 		DistributionFunction alpha;
 		NonLocalFemModel nonlocalModel = (NonLocalFemModel) this.getModel();
+
+		try {
+			String ns = elementRoot.getNamespace().getNamespaceURI();
+			OMElement xmlElement;
+			String text;
+
+			// Read "<Model ...>"
+			OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<NonLocalParameters ...>"
+			OMElement nlpElement = modelElement.getFirstChildWithName(new QName(ns, "NonLocalParameters"));
+			if (!(nlpElement == null)) {
+				// Read "<DistributionFunction ...>"
+				OMElement dfElement = nlpElement.getFirstChildWithName(new QName(ns, "DistributionFunction"));
+
+				if (!(dfElement == null)) {
+					if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("GaussianDistribution")) {
+						alpha = new GaussianDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim()
+							.equals("BellDistribution")) {
+						alpha = new BellDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim()
+							.equals("StepDistribution")) {
+						alpha = new StepDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim()
+							.equals("LinearDistribution")) {
+						alpha = new LinearDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim()
+							.equals("ConstantDistribution")) {
+						alpha = new ConstantDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					}
+				} else {
+					throw new Exception("Invalid Nonlocal Parameters Class");
+				}
+			} else {
+				throw new Exception("Invalid Model Class");
+			}
+
+		} catch (Exception e) {
+			System.out.println("Error fill nonlocal Parameters");
+		}
+	}
+	
+	/**
+	 * This method fill the nonlocal model parameters.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillNonLocalGFemParametersFromFile(String fileName) throws Exception {
+		DistributionFunction alpha;
+		NonLocalGFemModelDiscreteCrack nonlocalModel = (NonLocalGFemModelDiscreteCrack) this.getModel();
 
 		try {
 			String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -8604,7 +8705,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			String crackPropagationType;
 			String methodApproach;
 			String heavisideApproach;
-			
+
 			DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
 
 			// Read "<Model ...>"
@@ -8650,7 +8751,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					((GFemModelDiscreteCrack) model).setCrackIncrement(increment);
 				} // end of Read "<HeavisideType ... >
 			} // end of if (!(xmlElement==null))
-			
+
 		} catch (Exception e) {
 			System.out.println("Error fill Is With Crack Propagation!");
 			System.out.println(e.getLocalizedMessage());
@@ -12305,67 +12406,67 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 			fsym.setDecimalSeparator('.');
 			fmt.setDecimalFormatSymbols(fsym);
-			
-				// All the objects which will be serializes are referenced here
-				DiscontinuityByGfem discontinuity;
-				DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
-				// ***DISCONTINUITIES TREE***
 
-				// Creating element "DiscontinuityList"
-				OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", omNs);
-				elmModel.addChild(elmDiscontinuityList);
+			// All the objects which will be serializes are referenced here
+			DiscontinuityByGfem discontinuity;
+			DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
+			// ***DISCONTINUITIES TREE***
 
-				// Creating DOM elements "Discontinuity"
-				ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModelDiscreteCrack) model)
-						.getDiscontinuities().listIterator();
-				while (discontinuities.hasNext()) {
-					discontinuity = discontinuities.next();
-					// Creating element "Discontinuity"
-					OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", omNs);
-					elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-					elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-					elmDiscontinuityList.addChild(elmDiscontinuity);
+			// Creating element "DiscontinuityList"
+			OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", omNs);
+			elmModel.addChild(elmDiscontinuityList);
 
-					// Creating element "firstPoint"
-					if (discontinuity.getFirstPoint() != null) {
-						OMElement elmFirstPoint = fac.createOMElement("FirstPoint", omNs);
-						fmt.applyPattern("###0.000000");
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-						elmFirstPoint.addChild(fac.createOMText(" "));
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-						elmFirstPoint.addChild(fac.createOMText(" "));
-						elmFirstPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-						elmDiscontinuity.addChild(elmFirstPoint);
-					}
+			// Creating DOM elements "Discontinuity"
+			ListIterator<DiscontinuityByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities()
+					.listIterator();
+			while (discontinuities.hasNext()) {
+				discontinuity = discontinuities.next();
+				// Creating element "Discontinuity"
+				OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", omNs);
+				elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+				elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+				elmDiscontinuityList.addChild(elmDiscontinuity);
 
-					// Creating element "secondPoint"
-					if (discontinuity.getLastPoint() != null) {
-						OMElement elmSecondPoint = fac.createOMElement("SecondPoint", omNs);
-						fmt.applyPattern("###0.000000");
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-						elmSecondPoint.addChild(fac.createOMText(" "));
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-						elmSecondPoint.addChild(fac.createOMText(" "));
-						elmSecondPoint.addChild(
-								fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-						elmDiscontinuity.addChild(elmSecondPoint);
-					}
+				// Creating element "firstPoint"
+				if (discontinuity.getFirstPoint() != null) {
+					OMElement elmFirstPoint = fac.createOMElement("FirstPoint", omNs);
+					fmt.applyPattern("###0.000000");
+					elmFirstPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+					elmDiscontinuity.addChild(elmFirstPoint);
+				}
 
-					// Writing discontinuities approach
-					OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
-					approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
-					elmDiscontinuity.addChild(approachMethodTitle);
+				// Creating element "secondPoint"
+				if (discontinuity.getLastPoint() != null) {
+					OMElement elmSecondPoint = fac.createOMElement("SecondPoint", omNs);
+					fmt.applyPattern("###0.000000");
+					elmSecondPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(
+							fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+					elmDiscontinuity.addChild(elmSecondPoint);
+				}
 
-					OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
-					heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
-					elmDiscontinuity.addChild(heavisideApproachTitle);
+				// Writing discontinuities approach
+				OMElement approachMethodTitle = fac.createOMElement("MethodApproach", omNs);
+				approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+				elmDiscontinuity.addChild(approachMethodTitle);
 
-				} // End of creating elements "Discontinuity"
+				OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", omNs);
+				heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+				elmDiscontinuity.addChild(heavisideApproachTitle);
+
+			} // End of creating elements "Discontinuity"
 
 			docOutput = root;
 
@@ -12572,10 +12673,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 			heavisideApproachTitle.addChild(
 					fac.createOMText(((GFemModelDiscreteCrack) model).getCohesiveCrackHeavisideApproach().trim()));
 			elmIsWithCrackPropagation.addChild(heavisideApproachTitle);
-			
+
 			OMElement crackIncrTitle = fac.createOMElement("CrackIncrement", omNs);
-			crackIncrTitle.addChild(
-					fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).getCrackIncrement())));
+			crackIncrTitle
+					.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).getCrackIncrement())));
 			elmIsWithCrackPropagation.addChild(crackIncrTitle);
 
 			elmModel.addChild(elmIsWithCrackPropagation);
