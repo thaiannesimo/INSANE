@@ -6,10 +6,18 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -37,6 +45,23 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   /** The current step of crack propagation. */
   private int stepNumber;
 
+  /** Adaptivity lists: */
+  private ArrayList<Integer> globalModelDofs = new ArrayList<Integer>();
+  private ArrayList<Integer> selectedNodes = new ArrayList<Integer>();
+  private ArrayList<Double> vList = new ArrayList<Double>();
+  ArrayList<Double> kI_Adap = new ArrayList<Double>();
+  ArrayList<Double> kII_Adap = new ArrayList<Double>();
+  ArrayList<Double> exactError_Adap = new ArrayList<Double>();
+  ArrayList<Double> estError_Adap = new ArrayList<Double>();
+  ArrayList<Double> ratios = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexes = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexesAdap = new ArrayList<Double>();
+
+  ArrayList<Double> exactRelativeErrors = new ArrayList<Double>();
+  ArrayList<Double> estimatedRelativeErrors = new ArrayList<Double>();
+
+  private ZZBDErrorEstimator zz_GlobalProblem;
+
   // END ATTRIBUTES
 
   // # BEGIN METHODS #z
@@ -52,7 +77,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     long startTime = System.currentTimeMillis();
 
     this.solveGlobalProblem();
+
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
+    System.out.println("KI= " + sifs.get(0));
+    System.out.println("KII= " + sifs.get(1));
+
     sendMessage();
+
+    this.globalProblemAdaptivity();
 
     long endTime = System.currentTimeMillis();
 
@@ -88,56 +120,45 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     // PROBLEMA ASSINTÃ“TICO:
-//    if (!((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
-//      ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
-//    }
+    // if (!((GFemModel)
+    // globalModel).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+    // ((GFemModel)
+    // globalModel).getDiscontinuitiesNewLefmCrack().get(0).setLins2019(true);
+    // }
 
     // ERROR ESTIMATION:
     ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
-    
-    if(this.isImposeAsymptoticSolution()) {
+
+    if (this.isImposeAsymptoticSolution()) {
       ((GFemModel) globalModel).setAsymptoticProblem(true);
     }
-    
 
     try {
 
       globalSolution.execute();
-      ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
-
-      if (!allCracks.isEmpty()) {
-        NewLefmCrackGrowthByGfem crack = allCracks.get(0);
-
-        crack.calculateStressIntensityFactors();
-
-        ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
-        System.out.println("KI= " + sifs.get(0));
-        System.out.println("KII= " + sifs.get(1));
-
-      }
-      
+      // ArrayList<NewLefmCrackGrowthByGfem> allCracks = ((GFemModel)
+      // globalModel).getDiscontinuitiesNewLefmCrack();
+      //
+      // if (!allCracks.isEmpty()) {
+      // NewLefmCrackGrowthByGfem crack = allCracks.get(0);
+      //
+      // crack.calculateStressIntensityFactors();
+      //
+      // ArrayList<Double> sifs = crack.getSifsSecondCrackTip();
+      // System.out.println("KI= " + sifs.get(0));
+      // System.out.println("KII= " + sifs.get(1));
+      //
+      // }
 
       // TRIGGERS THE ERROR CALCULATION:
-      ZZBDErrorEstimator zz = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
-      
-      if(this.imposeAsymptoticSolution) {
-        zz.setAsymptoticProblem(true);
-      }
-      
-      if(this.islPanel()) {
-        zz.setlPanel(true);
-      }
-      
-      zz.calculateError();
+      this.calculateGlobalProblemError();
 
     } catch (Exception e) {
       e.printStackTrace();
     }
-    
+
     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
   }
-
-
 
   @Override
   public void setUpGlobalProblem() {
@@ -154,6 +175,564 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
     }
     manageGlobalListening();
+  }
+
+  /**
+   * Estimates de error in the global problem using the ZZ-BD error estimator.
+   */
+  public void calculateGlobalProblemError() {
+
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+    globalModel.setEnergyNormErrorEstimation(true);
+
+    this.zz_GlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
+
+    if (this.isLins2019()) {
+      this.zz_GlobalProblem.setAsymptoticProblem(true);
+    }
+
+    if (this.islPanel()) {
+      this.zz_GlobalProblem.setlPanel(true);
+    }
+
+    try {
+
+      this.zz_GlobalProblem.calculateError();
+
+      this.estimatedRelativeErrors.add(this.zz_GlobalProblem.getRelativeEstimatedError());
+
+      if (this.isLins2019()) {
+
+        this.exactRelativeErrors.add(this.zz_GlobalProblem.getRelativeExactError());
+        this.effectivityIndexes.add(this.zz_GlobalProblem.getEffectivityIndex());
+      }
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  /**
+   * This method triggers adaptivity procedure in the local problem based on the
+   * estimated error in the energy norm.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void globalProblemAdaptivity() {
+
+    System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
+
+    // Creating the polynomial enrichments:
+    ((LocalSetuperGfem) this.localSetuper).setPolynomialEnrichments();
+
+    // The maximum number of iterations:
+    int iterMax = this.getIterMax();
+
+    int iter = 0;
+
+    boolean stopPolyOrder = false;
+
+    // Checking the global error for the first iteration:
+    boolean stopGlobalError = this.checkGlobalError();
+
+    if (!stopGlobalError) {
+
+      do {
+        iter++;
+        System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
+
+        // Searching for nodes to be enriched, with the initial value of v:
+        ArrayList<Node> nodesToBeEnriched = this.selectAdaptiveEnrichedNodes();
+
+        // Checking the polynomial order and removing the nodes with p =
+        // p_max:
+        ArrayList<Node> nodesToBeEnrichedChecked = this.checkPolyOrder(nodesToBeEnriched);
+
+        // Updating the nodes list:
+        nodesToBeEnriched = nodesToBeEnrichedChecked;
+
+        if (nodesToBeEnrichedChecked.isEmpty()) {
+          stopPolyOrder = true;
+        }
+
+        if (stopPolyOrder) {
+          // If all nodes have p = p_max: reduce v
+
+          do {
+            stopPolyOrder = false;
+
+            // Reducing v by 10%:
+            this.enrichmentController = 0.9 * this.enrichmentController;
+            System.out.println("\nReducing v:  = " + this.enrichmentController);
+
+            // Selecting new nodes:
+            ArrayList<Node> nodesToBeEnriched2 = this.selectAdaptiveEnrichedNodes();
+            System.out.println("Selecting new Nodes....");
+
+            // Checking the polynomial order and removing the nodes with p =
+            // p_max:
+            ArrayList<Node> nodesToBeEnrichedChecked2 = this.checkPolyOrder(nodesToBeEnriched2);
+
+            // Updating the nodes list:
+            nodesToBeEnriched = nodesToBeEnrichedChecked2;
+
+            // If all nodes have p = p_max:
+            if (nodesToBeEnrichedChecked2.isEmpty()) {
+              stopPolyOrder = true;
+            }
+
+            // continues until the nodes list is not empty.
+          } while (stopPolyOrder);
+
+        }
+
+        // Enriching the selected nodes:
+
+        System.out.println("\n Enriching nodes...");
+        this.enrichWithPolynomials(nodesToBeEnriched);
+
+        // Preparing the model:
+        ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
+
+        // Solving the local model:
+        this.solveGlobalProblem();
+
+        // Printing the SIFs:
+        ArrayList<Double> sifs = this.getStressIntensityFactors();
+        System.out.println("\nkI = " + sifs.get(0));
+        kI_Adap.add(sifs.get(0));
+        System.out.println("kII = " + sifs.get(1));
+        kII_Adap.add(sifs.get(1));
+
+        sendMessage();
+
+        // Storing the results of the current iteration:
+        this.settingIterationResults();
+
+        // Checking the global error again:
+        stopGlobalError = this.checkGlobalError();
+
+        // repeat until the global error is achieved or the last iteration is
+        // performed.
+      } while (!stopGlobalError && iter < iterMax);
+
+      // Printing all the results:
+      this.printAdaptivityResults();
+
+    }
+
+  }
+
+  /**
+   * Returns the SIFs of the last crack segment of the local model.
+   * 
+   * @author Gabriela Fonseca
+   * @return ArrayList(Double)The first term is kI and the second is kII
+   */
+  public ArrayList<Double> getStressIntensityFactors() {
+
+    ArrayList<Double> sifs = new ArrayList<Double>();
+
+    GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = globalModel.getDiscontinuitiesNewLefmCrack();
+
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+
+    lastCrack.calculateStressIntensityFactors();
+
+    // For simplicity, the sifs of the second crack tip will be used for the
+    // convergence analysis
+    // (even for double crack tip):
+    sifs = lastCrack.getSifsSecondCrackTip();
+
+    return sifs;
+  }
+
+  /**
+   * This method checks whether global error tolerance has been achieved. Used
+   * in the local problem adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public boolean checkGlobalError() {
+    System.out.println("\n ------ Checking the global error ---------- ");
+
+    boolean stop = false;
+
+    double globalError = this.zz_GlobalProblem.getGlobalEstError();
+    System.out.println("Global error = " + globalError);
+
+    double solutionNorm = 0.0;
+    try {
+      solutionNorm = this.zz_GlobalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getGlobalModel().getElementsList());
+    } catch (Exception e1) {
+      e1.printStackTrace();
+    }
+    System.out.println("Solution norm = " + solutionNorm);
+
+    // The global error tolerance:
+    double globalTol = this.getGlobalErrorTolerance();
+
+    // Checking the tolerance:
+
+    double checkGlobalError = globalError / (globalTol * solutionNorm);
+    System.out.println("Ratio = " + checkGlobalError + "\n");
+
+    if (checkGlobalError < 1.0) {
+      stop = true;
+      System.out.println("\n ***** STOP: GLOBAL ERROR TOLERANCE ACHIEVED! ******");
+    }
+
+    return stop;
+  }
+
+  /**
+   * This method selects the clouds to be enriched in the local problem
+   * adaptivity procedure. (Based on the estimated error in the energy norm).
+   * 
+   * @author Gabriela Fonseca
+   * @return
+   */
+  public ArrayList<Node> selectAdaptiveEnrichedNodes() {
+
+    // The maximum cloud error:
+    double maxElementError = this.zz_GlobalProblem.getMaxCloudEstError();
+    System.out.println("Max error = " + maxElementError);
+
+    // The enrichment controller parameter:
+    double v = this.getEnrichmentController();
+
+    // The selection criterion:
+    double indicatorTol = v * maxElementError;
+
+    // The list of nodes to be enriched:
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    System.out.println("\n Selecting nodes: indicator tolerance = " + indicatorTol);
+    for (Node node : globalModel.getNodesList()) {
+//      The cloud error:
+      double cloudError = node.getCloudError();
+
+      // Checking the indicator tolerance:
+
+      if (cloudError > indicatorTol) {
+        nodesToBeEnriched.add(node);
+        // System.out.println(node.getLabel());
+      }
+    }
+    return nodesToBeEnriched;
+  }
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param nodesList
+   */
+  public void enrichWithPolynomials(ArrayList<Node> nodesList) {
+    this.selectedNodes.add(nodesList.size());
+
+    PolynomialEnrichment poly1 = this.getPoly1();
+    PolynomialEnrichment poly2 = this.getPoly2();
+    PolynomialEnrichment poly3 = this.getPoly3();
+
+    // The enrcihment to be used:
+    PolynomialEnrichment poly = new PolynomialEnrichment();
+
+    for (Node node : nodesList) {
+
+      int order = 0;
+
+      int previousOrder = node.getPolynomialOrder();
+      // Definido como zero na classe Node - alterar
+
+      if (previousOrder == 0) {
+        // Enrich with poly1:
+        poly = poly1;
+        order = 1;
+
+      } else if (previousOrder == 1) {
+        // Enrich with poly2:
+        poly = poly2;
+        order = 2;
+
+      } else if (previousOrder == 2) {
+        poly = poly3;
+        order = 3;
+      }
+
+      System.out.println("Node " + node.getLabel() + " order = " + order);
+
+      // Setting the polynomial order:
+      node.setPolynomialOrder(order);
+
+      boolean erasePreviousPoly = false;
+      PolynomialEnrichment previousPoly = new PolynomialEnrichment();
+
+      ArrayList<EnrichmentType> newEnrichmentList = new ArrayList<EnrichmentType>();
+      if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        // Adding the previous enrichment:
+        ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+        ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
+
+        for (EnrichmentType previousEnrichment : previousEnrichmentType) {
+
+          if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
+            erasePreviousPoly = true;
+            previousPoly = (PolynomialEnrichment) previousEnrichment;
+          } else {
+            correctedPreviousEnrichmentType.add(previousEnrichment);
+          }
+
+        }
+        newEnrichmentList = correctedPreviousEnrichmentType;
+      }
+
+      // Adding the polynomial enrichment Poly1:
+      newEnrichmentList.add(poly);
+      node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentList);
+
+      if (erasePreviousPoly) {
+
+        // DOF LABELS:
+        int oldNumberOfDofs = node.getNumberOfDegreesOfFreedom();
+
+        StringPointValues newDofLabels = new StringPointValues();
+
+        int previousNumberOfParam = previousPoly.getNumberOfParameters();
+        // Considerando que o poly adaptativo foi adicionado por último: retiro
+        // os últimos
+        for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
+          newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+        }
+
+        node.setNodeValues(Node.DOF_LABELS, newDofLabels);
+
+        // RESTRAINTS:
+
+        BooleanPointValues newRestraints = new BooleanPointValues();
+
+        for (int k = 0; k < oldNumberOfDofs - 2 * previousNumberOfParam; k++) {
+          newRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+        }
+        node.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+        // STATE VARIABLE:
+        // Deixando state variables do mesmo tamanho de newDos
+        DoublePointValues stateVariable = new DoublePointValues();
+        for (int k = 0; k < newDofLabels.getSize(); k++) {
+          stateVariable.addDoublePointValue(k, 0.0);
+        }
+        node.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+        // PRE STATE VARIABLE:
+        DoublePointValues preStateVariable = new DoublePointValues();
+        for (int k = 0; k < newDofLabels.getSize(); k++) {
+          preStateVariable.addDoublePointValue(k, 0.0);
+        }
+        node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVariable);
+
+        // Adding the terms related to the new poly:
+
+        int numberOfParameters = poly.getNumberOfParameters();
+
+        // Adding DOFS:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+        }
+
+        // Including restraints (all false):
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < 2 * numberOfParameters; j++) {
+            ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        }
+
+        // STATE VARIABLE:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+        // PRE STATE VARIABLE:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+      }
+
+      // No previous poly:
+      else {
+
+        // 2 for Poly 1:
+        int numberOfParameters = poly.getNumberOfParameters();
+
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+        }
+
+        // Including restraints (all false):
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < 2 * numberOfParameters; j++) {
+            ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+
+          }
+        }
+
+        // STATE VARIABLE:
+
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+        // PRE STATE VARIABLE:
+
+        // for (int j = 0; j < 2 * numberOfParameters; j++) {
+        // ((DoublePointValues)
+        // node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        // }
+
+      }
+
+    }
+  }
+
+  /**
+   * This method checks if the nodes in the list have p < p_max = 3. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Node> checkPolyOrder(ArrayList<Node> nodesList) {
+
+    ArrayList<Node> newNodesList = new ArrayList<Node>();
+    System.out.println("\nChecking poly order...");
+
+    for (Node node : nodesList) {
+
+      int order = node.getPolynomialOrder();
+      // System.out.println("Node " + node.getLabel() + " : = " + order);
+      if (order < 3) {
+        newNodesList.add(node);
+      }
+    }
+
+    return newNodesList;
+  }
+
+  /**
+   * This method stores the results of each iteration of the adaptive procedure
+   * in the local model.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void settingIterationResults() {
+
+    if (this.isLins2019()) {
+      exactError_Adap.add(this.exactRelativeErrors.get(this.exactRelativeErrors.size() - 1));
+
+      estError_Adap.add(this.estimatedRelativeErrors.get(this.estimatedRelativeErrors.size() - 1));
+
+      effectivityIndexesAdap.add(this.effectivityIndexes.get(this.effectivityIndexes.size() - 1));
+
+      double globalError = this.zz_GlobalProblem.getGlobalEstError();
+      double solutionNorm = 0.0;
+      try {
+        solutionNorm = this.zz_GlobalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getGlobalModel().getElementsList());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double ratio = globalError / (solutionNorm);
+      ratios.add(ratio);
+
+      this.vList.add(this.enrichmentController);
+
+      globalModelDofs.add(((SteadyState) globalSolution).getNgl());
+    }
+
+    else {
+
+      estError_Adap.add(this.estimatedRelativeErrors.get(this.estimatedRelativeErrors.size() - 1));
+
+      double globalError = this.zz_GlobalProblem.getGlobalEstError();
+      double solutionNorm = 0.0;
+      try {
+        solutionNorm = this.zz_GlobalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getGlobalModel().getElementsList());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double ratio = globalError / (solutionNorm);
+      ratios.add(ratio);
+
+      this.vList.add(this.enrichmentController);
+
+      globalModelDofs.add(((SteadyState) globalSolution).getNgl());
+
+    }
+
+  }
+
+  /**
+   * This method prints the results of all the adaptivity iterations.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void printAdaptivityResults() {
+    System.out.println("\n \n LOCAL PROBLEM ADAPTIVITY RESULTS:");
+
+    for (int i = 0; i < kI_Adap.size(); i++) {
+
+      if (this.isLins2019()) {
+
+        double kI = kI_Adap.get(i);
+        double kII = kII_Adap.get(i);
+
+        double kIError = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+
+        double kIIError = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+
+        double exact = exactError_Adap.get(i);
+        double est = estError_Adap.get(i);
+
+        double theta = effectivityIndexesAdap.get(i);
+
+        double ratio = ratios.get(i);
+
+        int ngl = this.globalModelDofs.get(i);
+
+        int nodes = this.selectedNodes.get(i);
+
+        double currentV = this.vList.get(i);
+
+        System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + exact + " " + est + " " + theta + " " + ratio + " " + nodes + " " + currentV);
+      }
+
+      else {
+
+        double kI = kI_Adap.get(i);
+
+        double kIError = (423.9899061 - kI) / 423.9899061;
+
+        double est = estError_Adap.get(i);
+
+        double ratio = ratios.get(i);
+
+        int ngl = this.globalModelDofs.get(i);
+
+        int nodes = this.selectedNodes.get(i);
+
+        double currentV = this.vList.get(i);
+
+        System.out.println(kI + " " + kIError + " " + ngl + " " + est + " " + ratio + " " + nodes + " " + currentV);
+      }
+    }
+
   }
 
   @Override

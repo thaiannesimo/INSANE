@@ -107,20 +107,20 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL PROBLEM ADAPTIVITY:
 
-//      smTest.simulationManager.setLocalProblemAdaptivity(true);
+      smTest.simulationManager.setLocalProblemAdaptivity(true);
 
-      smTest.simulationManager.setEnrichmentController(0.07);
-      smTest.simulationManager.setIterMax(5);
-      smTest.simulationManager.setGlobalErrorTolerance(0.04);
+      smTest.simulationManager.setEnrichmentController(0.8);
+      smTest.simulationManager.setIterMax(10);
+      smTest.simulationManager.setGlobalErrorTolerance(0.02);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
 
-      smTest.simulationManager.setKappaCalculation(true);
+       smTest.simulationManager.setKappaCalculation(true);
 
-      // smTest.simulationManager.setKappaCalculation(false);
-      // smTest.simulationManager.setKappaParameter(1e10);
+//      smTest.simulationManager.setKappaCalculation(false);
+//      smTest.simulationManager.setKappaParameter(1e10);
 
       smTest.simulationManager.setTransferDiscontinuousStresses(false);
       smTest.simulationManager.setTransferAverageStresses(false);
@@ -204,7 +204,7 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
 
       // Crack enrichment in the local model:
-      smTest.simulationManager.setSmallGeometricalEnrichment(false);
+      // smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // -----------------------------------------------------------------------------
 

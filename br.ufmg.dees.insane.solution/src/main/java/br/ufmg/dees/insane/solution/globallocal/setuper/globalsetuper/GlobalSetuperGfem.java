@@ -68,6 +68,17 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setStep1();
 
   }
+  
+  /**
+   * This method prepares the local model to be solved in each iteration of the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setUpGlobalProblemAdaptivity() {
+    this.removeDegenerations();
+
+  }
 
   /**
    * This method sets up the GFEM global model of the third stage of

@@ -128,10 +128,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   private ArrayList<Double> errorList;
 
   /** The maximum element error */
-  private double maxError;
+  private double maxElementEstError;
 
   /** The minimum element error */
-  private double minError;
+  private double minElementEstError;
 
   /** The minimum element error */
   private double recovSolutionError;
@@ -139,6 +139,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   private boolean lPanel = false;
 
   private ArrayList<Node> nodesEnrichedWithGL;
+
+  private double effectivityIndex;
+
+  private double maxCloudEstError;
 
   // END ATTRIBUTES
 
@@ -226,12 +230,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the nodal parameters:
 
     System.out.println("Calculating nodal parameters...");
-
-    this.calculateNodalParameters(this.aD_xx, this.fd_xx, 1);
-
-    this.calculateNodalParameters(this.aD_yy, this.fd_yy, 2);
-
-    this.calculateNodalParameters(this.aD_xy, this.fd_xy, 3);
+    this.calculateNodalParameters();
 
     // Calculating the global error in energy norm:
 
@@ -250,24 +249,22 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       double theta = estimatedGlobalError / exactGlobalError;
       System.out.println("EFFECTIVITY INDEX = " + theta);
+      this.setEffectivityIndex(theta);
 
       // Local effectivity index:
       this.calculateDIndex();
 
-      // Error of the recovered stresses:
-      // double recovSolutionError = this.getGlobalRecovSolutionError();
-      // System.out.println("\n ERROR OF THE RECOVERED STRESSES = " +
-      // recovSolutionError);
-
     }
-    
-//    this.getExactGlobalEnergyNormErrorCantileverBeam();
+
+    // this.getExactGlobalEnergyNormErrorCantileverBeam();
 
     // Relative error:
 
     double relativeError = this.getGlobalEstimatedRelativeError();
     System.out.println("\nRelative global error (estimated) = " + relativeError);
     this.setRelativeEstimatedError(relativeError);
+
+    // Relative exact error:
     if (this.asymptoticProblem) {
 
       // Exact relative error:
@@ -275,41 +272,60 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.setRelativeExactError(exactRelativeError);
       System.out.println("Relative global error (exact) = " + exactRelativeError);
 
-      // Exact strain energy:
-//      double exactStrainEnergy = this.getExactStrainEnergy();
-//      System.out.println("\nExact Strain Energy = " + exactStrainEnergy);
-      //
-      // double aproxStrainEnergy = this.getAproximatedStrainEnergy();
-      // System.out.println("\nAprox. Strain Energy = " + aproxStrainEnergy);
     }
-    
+
+    // Cloud error (used in the adaptive procedure):
     this.setCloudError();
 
     // Printing the time spent in error calculation:
     long endTime = System.currentTimeMillis();
-//    System.out.printf("\nTime spent in error calculation: " + (endTime - startTime) + " ms \n");
+    // System.out.printf("\nTime spent in error calculation: " + (endTime -
+    // startTime) + " ms \n");
 
   }
-  
+
+  /**
+   * This method stores the cloud error in each node of the model.
+   */
   public void setCloudError() {
-    
-    for(Node node: this.getModel().getNodesList()) {
+
+    double maxCloudError = 0.0;
+
+    for (Node node : this.getModel().getNodesList()) {
       double cloudError = 0.0;
       ArrayList<Element> nodalCloud = this.getNodeCloud(node);
-      
-      for(Element cloudElement: nodalCloud) {
+
+      for (Element cloudElement : nodalCloud) {
         double estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.ERROR_ZZBD);
         cloudError += estError;
       }
-      cloudError = cloudError/nodalCloud.size();
-      
-      
-      node.setCloudError(cloudError);
-      
-    }
-  }
-  
+      cloudError = cloudError / nodalCloud.size();
 
+      node.setCloudError(cloudError);
+
+      if (cloudError > maxCloudError) {
+        maxCloudError = cloudError;
+      }
+
+    }
+    
+    this.setMaxCloudEstError(maxCloudError);
+  }
+
+  /**
+   * This method triggers the recovered solution nodal parameters calculation,
+   * considering the 3 stress components of the 2D elasticity problem.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void calculateNodalParameters() throws Exception {
+
+    this.calculateNodalParameters(this.aD_xx, this.fd_xx, 1);
+
+    this.calculateNodalParameters(this.aD_yy, this.fd_yy, 2);
+
+    this.calculateNodalParameters(this.aD_xy, this.fd_xy, 3);
+  }
 
   /**
    * Returns the nodal parameters of the recovered stresses. Integer d
@@ -375,14 +391,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     }
 
-    // Minimum and Maximum errors:
+    // Maximum error:
 
     ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
-    double minimumError = sortedErrorList.get(0);
     double maximumError = sortedErrorList.get(numberOfElements - 1);
-
-    this.setMaxError(maximumError);
-    this.setMinError(minimumError);
+    this.setMaxElementEstError(maximumError);
 
     // Setting the error list:
     this.setErrorList(errorList);
@@ -628,8 +641,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   /**
-   * Returns the exact error in energy norm of the element. 
-   * Lins et al. 2019
+   * Returns the exact error in energy norm of the element. Lins et al. 2019
    * 
    * @author Gabriela Fonseca
    */
@@ -1044,7 +1056,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     try {
       aproxSolutionEnergyNorm = this.getGlobalAproxSolutionEnergyNorm();
-//      System.out.println("\nEnergy norm of the aprox. solution = " + aproxSolutionEnergyNorm);
+      // System.out.println("\nEnergy norm of the aprox. solution = " +
+      // aproxSolutionEnergyNorm);
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -2936,7 +2949,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void calculateDIndex() {
 
     double d = 0;
-    
+
     double averageD = 0.0;
 
     for (Element element : this.getModel().getElementsList()) {
@@ -2962,12 +2975,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       for (ElementNode n : element.getIncidence()) {
         n.setElementNodeValues(ElementNode.LOCAL_EFFECTIVITY, aux);
       }
-      
-      averageD +=d;
+
+      averageD += d;
     }
-    
-    
-    averageD = averageD/this.getModel().getElementsList().size();
+
+    averageD = averageD / this.getModel().getElementsList().size();
     System.out.println("MEAN D INDEX = " + averageD);
   }
 
@@ -3175,20 +3187,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.errorList = errorList;
   }
 
-  public double getMaxError() {
-    return maxError;
+  public double getMaxElementEstError() {
+    return maxElementEstError;
   }
 
-  public void setMaxError(double maxError) {
-    this.maxError = maxError;
-  }
-
-  public double getMinError() {
-    return minError;
-  }
-
-  public void setMinError(double minError) {
-    this.minError = minError;
+  public void setMaxElementEstError(double maxError) {
+    this.maxElementEstError = maxError;
   }
 
   public double getRelativeExactError() {
@@ -3450,7 +3454,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setNodesEnrichedWithGL(ArrayList<Node> nodesEnrichedWithGL) {
     this.nodesEnrichedWithGL = nodesEnrichedWithGL;
   }
-  
+
   public double getExactEnergyNormErrorCantileverBeam(GFemElement element) throws Exception {
 
     double energyError = 0.0;
@@ -3547,7 +3551,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return energyNormError;
   }
-  
+
   /**
    * Exact global error for the cantilever beam.
    * 
@@ -3574,13 +3578,26 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     double globalErrorNorm = Math.sqrt(globalError);
-    
+
     System.out.println("Exact error beam = " + globalErrorNorm);
 
     return globalErrorNorm;
   }
 
+  public double getEffectivityIndex() {
+    return effectivityIndex;
+  }
 
+  public void setEffectivityIndex(double effectivityIndex) {
+    this.effectivityIndex = effectivityIndex;
+  }
 
+  public double getMaxCloudEstError() {
+    return maxCloudEstError;
+  }
+
+  public void setMaxCloudEstError(double maxCloudEstError) {
+    this.maxCloudEstError = maxCloudEstError;
+  }
 
 } // end class

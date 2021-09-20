@@ -725,7 +725,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       ZZBDErrorEstimator zz_global = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getZz_EnrichedGlobalProblem();
 
-      double maxError = zz_global.getMaxError();
+      double maxError = zz_global.getMaxElementEstError();
 
       double enrichmentZoneParam = 0.25 * maxError;
 
