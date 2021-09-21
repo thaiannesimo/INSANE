@@ -76,7 +76,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // -----------------------------------------------------------------------------
 
       // OUTPUT FILE:
-      // smTest.simulationManager.setWriteOutputFile(true);
+//       smTest.simulationManager.setWriteOutputFile(true);
 
       // -----------------------------------------------------------------------------
 
@@ -85,8 +85,8 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
       // LOCAL DOMAIN:
-      // smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
-      // smTest.simulationManager.setErrorParam(0.4);
+//       smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
+//       smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
       smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -94,14 +94,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // The STOP CRITERION for the global-local cycles:
 
-      smTest.simulationManager.setStopCyclesCriterion(true);
-      smTest.simulationManager.setCyclesErrorTolerance(0.01);
+//      smTest.simulationManager.setStopCyclesCriterion(true);
+//      smTest.simulationManager.setCyclesErrorTolerance(0.01);
 
       // smTest.simulationManager.setlPanel(false);
       // smTest.simulationManager.setCisalhamento(true);
       // smTest.simulationManager.setCisalhamentoInclinada(true);
 
-      // smTest.simulationManager.setOneCycle(true);
+//       smTest.simulationManager.setOneCycle(true);
 
       // -----------------------------------------------------------------------------
 
@@ -110,17 +110,18 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setLocalProblemAdaptivity(true);
 
       smTest.simulationManager.setEnrichmentController(0.8);
-      smTest.simulationManager.setIterMax(10);
+      smTest.simulationManager.setIterMax(5);
       smTest.simulationManager.setGlobalErrorTolerance(0.02);
+      smTest.simulationManager.setOneLayerEnrichment(true);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
 
-       smTest.simulationManager.setKappaCalculation(true);
+//       smTest.simulationManager.setKappaCalculation(true);
 
-//      smTest.simulationManager.setKappaCalculation(false);
-//      smTest.simulationManager.setKappaParameter(1e10);
+      smTest.simulationManager.setKappaCalculation(false);
+      smTest.simulationManager.setKappaParameter(1e10);
 
       smTest.simulationManager.setTransferDiscontinuousStresses(false);
       smTest.simulationManager.setTransferAverageStresses(false);
@@ -250,24 +251,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-      // EnrichmentType enrich = new PolynomialEnrichment();
-      // enrich.setLabel("Poly1");
-      // ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-      // enrichmentParametersX.add(1);
-      // enrichmentParametersX.add(0);
-      //
-      // ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-      // enrichmentParametersY.add(0);
-      // enrichmentParametersY.add(1);
-      //
-      // ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-      // enrichmentParametersZ.add(0);
-      // enrichmentParametersZ.add(0);
-      //
-      // enrich.setEnrichmentParameterX(enrichmentParametersX);
-      // enrich.setEnrichmentParameterY(enrichmentParametersY);
-      // enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-      // enrichList.add(enrich);
+       EnrichmentType enrich = new PolynomialEnrichment();
+       enrich.setLabel("Poly1");
+       ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+       enrichmentParametersX.add(1);
+       enrichmentParametersX.add(0);
+      
+       ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+       enrichmentParametersY.add(0);
+       enrichmentParametersY.add(1);
+      
+       ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+       enrichmentParametersZ.add(0);
+       enrichmentParametersZ.add(0);
+      
+       enrich.setEnrichmentParameterX(enrichmentParametersX);
+       enrich.setEnrichmentParameterY(enrichmentParametersY);
+       enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+       enrichList.add(enrich);
 
       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 

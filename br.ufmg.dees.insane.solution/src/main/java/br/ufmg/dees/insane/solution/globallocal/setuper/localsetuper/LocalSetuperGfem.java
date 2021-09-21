@@ -2909,7 +2909,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * This method creates polynomial enrichment functions to be used in the adaptivity procedure.
+   * This method creates polynomial enrichment functions to be used in the
+   * adaptivity procedure.
+   * 
    * @author Gabriela Fonseca
    */
   public void setPolynomialEnrichments() {
@@ -2944,6 +2946,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     poly2.setLabel("Poly2");
 
+    // P2 Incompleto:
+
     enrichmentParametersX_2.add(1);
     enrichmentParametersX_2.add(0);
     enrichmentParametersX_2.add(2);
@@ -2959,8 +2963,29 @@ public class LocalSetuperGfem extends LocalSetuper {
     enrichmentParametersZ_2.add(0);
     enrichmentParametersZ_2.add(0);
 
+    // P2 Completo:
+
+    // enrichmentParametersX_2.add(1);
+    // enrichmentParametersX_2.add(0);
+    // enrichmentParametersX_2.add(1);
+    // enrichmentParametersX_2.add(2);
+    // enrichmentParametersX_2.add(0);
+    //
+    // enrichmentParametersY_2.add(0);
+    // enrichmentParametersY_2.add(1);
+    // enrichmentParametersY_2.add(1);
+    // enrichmentParametersY_2.add(0);
+    // enrichmentParametersY_2.add(2);
+    //
+    // enrichmentParametersZ_2.add(0);
+    // enrichmentParametersZ_2.add(0);
+    // enrichmentParametersZ_2.add(0);
+    // enrichmentParametersZ_2.add(0);
+    // enrichmentParametersZ_2.add(0);
+
     poly3.setLabel("Poly3");
 
+    // P3 incompleto:
     enrichmentParametersX_3.add(1);
     enrichmentParametersX_3.add(0);
     enrichmentParametersX_3.add(2);
@@ -2982,17 +3007,40 @@ public class LocalSetuperGfem extends LocalSetuper {
     enrichmentParametersZ_3.add(0);
     enrichmentParametersZ_3.add(0);
 
+    // P3 completo:
+
+    // enrichmentParametersX_3.add(1);
+    // enrichmentParametersX_3.add(0);
+    // enrichmentParametersX_3.add(1);
+    // enrichmentParametersX_3.add(2);
+    // enrichmentParametersX_3.add(1);
+    // enrichmentParametersX_3.add(3);
+    // enrichmentParametersX_3.add(0);
+    //
+    // enrichmentParametersY_3.add(0);
+    // enrichmentParametersY_3.add(1);
+    // enrichmentParametersY_3.add(1);
+    // enrichmentParametersY_3.add(1);
+    // enrichmentParametersY_3.add(2);
+    // enrichmentParametersY_3.add(0);
+    // enrichmentParametersY_3.add(3);
+    //
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+    // enrichmentParametersZ_3.add(0);
+
     poly1.setEnrichmentParameters(enrichmentParametersX_1, enrichmentParametersY_1, enrichmentParametersZ_1);
     poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
     poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
-    
-    
 
     this.simulationManager.setPoly1(poly1);
     this.simulationManager.setPoly2(poly2);
     this.simulationManager.setPoly3(poly3);
   }
-  
 
   // # END LOCAL SETUPER METHODS #
 

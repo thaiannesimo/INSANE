@@ -243,6 +243,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 protected double cyclesErrorTolerance;
 
 protected boolean stopCyclesCriterion = false;
+
+protected boolean oneLayerEnrichment = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1203,6 +1205,14 @@ protected boolean stopCyclesCriterion = false;
 
   public void setStopCyclesCriterion(boolean stopCyclesCriterion) {
     this.stopCyclesCriterion = stopCyclesCriterion;
+  }
+
+  public boolean isOneLayerEnrichment() {
+    return oneLayerEnrichment;
+  }
+
+  public void setOneLayerEnrichment(boolean oneLayerEnrichment) {
+    this.oneLayerEnrichment = oneLayerEnrichment;
   }
 
 } // end class

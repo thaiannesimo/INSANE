@@ -72,17 +72,21 @@ public class GfemPropagationPersistence {
     simulationManager.setLins2019(true);
     simulationManager.setImposeAsymptoticSolution(true);
     simulationManager.setMode(3);
-    if (simulationManager.isImposeAsymptoticSolution()) {
-      System.out.println("Asymptotic problem, Mode: " + simulationManager.getMode());
 
-      
-    }
-    
     simulationManager.setEnrichmentController(0.8);
-    simulationManager.setIterMax(10);
+    simulationManager.setIterMax(5);
     simulationManager.setGlobalErrorTolerance(0.005);
+    simulationManager.setOneLayerEnrichment(true);
 
-    simulationManager.setlPanel(false);
+//    simulationManager.setWriteOutputFile(true);
+
+    // Printing informations:
+    // if (simulationManager.isImposeAsymptoticSolution()) {
+    // System.out.println("Asymptotic problem, Mode: " +
+    // simulationManager.getMode());
+    //
+    //
+    // }
 
   }
 

@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
@@ -174,7 +175,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         this.solveGlobalProblem();
         if (this.isWriteOutputFile()) {
-          sendMessage();
+          // sendMessage();
         }
       }
 
@@ -208,7 +209,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
-//    this.addCrackEnrichments();
+    // this.addCrackEnrichments();
 
     // Creating the polynomial enrichments:
     ((LocalSetuperGfem) this.localSetuper).setPolynomialEnrichments();
@@ -231,6 +232,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         // Searching for nodes to be enriched, with the initial value of v:
         ArrayList<Node> nodesToBeEnriched = this.selectAdaptiveEnrichedNodes();
+
+        if (this.isOneLayerEnrichment()) {
+          nodesToBeEnriched = this.addAditionalLayer(nodesToBeEnriched);
+        }
 
         // Checking the polynomial order and removing the nodes with p =
         // p_max:
@@ -256,6 +261,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
             // Selecting new nodes:
             ArrayList<Node> nodesToBeEnriched2 = this.selectAdaptiveEnrichedNodes();
             System.out.println("Selecting new Nodes....");
+
+            if (this.isOneLayerEnrichment()) {
+              nodesToBeEnriched2 = this.addAditionalLayer(nodesToBeEnriched2);
+            }
 
             // Checking the polynomial order and removing the nodes with p =
             // p_max:
@@ -283,8 +292,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         ((LocalSetuperGfem) localSetuper).setUpLocalProblemAdaptivity();
 
         // Solving the local model:
-//        GFemModel localModel = (GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0);
-//        localModel.getDiscontinuitiesNewLefmCrack().get(0).setIntegralRadiusMultiplier(1.0);
+        // GFemModel localModel = (GFemModel)
+        // this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+        // localModel.getDiscontinuitiesNewLefmCrack().get(0).setIntegralRadiusMultiplier(1.0);
         this.solveLocalProblem();
 
         // Printing the SIFs:
@@ -362,16 +372,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public ArrayList<Node> selectAdaptiveEnrichedNodes() {
 
-
     // The maximum cloud error:
-    double maxElementError = this.zz_GlobalProblem.getMaxCloudEstError();
-    System.out.println("Max error = " + maxElementError);
+    double maxCloudError = this.zz_LocalProblem.getMaxCloudEstError();
+    System.out.println("Max error = " + maxCloudError);
 
     // The enrichment controller parameter:
     double v = this.getEnrichmentController();
 
     // The selection criterion:
-    double indicatorTol = v * maxElementError;
+    double indicatorTol = v * maxCloudError;
 
     // The list of nodes to be enriched:
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
@@ -380,7 +389,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n Selecting nodes: indicator tolerance = " + indicatorTol);
     for (Node node : localModel.getNodesList()) {
-//      The cloud error:
+      // The cloud error:
       double cloudError = node.getCloudError();
 
       // Checking the indicator tolerance:
@@ -391,6 +400,42 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
     }
     return nodesToBeEnriched;
+  }
+
+  /**
+   * This method adds one layer of nodes to the nodesList.
+   * 
+   * @param nodesList
+   * @return
+   */
+  public ArrayList<Node> addAditionalLayer(ArrayList<Node> nodesList) {
+    System.out.println("\nAdding one layer: L=1.....");
+
+    ArrayList<Node> newNodesList = new ArrayList<Node>();
+
+    // Adding the previous nodes:
+    newNodesList.addAll(nodesList);
+
+    for (Node node : nodesList) {
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getLocalNodeCloud(node);
+
+      for (Element e : cloud) {
+        for (ElementNode cloudElmNode : e.getIncidence()) {
+
+          Node cloudNode = cloudElmNode.getNode();
+
+          // Adding the cloud nodes:
+          if (!newNodesList.contains(cloudNode)) {
+            newNodesList.add(cloudNode);
+            // System.out.println(cloudNode.getLabel());
+          }
+        }
+      }
+    }
+
+    return newNodesList;
+
   }
 
   /**
@@ -581,7 +626,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     for (Node node : nodesList) {
 
       int order = node.getPolynomialOrder();
-      System.out.println("Node " + node.getLabel() + " : = " + order);
+      // System.out.println("Node " + node.getLabel() + " : = " + order);
       if (order < 3) {
         newNodesList.add(node);
       }
@@ -876,10 +921,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // *********************************** ENRICHED GLOBAL PROBLEM
     // ***********************************
 
-    this.solveEnrichedGlobalProblem();
-    this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
-    if (this.isWriteOutputFile()) {
-      sendMessage();
+    if (!this.isTransferExactStresses()) {
+      this.solveEnrichedGlobalProblem();
+      this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
+      if (this.isWriteOutputFile()) {
+        // sendMessage();
+      }
     }
 
     // Updates the cycle number:
@@ -948,21 +995,22 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveEnrichedGlobalProblem();
         this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
         if (this.isWriteOutputFile()) {
-          sendMessage();
+          // sendMessage();
         }
 
         // Updates the cycle number:
         this.cycleNumber = this.cycleNumber + 1;
 
-      } while (this.cycleNumber < 3);
+      } while (this.cycleNumber < 5);
     }
 
-    this.printCyclesResults();
+    if (!this.isTransferExactStresses()) {
+      this.printCyclesResults();
 
-    ((GlobalSetuperGfem) globalSetuper).setStep2();
-    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-    ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
+      ((GlobalSetuperGfem) globalSetuper).setStep2();
+      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+    }
   }
 
   public void printCyclesResults() {

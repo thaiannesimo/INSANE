@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -81,10 +82,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     ArrayList<Double> sifs = this.getStressIntensityFactors();
     System.out.println("KI= " + sifs.get(0));
     System.out.println("KII= " + sifs.get(1));
-
-    sendMessage();
-
-    this.globalProblemAdaptivity();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+//    this.globalProblemAdaptivity();
 
     long endTime = System.currentTimeMillis();
 
@@ -156,8 +157,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     } catch (Exception e) {
       e.printStackTrace();
     }
-
-    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    if (this.isWriteOutputFile()) {
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    }
   }
 
   @Override
@@ -245,6 +247,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // Searching for nodes to be enriched, with the initial value of v:
         ArrayList<Node> nodesToBeEnriched = this.selectAdaptiveEnrichedNodes();
 
+        if (this.isOneLayerEnrichment()) {
+          nodesToBeEnriched = this.addAditionalLayer(nodesToBeEnriched);
+        }
+
         // Checking the polynomial order and removing the nodes with p =
         // p_max:
         ArrayList<Node> nodesToBeEnrichedChecked = this.checkPolyOrder(nodesToBeEnriched);
@@ -269,6 +275,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             // Selecting new nodes:
             ArrayList<Node> nodesToBeEnriched2 = this.selectAdaptiveEnrichedNodes();
             System.out.println("Selecting new Nodes....");
+
+            if (this.isOneLayerEnrichment()) {
+              nodesToBeEnriched2 = this.addAditionalLayer(nodesToBeEnriched2);
+            }
 
             // Checking the polynomial order and removing the nodes with p =
             // p_max:
@@ -304,9 +314,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         kI_Adap.add(sifs.get(0));
         System.out.println("kII = " + sifs.get(1));
         kII_Adap.add(sifs.get(1));
-
-        sendMessage();
-
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
         // Storing the results of the current iteration:
         this.settingIterationResults();
 
@@ -397,14 +407,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   public ArrayList<Node> selectAdaptiveEnrichedNodes() {
 
     // The maximum cloud error:
-    double maxElementError = this.zz_GlobalProblem.getMaxCloudEstError();
-    System.out.println("Max error = " + maxElementError);
+    double maxCloudError = this.zz_GlobalProblem.getMaxCloudEstError();
+    System.out.println("Max error = " + maxCloudError);
 
     // The enrichment controller parameter:
     double v = this.getEnrichmentController();
 
     // The selection criterion:
-    double indicatorTol = v * maxElementError;
+    double indicatorTol = v * maxCloudError;
 
     // The list of nodes to be enriched:
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
@@ -413,7 +423,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     System.out.println("\n Selecting nodes: indicator tolerance = " + indicatorTol);
     for (Node node : globalModel.getNodesList()) {
-//      The cloud error:
+      // The cloud error:
       double cloudError = node.getCloudError();
 
       // Checking the indicator tolerance:
@@ -424,6 +434,42 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
     }
     return nodesToBeEnriched;
+  }
+
+  /**
+   * This method adds one layer of nodes to the nodesList.
+   * 
+   * @param nodesList
+   * @return
+   */
+  public ArrayList<Node> addAditionalLayer(ArrayList<Node> nodesList) {
+    System.out.println("\nAdding one layer: L=1.....");
+
+    ArrayList<Node> newNodesList = new ArrayList<Node>();
+
+    // Adding the previous nodes:
+    newNodesList.addAll(nodesList);
+
+    for (Node node : nodesList) {
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(node);
+
+      for (Element e : cloud) {
+        for (ElementNode cloudElmNode : e.getIncidence()) {
+
+          Node cloudNode = cloudElmNode.getNode();
+
+          // Adding the cloud nodes:
+          if (!newNodesList.contains(cloudNode)) {
+            newNodesList.add(cloudNode);
+//            System.out.println(cloudNode.getLabel());
+          }
+        }
+      }
+    }
+
+    return newNodesList;
+
   }
 
   /**
@@ -480,17 +526,20 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
         ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
 
-        for (EnrichmentType previousEnrichment : previousEnrichmentType) {
+        if (previousEnrichmentType != null) {
+          for (EnrichmentType previousEnrichment : previousEnrichmentType) {
 
-          if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
-            erasePreviousPoly = true;
-            previousPoly = (PolynomialEnrichment) previousEnrichment;
-          } else {
-            correctedPreviousEnrichmentType.add(previousEnrichment);
+            if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
+              erasePreviousPoly = true;
+              previousPoly = (PolynomialEnrichment) previousEnrichment;
+
+            } else {
+              correctedPreviousEnrichmentType.add(previousEnrichment);
+            }
+
           }
-
+          newEnrichmentList = correctedPreviousEnrichmentType;
         }
-        newEnrichmentList = correctedPreviousEnrichmentType;
       }
 
       // Adding the polynomial enrichment Poly1:
@@ -599,6 +648,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
 
     }
+
   }
 
   /**
