@@ -30,7 +30,9 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedLemaitreChabocheDbEqvStrain;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -66,11 +68,13 @@ public class SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain extends SlfiCmMod
     double fInvariant = this.getFirstInvariant(strainTensor);
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.F_INVARIANT, fInvariant);
     
+    Tensor strainEigenvalues = ((Tensor) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES));
+    
     double eqvs = 0.0;
     if(fInvariant >= 0) {
-    	eqvs = this.getPositiveEquivalentStrain(strainTensor, am, mat);
+    	eqvs = this.getPositiveEquivalentStrain(strainEigenvalues, am, mat);
     }else {
-    	eqvs = this.getNegativeEquivalentStrain(strainTensor, am, mat);
+    	eqvs = this.getNegativeEquivalentStrain(strainEigenvalues, am, mat);
     }
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN, eqvs);
   }
@@ -84,6 +88,18 @@ public class SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain extends SlfiCmMod
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     double eqvs = (Double) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN);
     double fInvariant = this.getFirstInvariant(strainTensor);
+    
+    Tensor strainEigenvalues = new Tensor(2);
+    IMatrix acv = am.getActiveInternalVariablesTensor(e);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES, strainEigenvalues);
+    
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVECTORS, eigenvectors);
     
     // Computing the historical variable.
        if(fInvariant >= 0) {

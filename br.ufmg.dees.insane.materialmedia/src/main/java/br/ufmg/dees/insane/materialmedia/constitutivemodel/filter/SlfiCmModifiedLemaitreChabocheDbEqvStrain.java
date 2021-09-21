@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterialBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -61,7 +63,11 @@ public class SlfiCmModifiedLemaitreChabocheDbEqvStrain extends IsotropicConstitu
   public static final String KAPPA_T = "KAPPA_T";
   
   public static final String F_INVARIANT = "F_INVARIANT";
-
+  
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+  
+  public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
+  
   private double tol = 0.000000001;
   
   /** Constructs this Constitutive Model. */
@@ -82,12 +88,25 @@ public class SlfiCmModifiedLemaitreChabocheDbEqvStrain extends IsotropicConstitu
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = am.getDualInternalVariablesOperatorTensor(mat.getPs());
     double fInvariant = (Double) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.F_INVARIANT);
-    Tensor strainTensor = ((Tensor) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_TENSOR));
+    Tensor strainEigenvalues = ((Tensor) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES));
+    IMatrix eigenVectors = (IMatrix) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVECTORS);
     Tensor stressTensor = null;
     if(fInvariant >= 0) {
-    	stressTensor = elasticTensor.ijkldotkl(this.getPositiveTensor(strainTensor));
+    	Tensor pEv = this.getPositiveTensor(strainEigenvalues);
+    	Tensor rot = new Tensor(2);
+        IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
+        l.transpose();
+        IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
+        rot.setTensor(am.getActiveInternalVariablesTensor(eg));
+    	stressTensor = elasticTensor.ijkldotkl(rot);
     }else {
-    	stressTensor = elasticTensor.ijkldotkl(this.getNegativeTensor(strainTensor));
+    	Tensor nEv = this.getNegativeTensor(strainEigenvalues);
+    	Tensor rot = new Tensor(2);
+        IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
+        l.transpose();
+        IVector eg = l.mul(am.getActiveInternalVariablesVector(nEv.getTensor()));
+        rot.setTensor(am.getActiveInternalVariablesTensor(eg));
+    	stressTensor = elasticTensor.ijkldotkl(rot);
     }
     double eqvs = (Double) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN);
     double e0 = ((DamageableMaterialBimodularBehavior) mat).getMaterialValues(Material.E0).doubleValue();
@@ -200,14 +219,26 @@ public class SlfiCmModifiedLemaitreChabocheDbEqvStrain extends IsotropicConstitu
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_TENSOR, strainTensor);
     
+    Tensor strainEigenvalues = new Tensor(2);
+    IMatrix acv = am.getActiveInternalVariablesTensor(e);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES, strainEigenvalues);
+    
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVECTORS, eigenvectors);
+    
     double fInvariant = this.getFirstInvariant(strainTensor);
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.F_INVARIANT, fInvariant);
     
     double eqvs = 0.0;
     if(fInvariant >= 0) {
-    	eqvs = this.getPositiveEquivalentStrain(strainTensor, am, mat);
+    	eqvs = this.getPositiveEquivalentStrain(strainEigenvalues, am, mat);
     }else {
-    	eqvs = this.getNegativeEquivalentStrain(strainTensor, am, mat);
+    	eqvs = this.getNegativeEquivalentStrain(strainEigenvalues, am, mat);
     }
     
 	cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN, eqvs);
