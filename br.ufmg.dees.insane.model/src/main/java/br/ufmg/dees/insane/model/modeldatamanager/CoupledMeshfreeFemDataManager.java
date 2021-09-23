@@ -33,7 +33,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   protected IHashMap<Integer, ArrayList<Face>> regions;
   protected IHashMap<String, Node> newNodesList;
   protected HashSet<Element> complementaryList = new HashSet<Element>();
-  protected double angle = 120.0;
+  //protected double angle = 120.0;
   protected static IHashMap<String, LinkedList<Edge>> edgeBoundary = new IHashMap<>();
   // attributes for CoupledMeshfreeFemRefinement  
 //  protected List<Node> newNodesList;

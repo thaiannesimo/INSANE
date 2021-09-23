@@ -66,6 +66,7 @@ import java.util.Set;
 public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManager {
   
   private boolean isFirst = true;
+  private double angle = 120.0;
   
 //  private HalfEdgeDataStructure boundaryHE;
 //  private IHashMap<Integer, ArrayList<Face>> regions;
@@ -103,6 +104,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
    * @param elem HashSet of elements
    */
   public void modifyCoupledMeshfreeFemModel(HashSet<Element> elem) {
+    
+    this.angle = 120.0;
     
     if (((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().size() != 0 ) {
       this.regions.clear();
@@ -232,8 +235,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     }
     
     if (currentComplementaryList.size() > 0 && this.isFirst) {
+      this.angle = 90.0;
       this.determineRegions(currentComplementaryList);
-      this.isFirst = false;
     }
     
     if (this.complementaryList.size() > 0) {

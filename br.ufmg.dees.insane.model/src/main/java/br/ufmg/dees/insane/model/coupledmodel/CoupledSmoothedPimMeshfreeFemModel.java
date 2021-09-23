@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemModification;
 import br.ufmg.dees.insane.model.modeldatamanager.CoupledMeshfreeFemRefinement;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -837,7 +838,6 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 //**        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else {
-        System.out.println("Node" + node.getLabel());
 //**        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
@@ -1699,16 +1699,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           // internal variable
           if (isMid) {
             if (((List<Vertex>) face.getIValue("VERTEX_END_POINTS")).contains(v)) {
-              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//***              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
               HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-              this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+//***              this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
               this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
               isFirst = false;
             }
           } else {
-            HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//***            HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
             HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-            this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+//***            this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
             this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
             isFirst = false;
           }
@@ -1718,7 +1718,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
         
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
+//***        node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, setConstitutiveVariables);
         newNodesList.add(node);
       }
@@ -1819,7 +1819,17 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
     if (this.getType().equals("Mazars")) {
       SlfiCmSiDamageMazars mazars = new SlfiCmSiDamageMazars();
-      equivalentStrain = mazars.getEquivalentStrain((Tensor) cv.get(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES));
+      
+
+      if ((Tensor) cv.get(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES) == null) {
+        Tensor strainEigenvalues = new Tensor(2);
+        IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(this.getGlobalAnalysisModel().getActiveInternalVariablesTensor((IVector) cv.get("IVAR")));
+        IMatrix values = r3.getD();
+        strainEigenvalues.setTensor(values);
+        equivalentStrain = mazars.getEquivalentStrain(strainEigenvalues);
+      } else {
+        equivalentStrain = mazars.getEquivalentStrain((Tensor) cv.get(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES));
+      }
     }
     
     return equivalentStrain;
