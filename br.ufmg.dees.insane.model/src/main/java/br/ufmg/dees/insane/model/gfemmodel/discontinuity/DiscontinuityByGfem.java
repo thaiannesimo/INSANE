@@ -1755,7 +1755,7 @@ public class DiscontinuityByGfem {
 
 		// Finalize the build of this discontinuity through the propagation
 		// evaluated by the update method.
-		this.update();
+//		this.update();
 	}
 
 	/**
@@ -2841,7 +2841,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 1.0;
+		dinit = 0.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2914,6 +2914,9 @@ public class DiscontinuityByGfem {
 		}
 
 		for (int i = 0; i < nodesToBeEnriched.size(); i++) {
+			
+			Node currentNode = nodesToBeEnriched.get(i);
+			
 			// Assigns enrichment.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
@@ -2925,9 +2928,9 @@ public class DiscontinuityByGfem {
 			}
 
 			// Includes DOFLabels relating to enrichment.
-			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+			if (currentNode.nodeValuesContainsKey(Node.DOF_LABELS)) {
 				for (int j = 0; j < dOFLabels; j++) {
-					((StringPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DOF_LABELS))
+					((StringPointValues) currentNode.getNodeValues().get(Node.DOF_LABELS))
 							.addPointValue(enrichmentDofLabels + "-" + label + "-" + (j + 1));
 				}
 			} else {
