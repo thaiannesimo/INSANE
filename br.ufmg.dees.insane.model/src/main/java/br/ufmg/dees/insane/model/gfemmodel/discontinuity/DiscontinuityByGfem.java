@@ -90,7 +90,7 @@ public class DiscontinuityByGfem {
 
 	/** The element that contains the last point of this discontinuity. */
 	private Element lastElement;
-	
+
 	private double theta0 = 0.0;
 
 	/**
@@ -137,7 +137,7 @@ public class DiscontinuityByGfem {
 	 */
 
 	private double increment = 0.0;
-	
+
 	private double integRadius = 30;
 
 	/**
@@ -253,7 +253,7 @@ public class DiscontinuityByGfem {
 		IPoint3d pFin;
 		boolean isCrackOnEdgeOfFirstElement = false;
 		boolean isCrackOnEdgeOfLastElement = false;
-		
+
 		// Setting theta0
 		IPoint3d directionVector = new IPoint3d(this.lastPoint.getX() - this.firstPoint.getX(),
 				this.lastPoint.getY() - this.firstPoint.getY(), this.lastPoint.getZ() - this.firstPoint.getZ());
@@ -1660,7 +1660,7 @@ public class DiscontinuityByGfem {
 				+ directionPoint.getY() * directionPoint.getY() + directionPoint.getZ() * directionPoint.getZ());
 		IPoint3d directionAux = (IPoint3d) directionPoint.clone();
 		directionAux.scale(norm);
-		this.theta0 = this.getThetaOnPropagation(directionAux);		
+		this.theta0 = this.getThetaOnPropagation(directionAux);
 		for (int i = 0; i < currentElementEdges.size(); i++) {
 			pIni = currentElementEdges.get(i).getNodes().get(0);
 			pFin = currentElementEdges.get(i).getNodes().get(currentElementEdges.get(i).getNodes().size() - 1);
@@ -1934,8 +1934,8 @@ public class DiscontinuityByGfem {
 		IPoint3d firstElementPoint;
 		IPoint3d secondElementPoint;
 		IPoint3d directionVector;
-		
-		//Initializing crack increment for notches
+
+		// Initializing crack increment for notches
 		if (this.increment == 0.0) {
 			this.increment = ((GFemModelDiscreteCrack) model).getCrackIncrement();
 		}
@@ -1970,7 +1970,7 @@ public class DiscontinuityByGfem {
 						}
 					}
 				}
-				
+
 //				if (!(currentElement == null)) {
 //					if (((GFemElementDiscreteCrack) currentElement).getCrackTipIntegPoints().isEmpty()) {
 //						((GFemElementDiscreteCrack) currentElement).initCrackTipDegenerationForUpdate(this.firstPoint, this.label);
@@ -2000,7 +2000,7 @@ public class DiscontinuityByGfem {
 
 						IPoint3d intersection;
 
-						if (!this.isThisPointInOrOnDomain(this.nextFirstPoint, this.model)) { 
+						if (!this.isThisPointInOrOnDomain(this.nextFirstPoint, this.model)) {
 							firstElementPoint = this.firstPoint;
 							secondElementPoint = this.nextFirstPoint;
 							edgeDiscontinuityTip = null;
@@ -2008,7 +2008,7 @@ public class DiscontinuityByGfem {
 								pIni = currentElementEdges.get(i).getNodes().get(0);
 								pFin = currentElementEdges.get(i).getNodes()
 										.get(currentElementEdges.get(i).getNodes().size() - 1);
-																					
+
 								intersection = ComputationalGeometry.intersection(firstElementPoint, secondElementPoint,
 										pIni, pFin);
 								if (intersection != null) {
@@ -2109,13 +2109,12 @@ public class DiscontinuityByGfem {
 								pIni = currentElementEdges.get(i).getNodes().get(0);
 								pFin = currentElementEdges.get(i).getNodes()
 										.get(currentElementEdges.get(i).getNodes().size() - 1);
-																					
+
 								intersection = ComputationalGeometry.intersection(firstElementPoint, secondElementPoint,
 										pIni, pFin);
 								if (intersection != null) {
 									if (ComputationalGeometry.isPointOnStraightLine(intersection, pIni, pFin)) {
-																					  
-										   
+
 										this.nextLastPoint = intersection;
 										break;
 									}
@@ -2145,9 +2144,9 @@ public class DiscontinuityByGfem {
 	}
 
 	public DiscontinuityByGfem(String referenceCrackLabel, String label, IPoint3d firstPoint, IPoint3d lastPoint,
-			GFemModelDiscreteCrack model, String methodApproach, String heavisideApproach, ArrayList<Node> allNodesEnrichedWithHeaviside,
-			boolean isFirstCrack, boolean isLastCrack, double firstTheta0, double lastTheta0,
-			Element referenceElement) {
+			GFemModelDiscreteCrack model, String methodApproach, String heavisideApproach,
+			ArrayList<Node> allNodesEnrichedWithHeaviside, boolean isFirstCrack, boolean isLastCrack,
+			double firstTheta0, double lastTheta0, Element referenceElement) {
 
 		this.firstPoint = firstPoint;
 		this.lastPoint = lastPoint;
@@ -2246,14 +2245,14 @@ public class DiscontinuityByGfem {
 		IPoint3d pFin;
 		boolean isFirstPointInsideElem = false;
 		boolean isLastPointInsideElem = false;
-		
+
 		// Setting theta0
-				IPoint3d directionVector = new IPoint3d(this.lastPoint.getX() - this.firstPoint.getX(),
-						this.lastPoint.getY() - this.firstPoint.getY(), this.lastPoint.getZ() - this.firstPoint.getZ());
-				double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX()
-						+ directionVector.getY() * directionVector.getY() + directionVector.getZ() * directionVector.getZ());
-				directionVector.scale(norm);
-				this.theta0 = this.getThetaOnPropagation(directionVector);
+		IPoint3d directionVector = new IPoint3d(this.lastPoint.getX() - this.firstPoint.getX(),
+				this.lastPoint.getY() - this.firstPoint.getY(), this.lastPoint.getZ() - this.firstPoint.getZ());
+		double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX()
+				+ directionVector.getY() * directionVector.getY() + directionVector.getZ() * directionVector.getZ());
+		directionVector.scale(norm);
+		this.theta0 = this.getThetaOnPropagation(directionVector);
 
 		// Sets the element that contains the first point of this discontinuity.
 		for (int i = 0; i < elements.size(); i++) {
@@ -2900,7 +2899,7 @@ public class DiscontinuityByGfem {
 	 */
 	@SuppressWarnings("unchecked")
 	public void enrichingNodes(ArrayList<Node> nodesToBeEnriched, EnrichmentType enrichment) {
-		//2D
+		// 2D
 		int dOFLabels = enrichment.getAddedDofs() * 2;
 		String enrichmentDofLabels = "";
 
@@ -2914,13 +2913,13 @@ public class DiscontinuityByGfem {
 		}
 
 		for (int i = 0; i < nodesToBeEnriched.size(); i++) {
-			
-			Node currentNode = nodesToBeEnriched.get(i);
-			
+
+			Node currentNode = new Node();
+			currentNode = nodesToBeEnriched.get(i);
+
 			// Assigns enrichment.
-			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
-						.add(enrichment);
+			if (currentNode.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichment);
 			} else {
 				ArrayList<EnrichmentType> enrichAux = new ArrayList<EnrichmentType>();
 				enrichAux.add(enrichment);
@@ -2928,9 +2927,9 @@ public class DiscontinuityByGfem {
 			}
 
 			// Includes DOFLabels relating to enrichment.
-			if (currentNode.nodeValuesContainsKey(Node.DOF_LABELS)) {
+			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
 				for (int j = 0; j < dOFLabels; j++) {
-					((StringPointValues) currentNode.getNodeValues().get(Node.DOF_LABELS))
+					((StringPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.DOF_LABELS))
 							.addPointValue(enrichmentDofLabels + "-" + label + "-" + (j + 1));
 				}
 			} else {
@@ -3076,9 +3075,9 @@ public class DiscontinuityByGfem {
 		if (!enrichmentArray.isEmpty()) {
 
 			EnrichmentType enrich = enrichmentArray.get(enrichmentArray.size() - 1);
-			
-			//2D
-			
+
+			// 2D
+
 			int enrichDofs = enrich.getAddedDofs() * 2;
 
 			ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
@@ -3171,7 +3170,7 @@ public class DiscontinuityByGfem {
 		} else {
 			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
 		}
-		
+
 		discontinuityDirection.scale(-1);
 
 		return discontinuityDirection;
@@ -3330,7 +3329,7 @@ public class DiscontinuityByGfem {
 	public IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStress(Element elm, IPoint3d tip) {
 
 		ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackDirectionCriteria(elm, tip);
-						
+
 		ArrayList<Double> weights = new ArrayList<Double>();
 		double l = this.integRadius;
 		ListIterator<Degeneration> mps;
@@ -3347,7 +3346,7 @@ public class DiscontinuityByGfem {
 
 		double sumW = 0.0;
 		for (int i = 0; i < weights.size(); i++) {
-			sumW += weights.get(i);							  
+			sumW += weights.get(i);
 		}
 
 		mps = degenerations.listIterator();
@@ -3371,7 +3370,7 @@ public class DiscontinuityByGfem {
 
 		if (!((angle > this.theta0 - Math.PI / 2) && (angle < this.theta0 + Math.PI / 2))) {
 			angle += Math.PI;
-													   
+
 		}
 
 		IPoint3d discontinuityDirection = new IPoint3d();
@@ -3380,10 +3379,10 @@ public class DiscontinuityByGfem {
 
 		return discontinuityDirection;
 	}
-	
-	public ArrayList<Degeneration> getListOfDegenerationsForCrackDirectionCriteria (Element currentElement,
-			IPoint3d tip){
-		
+
+	public ArrayList<Degeneration> getListOfDegenerationsForCrackDirectionCriteria(Element currentElement,
+			IPoint3d tip) {
+
 		ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 
 		IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
@@ -3404,39 +3403,39 @@ public class DiscontinuityByGfem {
 		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
 
 		double lc = Math.sqrt(area);
-		
+
 		this.integRadius = 1.5 * lc;
-		
+
 		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-		
-			ListIterator<Element> elms = this.elements.listIterator();
-			Element element;
-			ListIterator<Degeneration> mps;
-			IPoint3d p;
-			double r;
-			while (elms.hasNext()) {
-				element = elms.next();
-				mps = element.getDegenerations().listIterator();
-				while (mps.hasNext()) {
-					Degeneration degeneration = mps.next();
-					p = new IPoint3d(element
-							.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
-							.toDoubleArray());
-					degeneration.getRepresentation().setCartesianCoords(p);
-					r = tip.distance(p);
-					if (r <= this.integRadius) {
-						degenerations.add(degeneration);
-					}
+
+		ListIterator<Element> elms = this.elements.listIterator();
+		Element element;
+		ListIterator<Degeneration> mps;
+		IPoint3d p;
+		double r;
+		while (elms.hasNext()) {
+			element = elms.next();
+			mps = element.getDegenerations().listIterator();
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				p = new IPoint3d(
+						element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble())
+								.toDoubleArray());
+				degeneration.getRepresentation().setCartesianCoords(p);
+				r = tip.distance(p);
+				if (r <= this.integRadius) {
+					degenerations.add(degeneration);
 				}
 			}
+		}
 
 		return degenerations;
-		
+
 	}
-	
+
 	public ArrayList<Degeneration> getListOfDegenerationsForCrackPropagationCriteria(Element currentElement,
 			IPoint3d tip, IPoint3d previousPoint) {
-		
+
 		ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 
 		IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
@@ -3457,7 +3456,7 @@ public class DiscontinuityByGfem {
 		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
 
 		double lc = Math.sqrt(area);
-		
+
 		double radius = 1.5 * lc;
 
 		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
@@ -3468,8 +3467,7 @@ public class DiscontinuityByGfem {
 		previousDirection.scale(scale);
 
 		IPoint3d referencePoint = new IPoint3d(tip.getX() + radius * previousDirection.getX(),
-				tip.getY() + radius * previousDirection.getY(),
-				tip.getZ() + radius * previousDirection.getZ());
+				tip.getY() + radius * previousDirection.getY(), tip.getZ() + radius * previousDirection.getZ());
 
 		if (!this.isThisPointInOrOnDomain(referencePoint, this.model)) {
 			degenerations = currentElement.getDegenerations();
@@ -4061,6 +4059,5 @@ public class DiscontinuityByGfem {
 	public void setNextLastReferenceElement(Element nextLastReferenceElement) {
 		this.nextLastReferenceElement = nextLastReferenceElement;
 	}
-	
 
 }
