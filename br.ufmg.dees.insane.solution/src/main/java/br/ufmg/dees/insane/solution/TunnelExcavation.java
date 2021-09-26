@@ -230,9 +230,15 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 		//Initialisation of the load factors
 		this.lambdas = new ArrayList<Double>();
 		lambdas.add(0.0);
-		lambdas.add(0.25);
+		lambdas.add(0.1);
+		lambdas.add(0.2);
+		lambdas.add(0.3);
+		lambdas.add(0.4);
 		lambdas.add(0.5);
-		lambdas.add(0.75);
+		lambdas.add(0.6);
+    lambdas.add(0.7);
+    lambdas.add(0.8);
+    lambdas.add(0.9);
 		lambdas.add(1.0);
 
 		/**
@@ -313,6 +319,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 		}
 		// identify outer vertices and outer faces at each one of HEDS
 		for (String dl : degenerationLabels) {
+		  LinkedList<Vertex> mapOuterVertices = new LinkedList<>();
 			for (Face face : mapHEDS.get(dl).getFacesList()) {
 				boolean isOuterFace = false;
 				LinkedList<Vertex> outerVertices = new LinkedList<>();
@@ -320,6 +327,12 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 					for (HalfEdge halfEdge : loop.getHalfEdgeList()) {
 						if (halfEdge.isOuter()) {
 							isOuterFace = true;
+		           if (!mapOuterVertices.contains(halfEdge.getEdge().getVStart())) {
+	                mapOuterVertices.add(halfEdge.getEdge().getVStart());
+		           }
+		           if (!mapOuterVertices.contains(halfEdge.getEdge().getVEnd())) {
+	                mapOuterVertices.add(halfEdge.getEdge().getVEnd());
+	              }
 							if (!outerVertices.contains(halfEdge.getEdge().getVStart())) {
 								outerVertices.add(halfEdge.getEdge().getVStart());
 							}
@@ -332,6 +345,7 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 				face.setValue("isOuterFace", isOuterFace);
 				face.setValue("outerVertices", outerVertices);
 			}
+			mapHEDS.get(dl).setValue("outerVertices", mapOuterVertices);
 		}
 		return mapHEDS;
 	}
@@ -376,15 +390,17 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 	private static HashMap<String, IVector> nodalBoundaryForces(HalfEdgeDataStructure regionHEDS, Assembler assembler) throws Exception {
 		HashMap<String, IVector> nodalForcesSomatory = new HashMap<>();
 		for (Face face : regionHEDS.getFacesList()) {
-			if ((boolean) face.getValue("isOuterFace") == true) {
+			if ((boolean) face.getValue("isOuterFace") == true || (boolean) face.getValue("isOuterFace") == false) {
 				Element element = assembler.getModel().getElement(face.getId());
 				HashMap<String, IVector> nodalForces = mapCreatorNodalElementForces(element);
-				for (Vertex vertex : extractedOuterVertices(face)) {
-					if (nodalForcesSomatory.containsKey(vertex.getId())) {
-						nodalForcesSomatory.get(vertex.getId()).add(nodalForces.get(vertex.getId()));
-					} else {
-						nodalForcesSomatory.put(vertex.getId(), nodalForces.get(vertex.getId()));
-					}
+				for (Vertex vertex : extractedOuterVertices(regionHEDS)) {
+				  if (face.getVertices().contains(vertex)) {
+	          if (nodalForcesSomatory.containsKey(vertex.getId())) {
+	            nodalForcesSomatory.get(vertex.getId()).add(nodalForces.get(vertex.getId()));
+	          } else {
+	            nodalForcesSomatory.put(vertex.getId(), nodalForces.get(vertex.getId()));
+	          }
+				  }
 				}
 			}
 		}
@@ -393,8 +409,8 @@ public class TunnelExcavation extends Solution implements Observer, Serializable
 	}
 
 	@SuppressWarnings("unchecked")
-	private static LinkedList<Vertex> extractedOuterVertices(Face face) {
-		LinkedList<Vertex> value = (LinkedList<Vertex>) face.getValue("outerVertices");
+	private static LinkedList<Vertex> extractedOuterVertices(HalfEdgeDataStructure hed) {
+		LinkedList<Vertex> value = (LinkedList<Vertex>) hed.getValue("outerVertices");
 		return value;
 	}
 
