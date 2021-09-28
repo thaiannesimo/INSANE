@@ -16,7 +16,7 @@ public class GfemPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloMultidimensionalQ4GFEMConv";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4GFEMGL";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------

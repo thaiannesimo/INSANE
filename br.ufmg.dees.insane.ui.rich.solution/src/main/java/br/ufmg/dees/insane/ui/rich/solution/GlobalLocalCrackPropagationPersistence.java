@@ -27,7 +27,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloMultidimensionalQ4GFEMGL";
+  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4GFEMGL";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -83,9 +83,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setGlobalSolverType(201);
     simulationManager.setKappaParameter(0);
-    simulationManager.setPenaltyParameter(1E10);
+    simulationManager.setPenaltyParameter(1E15);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
 
@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setAdaptiveLocalModel(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
+    simulationManager.setStableGlobalLocalEnrichment(true);
 
     // CONVERGÃŠNCIA DE KII: true apenas para modo misto
     simulationManager.setConvergencekII(false);
@@ -151,6 +151,10 @@ public class GlobalLocalCrackPropagationPersistence {
     // enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
+    
+    // Número de ciclos:
+
+    //simulationManager.setGlobalLocalCycles(1);
 
     // Crack Propagation
 
@@ -197,15 +201,15 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
     // Geometrical Enrichment
-    boolean geometricalEnrichment = false;
+    boolean geometricalEnrichment = true;
     this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
 
     // Enrichment radius
-    double enrichmentRadius = 0.0;
+    double enrichmentRadius = 10.0;
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
     // Only OD enrichments
-    boolean onlyOD = false;
+    boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
 
   } // end setUp
