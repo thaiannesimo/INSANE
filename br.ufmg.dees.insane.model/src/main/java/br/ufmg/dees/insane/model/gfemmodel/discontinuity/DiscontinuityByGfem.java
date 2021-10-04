@@ -2840,7 +2840,6 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 0.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
