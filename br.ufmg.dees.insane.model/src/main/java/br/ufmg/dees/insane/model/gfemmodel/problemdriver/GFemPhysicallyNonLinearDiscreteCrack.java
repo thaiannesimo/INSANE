@@ -332,30 +332,6 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 			}
 		}
 
-		// Updating crack tip degeneration
-
-		if (!(((GFemElementDiscreteCrack) e).getCrackTipIntegPoints().isEmpty())) {
-			ListIterator<Degeneration> gnsCrack = ((GFemElementDiscreteCrack) e).getCrackTipIntegPoints().listIterator();
-			while (gnsCrack.hasNext()) {
-				Degeneration pdg = gnsCrack.next();
-				double[] naturalCoordsAux = pdg.getRepresentation().getNaturalcoords().toDouble();
-
-				IMatrix shapeFunctionAux = ((EnrichedShape) shape).getShapeFunction(naturalCoordsAux, e);
-				IMatrix originalDerivedShapeFunctionAux = ((EnrichedShape) shape).getOriginalShape()
-						.getDerivedShapeFunction(naturalCoordsAux, cartesianNodalCoordsMatrix);
-
-				IMatrix derivedShapeFunctionAux = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoordsAux, e);
-				IMatrix secondDerivedShapeFunctionAux = shape.getSecondDerivedShapeFunction(naturalCoordsAux,
-						cartesianNodalCoordsMatrix);
-				IVector fAux = new IVector(numberOfDegreesOfFreedom);
-				IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunctionAux,
-						secondDerivedShapeFunctionAux, shapeFunctionAux, cartesianNodalCoordsMatrix);
-				matrixB = pdg.internalVariableOperatorModifier(matrixB);
-				matrixB.transpose();
-				fAux.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(pdg));
-			}
-		}
-
 		return internalForce;
   }
 
