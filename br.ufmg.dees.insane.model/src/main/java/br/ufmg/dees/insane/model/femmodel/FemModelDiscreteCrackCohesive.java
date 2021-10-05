@@ -212,7 +212,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
       this.getNodesList().add(newNodelsList.get(i));
     }
 
-//    updateCohesiveForces();
+    // updateCohesiveForces();
 
   }
 
@@ -419,19 +419,14 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
     cohesiveElm.setConstitutiveModel(constmodel);
 
-  
-    
-    CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
-    cohesiveLaw.setFt(3.5);
-    cohesiveLaw.setGf(0.07);
-    cohesiveLaw.setWe(0.0);
-    cohesiveLaw.setWc(0.1);
-    CohesiveMaterial material = new CohesiveMaterial();
-    material.setCohesiveLawI(cohesiveLaw);
-    
-    
-   // CohesiveMaterial material = this.getCohesiveMaterial();
-   
+    // CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
+    // cohesiveLaw.setFt(3.5);
+    // cohesiveLaw.setGf(0.07);
+    // cohesiveLaw.setWe(0.0);
+    // cohesiveLaw.setWc(0.1);
+    // CohesiveMaterial material = new CohesiveMaterial();
+    /// material.setCohesiveLawI(cohesiveLaw);
+    CohesiveMaterial material = (CohesiveMaterial) this.getCohesiveMaterial();
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
@@ -453,58 +448,59 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     elementList.add(cohesiveElm);
 
-//    IVector f = cohesiveElm.getF();
-//    f.scale(-1.0);
-//
-//    // adicionando a força coesiva do nó já existente ao modelo
-//    FemLoading load_1 = new FemLoading();
-//    load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
-//
-//    DoublePointValues dpv1 = new DoublePointValues();
-//    dpv1.addPointValue(f.getElement(0));
-//    dpv1.addPointValue(f.getElement(1));
-//    load_1.setNodalValues(elmNode.getNode(), dpv1);
-//    this.add(load_1);
-//
-//    LoadCase loadCase_1 = new LoadCase();
-//    loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
-//    loadCase_1.setIsIncremental(false);
-//
-//    // adicionando a força coesiva do novo nó ao modelo
-//    FemLoading load_2 = new FemLoading();
-//    load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-//
-//    DoublePointValues dpv2 = new DoublePointValues();
-//    dpv2.addPointValue(f.getElement(2));
-//    dpv2.addPointValue(f.getElement(3));
-//    load_2.setNodalValues(newElmNode.getNode(), dpv2);
-//    this.add(load_2);
-//
-//    LoadCase loadCase_2 = new LoadCase();
-//    loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-//    loadCase_2.setIsIncremental(false);
-//
-//    ScalarFunction aux = this.getScalarFunctionsList().get(0);
-//    loadCase_1.setScalarFunction(aux);
-//    loadCase_2.setScalarFunction(aux);
-//
-//    this.getLoadCombinationsList().get(0).add(loadCase_1);
-//    this.getLoadCombinationsList().get(0).add(loadCase_2);
-//
-//    FemLoading[] cohesiveForce = new FemLoading[2];
-//    cohesiveForce[0] = load_1;
-//    cohesiveForce[1] = load_2;
-//    cohesiveElm.setCohesiveForce(cohesiveForce);
+    // IVector f = cohesiveElm.getF();
+    // f.scale(-1.0);
+    //
+    // // adicionando a força coesiva do nó já existente ao modelo
+    // FemLoading load_1 = new FemLoading();
+    // load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
+    //
+    // DoublePointValues dpv1 = new DoublePointValues();
+    // dpv1.addPointValue(f.getElement(0));
+    // dpv1.addPointValue(f.getElement(1));
+    // load_1.setNodalValues(elmNode.getNode(), dpv1);
+    // this.add(load_1);
+    //
+    // LoadCase loadCase_1 = new LoadCase();
+    // loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
+    // loadCase_1.setIsIncremental(false);
+    //
+    // // adicionando a força coesiva do novo nó ao modelo
+    // FemLoading load_2 = new FemLoading();
+    // load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+    //
+    // DoublePointValues dpv2 = new DoublePointValues();
+    // dpv2.addPointValue(f.getElement(2));
+    // dpv2.addPointValue(f.getElement(3));
+    // load_2.setNodalValues(newElmNode.getNode(), dpv2);
+    // this.add(load_2);
+    //
+    // LoadCase loadCase_2 = new LoadCase();
+    // loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+    // loadCase_2.setIsIncremental(false);
+    //
+    // ScalarFunction aux = this.getScalarFunctionsList().get(0);
+    // loadCase_1.setScalarFunction(aux);
+    // loadCase_2.setScalarFunction(aux);
+    //
+    // this.getLoadCombinationsList().get(0).add(loadCase_1);
+    // this.getLoadCombinationsList().get(0).add(loadCase_2);
+    //
+    // FemLoading[] cohesiveForce = new FemLoading[2];
+    // cohesiveForce[0] = load_1;
+    // cohesiveForce[1] = load_2;
+    // cohesiveElm.setCohesiveForce(cohesiveForce);
 
   }
-  
+
   private Material getCohesiveMaterial() {
     CohesiveMaterial mat = null;
-    for(int i=0;i<this.getMaterialsList().size();i++) {
+    for (int i = 0; i < this.getMaterialsList().size(); i++) {
       Material aux = this.getMaterialsList().get(i);
-      if(aux instanceof CohesiveMaterial)
-      mat = (CohesiveMaterial)aux;
-      break;
+      if (aux instanceof CohesiveMaterial) {
+        mat = (CohesiveMaterial) aux;
+        break;
+      }
     }
     return mat;
   }
@@ -515,27 +511,27 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
       UnidimensionalCohesiveElement elem = elementList.get(i);
 
       double[] desloc = elem.getStateVariables();
-      
+
       double a = Math.abs(desloc[1] - desloc[3]);
       double b = Math.abs(desloc[0] - desloc[2]);
-      
+
       double theta = Math.atan2((Math.abs(desloc[1] - desloc[3])), (Math.abs(desloc[0] - desloc[2])));
       elem.setOrientation(theta);
 
       IVector f = elem.getF();
       f.scale(-1.0);
 
-//      FemLoading load_1 = elem.getCohesiveForce()[0];
-//      DoublePointValues dpv1 = new DoublePointValues();
-//      dpv1.addPointValue(f.getElement(0));
-//      dpv1.addPointValue(f.getElement(1));
-//      load_1.setNodalValues(elem.getIncidence().get(0).getNode(), dpv1);
-//
-//      FemLoading load_2 = elem.getCohesiveForce()[1];
-//      DoublePointValues dpv2 = new DoublePointValues();
-//      dpv2.addPointValue(f.getElement(2));
-//      dpv2.addPointValue(f.getElement(3));
-//      load_2.setNodalValues(elem.getIncidence().get(1).getNode(), dpv2);
+      // FemLoading load_1 = elem.getCohesiveForce()[0];
+      // DoublePointValues dpv1 = new DoublePointValues();
+      // dpv1.addPointValue(f.getElement(0));
+      // dpv1.addPointValue(f.getElement(1));
+      // load_1.setNodalValues(elem.getIncidence().get(0).getNode(), dpv1);
+      //
+      // FemLoading load_2 = elem.getCohesiveForce()[1];
+      // DoublePointValues dpv2 = new DoublePointValues();
+      // dpv2.addPointValue(f.getElement(2));
+      // dpv2.addPointValue(f.getElement(3));
+      // load_2.setNodalValues(elem.getIncidence().get(1).getNode(), dpv2);
 
     }
 

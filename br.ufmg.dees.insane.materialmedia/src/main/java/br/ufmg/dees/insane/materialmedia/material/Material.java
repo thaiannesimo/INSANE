@@ -748,6 +748,9 @@ public abstract class Material implements Serializable, Documentable {
     if (BrittleMaterial.class.getSimpleName().equals(mat)) {
       material = new BrittleMaterial();
     }
+    if (CohesiveMaterial.class.getSimpleName().equals(mat)) {
+      material = new CohesiveMaterial();
+    }
     return material;
   }
 
