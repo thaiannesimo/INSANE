@@ -129,6 +129,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegenerat
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
@@ -221,8 +222,8 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -4094,14 +4095,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               CohesiveLaw cl = this.getCohesiveLaw(ns, xmlElement);
               fillCohesiveLaw(ns, xmlElement, mat, cl);
-              //((CohesiveMaterial) mat).setCohesiveLawI(cl);
+              ((CohesiveMaterial) mat).setCohesiveLawI(cl);
             }
             // Read "<CohesiveLaw ...>" used in materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CohesiveLawII"));
             if (!(xmlElement == null)) {
               CohesiveLaw cl = this.getCohesiveLaw(ns, xmlElement);
               fillCohesiveLaw(ns, xmlElement, mat, cl);
-              //((CohesiveMaterial) mat).setCohesiveLawII(cl);
+              ((CohesiveMaterial) mat).setCohesiveLawII(cl);
             }
 
             // Read "<FractureEnergy ...>" used in materials
@@ -5474,7 +5475,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   private void fillCohesiveLaw(String ns, OMElement xmlElement, Material mat, CohesiveLaw cl) {
     // Exponential variables to fill
-    OMElement dmlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BondLawVariables"));
+    OMElement dmlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "CohesiveLawVariables"));
 
     OMElement internalXmlElement;
     String text;

@@ -558,6 +558,8 @@
         <xs:element minOccurs="0" ref="BondLawX" />
         <xs:element minOccurs="0" ref="BondLawY" />
         <xs:element minOccurs="0" ref="BondLawZ" />
+        <xs:element minOccurs="0" ref="CohesiveLawI" />
+        <xs:element minOccurs="0" ref="CohesiveLawII" />
         <xs:element minOccurs="0" ref="MomentCurvatureList" />
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
@@ -1220,6 +1222,40 @@
   <xs:element name="d" type="xs:double" />
   <xs:element name="ft" type="xs:double" />
   <xs:element name="fck" type="xs:double" />
+
+  <xs:element name="CohesiveLawI">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="CohesiveLawVariables" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="CohesiveLawII">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="CohesiveLawVariables" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+    <xs:element name="CohesiveLawVariables">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="fct" />
+        <xs:element minOccurs="0" ref="sf" />
+        <xs:element minOccurs="0" ref="ft" />
+        <xs:element minOccurs="0" ref="gf" />
+        <xs:element minOccurs="0" ref="fck" />
+        <xs:element minOccurs="0" ref="we" />
+        <xs:element minOccurs="0" ref="wc" />
+        <xs:element minOccurs="0" ref="d" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
 
   <xs:element name="MomentCurvatureList">
     <xs:complexType>
