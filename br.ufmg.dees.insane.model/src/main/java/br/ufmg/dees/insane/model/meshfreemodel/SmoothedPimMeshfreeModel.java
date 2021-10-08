@@ -161,7 +161,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			 */
 			Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
 			if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
-				IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
+			  IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
 						((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
 
 				/*
@@ -607,6 +607,19 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	//
 	//	}
 
+  @Override
+  public void update() throws Exception {
+    this.setChanged();
+    this.hasChanged();
+    this.notifyObservers(this);
+
+    //Update the integration domains
+    ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      ((SmoothingDomain) intDomain).update();
+    }
+  }
 
 
 }

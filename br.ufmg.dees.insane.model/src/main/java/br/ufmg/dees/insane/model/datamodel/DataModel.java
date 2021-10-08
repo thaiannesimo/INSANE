@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.model.datamodel;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
-
-import java.util.HashMap;
+import br.ufmg.dees.insane.util.map.IHashMap;
 
 /**
  * A class representing a data model, i.e., an object containing a 
@@ -64,14 +63,14 @@ public class DataModel {
   /**
    * A map representing a set of parameters for the model construction.
    */
-  private HashMap<String, Object> discreteModelParameters;
+  private IHashMap<String, Object> discreteModelParameters;
   
   /**
    * A map defining the correspondence between the geometric elements 
    * of the physical model (edges, faces, etc) and is attributes, like as 
    * materials, constitutive models, degenerations, etc.
    */
-  private HashMap<String, Object> facesAttributes;
+  private IHashMap<String, Object> facesAttributes;
   
   public static final String MODEL = "Model";
   public static final String DOMAIN = "Domain";
@@ -95,8 +94,8 @@ public class DataModel {
    * Construct a data model and initialize its maps.
    */
   public DataModel() {
-    this.discreteModelParameters = new HashMap<>();
-    this.facesAttributes = new HashMap<>();
+    this.discreteModelParameters = new IHashMap<>();
+    this.facesAttributes = new IHashMap<>();
   }
 
   /**
@@ -151,7 +150,7 @@ public class DataModel {
    * Return the map of meshfree parameters.
    * @return the map of meshfree parameters
    */
-  public HashMap<String, Object> getDiscreteModelParameters() {
+  public IHashMap<String, Object> getDiscreteModelParameters() {
     return discreteModelParameters;
   }
 
@@ -159,7 +158,7 @@ public class DataModel {
    * Set the map of meshfree parameters.
    * @param parameters the map of meshfree parameters to set
    */
-  public void setDiscreteModelParameters(HashMap<String, Object> parameters) {
+  public void setDiscreteModelParameters(IHashMap<String, Object> parameters) {
     this.discreteModelParameters = parameters;
   }
   
@@ -176,7 +175,7 @@ public class DataModel {
    * Returns the map of the properties association.
    * @return the map of the properties association
    */
-  public HashMap<String, Object> getFacesAttributes() {
+  public IHashMap<String, Object> getFacesAttributes() {
     return facesAttributes;
   }
 
@@ -184,7 +183,7 @@ public class DataModel {
    * Set the map of the properties association.
    * @param facesAttributes the map of the properties association to set
    */
-  public void setFacesAttributes(HashMap<String, Object> facesAttributes) {
+  public void setFacesAttributes(IHashMap<String, Object> facesAttributes) {
     this.facesAttributes = facesAttributes;
   }
   

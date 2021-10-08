@@ -413,9 +413,9 @@ public class SlfiCmMazarsMisesDruckerPrager extends IsotropicConstitutiveModelFi
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmMazarsMisesDruckerPrager.EQUIVALENT_STRAIN; //"EquivalentStrain";
+    labels[1] = SlfiCmMazarsMisesDruckerPrager.SDAMAGE; //"Damage";
+    labels[2] = SlfiCmMazarsMisesDruckerPrager.HARDENING_SOFTENING_POTENTIAL; //"HardeningSofteningPotential";
     return labels;
   }
 

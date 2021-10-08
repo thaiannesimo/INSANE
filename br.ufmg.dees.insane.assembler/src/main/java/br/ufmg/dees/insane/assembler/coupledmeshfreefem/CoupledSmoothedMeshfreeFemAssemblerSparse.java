@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler.coupledmeshfreefem;
 
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -56,32 +57,32 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
   
   private static final long serialVersionUID = 1L;
   
-  private FemAssemblerSparse fas = new FemAssemblerSparse();
+  private FemAssemblerSparse femAssembler = new FemAssemblerSparse();
   
   @Override
   public IMatrix getCuu() throws Exception {
-    SparseMatrix cuu = (SparseMatrix) this.fas.getCuu();
+    SparseMatrix cuu = (SparseMatrix) this.femAssembler.getCuu();
     cuu.add((SparseMatrix) super.getCuu());
     return cuu;
   }
   
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    SparseMatrix incCuu = (SparseMatrix) this.fas.getIncrementalCuu();
+    SparseMatrix incCuu = (SparseMatrix) this.femAssembler.getIncrementalCuu();
     incCuu.add((SparseMatrix) super.getIncrementalCuu());
     return incCuu;
   }
   
   @Override
   public IMatrix getTotalCuu() throws Exception {
-    SparseMatrix totalCuu = (SparseMatrix) this.fas.getTotalCuu();
+    SparseMatrix totalCuu = (SparseMatrix) this.femAssembler.getTotalCuu();
     totalCuu.add((SparseMatrix) super.getTotalCuu());
     return totalCuu;
   }
 
   @Override
   public IVector getFp() throws Exception {
-    IVector fp = this.fas.getFp();
+    IVector fp = this.femAssembler.getFp();
     fp.add(super.getFp());
     return fp;
   }
@@ -89,7 +90,7 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  private void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel())
@@ -167,6 +168,9 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
       super.getAp()[i + 1] = count;
     }
 
+    this.femAssembler.setAi(this.getAi());
+    this.femAssembler.setAp(this.getAp());
+    
     double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
     ratio = ratio / (n * n * 8.0) * 100.0;
     System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
@@ -220,12 +224,18 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
     this.getModel().init();
     this.numberEquations();
     this.initLoading();
-    this.fas.setModel(this.getModel());
-    this.fas.setSizeOfX(this.getSizeOfX());
-    this.fas.setSizeOfXp(this.getSizeOfXp());
-    this.fas.setSizeOfXu(this.getSizeOfXu());
+    this.femAssembler.setModel(this.getModel());
+    this.femAssembler.setSizeOfX(this.getSizeOfX());
+    this.femAssembler.setSizeOfXp(this.getSizeOfXp());
+    this.femAssembler.setSizeOfXu(this.getSizeOfXu());
     this.setSparseDs();
-    this.fas.setAi(this.getAi());
-    this.fas.setAp(this.getAp());
+  }
+  
+  public FemAssembler getFemAssembler() {
+    return femAssembler;
+  }
+
+  public void setFemAssembler(FemAssemblerSparse femAssembler) {
+    this.femAssembler = femAssembler;
   }
 }

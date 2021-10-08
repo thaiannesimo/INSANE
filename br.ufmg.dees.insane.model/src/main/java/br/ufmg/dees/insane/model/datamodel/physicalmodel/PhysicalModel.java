@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.ValuesSet;
 
@@ -51,7 +52,7 @@ public class PhysicalModel {
    * The half-edge data structure representing the geometry 
    * of this physical model.
    */
-  private HalfEdgeDataStructure domainTopology;
+  private IHashMap<String, HalfEdgeDataStructure> domainTopologies;
   
 //  /**
 //   * The half-edge data structure representing the geometry 
@@ -112,16 +113,16 @@ public class PhysicalModel {
    * geometry of this physical model.
    * @return the half-edge data structure representing the geometry of this physical model
    */
-  public HalfEdgeDataStructure getDomainTopology() {
-    return domainTopology;
+  public IHashMap<String, HalfEdgeDataStructure> getDomainTopologies() {
+    return domainTopologies;
   }
 
   /**
    * Set the half-edge data structure representing the geometry of this physical model
    * @param heds the half-edge data structure to set
    */
-  public void setDomainTopology(HalfEdgeDataStructure heds) {
-    this.domainTopology = heds;
+  public void setDomainTopologies(IHashMap<String, HalfEdgeDataStructure> domainTopologies) {
+    this.domainTopologies = domainTopologies;
   }
 
   /**

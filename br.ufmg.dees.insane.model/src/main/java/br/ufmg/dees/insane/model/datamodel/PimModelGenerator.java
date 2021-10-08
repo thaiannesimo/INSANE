@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
+import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.map.IObject;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
@@ -59,7 +61,7 @@ import java.util.Map.Entry;
  * A class performing the generation of a PIM discrete model from 
  * a data model.
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public class PimModelGenerator extends MeshfreeModelGenerator {
@@ -67,13 +69,13 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   /**
    * A map representing the association between a constrained vertex and its constrain.
    */
-  private HashMap<String, PointValue> restraintsMap;
+  private IHashMap<String, PointValue> restraintsMap;
 
   /**
    * Default empty constructor.
    */
   public PimModelGenerator() {
-    this.restraintsMap = new HashMap<>();
+    this.restraintsMap = new IHashMap<>();
   }
 
   @Override
@@ -84,7 +86,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     long startTime = System.currentTimeMillis();
 
     //The original half-edge data structure
-    HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopology();
+    HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1");
 
     //Generation of the vertices associated to the restraints
     ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getRestraints().listIterator();
@@ -118,9 +120,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         }
 
         //Iteration over the vertex restraints
-        Iterator<Entry<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
+//        Iterator<Entry<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
+        Iterator<IObject<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
         while (vertexRestraintsIt.hasNext()) {
-          Entry<String, DomainPointValue> pair = vertexRestraintsIt.next();
+//          Entry<String, DomainPointValue> pair = vertexRestraintsIt.next();
+          IObject<String, DomainPointValue> pair = vertexRestraintsIt.next();
           label = pair.getKey();
           pointValue = pair.getValue().getList().get(0);
           this.restraintsMap.put(label, pointValue);
@@ -179,13 +183,15 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
           }
 
           //Iteration over the edge restraints
-          Iterator<Entry<String, HashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
+//          Iterator<Entry<String, HashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
+          Iterator<IObject<String, IHashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
           while (edgeRestIterator.hasNext()) {
-            Entry<String, HashMap<String, Object>> pair = edgeRestIterator.next();
+//            Entry<String, HashMap<String, Object>> pair = edgeRestIterator.next();
+            IObject<String, IHashMap<String, Object>> pair = edgeRestIterator.next();
             //The edge label
             label = (String) pair.getValue().get("EdgeLabel");
             //The edge and the curve
-            edge = this.getDataModel().getPhysicalModel().getDomainTopology().getEdge(label);
+            edge = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getEdge(label);
             curve = edge.getShapeCurve();
 
             if (curve instanceof LinearCurve) {
@@ -246,9 +252,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     }
     //The new half-edge data structure of the domain
     HalfEdgeDataStructure newHeds = this.getDataModel().getNodalDistribution().generateVertices(originalHeds);
-
+    IHashMap<String, HalfEdgeDataStructure> domainTopologies = new IHashMap<String, HalfEdgeDataStructure>();
+    domainTopologies.put("1", newHeds);
+    
     //Adding the new domain topology to the model
-    this.getDiscreteModel().setDomainTopology(newHeds);
+    this.getDiscreteModel().setDomainTopologies(domainTopologies);
 
     long endTime = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -259,7 +267,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   @Override
   protected void generateNodes() {
 
-    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopology();
+    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopologies().get("1");
 
     System.out.println("2 - Generation of the nodes list");
     long startTime = System.currentTimeMillis();
@@ -366,7 +374,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         //Setting the nature of this point value
         discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
         //Setting the degeneration and base analysis model
-        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", pointValue.getCoord()));
+        face = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFace(new Vertex("", pointValue.getCoord()));
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
@@ -398,7 +406,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
          * TODO It is assumed that the line lies on a uniform region (i.e., with the same 
          * analysis model and degeneration along the line)
          */
-        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", domainLineValue.getList().get(0).getCoord()));
+        face = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFace(new Vertex("", domainLineValue.getList().get(0).getCoord()));
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);

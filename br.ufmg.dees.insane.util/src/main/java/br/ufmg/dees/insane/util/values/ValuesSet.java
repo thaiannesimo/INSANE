@@ -26,8 +26,9 @@
 
 package br.ufmg.dees.insane.util.values;
 
+import br.ufmg.dees.insane.util.map.IHashMap;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a set of values.
@@ -53,7 +54,7 @@ public class ValuesSet {
    * is represented by the label of a vertex and by the object 
    * DomainPointValue associated to this vertex.
    */
-  private HashMap<String, DomainPointValue> vertexValues;
+  private IHashMap<String, DomainPointValue> vertexValues;
   
   /**
    * A set of line values.
@@ -65,7 +66,7 @@ public class ValuesSet {
    * is represented by the label of the restraint and by a map containing the 
    * value of this restraint.
    */
-  private HashMap<String, HashMap<String, Object>> edgeValues;
+  private IHashMap<String, IHashMap<String, Object>> edgeValues;
   
   /**
    * A set of area values.
@@ -85,8 +86,8 @@ public class ValuesSet {
     this.lineValues = new ArrayList<>();
     this.areaValues = new ArrayList<>();
     this.volumeValues = new ArrayList<>();
-    this.vertexValues = new HashMap<>();
-    this.edgeValues = new HashMap<>();
+    this.vertexValues = new IHashMap<>();
+    this.edgeValues = new IHashMap<>();
   }
 
   /**
@@ -133,7 +134,7 @@ public class ValuesSet {
    * Return the point values associated to vertices.
    * @return the vertex values
    */
-  public HashMap<String, DomainPointValue> getVertexValues() {
+  public IHashMap<String, DomainPointValue> getVertexValues() {
     return vertexValues;
   }
 
@@ -141,7 +142,7 @@ public class ValuesSet {
    * Set the point values associated to vertices.
    * @param vertexValues the vertex values to set
    */
-  public void setVertexValues(HashMap<String, DomainPointValue> vertexValues) {
+  public void setVertexValues(IHashMap<String, DomainPointValue> vertexValues) {
     this.vertexValues = vertexValues;
   }
   
@@ -182,7 +183,7 @@ public class ValuesSet {
    * Return the map of edge values.
    * @return the map of edge values
    */
-  public HashMap<String, HashMap<String, Object>> getEdgeValues() {
+  public IHashMap<String, IHashMap<String, Object>> getEdgeValues() {
     return edgeValues;
   }
   
@@ -191,7 +192,7 @@ public class ValuesSet {
    * @param key a key
    * @return the edge value corresponding to the key
    */
-  public HashMap<String, Object> getEdgeValue(String key) {
+  public IHashMap<String, Object> getEdgeValue(String key) {
     return this.edgeValues.get(key);
   }
 
@@ -199,7 +200,7 @@ public class ValuesSet {
    * Set the edge values map.
    * @param edgeValues the edge values map to set
    */
-  public void setEdgeValues(HashMap<String, HashMap<String, Object>> edgeValues) {
+  public void setEdgeValues(IHashMap<String, IHashMap<String, Object>> edgeValues) {
     this.edgeValues = edgeValues;
   }
   
@@ -208,7 +209,7 @@ public class ValuesSet {
    * @param valueLabel the label of the value 
    * @param edgeValue the edge value
    */
-  public void addEdgeValue(String valueLabel, HashMap<String, Object> edgeValue) {
+  public void addEdgeValue(String valueLabel, IHashMap<String, Object> edgeValue) {
     this.edgeValues.put(valueLabel, edgeValue);
   }
   
@@ -221,7 +222,7 @@ public class ValuesSet {
    */
   public void addEdgeValue(String valueLb, String edgeLb, String verticesLabels, DomainLineValue value) {
     //Auxiliary map containing the parameters of the edge value
-    HashMap<String, Object> aux = new HashMap<>();
+    IHashMap<String, Object> aux = new IHashMap<>();
     aux.put("EdgeLabel", edgeLb);
     aux.put("VerticesLabels", verticesLabels);
     aux.put("DomainLineValue", value);

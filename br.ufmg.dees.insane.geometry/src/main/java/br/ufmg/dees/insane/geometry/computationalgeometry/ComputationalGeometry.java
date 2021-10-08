@@ -33,11 +33,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.awt.Point;
 import java.awt.Polygon;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Stack;
 
 /**
  * A class for computational geometry.
@@ -1097,5 +1100,4 @@ public final class ComputationalGeometry {
     double area = Math.abs(sum / 2);
     return area;
   }
-  
 } // end of this class

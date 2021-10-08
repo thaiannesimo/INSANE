@@ -86,6 +86,8 @@ public class PimShapeTest2D {
   @Test
   public void testGetShapeFunction() {
     
+    final double tollerance = 1.0e-10;
+    
     IMatrix functions = this.shape.getShapeFunction(this.point, this.supportNodes);
     
     System.out.println("----------------------------------------");
@@ -95,9 +97,9 @@ public class PimShapeTest2D {
     
     System.out.println("----------------------------------------");
     
-    assertEquals(0.375, functions.getElement(0, 0), 0.0);
-    assertEquals(0.375, functions.getElement(0, 1), 0.0);
-    assertEquals(0.25, functions.getElement(0, 2), 0.0);
+    assertEquals(0.375, functions.getElement(0, 0), tollerance);
+    assertEquals(0.375, functions.getElement(0, 1), tollerance);
+    assertEquals(0.25, functions.getElement(0, 2), tollerance);
     
   }
 
@@ -106,6 +108,8 @@ public class PimShapeTest2D {
    */
   @Test
   public void testGetShapeFunctionAndDerivative() {
+    
+    final double tollerance = 1.0e-10;
     
     IMatrix df = this.shape.getShapeFunctionAndDerivative(this.point, this.supportNodes);
     
@@ -116,17 +120,17 @@ public class PimShapeTest2D {
     
     System.out.println("----------------------------------------");
     
-    assertEquals(0.375, df.getElement(0, 0), 0.0);
-    assertEquals(0.375, df.getElement(0, 1), 0.0);
-    assertEquals(0.25, df.getElement(0, 2), 0.0);
+    assertEquals(0.375, df.getElement(0, 0), tollerance);
+    assertEquals(0.375, df.getElement(0, 1), tollerance);
+    assertEquals(0.25, df.getElement(0, 2), tollerance);
     
-    assertEquals(-0.5, df.getElement(1, 0), 0.0);
-    assertEquals(0.5, df.getElement(1, 1), 0.0);
-    assertEquals(0.0, df.getElement(1, 2), 0.0);
+    assertEquals(-0.5, df.getElement(1, 0), tollerance);
+    assertEquals(0.5, df.getElement(1, 1), tollerance);
+    assertEquals(0.0, df.getElement(1, 2), tollerance);
     
-    assertEquals(-0.25, df.getElement(2, 0), 0.0);
-    assertEquals(-0.25, df.getElement(2, 1), 0.0);
-    assertEquals(0.50, df.getElement(2, 2), 0.0);
+    assertEquals(-0.25, df.getElement(2, 0), tollerance);
+    assertEquals(-0.25, df.getElement(2, 1), tollerance);
+    assertEquals(0.50, df.getElement(2, 2), tollerance);
     
   }
 

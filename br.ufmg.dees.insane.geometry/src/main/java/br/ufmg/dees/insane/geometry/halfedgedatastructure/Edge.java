@@ -55,6 +55,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   private Curve shapeCurve = null;
   private HashMap<String, Object> values;
   private boolean isOuterEdge = false;
+  private boolean isTransitionEdge = false;
 
   /**
    * The constructor default.
@@ -465,4 +466,19 @@ public class Edge implements Serializable, Comparable<Edge> {
     return intersec;
   }
 
+  /**
+   * Inform if edge is a boundary between two domains.
+   * @return boolean is transition edge
+   */
+  public boolean isTransitionEdge() {
+    return isTransitionEdge;
+  }
+
+  /**
+   * Set edge as boundary between two domains.
+   * @param isTransitionEdge 
+   */
+  public void setTransitionEdge(boolean isTransitionEdge) {
+    this.isTransitionEdge = isTransitionEdge;
+  }
 }
