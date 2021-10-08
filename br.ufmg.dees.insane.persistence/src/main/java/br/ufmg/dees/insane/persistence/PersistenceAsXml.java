@@ -2355,8 +2355,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 					OMElement isNode = (OMElement) nodeListIter.next();
 					// read each node
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("Node"))) {
-						node = new Node();
-						node.setLabel((isNode.getAttributeValue(new QName(null, "label"))).trim());
+					  node = new Node();
+            node.setLabel((isNode.getAttributeValue(new QName(null, "label"))).trim());
 						// Each node has "Coord" and "NodeValues" elements
 						// Read "<Coord ...>"
 						xmlElement = isNode.getFirstChildWithName(new QName(ns, "Coord"));
@@ -6263,6 +6263,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 						// Read "<Incidence ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
 						if (!(xmlElement == null)) {
+						  elm.setIncidence(new ArrayList<ElementNode>());
 							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 							if (shiftStdIncidElement) {

@@ -320,9 +320,8 @@ public abstract class Plane extends AnalysisModel {
 	@Override
 	public ArrayList<StringPointValues> getDofLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = this.getDofLabels();
 		for (int i = 0; i < n; i++) {
-			al.add(i, spv);
+			al.add(i, this.getDofLabels());
 		}
 		return al;
 	}
