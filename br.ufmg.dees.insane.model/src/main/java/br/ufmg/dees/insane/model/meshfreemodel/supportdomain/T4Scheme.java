@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 /**
@@ -62,7 +63,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 public class T4Scheme extends SupportNodesStrategy {
 
   @Override
-  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+  public void findSupportDomain(SupportDomain sd, IntegrationDomain integrationDomain) {
 
     /*
      * The method constructs the support domain considering the face and the 
@@ -86,7 +87,7 @@ public class T4Scheme extends SupportNodesStrategy {
 
     if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.EDGE)) {
       Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
-      for (Face otherFace : domainTopology.getFaces(edge)) {
+      for (Face otherFace : integrationDomain.getHalfedge().getFaces(edge)) {
         if (!otherFace.getId().equals(face.getId())) {
           for (Vertex otherFaceVertex : otherFace.getVertices()) {
             if ((!otherFaceVertex.getId().equals(edge.getVStart().getId())) 

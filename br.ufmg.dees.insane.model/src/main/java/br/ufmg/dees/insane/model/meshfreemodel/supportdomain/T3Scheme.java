@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 import java.util.ListIterator;
@@ -55,7 +56,7 @@ import java.util.ListIterator;
 public class T3Scheme extends SupportNodesStrategy {
 
 	@Override
-	public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+	public void findSupportDomain(SupportDomain sd, IntegrationDomain integrationDomain) {
 
 		Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
 

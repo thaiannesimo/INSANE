@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 
 /**
  * A class representing a selection strategy for the support nodes.
@@ -59,9 +59,9 @@ public abstract class SupportNodesStrategy {
    * Find the support domain of the informed degeneration using the 
    * informed half-edge data structure.
    * @param sd a support domain
-   * @param domainTopology the half-edge data structure
+   * @param integrationDomain the half-edge data structure
    */
-  public abstract void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology);
+  public abstract void findSupportDomain(SupportDomain sd, IntegrationDomain integrationDomain);
 
   /**
    * Creates an instance of this class according to the informed string.

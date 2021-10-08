@@ -890,7 +890,7 @@ public class MeshfreeModel extends Model {
 							//Set the support node inside the degeneration
 							dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
 							//Find the support nodes
-							currentIntegrationDomain.getSupportNodesStrategy().findSupportDomain(sd, currentIntegrationDomain.getHalfedge());
+							currentIntegrationDomain.getSupportNodesStrategy().findSupportDomain(sd, currentIntegrationDomain);
 //							intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
 							//							this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
 							//              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
@@ -944,7 +944,7 @@ public class MeshfreeModel extends Model {
           //Find the support nodes
           //TODO See if it's possible to add a selection scheme directly to the load
           T3Scheme t3scheme = new T3Scheme();
-          t3scheme.findSupportDomain(sd, this.getDomainTopologies().get("1"));
+          t3scheme.findSupportDomain(sd, null);
           //Initialization of the support domain
           sd.init();
         }

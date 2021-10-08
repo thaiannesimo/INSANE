@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -53,12 +53,12 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
   private ArrayList<Segment> protectedSegments = new ArrayList<>();
 
   @Override
-  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+  public void findSupportDomain(SupportDomain sd, IntegrationDomain integrationDomain) {
 
     Degeneration dg = sd.getDegeneration();
     IPoint3d point = dg.getRepresentation().getCartesianCoords();
 
-    ListIterator<Vertex> verticesList = domainTopology.getVerticesList().listIterator();
+    ListIterator<Vertex> verticesList = integrationDomain.getHalfedge().getVerticesList().listIterator();
     while (verticesList.hasNext()) {
       Vertex vertex = verticesList.next();
       MeshfreeNode node = (MeshfreeNode) vertex.getValue(MeshfreeModel.NODE);

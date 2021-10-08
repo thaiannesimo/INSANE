@@ -176,8 +176,8 @@ public class T3SchemeTest {
   public void testFindSupportDomain() {
 
     //Testing the support domain of the first degeneration
-    this.t3Scheme.findSupportDomain(sd1, this.heds);
-    this.t3Scheme.findSupportDomain(sd2, this.heds);
+    this.t3Scheme.findSupportDomain(sd1, null);
+    this.t3Scheme.findSupportDomain(sd2, null);
 
     String id;
 
