@@ -64,7 +64,8 @@ public class LoadFactorCycleControlHardening extends CycleControl {
         System.out.println("Cycle " + (j) + " started!");
       }
       //-----------------------------Reloading------------------------------//
-      if (auxLoadFactorReloading > 0.0 && Math.abs(Math.abs(currentLoadFactor) - Math.abs(auxLoadFactorReloading)) < tol && this.getAuxCount() == 2) {
+      //TODO UNDO THIS MODIFICATION
+      if (auxLoadFactorReloading > 0.0 && currentLoadFactor < auxLoadFactorReloading && this.getAuxCount() == 2) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
         
         this.setAuxCount(1);

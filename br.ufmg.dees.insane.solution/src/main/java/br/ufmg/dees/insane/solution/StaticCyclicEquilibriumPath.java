@@ -100,7 +100,8 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       step.setLabel(this.getCurrentStep());
       
       //cycle process
-      this.cycleControl.setUpCycle();         
+    //TODO UNDO THIS MODIFICATION
+//      this.cycleControl.setUpCycle();         
       //cycle process
       
       step.execute();
@@ -114,6 +115,8 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
+    //cycle process
+    this.cycleControl.setUpCycle();   
     } while (this.getCurrentStep() <= (this.getNumMaxSteps()+aditionalSteps));
     aditionalSteps=0;
   }

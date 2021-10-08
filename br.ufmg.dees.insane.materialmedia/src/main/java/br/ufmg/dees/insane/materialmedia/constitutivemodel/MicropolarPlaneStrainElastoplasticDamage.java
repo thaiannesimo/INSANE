@@ -26,6 +26,7 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 	private static final double ZERO_1 = 1e-8;
 	private static final double ZERO_2 = 1e-8;
 	private final int maxIte = 1000;
+	private final int maxDamageIte = 1000;
 
 	private double a_1 = 0.25;
 	private double a_2 = 0.25;
@@ -200,6 +201,7 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 			}
 			if (plasticLoadingFunction <= ZERO_1 && residualsVector.norm() <= ZERO_2) {
 				convergence = true;
+				System.out.println("Plastic correction - Coverged");
 				break;
 			} else {
 				convergence = false;
@@ -268,11 +270,6 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, plasticStrain);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_HARDENING, plasticHardening);
 
-		//		if (plasticCorrector) {
-		//			System.out.println("Plastic corrector phase:");
-		//			System.out.println("Plastic hardening: " + (plasticHardening));
-		//		}
-
 		/*
 		 * Damage corrector. 
 		 * 
@@ -284,50 +281,81 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 		//and to the damage hardening
 		recoverableStrain = e.sub2((IVector) cv.get(
 				MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN));
-		double strainEnergy = IVector.mul(
+		double strainEnergy = 0.5 * IVector.mul(
 				elasticMatrix.mul(recoverableStrain), recoverableStrain);
-		double damageThForce = (1.0 - damage) * strainEnergy;
-		double damageHardening = (double) cv.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING);
+		double previousDamage = (double) previous.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE);
+		double damageThForce = 2.0 * (1.0 - damage) * strainEnergy;
+		double damageHardening = (double) previous.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING);
+		double previousDamageHardening = (double) previous.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING);;
 		double damageHardeningModulus = ((MicropolarElastoplasticDamage) mat).getDamageHardeningModulus();
 		double damageHardeningThForce = - damageHardeningModulus * damageHardening;
 
-		//Check the onset of damage
-		double damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
-				damageHardeningThForce);
-
+		boolean damageConvergence = false;
+		int damageIter = 0;
 		double damageMultiplier = 0.0;
-		while (damageLoadingFunction > this.ZERO_1) {
+		IVector damageResidualVector = new IVector(2);
 
-			System.out.println("Entering damage correction phase");
+		do {
+			//Check the onset of damage
+			double damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
+					damageHardeningThForce);
+			
+			//Check the convergence
+			// checking the convergence of the process
+			if (damageIter == 0 && damageLoadingFunction <= ZERO_1) {
+				damageConvergence = true;
+				break;
+			} else {
+				damageConvergence = false;
+			}
+			if (damageIter > maxDamageIte) {
+				damageConvergence = false;
+				throw new Exception("Damage correction not achieved");
+			}
+			if (damageLoadingFunction <= ZERO_1 && damageResidualVector.norm() <= ZERO_2) {
+				damageConvergence = true;
+				System.out.println("Damage correction - Coverged");
+				break;
+			} else {
+				damageConvergence = false;
+			}
 
 			//Damage and damage hardening residuals
-			double damageResidual = -damage 
-					+ (double) previous.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE) 
-					+ damageMultiplier;
-			double damageHardeningResidual = -damageHardening 
-					+ (double) previous.get(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING) 
-					+ damageMultiplier;
+			double damageResidual = -damage + previousDamage + damageMultiplier;
+			double damageHardeningResidual = -damageHardening + previousDamageHardening + damageMultiplier;
 
+			damageResidualVector.setElement(0, damageResidual);
+			damageResidualVector.setElement(1, damageHardeningResidual);
+			
 			double damageMultiplierIncrement = (
 					damageLoadingFunction - (2.0 * strainEnergy * damageResidual 
 							+ damageHardeningModulus * damageHardeningResidual) 
 					) / (2.0 * strainEnergy + damageHardeningModulus);
 
 			//Update the damage and damage hardening variables
-			damage += damageMultiplierIncrement;
-			damageHardening += damageMultiplierIncrement;
+			damageMultiplier += damageMultiplierIncrement;
+			damage = previousDamage + damageMultiplier;
+			damageHardening = previousDamageHardening + damageMultiplier;
 
 			//Update the thermodynamical forces
-			damageThForce = (1.0 - damage) * strainEnergy;
+			damageThForce = 2 * (1.0 - damage) * strainEnergy;
 			damageHardeningThForce = - damageHardeningModulus * damageHardening;
 
-			//Check the damage loading function
-			damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
-					damageHardeningThForce);
-
-		}//End of damage corrector
+			damageIter++;
+		} while(!damageConvergence); //End of damage corrector
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.DAMAGE, damage);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING, damageHardening);
+
+		//Save the constitutive variables
+		double[] intvar = new double[6];
+		intvar[0] = plasticHardening;
+		intvar[1] = plasticThermodynamicalForce;
+		intvar[2] = plasticMultiplier;
+		intvar[3] = damage;
+		intvar[4] = damageHardening;
+		intvar[5] = damageThForce;
+		IVector aux = new IVector(intvar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
 		//Return the nominal stress
 		stress = elasticMatrix.mul(e.sub2(plasticStrain)).scale2(Math.pow(1.0 - damage, 2));
@@ -639,15 +667,16 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 		previous.put(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING, 0.0);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.DAMAGE_HARDENING, 0.0);
 
-		int intVar = am.getNumberOfInternalVariables();
-		previous.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, new IVector(intVar));
-		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, new IVector(intVar));
+		previous.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, new IVector(7));
+		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_STRAIN, new IVector(7));
 
 		previous.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_MULTIPLIER, 0.0);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_MULTIPLIER, 0.0);
 
 		previous.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_HARDENING, 0.0);
 		cv.put(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_HARDENING, 0.0);
+
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	@Override
@@ -665,6 +694,20 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 				cv.get(MicropolarPlaneStrainElastoplasticDamage.PLASTIC_HARDENING));
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[6];
+		labels[0] = "Plastic_Hardening";
+		labels[1] = "Plastic_Thermodynamical_Force";
+		labels[2] = "Plastic_Multiplier";
+		labels[3] = "Damage";
+		labels[4] = "Damage_Hardening";
+		labels[5] = "Damage_Thermodynamical_Force";
+		return labels;
+	}
 
 
 	//TODO Check if the methods below are needed
