@@ -10589,7 +10589,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMicrocontinuum.addChild(fac.createOMText(material.getMicrocontinuumGeometry()));
           elmMaterial.addChild(elmMicrocontinuum);
         }
-
+   
         // End of micromorphic linear elastic isotropic material parameters
 
         // if (material instanceof MomentCurvatureMaterial) {
@@ -10614,7 +10614,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // material).getInelasticLaw();
         // fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
         // }
-
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.AF)) {
+          OMElement elmAf = fac.createOMElement("Af", omNs);
+          elmAf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(CohesiveMaterial.AF))));
+          elmMaterial.addChild(elmAf);
+        }
+        
       }
 
       docOutput = root;
