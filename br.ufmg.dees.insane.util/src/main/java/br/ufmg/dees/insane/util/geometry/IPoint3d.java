@@ -248,15 +248,6 @@ public class IPoint3d implements Serializable, Cloneable {
   }
 
   @Override
-  public int hashCode() {
-    int hash = 7;
-    hash = 31 * hash + (int) this.getX();
-    hash = 31 * hash + (int) this.getY();
-    hash = 31 * hash + (int) this.getZ();
-    return hash;
-  }
-
-  @Override
   public Object clone() {
       double x = this.getX();
       double y = this.getY();
@@ -264,7 +255,6 @@ public class IPoint3d implements Serializable, Cloneable {
       IPoint3d newP3d = new IPoint3d(x,y,z);
       return newP3d;
   }
-
 
   /**
    * Sets the scale.

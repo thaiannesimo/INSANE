@@ -4346,7 +4346,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMicrocontinuumGeometry(text);
             }
-
+            // Read "<Af ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Af"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(CohesiveMaterial.AF, Double.parseDouble(text));
+            }
+            
             model.add(mat);
           } // end of read each Material
         } // end of while (materialListIter.hasNext())

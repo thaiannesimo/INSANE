@@ -604,6 +604,7 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
+        <xs:element minOccurs="0" ref="Af" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -782,6 +783,7 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
+  <xs:element name="Af" type="xs:double" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>
@@ -1244,6 +1246,7 @@
     <xs:element name="CohesiveLawVariables">
     <xs:complexType>
       <xs:all>
+        <xs:element minOccurs="0" ref="E" />
         <xs:element minOccurs="0" ref="fct" />
         <xs:element minOccurs="0" ref="sf" />
         <xs:element minOccurs="0" ref="ft" />
