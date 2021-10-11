@@ -44,8 +44,8 @@ import java.util.ArrayList;
 public class ElementsAreaLoadsCommand implements Command, Cloneable {
 
   private /* General */InternalInterfaceAttributes intFrame;
-  private AttributesController controller;
-  private ArrayList<Face> selected;
+  protected AttributesController controller;
+  protected ArrayList<Face> selected;
 
   // *****************************************************************************
 
