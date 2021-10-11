@@ -2,7 +2,10 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
@@ -27,6 +30,7 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.awt.List;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -916,6 +920,43 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
   }
 
+  public ArrayList<Element> getModelBoundaryElements(Model model) {
+    System.out.println("Boundary elements:");
+    ArrayList<Node> boundaryNodes = new ArrayList<Node>();
+    ArrayList<Element> boundaryElements = new ArrayList<Element>();
+
+    ArrayList<Vertex> boundaryVertexes = this.getModelBoundaryVertices(model);
+
+    for (Vertex v : boundaryVertexes) {
+
+      IPoint3d point = v.getCoords();
+
+      for (Node n : model.getNodesList()) {
+
+        if (n.getPoint().getX() == point.getX() && n.getPoint().getY() == point.getY()) {
+
+          if (!boundaryNodes.contains(n)) {
+            boundaryNodes.add(n);
+          }
+
+        }
+      }
+    }
+
+    for (Node node : boundaryNodes) {
+      ArrayList<Element> cloud = this.getNodeCloud(node, model);
+
+      for (Element e : cloud) {
+        if (!boundaryElements.contains(e)) {
+          boundaryElements.add(e);
+          System.out.println(e.getLabel());
+        }
+      }
+
+    }
+
+    return boundaryElements;
+  }
   // # END DATA MANAGEMENT METHODS #
 
   // # BEGIN GETTERS AND SETTERS #

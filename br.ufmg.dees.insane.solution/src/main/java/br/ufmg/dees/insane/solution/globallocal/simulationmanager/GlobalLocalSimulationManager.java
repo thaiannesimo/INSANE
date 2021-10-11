@@ -245,6 +245,12 @@ protected double cyclesErrorTolerance;
 protected boolean stopCyclesCriterion = false;
 
 protected boolean oneLayerEnrichment = false;
+
+protected boolean completePolynomials = false;
+
+protected boolean completeShapeFunctions = false;
+
+protected boolean crackFunctionsAdaptivity = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1213,6 +1219,30 @@ protected boolean oneLayerEnrichment = false;
 
   public void setOneLayerEnrichment(boolean oneLayerEnrichment) {
     this.oneLayerEnrichment = oneLayerEnrichment;
+  }
+
+  public boolean isCompletePolynomials() {
+    return completePolynomials;
+  }
+
+  public void setCompletePolynomials(boolean completePolynomials) {
+    this.completePolynomials = completePolynomials;
+  }
+
+  public boolean isCompleteShapeFunctions() {
+    return completeShapeFunctions;
+  }
+
+  public void setCompleteShapeFunctions(boolean completeShapeFunctions) {
+    this.completeShapeFunctions = completeShapeFunctions;
+  }
+
+  public boolean isCrackFunctionsAdaptivity() {
+    return crackFunctionsAdaptivity;
+  }
+
+  public void setCrackFunctionsAdaptivity(boolean crackFunctionsAdaptivity) {
+    this.crackFunctionsAdaptivity = crackFunctionsAdaptivity;
   }
 
 } // end class

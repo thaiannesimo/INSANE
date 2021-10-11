@@ -4,9 +4,12 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -15,6 +18,7 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -85,7 +89,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
-//    this.globalProblemAdaptivity();
+    
+//    this.globalProblemAdaptivityPoly();
+    this.globalProblemAdaptivity();
 
     long endTime = System.currentTimeMillis();
 
@@ -225,8 +231,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
+    // Setting the initial polynomial order (in case of p1 in the input file)
+    this.setInitialPolyOrder();
+
     // Creating the polynomial enrichments:
-    ((LocalSetuperGfem) this.localSetuper).setPolynomialEnrichments();
+    ((GlobalSetuperGfem) this.globalSetuper).setPolynomialEnrichments();
+
+//    this.enrichWithPolynomials(this.getGlobalLocalDataManager().getGlobalModel().getNodesList());
 
     // The maximum number of iterations:
     int iterMax = this.getIterMax();
@@ -251,9 +262,21 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           nodesToBeEnriched = this.addAditionalLayer(nodesToBeEnriched);
         }
 
-        // Checking the polynomial order and removing the nodes with p =
-        // p_max:
-        ArrayList<Node> nodesToBeEnrichedChecked = this.checkPolyOrder(nodesToBeEnriched);
+        ArrayList<Node> nodesToBeEnrichedChecked = new ArrayList<Node>();
+
+        if (this.isCrackFunctionsAdaptivity()) {
+
+          // Checking if the node is already enriched with crack functions:
+          nodesToBeEnrichedChecked = this.checkCrackFunctions(nodesToBeEnriched);
+        }
+
+        else {
+
+          // Checking the polynomial order and removing the nodes with p =
+          // p_max:
+          nodesToBeEnrichedChecked = this.checkPolyOrder(nodesToBeEnriched);
+
+        }
 
         // Updating the nodes list:
         nodesToBeEnriched = nodesToBeEnrichedChecked;
@@ -280,9 +303,21 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
               nodesToBeEnriched2 = this.addAditionalLayer(nodesToBeEnriched2);
             }
 
-            // Checking the polynomial order and removing the nodes with p =
-            // p_max:
-            ArrayList<Node> nodesToBeEnrichedChecked2 = this.checkPolyOrder(nodesToBeEnriched2);
+            ArrayList<Node> nodesToBeEnrichedChecked2 = new ArrayList<Node>();
+
+            if (this.isCrackFunctionsAdaptivity()) {
+
+              // Checking if the node is already enriched with crack functions:
+              nodesToBeEnrichedChecked2 = this.checkCrackFunctions(nodesToBeEnriched2);
+            }
+
+            else {
+
+              // Checking the polynomial order and removing the nodes with p =
+              // p_max:
+              nodesToBeEnrichedChecked2 = this.checkPolyOrder(nodesToBeEnriched2);
+
+            }
 
             // Updating the nodes list:
             nodesToBeEnriched = nodesToBeEnrichedChecked2;
@@ -300,7 +335,15 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // Enriching the selected nodes:
 
         System.out.println("\n Enriching nodes...");
-        this.enrichWithPolynomials(nodesToBeEnriched);
+
+        if (this.isCrackFunctionsAdaptivity()) {
+
+          this.enrichWithCrackFunctions(nodesToBeEnriched);
+
+        } else {
+
+          this.enrichWithPolynomials(nodesToBeEnriched);
+        }
 
         // Preparing the model:
         ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
@@ -331,6 +374,48 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       this.printAdaptivityResults();
 
     }
+
+  }
+
+  /**
+   * This method triggers adaptivity procedure in the local problem based on the
+   * estimated error in the energy norm.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void globalProblemAdaptivityPoly() {
+
+    System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
+
+    // Setting the initial polynomial order (in case of p1 in the input file)
+    this.setInitialPolyOrder();
+
+    // Creating the polynomial enrichments:
+    ((GlobalSetuperGfem) this.globalSetuper).setPolynomialEnrichments();
+
+
+    this.enrichWithPolynomials(this.getGlobalLocalDataManager().getGlobalModel().getNodesList());
+
+    // Preparing the model:
+    ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
+
+    // Solving the local model:
+    this.solveGlobalProblem();
+
+    // Printing the SIFs:
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
+    System.out.println("\nkI = " + sifs.get(0));
+    kI_Adap.add(sifs.get(0));
+    System.out.println("kII = " + sifs.get(1));
+    kII_Adap.add(sifs.get(1));
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+    // Storing the results of the current iteration:
+    this.settingIterationResults();
+
+    // Printing all the results:
+    this.printAdaptivityResults();
 
   }
 
@@ -433,6 +518,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // System.out.println(node.getLabel());
       }
     }
+
     return nodesToBeEnriched;
   }
 
@@ -462,7 +548,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           // Adding the cloud nodes:
           if (!newNodesList.contains(cloudNode)) {
             newNodesList.add(cloudNode);
-//            System.out.println(cloudNode.getLabel());
+            // System.out.println(cloudNode.getLabel());
           }
         }
       }
@@ -470,6 +556,31 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     return newNodesList;
 
+  }
+
+  public void setInitialPolyOrder() {
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    for (Node n : globalModel.getNodesList()) {
+      int order = 0;
+      if (n.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        // Adding the previous enrichment:
+        ArrayList<EnrichmentType> initialEnrichmentType = (ArrayList<EnrichmentType>) n.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+        if (!initialEnrichmentType.isEmpty()) {
+          for (EnrichmentType enr : initialEnrichmentType) {
+            if (enr instanceof PolynomialEnrichment) {
+              order = 1;
+
+            }
+          }
+        }
+
+      }
+
+      n.setPolynomialOrder(order);
+    }
   }
 
   /**
@@ -511,7 +622,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         order = 3;
       }
 
-      System.out.println("Node " + node.getLabel() + " order = " + order);
+//      System.out.println("Node " + node.getLabel() + " order = " + order);
 
       // Setting the polynomial order:
       node.setPolynomialOrder(order);
@@ -675,6 +786,188 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   }
 
   /**
+   * This method adds crack enrichment functions to the nodes list.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void enrichWithCrackFunctions(ArrayList<Node> nodesList) {
+
+    this.selectedNodes.add(nodesList.size());
+
+    System.out.println("\n......................Enriching new nodes with crack functions! ");
+
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    // Creating the crack enrichments:
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
+    crack.getEnrichedNodesByCrackEnrLastPoint().addAll(nodesList);
+
+    IPoint3d lastP = crack.getLastPoint();
+
+    CrackEnrichmentMode1 enrichmentCrack1LastPoint = new CrackEnrichmentMode1();
+    CrackEnrichmentMode2 enrichmentCrack2LastPoint = new CrackEnrichmentMode2();
+
+    enrichmentCrack1LastPoint.setLabel("D0" + "-crackEnrModeIILastP");
+    enrichmentCrack1LastPoint.setDiscontinuity(crack, lastP, -1.0, 0.5, this.getInitialSecondTheta());
+
+    enrichmentCrack2LastPoint.setLabel("D0" + "-crackEnrModeILastP");
+    enrichmentCrack2LastPoint.setDiscontinuity(crack, lastP, 0.3333333, 0.5, this.getInitialSecondTheta());
+
+    ArrayList<String> dofLabels = globalModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
+
+    for (Node node : nodesList) {
+      System.out.println(node.getLabel());
+
+      // Assigns Crack Enrichment Mode I
+
+      ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+      if (!previousEnrichment.isEmpty()) {
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+        if (!previousEnrichment.isEmpty()) {
+          for (EnrichmentType enrichmentType : previousEnrichment) {
+            newEnrichment.add(enrichmentType);
+
+          }
+          newEnrichment.add(enrichmentCrack1LastPoint);
+
+          node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+        }
+
+      } else {
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(enrichmentCrack1LastPoint);
+        node.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("DO" + "-crackEnrModeILastP-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue("D0" + "-crackEnrModeILastP-" + dofLabels.get(j));
+        }
+        node.setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+        }
+      }
+
+      if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) node.getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // ******** Assigns Crack Enrichment Mode II
+
+      ArrayList<EnrichmentType> previousEnrichment2 = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+      if (!previousEnrichment2.isEmpty()) {
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+        for (EnrichmentType enrichmentType : previousEnrichment2) {
+          newEnrichment.add(enrichmentType);
+
+        }
+        newEnrichment.add(enrichmentCrack2LastPoint);
+
+        node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+
+      } else {
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(enrichmentCrack2LastPoint);
+        node.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("DO" + "-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue("D0" + "-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+        node.setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+        }
+      }
+
+      if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) node.getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+    }
+  }
+
+  /**
+   * This method checks if the nodes in the list are already enriched with crack
+   * functions.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Node> checkCrackFunctions(ArrayList<Node> nodesList) {
+
+    ArrayList<Node> newNodesList = new ArrayList<Node>();
+    System.out.println("\nChecking crack functions...");
+
+    for (Node node : nodesList) {
+      boolean stop = false;
+      ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+      if (!previousEnrichment.isEmpty()) {
+
+        for (EnrichmentType enrich : previousEnrichment) {
+          if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2) {
+            stop = true;
+          }
+        }
+      }
+
+      if (!stop) {
+        newNodesList.add(node);
+      }
+
+    }
+
+    return newNodesList;
+  }
+
+  /**
    * This method stores the results of each iteration of the adaptive procedure
    * in the local model.
    * 
@@ -696,9 +989,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       } catch (Exception e1) {
         e1.printStackTrace();
       }
-
-      double ratio = globalError / (solutionNorm);
-      ratios.add(ratio);
 
       this.vList.add(this.enrichmentController);
 
@@ -752,15 +1042,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         double theta = effectivityIndexesAdap.get(i);
 
-        double ratio = ratios.get(i);
-
         int ngl = this.globalModelDofs.get(i);
 
         int nodes = this.selectedNodes.get(i);
 
         double currentV = this.vList.get(i);
 
-        System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + exact + " " + est + " " + theta + " " + ratio + " " + nodes + " " + currentV);
+        System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + exact + " " + est + " " + theta + " " + nodes + " " + currentV);
       }
 
       else {
@@ -771,15 +1059,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         double est = estError_Adap.get(i);
 
-        double ratio = ratios.get(i);
-
         int ngl = this.globalModelDofs.get(i);
 
         int nodes = this.selectedNodes.get(i);
 
         double currentV = this.vList.get(i);
 
-        System.out.println(kI + " " + kIError + " " + ngl + " " + est + " " + ratio + " " + nodes + " " + currentV);
+        System.out.println(kI + " " + kIError + " " + ngl + " " + est + " " + nodes + " " + currentV);
       }
     }
 
@@ -912,6 +1198,75 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         }
       }
     }
+  }
+
+  public ArrayList<Node> getInteractionIntegrationNodes(double radius) {
+
+    ArrayList<Node> nodeslist = new ArrayList<Node>();
+    ArrayList<Element> integrationElements = new ArrayList<Element>();
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    for (Element element : globalModel.getElementsList()) {
+
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+
+        double xp = element.getIncidence().get(i).getX();
+        double yp = element.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((0.5 - xp), 2) + Math.pow((0.5 - yp), 2));
+
+        if (rad <= radius) {
+          integrationElements.add(element);
+          break;
+        }
+      }
+    }
+
+    for (Element e : integrationElements) {
+      for (ElementNode elmN : e.getIncidence()) {
+        Node n = elmN.getNode();
+        if (!nodeslist.contains(n)) {
+          nodeslist.add(n);
+        }
+
+      }
+    }
+    return nodeslist;
+  }
+
+  public double getRadius() {
+
+    Element e = this.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
+
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+
+    double diameter = Math.sqrt(area);
+
+    double radius = diameter * 2.0;
+
+    return radius;
   }
 
 } // end class

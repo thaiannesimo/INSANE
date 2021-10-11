@@ -9,10 +9,17 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -50,6 +57,8 @@ public class NewStressIntensityFactors {
    * III, 4 for modes I and II).
    */
   private int[] fractureModes;
+
+  private boolean recoveredStressesSifs = false;
 
   // ## END ATTRIBUTES #
 
@@ -116,6 +125,10 @@ public class NewStressIntensityFactors {
           double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
               + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
 
+          // double w = sigmaCrackTipSystem.getElement(0) *
+          // auxEpslonState2.getElement(0) + sigmaCrackTipSystem.getElement(2) *
+          // auxEpslonState2.getElement(2);
+
           // Computing terms in the interaction integral I1
           double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
               * dqCrackTipSystem.getElement(0)
@@ -129,12 +142,11 @@ public class NewStressIntensityFactors {
           // Calculating the jacobian for the numerical integration
           IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-          double jac = element.getAnalysisModel().getJacobianTransformation(
-              element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
-          if(element.isRedefined()) {
+          double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
+          if (element.isRedefined()) {
             jac = 1.0;
           }
-          
+
           // Final expression of the Interaction Integral
           interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
         }
@@ -461,7 +473,8 @@ public class NewStressIntensityFactors {
         }
       } else if (lx < 0) {
         if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // third quadrant pi +theta? GMF 15/10/2020
+          theta = 2 * Math.PI - theta; // third quadrant pi +theta? GMF
+                                       // 15/10/2020
         }
       } else if (lx == 0) {
         if (ly < 0) {
@@ -545,7 +558,6 @@ public class NewStressIntensityFactors {
   public double getRadius() {
 
     Element e = this.getCrackTipElement();
-    
 
     ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
 
@@ -761,15 +773,21 @@ public class NewStressIntensityFactors {
   public IVector getStressState1(Element element, Degeneration deg) {
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+    IVector cartesianCoords = element.getCartesianPointCoords(naturalCoords);
 
     IVector sigma = null;
     ;
 
-    try {
-      sigma = element.getPointDualInternalVariables(naturalCoords);
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
+    if (this.isRecoveredStressesSifs()) {
+      sigma = ((GFemElement) element).getRecoveredStressesAtGaussPoint(naturalCoords, cartesianCoords);
+    }
+
+    else {
+      try {
+        sigma = element.getPointDualInternalVariables(naturalCoords);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
     }
 
     IVector sigmaCrackTipSystem = new IVector(3);
@@ -827,6 +845,14 @@ public class NewStressIntensityFactors {
 
   public void setFractureModes(int[] fractureModes) {
     this.fractureModes = fractureModes;
+  }
+
+  public boolean isRecoveredStressesSifs() {
+    return recoveredStressesSifs;
+  }
+
+  public void setRecoveredStressesSifs(boolean recoveredStressesSifs) {
+    this.recoveredStressesSifs = recoveredStressesSifs;
   }
 
   // ## END GETTERS AND SETTERS ##

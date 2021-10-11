@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NewGlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -1511,5 +1512,198 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
     return globalEnrichedNodes;
   }
+  /**
+   * This method creates polynomial enrichment functions to be used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setPolynomialEnrichments() {
+    PolynomialEnrichment poly1 = new PolynomialEnrichment();
+    PolynomialEnrichment poly2 = new PolynomialEnrichment();
+    PolynomialEnrichment poly3 = new PolynomialEnrichment();
 
+    ArrayList<Integer> enrichmentParametersX_1 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_1 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_1 = new ArrayList<Integer>();
+
+    ArrayList<Integer> enrichmentParametersX_2 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_2 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_2 = new ArrayList<Integer>();
+
+    ArrayList<Integer> enrichmentParametersX_3 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersY_3 = new ArrayList<Integer>();
+    ArrayList<Integer> enrichmentParametersZ_3 = new ArrayList<Integer>();
+
+    // POLY 1:
+    poly1.setLabel("Poly1");
+
+    enrichmentParametersX_1.add(1);
+    enrichmentParametersX_1.add(0);
+    enrichmentParametersX_1.add(1);
+
+    enrichmentParametersY_1.add(0);
+    enrichmentParametersY_1.add(1);
+    enrichmentParametersY_1.add(1);
+
+    enrichmentParametersZ_1.add(0);
+    enrichmentParametersZ_1.add(0);
+    enrichmentParametersZ_1.add(0);
+
+    if (this.simulationManager.isCompleteShapeFunctions()) {
+
+      // P2 INCOMPLETO:
+      poly2.setLabel("Poly2");
+
+      enrichmentParametersX_2.add(1);
+      enrichmentParametersX_2.add(0);
+      enrichmentParametersX_2.add(2);
+      enrichmentParametersX_2.add(2);
+      enrichmentParametersX_2.add(0);
+
+      enrichmentParametersY_2.add(0);
+      enrichmentParametersY_2.add(1);
+      enrichmentParametersY_2.add(2);
+      enrichmentParametersY_2.add(0);
+      enrichmentParametersY_2.add(2);
+
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+
+      // P3 INCOMPLETO:
+      poly3.setLabel("Poly3");
+
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(3);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(3);
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(3);
+
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(1);
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(1);
+
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+
+    } else if (this.simulationManager.isCompletePolynomials()) {
+
+      // ****** P2 COMPLETO ********:
+      poly2.setLabel("Poly2");
+
+      enrichmentParametersX_2.add(1);
+      enrichmentParametersX_2.add(0);
+      enrichmentParametersX_2.add(2);
+      enrichmentParametersX_2.add(1);
+      enrichmentParametersX_2.add(0);
+      enrichmentParametersX_2.add(2);
+      enrichmentParametersX_2.add(1);
+      enrichmentParametersX_2.add(2);
+
+      enrichmentParametersY_2.add(0);
+      enrichmentParametersY_2.add(1);
+      enrichmentParametersY_2.add(0);
+      enrichmentParametersY_2.add(1);
+      enrichmentParametersY_2.add(2);
+      enrichmentParametersY_2.add(1);
+      enrichmentParametersY_2.add(2);
+      enrichmentParametersY_2.add(2);
+
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+      enrichmentParametersZ_2.add(0);
+
+      // ****** P3 COMPLETO:******
+      poly3.setLabel("Poly3");
+
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(3);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(0);
+      enrichmentParametersX_3.add(3);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(1);
+      enrichmentParametersX_3.add(3);
+      enrichmentParametersX_3.add(2);
+      enrichmentParametersX_3.add(3);
+
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(1);
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(1);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(0);
+      enrichmentParametersY_3.add(1);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(1);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(2);
+      enrichmentParametersY_3.add(3);
+      enrichmentParametersY_3.add(3);
+
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+      enrichmentParametersZ_3.add(0);
+
+    }
+
+    poly1.setEnrichmentParameters(enrichmentParametersX_1, enrichmentParametersY_1, enrichmentParametersZ_1);
+    poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
+    poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
+
+    this.simulationManager.setPoly1(poly1);
+    this.simulationManager.setPoly2(poly2);
+    this.simulationManager.setPoly3(poly3);
+    
+    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly1);
+    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly2);
+    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly3);
+  }
 }// end class

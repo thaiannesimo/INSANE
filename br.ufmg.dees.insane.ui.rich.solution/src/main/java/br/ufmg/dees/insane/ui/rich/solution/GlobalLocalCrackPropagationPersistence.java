@@ -71,7 +71,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setImposeAsymptoticSolution(true);
       smTest.simulationManager.setMode(3);
-      // smTest.simulationManager.setMode(0);
+//       smTest.simulationManager.setMode(0);
 
       // -----------------------------------------------------------------------------
 
@@ -98,10 +98,10 @@ public class GlobalLocalCrackPropagationPersistence {
 //      smTest.simulationManager.setCyclesErrorTolerance(0.01);
 
       // smTest.simulationManager.setlPanel(false);
-      // smTest.simulationManager.setCisalhamento(true);
+//       smTest.simulationManager.setCisalhamento(true);
       // smTest.simulationManager.setCisalhamentoInclinada(true);
 
-//       smTest.simulationManager.setOneCycle(true);
+      // smTest.simulationManager.setOneCycle(true);
 
       // -----------------------------------------------------------------------------
 
@@ -109,10 +109,17 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setLocalProblemAdaptivity(true);
 
-      smTest.simulationManager.setEnrichmentController(0.8);
+      smTest.simulationManager.setEnrichmentController(0.5);
       smTest.simulationManager.setIterMax(5);
-      smTest.simulationManager.setGlobalErrorTolerance(0.02);
-      smTest.simulationManager.setOneLayerEnrichment(true);
+      smTest.simulationManager.setGlobalErrorTolerance(0.015);
+
+
+      // smTest.simulationManager.setCompleteShapeFunctions(true);
+      smTest.simulationManager.setCompletePolynomials(true);
+      
+      
+//    smTest.simulationManager.setOneLayerEnrichment(true);
+//      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
 
       // -----------------------------------------------------------------------------
 
@@ -185,27 +192,27 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
 
       // Enrichment radius
-      double enrichmentRadius = 0.25;
+      double enrichmentRadius = 0.60;
       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
       // Only OD enrichments
-      // boolean onlyOD = true;
-      // smTest.simulationManager.setOnlyODenrichments(onlyOD);
+       boolean onlyOD = false;
+       smTest.simulationManager.setOnlyODenrichments(onlyOD);
 
       // Lins 2019
       boolean lins2019 = true;
       smTest.simulationManager.setLins2019(lins2019);
 
       // Lins 2019 with minimal enrichments
-      boolean linsMinimal = true;
-      smTest.simulationManager.setLinsMinimal1Edge(linsMinimal);
+       boolean linsMinimal = true;
+       smTest.simulationManager.setLinsMinimal1Edge(linsMinimal);
+
+      // Crack enrichment in the local model:
+//      smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // GFEM Analysis
       boolean gfemAnalysis = false;
       smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
-
-      // Crack enrichment in the local model:
-      // smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // -----------------------------------------------------------------------------
 
@@ -251,24 +258,27 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-       EnrichmentType enrich = new PolynomialEnrichment();
-       enrich.setLabel("Poly1");
-       ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-       enrichmentParametersX.add(1);
-       enrichmentParametersX.add(0);
-      
-       ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-       enrichmentParametersY.add(0);
-       enrichmentParametersY.add(1);
-      
-       ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-       enrichmentParametersZ.add(0);
-       enrichmentParametersZ.add(0);
-      
-       enrich.setEnrichmentParameterX(enrichmentParametersX);
-       enrich.setEnrichmentParameterY(enrichmentParametersY);
-       enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-       enrichList.add(enrich);
+//      EnrichmentType enrich = new PolynomialEnrichment();
+//      enrich.setLabel("Poly1");
+//      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//      enrichmentParametersX.add(1);
+//      enrichmentParametersX.add(0);
+//      enrichmentParametersX.add(1);
+//
+//      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//      enrichmentParametersY.add(0);
+//      enrichmentParametersY.add(1);
+//      enrichmentParametersY.add(1);
+//
+//      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//      enrichmentParametersZ.add(0);
+//      enrichmentParametersZ.add(0);
+//      enrichmentParametersZ.add(0);
+//
+//      enrich.setEnrichmentParameterX(enrichmentParametersX);
+//      enrich.setEnrichmentParameterY(enrichmentParametersY);
+//      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//      enrichList.add(enrich);
 
       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
