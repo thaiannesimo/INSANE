@@ -110,7 +110,7 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setLocalProblemAdaptivity(true);
 
       smTest.simulationManager.setEnrichmentController(0.5);
-      smTest.simulationManager.setIterMax(5);
+      smTest.simulationManager.setIterMax(3);
       smTest.simulationManager.setGlobalErrorTolerance(0.015);
 
 
@@ -119,7 +119,7 @@ public class GlobalLocalCrackPropagationPersistence {
       
       
 //    smTest.simulationManager.setOneLayerEnrichment(true);
-//      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
 
       // -----------------------------------------------------------------------------
 
@@ -258,27 +258,27 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//      EnrichmentType enrich = new PolynomialEnrichment();
-//      enrich.setLabel("Poly1");
-//      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-//      enrichmentParametersX.add(1);
-//      enrichmentParametersX.add(0);
-//      enrichmentParametersX.add(1);
-//
-//      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-//      enrichmentParametersY.add(0);
-//      enrichmentParametersY.add(1);
-//      enrichmentParametersY.add(1);
-//
-//      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-//      enrichmentParametersZ.add(0);
-//      enrichmentParametersZ.add(0);
-//      enrichmentParametersZ.add(0);
-//
-//      enrich.setEnrichmentParameterX(enrichmentParametersX);
-//      enrich.setEnrichmentParameterY(enrichmentParametersY);
-//      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-//      enrichList.add(enrich);
+      EnrichmentType enrich = new PolynomialEnrichment();
+      enrich.setLabel("Poly1");
+      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+      enrichmentParametersX.add(1);
+      enrichmentParametersX.add(0);
+      enrichmentParametersX.add(1);
+
+      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+      enrichmentParametersY.add(0);
+      enrichmentParametersY.add(1);
+      enrichmentParametersY.add(1);
+
+      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+      enrichmentParametersZ.add(0);
+      enrichmentParametersZ.add(0);
+      enrichmentParametersZ.add(0);
+
+      enrich.setEnrichmentParameterX(enrichmentParametersX);
+      enrich.setEnrichmentParameterY(enrichmentParametersY);
+      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+      enrichList.add(enrich);
 
       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 

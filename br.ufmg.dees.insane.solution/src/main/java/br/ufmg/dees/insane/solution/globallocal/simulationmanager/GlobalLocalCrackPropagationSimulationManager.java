@@ -214,7 +214,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Creating the polynomial enrichments:
     ((LocalSetuperGfem) this.localSetuper).setPolynomialEnrichments();
 
-    // this.enrichWithPolynomials(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList());
+//     this.enrichWithPolynomials(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList());
 
     // Model localModel =
     // this.getGlobalLocalDataManager().getLocalModelsList().get(0);
@@ -505,6 +505,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void enrichWithPolynomials(ArrayList<Node> nodesList) {
     this.selectedNodes.add(nodesList.size());
+    
+    System.out.println("Number of nodes = " + nodesList.size());
+
 
     PolynomialEnrichment poly1 = this.getPoly1();
     PolynomialEnrichment poly2 = this.getPoly2();
@@ -2314,6 +2317,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.selectedNodes.add(nodesList.size());
 
     System.out.println("\n......................Enriching new nodes with crack functions! ");
+    System.out.println("Number of nodes = " + nodesList.size());
 
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
@@ -2338,7 +2342,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ArrayList<String> dofLabels = localModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     for (Node node : nodesList) {
-      System.out.println(node.getLabel());
+//      System.out.println(node.getLabel());
 
       // Assigns Crack Enrichment Mode I
 
