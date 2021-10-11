@@ -26,15 +26,18 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLaw;
+
 import java.io.Serializable;
 
 /**
  * Class that represents the linear bond law.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012
  */
 
-public class LinearBondLaw implements BondLaw, Serializable {
+public class LinearBondLaw implements BondLaw, CohesiveLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -50,6 +53,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
+   * 
    * @param el el
    */
   public LinearBondLaw(double el) {
@@ -59,6 +63,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns E.
+   * 
    * @return the e
    */
   public double getE() {
@@ -67,6 +72,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Sets E.
+   * 
    * @param e e
    */
   public void setE(double e) {
@@ -85,6 +91,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of tangent modulus for a given slip.
+   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -94,6 +101,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
+   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -103,6 +111,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
+   * 
    * @param slip slip
    * @return stress
    */

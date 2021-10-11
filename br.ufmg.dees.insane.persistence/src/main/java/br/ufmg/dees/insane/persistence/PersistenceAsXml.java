@@ -3497,7 +3497,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } else if (mat instanceof BrittleMaterial) {
                 mat.setMaterialValues(BrittleMaterial.KAPPA_0, Double.parseDouble(text));
               }
-              //mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+              // mat.setMaterialValues(ExponentialDamage.KAPPA_0,
+              // Double.parseDouble(text));
             }
             // Read "<KAPPA_F ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
@@ -5431,7 +5432,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     }
   }
-  
+
   /**
    * getCohesiveLaw.
    * 
@@ -5441,18 +5442,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   private CohesiveLaw getCohesiveLaw(String ns, OMElement xmlElement) {
     CohesiveLaw cl = null;
-//    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("EligehausenBondLaw")) {
-//      bl = new EligehausenBondLaw();
-//    }
-//    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HawkinsBondLaw")) {
-//      bl = new HawkinsBondLaw();
-//    }
-//    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearBondLaw")) {
-//      bl = new LinearBondLaw();
-//    }
-//    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DoerrBondLaw")) {
-//      bl = new DoerrBondLaw();
-//    }
+
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearBondLaw")) {
+      cl = new LinearBondLaw();
+    }
     if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgES")) {
       cl = new CohesiveLawHillerborgEs();
     }
@@ -5479,107 +5472,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     OMElement internalXmlElement;
     String text;
-    if (cl instanceof EligehausenBondLaw) {
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s1"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setS1(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s2"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setS2(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s3"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setS3(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauMax"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setTmax(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauF"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setTf(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((EligehausenBondLaw) cl).setAlpha(Double.parseDouble(text));
-      }
-    }
-    if (cl instanceof HawkinsBondLaw) {
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s1"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setS1(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s2"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setS2(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s3"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setS3(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauMax"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setTmax(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauF"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setTf(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "Tau1"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((HawkinsBondLaw) cl).setT1(Double.parseDouble(text));
-      }
-    }
+
     if (cl instanceof LinearBondLaw) {
       internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "E"));
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
         ((LinearBondLaw) cl).setE(Double.parseDouble(text));
-      }
-    }
-    if (cl instanceof DoerrBondLaw) {
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA1"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setAlpha1(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA2"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setAlpha2(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA3"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setAlpha3(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA4"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setAlpha4(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "fct"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setFct(Double.parseDouble(text));
-      }
-      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "sf"));
-      if (!(internalXmlElement == null)) {
-        text = internalXmlElement.getText().trim();
-        ((DoerrBondLaw) cl).setSf(Double.parseDouble(text));
       }
     }
 
@@ -5655,7 +5553,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     }
   }
-  
+
   /**
    * This method fill the Degeneration list.
    * 
