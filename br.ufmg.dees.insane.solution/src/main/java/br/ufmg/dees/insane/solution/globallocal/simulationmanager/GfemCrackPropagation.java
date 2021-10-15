@@ -591,7 +591,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    * @param nodesList
    */
   public void enrichWithPolynomials(ArrayList<Node> nodesList) {
+    
     this.selectedNodes.add(nodesList.size());
+    
+    System.out.println("Number of nodes = " + nodesList.size());
 
     PolynomialEnrichment poly1 = this.getPoly1();
     PolynomialEnrichment poly2 = this.getPoly2();
@@ -665,8 +668,12 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         StringPointValues newDofLabels = new StringPointValues();
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
+        
         // Considerando que o poly adaptativo foi adicionado por último: retiro
-        // os últimos
+        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
+        // com função de trinca (processo p partindo de poly em todos os nós,
+        // por exemplo). Neste caso, os dof labels podem ficar com nomes
+        // trocados. Mas o tamanho permanece certo.
         for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
           newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
         }
@@ -703,7 +710,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         // Adding DOFS:
         for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
         }
 
         // Including restraints (all false):
@@ -732,7 +739,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         int numberOfParameters = poly.getNumberOfParameters();
 
         for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
         }
 
         // Including restraints (all false):
@@ -795,12 +802,15 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     this.selectedNodes.add(nodesList.size());
 
     System.out.println("\n......................Enriching new nodes with crack functions! ");
+    System.out.println("Number of nodes = " + nodesList.size());
 
     Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
 
     // Creating the crack enrichments:
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
+    
+    // Used in "enrichWithBranchFunctions()" - ZZBDErrorEstimator:
     crack.getEnrichedNodesByCrackEnrLastPoint().addAll(nodesList);
 
     IPoint3d lastP = crack.getLastPoint();
@@ -808,10 +818,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     CrackEnrichmentMode1 enrichmentCrack1LastPoint = new CrackEnrichmentMode1();
     CrackEnrichmentMode2 enrichmentCrack2LastPoint = new CrackEnrichmentMode2();
 
-    enrichmentCrack1LastPoint.setLabel("D0" + "-crackEnrModeIILastP");
+    enrichmentCrack1LastPoint.setLabel("D0" + "-crackEnrModeILastP");
     enrichmentCrack1LastPoint.setDiscontinuity(crack, lastP, -1.0, 0.5, this.getInitialSecondTheta());
 
-    enrichmentCrack2LastPoint.setLabel("D0" + "-crackEnrModeILastP");
+    enrichmentCrack2LastPoint.setLabel("D0" + "-crackEnrModeIILastP");
     enrichmentCrack2LastPoint.setDiscontinuity(crack, lastP, 0.3333333, 0.5, this.getInitialSecondTheta());
 
     ArrayList<String> dofLabels = globalModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
@@ -827,7 +837,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        if (!previousEnrichment.isEmpty()) {
           for (EnrichmentType enrichmentType : previousEnrichment) {
             newEnrichment.add(enrichmentType);
 
@@ -835,7 +844,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           newEnrichment.add(enrichmentCrack1LastPoint);
 
           node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-        }
 
       } else {
         ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();

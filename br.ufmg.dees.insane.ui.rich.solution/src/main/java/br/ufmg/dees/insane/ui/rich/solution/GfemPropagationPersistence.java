@@ -73,12 +73,12 @@ public class GfemPropagationPersistence {
     simulationManager.setImposeAsymptoticSolution(true);
     simulationManager.setMode(3);
 
-    simulationManager.setEnrichmentController(0.4);
+    simulationManager.setEnrichmentController(0.8);
     simulationManager.setIterMax(5);
     simulationManager.setGlobalErrorTolerance(0.005);
 //    simulationManager.setOneLayerEnrichment(true);
     
-    simulationManager.setCrackFunctionsAdaptivity(true);
+//    simulationManager.setCrackFunctionsAdaptivity(true);
     
 //    simulationManager.setCompleteShapeFunctions(true);
     simulationManager.setCompletePolynomials(true);

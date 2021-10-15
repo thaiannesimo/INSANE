@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -24,6 +25,7 @@ import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -84,6 +86,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
+    
+    localModelsList.trimToSize();
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
     System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
 
@@ -99,8 +103,6 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void setUpLocalProblem() {
 
     // Setting the global element and the boundary information:
-
-    System.out.println("\nStarting setGlobalElementAndBoundaryInfo()...");
 
     if (this.simulationManager.islPanel()) {
       // this.enrichingNodes();
@@ -119,7 +121,9 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @author Gabriela Fonseca
    */
   public void setUpLocalProblemAdaptivity() {
-    this.removeDegenerations();
+
+    ((GlobalSetuperGfem) this.simulationManager.getGlobalProblemSetuper()).setStep2();
+    ((GlobalSetuperGfem) this.simulationManager.getGlobalProblemSetuper()).eraseGlobalLocalDofs();
 
   }
 

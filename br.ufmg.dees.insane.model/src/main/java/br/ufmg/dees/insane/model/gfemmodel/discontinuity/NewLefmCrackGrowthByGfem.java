@@ -338,7 +338,7 @@ public class NewLefmCrackGrowthByGfem {
 
   public void buildNotch() {
     // long startTime = System.currentTimeMillis();
-    System.out.println("\nStarting build notch");
+//    System.out.println("\nStarting build notch");
 
     if (!this.isLins2019()) {
 
@@ -2940,7 +2940,7 @@ public class NewLefmCrackGrowthByGfem {
 //      }
 //    }
 
-    System.out.println("\nNodes enriched with Crack Enrichment functions = " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+    System.out.println("\nNodes enriched with Crack Enrichment functions: " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

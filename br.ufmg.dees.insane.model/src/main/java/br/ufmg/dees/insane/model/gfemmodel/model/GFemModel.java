@@ -114,6 +114,9 @@ public class GFemModel extends FemModel {
   public ArrayList<EnrichmentType> getEnrichList() {
     return enrich;
   }
+  
+  
+
 
   /**
    * add.

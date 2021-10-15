@@ -224,6 +224,8 @@ public class LocalProblemParser {
         }
 
         if (enrichment instanceof PolynomialEnrichment) {
+          
+          node.setPolynomialOrder(1);
 
           ArrayList<String> enrichmentDofLabels = new ArrayList<String>();
           enrichmentDofLabels.addAll(dofLabels);
@@ -318,6 +320,10 @@ public class LocalProblemParser {
           integrationOrder[2] = 0;
 
         }
+        
+        integrationOrder[0] = 5;
+        integrationOrder[1] = 5;
+        integrationOrder[2] = 0;
 
          if (lins2019) {
          integrationOrder[0] = 8;
@@ -325,9 +331,7 @@ public class LocalProblemParser {
          integrationOrder[2] = 0;
          }
          
-         integrationOrder[0] = 8;
-         integrationOrder[1] = 8;
-         integrationOrder[2] = 0;
+       
 
         element.setIntegrationOrder(integrationOrder);
       }

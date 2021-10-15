@@ -17,8 +17,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since October 2020
  */
 public interface RecoveryBasedErrorEstimator {
-  
-  
+
   /**
    * Init the error calculation
    */
@@ -32,21 +31,11 @@ public interface RecoveryBasedErrorEstimator {
   /**
    * Returns the independent vector for error calculation.
    */
-  public abstract IVector getIndependentVector() throws Exception ;
+  public abstract IVector getIndependentVector() throws Exception;
 
   /**
    * /** Returns the nodal parameters of the recovered stresses.
    */
   public abstract IVector getNodalParameters() throws Exception;
-
-  /**
-   * Returns the estimated error in the energy norm for Element "e"
-   */
-  public abstract double getElementEstimatedEnergyNormError(GFemElement e) throws Exception;
-
-  /**
-   * Returns the estimated error in the energy norm of the model
-   */
-  public abstract double getGlobalEstimatedEnergyNormError() throws Exception;
 
 }

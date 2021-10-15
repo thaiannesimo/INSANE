@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -208,11 +210,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public ArrayList<ArrayList<Double>> xDevmultSGFEM;
 
   public ArrayList<ArrayList<Double>> yDevmultSGFEM;
-  
-  public int polynomialOrder = 0;
-  
-  public double cloudError;
 
+  public int polynomialOrder = 0;
+
+  public double cloudError;
+  
+  public ArrayList<IMatrix> adList;
+  
+  public ArrayList<IVector> fdList;
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -355,6 +360,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public void setNodeValues(String key, ArrayList<EnrichmentType> enrichmentType) {
     this.nodeValues.put(key, enrichmentType);
+
   }
 
   /**
@@ -549,25 +555,26 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public void init(PointValues dofLabels) {
     this.setNodeValues(DOF_LABELS, dofLabels);
     DoublePointValues stateVar = new DoublePointValues();
-//    DoublePointValues derivedStateVar = new DoublePointValues();
-//    DoublePointValues secondDerivedStateVar = new DoublePointValues();
-//    DoublePointValues dualVar = new DoublePointValues();
+    // DoublePointValues derivedStateVar = new DoublePointValues();
+    // DoublePointValues secondDerivedStateVar = new DoublePointValues();
+    // DoublePointValues dualVar = new DoublePointValues();
     DoublePointValues unknowDualVar = new DoublePointValues();
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabels.getSize(); i++) {
       stateVar.addPointValue(0.0);
-//      derivedStateVar.addPointValue(0.0);
-//      secondDerivedStateVar.addPointValue(0.0);
-//      dualVar.addPointValue(0.0);
+      // derivedStateVar.addPointValue(0.0);
+      // secondDerivedStateVar.addPointValue(0.0);
+      // dualVar.addPointValue(0.0);
       unknowDualVar.addPointValue(0.0);
       equations.addPointValue(0);
     }
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
-//    this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
-//    this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+    // this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+    // this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE,
+    // secondDerivedStateVar);
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
     this.setNodeValues(Node.EQUATIONS, equations);
-//    this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    // this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
   }
 
   /**
@@ -716,6 +723,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   public void setCloudError(double cloudError) {
     this.cloudError = cloudError;
+  }
+
+  public ArrayList<IMatrix> getAdList() {
+    return adList;
+  }
+
+  public void setAdList(ArrayList<IMatrix> adList) {
+    this.adList = adList;
+  }
+
+  public ArrayList<IVector> getFdList() {
+    return fdList;
+  }
+
+  public void setFdList(ArrayList<IVector> fdList) {
+    this.fdList = fdList;
   }
 
 }

@@ -114,6 +114,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   ArrayList<Double> estError_Adap = new ArrayList<Double>();
   ArrayList<Double> ratios = new ArrayList<Double>();
   ArrayList<Double> effectivityIndexesLocalProblem = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexesAdapLocalProblem = new ArrayList<Double>();
   ArrayList<Double> effectivityIndexesLocalProblemAdap = new ArrayList<Double>();
 
   // END ATTRIBUTES
@@ -157,6 +158,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void executeAdaptiveLEFM() {
 
+    this.zz_GlobalProblem = new ZZBDErrorEstimator((GFemModel) this.getGlobalLocalDataManager().getGlobalModel(), 201);
+
+    this.zz_EnrichedGlobalProblem = new ZZBDErrorEstimator((GFemModel) this.getGlobalLocalDataManager().getGlobalModel(), 201);
+
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
     this.listOfLastPoints.add(this.getInitialSecondPoint());
 
@@ -187,11 +192,23 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveGlobalLocalCyclesWithStopCriterion();
 
       } else {
-        this.solveGlobalLocalCycles();
-      }
 
-      if (this.localProblemAdaptivity) {
-         this.localProblemAdaptivity();
+        if (this.isCoupledAdaptivity()) {
+
+          this.solveGlobalLocalCyclesCoupledAdaptivity();
+
+        } else {
+
+          this.solveGlobalLocalCycles();
+
+          if (this.localProblemAdaptivity) {
+
+            ((GlobalSetuperGfem) globalSetuper).setStep2();
+            ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+            this.localProblemAdaptivity();
+          }
+        }
+
       }
 
       // Prepares the solution for the next propagation step:
@@ -211,29 +228,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
+    // Preparing the global and local models:
+    // ((LocalSetuperGfem) localSetuper).setUpLocalProblemAdaptivity();
+
     // Creating the polynomial enrichments:
     ((LocalSetuperGfem) this.localSetuper).setPolynomialEnrichments();
 
-//     this.enrichWithPolynomials(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList());
-
-    // Model localModel =
-    // this.getGlobalLocalDataManager().getLocalModelsList().get(0);
-    // ArrayList<Element> boundaryElements =
-    // this.getGlobalLocalDataManager().getModelBoundaryElements(localModel);
-    // ArrayList<Node> boundaryNodes = new ArrayList<Node>();
-    // for (Element e : boundaryElements) {
-    // for (ElementNode elmN : e.getIncidence()) {
-    // Node n = elmN.getNode();
-    // if (!boundaryNodes.contains(n)) {
-    // boundaryNodes.add(n);
-    // }
-    // }
-    // }
-    //
-    // this.enrichWithPolynomials(boundaryNodes);
-    // ArrayList<Node> n1 =
-    // this.getInteractionIntegrationNodes(this.getRadius());
-    // this.enrichWithPolynomials(n1);
+    // this.enrichWithPolynomials(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList());
 
     // The maximum number of iterations:
     int iterMax = this.getIterMax();
@@ -253,15 +254,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         // Searching for nodes to be enriched, with the initial value of v:
         ArrayList<Node> nodesToBeEnriched = this.selectAdaptiveEnrichedNodes();
-
-        // ArrayList<Node> interactionnodes =
-        // this.getInteractionIntegrationNodes(this.getRadius());
-        //
-        // for(Node n: interactionnodes) {
-        // if(!nodesToBeEnriched.contains(n)) {
-        // nodesToBeEnriched.add(n);
-        // }
-        // }
 
         if (this.isOneLayerEnrichment()) {
           nodesToBeEnriched = this.addAditionalLayer(nodesToBeEnriched);
@@ -350,35 +342,45 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           this.enrichWithPolynomials(nodesToBeEnriched);
         }
 
-        // Preparing the local model:
-        ((LocalSetuperGfem) localSetuper).setUpLocalProblemAdaptivity();
-
+        // SOLVING THE LOCAL PROBLEM
+        ((LocalSetuperGfem) this.localSetuper).removeDegenerations();
         this.solveLocalProblem();
 
-        // Printing the SIFs:
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nkI = " + sifs.get(0));
-        kI_Adap.add(sifs.get(0));
-        System.out.println("kII = " + sifs.get(1));
-        kII_Adap.add(sifs.get(1));
+        this.calculateStressIntensityFactors();
+
+        this.calculateLocalProblemError();
+
+        localModelDofs.add(((SteadyState) localSolution).getNgl());
+        this.selectedNodes.add(nodesToBeEnriched.size());
+
+        this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+        if (this.isLins2019()) {
+          this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+
+          this.effectivityIndexesAdapLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+        }
 
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
 
         // Storing the results of the current iteration:
-        this.settingIterationResults();
 
+        if (!this.isCoupledAdaptivity()) {
+          this.settingIterationResults();
+        }
         // Checking the global error again:
-        stopGlobalError = this.checkGlobalError();
+        // stopGlobalError = this.checkGlobalError();
 
         // repeat until the global error is achieved or the last iteration is
         // performed.
       } while (!stopGlobalError && iter < iterMax);
 
       // Printing all the results:
-      this.printAdaptivityResults();
 
+      if (!this.isCoupledAdaptivity()) {
+        this.printAdaptivityResults();
+      }
     }
 
   }
@@ -504,10 +506,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @param nodesList
    */
   public void enrichWithPolynomials(ArrayList<Node> nodesList) {
-    this.selectedNodes.add(nodesList.size());
-    
-    System.out.println("Number of nodes = " + nodesList.size());
 
+    System.out.println("Number of nodes = " + nodesList.size());
 
     PolynomialEnrichment poly1 = this.getPoly1();
     PolynomialEnrichment poly2 = this.getPoly2();
@@ -538,7 +538,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         order = 3;
       }
 
-      // System.out.println("Node " + node.getLabel() + " order = " + order);
+      System.out.println("Node " + node.getLabel() + " order = " + order);
 
       // Setting the polynomial order:
       node.setPolynomialOrder(order);
@@ -581,8 +581,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         StringPointValues newDofLabels = new StringPointValues();
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
+
         // Considerando que o poly adaptativo foi adicionado por último: retiro
-        // os últimos
+        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
+        // com função de trinca (processo p partindo de poly em todos os nós,
+        // por exemplo). Neste caso, os dof labels podem ficar com nomes
+        // trocados. Mas o tamanho permanece certo.
         for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
           newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
         }
@@ -619,7 +623,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         // Adding DOFS:
         for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
         }
 
         // Including restraints (all false):
@@ -648,7 +652,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         int numberOfParameters = poly.getNumberOfParameters();
 
         for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E" + (j + 1));
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
         }
 
         // Including restraints (all false):
@@ -708,26 +712,48 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void settingIterationResults() {
 
-    exactError_Adap.add(this.exactRelativeErrorsLocalProblem.get(this.exactRelativeErrorsLocalProblem.size() - 1));
+    if (this.isLins2019()) {
+      exactError_Adap.add(this.exactRelativeErrorsLocalProblem.get(this.exactRelativeErrorsLocalProblem.size() - 1));
 
-    estError_Adap.add(this.estimatedRelativeErrorsLocalProblem.get(this.estimatedRelativeErrorsLocalProblem.size() - 1));
+      estError_Adap.add(this.estimatedRelativeErrorsLocalProblem.get(this.estimatedRelativeErrorsLocalProblem.size() - 1));
 
-    double globalError = this.zz_LocalProblem.getGlobalEstError();
-    double solutionNorm = 0.0;
-    try {
-      solutionNorm = this.zz_LocalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList());
-    } catch (Exception e1) {
-      e1.printStackTrace();
+      double globalError = this.zz_LocalProblem.getGlobalEstError();
+      double solutionNorm = 0.0;
+      try {
+        solutionNorm = this.zz_LocalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double ratio = globalError / (solutionNorm);
+      ratios.add(ratio);
+
+      this.vList.add(this.enrichmentController);
+
+      this.effectivityIndexesLocalProblemAdap.add(this.effectivityIndexesLocalProblem.get(this.effectivityIndexesLocalProblem.size() - 1));
+
+      localModelDofs.add(((SteadyState) localSolution).getNgl());
     }
 
-    double ratio = globalError / (solutionNorm);
-    ratios.add(ratio);
+    else if (this.isCisalhamento()) {
 
-    this.vList.add(this.enrichmentController);
+      estError_Adap.add(this.estimatedRelativeErrorsLocalProblem.get(this.estimatedRelativeErrorsLocalProblem.size() - 1));
 
-    this.effectivityIndexesLocalProblemAdap.add(this.effectivityIndexesLocalProblem.get(this.effectivityIndexesLocalProblem.size() - 1));
+      double globalError = this.zz_LocalProblem.getGlobalEstError();
+      double solutionNorm = 0.0;
+      try {
+        solutionNorm = this.zz_LocalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
 
-    localModelDofs.add(((SteadyState) localSolution).getNgl());
+      double ratio = globalError / (solutionNorm);
+      ratios.add(ratio);
+
+      this.vList.add(this.enrichmentController);
+
+      localModelDofs.add(((SteadyState) localSolution).getNgl());
+    }
 
   }
 
@@ -739,30 +765,54 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void printAdaptivityResults() {
     System.out.println("\n \n LOCAL PROBLEM ADAPTIVITY RESULTS:");
 
-    for (int i = 0; i < kI_Adap.size(); i++) {
+    if (this.isLins2019()) {
+      for (int i = 0; i < allkI.size(); i++) {
 
-      double kI = kI_Adap.get(i);
-      double kII = kII_Adap.get(i);
+        double kI = allkI.get(i);
+        double kII = allkII.get(i);
 
-      double kIError = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
+        double kIError = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
 
-      double kIIError = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+        double kIIError = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
 
-      double exact = exactError_Adap.get(i);
-      double est = estError_Adap.get(i);
+        double exact = exactError_Adap.get(i);
+        double est = estError_Adap.get(i);
 
-      double theta = effectivityIndexesLocalProblemAdap.get(i);
+        double theta = effectivityIndexesLocalProblemAdap.get(i);
 
-      double ratio = ratios.get(i);
+        double ratio = ratios.get(i);
 
-      int ngl = this.localModelDofs.get(i);
+        int ngl = this.localModelDofs.get(i);
 
-      int nodes = this.selectedNodes.get(i);
+        int nodes = this.selectedNodes.get(i);
 
-      double currentV = this.vList.get(i);
+        double currentV = this.vList.get(i);
 
-      System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + exact + " " + est + " " + theta + " " + ratio + " " + nodes + " " + currentV);
+        System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + exact + " " + est + " " + theta + " " + ratio + " " + nodes + " " + currentV);
+      }
+    } else if (this.isCisalhamento()) {
+      for (int i = 0; i < allkI.size(); i++) {
+
+        double kI = allkI.get(i);
+        double kII = allkII.get(i);
+
+        double kIError = (34.0 - kI) / 34.0;
+        double kIIError = (4.55 - kII) / 4.55;
+
+        double est = estError_Adap.get(i);
+
+        double ratio = ratios.get(i);
+
+        int ngl = this.localModelDofs.get(i);
+
+        int nodes = this.selectedNodes.get(i);
+
+        double currentV = this.vList.get(i);
+
+        System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + est + " " + ratio + " " + nodes + " " + currentV);
+      }
     }
+
   }
 
   /**
@@ -807,21 +857,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.addAllCracks();
     }
 
-    // SOLVES THE LOCAL PROBLEM
+    // SOLVING THE LOCAL PROBLEM
     this.solveLocalProblem();
 
-    // Calculating the error in the fixed region:
-    if (this.isLins2019()) {
-      this.calculateFixedRegionError();
-    }
+    this.calculateStressIntensityFactors();
 
-    // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
-    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
-    this.allkI.add(sifsFirstCycle.get(0));
-    this.allkII.add(sifsFirstCycle.get(1));
-    System.out.println("\nkI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
+    this.calculateLocalProblemError();
 
-    // Output file - local model
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
@@ -874,24 +916,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // *********************************** LOCAL PROBLEM
         // ***********************************
 
-        // SOLVES THE LOCAL PROBLEM
+        // SOLVING THE LOCAL PROBLEM
         this.solveLocalProblem();
 
-        // Calculating the error in the fixed region:
-        if (this.isLins2019()) {
-          this.calculateFixedRegionError();
-        }
+        this.calculateStressIntensityFactors();
 
-        // Calculates the Stress Intensity Factors for the current Global-Local
-        // Cycle
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0));
-        System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+        this.calculateLocalProblemError();
 
-        this.allkI.add(sifs.get(0));
-        this.allkII.add(sifs.get(1));
-
-        // Output file - local model
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
@@ -922,10 +953,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     this.printCyclesResults();
 
-    ((GlobalSetuperGfem) globalSetuper).setStep2();
-    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-    ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
   }
 
   /**
@@ -954,6 +981,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Builds a new local model at the beginning of each global-local cycle:
     localSetuper.buildLocalProblem();
     this.setUpLocalProblem();
+    this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0), 201);
 
     // Adds the initial notch for the first crack propagation step:
     if (this.stepNumber == 0) {
@@ -964,24 +992,21 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.addAllCracks();
     }
 
-    // SOLVES THE LOCAL PROBLEM
+    // SOLVING THE LOCAL PROBLEM
     this.solveLocalProblem();
 
-    // Calculating the error in the fixed region:
-    if (this.isLins2019()) {
-      this.calculateFixedRegionError();
-    }
+    this.calculateStressIntensityFactors();
 
-    // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
-    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
-    this.allkI.add(sifsFirstCycle.get(0));
-    this.allkII.add(sifsFirstCycle.get(1));
-    System.out.println("\nkI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
+    this.calculateLocalProblemError();
 
-    // Output file - local model
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
+
+    // Calculating the error in the fixed region:
+    // if (this.isLins2019()) {
+    // this.calculateFixedRegionError();
+    // }
 
     // *********************************** ENRICHED GLOBAL PROBLEM
     // ***********************************
@@ -1032,32 +1057,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // *********************************** LOCAL PROBLEM
         // ***********************************
 
-        // SOLVES THE LOCAL PROBLEM
+        // SOLVING THE LOCAL PROBLEM
         this.solveLocalProblem();
 
-        // Calculating the error in the fixed region:
-        if (this.isLins2019()) {
-          this.calculateFixedRegionError();
-        }
+        this.calculateStressIntensityFactors();
 
-        // Calculates the Stress Intensity Factors for the current Global-Local
-        // Cycle
-        ArrayList<Double> sifs = this.getStressIntensityFactors();
-        System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0));
-        System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+        this.calculateLocalProblemError();
 
-        this.allkI.add(sifs.get(0));
-        this.allkII.add(sifs.get(1));
-
-        // Output file - local model
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
 
-        // ((GlobalSetuperGfem) globalSetuper).setStep2();
-        // ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-        // ((LocalSetuperGfem) localSetuper).removeDegenerations();
-        // this.localProblemAdaptivity();
+        // Calculating the error in the fixed region:
+        // if (this.isLins2019()) {
+        // this.calculateFixedRegionError();
+        // }
+
+        if (this.cycleNumber == 3) {
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+          this.localProblemAdaptivity();
+        }
 
         // *********************************** ENRICHED GLOBAL PROBLEM
         // ***********************************
@@ -1071,22 +1090,177 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // Updates the cycle number:
         this.cycleNumber = this.cycleNumber + 1;
 
-      } while (this.cycleNumber < 4);
+      } while (this.cycleNumber < this.getNumberOfCycles());
     }
 
     if (!this.isTransferExactStresses()) {
       this.printCyclesResults();
 
+    }
+  }
+
+  /**
+   * Executes the solution of Global-Local Cycles - until the convergence of kI.
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public void solveGlobalLocalCyclesCoupledAdaptivity() {
+
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    if (this.stepNumber > 0) {
+
       ((GlobalSetuperGfem) globalSetuper).setStep2();
       ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
       ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+    }
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    // Adds the initial notch for the first crack propagation step:
+    if (this.stepNumber == 0) {
+      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    } else if (this.stepNumber != 0) {
+      // Adds all the crack segments for the current propagation step:
+      this.addAllCracks();
+    }
+
+    // SOLVING THE LOCAL PROBLEM
+    this.solveLocalProblem();
+
+    this.calculateStressIntensityFactors();
+
+    this.calculateLocalProblemError();
+
+    localModelDofs.add(((SteadyState) localSolution).getNgl());
+    this.selectedNodes.add(0);
+
+    this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+    if (this.isLins2019()) {
+      this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+
+      this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+      this.effectivityIndexesAdapLocalProblem.add(0.0);
+    }
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // Calculating the error in the fixed region:
+    // if (this.isLins2019()) {
+    // this.calculateFixedRegionError();
+    // }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    if (!this.isTransferExactStresses()) {
+      this.solveEnrichedGlobalProblem();
+      this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
+      if (this.isWriteOutputFile()) {
+        // sendMessage();
+      }
+    }
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    if (!this.isOneCycle()) {
+      do {
+
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+        }
+
+        if (this.isAdaptiveGlobalLocalCycles()) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+
+          // Adds the initial notch for the first crack propagation step:
+          if (this.stepNumber == 0) {
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          } else if (this.stepNumber != 0) {
+            // Adds all the crack segments for the current propagation step:
+            this.addAllCracks();
+          }
+
+        }
+
+        // *********************************** LOCAL PROBLEM
+        // ***********************************
+
+        // SOLVING THE LOCAL PROBLEM
+        this.solveLocalProblem();
+
+        this.calculateLocalProblemError();
+
+        // Calculating the error in the fixed region:
+        if (this.isLins2019()) {
+          this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+        }
+
+        // Output file - local model
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        // ((GlobalSetuperGfem) globalSetuper).setStep2();
+        // ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+
+//        if (this.cycleNumber == 3) {
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+          this.localProblemAdaptivity();
+//        }
+
+        // *********************************** ENRICHED GLOBAL PROBLEM
+        // ***********************************
+
+        this.solveEnrichedGlobalProblem();
+        this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
+        if (this.isWriteOutputFile()) {
+          // sendMessage();
+        }
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < this.getNumberOfCycles());
+    }
+
+    if (!this.isTransferExactStresses()) {
+      this.printCyclesResults();
+
     }
   }
 
   public void printCyclesResults() {
     // Printing informations:
 
-    if (this.localProblemAdaptivity) {
+    if (!this.isCoupledAdaptivity()) {
+
+      // if (this.localProblemAdaptivity) {
 
       for (int k = 0; k < this.cycleNumber; k++) {
         double kI = this.allkI.get(k);
@@ -1113,8 +1287,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         double relativeEstimatedError = this.estimatedRelativeErrorsLocalProblem.get(k);
         double thetaLocal = 0.0;
+
         if (this.isLins2019()) {
-          thetaLocal = relativeEstimatedError / relativeExactError;
+          thetaLocal = this.effectivityIndexesLocalProblem.get(k);
         }
 
         int numberOfEnrNodes = this.numberofEnrichedNodes.get(k);
@@ -1125,7 +1300,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         double thetaGlobal = 0.0;
         if (this.isLins2019()) {
           exactEnrGl = this.exactRelativeErrorsEnrGlobalProblem.get(k);
-          thetaGlobal = estEnrGl / exactEnrGl;
+          thetaGlobal = this.effectivityIndexesEnrGlobalProblem.get(k);
         }
 
         double estCrackedElements = this.estimatedErrorCrackedElementsGlobalProblem.get(k);
@@ -1171,7 +1346,97 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       }
 
-    } else {
+      // } else {
+      //
+      // for (int k = 0; k < this.cycleNumber; k++) {
+      // double kI = this.allkI.get(k);
+      // double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 *
+      // Math.PI);
+      //
+      // double kII = this.allkII.get(k);
+      // double kIIerror = 0.0;
+      //
+      // if (this.getMode() == 3) {
+      //
+      // kII = this.allkII.get(k);
+      // kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
+      // }
+      //
+      // double relativeErrorCrackRegion = 0.0;
+      //
+      // if (this.isLins2019()) {
+      //
+      // relativeErrorCrackRegion =
+      // this.exactRelativeErrorsCrackRegionLocalProblem.get(k);
+      //
+      // }
+      //
+      // int numberOfLocalElem = this.numberfLocalElements.get(k);
+      // int numberOfEnrNodes = this.numberofEnrichedNodes.get(k);
+      //
+      // double exactEnrGl = 0.0;
+      // if (this.isLins2019()) {
+      // exactEnrGl = this.exactRelativeErrorsEnrGlobalProblem.get(k);
+      // }
+      //
+      // double estEnrGl = this.estimatedRelativeErrorsEnrGlobalProblem.get(k);
+      //
+      // double estCrackedElements =
+      // this.estimatedErrorCrackedElementsGlobalProblem.get(k);
+      //
+      // if (this.getMode() == 3) {
+      //
+      // System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + "
+      // " + +relativeErrorCrackRegion + " " + numberOfLocalElem + " " +
+      // exactEnrGl + " " + estEnrGl + " " + 0 + " " + 0 + " "
+      // + numberOfEnrNodes + " " + estCrackedElements);
+      // }
+      //
+      // else if (this.getMode() == 1) {
+      // System.out.println(kI + " " + kIerror + " " + relativeErrorCrackRegion
+      // + " " + numberOfLocalElem + " " + exactEnrGl + " " + estEnrGl + " " + 0
+      // + " " + 0 + " " + numberOfEnrNodes + " "
+      // + estCrackedElements);
+      //
+      // } else {
+      //
+      // if (this.isCisalhamento()) {
+      // kIerror = (34.0 - kI) / 34.0;
+      // kIIerror = (4.55 - kII) / 4.55;
+      //
+      // System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + "
+      // " + numberOfLocalElem + " " + estEnrGl + " " + 0 + " " +
+      // numberOfEnrNodes + " " + estCrackedElements);
+      //
+      // }
+      //
+      // else if (this.isCisalhamentoInclinada()) {
+      // kIerror = (1.508238233 - kI) / 1.508238233;
+      // kIIerror = (-0.729428828 - kII) / -0.729428828;
+      //
+      // System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + "
+      // " + numberOfLocalElem + " " + estEnrGl + " " + 0 + " " +
+      // numberOfEnrNodes + " " + estCrackedElements);
+      //
+      // }
+      //
+      // else {
+      //
+      // // Lins 2015:
+      // kIerror = (423.9899061 - kI) / 423.9899061;
+      //
+      // System.out.println(kI + " " + kIerror + " " + numberOfLocalElem + " " +
+      // estEnrGl + " " + 0 + " " + numberOfEnrNodes + " " +
+      // estCrackedElements);
+      // }
+      // }
+      //
+      // }
+      // }
+    }
+
+    // COUPLED ADAPTIVITY:
+    else {
 
       for (int k = 0; k < this.cycleNumber; k++) {
         double kI = this.allkI.get(k);
@@ -1186,35 +1451,50 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
         }
 
-        double relativeErrorCrackRegion = 0.0;
+        double relativeExactError = 0.0;
 
         if (this.isLins2019()) {
 
-          relativeErrorCrackRegion = this.exactRelativeErrorsCrackRegionLocalProblem.get(k);
+          relativeExactError = this.exactRelativeErrorsLocalProblem.get(k);
 
         }
 
         int numberOfLocalElem = this.numberfLocalElements.get(k);
-        int numberOfEnrNodes = this.numberofEnrichedNodes.get(k);
 
-        double exactEnrGl = 0.0;
+        int ngl = this.localModelDofs.get(k);
+
+        double relativeEstimatedError = this.estimatedRelativeErrorsLocalProblem.get(k);
+        double thetaLocal = 0.0;
+        double thetaLocalAdap = 0.0;
         if (this.isLins2019()) {
-          exactEnrGl = this.exactRelativeErrorsEnrGlobalProblem.get(k);
+          thetaLocal = this.effectivityIndexesLocalProblem.get(k);
+          thetaLocalAdap = this.effectivityIndexesAdapLocalProblem.get(k);
         }
 
+        int numberOfEnrNodes = this.numberofEnrichedNodes.get(k);
+
         double estEnrGl = this.estimatedRelativeErrorsEnrGlobalProblem.get(k);
+        double exactEnrGl = 0.0;
+
+        double thetaGlobal = 0.0;
+        if (this.isLins2019()) {
+          exactEnrGl = this.exactRelativeErrorsEnrGlobalProblem.get(k);
+          thetaGlobal = this.effectivityIndexesEnrGlobalProblem.get(k);
+        }
 
         double estCrackedElements = this.estimatedErrorCrackedElementsGlobalProblem.get(k);
 
+        int selectedNodes = this.selectedNodes.get(k);
+
         if (this.getMode() == 3) {
 
-          System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + +relativeErrorCrackRegion + " " + numberOfLocalElem + " " + exactEnrGl + " " + estEnrGl + " " + 0 + " " + 0 + " "
-              + numberOfEnrNodes + " " + estCrackedElements);
+          System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + " " + numberOfLocalElem + " " + ngl + " " + selectedNodes + " " + relativeExactError + " " + relativeEstimatedError
+              + " " + thetaLocal + " " + thetaLocalAdap + " " + estCrackedElements + " " + exactEnrGl + " " + estEnrGl + " " + thetaGlobal + " " + numberOfEnrNodes);
         }
 
         else if (this.getMode() == 1) {
-          System.out.println(kI + " " + kIerror + " " + relativeErrorCrackRegion + " " + numberOfLocalElem + " " + exactEnrGl + " " + estEnrGl + " " + 0 + " " + 0 + " " + numberOfEnrNodes + " "
-              + estCrackedElements);
+          System.out.println(kI + " " + kIerror + " " + numberOfLocalElem + " " + ngl + " " + relativeExactError + " " + relativeEstimatedError + " " + thetaLocal + " " + thetaLocalAdap + " "
+              + estCrackedElements + " " + exactEnrGl + " " + estEnrGl + " " + thetaGlobal + " " + numberOfEnrNodes);
 
         } else {
 
@@ -1222,15 +1502,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
             kIerror = (34.0 - kI) / 34.0;
             kIIerror = (4.55 - kII) / 4.55;
 
-            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + numberOfLocalElem + " " + estEnrGl + " " + 0 + " " + numberOfEnrNodes + " " + estCrackedElements);
-
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + " " + numberOfLocalElem + " " + ngl + " " + relativeEstimatedError + " " + estCrackedElements + " " + estEnrGl
+                + " " + numberOfEnrNodes);
           }
 
           else if (this.isCisalhamentoInclinada()) {
             kIerror = (1.508238233 - kI) / 1.508238233;
             kIIerror = (-0.729428828 - kII) / -0.729428828;
 
-            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + numberOfLocalElem + " " + estEnrGl + " " + 0 + " " + numberOfEnrNodes + " " + estCrackedElements);
+            System.out.println(kI + " " + kIerror + " " + kII + " " + kIIerror + " " + " " + numberOfLocalElem + " " + ngl + " " + relativeEstimatedError + " " + estCrackedElements + " " + estEnrGl
+                + " " + numberOfEnrNodes);
 
           }
 
@@ -1239,13 +1520,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
             // Lins 2015:
             kIerror = (423.9899061 - kI) / 423.9899061;
 
-            System.out.println(kI + " " + kIerror + " " + numberOfLocalElem + " " + estEnrGl + " " + 0 + " " + numberOfEnrNodes + " " + estCrackedElements);
+            System.out.println(kI + " " + kIerror + " " + numberOfLocalElem + " " + ngl + " " + relativeEstimatedError + " " + estCrackedElements + " " + estEnrGl + " " + numberOfEnrNodes);
           }
         }
 
       }
-    }
 
+    }
     this.allkI.clear();
     this.allkII.clear();
     this.exactRelativeErrorsCrackRegionLocalProblem.clear();
@@ -1378,8 +1659,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
       this.aproxStrainEnergyLocalProblem.add(strainEnergy);
 
-      this.calculateLocalProblemError();
-
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -1425,28 +1704,28 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void calculateGlobalProblemError() {
 
+    this.setUpGlobalErrorCalculation();
+
+    try {
+      this.zz_GlobalProblem.calculateError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    double estError = zz_GlobalProblem.getGlobalEstError();
+    this.globalLocalDataManager.setGlobalProblemEstError(estError);
+
+  }
+
+  public void setUpGlobalErrorCalculation() {
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
     globalModel.setEnergyNormErrorEstimation(true);
 
     this.zz_GlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
 
-    try {
-      if (this.isLins2019()) {
-        this.zz_GlobalProblem.setAsymptoticProblem(true);
-        globalModel.setAsymptoticProblem(true);
-      }
-
-      if (this.islPanel()) {
-        this.zz_GlobalProblem.setlPanel(true);
-      }
-
-      this.zz_GlobalProblem.calculateError();
-
-      double estError = zz_GlobalProblem.getGlobalEstError();
-      this.globalLocalDataManager.setGlobalProblemEstError(estError);
-
-    } catch (Exception e) {
-      e.printStackTrace();
+    if (this.isLins2019()) {
+      this.zz_GlobalProblem.setAsymptoticProblem(true);
+      globalModel.setAsymptoticProblem(true);
     }
 
   }
@@ -1456,28 +1735,22 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void calculateLocalProblemError() {
 
-    GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
-    localModel.setEnergyNormErrorEstimation(true);
+    this.setUpLocalErrorCalculation();
 
-    this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel) localModel, 201);
     try {
-
-      if (this.isLins2019()) {
-        this.zz_LocalProblem.setAsymptoticProblem(true);
-        localModel.setAsymptoticProblem(true);
-      }
-
       this.zz_LocalProblem.calculateError();
-
-      this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
-      this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
-
-      this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
-
-      // this.globalLocalDataManager.setGlobalProblemEstError(estError);
-
     } catch (Exception e) {
       e.printStackTrace();
+    }
+
+    if (!this.isCoupledAdaptivity()) {
+      this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+
+      if (this.isLins2019()) {
+        this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+
+        this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+      }
     }
 
   }
@@ -1487,10 +1760,53 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void calculateEnrichedGlobalProblemError() {
 
+    this.setUpEnrichedGlobalErrorCalculation();
+    try {
+
+      this.zz_EnrichedGlobalProblem.calculateError();
+
+      this.globalLocalDataManager.setGlobalProblemEstError(this.zz_EnrichedGlobalProblem.getGlobalEstError());
+
+      this.estimatedRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeEstimatedError());
+
+      if (this.isLins2019()) {
+
+        this.exactRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeExactError());
+        this.effectivityIndexesEnrGlobalProblem.add(zz_EnrichedGlobalProblem.getEffectivityIndex());
+      }
+
+      ArrayList<Element> crackElements = ((LocalSetuperGfem) this.localSetuper).getCrackedElements();
+
+      double estErrorCrackedElements = this.zz_EnrichedGlobalProblem.getEstimatedRelativeError(crackElements);
+
+      this.estimatedErrorCrackedElementsGlobalProblem.add(estErrorCrackedElements);
+      System.out.println("\n Estimated relative error in the cracked elements = " + estErrorCrackedElements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  public void setUpLocalErrorCalculation() {
+    GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
+    localModel.setEnergyNormErrorEstimation(true);
+
+    this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel) localModel, 201);
+
+    if (this.isLins2019()) {
+      this.zz_LocalProblem.setAsymptoticProblem(true);
+      localModel.setAsymptoticProblem(true);
+    }
+
+    if (this.isGeometricalBranchFunctionsEnrichment()) {
+      zz_LocalProblem.setGeometricalBranchFunctionsEnrichment(true);
+    }
+  }
+
+  public void setUpEnrichedGlobalErrorCalculation() {
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
     globalModel.setEnergyNormErrorEstimation(true);
-
-    this.zz_EnrichedGlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
 
     this.zz_EnrichedGlobalProblem.setEnrichedGlobalProblem(true);
 
@@ -1516,31 +1832,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       crackslist.add(crackEnrGlobalProblem);
       ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
 
-    }
-
-    try {
-
-      this.zz_EnrichedGlobalProblem.calculateError();
-
-      this.globalLocalDataManager.setGlobalProblemEstError(this.zz_EnrichedGlobalProblem.getGlobalEstError());
-
-      this.estimatedRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeEstimatedError());
-
-      if (this.isLins2019()) {
-
-        this.exactRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeExactError());
-        this.effectivityIndexesEnrGlobalProblem.add(zz_EnrichedGlobalProblem.getEffectivityIndex());
-      }
-
-      ArrayList<Element> crackElements = ((LocalSetuperGfem) this.localSetuper).getCrackedElements();
-
-      double estErrorCrackedElements = this.zz_EnrichedGlobalProblem.getEstimatedRelativeError(crackElements);
-
-      this.estimatedErrorCrackedElementsGlobalProblem.add(estErrorCrackedElements);
-      System.out.println("\n Estimated relative error in the cracked elements = " + estErrorCrackedElements);
-
-    } catch (Exception e) {
-      e.printStackTrace();
     }
 
   }
@@ -1771,7 +2062,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    * @return ArrayList(Double)The first term is kI and the second is kII
    */
-  public ArrayList<Double> getStressIntensityFactors() {
+  public void calculateStressIntensityFactors() {
 
     ArrayList<Double> sifs = new ArrayList<Double>();
 
@@ -1795,7 +2086,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       penultimateCrack.calculateStressIntensityFactors();
     }
 
-    return sifs;
+    this.allkI.add(sifs.get(0));
+    this.allkII.add(sifs.get(1));
+    System.out.println("\nkI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0) + "\nkII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+
   }
 
   // /**
@@ -2314,8 +2608,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void enrichWithCrackFunctions(ArrayList<Node> nodesList) {
 
-    this.selectedNodes.add(nodesList.size());
-
     System.out.println("\n......................Enriching new nodes with crack functions! ");
     System.out.println("Number of nodes = " + nodesList.size());
 
@@ -2333,16 +2625,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     CrackEnrichmentMode1 enrichmentCrack1LastPoint = new CrackEnrichmentMode1();
     CrackEnrichmentMode2 enrichmentCrack2LastPoint = new CrackEnrichmentMode2();
 
-    enrichmentCrack1LastPoint.setLabel("D0" + "-crackEnrModeIILastP");
+    enrichmentCrack1LastPoint.setLabel("D0" + "-crackEnrModeILastP");
     enrichmentCrack1LastPoint.setDiscontinuity(crack, lastP, -1.0, 0.5, this.getInitialSecondTheta());
 
-    enrichmentCrack2LastPoint.setLabel("D0" + "-crackEnrModeILastP");
+    enrichmentCrack2LastPoint.setLabel("D0" + "-crackEnrModeIILastP");
     enrichmentCrack2LastPoint.setDiscontinuity(crack, lastP, 0.3333333, 0.5, this.getInitialSecondTheta());
 
     ArrayList<String> dofLabels = localModel.getElementsList().get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     for (Node node : nodesList) {
-//      System.out.println(node.getLabel());
+      // System.out.println(node.getLabel());
 
       // Assigns Crack Enrichment Mode I
 
@@ -2352,15 +2644,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        if (!previousEnrichment.isEmpty()) {
-          for (EnrichmentType enrichmentType : previousEnrichment) {
-            newEnrichment.add(enrichmentType);
+        for (EnrichmentType enrichmentType : previousEnrichment) {
+          newEnrichment.add(enrichmentType);
 
-          }
-          newEnrichment.add(enrichmentCrack1LastPoint);
-
-          node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
         }
+        newEnrichment.add(enrichmentCrack1LastPoint);
+
+        node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
 
       } else {
         ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();

@@ -251,6 +251,13 @@ protected boolean completePolynomials = false;
 protected boolean completeShapeFunctions = false;
 
 protected boolean crackFunctionsAdaptivity = false;
+
+protected boolean coupledAdaptivity = false;
+
+protected int numberOfCycles = 0;
+
+
+protected boolean geometricalBranchFunctionsEnrichment = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1243,6 +1250,30 @@ protected boolean crackFunctionsAdaptivity = false;
 
   public void setCrackFunctionsAdaptivity(boolean crackFunctionsAdaptivity) {
     this.crackFunctionsAdaptivity = crackFunctionsAdaptivity;
+  }
+
+  public boolean isCoupledAdaptivity() {
+    return coupledAdaptivity;
+  }
+
+  public void setCoupledAdaptivity(boolean coupledAdaptivity) {
+    this.coupledAdaptivity = coupledAdaptivity;
+  }
+
+  public int getNumberOfCycles() {
+    return numberOfCycles;
+  }
+
+  public void setNumberOfCycles(int numberOfCycles) {
+    this.numberOfCycles = numberOfCycles;
+  }
+
+  public boolean isGeometricalBranchFunctionsEnrichment() {
+    return geometricalBranchFunctionsEnrichment;
+  }
+
+  public void setGeometricalBranchFunctionsEnrichment(boolean geometricalBranchFunctionsEnrichment) {
+    this.geometricalBranchFunctionsEnrichment = geometricalBranchFunctionsEnrichment;
   }
 
 } // end class
