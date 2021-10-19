@@ -212,7 +212,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
       this.getNodesList().add(newNodelsList.get(i));
     }
 
-    // updateCohesiveForces();
+    updateCohesiveForces();
 
   }
 
@@ -430,7 +430,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
     // degeneração
     PrescribedDegeneration dgn = new PrescribedDegeneration();
-    double area = 100.0;
+    double area = material.getMaterialValues().get(CohesiveMaterial.AF);
     dgn.setArea(area);
     dgn.setMaterial(material);
 
