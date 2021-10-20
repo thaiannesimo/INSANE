@@ -102,6 +102,7 @@ public class BemElement extends ParametricElement {
 
   private boolean internal = false;
   private boolean active = true;
+  private boolean tractionDiscontinBE = false;
 
   // (* If the element is not to be used as an element to approximate a non-linear analysis 'initial field' must be explicitly specified. *)
 
@@ -161,6 +162,7 @@ public class BemElement extends ParametricElement {
   public void setActive(boolean internal) {
     active = internal;
   }
+  
 
   /**
    * Sets the prescribed element conditions (tractions and initial domain fields) on the elements ElmentNodes map. If
@@ -1490,9 +1492,14 @@ public class BemElement extends ParametricElement {
    */
   public boolean containNodeAsIncidence(BemNode n) {
     for (int i = 0; i < this.getIncidence().size(); i++) {
-      if (n.equals(this.getIncidence().get(i).getNode())) {
+//      if (n.equals(this.getIncidence().get(i).getNode())) {
+//        return true;
+//      }
+//----------------------------      
+      if (n.getLabel().equals(this.getIncidence().get(i).getNode().getLabel())) {
         return true;
       }
+//-----------------------------    
     }
     return false;
   }
@@ -1806,5 +1813,39 @@ public class BemElement extends ParametricElement {
     // TODO Auto-generated method stub
 
   }
+ 
+  public boolean isTractionDiscontinBE() {
+    return tractionDiscontinBE;
+  }
+  public void setTractionDiscontinBE(boolean discontinuous) {
+    this.tractionDiscontinBE = discontinuous;
+  }
+   
+  public void setUnitaryLambdaValues() {
+    Shape shape = getShape();
+    double[] lb = null;
+    if (shape instanceof BL1 || shape instanceof BL2 || shape instanceof BL3) {
+      lb = new double[2];
+      for (int i = 0; i < 2; i++) {
+        lb[i] = 1.0;
+      }
+    } else if (shape instanceof BQ4 || shape instanceof BQ8) {
+      lb = new double[4];
+      for (int i = 0; i < 4; i++) {
+        lb[i] = 1.0;
+      }
+    } else if (shape instanceof BH8 || shape instanceof BH20) {
+      lb = new double[8];
+      for (int i = 0; i < 8; i++) {
+        lb[i] = 1.0;
+      }
+    }
+    this.getElementValues().replace(Element.LAMBDA, lb);
+  } 
+  
+  
+  
+  
+  
 
 }

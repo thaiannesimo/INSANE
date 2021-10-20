@@ -49,8 +49,15 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
-    return getShapeFunction(g, cN, new double[] { 1.0, 1.0, 1.0, 1.0 });
-
+//    return getShapeFunction(g, cN, new double[] { 1.0, 1.0, 1.0, 1.0 });
+    double xi1 = g[0];
+    double xi2 = g[1];
+    IVector n = new IVector(4);
+    n.setElement(0, (1.0 - xi1) * (1.0 - xi2) / 4.0);
+    n.setElement(1, (1.0 + xi1) * (1.0 - xi2) / 4.0);
+    n.setElement(2, (1.0 + xi1) * (1.0 + xi2) / 4.0);
+    n.setElement(3, (1.0 - xi1) * (1.0 + xi2) / 4.0);
+    return (n);
   }
 
   @Override
@@ -72,7 +79,12 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     n.setElement(1, (d1 + xi1) * (d4 - xi2) / c);
     n.setElement(2, (d1 + xi1) * (d3 + xi2) / c);
     n.setElement(3, (d2 - xi1) * (d3 + xi2) / c);
-
+//---------------------------------------------------------apc
+//    n.setElement(0, (d2 - xi1) * (d4 - xi2) / c);
+//    n.setElement(1, (d1 + xi1) * (d3 - xi2) / c);
+//    n.setElement(2, (d4 + xi1) * (d2 + xi2) / c);
+//    n.setElement(3, (d3 - xi1) * (d1 + xi2) / c);
+    
     return (n);
 
   }
@@ -104,12 +116,22 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     dl.setElement(0, 1, +(d4 - xi2) / c);
     dl.setElement(0, 2, +(d3 + xi2) / c);
     dl.setElement(0, 3, -(d3 + xi2) / c);
-
+//---------------------------------------------------------apc
+//    dl.setElement(0, 0, -(d3 + xi2) / c);
+//    dl.setElement(0, 1, +(d3 - xi2) / c);
+//    dl.setElement(0, 2, +(d2 + xi2) / c);
+//    dl.setElement(0, 3, -(d1 + xi2) / c);
+    
     // dN/dxi2
     dl.setElement(1, 0, -(d2 - xi1) / c);
     dl.setElement(1, 1, -(d1 + xi1) / c);
     dl.setElement(1, 2, +(d1 + xi1) / c);
     dl.setElement(1, 3, +(d2 - xi1) / c);
+//---------------------------------------------------------apc
+//    dl.setElement(1, 0, -(d2 - xi1) / c);
+//    dl.setElement(1, 1, -(d1 + xi1) / c);
+//    dl.setElement(1, 2, +(d4 + xi1) / c);
+//    dl.setElement(1, 3, +(d3 - xi1) / c);
 
     return (dl);
 
@@ -130,7 +152,7 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
 //    natCoords.setElement(0, 1, +d2);
 //    natCoords.setElement(0, 2, +d2);
 //    natCoords.setElement(0, 3, -d1);
-//---------------------------------------------------------apc
+//---------------------------------------------------------apc, ok?
     natCoords.setElement(0, 0, -d1);
     natCoords.setElement(0, 1, +d2);
     natCoords.setElement(0, 2, +d3);
@@ -142,7 +164,7 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
 //    natCoords.setElement(1, 1, -d3);
 //    natCoords.setElement(1, 2, +d4);
 //    natCoords.setElement(1, 3, +d4);
-//---------------------------------------------------------apc
+//---------------------------------------------------------apc, ok?
     natCoords.setElement(1, 0, -d1);
     natCoords.setElement(1, 1, -d2);
     natCoords.setElement(1, 2, +d3);
@@ -383,4 +405,9 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     return 4;
   }
 
+  
+  
+  
+  
+  
 }

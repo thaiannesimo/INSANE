@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -148,7 +149,12 @@ public abstract class ParametricElement extends Element {
 
   @Override
   public IVector getCartesianPointCoords(double[] point) {
+    // point é coord parametrica eta1, eta2 do nó deslocado para o interior
     IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+//---------- apc
+//    double[] lb = (double[]) this.getElementValues(Element.LAMBDA);
+//    IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
+//----------
     IVector pointCoords = new IVector(matrixN.getNumRow());
 
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());

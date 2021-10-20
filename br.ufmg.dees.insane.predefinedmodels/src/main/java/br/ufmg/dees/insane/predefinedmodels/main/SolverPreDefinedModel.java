@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -72,7 +72,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
@@ -82,7 +82,7 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 4;  //@ default = 8
+  private static int threadsToAssembly = 4;  //@ default = 8;  
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
@@ -98,7 +98,7 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 10000;
+  private static int maxNumberOfIterations = 30000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -137,8 +137,8 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // LINEAR
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // CELL_WITH_EMBEDDED_DISCONT
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;   // LINEAR  OR  CELL_WITH_EMBEDDED_DISCONT(2D)
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // CELL_WITH_EMBEDDED_DISCONT  OR  NONE(2D)
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
@@ -152,9 +152,9 @@ public class SolverPreDefinedModel {
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL;  //***** definir como AS_DEFINED_BY_MODEL para ser atribuído na classe do modelo, os locais com lambda...
-  private static Double boundaryLambda = 0.8;   //0.7
-  private static Double boundaryDeltaTheta = Math.PI / 8.0;
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL; 
+  private static Double boundaryLambda = 0.0;     //* valor 0.0 -> elemento convencional, com traction discont. localizadas 
+  private static Double boundaryDeltaTheta = Math.PI / 8.0;   //. limite para considerar "corner node" em 2D
 
   private static DomainContinuity domainElementsContinuity = DomainContinuity.IMPOSE_CONTINUITY;
   private static Double domainLambda = 1.0;
@@ -315,10 +315,10 @@ public class SolverPreDefinedModel {
         throw new UnsupportedOperationException();
       }
 
-      if (!getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
-        System.out.print("\n\nYou better not allow DOMAIN_DISCRETIZATION " + "and BOUNDARY ELEMENTS DISCONTINUITY. (?) \n");
+//      if (!getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+//        System.out.print("\n\nYou better not allow DOMAIN_DISCRETIZATION " + "and BOUNDARY ELEMENTS DISCONTINUITY. (?) \n");
 //        throw new UnsupportedOperationException();
-      }
+//      }
 
       if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES) && !getSecondBieBoundaryFormulation().equals(SecondBieFormulation.NONE)) {
         System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES " + "and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");

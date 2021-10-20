@@ -61,7 +61,7 @@ import java.util.ArrayList;
 public class BemCsda3DBar extends BemModelInstance {
 
   private static double dE = 100.0;   //* 100
-  private static double dNu = 0.0;
+  private static double dNu = 0.0;    //* 0.0
   private static double ft = 1.0;     //* 1.0   
   private static double gf = 0.02;
   private static double chLength = 400.0;
@@ -72,20 +72,20 @@ public class BemCsda3DBar extends BemModelInstance {
   private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
   //private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
-  private static String nodeControl = "226";  // 13E5  86E22  34E5
+  private static String nodeControl = "13";  // 13E2  13E5  86E22  34E5
   private static int directionControl = 1; 
   private static Double dispTotalFactor = +0.10; 
   // ----------------------------------------------
-  private static int nunFactorlessElementsX = 4;   //1
-  private static int nunFactorlessElementsY = 8;   //2
-  private static int nunFactorlessElementsZ = 8;   //2
+  private static int nunFactorlessElementsX = 2;   //2
+  private static int nunFactorlessElementsY = 4;   //4
+  private static int nunFactorlessElementsZ = 4;   //4
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   private static boolean tensionLoad = true;
   private static Double f1 = 1.0 / (lengthy * lengthz);
 
   private static boolean shearLoad = false;              // *************** carga vertical na extremidade
-  private static Double f2 = -10.0 / (lengthy * lengthz);
+  private static Double f2 = 1.0 / (lengthy * lengthz);
   // ----------------------------------------------
 
   @Override
@@ -297,12 +297,25 @@ public class BemCsda3DBar extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometrySurface> surfaceGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
     double lambda = SolverPreDefinedModel.getBoundaryLambda();
     BemModel model = bemMesh.get(0).getModel();
     AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("faceFront", surfaceGeometryI), lambda);    
     AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("faceBack", surfaceGeometryI), lambda);    
 
-    // acrescentar especificação através da edge, para o caso de apoio da viga simples, por exemplo.    
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rbedge12", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rbedge23", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rbedge34", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("lbedge12", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("lbedge23", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("lbedge34", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("ltedge12", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("ltedge23", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("ltedge34", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rtedge12", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rtedge23", edgesGeometryI), lambda);
+//    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("rtedge34", edgesGeometryI), lambda);
+    
   }
   
   

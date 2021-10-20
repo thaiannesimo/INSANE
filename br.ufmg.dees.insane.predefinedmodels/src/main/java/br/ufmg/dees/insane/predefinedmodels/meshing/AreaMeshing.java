@@ -759,6 +759,7 @@ public abstract class AreaMeshing {
           }
         }
         if (affected) {
+          elem.setTractionDiscontinBE(true);
           elem.getElementValues().put(Element.LAMBDA, lb);
         }
       } //. if boundary element

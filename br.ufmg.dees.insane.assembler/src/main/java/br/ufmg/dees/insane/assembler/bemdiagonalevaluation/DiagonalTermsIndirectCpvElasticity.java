@@ -46,7 +46,11 @@ public class DiagonalTermsIndirectCpvElasticity extends DiagonalTermsIndirectCpv
   public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     boolean singular = bemElement.containNodeAsIncidence(ccp);
-
+//--------------------------------    
+//    if (bemElement.coincidesWithAnElementIncidence(ccp)) {
+//      singular = true;
+//    }
+    
     if (singular) {
 
       BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();

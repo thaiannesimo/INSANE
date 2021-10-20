@@ -241,15 +241,14 @@ public class BemModel extends Model implements java.io.Serializable {
 
         if (lb != null) {
 
-          boolean discontinuousElement = false;
-
+          boolean simpleTractionDiscontinuity = false;
           for (int i = 0; i < lb.length; i++) {
             if (lb[i] != 1.0) {
-              discontinuousElement = true;
+              simpleTractionDiscontinuity = true;
             }
           }
 
-          if (discontinuousElement) {
+          if (be.isTractionDiscontinBE() && !simpleTractionDiscontinuity) {
 
             // It is necessary to create all possible new incidences before updating the element.
 
@@ -311,12 +310,9 @@ public class BemModel extends Model implements java.io.Serializable {
                   this.add(newIncidences[i]);
                 }
               }
-
             }
           }
-
         }
-
       }
 
       be.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
@@ -388,7 +384,17 @@ public class BemModel extends Model implements java.io.Serializable {
       BemElement be = (BemElement) elementsList.next();
       for (int i = 0; i < be.getIncidence().size(); i++) {
         ArrayList<Node> nodesList = getNodesList();
-        if (!nodesList.contains(be.getIncidence().get(i).getNode())) {
+
+//------------------------------------------------------        
+        boolean contain = false;
+        for (int k = 0; k < nodesList.size(); k++) {
+          if (be.getIncidence().get(i).getNode().getLabel().equals(nodesList.get(k).getLabel())) {
+            contain = true;
+          }
+       }
+//------------------------------------------------------        
+//        if (!nodesList.contains(be.getIncidence().get(i).getNode())) {
+        if (!contain) {  
           nodesList.add(be.getIncidence().get(i).getNode());
         }
       }
@@ -571,7 +577,8 @@ public class BemModel extends Model implements java.io.Serializable {
     return ne;
 
   }
-
+  
+  
   /**
    * getNodeBoundaryElements.
    * @param node A BemNode

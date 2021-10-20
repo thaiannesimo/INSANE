@@ -66,8 +66,8 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double dE = 30000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 3.33; //3.33;
-  private static double gf = 0.124; 
+  private static double ft = 3.33; //3.33;  *************************
+  private static double gf = 0.124;
 
   private static Double l = 2000.0;
   private static Double h = 200.0;
@@ -78,19 +78,19 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double loadSize = 8.0;   //@  2.0
   private static double meshSize = 4.0;   //@  1.0
 
-  private static int neH = 8;       //@  20
-  private static int neL01 = 16;    //@  50
-  private static int neL02 = 16;    //@  98
-  private static int neL03 = 16;   //@ 100
-  private static int neA = 6;      //@ 30
-  private static int neW2 = 1;      //@ 3
+  private static int neH = 4;       //@  20    8 
+  private static int neL01 = 8;    //@  50   16
+  private static int neL02 = 8;    //@  98   16
+  private static int neL03 = 8;   //@ 100    16
+  private static int neA = 3;      //@ 30     6
+  private static int neW2 = 1;      //@ 3     1
   private static int neLoad2 = 1;
-  private static int nCells = 18;
+  private static int nCells = 10;   //        18
 
   private static double q = 1000.0;
   
   //---------------------------------------------
-  private static String nodeControl = "14E120";
+  private static String nodeControl = "14E62";   //14E120   14E62
   private static int directionControl = 2; 
   private static Double dispTotalFactor = -2.0;
   //private static Double[] dispCtrlParameters = new Double[] { 14., 2., -2.0};
@@ -238,6 +238,24 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC17C01", edgesGeometryI), 1., 1., lambda);
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC09C10", edgesGeometryI), 1., 1., lambda);    
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC10C11", edgesGeometryI), lambda, 1., 1.);
+   
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC01C02", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC02C03", edgesGeometryI), 1., 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC03C04", edgesGeometryI), lambda, 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC04C05", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC06C07", edgesGeometryI), 1., 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC07C08", edgesGeometryI), lambda, 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC08C09", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC09C10", edgesGeometryI), 1., 1., lambda);    
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC10C11", edgesGeometryI), lambda, 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC11C12", edgesGeometryI), lambda, 1., 1.);    
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC12C13", edgesGeometryI), 1., 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC13C14", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC14C15", edgesGeometryI), 1., 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC15C16", edgesGeometryI), lambda, 1., 1.);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC16C17", edgesGeometryI), 1., 1., lambda);
+//    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeC17C01", edgesGeometryI), lambda, 1., lambda);
+    
   }
   
   
