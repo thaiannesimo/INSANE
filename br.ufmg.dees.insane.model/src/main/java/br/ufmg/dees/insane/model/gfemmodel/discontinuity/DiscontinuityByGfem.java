@@ -2823,6 +2823,7 @@ public class DiscontinuityByGfem {
 
 			gf = f.dot(d) / (t * length);
 		}
+		gf = 0.12;
 
 		double dinit;
 		if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -2840,6 +2841,7 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
+		dinit = 1.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2847,6 +2849,7 @@ public class DiscontinuityByGfem {
 		} else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
 			ft = material.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		}
+		ft = 3.4;
 
 		// The transformation matrix of the global system (XYZ) to the crack local
 		// system (normal x tangential).
