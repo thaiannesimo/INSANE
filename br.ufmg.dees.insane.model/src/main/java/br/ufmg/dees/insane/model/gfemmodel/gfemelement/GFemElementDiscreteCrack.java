@@ -124,7 +124,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
 				Degeneration degeneration = mps.next();
 				IVector stress = null;
 				try {
-					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
