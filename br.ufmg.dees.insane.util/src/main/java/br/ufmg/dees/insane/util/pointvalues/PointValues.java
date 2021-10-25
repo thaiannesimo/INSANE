@@ -42,7 +42,7 @@ public abstract class PointValues implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private IPoint3d point = new IPoint3d();
+  private IPoint3d point;
 
   /**
    * Returns the ArrayList of Point Values.

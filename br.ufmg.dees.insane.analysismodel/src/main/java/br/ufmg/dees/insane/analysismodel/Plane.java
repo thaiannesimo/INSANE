@@ -37,6 +37,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing Plane.
+ * 
  * @author Jamile Fuina
  * @since 05/05/2005
  */
@@ -90,6 +91,7 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns Deviatoric Internal Variables.
+   * 
    * @param e e
    * @param b b
    * @return Deviatoric Internal Variables
@@ -108,6 +110,7 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the jacobian matrix.
+   * 
    * @param dl The matrix of local derivates
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -120,6 +123,7 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the inverse of jacobian matrix.
+   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -261,6 +265,7 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the rotation matrix of an edge in a frame in the space.
+   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The rotation matrix of an edge for the type of AnalysisModel.
    */
@@ -305,9 +310,8 @@ public abstract class Plane extends AnalysisModel {
   @Override
   public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
-      al.add(i, spv);
+      al.add(i, this.getDofLabels());
     }
     return al;
   }
@@ -468,7 +472,9 @@ public abstract class Plane extends AnalysisModel {
     double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
     double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
 
-    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
+    if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <=
+                                                              // |cos(psi)| <=
+                                                              // 1.0
       return true;
     }
     return false;

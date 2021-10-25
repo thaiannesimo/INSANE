@@ -52,7 +52,7 @@ import java.util.ListIterator;
  * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
  * @since September 2003, last modified September 2007
  */
-public class Node extends IPoint3d implements java.io.Serializable {
+public class Node extends IPoint3d  {
 
   private static final long serialVersionUID = 1L;
 
@@ -66,7 +66,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private HashMap<String, Object> nodeValues;
 
   /** The labels of this Node. */
-  private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);
+  private static HashMap<String, String> nodeLabels;
 
   /* The possible keys for the Map. */
 
@@ -232,15 +232,20 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * @param p The point of this Node.
    */
   public Node(IPoint3d p) {
+    super();
     this.point = p;
     this.nodeValues = new HashMap<String, Object>(3);
+    nodeLabels = new HashMap<String, String>(3);
   }
 
   /**
    * Constructs a Node and and initialize the map.
    */
   public Node() {
+    super();
+    point = new IPoint3d(super.getX(),super.getY(),super.getZ());
     this.nodeValues = new HashMap<String, Object>(3);
+    nodeLabels = new HashMap<String, String>(3);
   }
 
   /**
@@ -628,61 +633,76 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
   }
 
-  /**
-   * Writes Object.
-   * 
-   * @param stream stream
-   * @throws IOException IOException
-   */
-  @SuppressWarnings("unchecked")
-  private void writeObject(ObjectOutputStream stream) throws IOException {
-    HashMap<String, Object> hm1 = this.getNodeValues();
-    if (hm1.containsKey(XfemElementNode.XFEM_NODE_VALUES)) {
-      HashMap<String, Object> hm2 = (HashMap<String, Object>) hm1.get(XfemElementNode.XFEM_NODE_VALUES);
+  // /**
+  // * Writes Object.
+  // *
+  // * @param stream stream
+  // * @throws IOException IOException
+  // */
+  // @SuppressWarnings("unchecked")
+  // private void writeObject(ObjectOutputStream stream) throws IOException {
+  // HashMap<String, Object> hm1 = this.getNodeValues();
+  // if (hm1.containsKey(XfemElementNode.XFEM_NODE_VALUES)) {
+  // HashMap<String, Object> hm2 = (HashMap<String, Object>)
+  // hm1.get(XfemElementNode.XFEM_NODE_VALUES);
+  //
+  // // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
+  // List<EnrichmentItem> enrichmentItemListOfNode = (List<EnrichmentItem>)
+  // hm2.get(XfemElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
+  // ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator =
+  // enrichmentItemListOfNode.listIterator();
+  // List<List<XfemElement>> listOfenrichmentItemInteractedElements = new
+  // ArrayList<List<XfemElement>>();
+  // while (enrichmentItemListOfNodeIterator.hasNext()) {
+  // EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
+  // List<XfemElement> interactedElements =
+  // enrichmentItem.getInteractedElements();
+  // listOfenrichmentItemInteractedElements.add(interactedElements);
+  // enrichmentItem.getInteractedElements().clear();
+  // }
+  //
+  // stream.defaultWriteObject();
+  //
+  // // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
+  // List<XfemElement> elementsThatIBelongTo = (List<XfemElement>)
+  // hm2.get(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
+  // hm2.remove(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
+  //
+  // // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
+  // hm2.put(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
+  //
+  // // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
+  // int i = 0;
+  // enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
+  // while (enrichmentItemListOfNodeIterator.hasNext()) {
+  // EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
+  // List<XfemElement> interactedElements =
+  // listOfenrichmentItemInteractedElements.get(i);
+  // enrichmentItem.setInteractedElements(interactedElements);
+  // i++;
+  // }
+  // } else {
+  // stream.defaultWriteObject();
+  // }
+  // }
+  
+  
 
-      // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
-      List<EnrichmentItem> enrichmentItemListOfNode = (List<EnrichmentItem>) hm2.get(XfemElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
-      ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
-      List<List<XfemElement>> listOfenrichmentItemInteractedElements = new ArrayList<List<XfemElement>>();
-      while (enrichmentItemListOfNodeIterator.hasNext()) {
-        EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
-        List<XfemElement> interactedElements = enrichmentItem.getInteractedElements();
-        listOfenrichmentItemInteractedElements.add(interactedElements);
-        enrichmentItem.getInteractedElements().clear();
-      }
-
-      stream.defaultWriteObject();
-
-      // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
-      List<XfemElement> elementsThatIBelongTo = (List<XfemElement>) hm2.get(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
-      hm2.remove(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
-
-      // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
-      hm2.put(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
-
-      // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
-      int i = 0;
-      enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
-      while (enrichmentItemListOfNodeIterator.hasNext()) {
-        EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
-        List<XfemElement> interactedElements = listOfenrichmentItemInteractedElements.get(i);
-        enrichmentItem.setInteractedElements(interactedElements);
-        i++;
-      }
-    } else {
-      stream.defaultWriteObject();
-    }
-  }
-
-  /**
-   * readObject.
-   * 
-   * @param stream stream.
-   * @throws IOException exception
-   * @throws ClassNotFoundException exception
-   */
-  private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
-    stream.defaultReadObject();
+//  /**
+//   * readObject.
+//   * 
+//   * @param stream stream.
+//   * @throws IOException exception
+//   * @throws ClassNotFoundException exception
+//   */
+//  private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
+//    stream.defaultReadObject();
+//  }
+  
+  
+  public String toString() {
+    String info = super.toString();
+    return info;
   }
 
   public ArrayList<ArrayList<Double>> getMultSGFEM() {

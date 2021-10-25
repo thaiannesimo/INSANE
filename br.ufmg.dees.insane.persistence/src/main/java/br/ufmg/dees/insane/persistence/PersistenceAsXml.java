@@ -5225,6 +5225,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // Read "<Incidence ...>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
             if (!(xmlElement == null)) {
+              elm.setIncidence(new ArrayList<ElementNode>());
               text = xmlElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
               if (shiftStdIncidElement) {

@@ -168,6 +168,22 @@ public class StringPointValues extends PointValues implements Serializable {
     this.stringPointValue.add(s);
   }
 
+  /**
+   * Add a string in the list if this string doesnt exist in the list
+   * @param s string to add
+   */
+  public void addPointValueRestrincted(String s) {
+    boolean add = true;
+    for(int i=0;i<stringPointValue.size();i++) {
+      if(stringPointValue.get(i).equals(s)) {
+        add = false;
+      }
+    }
+    if(add) {
+      this.stringPointValue.add(s);
+    }
+  }
+  
   @Override
   public int getSize() {
     return this.stringPointValue.size();
