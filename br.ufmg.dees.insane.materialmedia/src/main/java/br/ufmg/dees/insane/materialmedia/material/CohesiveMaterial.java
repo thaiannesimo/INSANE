@@ -140,7 +140,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
   // }
 
   public IMatrix getPt(double w) {
-    IMatrix pt = new IMatrix(3, 3);
+    IMatrix pt = new IMatrix(1, 1);
     pt.setElement(0, 0, this.getCohesiveLawI().getTangentModulus(w));
     // pt.setElement(1, 1, this.getLawY().getTangentModulus(e.getElement(1,
     // 1)));
@@ -150,7 +150,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
   }
 
   public IMatrix getPs(double w) {
-    IMatrix ps = new IMatrix(3, 3);
+    IMatrix ps = new IMatrix(1, 1);
     ps.setElement(0, 0, this.getCohesiveLawI().getSecantModulus(w));
     // ps.setElement(0, 0, this.getLawX().getSecantModulus(e.getElement(0, 0)));
     // ps.setElement(1, 1, this.getLawY().getSecantModulus(e.getElement(1, 1)));

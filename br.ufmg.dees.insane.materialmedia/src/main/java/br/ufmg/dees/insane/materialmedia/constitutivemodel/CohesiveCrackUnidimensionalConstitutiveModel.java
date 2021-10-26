@@ -67,12 +67,18 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     //CMOD
     double stress;
     double w = e.getElement(0);
-    stress = (((CohesiveMaterial) mat).getCohesiveLawI().getStress(w));
+    stress = cohesiveMat.getCohesiveLawI().getStress(w);
+    
+    double esW = cohesiveMat.getCohesiveLawI().getSecantModulus(w);
+    double etW = cohesiveMat.getCohesiveLawI().getTangentModulus(w);
     
     //CMSD
-//    double t;
-//    double ws = e.getElement(1);
-//    t = (((CohesiveMaterial) mat).getCohesiveLaw().getStress(ws));
+    double t;
+    double ws = e.getElement(1);
+    t = cohesiveMat.getCohesiveLawII().getStress(ws);
+    
+    double esT = cohesiveMat.getCohesiveLawII().getSecantModulus(t);
+    double etT = cohesiveMat.getCohesiveLawII().getTangentModulus(t);
 
     IVector s = new IVector(2);
     s.setElement(0, stress);
@@ -81,12 +87,19 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
     IVector tangModulus = new IVector(am.getNumberOfDualInternalVariables());
 
-    IMatrix aux1 = cohesiveMat.getPs(w);
-    secModulus.setElement(0, aux1.getElement(0, 0));
-    secModulus.setElement(1, aux1.getElement(1, 1));
-    IMatrix aux2 = cohesiveMat.getPt(w);
-    tangModulus.setElement(0, aux2.getElement(0, 0));
-    tangModulus.setElement(1, aux2.getElement(1, 1));
+    secModulus.setElement(0, esW);
+    secModulus.setElement(1, 0);
+    
+    tangModulus.setElement(0, etW);
+    tangModulus.setElement(1, 0);
+    
+    
+//    IMatrix aux1 = cohesiveMat.getPs(w);
+//    secModulus.setElement(0, aux1.getElement(0, 0));
+//    secModulus.setElement(1, aux1.getElement(1, 1));
+//    IMatrix aux2 = cohesiveMat.getPt(w);
+//    tangModulus.setElement(0, aux2.getElement(0, 0));
+//    tangModulus.setElement(1, aux2.getElement(1, 1));
     
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, secModulus);
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, tangModulus);
