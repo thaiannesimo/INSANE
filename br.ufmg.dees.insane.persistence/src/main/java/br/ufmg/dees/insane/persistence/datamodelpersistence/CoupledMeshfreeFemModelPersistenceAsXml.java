@@ -105,7 +105,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   
   private DataModelPersistenceAsXml dataModelPersistence;
   
-  private boolean isLocalization;
+//  private boolean isLocalization;
+  private boolean isAdaptive;
 
   private String saveName;  
   
@@ -167,12 +168,20 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
     OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    //Fill the localization analysis
-    this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
+    
+    //Fill the adaptive analysis
+    OMElement xmlElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "AdaptiveAnalysis"));
+    if (!(xmlElement == null)) {
+      this.isAdaptive = Boolean.parseBoolean(xmlElement.getText().trim());
+    }
+    
+//    //Fill the localization analysis
+//    this.fillLocalizationAnalysisFromFile(elmDiscreteModel, ns);
 
-    if (this.isLocalization && regionForReplacement == null && elmElementListForReplacement == null) {
-      this.fillLocalizationDiscreteModelFromFile(omElement, ns);
-    } else if (!this.isLocalization && regionForReplacement == null && elmElementListForReplacement == null) {
+    if (this.isAdaptive && regionForReplacement == null && elmElementListForReplacement == null) {
+      this.fillAdaptiveDiscreteModelFromFile(omElement, ns);
+      this.fillAdaptiveCoupledModelParameters(elmDiscreteModel, ns);
+    } else if (!this.isAdaptive && regionForReplacement == null && elmElementListForReplacement == null) {
       this.fillCombinedDiscreteModelFromFile(omElement, ns);
     } else {
       aux = true;
@@ -195,8 +204,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Fill the loading combinations
     this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
     this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
-    
-    this.fillAdaptiveCoupledModelParameters(elmDiscreteModel, ns);
     
     if (aux) {
       //Remove the objects (elements and integration domains) from list
@@ -271,7 +278,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     }
   }
   
-  private void fillLocalizationDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+  private void fillAdaptiveDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       System.out.println("Loading the discrete model");
@@ -299,12 +306,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.fillNodesListFromFile(elmDiscreteModel, ns);
     
       ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setDomainTopologies(new IHashMap<String, HalfEdgeDataStructure>());
-  
-      // setting the localization analysis in the model
-      LocalizationAnalysisDataManager localizationDm = null;
-      localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
-      localizationDm.setActive(isLocalization);
-      this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+      ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setAdaptive(isAdaptive);
+      
+//      // setting the localization analysis in the model
+//      LocalizationAnalysisDataManager localizationDm = null;
+//      localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+//      localizationDm.setActive(isLocalization);
+//      this.getDiscreteModel().setLocalizationDataManager(localizationDm);
     }
   }
   
@@ -772,10 +780,12 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.getVtkWriter().setFiniteElementsList(this.getDiscreteModel().getElementsList());
     this.getVtkWriter().SetVerticesList(this.getDiscreteModel().getIntegrationCellsVertices());
     this.getVtkWriter().setIntegrationDomainsList(this.getDiscreteModel().getIntegrationDomains());
-    if (isLocalization || this.regionForReplacement != null || this.elementListForReplacement != null) {
+    //if (isLocalization || this.regionForReplacement != null || this.elementListForReplacement != null) {
+//    if (isLocalization) {
+    if (isAdaptive) {
       this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
     }
-      
+	  
 //	  this.getVtkWriter().fillVtkIntegrationDomainsListFromInputData();
 //	  this.getVtkWriter().fillVtkBackgroundCellsListFromInputData();
 
@@ -801,7 +811,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       OMElement xmlElement = omElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        isLocalization = Boolean.parseBoolean(text);
+//        isLocalization = Boolean.parseBoolean(text);
 //        localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
 //        localizationDm.setActive(isLocalization);
 //        this.getDiscreteModel().setLocalizationDataManager(localizationDm);
@@ -814,57 +824,97 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     }
   }
   
-  
+  /**
+   * Fill the adaptive coupled model parameters.
+   * @param omElement
+   * @param ns
+   * @throws Exception
+   */
   public void fillAdaptiveCoupledModelParameters(OMElement omElement, String ns) throws Exception {
-    
     try {
       OMElement elmDiscreteModelParameters = omElement.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
       OMElement aCMPElement = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "AdaptiveCoupledModelParameters"));
       if (aCMPElement != null) {
-        OMElement substitutionMethod = aCMPElement.getFirstChildWithName(new QName(ns, "SubstitutionMethod"));
-        if (substitutionMethod != null) {
-          String text = substitutionMethod.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setSubstitutionMethod(text);
+        
+        // Information regarding the substitution strategy employed
+        OMElement substitutionStrategy = aCMPElement.getFirstChildWithName(new QName(ns, "SubstitutionStrategy"));
+        if (substitutionStrategy != null) {
+          String type = substitutionStrategy.getAttributeValue(new QName(null, "type")).trim();
+          String convertIP = substitutionStrategy.getAttributeValue(new QName(null, "convertIP")).trim();
+          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setSubstitutionMethod(type);
+          if (type.equals("AcousticTensor")) {
+            // setting the localization analysis in the model
+            LocalizationAnalysisDataManager localizationDm = null;
+            localizationDm = new LocalizationAnalysisDataManager(this.getDiscreteModel());
+            localizationDm.setActive(true);
+            this.getDiscreteModel().setLocalizationDataManager(localizationDm);
+          } else if (type.equals("StrainEnergy")) {
+            String refValue = substitutionStrategy.getAttributeValue(new QName(null, "refValue")).trim();
+            if (refValue != null) {
+              ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriteria(Double.parseDouble(refValue));
+            }
+          } else if (type.equals("EquivalentStrain")) {
+            String refValue = substitutionStrategy.getAttributeValue(new QName(null, "refValue")).trim();
+            if (refValue != null) {
+              ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setThresholdValue(Double.parseDouble(refValue));
+            }
+          }
+          
+          if (convertIP != null) {
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setConvertIntegrationPoint(Boolean.parseBoolean(convertIP));
+          }
         }
-        OMElement factorCriteria = aCMPElement.getFirstChildWithName(new QName(ns, "FactorCriteria"));
-        if (factorCriteria != null) {
-          String text = factorCriteria.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriteria(Double.parseDouble(text));
+          
+        // Information regarding substitution area
+        OMElement substitutionArea = aCMPElement.getFirstChildWithName(new QName(ns, "SubstitutionArea"));
+        if (substitutionArea != null) {
+          String shape = substitutionArea.getAttributeValue(new QName(null, "shape")).trim();
+          String scale = substitutionArea.getAttributeValue(new QName(null, "scale")).trim();
+          if (shape != null) {
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setShapeOfSubstitutionArea(shape);
+          }
+          
+          if (scale != null) {
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setScale(Double.parseDouble(scale));
+          }
         }
-        OMElement refineMeshfreeArea = aCMPElement.getFirstChildWithName(new QName(ns, "RefineMeshfreeArea"));
-        if (refineMeshfreeArea != null) {
-          String text = refineMeshfreeArea.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setRefineMeshfreeArea(Boolean.parseBoolean(text));
+        
+        // Information regarding variable transfer strategy
+        OMElement variableTransferStrategy = aCMPElement.getFirstChildWithName(new QName(ns, "VariableTransferStrategy"));
+        if (variableTransferStrategy != null) {
+          String type = variableTransferStrategy.getAttributeValue(new QName(null, "type")).trim();
+          String numberOfMonomials = variableTransferStrategy.getAttributeValue(new QName(null, "numberOfMonomials")).trim();
+          if (type != null) {
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setVariableTransferStrategy(type);
+          }
+          
+          if (numberOfMonomials != null) {
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setNumberOfMonomials(Integer.parseInt(numberOfMonomials));
+          }
         }
-        OMElement convertIntegrationPoint = aCMPElement.getFirstChildWithName(new QName(ns, "ConvertIntegrationPoint"));
-        if (convertIntegrationPoint != null) {
-          String text = convertIntegrationPoint.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setConvertIntegrationPoint(Boolean.parseBoolean(text));
-        }
-        OMElement maximumNumberOfRefinements = aCMPElement.getFirstChildWithName(new QName(ns, "MaximumNumberOfRefinements"));
-        if (maximumNumberOfRefinements != null) {
-          String text = maximumNumberOfRefinements.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setMaxNumberOfRefinements(Integer.valueOf(text));
-        }
-        OMElement shapeOfSubstitutionArea = aCMPElement.getFirstChildWithName(new QName(ns, "ShapeOfSubstitutionArea"));
-        if (shapeOfSubstitutionArea != null) {
-          String text = shapeOfSubstitutionArea.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setShapeOfSubstitutionArea(text);
-        }
-        OMElement scaleOfSubstitutionArea = aCMPElement.getFirstChildWithName(new QName(ns, "ScaleOfSubstitutionArea"));
-        if (scaleOfSubstitutionArea != null) {
-          String text = scaleOfSubstitutionArea.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setScale(Double.parseDouble(text));
-        }
-        OMElement factorCriticalValue = aCMPElement.getFirstChildWithName(new QName(ns, "FactorCriticalValue"));
-        if (factorCriticalValue != null) {
-          String text = factorCriticalValue.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriticalValue(Double.parseDouble(text));
-        }
-        OMElement numberOfMonomials = aCMPElement.getFirstChildWithName(new QName(ns, "NumberOfMonomials"));
-        if (numberOfMonomials != null) {
-          String text = numberOfMonomials.getText().trim();
-          ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setNumberOfMonomials(Integer.parseInt(text));
+        
+        // Information regarding the meshfree area
+        OMElement meshfreeArea = aCMPElement.getFirstChildWithName(new QName(ns, "MeshfreeArea"));
+        if (meshfreeArea != null) {
+          String text = meshfreeArea.getAttributeValue(new QName(null, "refine")).trim();
+  
+          if (text != null) {
+            boolean refine = Boolean.parseBoolean(text);
+            ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setRefineMeshfreeArea(refine);
+            
+            if (refine) {
+              String maxNumberOfRefinements = meshfreeArea.getAttributeValue(new QName(null, "maxNumberOfRefinements")).trim();
+              String factorCriticalValue = meshfreeArea.getAttributeValue(new QName(null, "factorCriticalValue")).trim();
+
+              if (maxNumberOfRefinements != null) {
+                ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setMaxNumberOfRefinements(Integer.valueOf(maxNumberOfRefinements));
+              }
+              
+              if (factorCriticalValue != null) {
+                ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriticalValue(Double.parseDouble(factorCriticalValue));
+              }
+            }
+          }
         }
       }
     } catch (Exception e) {
@@ -1075,7 +1125,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   public void update(Observable o, Object arg) {
     this.init();
     
-    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization();
+//    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isDetectedLocalization();
+//    boolean localization = ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).isSubstitutionRealized();
 
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
@@ -1085,12 +1136,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillCsvFilesFromInputData();
     
     //Fill vtk files
-    if (isLocalization) {
-    this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 
-    		this.getDiscreteModel().getElementsList(),
-    		this.getDiscreteModel().getDomainTopologies(),
-    		this.getDiscreteModel().getIntegrationCellsVertices(), 
-    		this.getDiscreteModel().getIntegrationDomains());
+//    if (isLocalization) {
+    if (isAdaptive) {
+      this.getVtkWriter().update(this.getDiscreteModel().getNodesList(), 
+      		this.getDiscreteModel().getElementsList(),
+      		this.getDiscreteModel().getDomainTopologies(),
+      		this.getDiscreteModel().getIntegrationCellsVertices(), 
+      		this.getDiscreteModel().getIntegrationDomains());
     }
     
     DecimalFormat fmt = new DecimalFormat();

@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.util.ListIterator;
+
 /**
  * A class representing a generic smoothing domain.
  * 
@@ -123,6 +125,12 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 	 */
 	protected abstract void initDegeneration();
 
+  @Override
+  public void update() {
+    this.getDg().update();
+    super.update();
+  }
+	
 	/**
 	 * Returns the vector of internal variables at the smoothing domain degeneration.
 	 * @return the vector of internal variables of the smoothing domain

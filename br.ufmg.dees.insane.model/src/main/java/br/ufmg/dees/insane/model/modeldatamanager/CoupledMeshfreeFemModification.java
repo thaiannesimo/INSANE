@@ -65,6 +65,9 @@ import java.util.Set;
 
 public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManager {
   
+  private boolean isFirst = true;
+  private double angle = 120.0;
+  
 //  private HalfEdgeDataStructure boundaryHE;
 //  private IHashMap<Integer, ArrayList<Face>> regions;
 //  private IHashMap<String, Node> newNodesList;
@@ -74,16 +77,22 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
 //  private IHashMap<String, LinkedList<Edge>> edgeBoundary;
   
   
-  
+  /**
+   * Constructor of this class.
+   */
   public CoupledMeshfreeFemModification() {
-    super();
+//    super();
     this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
 //    this.edgeBoundary = new IHashMap<>();
   }
   
+  /**
+   * Constructor of this class.
+   * @param model CoupledSmoothedPimMeshfreeFemModel
+   */
   public CoupledMeshfreeFemModification(Model model) {
-    super(model);
+//    super(model);
     this.setModel(model);
     this.regions = new IHashMap<Integer, ArrayList<Face>>();
     this.newNodesList = new IHashMap<String, Node>();
@@ -96,6 +105,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
    */
   public void modifyCoupledMeshfreeFemModel(HashSet<Element> elem) {
     
+    this.angle = 120.0;
+    
     if (((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().size() != 0 ) {
       this.regions.clear();
       Set<String> keyList =  ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().keySet();
@@ -106,6 +117,7 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     }
     
     // put elements received from list in the appropriate region
+    this.isFirst = true;
     this.determineRegions(elem);
     
     // set the meshfree regions
@@ -222,7 +234,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
       }      
     }
     
-    if (currentComplementaryList.size() > 0) {
+    if (currentComplementaryList.size() > 0 && this.isFirst) {
+      this.angle = 90.0;
       this.determineRegions(currentComplementaryList);
     }
     
@@ -314,6 +327,11 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     }
   }
 
+  /**
+   * This method organize the vertices counterclockwise.
+   * @param edgeBoundaryList edge boundary list
+   * @return a list of the vertices
+   */
   @SuppressWarnings("unchecked")
   private LinkedList<Vertex> sortTheVerticesCounterClockwise(LinkedList<Edge> edgeBoundaryList) {
     LinkedList<Edge> eList = (LinkedList<Edge>) edgeBoundaryList.clone();
@@ -359,7 +377,11 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     return vList;
   }
 
-  
+  /**
+   * This method returns the vertex located in the lower left position of the domain.
+   * @param edgeBoundaryList edge boundary list
+   * @return a vertex
+   */
   private Vertex getLowerLeftVertex(LinkedList<Edge> edgeBoundaryList) {
     Vertex v = new Vertex();
     v = edgeBoundaryList.getFirst().getVStart();
@@ -386,7 +408,12 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     return v;
   }
   
-  
+  /**
+   * This method returns the rightmost vertex of the domain.
+   * @param firstVertex initial vertex
+   * @param edgeBoundaryList edge boundary list
+   * @return a vertex
+   */
   private Vertex getRightVertex(Vertex firstVertex, LinkedList<Edge> edgeBoundaryList) {
     ArrayList<Vertex> vList = new ArrayList<>();
     Iterator<Edge> eListIterator = edgeBoundaryList.iterator();
@@ -433,11 +460,11 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
   }
   
   /**
-   * 
-   * @param pointA
-   * @param edgeAB
-   * @param edgeAC
-   * @return
+   * Get the common faces to the edges.
+   * @param pointA vertex common to the edges
+   * @param edgeAB first edge
+   * @param edgeAC second edge
+   * @return list of the faces
    */
   private HashSet<Face> getCommonFace(Vertex pointA, Edge edgeAB, Edge edgeAC) {
     HashSet<Face> commonFaces = new HashSet<>();
@@ -494,8 +521,8 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
       replacedFaceList.add(f);
     }
     
-    // sort the edges boundary in the counter clockwise order
-    LinkedList<Vertex> vl = this.sortTheVerticesCounterClockwise(edgeBoundaryList);
+//    // sort the edges boundary in the counter clockwise order
+//    LinkedList<Vertex> vl = this.sortTheVerticesCounterClockwise(edgeBoundaryList);
     
     CoupledMeshfreeFemDataManager.edgeBoundary.put(String.valueOf(key), edgeBoundaryList);
     
@@ -615,6 +642,11 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
 //    ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().put(String.valueOf(key), delaunay.fillHalfEdge());
 //  }
   
+  /**
+   * Set the attributes to the face based on a element.
+   * @param face face to be set
+   * @param element element that will provide the attributes 
+   */
   private void setFaceAttributes(Face face, Element element) {
     HashMap<String, Object> values = new HashMap<>();
     values.put("ConstituiveModel", element.getConstitutiveModel());
@@ -622,6 +654,11 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     face.setValues(values);
   }
   
+  /**
+   * Set the attributes to the new faces based on a model region.
+   * @param key key of the meshfree halfedge data structure
+   * @param fList face list
+   */
   private void setNewFaceAttributes(Integer key, List<Face> fList) {
     Iterator<Face> faceIterator = ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getDomainTopologies().get(String.valueOf(key)).getFacesList().iterator(); 
     while (faceIterator.hasNext()) {
@@ -706,10 +743,18 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
 //  }
 //
 
+  /**
+   * Get the new nodes list.
+   * @return new nodes list
+   */
   public IHashMap<String, Node> getNewNodesList() {
     return newNodesList;
   }
 
+  /**
+   * Set the new nodes list.
+   * @param newNodesList new nodes list
+   */
   public void setNewNodesList(IHashMap<String, Node> newNodesList) {
     this.newNodesList = newNodesList;
   }
