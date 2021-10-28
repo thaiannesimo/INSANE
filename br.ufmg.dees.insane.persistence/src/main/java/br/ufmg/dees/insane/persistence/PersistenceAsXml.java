@@ -14852,6 +14852,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         q++;
+        this.writeCsvFiles();
       } else if (solution instanceof ModalVibration) {
         fmt = new DecimalFormat();
         fmt.applyPattern("000");
