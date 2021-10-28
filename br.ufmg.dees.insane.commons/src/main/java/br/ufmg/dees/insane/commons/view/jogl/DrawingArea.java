@@ -39,6 +39,7 @@ import com.jogamp.opengl.glu.GLU;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
@@ -1087,6 +1088,18 @@ public class DrawingArea extends PrintableGridCanvas {
   @Override
   public void init(GLAutoDrawable dr) {
     gl = dr.getGL().getGL2();
+    
+    //testing
+    int width = this.getBounds().width;
+    int height = this.getBounds().height;
+    double dpiScalingFactorX = ((Graphics2D) getGraphics()).getTransform().getScaleX();
+    //this.setScaleX(dpiScalingFactorX);
+    double dpiScalingFactorY = ((Graphics2D) getGraphics()).getTransform().getScaleY();
+    //this.setScaleY(dpiScalingFactorY);
+    width = (int) (width * dpiScalingFactorX);
+    height = (int) (height * dpiScalingFactorY);
+    gl.glViewport(0, 0, width, height);
+    //testing
 
     // initializing the shade aspect, shade style, and zbuffer (depth test).
     gl.glEnable(GL.GL_DEPTH_TEST);
@@ -1105,7 +1118,7 @@ public class DrawingArea extends PrintableGridCanvas {
 
     // initializing the matrices of viewport (view), modelView (world),
     // projection (model).
-    gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+    //gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
     gl.glMatrixMode(GL2.GL_PROJECTION);
     gl.glLoadIdentity();
 

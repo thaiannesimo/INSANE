@@ -1153,6 +1153,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(BemHeatTransfer2D.class.getSimpleName())) {
       return new BemHeatTransfer2D();
     }
+    if (s.equals(BemPlanePotential.class.getSimpleName())) {
+      return new BemPlanePotential();
+    }
     if (s.equals(BemPlaneStrain.class.getSimpleName())) {
       return new BemPlaneStrain();
     }

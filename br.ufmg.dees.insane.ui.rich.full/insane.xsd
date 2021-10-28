@@ -2632,6 +2632,7 @@
         <xs:element minOccurs="0" ref="PrStrainStressLabels" />
         <xs:element minOccurs="0" ref="PrStrain" />
         <xs:element minOccurs="0" ref="PrStress" />
+        <xs:element minOccurs="0" ref="VonMisesStress" />
         <xs:element minOccurs="0" ref="Pot" />
         <xs:element minOccurs="0" ref="Flux" />
         <xs:element minOccurs="0" ref="Pot_Grad_X" />
@@ -2646,6 +2647,7 @@
   <xs:element name="PrStrainStressLabels" type="xs:string" />
   <xs:element name="PrStrain" type="xs:string" />
   <xs:element name="PrStress" type="xs:string" />
+  <xs:element name="VonMisesStress" type="xs:string" />
   <xs:element name="Pot" type="xs:string" />
   <xs:element name="Flux" type="xs:string" />
   <xs:element name="Pot_Grad_X" type="xs:string" />

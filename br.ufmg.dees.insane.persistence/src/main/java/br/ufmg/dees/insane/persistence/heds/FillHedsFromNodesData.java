@@ -614,6 +614,18 @@ public class FillHedsFromNodesData {
                   }
                 } // end of Read "<PrStress ...>"
                 
+             // Read "<VonMisesStress ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "VonMisesStress"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    String key = "VonMises_Stress";
+                    vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<VonMisesStress ...>"
+                
                 // Read "<Pot ...>"
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pot"));
                 if (!(xmlElement == null)) {
