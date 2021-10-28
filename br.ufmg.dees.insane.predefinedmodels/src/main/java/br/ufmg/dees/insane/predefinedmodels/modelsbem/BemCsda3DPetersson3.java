@@ -61,7 +61,7 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
   private static double lYdiv = ly / (neA+1);
   
 //  private static Double[] dispCtrlParameters = new Double[] { 30., 2., -2.0 };
-  private static String nodeControl = "30E65";  // 30
+  private static String nodeControl = "30";  // 30
   private static int directionControl = 2; 
   private static Double dispTotalFactor = -2.0; 
   

@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -72,7 +72,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
@@ -146,7 +146,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // true
 
-  private static boolean progressiveCellActivation = false;    // true
+  private static boolean progressiveCellActivation = true;    // true
 
   private static boolean allowStrayNodes = false;
   

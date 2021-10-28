@@ -1873,7 +1873,8 @@ public class BemImplicit extends BemAssembler {
     boolean boundaryTractionDiscont = this.checkUseOfBoundaryTractionDiscontinuity(model);      //. avalia se há BE com descontinuidade
 
     boolean simpleTractionDiscontinuity = false;              //. avalia se elementos convencionais com descontinuidade só nas tractions
-    for (int j = 0; j < getModel().getElementsList().size(); j++) {
+//    for (int j = 0; j < getModel().getElementsList().size(); j++) {
+    for (int j = 0; j < model.getActiveElementsList().size(); j++) {
       BemElement element = model.getActiveElementsList().get(j);
       double[] lb = element.getShiftLambda();
       for (int i = 0; i < lb.length; i++) {
@@ -2000,7 +2001,8 @@ public class BemImplicit extends BemAssembler {
 //      nunExpEqElementNodesDoF = nunEqBoundaryDoF;
 //    }
     if (simpleTractionDiscontinuity) {
-      for (int i = 0; i < model.getElementsList().size(); i++) {
+      for (int i = 0; i < model.getActiveElementsList().size(); i++) {
+//      for (int i = 0; i < model.getElementsList().size(); i++) {
         model.getActiveElementsList().get(i).setUnitaryLambdaValues();
       }
     }
