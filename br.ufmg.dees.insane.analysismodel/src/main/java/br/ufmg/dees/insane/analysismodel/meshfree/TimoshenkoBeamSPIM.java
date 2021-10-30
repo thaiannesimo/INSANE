@@ -125,7 +125,7 @@ public class TimoshenkoBeamSPIM extends Beam {
   public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix, GeometricProperties gps) {
     return (1.0);
   }
-  
+    
   
   /**
    * Getting the labels of the degrees of freedom of this model
