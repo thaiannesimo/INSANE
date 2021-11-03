@@ -69,19 +69,21 @@ public class GfemPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-    simulationManager.setLins2019(true);
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+//    simulationManager.setLins2019(true);
+//    simulationManager.setImposeAsymptoticSolution(true);
+//    simulationManager.setMode(3);
 
     simulationManager.setEnrichmentController(0.8);
     simulationManager.setIterMax(5);
     simulationManager.setGlobalErrorTolerance(0.005);
-//    simulationManager.setOneLayerEnrichment(true);
+    simulationManager.setOneLayerEnrichment(true);
     
 //    simulationManager.setCrackFunctionsAdaptivity(true);
     
-//    simulationManager.setCompleteShapeFunctions(true);
-    simulationManager.setCompletePolynomials(true);
+    simulationManager.setCompleteShapeFunctions(true);
+//    simulationManager.setCompletePolynomials(true);
+//    
+    simulationManager.setStablePoly(true);
 
 //    simulationManager.setWriteOutputFile(true);
 

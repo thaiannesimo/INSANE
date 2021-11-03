@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -90,7 +91,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       sendMessage();
     }
     
-//    this.globalProblemAdaptivityPoly();
     this.globalProblemAdaptivity();
 
     long endTime = System.currentTimeMillis();
@@ -235,7 +235,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     this.setInitialPolyOrder();
 
     // Creating the polynomial enrichments:
-    ((GlobalSetuperGfem) this.globalSetuper).setPolynomialEnrichments();
+    ((GlobalSetuperGfem) this.globalSetuper).createPolynomialEnrichments();
 
 //    this.enrichWithPolynomials(this.getGlobalLocalDataManager().getGlobalModel().getNodesList());
 
@@ -342,7 +342,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         } else {
 
-          this.enrichWithPolynomials(nodesToBeEnriched);
+          
+          if(this.isStablePoly()) {
+            this.enrichWithStablePolynomials(nodesToBeEnriched);
+          } else {
+            this.enrichWithPolynomials(nodesToBeEnriched);
+          }
+          
         }
 
         // Preparing the model:
@@ -377,47 +383,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   }
 
-  /**
-   * This method triggers adaptivity procedure in the local problem based on the
-   * estimated error in the energy norm.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void globalProblemAdaptivityPoly() {
-
-    System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
-
-    // Setting the initial polynomial order (in case of p1 in the input file)
-    this.setInitialPolyOrder();
-
-    // Creating the polynomial enrichments:
-    ((GlobalSetuperGfem) this.globalSetuper).setPolynomialEnrichments();
-
-
-    this.enrichWithPolynomials(this.getGlobalLocalDataManager().getGlobalModel().getNodesList());
-
-    // Preparing the model:
-    ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
-
-    // Solving the local model:
-    this.solveGlobalProblem();
-
-    // Printing the SIFs:
-    ArrayList<Double> sifs = this.getStressIntensityFactors();
-    System.out.println("\nkI = " + sifs.get(0));
-    kI_Adap.add(sifs.get(0));
-    System.out.println("kII = " + sifs.get(1));
-    kII_Adap.add(sifs.get(1));
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
-    // Storing the results of the current iteration:
-    this.settingIterationResults();
-
-    // Printing all the results:
-    this.printAdaptivityResults();
-
-  }
 
   /**
    * Returns the SIFs of the last crack segment of the local model.
@@ -612,20 +577,20 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       if (previousOrder == 0) {
         // Enrich with poly1:
-        poly = poly1;
-        order = 1;
-
-      } else if (previousOrder == 1) {
-        // Enrich with poly2:
         poly = poly2;
         order = 2;
+
+//      } else if (previousOrder == 1) {
+//        // Enrich with poly2:
+//        poly = poly2;
+//        order = 2;
 
       } else if (previousOrder == 2) {
         poly = poly3;
         order = 3;
       }
 
-//      System.out.println("Node " + node.getLabel() + " order = " + order);
+      System.out.println("Node " + node.getLabel() + " order = " + order);
 
       // Setting the polynomial order:
       node.setPolynomialOrder(order);
@@ -762,6 +727,189 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // ((DoublePointValues)
         // node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
         // }
+
+      }
+
+    }
+
+  }
+  
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param nodesList
+   */
+  public void enrichWithStablePolynomials(ArrayList<Node> nodesList) {
+
+    System.out.println("Number of nodes = " + nodesList.size());
+
+    StableEnrichmentType poly2 = this.getStablePoly2();
+    StableEnrichmentType poly3 = this.getStablePoly3();
+
+    // The enrcihment to be used:
+    StableEnrichmentType poly = new StableEnrichmentType();
+
+    for (Node node : nodesList) {
+
+      int order = 0;
+
+      int previousOrder = node.getPolynomialOrder();
+      // Definido como zero na classe Node - alterar
+
+      if (previousOrder == 0) {
+        // Enrich with poly1:
+        poly = poly2;
+        order = 2;
+
+      } else if (previousOrder == 2) {
+        // Enrich with poly2:
+        poly = poly3;
+        order = 3;
+
+      }
+
+      System.out.println("Node " + node.getLabel() + " order = " + order);
+
+      // Setting the polynomial order:
+      node.setPolynomialOrder(order);
+
+      boolean erasePreviousPoly = false;
+      PolynomialEnrichment previousPoly = new PolynomialEnrichment();
+
+      ArrayList<EnrichmentType> newEnrichmentList = new ArrayList<EnrichmentType>();
+
+      if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        // Adding the previous enrichment:
+        ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+        ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
+
+        if (!previousEnrichmentType.isEmpty()) {
+          for (EnrichmentType previousEnrichment : previousEnrichmentType) {
+
+            if (previousEnrichment.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+
+              if (((StableEnrichmentType) previousEnrichment).getEnrich().getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
+                erasePreviousPoly = true;
+                previousPoly = (PolynomialEnrichment) ((StableEnrichmentType) previousEnrichment).getEnrich();
+
+              } else {
+                correctedPreviousEnrichmentType.add(previousEnrichment);
+              }
+            } 
+
+          }
+          newEnrichmentList = correctedPreviousEnrichmentType;
+        }
+      }
+
+      // Adding the polynomial enrichment Poly1:
+      newEnrichmentList.add(poly);
+      node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentList);
+
+      if (erasePreviousPoly) {
+
+        // DOF LABELS:
+        int oldNumberOfDofs = node.getNumberOfDegreesOfFreedom();
+
+        StringPointValues newDofLabels = new StringPointValues();
+
+        int previousNumberOfParam = previousPoly.getNumberOfParameters();
+
+        // Considerando que o poly adaptativo foi adicionado por último: retiro
+        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
+        // com função de trinca (processo p partindo de poly em todos os nós,
+        // por exemplo). Neste caso, os dof labels podem ficar com nomes
+        // trocados. Mas o tamanho permanece certo.
+        for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
+          newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+        }
+
+        node.setNodeValues(Node.DOF_LABELS, newDofLabels);
+
+        // RESTRAINTS:
+
+        BooleanPointValues newRestraints = new BooleanPointValues();
+
+        for (int k = 0; k < oldNumberOfDofs - 2 * previousNumberOfParam; k++) {
+          newRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+        }
+        node.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+        // STATE VARIABLE:
+        // Deixando state variables do mesmo tamanho de newDos
+        DoublePointValues stateVariable = new DoublePointValues();
+        for (int k = 0; k < newDofLabels.getSize(); k++) {
+          stateVariable.addDoublePointValue(k, 0.0);
+        }
+        node.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+        // PRE STATE VARIABLE:
+        DoublePointValues preStateVariable = new DoublePointValues();
+        for (int k = 0; k < newDofLabels.getSize(); k++) {
+          preStateVariable.addDoublePointValue(k, 0.0);
+        }
+        node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVariable);
+
+        // Adding the terms related to the new poly:
+
+        int numberOfParameters = ((PolynomialEnrichment) poly.getEnrich()).getNumberOfParameters();
+
+        // Adding DOFS:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+        }
+
+        // Including restraints (all false):
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < 2 * numberOfParameters; j++) {
+            ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        }
+
+        // STATE VARIABLE:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+        // PRE STATE VARIABLE:
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+      }
+
+      // No previous poly:
+      else {
+
+        // 2 for Poly 1:
+        int numberOfParameters = ((PolynomialEnrichment) poly.getEnrich()).getNumberOfParameters();
+
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+        }
+
+        // Including restraints (all false):
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < 2 * numberOfParameters; j++) {
+            ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+
+          }
+        }
+
+        // STATE VARIABLE:
+
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+
+        // PRE STATE VARIABLE:
+
+//        for (int j = 0; j < 2 * numberOfParameters; j++) {
+//          ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+//        }
 
       }
 

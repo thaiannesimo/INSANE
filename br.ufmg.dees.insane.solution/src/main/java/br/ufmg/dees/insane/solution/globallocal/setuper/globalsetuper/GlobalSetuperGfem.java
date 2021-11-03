@@ -69,7 +69,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setStep1();
 
   }
-  
+
   /**
    * This method prepares the local model to be solved in each iteration of the
    * adaptivity procedure.
@@ -1512,13 +1512,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
     return globalEnrichedNodes;
   }
+
   /**
    * This method creates polynomial enrichment functions to be used in the
    * adaptivity procedure.
    * 
    * @author Gabriela Fonseca
    */
-  public void setPolynomialEnrichments() {
+  public void createPolynomialEnrichments() {
     PolynomialEnrichment poly1 = new PolynomialEnrichment();
     PolynomialEnrichment poly2 = new PolynomialEnrichment();
     PolynomialEnrichment poly3 = new PolynomialEnrichment();
@@ -1551,7 +1552,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     enrichmentParametersZ_1.add(0);
 
     if (this.simulationManager.isCompleteShapeFunctions()) {
-
+      
       // P2 INCOMPLETO:
       poly2.setLabel("Poly2");
 
@@ -1698,12 +1699,28 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
     poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
 
-    this.simulationManager.setPoly1(poly1);
-    this.simulationManager.setPoly2(poly2);
-    this.simulationManager.setPoly3(poly3);
-    
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly1);
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly2);
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly3);
+    // Stable polynomials:
+
+    if (this.simulationManager.isStablePoly()) {
+      StableEnrichmentType stablePoly2 = new StableEnrichmentType(poly2);
+      StableEnrichmentType stablePoly3 = new StableEnrichmentType(poly3);
+
+      this.simulationManager.setStablePoly2(stablePoly2);
+      this.simulationManager.setStablePoly3(stablePoly3);
+
+      // Adding the polynomial enrichments in the local model:
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(stablePoly2);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(stablePoly3);
+
+    } else {
+
+      this.simulationManager.setPoly1(poly1);
+      this.simulationManager.setPoly2(poly2);
+      this.simulationManager.setPoly3(poly3);
+
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly1);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly2);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly3);
+    }
   }
 }// end class

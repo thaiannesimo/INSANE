@@ -86,7 +86,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
-    
+
     localModelsList.trimToSize();
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
     System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
@@ -2062,6 +2062,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getLinsMinimal1Edge());
 
     firstCrack.setSmallGeometricalEnrichment(simulationManager.isSmallGeometricalEnrichment());
+    firstCrack.setStableEnrichmentStrategy(simulationManager.isStableCrackEnrichmentsStrategy());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -2918,7 +2919,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public void setPolynomialEnrichments() {
+  public void createPolynomialEnrichments() {
     PolynomialEnrichment poly1 = new PolynomialEnrichment();
     PolynomialEnrichment poly2 = new PolynomialEnrichment();
     PolynomialEnrichment poly3 = new PolynomialEnrichment();
@@ -3098,14 +3099,32 @@ public class LocalSetuperGfem extends LocalSetuper {
     poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
     poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
 
-    this.simulationManager.setPoly1(poly1);
-    this.simulationManager.setPoly2(poly2);
-    this.simulationManager.setPoly3(poly3);
+    // Stable polynomials:
 
-    // Adding the polynomial enrichments in the local model:
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly3);
+    if (this.simulationManager.isStablePoly()) {
+      StableEnrichmentType stablePoly2 = new StableEnrichmentType(poly2);
+      StableEnrichmentType stablePoly3 = new StableEnrichmentType(poly3);
+
+      this.simulationManager.setStablePoly2(stablePoly2);
+      this.simulationManager.setStablePoly3(stablePoly3);
+
+      // Adding the polynomial enrichments in the local model:
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(stablePoly2);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(stablePoly3);
+
+    } else {
+      
+   // Standard polynomials:
+
+      this.simulationManager.setPoly1(poly1);
+      this.simulationManager.setPoly2(poly2);
+      this.simulationManager.setPoly3(poly3);
+
+      // Adding the polynomial enrichments in the local model:
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly3);
+    }
   }
 
   // # END LOCAL SETUPER METHODS #

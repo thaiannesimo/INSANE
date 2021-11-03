@@ -234,6 +234,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    */
   public ArrayList<Edge> getGlobalModelBoundaryEdges() {
     HalfEdgeDataStructure hedsGlobal = getGlobalModelHalfEdgeDataStructure();
+
     ArrayList<Edge> boundaryEdges = hedsGlobal.getBoundaryEdges();
     return boundaryEdges;
   }

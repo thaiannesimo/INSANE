@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -239,6 +240,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected PolynomialEnrichment poly1;
   protected PolynomialEnrichment poly2;
   protected PolynomialEnrichment poly3;
+  
+  protected StableEnrichmentType stablePoly2;
+  protected StableEnrichmentType stablePoly3;
 
 protected double cyclesErrorTolerance;
 
@@ -258,6 +262,10 @@ protected int numberOfCycles = 0;
 
 
 protected boolean geometricalBranchFunctionsEnrichment = false;
+
+protected boolean stablePoly = false;
+
+protected boolean stableCrackEnrichmentsStrategy = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1274,6 +1282,38 @@ protected boolean geometricalBranchFunctionsEnrichment = false;
 
   public void setGeometricalBranchFunctionsEnrichment(boolean geometricalBranchFunctionsEnrichment) {
     this.geometricalBranchFunctionsEnrichment = geometricalBranchFunctionsEnrichment;
+  }
+
+  public boolean isStablePoly() {
+    return stablePoly;
+  }
+
+  public void setStablePoly(boolean stablePoly) {
+    this.stablePoly = stablePoly;
+  }
+
+  public StableEnrichmentType getStablePoly2() {
+    return stablePoly2;
+  }
+
+  public void setStablePoly2(StableEnrichmentType stablePoly2) {
+    this.stablePoly2 = stablePoly2;
+  }
+
+  public StableEnrichmentType getStablePoly3() {
+    return stablePoly3;
+  }
+
+  public void setStablePoly3(StableEnrichmentType stablePoly3) {
+    this.stablePoly3 = stablePoly3;
+  }
+
+  public boolean isStableCrackEnrichmentsStrategy() {
+    return stableCrackEnrichmentsStrategy;
+  }
+
+  public void setStableCrackEnrichmentsStrategy(boolean stableCrackEnrichmentsStrategy) {
+    this.stableCrackEnrichmentsStrategy = stableCrackEnrichmentsStrategy;
   }
 
 } // end class

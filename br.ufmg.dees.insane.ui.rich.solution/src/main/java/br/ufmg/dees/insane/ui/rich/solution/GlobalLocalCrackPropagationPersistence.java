@@ -71,7 +71,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setImposeAsymptoticSolution(true);
       smTest.simulationManager.setMode(3);
-      // smTest.simulationManager.setMode(0);
+//       smTest.simulationManager.setMode(0);
 
       // -----------------------------------------------------------------------------
 
@@ -85,8 +85,8 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
       // LOCAL DOMAIN:
-      // smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
-      // smTest.simulationManager.setErrorParam(0.4);
+//       smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
+//       smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
       smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // The STOPPING CRITERION for the global-local cycles:
 
-      smTest.simulationManager.setNumberOfCycles(5);
+      smTest.simulationManager.setNumberOfCycles(6);
       // smTest.simulationManager.setOneCycle(true);
 
       // smTest.simulationManager.setStopCyclesCriterion(true);
@@ -106,10 +106,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL PROBLEM ADAPTIVITY:
 
-      smTest.simulationManager.setGeometricalBranchFunctionsEnrichment(true);
+//      smTest.simulationManager.setGeometricalBranchFunctionsEnrichment(true);
 
-       smTest.simulationManager.setCoupledAdaptivity(true);
-      smTest.simulationManager.setLocalProblemAdaptivity(true);
+//       smTest.simulationManager.setCoupledAdaptivity(true);
+//      smTest.simulationManager.setLocalProblemAdaptivity(true);
 
       smTest.simulationManager.setEnrichmentController(0.8);
       smTest.simulationManager.setIterMax(1);
@@ -127,17 +127,17 @@ public class GlobalLocalCrackPropagationPersistence {
       // CISALHAMENTO OU TRAÇÃO
 
       // smTest.simulationManager.setlPanel(false);
-      // smTest.simulationManager.setCisalhamento(true);
+//       smTest.simulationManager.setCisalhamento(true);
       // smTest.simulationManager.setCisalhamentoInclinada(true);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
       //
-      // smTest.simulationManager.setKappaCalculation(true);
+       smTest.simulationManager.setKappaCalculation(true);
 
-      smTest.simulationManager.setKappaCalculation(false);
-      smTest.simulationManager.setKappaParameter(1e10);
+//      smTest.simulationManager.setKappaCalculation(false);
+//      smTest.simulationManager.setKappaParameter(1e10);
 
       smTest.simulationManager.setTransferDiscontinuousStresses(false);
       smTest.simulationManager.setTransferAverageStresses(false);
@@ -205,13 +205,13 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
       // Only OD enrichments
-      // smTest.simulationManager.setOnlyODenrichments(true);
+//       smTest.simulationManager.setOnlyODenrichments(true);
 
       // Lins 2019
       smTest.simulationManager.setLins2019(true);
 
       // Lins 2019 with minimal enrichments
-      smTest.simulationManager.setLinsMinimal1Edge(true);
+      smTest.simulationManager.setLinsMinimal3Edges(true);
 
       // Crack enrichment in the local model:
 //       smTest.simulationManager.setSmallGeometricalEnrichment(true);
@@ -219,6 +219,9 @@ public class GlobalLocalCrackPropagationPersistence {
       // GFEM Analysis
       boolean gfemAnalysis = false;
       smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
+      
+      smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
+
 
       // -----------------------------------------------------------------------------
 
