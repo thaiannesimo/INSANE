@@ -76,7 +76,7 @@ public class BemCsda3DBar extends BemModelInstance {
   private static int directionControl = 1; 
   private static Double dispTotalFactor = +0.10; 
   // ----------------------------------------------
-  private static int nunFactorlessElementsX = 2;   //2
+  private static int nunFactorlessElementsX = 1;   //2
   private static int nunFactorlessElementsY = 4;   //4
   private static int nunFactorlessElementsZ = 4;   //4
   private static int nunFactorlessElemAlongStrip = 1;

@@ -302,8 +302,9 @@ public abstract class BemAssembler implements Assembler {
                 if (bLimit <= check && check <= uLimit) {
 
                   BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
-                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
-
+//                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
+                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
+                  
                   if (iter <= nodesPerThread) {
                     int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
                     BemAssembler.this.print(" <=> +-" + a + "% of 1st thread\n");
