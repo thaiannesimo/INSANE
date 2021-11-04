@@ -141,11 +141,11 @@ public class TimoshenkoBeamSPIM extends Beam {
 
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
-		IMatrix n = new IMatrix(2 * n1.getSize(), 2 * n1.getSize());
+		IMatrix n = new IMatrix(2, 2 * n1.getSize());
 		
 		for (int i = 0; i < n1.getSize(); i++) {
-			n.setElement(i * 2, i * 2, n1.getElement(i));
-			n.setElement(i * 2 + 1, i * 2 + 1, n1.getElement(i));
+			n.setElement(0, i * 2, n1.getElement(i));
+			n.setElement(1, i * 2 + 1, n1.getElement(i));
 		}
 		
 		return n;

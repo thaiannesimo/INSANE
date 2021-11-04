@@ -870,6 +870,17 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       } // End loop over the domain values of a set of values
     } // End loop over the sets of values of this load combination
 
+    System.out.println("Nodal dofs");
+    for (Node node : this.getModel().getNodesList()) {
+        IntPointValues ipv =  (IntPointValues) node.getNodeValues(Node.EQUATIONS);
+        System.out.println("Node " + node.getLabel());
+    	System.out.println(ipv.getIntPointValue(0));
+    	System.out.println(ipv.getIntPointValue(1));
+    }
+    
+    System.out.println("Nodal forces vector unknown dofs");
+    System.out.println(efv.toString());
+    
     return efv;
   }
 
@@ -926,6 +937,9 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       } // End loop over the domain values of a set of values
     } // End loop over the sets of values of this load combination
 
+    System.out.println("Nodal forces vector prescribed dofs");
+    System.out.println(refv.toString());
+    
     return refv;
   }
 
