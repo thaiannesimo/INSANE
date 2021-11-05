@@ -323,7 +323,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					double jac = 1.0;
 
 					if(integrationCell.getAnalysisModel().getLabel() != "TimoshenkoBeamSPIM" &&
-					    integrationCell.getAnalysisModel().getLabel() != "TimoshenkoPlaneFrameSPIM") {				  
+					    integrationCell.getAnalysisModel().getLabel() != "TimoshenkoPlaneFrameSPIM" &&
+					    integrationCell.getAnalysisModel().getLabel() != "EulerBeamSPIM") {				  
 					  jac = integrationCell.getJacobianTransformation(supportDomain.getDegeneration());
 					}
 					/*

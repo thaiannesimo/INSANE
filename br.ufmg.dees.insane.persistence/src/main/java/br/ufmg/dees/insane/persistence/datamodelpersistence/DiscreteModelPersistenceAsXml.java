@@ -6391,7 +6391,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     		this.discreteModel.getGlobalAnalysisModel(), step);
     
     this.fillCsvStepsInfo();
-    //this.fillCsvLinearSystem();
+    this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {
       //      File newdir0 = new File("RESULTS");

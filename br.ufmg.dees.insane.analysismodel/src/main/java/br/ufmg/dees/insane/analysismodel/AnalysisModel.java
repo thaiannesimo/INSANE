@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.meshfree.EulerBeamSPIM;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
@@ -1235,6 +1236,9 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(DiscreteKirchhoffTriangularShell.class.getSimpleName())) {
       return new DiscreteKirchhoffTriangularShell();
+    }
+    if (s.equals(EulerBeamSPIM.class.getSimpleName())) {
+      return new EulerBeamSPIM();
     }
     if (s.equals(EulerSpaceFrame.class.getSimpleName())) {
       return new EulerSpaceFrame();

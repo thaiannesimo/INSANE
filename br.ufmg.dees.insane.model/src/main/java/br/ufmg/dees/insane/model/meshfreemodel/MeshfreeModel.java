@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import br.ufmg.dees.insane.analysismodel.TimoshenkoBeam;
+import br.ufmg.dees.insane.analysismodel.meshfree.TimoshenkoBeamSPIM;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -38,8 +40,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.L2Scheme;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T2LScheme;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -944,8 +948,13 @@ public class MeshfreeModel extends Model {
 					dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
 					//Find the support nodes
 					//TODO See if it's possible to add a selection scheme directly to the load
-					T3Scheme t3scheme = new T3Scheme();
-					t3scheme.findSupportDomain(sd, this.domainTopology);
+					if (this.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM) {
+						L2Scheme t2scheme = new L2Scheme();
+						t2scheme.findSupportDomain(sd, this.domainTopology);
+					} else {
+						T3Scheme t3scheme = new T3Scheme();
+						t3scheme.findSupportDomain(sd, this.domainTopology);
+					} 
 					//Initialization of the support domain
 					sd.init();
 				}

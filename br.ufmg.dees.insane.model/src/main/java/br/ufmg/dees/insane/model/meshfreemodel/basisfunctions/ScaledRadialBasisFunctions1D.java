@@ -58,8 +58,7 @@ public class ScaledRadialBasisFunctions1D extends ScaledRadialBasisFunctions {
   public IMatrix getDerivedBasisFunctions(IPoint3d point) {
 
     //Evaluation of the scaling parameter
-    double maxRadius = this.getMaxNodalDistance();
-
+    double minRadius = this.getMinNodalDistance();
     //Initialization of the matrix of derivatives
     IMatrix df = new IMatrix(this.getCenters().size(), 1);
     
@@ -70,13 +69,13 @@ public class ScaledRadialBasisFunctions1D extends ScaledRadialBasisFunctions {
       IPoint3d center = centers.next().getPoint();
 
       double radius = center.distance(point);
-      double scaledRadius = radius / maxRadius;
+      double scaledRadius = radius / minRadius;
 
       //The derivative of the radial function with respect to the scaled
       double dr = this.getRf().getDerivedRadialFunction(scaledRadius);
 
       //The derivative of the radial function with respect to x
-      double dx = (point.getX() - center.getX()) * dr / (radius * maxRadius);
+      double dx = (point.getX() - center.getX()) * dr / (radius * minRadius);
       df.setElement(counter, 0, dx);
 
       counter++;

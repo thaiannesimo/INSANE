@@ -80,6 +80,28 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		}
 		return maxRadius;
 	}
+	
+	/**
+   * Evaluates the minimum nodal distance among the nodes of 
+   * this radial basis function.
+   * @return a double value
+   */
+  protected double getMinNodalDistance() {
+    //It cannot be zero, otherwise its values will not change
+    double minRadius = 100000.0;
+    
+    for (int i = 0; i < this.getCenters().size(); i++) {
+      for (int j = 0; j < this.getCenters().size(); j++) {
+        IPoint3d firstPoint = this.getCenters().get(i).getPoint();
+        IPoint3d secondPoint = this.getCenters().get(j).getPoint();
+        double distance = firstPoint.distance(secondPoint);
+        if (distance < minRadius) {
+          minRadius = distance;
+        }
+      }
+    }
+    return minRadius;
+  }
 
 	@Override
 	public IVector getBasisFunctions(IPoint3d point) {

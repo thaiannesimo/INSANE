@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCellVertex;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 import java.util.ArrayList;
@@ -64,13 +65,13 @@ public class L3_2Scheme extends SupportNodesStrategy {
   // boundary point only two nodes are selected.
   @Override
   public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
-
+   
     Vertex vertex = (Vertex) sd.getDegeneration().getMeshFreeValues().get(Degeneration.VERTEX);
     Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
+    Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
     if (vertex == null) {
       throw new UnsupportedOperationException("The support domain doesn't have an associated vertex");
     }
-
     //Getting the vertices of the edge and adding them to the support domain. 
     //In this case the edge is coincident with the background cell
     sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
@@ -80,11 +81,25 @@ public class L3_2Scheme extends SupportNodesStrategy {
      * Checking if the edge is a boundary edge, that is if one 
      * of its vertex lies on the boundary of the domain.
      */
+
+    
+    /*
+     * boolean isOuter = false;
+     * domainTopology.getFaces(edge.getLeftHalfEdge().getVertex().getId()).size(
+     * ); if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size()
+     * == 1 ||
+     * domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1
+     * || domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1
+     * || domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() >
+     * 1){ isOuter = true; }
+     */
+      
+    
     boolean isOuter = false;
     if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
       domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 || 
-      domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
-      domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
+      domainTopology.getFaces(edge.getLeftHalfEdge().getVertex().getId()).size() > 1 ||
+      domainTopology.getFaces(edge.getRightHalfEdge().getVertex().getId()).size() > 1){
       isOuter = true;
       }  
 
