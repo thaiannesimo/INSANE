@@ -80,6 +80,30 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		}
 		return maxRadius;
 	}
+	
+	/**
+   * Evaluates the minimum nodal distance among the nodes of 
+   * this radial basis function.
+   * @return a double value
+   */
+  protected double getMinNodalDistance() {
+
+    double minRadius = this.getCenters().get(0).getPoint().distance(this.getCenters().get(1).getPoint());
+    
+    for (int i = 0; i < this.getCenters().size(); i++) {
+      for (int j = 0; j < this.getCenters().size(); j++) {
+        IPoint3d firstPoint = this.getCenters().get(i).getPoint();
+        IPoint3d secondPoint = this.getCenters().get(j).getPoint();
+        if(!(firstPoint.isTheSame(secondPoint))) {
+             double distance = firstPoint.distance(secondPoint);
+             if (distance < minRadius) {
+               minRadius = distance;
+        }
+      }
+     }
+    }
+    return minRadius;
+  }
 
 	@Override
 	public IVector getBasisFunctions(IPoint3d point) {
@@ -88,7 +112,8 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		IVector f = new IVector(this.getCenters().size());
 
 		//Evaluation of the scaling parameter
-		double maxRadius = this.getMaxNodalDistance();
+		//double maxRadius = this.getMinNodalDistance(); This line was used before based on the max distance
+		double minRadius = this.getMinNodalDistance(); 
 
 		//Evaluation of the radial functions
 		ListIterator<MeshfreeNode> centralpoints = this.getCenters().listIterator();
@@ -97,7 +122,7 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 		while (centralpoints.hasNext()) {
 			IPoint3d center = centralpoints.next().getPoint();
 			f.setElement(counter, this.getRf().getRadialFunction(
-					center.distance(point) / maxRadius));
+					center.distance(point) / minRadius));
 			counter++;
 		}
 
