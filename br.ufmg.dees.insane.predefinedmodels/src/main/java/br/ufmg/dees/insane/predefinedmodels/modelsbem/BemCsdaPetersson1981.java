@@ -66,7 +66,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double dE = 30000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 3.33; //3.33;  *************************
+  private static double ft = 3.33;
   private static double gf = 0.124;
 
   private static Double l = 2000.0;
@@ -90,7 +90,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double q = 1000.0;
   
   //---------------------------------------------
-  private static String nodeControl = "14E62";   //14E120   14E62
+  private static String nodeControl = "14";
   private static int directionControl = 2; 
   private static Double dispTotalFactor = -2.0;
   //private static Double[] dispCtrlParameters = new Double[] { 14., 2., -2.0};
