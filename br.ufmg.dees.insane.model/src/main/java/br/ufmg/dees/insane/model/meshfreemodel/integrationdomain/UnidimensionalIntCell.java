@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.numericalintegration.GaussLobattoPoint;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
@@ -73,7 +74,8 @@ public class UnidimensionalIntCell extends IntegrationCell {
     int counter = 1;
     //Instance of the class IntegrationPoint
     //TODO see how to introduce also the Gauss-Lobatto integration, as in the parametric bar element
-    IntegrationPoint ip = new GaussPoint();
+//    IntegrationPoint ip = new GaussPoint();
+    IntegrationPoint ip = new GaussLobattoPoint();
     //Loop over the number of integration points
     for (int i = 0; i < integrationOrder[0]; i++) {
       //A new instance of the class representation to be filled and assigned to the degeneration

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -59,101 +60,77 @@ import java.util.ListIterator;
  */
 public class L3_2Scheme extends SupportNodesStrategy {
 
-  // L3_2Scheme stands for line cell-based scheme
-  // For an interior point three nodes are selected, and for a
-  // boundary point only two nodes are selected.
-  @Override
-  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+	// L3_2Scheme stands for line cell-based scheme
+	// For an interior point three nodes are selected, and for a
+	// boundary point only two nodes are selected.
+	@Override
+	public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
 
-    Vertex vertex = (Vertex) sd.getDegeneration().getMeshFreeValues().get(Degeneration.VERTEX);
-    Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
-    if (vertex == null) {
-      throw new UnsupportedOperationException("The support domain doesn't have an associated vertex");
-    }
+		Vertex vertex = (Vertex) sd.getDegeneration().getMeshFreeValues().get(Degeneration.VERTEX);
+		Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
 
-    //Getting the vertices of the edge and adding them to the support domain. 
-    //In this case the edge is coincident with the background cell
-    sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-    sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-  
-    /*
-     * Checking if the edge is a boundary edge, that is if one 
-     * of its vertex lies on the boundary of the domain.
-     */
-    boolean isOuter = false;
-    if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
-      domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 || 
-      domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
-      domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
-      isOuter = true;
-      }  
+		if (vertex != null && edge != null) {
+			//Getting the vertices of the edge and adding them to the support domain. 
+			//In this case the edge is coincident with the background cell
+			sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+			sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
 
-    /*
-     * Getting the vertices from the edge(s) that the variable 'vertex' belongs
-     * to. and adding them to the support nodes list.For an interior vertex on
-     * the beam domain, two vertices will be added. For a boundary vertex only
-     * one will be added.
-     */
-    
-    if(!isOuter) {
-    Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
-    while (edgesList.hasNext()) {
-      Edge auxEdge = edgesList.next();
-      if(!(edge.equals(auxEdge))) {
+			/*
+			 * Checking if the edge is a boundary edge, that is if one 
+			 * of its vertex lies on the boundary of the domain.
+			 */
+			boolean isOuter = false;
+			if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
+					domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 || 
+					domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
+					domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
+				isOuter = true;
+			}  
 
-        //Getting the left vertex of the left edge or the right vertex of the right edge and
-        //adding to the support domain
-        if(!(sd.getNodesList().contains(auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
-          sd.addNode((MeshfreeNode) auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-        }
-        if(!(sd.getNodesList().contains(auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
-          sd.addNode((MeshfreeNode) auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-        }
-        
-      }
-    }
-    }
-    /*
-     * int countAux = 0; for(Vertex vertexAux :
-     * domainTopology.getVerticesList()) {
-     * if(vertexAux.getId().equals(vertex.getId())) { if(countAux == 0) {
-     * sd.addNode((MeshfreeNode)
-     * domainTopology.getVerticesList().get(countAux+1).getValue(MeshfreeModel.
-     * NODE)); } else if(countAux == (domainTopology.getVerticesList().size() -
-     * 1)) { sd.addNode((MeshfreeNode)
-     * domainTopology.getVerticesList().get(countAux-1).getValue(MeshfreeModel.
-     * NODE)); } else { sd.addNode((MeshfreeNode)
-     * domainTopology.getVerticesList().get(countAux+1).getValue(MeshfreeModel.
-     * NODE)); sd.addNode((MeshfreeNode)
-     * domainTopology.getVerticesList().get(countAux-1).getValue(MeshfreeModel.
-     * NODE)); } break; //Stop the loop when reach the current vertex inside the
-     * vertex's list } //Search for the position of the current vertex in the
-     * list of vertices //of the model countAux++;
-     * 
-     * }//End of the loop over the edge's list
-     */
-  }// End of method findSupportDomain
+			/*
+			 * Getting the vertices from the edge(s) that the variable 'vertex' belongs
+			 * to. and adding them to the support nodes list.For an interior vertex on
+			 * the beam domain, two vertices will be added. For a boundary vertex only
+			 * one will be added.
+			 */
 
-  /*
-   * //Getting the vertex (node) associated to this support domain. //In this
-   * case the vertex is coincident with the integration cell
-   * sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
-   * 
-   * 
-   * Getting the vertices from the edge(s) that the variable 'vertex' belongs
-   * to. and adding them to the support nodes list.For an interior vertex on the
-   * beam domain, two vertices will be added. For a boundary vertex only one
-   * will be added.
-   * 
-   * Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
-   * while (edgesList.hasNext()) { Edge auxEdge = edgesList.next();
-   * if(vertex.getId().equals(auxEdge.getLeftHalfEdge().getVertex().getId())) {
-   * sd.addNode((MeshfreeNode)
-   * auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE)); }
-   * else { sd.addNode((MeshfreeNode)
-   * auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE)); }
-   * 
-   * }
-   */
+			if(!isOuter) {
+				Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
+				while (edgesList.hasNext()) {
+					Edge auxEdge = edgesList.next();
+					if(!(edge.equals(auxEdge))) {
 
+						//Getting the left vertex of the left edge or the right vertex of the right edge and
+						//adding to the support domain
+						if(!(sd.getNodesList().contains(auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+							sd.addNode((MeshfreeNode) auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+						}
+						if(!(sd.getNodesList().contains(auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+							sd.addNode((MeshfreeNode) auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+						}
+
+					}
+				}
+			}
+		} else {
+			//Code for the support domain associated to a distributed load
+			
+			//Find the vertex associated to the integration point 
+			IPoint3d ip = sd.getDegeneration().getRepresentation().getCartesianCoords();
+			Vertex ipVertex = domainTopology.getVertex(ip);
+			
+			//Find the two edges at this vertex 
+			
+			/*
+			 * If the Gauss-Lobatto quadrature with two points is not sufficient, 
+			 * the one with three points has an integration point inside an edge. 
+			 * This case should be detected once the getVertex method finds no vertex 
+			 * associated to the integration point. For this central integration points 
+			 * try to find the nodes that bound the edge and use only these two as support nodes. 
+			 */
+			
+		}
+
+
+	}// End of method findSupportDomain
 }

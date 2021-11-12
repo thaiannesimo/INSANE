@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.L2Scheme;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.L3_2Scheme;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T2LScheme;
@@ -949,8 +950,10 @@ public class MeshfreeModel extends Model {
 					//Find the support nodes
 					//TODO See if it's possible to add a selection scheme directly to the load
 					if (this.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM) {
-						L2Scheme t2scheme = new L2Scheme();
-						t2scheme.findSupportDomain(sd, this.domainTopology);
+//						L2Scheme t2scheme = new L2Scheme();
+//						t2scheme.findSupportDomain(sd, this.domainTopology);
+						L3_2Scheme t32scheme = new L3_2Scheme();
+						t32scheme.findSupportDomain(sd, this.domainTopology);
 					} else {
 						T3Scheme t3scheme = new T3Scheme();
 						t3scheme.findSupportDomain(sd, this.domainTopology);
