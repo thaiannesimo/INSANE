@@ -18,6 +18,8 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryVolume;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -28,8 +30,14 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
-/** .
- */
+/** This class represents a three point bending problem of a Notched beam.
+ *  Reference: Petersson, P. E., (1981), Crack growth and development
+ *              of fracture zones in plain concrete and similar materials,
+ *              Tech. Report, TVBM-1006, Division of Building Materials,
+ *              Lund Institute of Technology, Lund, Sweden.
+ *  OBS: ==> this version (2) the notch width is equal to cell length X, and load strip at the top.  
+ * */
+
 public class BemCsda3DPetersson2 extends BemModelInstance {
 
   private static double dE = 30000.0;
@@ -40,21 +48,25 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
   private static Double lengthx = 2000.0;  // -- total length of beam
   private static Double lengthy = 200.0;    // -- hight
   private static Double lengthz = 50.0;    // -- thickness
-  private static double notchW = 10.0;     // -- central notch width
+  private static double notchW = 4.0;     // -- central notch width
   private static double notchA = 100.0;    // -- notch hight
-  private static double notchToDiv = 110.0;    // -- horizontal distance from notch to divisions
-
-  private static Double[] dispCtrlParameters = new Double[] { 22., 2., -1.0 };
+  private static double notchToDiv = 75.0;    // -- horizontal distance from notch to divisions
+  
+  private static int nunFactlessElemXborder = 25;  // -- num cells from board to 1st division
+  private static int nunFactlessElemXcenter = 6;  // -- num cells from 1st division to notch
+  private static int nunFactorlessElementsY = 25;  // -> num CELLS direction Y
+  private static int nunFactorlessElementsZ = 4;  // -- num bound elem dir Z
+  private static int nunFactorlessElemAlongW = 1;  // == num cells dir X = 1
+  private static int nunFactorlessElementsA = 5;  // -- num bound elem from botton to notch top
+  private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
+  
+//  private static Double[] dispCtrlParameters = new Double[] { 22., 2., -1.0 };
+  private static String nodeControl = "22";
+  private static int directionControl = 2; 
+  private static Double dispTotalFactor = -2.0;   // -1.0
 
   private static Double q = 1000.0;
 
-  private static int nunFactlessElemXborder = 1;  //6
-  private static int nunFactlessElemXcenter = 1;  //3
-  private static int nunFactorlessElementsY = 3;   // -- num cells direction Y
-  private static int nunFactorlessElementsZ = 1;  //5  
-  private static int nunFactorlessElemAlongW = 1;
-  private static int nunFactorlessElementsA = 1;  //3
-  private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
 
   // ----------------------------------------------
 
@@ -471,6 +483,18 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
 
   }  // ------------------------- end setParticularBoundaryConditions
 
+  @Override
+  public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+
+    ArrayList<GeometrySurface> surfaceGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+    double lambda = SolverPreDefinedModel.getBoundaryLambda();
+    BemModel model = bemMesh.get(0).getModel();
+    AreaMeshing.setSurfaceEdgesElementsLambdas(model, (GeometrySurface) Geometry.getGeometrySurface("sT34", surfaceGeometryI), lambda);    
+    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("eBlr1", edgesGeometryI), lambda);
+    LineMeshing.setEdgeSharedElementsLambdas(model, Geometry.getGeometryEdge("eBlr6", edgesGeometryI), lambda);
+  
+  }
 
   @Override
   public void activateParticularCells(BemModel model) {
@@ -551,16 +575,26 @@ public class BemCsda3DPetersson2 extends BemModelInstance {
 
   }  // ------------------------- end activateParticularCells
 
-
+  
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, nodeControl, directionControl, dispTotalFactor);
       return true;
     }
     return false;
   }
+
+//  @Override
+//  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+//
+//    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+//      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+//      return true;
+//    }
+//    return false;
+//  }
 
 
 }  // ======================================================================  end of class BemCsda3DPetersson2

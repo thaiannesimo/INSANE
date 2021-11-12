@@ -887,52 +887,116 @@ public class BemImplicit extends BemAssembler {
 
     try {
 
+      ArrayList<BemNode> functionalNodesList = new ArrayList<BemNode>();
       for (Node n : getModel().getNodesList()) {
-        BemNode bn = (BemNode) n;
-        if (model.nodeActiveInitialField(bn)) {
+        if (model.nodeActiveInitialField((BemNode) n)) {
+          functionalNodesList.add((BemNode)n);
+        }
+      }
+      int numberOfThreads = this.getNumberOfThreads();
 
+      if (numberOfThreads >= functionalNodesList.size()) {
+        // processamento em 1 thread-------------------------------------------------
+        for (BemNode bn : functionalNodesList) {
           IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
           IVector nodalS = new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-
           // ------------------
-
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-
           if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
               || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
-
             ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
-
             if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
-
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " ***");
-
               if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
-
                 ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-
-
               } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
-
                 ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-
               }
-
             }
-
           }
-
           // ------------------
-
           vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+        } //. end loop for
+      } //. one thread
+      
+      if (numberOfThreads < functionalNodesList.size()) {
+        // processamento para multiplas threads---------------------------------------------
+        int nodesPerThread = functionalNodesList.size() / this.getNumberOfThreads();
+        int remainder = functionalNodesList.size() % this.getNumberOfThreads();
 
+        Thread[] threads = new Thread[numberOfThreads];
+        for (int n = 0; n < numberOfThreads; n++) {
+          final int bLimit = n * nodesPerThread;
+          final int uLimit;
+          if (n == numberOfThreads - 1) {
+            uLimit = bLimit + nodesPerThread + remainder - 1;
+          } else {
+            uLimit = bLimit + nodesPerThread - 1;
+          }
+          
+          threads[n] = new Thread() {
+            public void run() {
+              int check = 0;
+              int iter = 1;
+              for (BemNode bn : functionalNodesList) {
+                
+                if (bLimit <= check && check <= uLimit) {
+                  IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+                  IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+                  IVector nodalS = nodalE; //. inicializa
+                  try {
+                    nodalS = (bn.getDgn().mountDualInternalVariableVector(nodalE));
+                  } catch (Exception e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                  }
+
+                  // ------------------
+                  ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+                  if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
+                      || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+                    try {
+                      ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+                    } catch (Exception e) {
+                      // TODO Auto-generated catch block
+                      e.printStackTrace();
+                    }
+                    if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+                      System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *-*");
+                      if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
+                        ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+                        ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+                      } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
+                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+                        ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+                      }
+                    }
+                  }
+                  // ------------------
+                  vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+                }          
+                check++;
+                iter++;
+              } //. end loop for
+            } //. end run
+          }; //. new Thread
+        } //. end loop for numberOfThreads
+        try {
+          for (int i = 0; i < numberOfThreads; i++) {
+            threads[i].start();
+          }
+          for (int i = 0; i < numberOfThreads; i++) {
+            threads[i].join();
+          }
+        } catch (Exception e) {
+          e.printStackTrace();
         }
 
-      }
-
+      } //.  end if multiple-thread
+      
     } catch (Exception excep) {
       excep.printStackTrace();
     }
@@ -1873,7 +1937,8 @@ public class BemImplicit extends BemAssembler {
     boolean boundaryTractionDiscont = this.checkUseOfBoundaryTractionDiscontinuity(model);      //. avalia se há BE com descontinuidade
 
     boolean simpleTractionDiscontinuity = false;              //. avalia se elementos convencionais com descontinuidade só nas tractions
-    for (int j = 0; j < getModel().getElementsList().size(); j++) {
+//    for (int j = 0; j < getModel().getElementsList().size(); j++) {
+    for (int j = 0; j < model.getActiveElementsList().size(); j++) {
       BemElement element = model.getActiveElementsList().get(j);
       double[] lb = element.getShiftLambda();
       for (int i = 0; i < lb.length; i++) {
@@ -2000,7 +2065,8 @@ public class BemImplicit extends BemAssembler {
 //      nunExpEqElementNodesDoF = nunEqBoundaryDoF;
 //    }
     if (simpleTractionDiscontinuity) {
-      for (int i = 0; i < model.getElementsList().size(); i++) {
+      for (int i = 0; i < model.getActiveElementsList().size(); i++) {
+//      for (int i = 0; i < model.getElementsList().size(); i++) {
         model.getActiveElementsList().get(i).setUnitaryLambdaValues();
       }
     }
@@ -2983,12 +3049,70 @@ public class BemImplicit extends BemAssembler {
   }
   
   
-  
-  
-  
 }   // end BemImplicit.java 
     
-    
+  
+
+
+
+
+// tentativa de utilizar processamento multiThread. Configuração original, lin. 888:
+//try {
+//
+//  for (Node n : getModel().getNodesList()) {
+//    BemNode bn = (BemNode) n;
+//    if (model.nodeActiveInitialField(bn)) {
+//
+//      IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+//      IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+//      IVector nodalS = new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
+//
+//      // ------------------
+//
+//      ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+//
+//      if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
+//          || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+//
+//        ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+//
+//        if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+//
+//          System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " ***");
+//
+//          if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
+//
+//            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+//            ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+//
+//
+//          } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
+//
+//            ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+//            ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+//
+//          }
+//
+//        }
+//
+//      }
+//
+//      // ------------------
+//
+//      vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+//
+//    }
+//
+//  }
+//
+//} catch (Exception excep)
+
+
+
+
+
+
+
 //    @Override
 //    public void numberEquations() {
 
@@ -3141,4 +3265,3 @@ public class BemImplicit extends BemAssembler {
 //
 //    } //. end if active node
 //  } //. each node from model
-

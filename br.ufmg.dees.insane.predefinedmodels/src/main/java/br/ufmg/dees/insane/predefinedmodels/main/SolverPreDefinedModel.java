@@ -53,15 +53,15 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
   //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
-  public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
+  //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -72,7 +72,8 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
@@ -82,7 +83,7 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 4;  //@ default = 8;  
+  private static int threadsToAssembly = 8;  //@ default = 8;  
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
@@ -146,7 +147,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // true
 
-  private static boolean progressiveCellActivation = false;    // true
+  private static boolean progressiveCellActivation = true;    // true
 
   private static boolean allowStrayNodes = false;
   
