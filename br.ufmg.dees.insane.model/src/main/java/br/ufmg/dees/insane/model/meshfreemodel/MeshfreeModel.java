@@ -950,6 +950,7 @@ public class MeshfreeModel extends Model {
 					//TODO See if it's possible to add a selection scheme directly to the load
 					if (this.getGlobalAnalysisModel() instanceof TimoshenkoBeamSPIM) {
 						L2Scheme t2scheme = new L2Scheme();
+						//L32Scheme t32scheme = new L32Scheme();
 						t2scheme.findSupportDomain(sd, this.domainTopology);
 					} else {
 						T3Scheme t3scheme = new T3Scheme();

@@ -117,6 +117,18 @@ public class TimoshenkoBeam extends Beam {
     return detJac;
   }
   
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
+    IMatrix n = new IMatrix(2, 2 * n1.getSize());
+    
+    for (int i = 0; i < n1.getSize(); i++) {
+      n.setElement(0, i * 2, n1.getElement(i));
+      n.setElement(1, i * 2 + 1, n1.getElement(i));
+    }
+    
+    return n;
+  }
+  
   /*
    * @Override public int getNumberOfDof(int n) { return 2 * n; }
    */
