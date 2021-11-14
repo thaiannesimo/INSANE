@@ -49,8 +49,8 @@ import java.util.ListIterator;
  * models based on line background cells. For boundary points, the support
  * domain is build using the nodes lying on the vertices of the background cell
  * (edge) where the integration point is contained in. For interior integrations
- * points, in addition to the vertices of the host cell, the left vertix of the
- * left neighbour edge or the right vertix of the right neighbour edge is also
+ * points, in addition to the vertices of the host cell, the left vertex of the
+ * left neighbour edge or the right vertex of the right neighbour edge is also
  * added to the support domain, depending where the vertex associated to the
  * point of interest is placed. Each integration point is a vertex of a (1D)
  * smoothing domain
@@ -68,25 +68,25 @@ public class L3_2Scheme extends SupportNodesStrategy {
 
 		Vertex vertex = (Vertex) sd.getDegeneration().getMeshFreeValues().get(Degeneration.VERTEX);
 		Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
-
+    Vertex edgeVertexLeft = edge.getLeftHalfEdge().getVertex();
+    Vertex edgeVertexRight = edge.getLeftHalfEdge().getVertex();
+    
 		if (vertex != null && edge != null) {
 			//Getting the vertices of the edge and adding them to the support domain. 
 			//In this case the edge is coincident with the background cell
-			sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
-			sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+			sd.addNode((MeshfreeNode) edgeVertexLeft.getValue(MeshfreeModel.NODE));
+			sd.addNode((MeshfreeNode) edgeVertexRight.getValue(MeshfreeModel.NODE));
 
 			/*
 			 * Checking if the edge is a boundary edge, that is if one 
 			 * of its vertex lies on the boundary of the domain.
 			 */
 			boolean isOuter = false;
-			if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
-					domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 || 
-					domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
-					domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
+			
+			if(domainTopology.getFaces(edgeVertexLeft).size() > 1 ||
+			    domainTopology.getFaces(edgeVertexRight).size() > 1) {
 				isOuter = true;
-			}  
-
+			}
 			/*
 			 * Getting the vertices from the edge(s) that the variable 'vertex' belongs
 			 * to. and adding them to the support nodes list.For an interior vertex on
@@ -98,7 +98,7 @@ public class L3_2Scheme extends SupportNodesStrategy {
 				Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
 				while (edgesList.hasNext()) {
 					Edge auxEdge = edgesList.next();
-					if(!(edge.equals(auxEdge))) {
+					//if(!(edge.equals(auxEdge))) {
 
 						//Getting the left vertex of the left edge or the right vertex of the right edge and
 						//adding to the support domain
@@ -109,7 +109,7 @@ public class L3_2Scheme extends SupportNodesStrategy {
 							sd.addNode((MeshfreeNode) auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
 						}
 
-					}
+					//}
 				}
 			}
 		} else {
@@ -118,6 +118,7 @@ public class L3_2Scheme extends SupportNodesStrategy {
 			//Find the vertex associated to the integration point 
 			IPoint3d ip = sd.getDegeneration().getRepresentation().getCartesianCoords();
 			Vertex ipVertex = domainTopology.getVertex(ip);
+			
 			
 			//Find the two edges at this vertex 
 			
@@ -128,6 +129,56 @@ public class L3_2Scheme extends SupportNodesStrategy {
 			 * associated to the integration point. For this central integration points 
 			 * try to find the nodes that bound the edge and use only these two as support nodes. 
 			 */
+			
+			//Added by Felipe from here========================================================
+			//=================================================================================
+			
+			//"Find the vertex associated to the integration point"  Is this the same vertex already
+			//known from the xml file?
+			
+			
+		//Getting the vertices of the edge and adding them to the support domain. 
+      //In this case the edge is coincident with the background cell
+    //  sd.addNode((MeshfreeNode) edge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+   //   sd.addNode((MeshfreeNode) edge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+
+      /*
+       * Checking if the edge is a boundary edge, that is if one 
+       * of its vertex lies on the boundary of the domain.
+       */
+     // boolean isOuter = false;
+     // if(domainTopology.getEdges(edge.getLeftHalfEdge().getVertex()).size() == 1 ||
+        //  domainTopology.getEdges(edge.getRightHalfEdge().getVertex()).size() == 1 || 
+         // domainTopology.getFaces(edge.getLeftHalfEdge().getVertex()).size() > 1 ||
+         // domainTopology.getFaces(edge.getRightHalfEdge().getVertex()).size() > 1){
+       // isOuter = true;
+     // }  
+
+      /*
+       * Getting the vertices from the edge(s) that the variable 'vertex' belongs
+       * to. and adding them to the support nodes list.For an interior vertex on
+       * the beam domain, two vertices will be added. For a boundary vertex only
+       * one will be added.
+       */
+
+     // if(!isOuter) {
+        Iterator<Edge> edgesList = domainTopology.getEdges(ipVertex).iterator();
+        while (edgesList.hasNext()) {
+          Edge auxEdge = edgesList.next();
+          //if(!(edge.equals(auxEdge))) {
+
+            //Getting the left vertex of the left edge or the right vertex of the right edge and
+            //adding to the support domain
+            if(!(sd.getNodesList().contains(auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+              sd.addNode((MeshfreeNode) auxEdge.getLeftHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+            }
+            if(!(sd.getNodesList().contains(auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE)))) {
+              sd.addNode((MeshfreeNode) auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
+            }
+
+          //}
+        }
+    //  }
 			
 		}
 
