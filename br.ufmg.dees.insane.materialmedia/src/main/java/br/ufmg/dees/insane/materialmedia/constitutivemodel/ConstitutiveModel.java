@@ -106,6 +106,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRa
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterA;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterB;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPrager;
@@ -129,6 +130,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
@@ -823,6 +825,18 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocal_SODamage_DeBorst");
       SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (SlfoCmSoDamageDeBorstBrittleCrackFilter.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
+      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
+      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFOCM_OrthotropicDamage_Micropolar_A")) {
