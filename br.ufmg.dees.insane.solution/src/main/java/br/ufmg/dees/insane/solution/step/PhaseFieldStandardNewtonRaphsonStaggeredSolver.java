@@ -27,10 +27,10 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   protected int currentIterationFi;
   protected int currentGlobalIteration;
   protected IMatrix cuuFi;
-  private boolean convResultDisp;
+  protected boolean convResultDisp;
   protected boolean convResultFi;
-  private boolean bothConvergence;
-  private double globalTolerance;
+  protected boolean bothConvergence;
+  protected double globalTolerance;
   
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
@@ -41,7 +41,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 /**
    * This method initializes the variables that will be used in execute method.
    */
-  private void init() {
+  protected void init() {
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -50,7 +50,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
-    r.add(getConstantLoad());
+    //r.add(getConstantLoad());
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
@@ -71,7 +71,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method set the variables to the state before applying the predictor, i.e. desbalances the system. 
    * @throws Exception
    */
-  private void setPredictorState() throws Exception {
+  protected void setPredictorState() throws Exception {
 
     if (equilibriumType == (byte) 1) {
       this.cuu = assembler.getIncrementalCuu();
@@ -104,7 +104,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method converges the displacements variables.
    * @throws Exception
    */
-  private void convergeDisplacements() throws Exception {
+  protected void convergeDisplacements() throws Exception {
     for (int j = 0; j < numMaxIterations; j++) {
 
       setDispConvergence();
