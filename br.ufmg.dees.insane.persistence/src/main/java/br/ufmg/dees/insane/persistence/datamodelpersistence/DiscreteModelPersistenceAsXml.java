@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
@@ -105,6 +106,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinea
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
@@ -2917,6 +2922,69 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
           elmMaterial.addChild(elmInitialCrackShearStiffness);
         }
+        
+//Phase-field start
+        
+        if (material.getMaterialValues().containsKey(PhaseFieldGeneralMaterial.LENGTH_SCALE)) {
+          OMElement elmMatPar = fac.createOMElement("LENGTH_SCALE", Persistence.getOmNs());
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.LENGTH_SCALE))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmMatPar = fac.createOMElement("GeometricCrackFunction", Persistence.getOmNs());
+          
+          OMElement elmMatParValues = fac.createOMElement("GCFClass", Persistence.getOmNs());
+          elmMatParValues.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getAlpha().getClass().getSimpleName()));
+          elmMatPar.addChild(elmMatParValues);
+          
+          if (((PhaseFieldGeneralMaterial) material).getAlpha().getGeoCrackFuncValues().size() > 0) {
+            GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) material).getAlpha();
+            Iterator<String> itr = alpha.getGeoCrackFuncValues().keySet().iterator();
+            while (itr.hasNext()) {
+              String gKey = itr.next();
+              elmMatParValues = fac.createOMElement(gKey, Persistence.getOmNs());
+              elmMatParValues.addChild(fac.createOMText(String.valueOf(alpha.getGeoCrackFuncValues().get(gKey))));
+              elmMatPar.addChild(elmMatParValues);
+            }
+          }
+          
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material instanceof PhaseFieldGeneralMaterial) {
+          OMElement elmMatPar = fac.createOMElement("EnergeticDegradationFunction", Persistence.getOmNs());
+          
+          OMElement elmMatParValues = fac.createOMElement("EDFClass", Persistence.getOmNs());
+          elmMatParValues.addChild(fac.createOMText(((PhaseFieldGeneralMaterial) material).getG().getClass().getSimpleName()));
+          elmMatPar.addChild(elmMatParValues);
+          
+          if (((PhaseFieldGeneralMaterial) material).getG().getEnergDegFuncValues().size() > 0) {
+            EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) material).getG();
+            Iterator<String> itr = g.getEnergDegFuncValues().keySet().iterator();
+            while (itr.hasNext()) {
+              String gKey = itr.next();
+              elmMatParValues = fac.createOMElement(gKey, Persistence.getOmNs());
+              elmMatParValues.addChild(fac.createOMText(String.valueOf(g.getEnergDegFuncValues().get(gKey))));
+              elmMatPar.addChild(elmMatParValues);
+            }
+          }         
+          
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material instanceof VonMisesPhaseField) {
+          OMElement elmMatPar = fac.createOMElement("PlasticEnergeticDegradationFunction", Persistence.getOmNs());
+          elmMatPar.addChild(fac.createOMText(((VonMisesPhaseField) material).getGp().getClass().getSimpleName()));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        if (material.getMaterialValues().containsKey(PhaseFieldGeneralMaterial.FRACTURE_ENERGY)) {
+          OMElement elmMatPar = fac.createOMElement("FractureEnergy", Persistence.getOmNs());
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        
+        //Phase-field end
       }
     } catch (Exception e) {
       System.out.println("Error fill file from Material!");

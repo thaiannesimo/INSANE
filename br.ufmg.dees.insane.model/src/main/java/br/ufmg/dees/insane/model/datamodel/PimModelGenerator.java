@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.datamodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -47,11 +48,13 @@ import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.map.IObject;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValuesSet;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -277,6 +280,16 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     Vertex vertex;
     MeshfreeNode node;
     PointValue pointValue;
+    
+    ArrayList<String> dofLabels = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels().getPointValue();    
+    ArrayList<String> dofLabelsWithAdditionals = new ArrayList<>();
+    dofLabelsWithAdditionals.addAll(dofLabels);
+    if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+      StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getDiscreteModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
+      for (int i = 0; i < additionalDofs.getSize(); i++) {
+        dofLabelsWithAdditionals.add(additionalDofs.getPointValue(i));
+      }
+    }
 
     while (vertices.hasNext()) {
       //A vertex
@@ -288,6 +301,23 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
       //The label of the node, copied by the label of the vertex
       node.setLabel(vertex.getId());
+      
+      StringPointValues availableDofs = new StringPointValues();
+      availableDofs.setPoint(vertex.getCoords());
+
+      BooleanPointValues restraints = new BooleanPointValues();
+      restraints.setPoint(vertex.getCoords());
+      
+      for (int j = 0; j < dofLabelsWithAdditionals.size(); j++) {
+
+        availableDofs.addPointValue(dofLabelsWithAdditionals.get(j));
+
+        try {
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabelsWithAdditionals.get(j)));
+        } catch (NullPointerException e) {
+          restraints.addPointValue(false);
+        }        
+      }
 
       /*
        * The DOFs labels of this node according to the global analysis model.
@@ -295,7 +325,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
        * when creating the support domains, support nodes should be created 
        * as in the case of the FEM with the ElementNode class?
        */
-      node.setNodeValues(Node.DOF_LABELS, this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels());
+      node.setNodeValues(Node.DOF_LABELS, availableDofs);
 
       /*
        * Setting the restraints. If the restraints are defined in the restraints map, 
@@ -307,15 +337,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       if (pointValue != null) {
         node.setNodeValues(Node.RESTRAINTS, pointValue.getNatures());
       } else {
-        BooleanPointValues bpv = new BooleanPointValues();
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          bpv.addPointValue(false);
-        }
-        node.setNodeValues(Node.RESTRAINTS, bpv);
+        node.setNodeValues(Node.RESTRAINTS, restraints);
       }
 
       //Initialization of the node
-      node.init(this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels());
+      node.init(availableDofs);
 
       //Adding the node to the model
       this.getDiscreteModel().add(node);

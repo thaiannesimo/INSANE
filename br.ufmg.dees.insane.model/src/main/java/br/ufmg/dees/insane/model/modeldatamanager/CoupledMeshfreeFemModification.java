@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -549,6 +551,12 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
     Node node = new MeshfreeNode();
     node.setPoint(element.getDegenerations().get(0).getRepresentation().getCartesianCoords());
     node.init(this.getModel().getGlobalAnalysisModel().getDofLabels());
+
+    if (this.getModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+      StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
+      node.initAdditional(additionalDofs);
+    }
+    
     int label = this.getModel().getNodesList().size() + 1;
     node.setLabel(String.valueOf(label));
     node.setNodeValues(Node.PREVIOUS_VARIABLE, element.getDegenerations().get(0).getRepresentation().getPreviousVariables());

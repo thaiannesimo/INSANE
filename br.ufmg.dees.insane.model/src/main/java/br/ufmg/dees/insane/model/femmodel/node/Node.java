@@ -521,6 +521,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.EQUATIONS, equations);
     this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
   }
+  
+  /**
+   * The method initializes the unknown variables of the node.
+   * @param addDofLabels The labels of the additional degrees of freedom of this Node.
+   */
+  public void initAdditional(PointValues addDofLabels) {
+    this.setNodeValues(ADDITIONAL_DOF_LABELS, addDofLabels);
+    DoublePointValues addStateVar = new DoublePointValues();
+    IntPointValues addEquations = new IntPointValues();
+    for (int i = 0; i < addDofLabels.getSize(); i++) {
+      addStateVar.addPointValue(0.0);
+      addEquations.addPointValue(0);
+    }
+    this.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, addStateVar);
+    this.setNodeValues(Node.ADDITIONAL_EQUATIONS, addEquations);
+  }
 
   /**
    * Assigns initial state.

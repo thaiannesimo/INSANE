@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.coupledmodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -62,6 +64,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -247,6 +250,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         sLElementList = this.averageStrainEnergyCriteria(); 
       } else if (this.substitutionMethod.equals("EquivalentStrain")) {
         sLElementList = this.equivalentStrainCriteria();
+      } else if (this.substitutionMethod.equals("PhaseFieldCritical")) {
+        sLElementList = this.criticalPhaseFieldCriteria();
       }
       
       if (!sLElementList.isEmpty()) {
@@ -821,9 +826,20 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       ArrayList<Degeneration> degenerationList = new ArrayList<>(degenerationHSList);
           
       // extrapolate to node
+      //if (degenerationList.size() > 2) {
       if (degenerationList.size() > 2) {
 //**        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
-        this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+        //this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+        HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
+        boolean isFirst = true;
+        for (Degeneration dg : degenerationList) {
+//**          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+          HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
+//**          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
+          this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, degenerationList.size(), isFirst);
+          isFirst = false;
+        }
+        node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else if (degenerationList.size() == 2) {
 //**        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
         HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
@@ -1194,6 +1210,24 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         
         // save the state variable on the node
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
+        
+        // Phase-field models
+        if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          // vectors with the nodal values
+          IVector pfVector = new IVector(element.getIncidence().size());
+          int j = 0;
+          for (ElementNode elemNode : element.getIncidence()) {
+            DoublePointValues dpvPf = (DoublePointValues) elemNode.getNode().getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE);
+            pfVector.setElement(j, dpvPf.getDoublePointValue(0));
+            j++;
+          }
+          DoublePointValues doublePointValuePf = new DoublePointValues();
+          // interpolate the values to the specified point
+          doublePointValuePf.addDoublePointValue(0, shapeFunctions.dot(pfVector));         
+          // save the state variable on the node
+          node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, doublePointValuePf);
+        }
+        
         newNodesArrayList.add(node);
       }
       this.getElementsList().remove(element);
@@ -1889,6 +1923,25 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     double e13 = Math.abs(e1 - e3);
     
     return Math.max(e13, Math.max(e12, e23));
+  }
+  
+  /**
+   * This method return a list of elements based on a equivalent strain criterion. 
+   * @return a list of elements
+   */
+  private HashSet<Element> criticalPhaseFieldCriteria() {
+    HashSet<Element> elemList = new HashSet<Element>();
+    for (Element element : this.getElementsList()) {
+      for (Degeneration dg : element.getDegenerations()) {
+        double pf = (double) element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+        
+        if (pf >= this.getThresholdValue()) {
+          elemList.add(element);
+        }
+      }
+    }
+    
+    return elemList;
   }
   
   

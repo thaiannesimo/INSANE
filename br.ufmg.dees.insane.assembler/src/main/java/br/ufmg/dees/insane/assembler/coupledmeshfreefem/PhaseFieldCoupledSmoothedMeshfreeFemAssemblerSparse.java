@@ -211,7 +211,7 @@ public class PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse extends PhaseFi
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  private void setSparseDsPf() {
+  public void setSparseDsPf() {
 
     // Auxiliary variables
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel())

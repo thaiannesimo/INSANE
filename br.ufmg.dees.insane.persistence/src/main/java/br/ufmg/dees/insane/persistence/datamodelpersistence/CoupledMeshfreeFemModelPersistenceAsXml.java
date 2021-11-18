@@ -858,6 +858,11 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
             if (refValue != null) {
               ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setThresholdValue(Double.parseDouble(refValue));
             }
+          } else if (type.equals("PhaseFieldCritical")) {
+            String refValue = substitutionStrategy.getAttributeValue(new QName(null, "refValue")).trim();
+            if (refValue != null) {
+              ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setThresholdValue(Double.parseDouble(refValue));
+            }
           }
           
           if (convertIP != null) {
