@@ -2059,10 +2059,9 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
         simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), simulationManager.isGfemAnalysis(), simulationManager.getLinsMinimal3Edges(),
-        simulationManager.getLinsMinimal1Edge());
+        simulationManager.getLinsMinimal1Edge(), simulationManager.isStableCrackEnrichmentsStrategy());
 
     firstCrack.setSmallGeometricalEnrichment(simulationManager.isSmallGeometricalEnrichment());
-    firstCrack.setStableEnrichmentStrategy(simulationManager.isStableCrackEnrichmentsStrategy());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -2936,7 +2935,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     ArrayList<Integer> enrichmentParametersY_3 = new ArrayList<Integer>();
     ArrayList<Integer> enrichmentParametersZ_3 = new ArrayList<Integer>();
 
-    // POLY 1:
+    // POLY 1 para obter P2 completo: x, y, xy
     poly1.setLabel("Poly1");
 
     enrichmentParametersX_1.add(1);
@@ -2953,7 +2952,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     if (this.simulationManager.isCompleteShapeFunctions()) {
 
-      // P2 INCOMPLETO:
+      // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
       poly2.setLabel("Poly2");
 
       enrichmentParametersX_2.add(1);
@@ -2974,7 +2973,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       enrichmentParametersZ_2.add(0);
       enrichmentParametersZ_2.add(0);
 
-      // P3 INCOMPLETO:
+      // POLY3 para obter P4 completo: x, y, x2, y2, x3, y3, x2y2, x3y3, xy3,
+      // x3y
       poly3.setLabel("Poly3");
 
       enrichmentParametersX_3.add(1);
@@ -3113,13 +3113,11 @@ public class LocalSetuperGfem extends LocalSetuper {
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(stablePoly3);
 
     } else {
-      
-   // Standard polynomials:
 
       this.simulationManager.setPoly1(poly1);
       this.simulationManager.setPoly2(poly2);
       this.simulationManager.setPoly3(poly3);
-
+      
       // Adding the polynomial enrichments in the local model:
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);

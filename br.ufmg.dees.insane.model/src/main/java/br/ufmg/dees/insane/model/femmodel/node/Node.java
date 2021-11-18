@@ -205,19 +205,18 @@ public class Node extends IPoint3d  {
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
 
-  public ArrayList<ArrayList<Double>> multSGFEM = new ArrayList<ArrayList<Double>>();
 
-  public ArrayList<ArrayList<Double>> xDevmultSGFEM;
+  private int polynomialOrder = 0;
 
-  public ArrayList<ArrayList<Double>> yDevmultSGFEM;
-
-  public int polynomialOrder = 0;
-
-  public double cloudError;
+  private double cloudError;
   
-  public ArrayList<IMatrix> adList;
+  private ArrayList<IMatrix> adList;
   
-  public ArrayList<IVector> fdList;
+  private ArrayList<IVector> fdList;
+  
+  private boolean enrichedCurrentIteration = false;
+  
+  private int polyOrderCurrentIteration =0;
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -705,29 +704,6 @@ public class Node extends IPoint3d  {
     return info;
   }
 
-  public ArrayList<ArrayList<Double>> getMultSGFEM() {
-    return multSGFEM;
-  }
-
-  public void setMultSGFEM(ArrayList<ArrayList<Double>> multSGFEM_x) {
-    this.multSGFEM = multSGFEM_x;
-  }
-
-  public ArrayList<ArrayList<Double>> getxDevmultSGFEM() {
-    return xDevmultSGFEM;
-  }
-
-  public void setxDevmultSGFEM(ArrayList<ArrayList<Double>> xDevmultSGFEM) {
-    this.xDevmultSGFEM = xDevmultSGFEM;
-  }
-
-  public ArrayList<ArrayList<Double>> getyDevmultSGFEM() {
-    return yDevmultSGFEM;
-  }
-
-  public void setyDevmultSGFEM(ArrayList<ArrayList<Double>> yDevmultSGFEM) {
-    this.yDevmultSGFEM = yDevmultSGFEM;
-  }
 
   public int getPolynomialOrder() {
     return polynomialOrder;
@@ -759,6 +735,22 @@ public class Node extends IPoint3d  {
 
   public void setFdList(ArrayList<IVector> fdList) {
     this.fdList = fdList;
+  }
+
+  public boolean isEnrichedCurrentIteration() {
+    return enrichedCurrentIteration;
+  }
+
+  public void setEnrichedCurrentIteration(boolean enrichedCurrentIteration) {
+    this.enrichedCurrentIteration = enrichedCurrentIteration;
+  }
+
+  public int getPolyOrderCurrentIteration() {
+    return polyOrderCurrentIteration;
+  }
+
+  public void setPolyOrderCurrentIteration(int polyOrderCurrentIteration) {
+    this.polyOrderCurrentIteration = polyOrderCurrentIteration;
   }
 
 }

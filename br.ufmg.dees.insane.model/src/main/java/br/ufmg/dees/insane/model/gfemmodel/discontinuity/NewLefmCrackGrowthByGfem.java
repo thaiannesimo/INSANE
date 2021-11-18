@@ -184,7 +184,7 @@ public class NewLefmCrackGrowthByGfem {
    * True if the enrichment functions are the stable versions of Heaviside and
    * Crack Enrichment functions.
    */
-  private boolean stableEnrichmentStrategy = true;
+  private boolean stableEnrichmentStrategy = false;
 
   /** Lists containing the SIFs - to be calculated later. */
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
@@ -241,7 +241,7 @@ public class NewLefmCrackGrowthByGfem {
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
       int singleOrDoubleCrackTip, double crackInc, boolean isSubdivisionIntegration, boolean geometricalEnrichment, double enrichmentRadius, boolean onlyOD, boolean lins2019, boolean buildNotch,
-      boolean linsMinimal3Edges, boolean linsMinimal1Edge) {
+      boolean linsMinimal3Edges, boolean linsMinimal1Edge, boolean stableEnrichmentStrategy) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
@@ -262,6 +262,8 @@ public class NewLefmCrackGrowthByGfem {
 
     this.linsMinimal3Edges = linsMinimal3Edges;
     this.linsMinimal1Edge = linsMinimal1Edge;
+
+    this.stableEnrichmentStrategy = stableEnrichmentStrategy;
 
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -338,7 +340,7 @@ public class NewLefmCrackGrowthByGfem {
 
   public void buildNotch() {
     // long startTime = System.currentTimeMillis();
-//    System.out.println("\nStarting build notch");
+    // System.out.println("\nStarting build notch");
 
     if (!this.isLins2019()) {
 
@@ -2922,23 +2924,25 @@ public class NewLefmCrackGrowthByGfem {
 
     // Printing the enriched nodes:
 
-//    System.out.println("\nNodes enriched with Heaviside function:");
-//    for (Node node : nodesToBeEnrichedWithHeaviside) {
-//      System.out.println(node.getLabel());
-//    }
-//    if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
-//      System.out.println("\nNodes enriched with Crack Enrichment functions-first crack tip point:");
-//      for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
-//        System.out.println(node.getLabel());
-//      }
-//    }
-//
-//    if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-//      System.out.println("\nNodes enriched with Crack Enrichment functions-last crack tip point:");
-//      for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
-//        System.out.println(node.getLabel());
-//      }
-//    }
+    // System.out.println("\nNodes enriched with Heaviside function:");
+    // for (Node node : nodesToBeEnrichedWithHeaviside) {
+    // System.out.println(node.getLabel());
+    // }
+    // if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
+    // System.out.println("\nNodes enriched with Crack Enrichment
+    // functions-first crack tip point:");
+    // for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
+    // System.out.println(node.getLabel());
+    // }
+    // }
+    //
+    // if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
+    // System.out.println("\nNodes enriched with Crack Enrichment functions-last
+    // crack tip point:");
+    // for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+    // System.out.println(node.getLabel());
+    // }
+    // }
 
     System.out.println("\nNodes enriched with Crack Enrichment functions: " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
@@ -2949,6 +2953,7 @@ public class NewLefmCrackGrowthByGfem {
     EnrichmentType enrichmentCrack2LastPoint = null;
 
     if (this.stableEnrichmentStrategy) {
+      System.out.println("\n Stable crack enrichments! \n ");
       enrichmentDiscontinuous = this.stableEnrichmentDiscontinuous;
       enrichmentCrack1FirstPoint = this.stableEnrichmentCrack1FirstPoint;
       enrichmentCrack2FirstPoint = this.stableEnrichmentCrack2FirstPoint;
@@ -2976,7 +2981,7 @@ public class NewLefmCrackGrowthByGfem {
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
         ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithHeaviside.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
-//CHECAR? GMF 14-09-21
+        // CHECAR? GMF 14-09-21
         // Se o nó já tiver Heaviside, tiro para colocar um novo
         for (EnrichmentType enrichmentType : previousEnrichment) {
           // if
@@ -3657,9 +3662,10 @@ public class NewLefmCrackGrowthByGfem {
 
       interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes, evaluationModel);
 
-      kI = interactionIntegral.getInteractionIntegral().get(0);
+      ArrayList<Double> sifs = interactionIntegral.getInteractionIntegral();
+      kI = sifs.get(0);
 
-      kII = interactionIntegral.getInteractionIntegral().get(1);
+      kII = sifs.get(1);
 
       sifsSecondTip.add(kI);
       sifsSecondTip.add(kII);

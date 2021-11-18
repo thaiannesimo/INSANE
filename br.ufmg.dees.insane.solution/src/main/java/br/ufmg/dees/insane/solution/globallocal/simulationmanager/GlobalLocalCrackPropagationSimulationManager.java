@@ -940,6 +940,25 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.vList.add(this.enrichmentController);
 
     }
+    
+    else {
+
+      estError_Adap.add(this.estimatedRelativeErrorsLocalProblem.get(this.estimatedRelativeErrorsLocalProblem.size() - 1));
+
+      double globalError = this.zz_LocalProblem.getGlobalEstError();
+      double solutionNorm = 0.0;
+      try {
+        solutionNorm = this.zz_LocalProblem.getAproxSolutionEnergyNorm(this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double ratio = globalError / (solutionNorm);
+      ratios.add(ratio);
+
+      this.vList.add(this.enrichmentController);
+
+    }
 
   }
 
@@ -996,6 +1015,27 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         double currentV = this.vList.get(i);
 
         System.out.println(kI + " " + kIError + " " + kII + " " + kIIError + " " + ngl + " " + est + " " + ratio + " " + nodes + " " + currentV);
+      }
+    }
+    
+    else  {
+      for (int i = 0; i < allkI.size(); i++) {
+
+        double kI = allkI.get(i);
+
+        double  kIError = (423.9899061 - kI) / 423.9899061;
+
+        double est = estError_Adap.get(i);
+
+        double ratio = ratios.get(i);
+
+        int ngl = this.localModelDofs.get(i);
+
+        int nodes = this.selectedNodes.get(i);
+
+        double currentV = this.vList.get(i);
+
+        System.out.println(kI + " " + kIError + " " + ngl + " " + est + " " + ratio + " " + nodes + " " + currentV);
       }
     }
 
@@ -1934,6 +1974,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
+    
+//  Used in cauchy b.c:
+  int sizeofglobalXu = globalAssembler.getSizeOfXu();
+  this.setSizeOfGlobalXu(sizeofglobalXu);
+  
+  
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
 
     globalSolution.setSolverType(this.getGlobalSolverType());
@@ -1947,7 +1993,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       this.calculateGlobalProblemError();
 
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      if (this.isWriteOutputFile()) {
+        globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      }
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -1975,7 +2023,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       localModel.setAsymptoticProblem(true);
     }
 
-    localModel.setSizeOFGlobalXu(this.globalSolution.getAssembler().getSizeOfXu());
+    localModel.setSizeOFGlobalXu(this.getSizeOfGlobalXu());
     this.numberfLocalElements.add(localModel.getElementsList().size());
 
     localAssembler.setModel(localModel);
@@ -2014,14 +2062,31 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void solveEnrichedGlobalProblem() {
 
     System.out.println("\n***** Solving Enriched Global Problem *****");
+    
+//    if(this.cycleNumber ==0) {
+      this.setUpEnrichedGlobalProblem();
+//    }
+//    
+//    else {
+//      ((GlobalSetuperGfem) this.globalSetuper).setUpEnrichedGlobalProblemCycles();;
+//    }
 
-    this.setUpEnrichedGlobalProblem();
+   
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
+    
+//    Used in cauchy b.c:
+    int sizeofglobalXu = globalAssembler.getSizeOfXu();
+    this.setSizeOfGlobalXu(sizeofglobalXu);
+    
+    ((GFemModel )this.getGlobalLocalDataManager().getLocalModelsList().get(0)).setSizeOFGlobalXu(this.globalSolution.getAssembler().getSizeOfXu());
+
+    
+    
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
@@ -2033,10 +2098,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     if (this.isWriteOutputFile()) {
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
     }
-    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     this.calculateEnrichedGlobalProblemError();
-
+    
+   
   }
 
   /**
@@ -2316,7 +2381,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Creates a new crack:
       NewLefmCrackGrowthByGfem newCrack = new NewLefmCrackGrowthByGfem(listOfFirstPoints.get(i), listOfLastPoints.get(i), label, (GFemModel) globalLocalDataManager.getLocalModelsList().get(0),
           listOfFirstAngles.get(i), listOfLastAngles.get(i), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration(),
-          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), this.isGfemAnalysis(), this.getLinsMinimal3Edges(), this.getLinsMinimal1Edge());
+          this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), this.isGfemAnalysis(), this.getLinsMinimal3Edges(), this.getLinsMinimal1Edge(), this.isStableCrackEnrichmentsStrategy());
 
       if (this.getSingleOrDoubleCrackTip() == 2) {
         newCrack.setDoubleCrackTipAnalysis(true);

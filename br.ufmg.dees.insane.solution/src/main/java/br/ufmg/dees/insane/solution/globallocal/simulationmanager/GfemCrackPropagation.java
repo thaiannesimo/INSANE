@@ -53,7 +53,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   /** Adaptivity lists: */
   private ArrayList<Integer> globalModelDofs = new ArrayList<Integer>();
-  private ArrayList<Integer> selectedNodes = new ArrayList<Integer>();
+  private ArrayList<Integer> selectedNodesList = new ArrayList<Integer>();
   private ArrayList<Double> vList = new ArrayList<Double>();
   ArrayList<Double> kI_Adap = new ArrayList<Double>();
   ArrayList<Double> kII_Adap = new ArrayList<Double>();
@@ -65,6 +65,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   ArrayList<Double> exactRelativeErrors = new ArrayList<Double>();
   ArrayList<Double> estimatedRelativeErrors = new ArrayList<Double>();
+  private int selectedNodes = 0;
 
   private ZZBDErrorEstimator zz_GlobalProblem;
 
@@ -87,10 +88,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     ArrayList<Double> sifs = this.getStressIntensityFactors();
     System.out.println("KI= " + sifs.get(0));
     System.out.println("KII= " + sifs.get(1));
+
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
-    
+
     this.globalProblemAdaptivity();
 
     long endTime = System.currentTimeMillis();
@@ -203,6 +205,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       this.zz_GlobalProblem.setlPanel(true);
     }
 
+    if (this.isGeometricalBranchFunctionsEnrichment()) {
+      zz_GlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
+    }
+
     try {
 
       this.zz_GlobalProblem.calculateError();
@@ -237,8 +243,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     // Creating the polynomial enrichments:
     ((GlobalSetuperGfem) this.globalSetuper).createPolynomialEnrichments();
 
-//    this.enrichWithPolynomials(this.getGlobalLocalDataManager().getGlobalModel().getNodesList());
-
     // The maximum number of iterations:
     int iterMax = this.getIterMax();
 
@@ -253,35 +257,31 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       do {
         iter++;
+
         System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
 
-        // Searching for nodes to be enriched, with the initial value of v:
-        ArrayList<Node> nodesToBeEnriched = this.selectAdaptiveEnrichedNodes();
-
         if (this.isOneLayerEnrichment()) {
-          nodesToBeEnriched = this.addAditionalLayer(nodesToBeEnriched);
+          this.selectedNodes = 0;
+          for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+            n.setEnrichedCurrentIteration(false);
+          }
         }
 
-        ArrayList<Node> nodesToBeEnrichedChecked = new ArrayList<Node>();
+        // Searching for nodes to be enriched, with the initial value of v:
+        ArrayList<Node> selectedClouds = this.selectLargerErrorVertices();
 
-        if (this.isCrackFunctionsAdaptivity()) {
+        // Checking the polynomial order and removing the nodes with p =
+        // p_max:
+        ArrayList<Node> selectedCloudsChecked = this.checkPolyOrder(selectedClouds);
 
-          // Checking if the node is already enriched with crack functions:
-          nodesToBeEnrichedChecked = this.checkCrackFunctions(nodesToBeEnriched);
+        // Printing the clouds:
+        System.out.println("\nSelected clouds - largest errors:");
+        for (Node n : selectedCloudsChecked) {
+          System.out.println(n.getLabel());
         }
 
-        else {
-
-          // Checking the polynomial order and removing the nodes with p =
-          // p_max:
-          nodesToBeEnrichedChecked = this.checkPolyOrder(nodesToBeEnriched);
-
-        }
-
-        // Updating the nodes list:
-        nodesToBeEnriched = nodesToBeEnrichedChecked;
-
-        if (nodesToBeEnrichedChecked.isEmpty()) {
+        // No clouds selected:
+        if (selectedCloudsChecked.isEmpty()) {
           stopPolyOrder = true;
         }
 
@@ -296,35 +296,24 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             System.out.println("\nReducing v:  = " + this.enrichmentController);
 
             // Selecting new nodes:
-            ArrayList<Node> nodesToBeEnriched2 = this.selectAdaptiveEnrichedNodes();
+            ArrayList<Node> selectedClouds2 = this.selectLargerErrorVertices();
             System.out.println("Selecting new Nodes....");
 
-            if (this.isOneLayerEnrichment()) {
-              nodesToBeEnriched2 = this.addAditionalLayer(nodesToBeEnriched2);
-            }
-
-            ArrayList<Node> nodesToBeEnrichedChecked2 = new ArrayList<Node>();
-
-            if (this.isCrackFunctionsAdaptivity()) {
-
-              // Checking if the node is already enriched with crack functions:
-              nodesToBeEnrichedChecked2 = this.checkCrackFunctions(nodesToBeEnriched2);
-            }
-
-            else {
-
-              // Checking the polynomial order and removing the nodes with p =
-              // p_max:
-              nodesToBeEnrichedChecked2 = this.checkPolyOrder(nodesToBeEnriched2);
-
-            }
+            // Checking the polynomial order and removing the nodes with p =
+            // p_max:
+            ArrayList<Node> selectedCloudsChecked2 = this.checkPolyOrder(selectedClouds2);
 
             // Updating the nodes list:
-            nodesToBeEnriched = nodesToBeEnrichedChecked2;
+            selectedCloudsChecked = selectedCloudsChecked2;
 
             // If all nodes have p = p_max:
-            if (nodesToBeEnrichedChecked2.isEmpty()) {
+            if (selectedCloudsChecked.isEmpty()) {
               stopPolyOrder = true;
+            }
+
+            System.out.println("\nSelected clouds - largest errors:");
+            for (Node n : selectedCloudsChecked) {
+              System.out.println(n.getLabel());
             }
 
             // continues until the nodes list is not empty.
@@ -332,23 +321,24 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         }
 
-        // Enriching the selected nodes:
+        System.out.println("\nEnriching nodes with the following polynomial order:");
 
-        System.out.println("\n Enriching nodes...");
+        // L = 1:
+        if (this.isOneLayerEnrichment()) {
 
-        if (this.isCrackFunctionsAdaptivity()) {
+          if (this.isMinOrder()) {
+            this.enrichingCloudNodesMinimumOrder(selectedCloudsChecked);
 
-          this.enrichWithCrackFunctions(nodesToBeEnriched);
-
-        } else {
-
-          
-          if(this.isStablePoly()) {
-            this.enrichWithStablePolynomials(nodesToBeEnriched);
-          } else {
-            this.enrichWithPolynomials(nodesToBeEnriched);
+          } else if (this.isMaxOrder()) {
+            this.enrichingCloudNodesMaximumOrder(selectedCloudsChecked);
           }
-          
+          this.selectedNodesList.add(this.selectedNodes);
+
+        }
+
+        // L =0:
+        else {
+          this.enrichWithPolynomials(selectedCloudsChecked);
         }
 
         // Preparing the model:
@@ -356,6 +346,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         // Solving the local model:
         this.solveGlobalProblem();
+
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
 
         // Printing the SIFs:
         ArrayList<Double> sifs = this.getStressIntensityFactors();
@@ -372,6 +366,17 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // Checking the global error again:
         stopGlobalError = this.checkGlobalError();
 
+        if (this.isOneLayerEnrichment()) {
+          // Ao final da iteração, atualizar o grau de cada nó:
+          for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+
+            if (n.getPolyOrderCurrentIteration() != 0) {
+              n.setPolynomialOrder(n.getPolyOrderCurrentIteration());
+            }
+
+          }
+        }
+
         // repeat until the global error is achieved or the last iteration is
         // performed.
       } while (!stopGlobalError && iter < iterMax);
@@ -382,7 +387,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
   }
-
 
   /**
    * Returns the SIFs of the last crack segment of the local model.
@@ -454,7 +458,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    * @author Gabriela Fonseca
    * @return
    */
-  public ArrayList<Node> selectAdaptiveEnrichedNodes() {
+  public ArrayList<Node> selectLargerErrorVertices() {
 
     // The maximum cloud error:
     double maxCloudError = this.zz_GlobalProblem.getMaxCloudEstError();
@@ -467,7 +471,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     double indicatorTol = v * maxCloudError;
 
     // The list of nodes to be enriched:
-    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+    ArrayList<Node> largerErrorVertices = new ArrayList<Node>();
 
     Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
 
@@ -479,12 +483,12 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       // Checking the indicator tolerance:
 
       if (cloudError > indicatorTol) {
-        nodesToBeEnriched.add(node);
+        largerErrorVertices.add(node);
         // System.out.println(node.getLabel());
       }
     }
 
-    return nodesToBeEnriched;
+    return largerErrorVertices;
   }
 
   /**
@@ -556,9 +560,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    * @param nodesList
    */
   public void enrichWithPolynomials(ArrayList<Node> nodesList) {
-    
-    this.selectedNodes.add(nodesList.size());
-    
+
+    this.selectedNodesList.add(nodesList.size());
+
     System.out.println("Number of nodes = " + nodesList.size());
 
     PolynomialEnrichment poly1 = this.getPoly1();
@@ -577,13 +581,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       if (previousOrder == 0) {
         // Enrich with poly1:
+        poly = poly1;
+        order = 1;
+
+      } else if (previousOrder == 1) {
+        // Enrich with poly2:
         poly = poly2;
         order = 2;
-
-//      } else if (previousOrder == 1) {
-//        // Enrich with poly2:
-//        poly = poly2;
-//        order = 2;
 
       } else if (previousOrder == 2) {
         poly = poly3;
@@ -633,7 +637,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         StringPointValues newDofLabels = new StringPointValues();
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
-        
+
         // Considerando que o poly adaptativo foi adicionado por último: retiro
         // os últimos. Pode acontecer de um nó ter sido enriquecido por último
         // com função de trinca (processo p partindo de poly em todos os nós,
@@ -733,7 +737,414 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
   }
-  
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param largerErrorVertices
+   */
+  public void enrichingCloudNodesMinimumOrder(ArrayList<Node> largerErrorVertices) {
+    Boolean stop = false;
+
+    for (Node largerErrorVertex : largerErrorVertices) {
+      // Getting the cloud:
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
+
+      if (largerErrorVertex.getLabel().equals("178")) {
+        stop = true;
+      }
+
+      // Getting all nodes of the cloud:
+      ArrayList<Node> cloudNodes = new ArrayList<Node>();
+      for (Element cloudElement : cloud) {
+        for (ElementNode elmN : cloudElement.getIncidence()) {
+          Node cloudElementNode = elmN.getNode();
+          if (!cloudNodes.contains(cloudElementNode)) {
+            cloudNodes.add(cloudElementNode);
+          }
+        }
+      }
+
+      // Getting the minimum order of the cloud:
+      int minOrder = this.getMinimumPolyOrder(cloud);
+
+      // A ordem mínima já está calculada. Vou enriquecer apenas os nós que
+      // possuem
+      // essa ordem:
+
+      for (Node node : cloudNodes) {
+        int previousOrder = node.getPolynomialOrder();
+
+        if (previousOrder == minOrder) {
+
+          // Checar se o nó não foi enriquecido nessa mesma iteração,
+          // considerando outra nuvem
+          if (minOrder < 3 && !node.isEnrichedCurrentIteration()) {
+
+            this.enrichWithPolynomials(node, (previousOrder + 1));
+            node.setEnrichedCurrentIteration(true);
+          }
+        }
+      }
+
+    }
+
+  }
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param largerErrorVertices
+   */
+  public void enrichingCloudNodesMaximumOrder(ArrayList<Node> largerErrorVertices) {
+
+    for (Node largerErrorVertex : largerErrorVertices) {
+      boolean stop;
+
+      if (largerErrorVertex.getLabel().equals("177")) {
+        stop = true;
+      }
+      // Getting the cloud:
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
+
+      // Getting all nodes of the cloud:
+      ArrayList<Node> cloudNodes = new ArrayList<Node>();
+      for (Element cloudElement : cloud) {
+        for (ElementNode elmN : cloudElement.getIncidence()) {
+          Node cloudElementNode = elmN.getNode();
+          if (!cloudNodes.contains(cloudElementNode)) {
+            cloudNodes.add(cloudElementNode);
+          }
+        }
+      }
+
+      // Getting the maximum order of the cloud:
+      int maxOrder = this.getMaximumPolyOrder(cloud);
+
+      for (Node node : cloudNodes) {
+
+        if (!node.isEnrichedCurrentIteration()) {
+          int previousOrder = node.getPolynomialOrder();
+
+          // ---------------1 Ordem menor que a máxima: precisamos chegar em
+          // maxOrder + 1:
+          if (previousOrder < maxOrder) {
+
+            if (maxOrder == 1) {
+
+              // Ordem máxima = 1: nó tem ordem 0. Recebe p1 e p2:
+              this.enrichWithPolynomials(node, 1);
+              this.enrichWithPolynomials(node, 2);
+              node.setEnrichedCurrentIteration(true);
+
+            } else if (maxOrder == 2) {
+
+              // Ordem máxima = 2: nó tem ordem 0 ou ordem 1. Recebe p1, p2 e p3
+              // ou p2 e p3
+
+              if (previousOrder == 0) {
+
+                this.enrichWithPolynomials(node, 1);
+                this.enrichWithPolynomials(node, 2);
+                this.enrichWithPolynomials(node, 3);
+                node.setEnrichedCurrentIteration(true);
+
+              } else if (previousOrder == 1) {
+
+                this.enrichWithPolynomials(node, 2);
+                this.enrichWithPolynomials(node, 3);
+                node.setEnrichedCurrentIteration(true);
+
+              }
+            }
+
+            else if (maxOrder == 3) {
+
+              // Ordem máxima = 3: nó tem ordem 0, 1 ou 2. Recebe p1, p2 e p3
+              // ou p2 e p3 ou p3.
+
+              if (previousOrder == 0) {
+
+                this.enrichWithPolynomials(node, 1);
+                this.enrichWithPolynomials(node, 2);
+                this.enrichWithPolynomials(node, 3);
+                node.setEnrichedCurrentIteration(true);
+
+              } else if (previousOrder == 1) {
+
+                this.enrichWithPolynomials(node, 2);
+                this.enrichWithPolynomials(node, 3);
+                node.setEnrichedCurrentIteration(true);
+              }
+
+              else if (previousOrder == 2) {
+
+                this.enrichWithPolynomials(node, 3);
+                node.setEnrichedCurrentIteration(true);
+              }
+            }
+
+          }
+
+          // --------------- 2 // Ordem = máxima na nuvem:
+          else if (previousOrder == maxOrder) {
+            // Aumentar 1 grau, desde que seja menor que 3:
+            if (maxOrder < 3) {
+              this.enrichWithPolynomials(node, (maxOrder + 1));
+              node.setEnrichedCurrentIteration(true);
+            }
+
+          }
+        }
+      }
+
+    }
+
+  }
+
+  /**
+   * This method calculates the minimum polynomial order of the cloud.
+   * 
+   * @return
+   */
+  public int getMinimumPolyOrder(ArrayList<Element> cloud) {
+
+    int minOrder = 0;
+    int cont = 0;
+    for (Element cloudElement : cloud) {
+
+      for (ElementNode elmN : cloudElement.getIncidence()) {
+        cont++;
+        Node cloudElementNode = elmN.getNode();
+
+        int polyOrder = cloudElementNode.getPolynomialOrder();
+
+        if (cont == 1) {
+          minOrder = polyOrder;
+        } else {
+          if (polyOrder < minOrder) {
+            minOrder = polyOrder;
+          }
+        }
+
+      }
+    }
+
+    return minOrder;
+  }
+
+  /**
+   * This method calculates the minimum polynomial order of the cloud.
+   * 
+   * @return
+   */
+  public int getMaximumPolyOrder(ArrayList<Element> cloud) {
+
+    int maxOrder = 0;
+
+    for (Element cloudElement : cloud) {
+
+      int cont = 0;
+
+      for (ElementNode elmN : cloudElement.getIncidence()) {
+        cont++;
+        Node cloudElementNode = elmN.getNode();
+
+        int polyOrder = cloudElementNode.getPolynomialOrder();
+
+        if (cont == 1) {
+          maxOrder = polyOrder;
+        } else {
+          if (polyOrder > maxOrder) {
+            maxOrder = polyOrder;
+          }
+        }
+
+      }
+    }
+
+    return maxOrder;
+  }
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param nodesList
+   */
+  public void enrichWithPolynomials(Node node, int order) {
+    System.out.println("Node " + node.getLabel() + ", order: " + order);
+    this.selectedNodes = this.selectedNodes + 1;
+
+    PolynomialEnrichment poly1 = this.getPoly1();
+    PolynomialEnrichment poly2 = this.getPoly2();
+    PolynomialEnrichment poly3 = this.getPoly3();
+
+    // The enrcihment to be used:
+    PolynomialEnrichment poly = new PolynomialEnrichment();
+
+    if (order == 1) {
+      // Enrich with poly1:
+      poly = poly1;
+
+    } else if (order == 2) {
+      // Enrich with poly2:
+      poly = poly2;
+
+    } else if (order == 3) {
+
+      // Enrich with poly3:
+      poly = poly3;
+    }
+
+    // Setting the polynomial order:
+
+    node.setPolyOrderCurrentIteration(order);
+
+    boolean erasePreviousPoly = false;
+    PolynomialEnrichment previousPoly = new PolynomialEnrichment();
+
+    ArrayList<EnrichmentType> newEnrichmentList = new ArrayList<EnrichmentType>();
+    if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+      // Adding the previous enrichment:
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+      ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
+
+      if (previousEnrichmentType != null) {
+        for (EnrichmentType previousEnrichment : previousEnrichmentType) {
+
+          if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
+            erasePreviousPoly = true;
+            previousPoly = (PolynomialEnrichment) previousEnrichment;
+
+          } else {
+            correctedPreviousEnrichmentType.add(previousEnrichment);
+          }
+
+        }
+        newEnrichmentList = correctedPreviousEnrichmentType;
+      }
+    }
+
+    // Adding the polynomial enrichment Poly1:
+    newEnrichmentList.add(poly);
+    node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentList);
+
+    if (erasePreviousPoly) {
+
+      // DOF LABELS:
+      int oldNumberOfDofs = node.getNumberOfDegreesOfFreedom();
+
+      StringPointValues newDofLabels = new StringPointValues();
+
+      int previousNumberOfParam = previousPoly.getNumberOfParameters();
+
+      // Considerando que o poly adaptativo foi adicionado por último: retiro
+      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
+      // com função de trinca (processo p partindo de poly em todos os nós,
+      // por exemplo). Neste caso, os dof labels podem ficar com nomes
+      // trocados. Mas o tamanho permanece certo.
+      for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
+        newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+      }
+
+      node.setNodeValues(Node.DOF_LABELS, newDofLabels);
+
+      // RESTRAINTS:
+
+      BooleanPointValues newRestraints = new BooleanPointValues();
+
+      for (int k = 0; k < oldNumberOfDofs - 2 * previousNumberOfParam; k++) {
+        newRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+      }
+      node.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+      // STATE VARIABLE:
+      // Deixando state variables do mesmo tamanho de newDos
+      DoublePointValues stateVariable = new DoublePointValues();
+      for (int k = 0; k < newDofLabels.getSize(); k++) {
+        stateVariable.addDoublePointValue(k, 0.0);
+      }
+      node.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+      // PRE STATE VARIABLE:
+      DoublePointValues preStateVariable = new DoublePointValues();
+      for (int k = 0; k < newDofLabels.getSize(); k++) {
+        preStateVariable.addDoublePointValue(k, 0.0);
+      }
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVariable);
+
+      // Adding the terms related to the new poly:
+
+      int numberOfParameters = poly.getNumberOfParameters();
+
+      // Adding DOFS:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+      }
+
+      // Including restraints (all false):
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+        }
+      }
+
+      // STATE VARIABLE:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+      }
+
+      // PRE STATE VARIABLE:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+      }
+
+    }
+
+    // No previous poly:
+    else {
+
+      // 2 for Poly 1:
+      int numberOfParameters = poly.getNumberOfParameters();
+
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+      }
+
+      // Including restraints (all false):
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+
+        }
+      }
+
+      // STATE VARIABLE:
+
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+      }
+
+      // PRE STATE VARIABLE:
+
+      // for (int j = 0; j < 2 * numberOfParameters; j++) {
+      // ((DoublePointValues)
+      // node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+      // }
+
+    }
+
+  }
+
   /**
    * This method enriches the nodes list with polynomials. Used in the
    * adaptivity procedure.
@@ -798,7 +1209,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
               } else {
                 correctedPreviousEnrichmentType.add(previousEnrichment);
               }
-            } 
+            }
 
           }
           newEnrichmentList = correctedPreviousEnrichmentType;
@@ -907,9 +1318,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         // PRE STATE VARIABLE:
 
-//        for (int j = 0; j < 2 * numberOfParameters; j++) {
-//          ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-//        }
+        // for (int j = 0; j < 2 * numberOfParameters; j++) {
+        // ((DoublePointValues)
+        // node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        // }
 
       }
 
@@ -947,7 +1359,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    */
   public void enrichWithCrackFunctions(ArrayList<Node> nodesList) {
 
-    this.selectedNodes.add(nodesList.size());
+    this.selectedNodesList.add(nodesList.size());
 
     System.out.println("\n......................Enriching new nodes with crack functions! ");
     System.out.println("Number of nodes = " + nodesList.size());
@@ -957,7 +1369,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     // Creating the crack enrichments:
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
-    
+
     // Used in "enrichWithBranchFunctions()" - ZZBDErrorEstimator:
     crack.getEnrichedNodesByCrackEnrLastPoint().addAll(nodesList);
 
@@ -985,13 +1397,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-          for (EnrichmentType enrichmentType : previousEnrichment) {
-            newEnrichment.add(enrichmentType);
+        for (EnrichmentType enrichmentType : previousEnrichment) {
+          newEnrichment.add(enrichmentType);
 
-          }
-          newEnrichment.add(enrichmentCrack1LastPoint);
+        }
+        newEnrichment.add(enrichmentCrack1LastPoint);
 
-          node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+        node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
 
       } else {
         ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
@@ -1200,7 +1612,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         int ngl = this.globalModelDofs.get(i);
 
-        int nodes = this.selectedNodes.get(i);
+        int nodes = this.selectedNodesList.get(i);
 
         double currentV = this.vList.get(i);
 
@@ -1217,7 +1629,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         int ngl = this.globalModelDofs.get(i);
 
-        int nodes = this.selectedNodes.get(i);
+        int nodes = this.selectedNodesList.get(i);
 
         double currentV = this.vList.get(i);
 

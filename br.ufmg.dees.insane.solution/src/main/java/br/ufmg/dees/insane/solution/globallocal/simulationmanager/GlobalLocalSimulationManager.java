@@ -266,6 +266,12 @@ protected boolean geometricalBranchFunctionsEnrichment = false;
 protected boolean stablePoly = false;
 
 protected boolean stableCrackEnrichmentsStrategy = false;
+
+protected int sizeOfGlobalXu ;
+
+
+protected boolean minOrder =  false;
+protected boolean maxOrder = false;
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -1314,6 +1320,30 @@ protected boolean stableCrackEnrichmentsStrategy = false;
 
   public void setStableCrackEnrichmentsStrategy(boolean stableCrackEnrichmentsStrategy) {
     this.stableCrackEnrichmentsStrategy = stableCrackEnrichmentsStrategy;
+  }
+
+  public int getSizeOfGlobalXu() {
+    return sizeOfGlobalXu;
+  }
+
+  public void setSizeOfGlobalXu(int sizeOfGlobalXu) {
+    this.sizeOfGlobalXu = sizeOfGlobalXu;
+  }
+
+  public boolean isMinOrder() {
+    return minOrder;
+  }
+
+  public void setMinOrder(boolean minOrder) {
+    this.minOrder = minOrder;
+  }
+
+  public boolean isMaxOrder() {
+    return maxOrder;
+  }
+
+  public void setMaxOrder(boolean maxOrder) {
+    this.maxOrder = maxOrder;
   }
 
 } // end class

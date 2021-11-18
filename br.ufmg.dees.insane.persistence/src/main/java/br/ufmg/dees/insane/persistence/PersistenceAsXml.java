@@ -7217,7 +7217,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
               double firstTheta0 = 0, lastTheta0 = 0, integRadiusMult = 0, crackIncrement = 0, enrichmentRadius = 0.0;
               int fracModes = 0, singleOrDoubleCrackTip = 0;
-              Boolean geometricalEnrichment = false, onlyOD = false, lins2019 = false, gfemAnalysis = false, linsMinimal3Edges = false, linsMinimal1Edge = false, subdivisionIntegration = false;
+              Boolean geometricalEnrichment = false, onlyOD = false, lins2019 = false, gfemAnalysis = false, linsMinimal3Edges = false, linsMinimal1Edge = false, subdivisionIntegration = false, stableEnrichmentStrategy = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7347,13 +7347,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 linsMinimal1Edge = Boolean.parseBoolean(text);
               }
+              
+           // Read "<stableEnrichmentStrategy ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "StableEnrichmentStrategy"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                stableEnrichmentStrategy = Boolean.parseBoolean(text);
+              }
 
               ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult,
-                  singleOrDoubleCrackTip, crackIncrement, subdivisionIntegration, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, linsMinimal3Edges, linsMinimal1Edge)); // sem
-              // Integração
-              // da
-              // Bruna
-              // /GMF
+                  singleOrDoubleCrackTip, crackIncrement, subdivisionIntegration, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, linsMinimal3Edges, linsMinimal1Edge,stableEnrichmentStrategy)); // sem
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }

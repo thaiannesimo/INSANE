@@ -2630,16 +2630,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     else {
 
-      // Geometrical Enrichment:
-      if (this.isGeometricalBranchFunctionsEnrichment()) {
-        nodesToBeEnriched = this.getGeometricalEnrichmentNodes();
-
-      } else {
+//      // Geometrical Enrichment:
+//      if (this.isGeometricalBranchFunctionsEnrichment()) {
+//        nodesToBeEnriched = this.getGeometricalEnrichmentNodes();
+//
+//      } else {
 
         // Nodes enriched with Heaviside or crack funcions:
         nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
 
-      }
+//      }
     }
     nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
@@ -2697,58 +2697,60 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
 
-    Element elm = this.model.getElementsList().get(0);
+    if (crack.isLins2019()) {
 
-    double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
-    h = Math.abs(h);
+      Element elm = this.model.getElementsList().get(0);
 
-    double xDir = 0.625;
-    double xEsq = 0.375;
+      double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
+      h = Math.abs(h);
 
-    double ySup = 0.625;
-    double yInf = 0.375;
+      double xDir = 0.625;
+      double xEsq = 0.375;
 
-    for (Node node : this.model.getNodesList()) {
+      double ySup = 0.625;
+      double yInf = 0.375;
 
-      // SMALL GEOMETRICAL ENRICHMENT
-      double x = node.getX();
-      double y = node.getY();
+      for (Node node : this.model.getNodesList()) {
 
-      double limInfY = 0.5 - h;
-      double limSupY = 0.5 + h;
+        // SMALL GEOMETRICAL ENRICHMENT
+        double x = node.getX();
+        double y = node.getY();
 
-      double checkXSup = 0.5 - x;
+        double limInfY = 0.5 - h;
+        double limSupY = 0.5 + h;
 
-      double checkYInf = y - limInfY;
-      double checkYSup = limSupY - y;
-      
-      double checkY = 0.5 - y;
+        double checkXSup = 0.5 - x;
 
+        double checkYInf = y - limInfY;
+        double checkYSup = limSupY - y;
 
-      // Apenas Atravessados pela trinca
-      if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-        if (Math.abs(checkY) < 1e-6) { // y=0.5
+        double checkY = 0.5 - y;
+
+        // Apenas Atravessados pela trinca
+        if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+          if (Math.abs(checkY) < 1e-6) { // y=0.5
             if (!nodesToBeEnriched.contains(node)) {
               nodesToBeEnriched.add(node);
 
             }
 
+          }
+        }
+
+        double radius = 0.05;
+
+        double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - x), 2) + Math.pow((crack.getLastPoint().getY() - y), 2));
+
+        if (rad <= radius) {
+
+          if (!nodesToBeEnriched.contains(node)) {
+            nodesToBeEnriched.add(node);
+
+          }
         }
       }
 
-      double radius = 0.05;
-
-      double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - x), 2) + Math.pow((crack.getLastPoint().getY() - y), 2));
-
-      if (rad <= radius) {
-
-        if (!nodesToBeEnriched.contains(node)) {
-          nodesToBeEnriched.add(node);
-
-        }
-      }
-
-      // 3) Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
+      // Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
 
       // // Atravessados pela trinca
       //
@@ -2778,6 +2780,27 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // }
       //
       // }
+    }
+
+    // Not Lins 2019:
+    else {
+
+      double radius = crack.getEnrichmentRadius();
+
+      for (Node n : this.model.getNodesList()) {
+        double xp = n.getX();
+        double yp = n.getY();
+
+        double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - xp), 2) + Math.pow((crack.getLastPoint().getY() - yp), 2));
+
+        if (rad <= radius) {
+          if (!nodesToBeEnriched.contains(n)) {
+            nodesToBeEnriched.add(n);
+
+          }
+        }
+
+      }
 
     }
     nodesToBeEnriched.trimToSize();
@@ -3073,7 +3096,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
     }
-    
+
     cloud.trimToSize();
     return cloud;
   }

@@ -112,12 +112,7 @@ public class StableEnrichmentType extends EnrichmentType {
       if (this.enrich instanceof GlobalLocalEnrichment) {
         Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
 
-        if (currentNodeNew.getNode().getMultSGFEM().isEmpty()) {
-          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
-          currentNodeNew.getNode().setMultSGFEM(multipliersNew);
-        } else {
-          multipliersNew = currentNodeNew.getNode().getMultSGFEM();
-        }
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
       } else {
 
@@ -341,15 +336,14 @@ public class StableEnrichmentType extends EnrichmentType {
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
       // GMF
-      if (this.enrich instanceof GlobalLocalEnrichment) {
+      // if (this.enrich instanceof GlobalLocalEnrichment) {
 
+      // multipliersNew = currentNodeNew.getNode().getMultSGFEM();
 
-          multipliersNew = currentNodeNew.getNode().getMultSGFEM();
+      // } else {
 
-      } else {
-
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
-      }
+      multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      // }
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 
@@ -563,14 +557,14 @@ public class StableEnrichmentType extends EnrichmentType {
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
       // GMF
-      if (this.enrich instanceof GlobalLocalEnrichment) {
+      // if (this.enrich instanceof GlobalLocalEnrichment) {
 
-        multipliersNew = currentNodeNew.getNode().getMultSGFEM();
+      // multipliersNew = currentNodeNew.getNode().getMultSGFEM();
 
-      } else {
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      // } else {
+      multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
 
-      }
+      // }
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 

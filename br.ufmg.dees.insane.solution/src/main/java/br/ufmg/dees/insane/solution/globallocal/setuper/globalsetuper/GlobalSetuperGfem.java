@@ -92,13 +92,36 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     // Removes the crack enrichment functions in the enriched global problem:
 
-    if (this.simulationManager.isAdaptiveLEFMAnalysis() || this.simulationManager.isAdaptiveLocalModel()) {
-      this.removeCrackEnrichments();
-    }
+    // if (this.simulationManager.isAdaptiveLEFMAnalysis() ||
+    // this.simulationManager.isAdaptiveLocalModel()) {
+    // this.removeCrackEnrichments();
+    // }
 
     this.setLocalElementsStage3();
 
     this.getAllEnrichedGlobalNodes();
+
+    System.out.println("\nNós globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
+
+    // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+    // System.out.println(n.getLabel());
+    // }
+
+    this.createGlDofs();
+    this.setGlobalLocalEnrichment();
+    this.setStep3();
+    this.removeDegenerations();
+
+    // this.setGlobalElement(); // - HM
+  }
+
+  /**
+   * This method sets up the GFEM global model of the third stage of
+   * Global-Local Analysis.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setUpEnrichedGlobalProblemCycles() {
 
     System.out.println("\nNós globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
 
@@ -1536,7 +1559,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     ArrayList<Integer> enrichmentParametersY_3 = new ArrayList<Integer>();
     ArrayList<Integer> enrichmentParametersZ_3 = new ArrayList<Integer>();
 
-    // POLY 1:
+    // POLY 1 para obter P2 completo: x, y, xy
     poly1.setLabel("Poly1");
 
     enrichmentParametersX_1.add(1);
@@ -1552,8 +1575,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     enrichmentParametersZ_1.add(0);
 
     if (this.simulationManager.isCompleteShapeFunctions()) {
-      
-      // P2 INCOMPLETO:
+
+      // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
       poly2.setLabel("Poly2");
 
       enrichmentParametersX_2.add(1);
@@ -1574,7 +1597,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       enrichmentParametersZ_2.add(0);
       enrichmentParametersZ_2.add(0);
 
-      // P3 INCOMPLETO:
+      // POLY3 para obter P4 completo: x, y, x2, y2, x3, y3, x2y2, x3y3, xy3,
+      // x3y
       poly3.setLabel("Poly3");
 
       enrichmentParametersX_3.add(1);
@@ -1708,7 +1732,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       this.simulationManager.setStablePoly2(stablePoly2);
       this.simulationManager.setStablePoly3(stablePoly3);
 
-      // Adding the polynomial enrichments in the local model:
+      // Adding the polynomial enrichments in the global model:
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(stablePoly2);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(stablePoly3);
 
@@ -1718,6 +1742,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       this.simulationManager.setPoly2(poly2);
       this.simulationManager.setPoly3(poly3);
 
+      // Adding the polynomial enrichments in the global model:
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly1);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly2);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly3);
