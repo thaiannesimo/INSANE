@@ -294,26 +294,47 @@ public class SupportDomain implements Serializable {
    * Set the DOFs labels for the node of this support domain.
    */
   private void setDofLabels() {
-    ArrayList<StringPointValues> nodalDoflabels = this.getAnalysisModel().getDofLabels(this.getNodesList().size());
-    //Loop over the nodes
-    ListIterator<MeshfreeNode> nodes = this.getNodesList().listIterator();
-    int i = 0;
-    StringPointValues oldDofs = new StringPointValues();
-    StringPointValues newDofs = new StringPointValues();
-    while (nodes.hasNext()) {
-      MeshfreeNode node = nodes.next();
-      newDofs = nodalDoflabels.get(i);
-      node.setDofLabels(newDofs);
-      if (node.getNodeValues(Node.DOF_LABELS) == null) {
-        this.getNode(i).init(newDofs);
-      } else {
-        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
-        if (newDofs.getSize() > oldDofs.getSize()) {
-          this.getNode(i).init(newDofs);
-        }
-      }
-      i++;
-    }
+	  ArrayList<StringPointValues> nodalDoflabels = 
+			  this.getAnalysisModel().getDofLabels(this.getNodesList().size());
+
+	  int nodeCounter = 0;
+	  for (MeshfreeNode node : this.getNodesList()) {
+		  StringPointValues dofsFromAnalysisModel = nodalDoflabels.get(nodeCounter);
+
+		  if (node.getNodeValues(Node.DOF_LABELS) == null) {
+			  node.setDofLabels(dofsFromAnalysisModel);
+			  node.init(dofsFromAnalysisModel);
+		  } else {
+			  StringPointValues currentDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+			  if (dofsFromAnalysisModel.getSize() > currentDofs.getSize()) {
+				  node.setDofLabels(dofsFromAnalysisModel);
+				  node.init(dofsFromAnalysisModel);
+			  } else {
+				  node.setDofLabels(currentDofs);
+			  }
+		  }
+		  nodeCounter++;
+	  }
+
+	  //    //Loop over the nodes
+	  //    ListIterator<MeshfreeNode> nodes = this.getNodesList().listIterator();
+	  //    int i = 0;
+	  //    StringPointValues oldDofs = new StringPointValues();
+	  //    StringPointValues newDofs = new StringPointValues();
+	  //    while (nodes.hasNext()) {
+	  //      MeshfreeNode node = nodes.next();
+	  //      newDofs = nodalDoflabels.get(i);
+	  //      node.setDofLabels(newDofs);
+	  //      if (node.getNodeValues(Node.DOF_LABELS) == null) {
+	  //        this.getNode(i).init(newDofs);
+	  //      } else {
+	  //        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+	  //        if (newDofs.getSize() > oldDofs.getSize()) {
+	  //          this.getNode(i).init(newDofs);
+	  //        }
+	  //      }
+	  //      i++;
+	  //    }
   }
 
   /**

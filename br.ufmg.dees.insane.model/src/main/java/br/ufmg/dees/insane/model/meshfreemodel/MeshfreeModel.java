@@ -903,44 +903,59 @@ public class MeshfreeModel extends Model {
     }
     System.out.println("Support nodes search SUCCEEDED");
     
-    
-    //Creation of the list of tasks for the support nodes search
-    ArrayList<CallableSupportDomainsInitialisation> supportNodesInitTasks = new ArrayList<>();
-    intDoms = this.integrationDomains.listIterator();
-    while (intDoms.hasNext()) {
-      IntegrationDomain intDom = intDoms.next();
-      supportNodesInitTasks.add(new CallableSupportDomainsInitialisation(intDom));
-    }
-    
-    //Invoking the execution of the support nodes search tasks
-    List<Future<Integer>> supportNodesInitFutures = new ArrayList<Future<Integer>>();
-    try {
-    	supportNodesInitFutures = executor.invokeAll(supportNodesInitTasks);
-	} catch (InterruptedException e1) {
-		e1.printStackTrace();
-		throw new InterruptedException(e1.getMessage());
-	}
-    
-    //Checking the result of the support nodes search
-    for (Future<Integer> future : supportNodesInitFutures) {
-    	if (!future.isCancelled()) {
-    		try {
-    			Integer r = future.get();
-    		} catch (ExecutionException e) {
-    			e.printStackTrace();
-    		} catch (InterruptedException e) {
-    			e.printStackTrace();
-    			Thread.currentThread().interrupt();
-    		}
-    	} else {
-    		throw new CancellationException("A support nodes init thread has been cancelled");
-    	}
-    }
-    System.out.println("Support nodes init SUCCEEDED");
-    
     //Shutting down the thread pool
     executor.shutdown();
-
+    
+    //Initialisation of the support domains
+    for (IntegrationDomain intDom : this.getIntegrationDomains()) {
+    	for (IntegrationCell intCell : intDom.getIntegrationCells()) {
+    		for (Degeneration dg : intCell.getDegenerations()) {
+    			SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+				sd.init();
+    		}
+    	}
+    }
+    
+    /*
+     * The code below deal with the initialisation of the support 
+     * domains using a thread pool. However, this code returns some 
+     * errors due to the HashMap that stores the node values at each 
+     * node. Seems to be solved with the IHashMap.
+     */
+    //Creation of the list of tasks for the support nodes init
+//    ArrayList<CallableSupportDomainsInitialisation> supportNodesInitTasks = new ArrayList<>();
+//    intDoms = this.integrationDomains.listIterator();
+//    while (intDoms.hasNext()) {
+//      IntegrationDomain intDom = intDoms.next();
+//      supportNodesInitTasks.add(new CallableSupportDomainsInitialisation(intDom));
+//    }
+//    
+//    //Invoking the execution of the support nodes init tasks
+//    List<Future<Integer>> supportNodesInitFutures = new ArrayList<Future<Integer>>();
+//    try {
+//    	supportNodesInitFutures = executor.invokeAll(supportNodesInitTasks);
+//	} catch (InterruptedException e1) {
+//		e1.printStackTrace();
+//		throw new InterruptedException(e1.getMessage());
+//	}
+//    
+//    //Checking the result of the support nodes init
+//    for (Future<Integer> future : supportNodesInitFutures) {
+//    	if (!future.isCancelled()) {
+//    		try {
+//    			Integer r = future.get();
+//    		} catch (ExecutionException e) {
+//    			e.printStackTrace();
+//    		} catch (InterruptedException e) {
+//    			e.printStackTrace();
+//    			Thread.currentThread().interrupt();
+//    		}
+//    	} else {
+//    		throw new CancellationException("A support nodes init thread has been cancelled");
+//    	}
+//    }
+    System.out.println("Support nodes init SUCCEEDED");
+    
     //Loop over the loadings
     ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
     DiscreteDomainValue value;

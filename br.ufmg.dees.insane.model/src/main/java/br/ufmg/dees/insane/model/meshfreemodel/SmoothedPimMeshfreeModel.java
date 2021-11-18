@@ -578,7 +578,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
 			//Set the support node inside the degeneration
 			currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
-			generalSupportDomain.init();
+//			generalSupportDomain.init();
 			//The init method is already called in the super class
 
 			/////////////////////////////////////////////
