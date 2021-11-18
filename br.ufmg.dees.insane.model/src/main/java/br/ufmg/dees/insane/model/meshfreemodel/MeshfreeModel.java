@@ -44,10 +44,15 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.T3Scheme;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.map.IHashMap;
 
+import java.util.List;
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -739,7 +744,12 @@ public class MeshfreeModel extends Model {
     this.initMeshfreeLoadings();
 
     //Initializes the support domains of the model at each integration point, and find their support nodes
-    this.initSupportDomains();
+    try {
+		this.initSupportDomains();
+	} catch (InterruptedException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
 
     //Evaluates the shape functions at each integration points.
     this.computeShapeFunctions();
@@ -846,76 +856,90 @@ public class MeshfreeModel extends Model {
 
   /**
    * Set the support domains of this model.
+ * @throws InterruptedException 
    */
-  public void initSupportDomains() {
+  public void initSupportDomains() throws InterruptedException {
 
     System.out.println("----------------------------------------------------");
     System.out.println("Selection of the support nodes of the integration cells");
 //    System.out.println("Support domains creation and support nodes selection");
     final long startTime = System.currentTimeMillis();
 
-    //Loop over the integration domains
+    //Creation of a thread pool
     ExecutorService executor = Executors.newFixedThreadPool(
         Runtime.getRuntime().availableProcessors());
+    
+    //Creation of the list of tasks for the support nodes search
+    ArrayList<CallableSupportNodesSearch> supportNodesSearchTasks = new ArrayList<>();
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
     while (intDoms.hasNext()) {
       IntegrationDomain intDom = intDoms.next();
-
-      Runnable runnable = new Runnable() {
-
-        private IntegrationDomain currentIntegrationDomain;
-        private MeshfreeModel model;
-
-        @Override
-        public void run() {
-          //Loop over the integration cells of each integration domain
-          ListIterator<IntegrationCell> intCells = currentIntegrationDomain.getIntegrationCells().listIterator();
-//          ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-          while (intCells.hasNext()) {
-            IntegrationCell intCell = intCells.next();
-            //Loop over the integration points of each integration cell
-            ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
-            while (dgs.hasNext()) {
-              //This degeneration
-              Degeneration dg = dgs.next();
-              //Initialization of a new support domain
-              SupportDomain sd = new SupportDomain();
-              //Set the analysis model, problem driver and constitutive model
-              sd.setAnalysisModel(intCell.getAnalysisModel());
-              sd.setGlobalAnalysisModel(this.model.getGlobalAnalysisModel());
-              sd.setProblemDriver(this.model.getProblemDriver());
-              sd.setConstitutiveModel(intCell.getConstitutiveModel());
-              //Set the degeneration
-              sd.setDegeneration(dg);
-              //Set the support node inside the degeneration
-              dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
-              //Find the support nodes
-              currentIntegrationDomain.getSupportNodesStrategy().findSupportDomain(sd, currentIntegrationDomain.getHalfedge());
-//              intDom.getSupportNodesStrategy().findSupportDomain(sd, this.model.getDomainTopology());
-              //              this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
-              //              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
-              //Initialization of the support domain
-              sd.init();
-            }
-          }
-
-        }
-
-        private Runnable setAttributes(IntegrationDomain integrationDomain, MeshfreeModel model) {
-          this.currentIntegrationDomain = integrationDomain;
-          this.model = model;
-          return this;
-        }
-
-      }.setAttributes(intDom, this);
-      executor.execute(runnable);
+      supportNodesSearchTasks.add(new CallableSupportNodesSearch(intDom, this));
     }
-    executor.shutdown();
+    
+    //Invoking the execution of the support nodes search tasks
+    List<Future<Integer>> supportNodesSearchFutures = new ArrayList<Future<Integer>>();
     try {
-      executor.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
-    } catch (InterruptedException e) {
-      e.printStackTrace();
+		supportNodesSearchFutures = executor.invokeAll(supportNodesSearchTasks);
+	} catch (InterruptedException e1) {
+		e1.printStackTrace();
+		throw new InterruptedException(e1.getMessage());
+	}
+    
+    //Checking the result of the support nodes search
+    for (Future<Integer> future : supportNodesSearchFutures) {
+    	if (!future.isCancelled()) {
+    		try {
+    			Integer r = future.get();
+    		} catch (ExecutionException e) {
+    			e.printStackTrace();
+    		} catch (InterruptedException e) {
+    			e.printStackTrace();
+    			Thread.currentThread().interrupt();
+    		}
+    	} else {
+    		throw new CancellationException("A support nodes search thread has been cancelled");
+    	}
     }
+    System.out.println("Support nodes search SUCCEEDED");
+    
+    
+    //Creation of the list of tasks for the support nodes search
+    ArrayList<CallableSupportDomainsInitialisation> supportNodesInitTasks = new ArrayList<>();
+    intDoms = this.integrationDomains.listIterator();
+    while (intDoms.hasNext()) {
+      IntegrationDomain intDom = intDoms.next();
+      supportNodesInitTasks.add(new CallableSupportDomainsInitialisation(intDom));
+    }
+    
+    //Invoking the execution of the support nodes search tasks
+    List<Future<Integer>> supportNodesInitFutures = new ArrayList<Future<Integer>>();
+    try {
+    	supportNodesInitFutures = executor.invokeAll(supportNodesInitTasks);
+	} catch (InterruptedException e1) {
+		e1.printStackTrace();
+		throw new InterruptedException(e1.getMessage());
+	}
+    
+    //Checking the result of the support nodes search
+    for (Future<Integer> future : supportNodesInitFutures) {
+    	if (!future.isCancelled()) {
+    		try {
+    			Integer r = future.get();
+    		} catch (ExecutionException e) {
+    			e.printStackTrace();
+    		} catch (InterruptedException e) {
+    			e.printStackTrace();
+    			Thread.currentThread().interrupt();
+    		}
+    	} else {
+    		throw new CancellationException("A support nodes init thread has been cancelled");
+    	}
+    }
+    System.out.println("Support nodes init SUCCEEDED");
+    
+    //Shutting down the thread pool
+    executor.shutdown();
 
     //Loop over the loadings
     ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
@@ -957,6 +981,97 @@ public class MeshfreeModel extends Model {
     System.out.println("----------------------------------------------------");
 
   }
+  
+  private class CallableSupportNodesSearch implements Callable<Integer> {
+
+	  private IntegrationDomain currentIntegrationDomain;
+	  private MeshfreeModel model;
+
+	  public CallableSupportNodesSearch(IntegrationDomain integrationDomain, MeshfreeModel model) {
+		  this.currentIntegrationDomain = integrationDomain;
+		  this.model = model;
+	  }
+
+	  @Override
+	  public Integer call() throws Exception {
+
+		  //Loop over the integration cells of each integration domain
+		  ListIterator<IntegrationCell> intCells = 
+				  currentIntegrationDomain.getIntegrationCells().listIterator();
+		  while (intCells.hasNext()) {
+			  IntegrationCell intCell = intCells.next();
+			  //Loop over the integration points of each integration cell
+			  ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+			  while (dgs.hasNext()) {
+
+				  try {
+					  //This degeneration
+					  Degeneration dg = dgs.next();
+					  //Initialization of a new support domain
+					  SupportDomain sd = new SupportDomain();
+					  //Set the analysis model, problem driver and constitutive model
+					  sd.setAnalysisModel(intCell.getAnalysisModel());
+					  sd.setGlobalAnalysisModel(this.model.getGlobalAnalysisModel());
+					  sd.setProblemDriver(this.model.getProblemDriver());
+					  sd.setConstitutiveModel(intCell.getConstitutiveModel());
+					  //Set the degeneration
+					  sd.setDegeneration(dg);
+					  //Set the support node inside the degeneration
+					  dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
+					  //Find the support nodes
+					  currentIntegrationDomain.getSupportNodesStrategy().findSupportDomain(
+							  sd, currentIntegrationDomain.getHalfedge());
+					  //Initialization of the support domain
+					  //				  sd.init();
+				  } catch (Exception e) {
+					  String error = "Error during support domains search - " + e.getMessage();
+					  throw new RuntimeException(error); 
+				  }
+			  }
+		  }
+
+		  return 1;
+	  }//End of call method
+
+  }//End CallableSupportNodesSearch
+  
+  private class CallableSupportDomainsInitialisation implements Callable<Integer> {
+
+	  private IntegrationDomain currentIntegrationDomain;
+
+	  public CallableSupportDomainsInitialisation(IntegrationDomain integrationDomain) {
+		  this.currentIntegrationDomain = integrationDomain;
+	  }
+
+	  @Override
+	  public Integer call() throws Exception {
+		  ListIterator<IntegrationCell> intCells = 
+				  currentIntegrationDomain.getIntegrationCells().listIterator();
+		  while (intCells.hasNext()) {
+			  IntegrationCell intCell = intCells.next();
+			  ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+			  while (dgs.hasNext()) {
+
+				  Degeneration dg = null;
+				  SupportDomain sd = null;
+				  
+				  try {
+					  dg = dgs.next();
+					  sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+					  sd.init();
+				  } catch (Exception e) {
+					  String error = "Error during support domains initialisation - " + e.getMessage();
+					  error += "\n" + "Integration domain: " + currentIntegrationDomain.getLabel();
+					  error += "\n" + "Integration cell: " + intCell.getLabel();
+					  error += "\n" + "Number of support nodes: " + sd.getNodesList().size();
+					  throw new RuntimeException(error); 
+				  }
+			  }
+		  }
+		  return 1;
+	  }//End of call method
+
+  }//End CallableSupportDomainsInitialisation
 
   @Override
   public void clean() {
