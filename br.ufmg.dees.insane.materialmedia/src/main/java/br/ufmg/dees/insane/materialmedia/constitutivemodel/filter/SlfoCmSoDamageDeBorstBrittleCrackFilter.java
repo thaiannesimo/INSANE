@@ -29,43 +29,120 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.FailureCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * This class represents a seared constitutive model.
  * 
- * @author Samuel Silva Penna
- * @since 26/05/2010
+ * @author
+ * @since 11/2021
  */
 public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBorstFilter {
 
+  public static final String IS_CRACK = "IS_CRACK";
 
+  private FailureCriterion criterion;
 
   /**
    * 
    */
   private static final long serialVersionUID = 1L;
 
-
-
   /** Constructs this Constitutive Model. */
   public SlfoCmSoDamageDeBorstBrittleCrackFilter() {
 
   }
-
   
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    super.init(previous, cv, am, mat);
+    
+    cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, false);
+  }
+
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    Tensor secantOperator = this.getSecantTensor(am, mat, cv);
+    IMatrix c = am.reduceToMatrix(secantOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(c);
+      tt.mul(t);
+      c = tt;
+    }
+    if (cv.containsKey("ELEMENT_TRANSFORMATION_MATRIX")) {
+      IMatrix t = new IMatrix((IMatrix) cv.get("ELEMENT_TRANSFORMATION_MATRIX"));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(c);
+      tt.mul(t);
+      c = tt;
+    }
+    return c;
+  }
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     super.updateConstitutivesVariables(e, am, mat, cv, previous);
-    
-    
-    
-    
-    
+
+    criterion = new PrincipalStress();
+    this.setCriterion(criterion);
+
+    if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
+
+      IVector stress = null;
+      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+      } else {
+        IMatrix secantTensor = this.mountCs(am, mat, cv);
+        stress = secantTensor.mul(e);
+      }
+
+      //double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+      double ft = 0.25;
+
+      FailureCriterion criterion = this.getCriterion();
+      criterion.setStress(stress);
+      criterion.setStrain(e);
+      criterion.setAnlModel(am);
+      criterion.setMaterialResistance(ft);
+      criterion.setMat(mat);
+
+      double v = criterion.computeCriterion();
+      double materialResistance = criterion.materialResistanceCalc();
+
+      double alfa = criterion.principalDirection();
+      IVector principalD = new IVector(2);
+      principalD.setElement(0, Math.sin(alfa));
+      principalD.setElement(1, Math.cos(alfa));
+
+      cv.put("PrincipalDirection", principalD);
+
+      if (v > materialResistance) {
+        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+      }
+
+    }
+
   }
 
-  
+  public FailureCriterion getCriterion() {
+    return criterion;
+  }
+
+  public void setCriterion(FailureCriterion criterion) {
+    this.criterion = criterion;
+  }
 
 }
