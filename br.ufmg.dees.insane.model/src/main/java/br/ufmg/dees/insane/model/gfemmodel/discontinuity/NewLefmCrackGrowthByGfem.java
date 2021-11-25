@@ -4064,5 +4064,85 @@ public class NewLefmCrackGrowthByGfem {
     this.smallGeometricalEnrichment = smallGeometricalLocalProblem;
   }
 
+  public DiscontinuousEnrichment getEnrichmentDiscontinuous() {
+    return enrichmentDiscontinuous;
+  }
+
+  public void setEnrichmentDiscontinuous(DiscontinuousEnrichment enrichmentDiscontinuous) {
+    this.enrichmentDiscontinuous = enrichmentDiscontinuous;
+  }
+
+  public CrackEnrichmentMode1 getEnrichmentCrack1LastPoint() {
+    return enrichmentCrack1LastPoint;
+  }
+
+  public void setEnrichmentCrack1LastPoint(CrackEnrichmentMode1 enrichmentCrack1LastPoint) {
+    this.enrichmentCrack1LastPoint = enrichmentCrack1LastPoint;
+  }
+
+  public CrackEnrichmentMode2 getEnrichmentCrack2LastPoint() {
+    return enrichmentCrack2LastPoint;
+  }
+
+  public void setEnrichmentCrack2LastPoint(CrackEnrichmentMode2 enrichmentCrack2LastPoint) {
+    this.enrichmentCrack2LastPoint = enrichmentCrack2LastPoint;
+  }
+
+  public CrackEnrichmentMode1 getEnrichmentCrack1FirstPoint() {
+    return enrichmentCrack1FirstPoint;
+  }
+
+  public void setEnrichmentCrack1FirstPoint(CrackEnrichmentMode1 enrichmentCrack1FirstPoint) {
+    this.enrichmentCrack1FirstPoint = enrichmentCrack1FirstPoint;
+  }
+
+  public CrackEnrichmentMode2 getEnrichmentCrack2FirstPoint() {
+    return enrichmentCrack2FirstPoint;
+  }
+
+  public void setEnrichmentCrack2FirstPoint(CrackEnrichmentMode2 enrichmentCrack2FirstPoint) {
+    this.enrichmentCrack2FirstPoint = enrichmentCrack2FirstPoint;
+  }
+
+  public StableEnrichmentType getStableEnrichmentDiscontinuous() {
+    return stableEnrichmentDiscontinuous;
+  }
+
+  public void setStableEnrichmentDiscontinuous(StableEnrichmentType stableEnrichmentDiscontinuous) {
+    this.stableEnrichmentDiscontinuous = stableEnrichmentDiscontinuous;
+  }
+
+  public StableEnrichmentType getStableEnrichmentCrack1LastPoint() {
+    return stableEnrichmentCrack1LastPoint;
+  }
+
+  public void setStableEnrichmentCrack1LastPoint(StableEnrichmentType stableEnrichmentCrack1LastPoint) {
+    this.stableEnrichmentCrack1LastPoint = stableEnrichmentCrack1LastPoint;
+  }
+
+  public StableEnrichmentType getStableEnrichmentCrack2LastPoint() {
+    return stableEnrichmentCrack2LastPoint;
+  }
+
+  public void setStableEnrichmentCrack2LastPoint(StableEnrichmentType stableEnrichmentCrack2LastPoint) {
+    this.stableEnrichmentCrack2LastPoint = stableEnrichmentCrack2LastPoint;
+  }
+
+  public StableEnrichmentType getStableEnrichmentCrack1FirstPoint() {
+    return stableEnrichmentCrack1FirstPoint;
+  }
+
+  public void setStableEnrichmentCrack1FirstPoint(StableEnrichmentType stableEnrichmentCrack1FirstPoint) {
+    this.stableEnrichmentCrack1FirstPoint = stableEnrichmentCrack1FirstPoint;
+  }
+
+  public StableEnrichmentType getStableEnrichmentCrack2FirstPoint() {
+    return stableEnrichmentCrack2FirstPoint;
+  }
+
+  public void setStableEnrichmentCrack2FirstPoint(StableEnrichmentType stableEnrichmentCrack2FirstPoint) {
+    this.stableEnrichmentCrack2FirstPoint = stableEnrichmentCrack2FirstPoint;
+  }
+
   // ## END GETTERS AND SETTERS #
 }

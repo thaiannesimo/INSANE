@@ -249,7 +249,7 @@ public class GFemElement extends ParametricElement {
     IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
-    // The local element (son) call this methods for calculating the B matrix of
+    // The local element (son) call this methods to calculate the B matrix of
     // the global (father) element // GMF
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);

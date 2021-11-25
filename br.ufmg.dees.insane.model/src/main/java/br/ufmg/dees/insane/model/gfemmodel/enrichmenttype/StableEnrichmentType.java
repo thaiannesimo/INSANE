@@ -336,14 +336,16 @@ public class StableEnrichmentType extends EnrichmentType {
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
       // GMF
-      // if (this.enrich instanceof GlobalLocalEnrichment) {
+      if (this.enrich instanceof GlobalLocalEnrichment) {
 
-      // multipliersNew = currentNodeNew.getNode().getMultSGFEM();
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
-      // } else {
+      } else {
 
-      multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
-      // }
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      }
+
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 
@@ -556,15 +558,16 @@ public class StableEnrichmentType extends EnrichmentType {
 
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
-      // GMF
-      // if (this.enrich instanceof GlobalLocalEnrichment) {
+   // GMF
+      if (this.enrich instanceof GlobalLocalEnrichment) {
 
-      // multipliersNew = currentNodeNew.getNode().getMultSGFEM();
+        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
-      // } else {
-      multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
+      } else {
+        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
 
-      // }
+      }
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 

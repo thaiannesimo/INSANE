@@ -272,6 +272,14 @@ protected int sizeOfGlobalXu ;
 
 protected boolean minOrder =  false;
 protected boolean maxOrder = false;
+
+protected boolean interactionElementsTest = false;
+
+protected boolean sifsGlobalProblem = false;
+
+
+
+
   // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
@@ -360,7 +368,7 @@ protected boolean maxOrder = false;
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      // globalAssembler = new GFemAssembler();
+//       globalAssembler = new GFemAssembler();
       globalAssembler = new GFemAssemblerSparse();
 
     }
@@ -1344,6 +1352,22 @@ protected boolean maxOrder = false;
 
   public void setMaxOrder(boolean maxOrder) {
     this.maxOrder = maxOrder;
+  }
+
+  public boolean isInteractionElementsTest() {
+    return interactionElementsTest;
+  }
+
+  public void setInteractionElementsTest(boolean interactionElementsTest) {
+    this.interactionElementsTest = interactionElementsTest;
+  }
+
+  public boolean isSifsGlobalProblem() {
+    return sifsGlobalProblem;
+  }
+
+  public void setSifsGlobalProblem(boolean sifsGlobalProblem) {
+    this.sifsGlobalProblem = sifsGlobalProblem;
   }
 
 } // end class

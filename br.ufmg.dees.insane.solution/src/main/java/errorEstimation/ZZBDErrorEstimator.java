@@ -2630,17 +2630,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     else {
 
-//      // Geometrical Enrichment:
-//      if (this.isGeometricalBranchFunctionsEnrichment()) {
-//        nodesToBeEnriched = this.getGeometricalEnrichmentNodes();
-//
-//      } else {
+      // // Geometrical Enrichment:
+      // if (this.isGeometricalBranchFunctionsEnrichment()) {
+      // nodesToBeEnriched = this.getGeometricalEnrichmentNodes();
+      //
+      // } else {
 
-        // Nodes enriched with Heaviside or crack funcions:
-        nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
+      // Nodes enriched with Heaviside or crack funcions:
+      nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
 
-//      }
     }
+    // }
     nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
   }

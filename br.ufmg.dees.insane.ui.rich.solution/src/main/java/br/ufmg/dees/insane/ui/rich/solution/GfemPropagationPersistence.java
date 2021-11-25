@@ -76,10 +76,12 @@ public class GfemPropagationPersistence {
     simulationManager.setEnrichmentController(0.8);
     simulationManager.setIterMax(5);
     simulationManager.setGlobalErrorTolerance(0.015);
-//    simulationManager.setOneLayerEnrichment(true);
+    simulationManager.setOneLayerEnrichment(true);
+
+    // simulationManager.setMaxOrder(true);
+    simulationManager.setMinOrder(true);
     
-//    simulationManager.setMaxOrder(true);
-//    simulationManager.setMinOrder(true);
+//    simulationManager.setStableCrackEnrichmentsStrategy(true);
 
     // simulationManager.setCrackFunctionsAdaptivity(true);
 
@@ -88,9 +90,7 @@ public class GfemPropagationPersistence {
     //
     // simulationManager.setStablePoly(true);
 
-    simulationManager.setGeometricalBranchFunctionsEnrichment(true);
-
-//     simulationManager.setWriteOutputFile(true);
+    // simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
