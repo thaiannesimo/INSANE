@@ -878,30 +878,31 @@ public class MeshfreeModel extends Model {
     }
     
     //Invoking the execution of the support nodes search tasks
-    List<Future<Integer>> supportNodesSearchFutures = new ArrayList<Future<Integer>>();
+    List<Future<Void>> supportNodesSearchFutures = new ArrayList<Future<Void>>();
     try {
 		supportNodesSearchFutures = executor.invokeAll(supportNodesSearchTasks);
+		System.out.println("Support nodes search SUCCEEDED");
 	} catch (InterruptedException e1) {
 		e1.printStackTrace();
 		throw new InterruptedException(e1.getMessage());
 	}
     
     //Checking the result of the support nodes search
-    for (Future<Integer> future : supportNodesSearchFutures) {
-    	if (!future.isCancelled()) {
-    		try {
-    			Integer r = future.get();
-    		} catch (ExecutionException e) {
-    			e.printStackTrace();
-    		} catch (InterruptedException e) {
-    			e.printStackTrace();
-    			Thread.currentThread().interrupt();
-    		}
-    	} else {
-    		throw new CancellationException("A support nodes search thread has been cancelled");
-    	}
-    }
-    System.out.println("Support nodes search SUCCEEDED");
+//    for (Future<Integer> future : supportNodesSearchFutures) {
+//    	if (!future.isCancelled()) {
+//    		try {
+//    			Integer r = future.get();
+//    		} catch (ExecutionException e) {
+//    			e.printStackTrace();
+//    		} catch (InterruptedException e) {
+//    			e.printStackTrace();
+//    			Thread.currentThread().interrupt();
+//    		}
+//    	} else {
+//    		throw new CancellationException("A support nodes search thread has been cancelled");
+//    	}
+//    }
+    
     
     //Shutting down the thread pool
     executor.shutdown();
@@ -997,7 +998,7 @@ public class MeshfreeModel extends Model {
 
   }
   
-  private class CallableSupportNodesSearch implements Callable<Integer> {
+  private class CallableSupportNodesSearch implements Callable<Void> {
 
 	  private IntegrationDomain currentIntegrationDomain;
 	  private MeshfreeModel model;
@@ -1008,7 +1009,7 @@ public class MeshfreeModel extends Model {
 	  }
 
 	  @Override
-	  public Integer call() throws Exception {
+	  public Void call() throws Exception {
 
 		  //Loop over the integration cells of each integration domain
 		  ListIterator<IntegrationCell> intCells = 
@@ -1044,13 +1045,13 @@ public class MeshfreeModel extends Model {
 				  }
 			  }
 		  }
+		return null;
 
-		  return 1;
 	  }//End of call method
 
   }//End CallableSupportNodesSearch
   
-  private class CallableSupportDomainsInitialisation implements Callable<Integer> {
+  private class CallableSupportDomainsInitialisation implements Callable<Void> {
 
 	  private IntegrationDomain currentIntegrationDomain;
 
@@ -1059,7 +1060,7 @@ public class MeshfreeModel extends Model {
 	  }
 
 	  @Override
-	  public Integer call() throws Exception {
+	  public Void call() throws Exception {
 		  ListIterator<IntegrationCell> intCells = 
 				  currentIntegrationDomain.getIntegrationCells().listIterator();
 		  while (intCells.hasNext()) {
@@ -1083,7 +1084,7 @@ public class MeshfreeModel extends Model {
 				  }
 			  }
 		  }
-		  return 1;
+		  return null;
 	  }//End of call method
 
   }//End CallableSupportDomainsInitialisation

@@ -508,31 +508,31 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		}
 		
 		//Invoking the execution of the tasks
-		List<Future<Integer>> futures = new ArrayList<Future<Integer>>();
+		List<Future<Void>> futures = new ArrayList<Future<Void>>();
 		try {
 			futures = executor.invokeAll(tasks);
+			System.out.println("Smoothing domains support nodes search SUCCEEDED");
 		} catch (InterruptedException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
 		
 		//Checking the result of the support nodes search
-	    for (Future<Integer> future : futures) {
-	    	if (!future.isCancelled()) {
-	    		try {
-	    			Integer r = future.get();
-	    		} catch (ExecutionException e) {
-	    			e.printStackTrace();
-	    		} catch (InterruptedException e) {
-	    			e.printStackTrace();
-	    			Thread.currentThread().interrupt();
-	    		}
-	    	} else {
-	    		throw new CancellationException("A support nodes search thread has been cancelled");
-	    	}
-	    }
-	    System.out.println("Smoothing domains support nodes search SUCCEEDED");
-	
+//	    for (Future<Integer> future : futures) {
+//	    	if (!future.isCancelled()) {
+//	    		try {
+//	    			Integer r = future.get();
+//	    		} catch (ExecutionException e) {
+//	    			e.printStackTrace();
+//	    		} catch (InterruptedException e) {
+//	    			e.printStackTrace();
+//	    			Thread.currentThread().interrupt();
+//	    		}
+//	    	} else {
+//	    		throw new CancellationException("A support nodes search thread has been cancelled");
+//	    	}
+//	    }
+	    
 		executor.shutdown();
 
 		long endTime = System.currentTimeMillis();
@@ -541,7 +541,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		System.out.println("----------------------------------------------------");
 	}
 
-	private class CallableSupportDomainsCreation implements Callable<Integer> {
+	private class CallableSupportDomainsCreation implements Callable<Void> {
 
 		private SmoothingDomain currentSmoothingDomain;
 		private MeshfreeModel model;
@@ -552,7 +552,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		}
 
 		@Override
-		public Integer call() throws Exception {
+		public Void call() throws Exception {
 
 			//Initialization of a new support domain
 			//Computes the nodes in the general support domain
@@ -594,7 +594,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			//					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.LOCAL_SUPPORT_DOMAIN, localSupportDomain);
 			///////////////////////////////////////////
 			
-			return 1;
+			return null;
 		}//End of call method
 
 	}//End CallableSupportNodesSearch
