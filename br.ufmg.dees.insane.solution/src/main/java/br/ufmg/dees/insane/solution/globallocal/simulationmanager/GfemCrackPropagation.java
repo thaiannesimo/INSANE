@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -93,9 +94,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       sendMessage();
     }
 
-    // this.globalProblemAdaptivity();
+     this.globalProblemAdaptivity();
     // this.globalProblemAdaptivityCrackPoly();
-    this.globalProblemAdaptivityFirstCrack();
+//    this.globalProblemAdaptivityFirstCrack();
 
     long endTime = System.currentTimeMillis();
 
@@ -873,6 +874,20 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             // System.out.println(cloudNode.getLabel());
           }
         }
+      }
+    }
+    
+    
+//    Changing the integration order in the clouds related to the enriched nodes:
+    for(Node node1: newNodesList) {
+      ArrayList<Element> cloud1 = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(node1);
+      for(Element e1: cloud1) {
+        int[] integrationOrder = new int[3];
+
+        integrationOrder[0] = 8;
+        integrationOrder[1] = 8;
+        integrationOrder[2] = 0;
+        ((ParametricElement)e1).setIntegrationOrder(integrationOrder);
       }
     }
 

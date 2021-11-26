@@ -69,9 +69,9 @@ public class GfemPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-    simulationManager.setLins2019(true);
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
+//    simulationManager.setLins2019(true);
+//    simulationManager.setImposeAsymptoticSolution(true);
+//    simulationManager.setMode(3);
 
     simulationManager.setEnrichmentController(0.8);
     simulationManager.setIterMax(5);
@@ -81,7 +81,7 @@ public class GfemPropagationPersistence {
     // simulationManager.setMaxOrder(true);
     simulationManager.setMinOrder(true);
     
-//    simulationManager.setStableCrackEnrichmentsStrategy(true);
+//    simulationManager.setStablSeCrackEnrichmentsStrategy(true);
 
     // simulationManager.setCrackFunctionsAdaptivity(true);
 
@@ -90,7 +90,7 @@ public class GfemPropagationPersistence {
     //
     // simulationManager.setStablePoly(true);
 
-    // simulationManager.setWriteOutputFile(true);
+//     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
