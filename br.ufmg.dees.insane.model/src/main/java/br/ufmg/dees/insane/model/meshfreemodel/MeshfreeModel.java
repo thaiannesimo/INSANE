@@ -888,20 +888,20 @@ public class MeshfreeModel extends Model {
 	}
     
     //Checking the result of the support nodes search
-//    for (Future<Integer> future : supportNodesSearchFutures) {
-//    	if (!future.isCancelled()) {
-//    		try {
-//    			Integer r = future.get();
-//    		} catch (ExecutionException e) {
-//    			e.printStackTrace();
-//    		} catch (InterruptedException e) {
-//    			e.printStackTrace();
-//    			Thread.currentThread().interrupt();
-//    		}
-//    	} else {
-//    		throw new CancellationException("A support nodes search thread has been cancelled");
-//    	}
-//    }
+    for (Future<Void> future : supportNodesSearchFutures) {
+    	if (!future.isCancelled()) {
+    		try {
+    			Void r = future.get();
+    		} catch (ExecutionException e) {
+    			e.printStackTrace();
+    		} catch (InterruptedException e) {
+    			e.printStackTrace();
+    			Thread.currentThread().interrupt();
+    		}
+    	} else {
+    		throw new CancellationException("A support nodes search thread has been cancelled");
+    	}
+    }
     
     
     //Shutting down the thread pool
