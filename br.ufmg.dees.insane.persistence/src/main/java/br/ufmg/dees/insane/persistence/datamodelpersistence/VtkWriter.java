@@ -391,13 +391,13 @@ public class VtkWriter {
 		//		ArrayList<vtkDoubleArray> smoothingDomainsVariables = new ArrayList<vtkDoubleArray>();
 		for (String variable : internalVariables) {
 			vtkDoubleArray variablesArray = new vtkDoubleArray();
-			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
 		for (String variable : dualInternalVariables) {
 			vtkDoubleArray variablesArray = new vtkDoubleArray();
-			variablesArray.SetNumberOfTuples(integrationDomains.size());
+			variablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
