@@ -917,13 +917,6 @@ public interface Assembler {
           default:
             return new FemAssemblerDiscreteCrack();
         }
-      } else if (m instanceof FemModelDiscreteCrackBrittle) {
-        switch (solverType) {
-          case SuiteSparse:
-            return new FemAssemblerSparseDiscreteCrack();
-          default:
-            return new FemAssemblerDiscreteCrack();
-        }
       } else if (m instanceof FemModelNonLocalBrittle) {
         switch (solverType) {
           case SuiteSparse:
@@ -931,7 +924,14 @@ public interface Assembler {
           default:
             return new FemAssemblerDiscreteCrack();
         }
-      } else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelNonLocalBrittle)) {
+      } else if (m instanceof FemModelDiscreteCrackBrittle) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new FemAssemblerSparseDiscreteCrack();
+          default:
+            return new FemAssemblerDiscreteCrack();
+        }
+      }  else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelNonLocalBrittle)) {
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();
