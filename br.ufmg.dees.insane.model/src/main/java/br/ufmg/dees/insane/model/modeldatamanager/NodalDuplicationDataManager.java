@@ -73,6 +73,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    */
   ArrayList<Element> removingElementList = new ArrayList<Element>();
   
+  double tolerance = 0.000000009;
+  
   /**
    * The constructor of this class.
    */
@@ -734,12 +736,22 @@ public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
          if(newElementNode.getNode() != null) { //only get into here if there is a new node
            this.newNodeElementList(referenceElementCloud, referenceElementCloudUpdated, newElementNode.getNode());
            this.connectedNodes(newElementNode.getNode());
+           ArrayList<Node> newNodeCloud = newElementNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+           if(newNodeCloud.size() == 0) {
+             this.getRemovingNodeList().add(newElementNode);
+           }
          }             
          referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementCloudUpdated);  
-         this.connectedNodes(referenceNode);          
+         this.connectedNodes(referenceNode);  
+         ArrayList<Node> referenceNodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+         if(referenceNodeCloud.size() == 0) {
+           this.getRemovingNodeList().add(referenceNode);
+         }
+         
       }
   }
 }
+this.removingNodeList();
 this.newNodeList();
 }
 
@@ -821,8 +833,14 @@ public IMatrix rotationMatrix(Node referenceNode) {
   double deltaY = nodeMaxPf.getY() - referenceNode.getY();
   double deltaX = nodeMaxPf.getX() - referenceNode.getX();
   double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
-  double sen = deltaY / h;
-  double cos = deltaX / h;
+  double senTotal = deltaY / h;
+  double cosTotal = deltaX / h;
+  double sen = - cosTotal;
+  double cos = senTotal;
+  if(Math.abs(senTotal) < tolerance) {
+    sen = 0;
+    cos = 1;
+  }  
   IMatrix matrixRotZ = new IMatrix(3,3);
   matrixRotZ.setElement(0, 0, cos);
   matrixRotZ.setElement(0, 1, sen);
