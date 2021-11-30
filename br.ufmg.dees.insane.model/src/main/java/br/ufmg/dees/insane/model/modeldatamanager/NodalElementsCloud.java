@@ -110,7 +110,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	      barycenter.setY(auxY / nodesNumber);
 	      barycenter.setZ(auxZ / nodesNumber);
 	      currentElm.setElementValues(Element.BARYCENTER, barycenter);
-	      System.out.println("Node " + currentElm.getLabel() + ": barycenter --> x = " + barycenter.getX() + "; y = " + barycenter.getY() + "; z = " + barycenter.getZ());
+	      //System.out.println("Node " + currentElm.getLabel() + ": barycenter --> x = " + barycenter.getX() + "; y = " + barycenter.getY() + "; z = " + barycenter.getZ());
 	     }  
   }
   
@@ -135,11 +135,11 @@ public class NodalElementsCloud extends ModelDataManager {
 			        }
 			      }
 	    	 }
-	    	 String aux = ": elements associated --> ";
+	    	 /*String aux = ": elements associated --> ";
 	    	 for(int i = 0; i < sizeElementList; i++) {
 	    		 aux = aux + referenceElementList.get(i).getLabel() + " ;";
 	    	 }
-	    	 System.out.println("Node " + referenceNodeLabel + aux);
+	    	 System.out.println("Node " + referenceNodeLabel + aux);*/
 	    	 referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementList);
 	    }
   }
