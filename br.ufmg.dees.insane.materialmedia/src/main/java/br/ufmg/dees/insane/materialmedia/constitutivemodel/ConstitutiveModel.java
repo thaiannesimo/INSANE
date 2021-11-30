@@ -561,6 +561,7 @@ public abstract class ConstitutiveModel {
     }
     
     //Damage with Phase-Field Constitutive Model --> this must be more general (for any damage model)
+    //Livia Ramos 2020-2021 
     if (constModel.equals("UcmSlfDamageStggPhaseFieldSiMazarsPfIsotropic")) {
     	//creating the constitutive model
       cm = new UcmSlfDamageStggPhaseField();
@@ -772,6 +773,28 @@ public abstract class ConstitutiveModel {
           //setting the phase field filter inside the composite filter
           compositeFilter.setFilterPf(filterPhaseField);
         }
+    if (constModel.equals("MLFICM_Volumetric_DamageModel_PfMiehe")) {
+      //creating the constitutive model
+      cm = new UcmSlfDamageStggPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel_PfMiehe");
+      //creating the composite filter
+      UnifiedConstitutiveModelCompoundFilter compositeFilter = new UnifiedConstitutiveModelCompoundFilter();
+      //setting the composite filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setCompositeFilter(compositeFilter);
+      //creating the traditional filter
+      MlfiCmVolumetricDamageModelFilter filter = new MlfiCmVolumetricDamageModelFilter();//how this can be more general?
+      //setting the traditional filter inside the constitutive model
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      //creating the phase field filter
+      MieheConstitutiveModelPhaseFieldFilter filterPhaseField = new  MieheConstitutiveModelPhaseFieldFilter();
+      //setting the phase field filter inside the constitutive model
+      ((UnifiedCompoundConstitutiveModel) cm).setFilterPf(filterPhaseField);
+      //setting the traditional filter inside the composite filter
+      compositeFilter.setFilter(filter);      
+      //setting the phase field filter inside the composite filter
+      compositeFilter.setFilterPf(filterPhaseField);
+    }
+    
     
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
