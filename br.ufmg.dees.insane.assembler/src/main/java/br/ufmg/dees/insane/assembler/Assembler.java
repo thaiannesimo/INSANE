@@ -1,5 +1,4 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -32,6 +31,7 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
+import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -924,7 +924,14 @@ public interface Assembler {
           default:
             return new FemAssemblerDiscreteCrack();
         }
-      } else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive)&& !(m instanceof FemModelDiscreteCrackCohesive)) {
+      } else if (m instanceof FemModelNonLocalBrittle) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new NonLocalFemAssemblerSparseDiscreteCrack();
+          default:
+            return new FemAssemblerDiscreteCrack();
+        }
+      } else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelNonLocalBrittle)) {
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();
