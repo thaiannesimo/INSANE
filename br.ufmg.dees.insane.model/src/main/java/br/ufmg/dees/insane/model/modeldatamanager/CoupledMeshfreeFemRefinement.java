@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -19,6 +20,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrateg
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -152,6 +154,8 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
     
     for (Vertex vertex : vertexList) {
       vertex.getValues().put(VERTEX_REFINED, true);
+      int levelv = (int) vertex.getValue(VERTEX_REFINED_LEVEL);
+      vertex.getValues().put(VERTEX_REFINED_LEVEL, levelv +1);
     }
     
   }
@@ -221,8 +225,17 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
    * @return a new vertex
    */
   private Vertex createVertexToCentroidOfFace(Face face, String id) {
+    
+    int levelFace = 1000;
+    for (Vertex v : face.getVertices()) {
+      int levelv = (int) v.getValue(VERTEX_REFINED_LEVEL);
+      if (levelv < levelFace) {
+        levelFace= levelv;
+      }
+    }
     IPoint3d point = face.faceToPolygon().getCentroid();
     Vertex vertex = new Vertex(id, point);
+    vertex.getValues().put(VERTEX_REFINED_LEVEL, levelFace);
 //    vertex.getValues().put("VERTEX_REFINED", true);
     this.newVerticesList.add(vertex);
     return vertex;
@@ -278,6 +291,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
           if (sStatus) {
             auxStart = true;
             vStart.getValues().put(VERTEX_REFINED, true);
+            vStart.getValues().put(VERTEX_REFINED_LEVEL, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getLevelOfRefinement());
           }
         }
         if (auxStart) {
@@ -285,6 +299,7 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
             if (eStatus) {
               nodeRestraint = true;
               vEnd.getValues().put(VERTEX_REFINED, true);
+              vEnd.getValues().put(VERTEX_REFINED_LEVEL, ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getLevelOfRefinement());
             }
           }
         }
@@ -299,8 +314,15 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
             Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
             while (vertexListIterator.hasNext() && !aux) {
               Vertex vertex = (Vertex) vertexListIterator.next();
-              if ((Boolean) vertex.getValue(VERTEX_REFINED) == null) {
-                aux = true;
+              
+              if (((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                if ((int) vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) < ((CoupledSmoothedPimMeshfreeFemModel) this.getModel()).getLevelOfRefinement()) {
+                  aux = true;
+                }
+              } else {
+                if ((Boolean) vertex.getValue(VERTEX_REFINED) == null) {
+                  aux = true;
+                }
               }
             }
             
@@ -425,8 +447,18 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
    * @return a new vertex
    */
   private Vertex createVertexToMidPointOfEdge(Edge edge, String id) {
+    int levelEdge = 0;
+    int levelVertexS = (int) edge.getVStart().getValue(VERTEX_REFINED_LEVEL);
+    int levelVertexE = (int) edge.getVEnd().getValue(VERTEX_REFINED_LEVEL);
+    if (levelVertexS <= levelVertexE) {
+      levelEdge = levelVertexS;
+    } else {
+      levelEdge = levelVertexE;
+    }
+    
     Vertex vertex = edge.getMidPoint(); 
     vertex.setId(id);
+    vertex.setValue(VERTEX_REFINED_LEVEL, levelEdge);
     this.newVerticesList.add(vertex);
     edge.setValue(VERTEX_MID_POINT, vertex);
     return vertex;
@@ -623,6 +655,12 @@ public class CoupledMeshfreeFemRefinement extends CoupledMeshfreeFemDataManager 
       Node node = new MeshfreeNode();
       node.setPoint(vertex.getCoords());
       node.init(this.getModel().getGlobalAnalysisModel().getDofLabels());
+      
+      if (this.getModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        StringPointValues additionalDofs = ((PhaseFieldStaggeredAnalysisModel) this.getModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
+        node.initAdditional(additionalDofs);
+      }
+
       int label = this.getModel().getNodesList().size() + 1;
       node.setLabel(String.valueOf(label));
       

@@ -121,6 +121,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private double factorCriticalValue = 0.0; // factor to scale the critical value
   private String variableTransferStrategy = "";
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
+  private int levelOfRefinement = 2; // define the maximum number of refinements by vertex
     
 //  private ArrayList<Double> strainEnergyList;
 //  private ArrayList<Double> nodalStrainEnergyList;
@@ -326,7 +327,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           
           // find the faces (background cells) that meet the requirements for refinement
 //          List<Face> faceList = this.findCriticalFaces(this.getDomainTopologies().get(key).getFacesList());
-          List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList());
+          //List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList());
+          
+          List<Face> faceList = new ArrayList<>();
+          if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+            faceList = this.phaseFieldCriteria(this.getDomainTopologies().get(key).getFacesList());
+          } else {
+            faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList());
+          }
           
           // remove from the list the faces that was refined
           this.updateFaceList(faceList);
@@ -1635,11 +1643,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     for (Face face : faceList) {
       boolean refine = false;
       
-      Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
-      while (vertexListIterator.hasNext() && !refine) {
-        Vertex vertex = (Vertex) vertexListIterator.next();
-        if (vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED) == null) {
-          refine = true;
+      if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
+        while (vertexListIterator.hasNext() && !refine) {
+          Vertex vertex = (Vertex) vertexListIterator.next();
+          if ((int) vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) < this.getLevelOfRefinement()) {
+            refine = true;
+          }
+        }
+      } else {
+        Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
+        while (vertexListIterator.hasNext() && !refine) {
+          Vertex vertex = (Vertex) vertexListIterator.next();
+          if (vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED) == null) {
+            refine = true;
+          }
         }
       }
       
@@ -1754,6 +1772,26 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
 //***        node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, setConstitutiveVariables);
+        
+     // Phase-field models
+        if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          // vectors with the nodal values
+          IVector pfVector = new IVector(element.getIncidence().size());
+          int j = 0;
+          for (Vertex v : face.getVertices()) {
+            Node n = this.getNode(v.getId());          
+            // additional state variable
+            DoublePointValues dpvPf = (DoublePointValues) n.getNodeValues().get(Node.ADDITIONAL_STATE_VARIABLE);
+            pfVector.setElement(j, dpvPf.getDoublePointValue(0));
+            j++;
+          }
+          DoublePointValues doublePointValuePf = new DoublePointValues();
+          // interpolate the values to the specified point
+          doublePointValuePf.addDoublePointValue(0, shapeFunctions.dot(pfVector));         
+          // save the state variable on the node
+          node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, doublePointValuePf);
+        }
+
         newNodesList.add(node);
       }
     }
@@ -1906,6 +1944,29 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     }
     
     return criticalFacesList;
+  }
+  
+  /**
+   * This method return a list of faces based on a phase-field criterion.  
+   * @param faceList list of faces to be analyzed
+   * @return faceLlist list of faces that meet the criteria
+   */
+  private List<Face> phaseFieldCriteria(List<Face> faceList) {  
+    List<Face> criticalFacesList = new ArrayList<>();
+    double localCriticalValue = 0.0;
+    double cellErrorIndicator = 0.0;
+    
+    for (Face face : faceList) {
+      for (Vertex vertex : face.getVertices()) {
+        localCriticalValue += this.getNode(vertex.getId()).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      }
+      cellErrorIndicator = localCriticalValue/3;
+      if (cellErrorIndicator >= this.factorCriticalValue) {
+        criticalFacesList.add(face);
+      }
+    }    
+    
+    return criticalFacesList;   
   }
   
   /**
@@ -2320,6 +2381,14 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   public void setShapeOfSubstitutionArea(String shapeOfSubstitutionArea) {
     this.shapeOfSubstitutionArea = shapeOfSubstitutionArea;
+  }
+
+  public int getLevelOfRefinement() {
+    return levelOfRefinement;
+  }
+
+  public void setLevelOfRefinement(int levelOfRefinement) {
+    this.levelOfRefinement = levelOfRefinement;
   }
   
 }

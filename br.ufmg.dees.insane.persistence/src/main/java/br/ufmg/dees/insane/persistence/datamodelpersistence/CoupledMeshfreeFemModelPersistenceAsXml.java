@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -917,6 +918,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
               
               if (factorCriticalValue != null) {
                 ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorCriticalValue(Double.parseDouble(factorCriticalValue));
+              }
+              
+              if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+                String levelOfRefinement = meshfreeArea.getAttributeValue(new QName(null, "levelOfRefinement")).trim();
+                if (levelOfRefinement != null) {
+                  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setLevelOfRefinement(Integer.valueOf(levelOfRefinement));
+                }
               }
             }
           }

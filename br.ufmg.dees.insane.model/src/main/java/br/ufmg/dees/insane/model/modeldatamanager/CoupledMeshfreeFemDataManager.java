@@ -44,6 +44,7 @@ public class CoupledMeshfreeFemDataManager extends ModelDataManager {
   public static final String VERTEX_MID_POINT = "VERTEX_MID_POINT";
   public static final String VERTEX_END_POINTS = "VERTEX_END_POINTS";
   public static final String VERTEX_REFINED = "VERTEX_REFINED";
+  public static final String VERTEX_REFINED_LEVEL = "VERTEX_REFINED_LEVEL";
   
 //  /**
 //   * Constructor of this class

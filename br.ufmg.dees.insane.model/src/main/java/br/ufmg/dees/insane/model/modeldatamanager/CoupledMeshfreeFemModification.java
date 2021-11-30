@@ -523,6 +523,13 @@ public class CoupledMeshfreeFemModification extends CoupledMeshfreeFemDataManage
       replacedFaceList.add(f);
     }
     
+    // add the level of refinement to vertex list
+    for (Vertex vertex : vertexList) {
+      if (vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) == null) {
+        vertex.getValues().put(VERTEX_REFINED_LEVEL, 0);
+      }
+    }
+    
 //    // sort the edges boundary in the counter clockwise order
 //    LinkedList<Vertex> vl = this.sortTheVerticesCounterClockwise(edgeBoundaryList);
     
