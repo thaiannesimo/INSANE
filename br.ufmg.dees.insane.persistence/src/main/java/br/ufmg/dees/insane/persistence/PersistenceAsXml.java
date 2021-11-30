@@ -26,40 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -224,6 +190,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
+import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -415,6 +382,41 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -538,6 +540,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillSolutionFromFile(fileName);
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
+    }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillNonLocalBrittleParametersFromFile(fileName);
     }
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
@@ -1873,7 +1878,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModelDiscreteCrackCohesive();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackBrittle")) {
           model = new FemModelDiscreteCrackBrittle();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelNonLocalBrittle")){
+          model = new FemModelNonLocalBrittle();  
+        }
+        else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
           } else {
@@ -1992,6 +2000,99 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillNonLocalParametersFromFile(String fileName) throws Exception {
     DistributionFunction alpha;
     NonLocalFemModel nonlocalModel = (NonLocalFemModel) this.getModel();
+
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<NonLocalParameters ...>"
+      OMElement nlpElement = modelElement.getFirstChildWithName(new QName(ns, "NonLocalParameters"));
+      if (!(nlpElement == null)) {
+        // Read "<DistributionFunction ...>"
+        OMElement dfElement = nlpElement.getFirstChildWithName(new QName(ns, "DistributionFunction"));
+
+        if (!(dfElement == null)) {
+          if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("GaussianDistribution")) {
+            alpha = new GaussianDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("BellDistribution")) {
+            alpha = new BellDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("StepDistribution")) {
+            alpha = new StepDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearDistribution")) {
+            alpha = new LinearDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("ConstantDistribution")) {
+            alpha = new ConstantDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          }
+        } else {
+          throw new Exception("Invalid Nonlocal Parameters Class");
+        }
+      } else {
+        throw new Exception("Invalid Model Class");
+      }
+
+    } catch (Exception e) {
+      System.out.println("Error fill nonlocal Parameters");
+    }
+  }
+  
+  /**
+   * This method fill the nonlocal model parameters.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillNonLocalBrittleParametersFromFile(String fileName) throws Exception {
+    DistributionFunction alpha;
+    FemModelNonLocalBrittle nonlocalModel = (FemModelNonLocalBrittle) this.getModel();
 
     try {
       String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -4352,7 +4453,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(CohesiveMaterial.AF, Double.parseDouble(text));
             }
-            
+
             model.add(mat);
           } // end of read each Material
         } // end of while (materialListIter.hasNext())
@@ -8623,6 +8724,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillFileFromNonLocalBrittleParameters();
+    }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
@@ -8660,6 +8764,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
+    }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillFileFromNonLocalBrittleParameters();
     }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
@@ -9220,6 +9327,53 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmDistFunc.addAttribute("label", "" + "alpha", null);
 
       DistributionFunction distFunc = ((NonLocalFemModel) model).getDistributionFunction();
+
+      // Creating element "DimL"
+      OMElement elmDimL = fac.createOMElement("DimL", omNs);
+      elmDimL.addChild(fac.createOMText(String.valueOf(distFunc.getDimL())));
+      elmDistFunc.addChild(elmDimL);
+
+      // Creating element "Constant"
+      OMElement elmCons = fac.createOMElement("Constant", omNs);
+
+      if (distFunc instanceof GaussianDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof BellDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof StepDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof LinearDistribution) {
+        // TODO
+      } else if (distFunc instanceof ConstantDistribution) {
+        // TODO
+      }
+
+      // Creating element "NonLocalParameters"
+      OMElement elmNonLocalParameters = fac.createOMElement("NonLocalParameters", omNs);
+      elmNonLocalParameters.addChild(elmDistFunc);
+
+      elmModel.addChild(elmNonLocalParameters);
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
+  
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromNonLocalBrittleParameters() {
+    try {
+      OMElement elmDistFunc = fac.createOMElement("DistributionFunction", omNs);
+      elmDistFunc.addAttribute("class", "" + ((FemModelNonLocalBrittle) model).getDistributionFunction().getClass().getSimpleName(), null);
+      elmDistFunc.addAttribute("label", "" + "alpha", null);
+
+      DistributionFunction distFunc = ((FemModelNonLocalBrittle) model).getDistributionFunction();
 
       // Creating element "DimL"
       OMElement elmDimL = fac.createOMElement("DimL", omNs);
@@ -10589,7 +10743,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMicrocontinuum.addChild(fac.createOMText(material.getMicrocontinuumGeometry()));
           elmMaterial.addChild(elmMicrocontinuum);
         }
-   
+
         // End of micromorphic linear elastic isotropic material parameters
 
         // if (material instanceof MomentCurvatureMaterial) {
@@ -10614,13 +10768,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // material).getInelasticLaw();
         // fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
         // }
-        
+
         if (material.getMaterialValues().containsKey(MaterialKeys.AF)) {
           OMElement elmAf = fac.createOMElement("Af", omNs);
           elmAf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(CohesiveMaterial.AF))));
           elmMaterial.addChild(elmAf);
         }
-        
+
       }
 
       docOutput = root;
