@@ -787,7 +787,7 @@ public class MeshfreeInternalInterfaceAttributes extends InternalInterfaceAttrib
    */
   public void setModel(MeshfreeModel discreteModel) {
     
-    HalfEdgeDataStructure model = discreteModel.getDomainTopology();
+    HalfEdgeDataStructure model = discreteModel.getDomainTopologies().get("0");
     
     this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
     this.halfEdgeModelList.add(model);

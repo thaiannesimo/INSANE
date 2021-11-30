@@ -38,9 +38,14 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ListIterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -157,11 +162,10 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
 			/*
 			 * Compute the shape functions at the central degeneration of each smoothing domain. 
-			 * //TODO See how to treat the LOCAL_SUPPORT_DOMAIN
 			 */
 			Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
 			if (degeneration.getMeshFreeValues().containsKey(Degeneration.LOCAL_SUPPORT_DOMAIN)) {
-				IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
+			  IMatrix shapes = shapeFunction.getShapeFunction(degeneration.getRepresentation().getCartesianCoords(), 
 						((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.LOCAL_SUPPORT_DOMAIN)).getNodesList());
 
 				/*
@@ -179,16 +183,19 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 					nodesCounter++;
 				}					
 				degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, expandedShapes);
-			} else {
-				IMatrix centralShape = shapeFunction.getShapeFunction(
-						degeneration.getRepresentation().getCartesianCoords(), 
-						((SupportDomain) degeneration.getMeshFreeValues().get(
-								Degeneration.SUPPORT_DOMAIN)).getNodesList());
-
-				degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
 			}
+			
+			/*
+       * Computing the shape functions evaluated at the centre of the 
+       * smoothing domain.
+       */
+      //Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
+      //IMatrix centralShape = shapeFunction.getShapeFunction(
+         // degeneration.getRepresentation().getCartesianCoords(), 
+          //((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
 
-
+      //degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
+      
 		}
 
 		///////////////////////////////////////////////////////
@@ -360,6 +367,8 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
 	}
 
+
+
 	/**
 	 * Compute the smoothed internal variables operators.
 	 * smoothing domain.
@@ -475,81 +484,56 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 	public void initSupportDomains() {
 
 		//Init the support domains of the degenerations in the integration cells
-		super.initSupportDomains();
+		try {
+			super.initSupportDomains();
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 
 		//Init the support domains of the smoothing domains
 		System.out.println("----------------------------------------------------");
 		System.out.println("Selection of the support nodes of the smoothing domains");
 		final long startTime = System.currentTimeMillis();
 
+		//Initialisation of the thread pool
 		ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+		
+		//Creation of the support domains tasks
+		ArrayList<CallableSupportDomainsCreation> tasks = new ArrayList<>();
 		ListIterator<IntegrationDomain> smoothDoms = this.getIntegrationDomains().listIterator();
 		while (smoothDoms.hasNext()) {
-			//The current smoothing domain
-			SmoothingDomain smoothingDomain = (SmoothingDomain) smoothDoms.next();
-
-			/////////////Start Runnable
-			Runnable runnable = new Runnable() {
-
-				private MeshfreeModel model;
-				private SmoothingDomain currentSmoothingDomain;
-
-				@Override
-				public void run() {
-					//Computes the nodes in the general support domain
-					SupportDomain generalSupportDomain = new SupportDomain();
-					generalSupportDomain.setAnalysisModel(currentSmoothingDomain.getAnalysisModel());
-					generalSupportDomain.setGlobalAnalysisModel(model.getGlobalAnalysisModel());
-					generalSupportDomain.setProblemDriver(model.getProblemDriver());
-					generalSupportDomain.setConstitutiveModel(currentSmoothingDomain.getConstitutiveModel());
-
-					//Fill the nodes list using the support domains of the cells integration points
-					for (IntegrationCell integrationCell : currentSmoothingDomain.getIntegrationCells()) {
-						for (Degeneration degeneration : integrationCell.getDegenerations()) {
-							for (MeshfreeNode node : ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList()) {
-								if (!(generalSupportDomain.getNodesList().contains(node))) {
-									generalSupportDomain.addNode(node);
-								}
-							} //End loop nodes of support domain 
-						} //End loop degenerations
-					} //End loop integration cells
-					generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
-					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
-					//					generalSupportDomain.init();//The init method is already called in the super class
-
-					/////////////////////////////////////////////
-					//Computes the nodes in the local support domain
-					//TODO 
-					/*
-					 * Create the local support domain with a proper node selection strategy. See how to 
-					 * evaluate the shape functions at this local nodes. The init() method should be called?
-					 */
-					//					SupportDomain localSupportDomain = new SupportDomain();
-					//					localSupportDomain.setNodesList(generalSupportDomain.getNodesList());
-					//					localSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
-					//					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.LOCAL_SUPPORT_DOMAIN, localSupportDomain);
-					///////////////////////////////////////////
-
-
-
-				}//End run method
-
-				private Runnable setAttributes(SmoothingDomain sd, MeshfreeModel model) {
-					this.currentSmoothingDomain = sd;
-					this.model = model;
-					return this;
-				}
-			}.setAttributes(smoothingDomain, this);
-			/////////////End Runnable
-
-			executor.execute(runnable);
-		}//End loop smoothing domains
-		executor.shutdown();
-		try {
-			executor.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
+			SmoothingDomain smoothDom = (SmoothingDomain) smoothDoms.next();
+			tasks.add(new CallableSupportDomainsCreation(smoothDom, this));
 		}
+		
+		//Invoking the execution of the tasks
+		List<Future<Void>> futures = new ArrayList<Future<Void>>();
+		try {
+			futures = executor.invokeAll(tasks);
+			System.out.println("Smoothing domains support nodes search SUCCEEDED");
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		
+		//Checking the result of the support nodes search
+	    for (Future<Void> future : futures) {
+	    	if (!future.isCancelled()) {
+	    		try {
+	    			Void r = future.get();
+	    		} catch (ExecutionException e) {
+	    			e.printStackTrace();
+	    		} catch (InterruptedException e) {
+	    			e.printStackTrace();
+	    			Thread.currentThread().interrupt();
+	    		}
+	    	} else {
+	    		throw new CancellationException("A support nodes search thread has been cancelled");
+	    	}
+	    }
+	    
+		executor.shutdown();
 
 		long endTime = System.currentTimeMillis();
 		System.out.println("OPERATION SUCCEEDED");
@@ -557,56 +541,77 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 		System.out.println("----------------------------------------------------");
 	}
 
-	//	@Override
-	//	public void initSupportDomains() {
-	//
-	//		//Init the support domains of the degenerations in the integration cells
-	//		super.initSupportDomains();
-	//
-	//		//Init the support domains of the smoothing domains
-	//		ListIterator<IntegrationDomain> smoothDoms = this.getIntegrationDomains().listIterator();
-	//		SmoothingDomain smoothingDomain;
-	//		while (smoothDoms.hasNext()) {
-	//			//The current smoothing domain
-	//			smoothingDomain = (SmoothingDomain) smoothDoms.next();
-	//
-	//			//Initialization of a new support domain
-	//			SupportDomain sd = new SupportDomain();
-	//
-	//			//Set the analysis model, problem driver and constitutive model
-	//			sd.setAnalysisModel(smoothingDomain.getAnalysisModel());
-	//			sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
-	//			sd.setProblemDriver(this.getProblemDriver());
-	//			sd.setConstitutiveModel(smoothingDomain.getConstitutiveModel());
-	//
-	//			//Fill the nodes list using the support domains of the cells integration points
-	//			ListIterator<IntegrationCell> integratinCells = smoothingDomain.getIntegrationCells().listIterator();
-	//			while (integratinCells.hasNext()) {
-	//				IntegrationCell integrationCell = integratinCells.next();
-	//				ListIterator<Degeneration> degenerations = integrationCell.getDegenerations().listIterator();
-	//				while (degenerations.hasNext()) {
-	//					Degeneration degeneration = degenerations.next();
-	//					ListIterator<MeshfreeNode> nodes = ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList().listIterator();
-	//					while (nodes.hasNext()) {
-	//						MeshfreeNode node = nodes.next();
-	//						if (!(sd.getNodesList().contains(node))) {
-	//							sd.addNode(node);
-	//						}
-	//					} //End loop nodes of support domain 
-	//				} //End loop degenerations
-	//			} //End loop integration cells
-	//
-	//			//Set the degeneration
-	//			sd.setDegeneration(smoothingDomain.getDg());
-	//			//Set the support node inside the degeneration
-	//			smoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd); 
-	//
-	//			sd.init();
-	//
-	//		} //End loop over the smoothing domains
-	//
-	//	}
+	private class CallableSupportDomainsCreation implements Callable<Void> {
 
+		private SmoothingDomain currentSmoothingDomain;
+		private MeshfreeModel model;
+
+		public CallableSupportDomainsCreation(SmoothingDomain smoothingDomain, MeshfreeModel model) {
+			this.currentSmoothingDomain = smoothingDomain;
+			this.model = model;
+		}
+
+		@Override
+		public Void call() throws Exception {
+
+			//Initialization of a new support domain
+			//Computes the nodes in the general support domain
+			SupportDomain generalSupportDomain = new SupportDomain();
+			//Set the analysis model, problem driver and constitutive model
+			generalSupportDomain.setAnalysisModel(currentSmoothingDomain.getAnalysisModel());
+			generalSupportDomain.setGlobalAnalysisModel(model.getGlobalAnalysisModel());
+			generalSupportDomain.setProblemDriver(model.getProblemDriver());
+			generalSupportDomain.setConstitutiveModel(currentSmoothingDomain.getConstitutiveModel());
+
+			//Fill the nodes list using the support domains of the cells integration points
+			for (IntegrationCell integrationCell : currentSmoothingDomain.getIntegrationCells()) {
+				for (Degeneration degeneration : integrationCell.getDegenerations()) {
+					for (MeshfreeNode node : ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList()) {
+						if (!(generalSupportDomain.getNodesList().contains(node))) {
+							generalSupportDomain.addNode(node);
+						}
+					} //End loop nodes of support domain 
+				} //End loop degenerations
+			} //End loop integration cells
+
+			//Set the degeneration
+			generalSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
+			//Set the support node inside the degeneration
+			currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, generalSupportDomain); 
+//			generalSupportDomain.init();
+			//The init method is already called in the super class
+
+			/////////////////////////////////////////////
+			//Computes the nodes in the local support domain
+			//TODO 
+			/*
+			 * Create the local support domain with a proper node selection strategy. See how to 
+			 * evaluate the shape functions at this local nodes. The init() method should be called?
+			 */
+			//					SupportDomain localSupportDomain = new SupportDomain();
+			//					localSupportDomain.setNodesList(generalSupportDomain.getNodesList());
+			//					localSupportDomain.setDegeneration(currentSmoothingDomain.getDg());
+			//					currentSmoothingDomain.getDg().addMeshFreeValue(Degeneration.LOCAL_SUPPORT_DOMAIN, localSupportDomain);
+			///////////////////////////////////////////
+			
+			return null;
+		}//End of call method
+
+	}//End CallableSupportNodesSearch
+	
+  @Override
+  public void update() throws Exception {
+    this.setChanged();
+    this.hasChanged();
+    this.notifyObservers(this);
+
+    //Update the integration domains
+    ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      ((SmoothingDomain) intDomain).update();
+    }
+  }
 
 
 }
