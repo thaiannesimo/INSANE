@@ -167,12 +167,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         cy = cy / incidence.size();
         cz = cz / incidence.size();
 
-        IVector principalD = (IVector) node.getNodeValues().get("PrincipalDirection");
-        double cx_rot = cx * principalD.getElement(1) - cy * principalD.getElement(0);
-        double cy_rot = cx * principalD.getElement(0) + cy * principalD.getElement(1);
-
-        double coordX_node = node.getPoint().getX() * principalD.getElement(1) + node.getPoint().getY() * principalD.getElement(0);
-        double coordY_node = -node.getPoint().getX() * principalD.getElement(0) + node.getPoint().getY() * principalD.getElement(1);
+//        IVector principalD = (IVector) node.getNodeValues().get("PrincipalDirection");
+//        double cx_rot = cx * principalD.getElement(1) - cy * principalD.getElement(0);
+//        double cy_rot = cx * principalD.getElement(0) + cy * principalD.getElement(1);
+//
+//        double coordX_node = node.getPoint().getX() * principalD.getElement(1) + node.getPoint().getY() * principalD.getElement(0);
+//        double coordY_node = -node.getPoint().getX() * principalD.getElement(0) + node.getPoint().getY() * principalD.getElement(1);
 
         // if (cx_rot > coordX_node) {
         if (cx > node.getPoint().getX()) {
