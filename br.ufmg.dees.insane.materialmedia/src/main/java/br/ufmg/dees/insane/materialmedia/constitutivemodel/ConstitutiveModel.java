@@ -835,13 +835,12 @@ public abstract class ConstitutiveModel {
     }
     if (constModel.equals("SlfoCmSoDamageDeBorstBrittleCrackFilter_PrincipalStress")) {
       cm = new UcmSingleLoadingFunction();
-      ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfoCmSoDamageDeBorstBrittleCrackFilter_PrincipalStress");
       SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstBrittleCrackFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       ((SlfoCmSoDamageDeBorstBrittleCrackFilter) filter).setCriterion(new PrincipalStress());
-      
-    }
 
+    }
     if (SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName().equals(constModel)) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
