@@ -273,12 +273,18 @@ protected int sizeOfGlobalXu ;
 protected boolean minOrder =  false;
 protected boolean maxOrder = false;
 
+protected boolean mixedOrder = false;
+
+
+
 protected boolean interactionElementsTest = false;
 
 protected boolean sifsGlobalProblem = false;
 
 
+protected boolean latexFigures = false;
 
+protected int maxPolyOrder = 0;
 
   // END GMF - Crack Propagation
 
@@ -1368,6 +1374,30 @@ protected boolean sifsGlobalProblem = false;
 
   public void setSifsGlobalProblem(boolean sifsGlobalProblem) {
     this.sifsGlobalProblem = sifsGlobalProblem;
+  }
+
+  public boolean isLatexFigures() {
+    return latexFigures;
+  }
+
+  public void setLatexFigures(boolean latexFigures) {
+    this.latexFigures = latexFigures;
+  }
+
+  public boolean isMixedOrder() {
+    return mixedOrder;
+  }
+
+  public void setMixedOrder(boolean mixedOrder) {
+    this.mixedOrder = mixedOrder;
+  }
+
+  public int getMaxPolyOrder() {
+    return maxPolyOrder;
+  }
+
+  public void setMaxPolyOrder(int maxPolyOrder) {
+    this.maxPolyOrder = maxPolyOrder;
   }
 
 } // end class

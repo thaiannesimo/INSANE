@@ -1208,7 +1208,7 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      int[] integrationOrder = { 8, 8, 0 };
+                      int[] integrationOrder = { 10, 10, 0 };
                       ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
@@ -1238,7 +1238,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 8, 8, 0 };
+                    int[] integrationOrder = { 10, 10, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -3378,6 +3378,11 @@ public class NewLefmCrackGrowthByGfem {
         for (int j = 0; j < dofLabels.size(); j++) {
           // ((BooleanPointValues)
           // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          boolean stop;
+          
+          if(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getLabel().equals("221")) {
+            stop=true;
+          }
           ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
               .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
         }

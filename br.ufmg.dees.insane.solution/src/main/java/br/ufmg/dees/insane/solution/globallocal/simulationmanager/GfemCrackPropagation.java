@@ -4,7 +4,6 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -66,9 +65,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   ArrayList<Double> exactRelativeErrors = new ArrayList<Double>();
   ArrayList<Double> estimatedRelativeErrors = new ArrayList<Double>();
-  private int selectedNodes = 0;
+  private int selectedNodesNumber = 0;
 
   private ZZBDErrorEstimator zz_GlobalProblem;
+
+  ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
 
   // END ATTRIBUTES
 
@@ -94,9 +95,20 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       sendMessage();
     }
 
-     this.globalProblemAdaptivity();
     // this.globalProblemAdaptivityCrackPoly();
-//    this.globalProblemAdaptivityFirstCrack();
+
+    if (this.isCrackFunctionsAdaptivity()) {
+      // Setting the initial polynomial order (in case of p1 in the input file)
+      this.setInitialPolyOrder();
+
+      this.globalProblemAdaptivityFirstCrack();
+    } else {
+
+      // Setting the initial polynomial order (in case of p1 in the input file)
+
+      this.setInitialPolyOrder();
+      this.globalProblemAdaptivity();
+    }
 
     long endTime = System.currentTimeMillis();
 
@@ -252,8 +264,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
-    // Setting the initial polynomial order (in case of p1 in the input file)
-    this.setInitialPolyOrder();
+    if (this.isLocalProblemAdaptivity()) {
+      // Setting the initial polynomial order (in case of p1 in the input file)
+      this.setInitialPolyOrder();
+    }
 
     // Creating the polynomial enrichments:
     ((GlobalSetuperGfem) this.globalSetuper).createPolynomialEnrichments();
@@ -275,11 +289,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
 
+        // Cleaning some variables from the previous iteration:
         if (this.isOneLayerEnrichment()) {
-          this.selectedNodes = 0;
+          this.selectedNodesNumber = 0;
           for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
             n.setEnrichedCurrentIteration(false);
           }
+
+          this.currentEnrichedNodes.clear();
         }
 
         // Searching for nodes to be enriched, with the initial value of v:
@@ -346,8 +363,12 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
           } else if (this.isMaxOrder()) {
             this.enrichingCloudNodesMaximumOrder(selectedCloudsChecked);
+          } 
+          
+          else if(this.isMixedOrder()) {
+            this.enrichingCloudNodesMixedOrder(selectedCloudsChecked);
           }
-          this.selectedNodesList.add(this.selectedNodes);
+          this.selectedNodesList.add(this.selectedNodesNumber);
 
         }
 
@@ -355,6 +376,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         else {
           this.enrichWithPolynomials(selectedCloudsChecked);
         }
+
+      
 
         // Preparing the model:
         ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
@@ -390,6 +413,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             }
 
           }
+        }
+        
+        if (this.isLatexFigures()) {
+          this.printLatex(iter);
         }
 
         // repeat until the global error is achieved or the last iteration is
@@ -436,7 +463,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
 
         if (this.isOneLayerEnrichment()) {
-          this.selectedNodes = 0;
+          this.selectedNodesNumber = 0;
           for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
             n.setEnrichedCurrentIteration(false);
           }
@@ -545,8 +572,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             this.enrichWithCrackFunctions(newNodeslist);
           }
         } else {
-          
-//          i > 1: Poly enrichments:
+
+          // i > 1: Poly enrichments:
 
           System.out.println("\nEnriching nodes with the following polynomial order:");
 
@@ -559,7 +586,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             } else if (this.isMaxOrder()) {
               this.enrichingCloudNodesMaximumOrder(selectedCloudsChecked);
             }
-            this.selectedNodesList.add(this.selectedNodes);
+            this.selectedNodesList.add(this.selectedNodesNumber);
 
           }
 
@@ -816,7 +843,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     // The maximum cloud error:
     double maxCloudError = this.zz_GlobalProblem.getMaxCloudEstError();
-    System.out.println("Max error = " + maxCloudError);
 
     // The enrichment controller parameter:
     double v = this.getEnrichmentController();
@@ -876,20 +902,21 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         }
       }
     }
-    
-    
-//    Changing the integration order in the clouds related to the enriched nodes:
-    for(Node node1: newNodesList) {
-      ArrayList<Element> cloud1 = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(node1);
-      for(Element e1: cloud1) {
-        int[] integrationOrder = new int[3];
 
-        integrationOrder[0] = 8;
-        integrationOrder[1] = 8;
-        integrationOrder[2] = 0;
-        ((ParametricElement)e1).setIntegrationOrder(integrationOrder);
-      }
-    }
+    // Changing the integration order in the clouds related to the enriched
+    // nodes:
+    // for (Node node1 : newNodesList) {
+    // ArrayList<Element> cloud1 = ((LocalSetuperGfem)
+    // this.localSetuper).getGlobalNodeCloud(node1);
+    // for (Element e1 : cloud1) {
+    // int[] integrationOrder = new int[3];
+    //
+    // integrationOrder[0] = 5;
+    // integrationOrder[1] = 5;
+    // integrationOrder[2] = 0;
+    // ((ParametricElement) e1).setIntegrationOrder(integrationOrder);
+    // }
+    // }
 
     return newNodesList;
 
@@ -908,12 +935,26 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         if (!initialEnrichmentType.isEmpty()) {
           for (EnrichmentType enr : initialEnrichmentType) {
             if (enr instanceof PolynomialEnrichment) {
-              order = 1;
 
+              // Poly 1 completo:
+              if (((PolynomialEnrichment) enr).getNumberOfParameters() == 3) {
+                order = 1;
+
+              } else {
+                if (((PolynomialEnrichment) enr).getNumberOfParameters() == 5) {
+                  order = 2;
+
+                } else {
+                  if (((PolynomialEnrichment) enr).getNumberOfParameters() == 10) {
+                    order = 3;
+
+                  }
+                }
+
+              }
             }
           }
         }
-
       }
 
       n.setPolynomialOrder(order);
@@ -1309,16 +1350,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    * @param largerErrorVertices
    */
   public void enrichingCloudNodesMinimumOrder(ArrayList<Node> largerErrorVertices) {
-    Boolean stop = false;
 
     for (Node largerErrorVertex : largerErrorVertices) {
       // Getting the cloud:
 
       ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
-
-      if (largerErrorVertex.getLabel().equals("178")) {
-        stop = true;
-      }
 
       // Getting all nodes of the cloud:
       ArrayList<Node> cloudNodes = new ArrayList<Node>();
@@ -1338,6 +1374,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       // possuem
       // essa ordem:
 
+      // cloudNodes =
+      // this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
       for (Node node : cloudNodes) {
         int previousOrder = node.getPolynomialOrder();
 
@@ -1345,10 +1383,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
           // Checar se o nó não foi enriquecido nessa mesma iteração,
           // considerando outra nuvem
-          if (minOrder < 3 && !node.isEnrichedCurrentIteration()) {
+          if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
             this.enrichWithPolynomials(node, (previousOrder + 1));
             node.setEnrichedCurrentIteration(true);
+            this.currentEnrichedNodes.add(node);
           }
         }
       }
@@ -1367,11 +1406,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   public void enrichingCloudNodesMaximumOrder(ArrayList<Node> largerErrorVertices) {
 
     for (Node largerErrorVertex : largerErrorVertices) {
-      boolean stop;
-
-      if (largerErrorVertex.getLabel().equals("177")) {
-        stop = true;
-      }
       // Getting the cloud:
 
       ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
@@ -1393,83 +1427,65 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       for (Node node : cloudNodes) {
 
         if (!node.isEnrichedCurrentIteration()) {
+
           int previousOrder = node.getPolynomialOrder();
 
-          // ---------------1 Ordem menor que a máxima: precisamos chegar em
-          // maxOrder + 1:
-          if (previousOrder < maxOrder) {
+          // Subir 1 grau em todos os nós:
+          if (maxOrder < this.getMaxPolyOrder()) {
+            this.enrichWithPolynomials(node, (maxOrder + 1));
+            node.setEnrichedCurrentIteration(true);
+          } else {
 
-            if (maxOrder == 1) {
+            // Máxima ordem = 3: subir os nós com ordem menor para 3
 
-              // Ordem máxima = 1: nó tem ordem 0. Recebe p1 e p2:
-              this.enrichWithPolynomials(node, 1);
-              this.enrichWithPolynomials(node, 2);
-              node.setEnrichedCurrentIteration(true);
-
-            } else if (maxOrder == 2) {
-
-              // Ordem máxima = 2: nó tem ordem 0 ou ordem 1. Recebe p1, p2 e p3
-              // ou p2 e p3
-
-              if (previousOrder == 0) {
-
-                this.enrichWithPolynomials(node, 1);
-                this.enrichWithPolynomials(node, 2);
-                this.enrichWithPolynomials(node, 3);
-                node.setEnrichedCurrentIteration(true);
-
-              } else if (previousOrder == 1) {
-
-                this.enrichWithPolynomials(node, 2);
-                this.enrichWithPolynomials(node, 3);
-                node.setEnrichedCurrentIteration(true);
-
-              }
-            }
-
-            else if (maxOrder == 3) {
-
-              // Ordem máxima = 3: nó tem ordem 0, 1 ou 2. Recebe p1, p2 e p3
-              // ou p2 e p3 ou p3.
-
-              if (previousOrder == 0) {
-
-                this.enrichWithPolynomials(node, 1);
-                this.enrichWithPolynomials(node, 2);
-                this.enrichWithPolynomials(node, 3);
-                node.setEnrichedCurrentIteration(true);
-
-              } else if (previousOrder == 1) {
-
-                this.enrichWithPolynomials(node, 2);
-                this.enrichWithPolynomials(node, 3);
-                node.setEnrichedCurrentIteration(true);
-              }
-
-              else if (previousOrder == 2) {
-
-                this.enrichWithPolynomials(node, 3);
-                node.setEnrichedCurrentIteration(true);
-              }
-            }
-
-          }
-
-          // --------------- 2 // Ordem = máxima na nuvem:
-          else if (previousOrder == maxOrder) {
-            // Aumentar 1 grau, desde que seja menor que 3:
-            if (maxOrder < 3) {
-              this.enrichWithPolynomials(node, (maxOrder + 1));
+            if (previousOrder < this.getMaxPolyOrder()) {
+              this.enrichWithPolynomials(node, 3);
               node.setEnrichedCurrentIteration(true);
             }
-
           }
+
         }
       }
 
     }
 
   }
+  
+  public void enrichingCloudNodesMixedOrder(ArrayList<Node> largerErrorVertices) {
+
+    for (Node largerErrorVertex : largerErrorVertices) {
+      // Getting the cloud:
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
+
+      // Getting all nodes of the cloud:
+      ArrayList<Node> cloudNodes = new ArrayList<Node>();
+      for (Element cloudElement : cloud) {
+        for (ElementNode elmN : cloudElement.getIncidence()) {
+          Node cloudElementNode = elmN.getNode();
+          if (!cloudNodes.contains(cloudElementNode)) {
+            cloudNodes.add(cloudElementNode);
+          }
+        }
+      }
+
+
+      for (Node node : cloudNodes) {
+        
+        int previousOrder = node.getPolynomialOrder();
+        
+        if(previousOrder <this.getMaxPolyOrder()) {
+          this.enrichWithPolynomials(node, (previousOrder +1));
+        }
+
+      }
+
+    }
+
+  }
+  
+  
+  
 
   /**
    * This method calculates the minimum polynomial order of the cloud.
@@ -1511,9 +1527,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     int maxOrder = 0;
 
+    int cont = 0;
     for (Element cloudElement : cloud) {
-
-      int cont = 0;
 
       for (ElementNode elmN : cloudElement.getIncidence()) {
         cont++;
@@ -1523,7 +1538,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         if (cont == 1) {
           maxOrder = polyOrder;
-        } else {
+        }
+
+        else {
+
           if (polyOrder > maxOrder) {
             maxOrder = polyOrder;
           }
@@ -1536,6 +1554,49 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   }
 
   /**
+   * Returns true if all nodes have the same poly order.
+   * 
+   * @return
+   */
+  public boolean isUniformPolyOrder(ArrayList<Element> cloud) {
+
+    boolean uniPolyOrder = false;
+
+    int cont = 0;
+    int cont2 = 0;
+
+    int previousPolyOrder = 0;
+
+    for (Element cloudElement : cloud) {
+
+      for (ElementNode elmN : cloudElement.getIncidence()) {
+        cont++;
+        Node cloudElementNode = elmN.getNode();
+
+        int polyOrder = cloudElementNode.getPolynomialOrder();
+
+        if (cont == 1) {
+          previousPolyOrder = polyOrder;
+        }
+
+        if (previousPolyOrder == polyOrder) {
+          cont2++;
+        }
+
+        previousPolyOrder = polyOrder;
+
+      }
+    }
+
+    if (cont2 == 16) {
+      uniPolyOrder = true;
+      System.out.println("\nUNIFORM POLY ORDER!");
+    }
+
+    return uniPolyOrder;
+  }
+
+  /**
    * This method enriches the nodes list with polynomials. Used in the
    * adaptivity procedure.
    * 
@@ -1544,7 +1605,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    */
   public void enrichWithPolynomials(Node node, int order) {
     System.out.println("Node " + node.getLabel() + ", order: " + order);
-    this.selectedNodes = this.selectedNodes + 1;
+    this.selectedNodesNumber = this.selectedNodesNumber + 1;
 
     PolynomialEnrichment poly1 = this.getPoly1();
     PolynomialEnrichment poly2 = this.getPoly2();
@@ -1907,7 +1968,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       int order = node.getPolynomialOrder();
       // System.out.println("Node " + node.getLabel() + " : = " + order);
-      if (order < 3) {
+      if (order < this.getMaxPolyOrder()) {
         newNodesList.add(node);
       }
     }
@@ -2356,39 +2417,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   }
 
   /**
-   * This method checks if the nodes in the list are already enriched with crack
-   * functions.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public ArrayList<Node> checkCrackFunctions(ArrayList<Node> nodesList) {
-
-    ArrayList<Node> newNodesList = new ArrayList<Node>();
-    System.out.println("\nChecking crack functions...");
-
-    for (Node node : nodesList) {
-      boolean stop = false;
-      ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
-
-      if (!previousEnrichment.isEmpty()) {
-
-        for (EnrichmentType enrich : previousEnrichment) {
-          if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2) {
-            stop = true;
-          }
-        }
-      }
-
-      if (!stop) {
-        newNodesList.add(node);
-      }
-
-    }
-
-    return newNodesList;
-  }
-
-  /**
    * This method stores the results of each iteration of the adaptive procedure
    * in the local model.
    * 
@@ -2488,6 +2516,137 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         System.out.println(kI + " " + kIError + " " + ngl + " " + est + " " + nodes + " " + currentV);
       }
+    }
+
+  }
+
+  public void printLatex(int iter) {
+
+    if (iter == 1) {
+
+      System.out.println("\\documentclass[a4paper,12pt,twocolumn]{article}\n" + "\n" + "\\usepackage{xcolor}\n" + "\n" + "\\definecolor{azul}{RGB}{0,128,255}\n"
+          + "\\definecolor{verde}{RGB}{0,176,88}\n" + "\\definecolor{laranja}{RGB}{251,125,0}\n" + "\n" + "\n" + "\\usepackage{pgfplots}");
+
+      System.out.println(
+          "\\begin{document}\n" + "\n" + "\n" + "\n" + "\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
+              + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
+              + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
+              + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
+              + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
+              + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
+              + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
+              + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
+              + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
+              + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
+              + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
+              + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
+              + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
+              + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
+              + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
+              + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
+              + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
+              + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
+              + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
+              + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
+              + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
+              + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
+              + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
+              + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
+              + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
+              + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
+      ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
+
+      for (Node node : nodesList) {
+
+        IPoint3d point = node.getPoint();
+        double x = point.getX();
+        double y = point.getY();
+
+        double xLatex = -0.5 + 20 * x;
+        double yLatex = -0.5 + 20 * y;
+
+        int order = node.getPolynomialOrder();
+
+        String color = null;
+
+        if (order > 0) {
+          if (order == 1) {
+            color = "azul";
+          } else if (order == 2) {
+            color = "verde";
+          } else if (order == 3) {
+            color = "laranja";
+          }
+
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.5] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+        }
+      }
+
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + "}");
+
+      System.out.println(" \\end{center}\n" + "  \\end{figure}\n" + "\n" + "\n" + "\n" + "\\end{document}");
+
+    }
+
+    else {
+      System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
+          + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
+          + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
+          + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
+          + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
+          + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
+          + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
+          + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
+          + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
+          + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
+          + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
+          + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
+          + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
+          + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
+          + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
+          + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
+          + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
+          + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
+          + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
+          + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
+          + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
+          + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
+          + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
+          + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
+          + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
+          + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
+
+      ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
+
+      for (Node node : nodesList) {
+
+        IPoint3d point = node.getPoint();
+        double x = point.getX();
+        double y = point.getY();
+
+        double xLatex = -0.5 + 20 * x;
+        double yLatex = -0.5 + 20 * y;
+
+        int order = node.getPolynomialOrder();
+
+        String color = null;
+
+        if (order > 0) {
+          if (order == 1) {
+            color = "azul";
+          } else if (order == 2) {
+            color = "verde";
+          } else if (order == 3) {
+            color = "laranja";
+          }
+
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.5] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+        }
+      }
+
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + "}");
+
+      System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
     }
 
   }

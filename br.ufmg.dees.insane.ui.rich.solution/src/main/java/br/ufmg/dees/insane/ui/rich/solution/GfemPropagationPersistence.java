@@ -68,28 +68,34 @@ public class GfemPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
     simulationManager.setGlobalSolverType(201);
 
-    // PROBLEMA ASSINTÃ“TICO:
-//    simulationManager.setLins2019(true);
-//    simulationManager.setImposeAsymptoticSolution(true);
-//    simulationManager.setMode(3);
+    // PROBLEMA ASSINTÓTICO:
+    simulationManager.setLins2019(true);
+    simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setMode(3);
 
-    simulationManager.setEnrichmentController(0.8);
-    simulationManager.setIterMax(5);
-    simulationManager.setGlobalErrorTolerance(0.015);
+    simulationManager.setEnrichmentController(0.5);
+    simulationManager.setIterMax(15);
+    simulationManager.setGlobalErrorTolerance(0.01);
+    simulationManager.setMaxPolyOrder(3);
+    
     simulationManager.setOneLayerEnrichment(true);
 
-    // simulationManager.setMaxOrder(true);
+//     simulationManager.setMaxOrder(true);
     simulationManager.setMinOrder(true);
+//    simulationManager.setMixedOrder(true);
     
-//    simulationManager.setStablSeCrackEnrichmentsStrategy(true);
+//    simulationManager.setStableCrackEnrichmentsStrategy(true);
 
-    // simulationManager.setCrackFunctionsAdaptivity(true);
+//     simulationManager.setCrackFunctionsAdaptivity(true);
 
     simulationManager.setCompleteShapeFunctions(true);
-    // simulationManager.setCompletePolynomials(true);
+//     simulationManager.setCompletePolynomials(true);
     //
     // simulationManager.setStablePoly(true);
 
+    
+    
+    simulationManager.setLatexFigures(true);
 //     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:

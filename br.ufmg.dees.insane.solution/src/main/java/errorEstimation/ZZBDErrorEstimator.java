@@ -229,7 +229,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Assembling Ad and Fd for the 3 stress components:
     System.out.println("Assembling Ad and Fd...");
-    this.assembleAd();
+
+    if (this.solverType == 1) {
+      this.assembleAd2();
+    } else {
+      this.assembleAd();
+    }
+
     this.assembleFd();
     // this.assembleAdFd();
 
@@ -352,11 +358,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Babuska with pre-conditioned conjugate gradients
     if (this.getSolverType() == 1) {
 
-      sel.babuskaSolverWithPccgDiag(ad, fd);
+      sel.choleskySolver(ad, fd);
+      // sel.babuskaSolverWithPccgDiag(ad, fd);
 
     }
     // Suite Sparse
     else if (this.getSolverType() == 201) {
+
+      // double[] w = new double[fd.getSize()];
+      // w = ((SparseMatrix) ad).sparseSolver2(fd.getVector(), w);
+      // sel.setXVector(new IVector(w));
 
       double[] w = new double[fd.getSize()];
 
@@ -1735,6 +1746,52 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     IMatrix aD_xx = new SparseMatrix(this.getApError(), this.getAiError());
     IMatrix aD_yy = new SparseMatrix(this.getApError(), this.getAiError());
     IMatrix aD_xy = new SparseMatrix(this.getApError(), this.getAiError());
+
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+
+    while (nodes.hasNext()) { // Loop over the nodes
+
+      Node node = nodes.next();
+
+      int dofsError = node.getNumberOfDegreesOfFreedomErrorZZBD();
+
+      // The blocks of Ad, computed for the current node, for the 3 stress
+      // components:
+      ArrayList<IMatrix> nodeAdList = this.getAd(node);
+
+      // Getting Ad for each stress component:
+      IMatrix nodeAd_xx = nodeAdList.get(0);
+      IMatrix nodeAd_yy = nodeAdList.get(1);
+      IMatrix nodeAd_xy = nodeAdList.get(2);
+
+      PointValues equations = node.getNodeValues(Node.EQUATIONS_ERROR);
+
+      // Adding node's Ad matrix to model's Ad matrix
+      for (int i = 0; i < dofsError; i++) {
+        for (int j = 0; j < dofsError; j++) {
+
+          int a = equations.getIntPointValue(i);
+          int b = equations.getIntPointValue(j);
+
+          aD_xx.setElement(a - 1, b - 1, aD_xx.getElement(a - 1, b - 1) + nodeAd_xx.getElement(i, j));
+          aD_yy.setElement(a - 1, b - 1, aD_yy.getElement(a - 1, b - 1) + nodeAd_yy.getElement(i, j));
+          aD_xy.setElement(a - 1, b - 1, aD_xy.getElement(a - 1, b - 1) + nodeAd_xy.getElement(i, j));
+
+        }
+      }
+    }
+    this.setaD_xx(aD_xx);
+    this.setaD_yy(aD_yy);
+    this.setaD_xy(aD_xy);
+
+  }
+
+  public void assembleAd2() throws Exception {
+
+    // One Ad matrix for each stress component:
+    IMatrix aD_xx = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
+    IMatrix aD_yy = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
+    IMatrix aD_xy = new IMatrix(this.getSizeOfXerror(), this.getSizeOfXerror());
 
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 

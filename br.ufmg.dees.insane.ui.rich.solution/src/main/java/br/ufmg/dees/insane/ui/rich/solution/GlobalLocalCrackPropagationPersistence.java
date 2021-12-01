@@ -71,10 +71,9 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setImposeAsymptoticSolution(true);
       smTest.simulationManager.setMode(3);
-//       smTest.simulationManager.setMode(0);
-      
+      // smTest.simulationManager.setMode(0);
+
       smTest.simulationManager.setSifsGlobalProblem(true);
-      
 
       // -----------------------------------------------------------------------------
 
@@ -88,8 +87,8 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
       // LOCAL DOMAIN:
-//       smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
-//       smTest.simulationManager.setErrorParam(0.4);
+      // smTest.simulationManager.setAdaptiveGlobalLocalCycles(true);
+      // smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
       smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -109,44 +108,40 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL PROBLEM ADAPTIVITY:
 
-
-//       smTest.simulationManager.setCoupledAdaptivity(true);
-//      smTest.simulationManager.setLocalProblemAdaptivity(true);
+      smTest.simulationManager.setLocalProblemAdaptivity(true);
+      smTest.simulationManager.setCoupledAdaptivity(true);
+       smTest.simulationManager.setCrackFunctionsAdaptivity(true);
 
       smTest.simulationManager.setEnrichmentController(0.8);
       smTest.simulationManager.setIterMax(1);
       smTest.simulationManager.setGlobalErrorTolerance(0.0015);
 
-      
       smTest.simulationManager.setOneLayerEnrichment(true);
       // smTest.simulationManager.setMaxOrder(true);
       smTest.simulationManager.setMinOrder(true);
-//      smTest.simulationManager.setInteractionElementsTest(true);
+      // smTest.simulationManager.setInteractionElementsTest(true);
 
       smTest.simulationManager.setCompleteShapeFunctions(true);
       // smTest.simulationManager.setCompletePolynomials(true);
 
-      
-//    smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
-
-      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+       smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
 
       // -----------------------------------------------------------------------------
 
       // CISALHAMENTO OU TRAÇÃO
 
       // smTest.simulationManager.setlPanel(false);
-//       smTest.simulationManager.setCisalhamento(true);
+      // smTest.simulationManager.setCisalhamento(true);
       // smTest.simulationManager.setCisalhamentoInclinada(true);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
       //
-//       smTest.simulationManager.setKappaCalculation(true);
+       smTest.simulationManager.setKappaCalculation(true);
 
-      smTest.simulationManager.setKappaCalculation(false);
-      smTest.simulationManager.setKappaParameter(1e10);
+//      smTest.simulationManager.setKappaCalculation(false);
+//      smTest.simulationManager.setKappaParameter(1e10);
 
       smTest.simulationManager.setTransferDiscontinuousStresses(false);
       smTest.simulationManager.setTransferAverageStresses(false);
@@ -212,28 +207,26 @@ public class GlobalLocalCrackPropagationPersistence {
       // ------------------------------------------- MUDAR AQUI:
 
       // Only OD enrichments
-//       smTest.simulationManager.setOnlyODenrichments(true);
+      // smTest.simulationManager.setOnlyODenrichments(true);
 
       // Enrichment radius
-//      double enrichmentRadius = 0.6;
-//       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+      // double enrichmentRadius = 0.6;
+      // smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
       // Geometrical Enrichment
       // smTest.simulationManager.setGeometricalEnrichment(true);
 
       // Lins 2019
       smTest.simulationManager.setLins2019(true);
-      
-      // Lins 2019 with minimal enrichments
-    smTest.simulationManager.setLinsMinimal1Edge(true);
 
       // Lins 2019 with minimal enrichments
-//      smTest.simulationManager.setLinsMinimal3Edges(true);
+      // smTest.simulationManager.setLinsMinimal1Edge(true);
+
+      // Lins 2019 with minimal enrichments
+      smTest.simulationManager.setLinsMinimal3Edges(true);
 
       // Crack enrichment in the local model:
-//       smTest.simulationManager.setSmallGeometricalEnrichment(true);
-
-
+      // smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // -----------------------------------------------------------------------------
 
