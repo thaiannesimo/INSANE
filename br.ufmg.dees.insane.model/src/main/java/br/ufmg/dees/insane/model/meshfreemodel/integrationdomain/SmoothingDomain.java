@@ -247,6 +247,13 @@ public abstract class SmoothingDomain extends IntegrationDomain {
 		this.constitutiveModel = constitutiveModel;
 	}
 
+	@Override
+	public void update() {
+		this.dg.update();
+	}
+	
+	
+
 
 
 }
