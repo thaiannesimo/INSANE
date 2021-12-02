@@ -18,6 +18,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -894,7 +895,7 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    */
-  public void update() {
+  public void update(){
 
     if (this.isAdaptiveLocalModel) {
 
@@ -1989,6 +1990,9 @@ public class NewLefmCrackGrowthByGfem {
 
   }
 
+  
+  //Karla doutorado
+  
   /**
    * A method to calculate the SIFs and return the status of crack propagation
    * and its required parameters.
@@ -2000,33 +2004,84 @@ public class NewLefmCrackGrowthByGfem {
    * @return ArrayList<Double> The first term represents the propagation status
    *         (1.0 for propagation occurrence and 0.0 otherwise) and the second
    *         term is the new direction angle.
-   */
-  public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint) {
+   *//*
+      * public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip,
+      * double theta0, int firstOrLastPoint) { ArrayList<Double>
+      * crackPropagationData = new ArrayList<Double>(); double canPropagate = 0;
+      * double theta = 0; double kI = 0.0; double kII = 0.0; if
+      * (!this.isAdaptiveLocalModel) { this.calculateStressIntensityFactors(); }
+      * if (firstOrLastPoint == 1) { kI = this.sifsFirstCrackTip.get(0); kII =
+      * this.sifsFirstCrackTip.get(1); } else { if (firstOrLastPoint == 2) { kI
+      * = this.sifsSecondCrackTip.get(0); kII = this.sifsSecondCrackTip.get(1);
+      * } } double kC =
+      * this.model.getMaterialsList().get(0).getMaterialValues(Material.
+      * FRACTURE_TOUGHNESS); // The change in direction angle is limited 15
+      * degrees double deltaThetaLimit = Math.toRadians(15); String pointName =
+      * ""; if (firstOrLastPoint == 1) { pointName = "First CrackTip Point"; }
+      * else if (firstOrLastPoint == 2) { pointName = "Last CrackTip Point"; }
+      * if (this.fractureMode == 1 || this.fractureMode == 2 ||
+      * this.fractureMode == 3) {
+      * System.out.println("\n \n ----- SIFs evaluated  for discontinuity " +
+      * this.getLabel() + " -----"); System.out.println("Mode " +
+      * Integer.toString(this.fractureMode) + " SIF of the \"" + pointName +
+      * ":  " + kI); if (Math.abs(kI) >= kC) { canPropagate = 1; } if
+      * (this.fractureMode == 1) { // Having the same theta for the mode I theta
+      * = theta0; } else { // Falta completar aqui! -GMF }
+      * crackPropagationData.add(canPropagate); crackPropagationData.add(theta);
+      * } else if (this.fractureMode == 4) { // Modes I and II
+      * System.out.println("\n \n ----- SIFs evaluated for discontinuity " +
+      * this.getLabel() + " -----"); System.out.println("\nMode I SIF of " +
+      * pointName + ":  " + kI); System.out.println("Mode II SIF of " +
+      * pointName + ":  " + kII); if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >=
+      * Math.pow(kC, 2)) { canPropagate = 1; double ratio = kII / kI; double a =
+      * -2.0 * (ratio); double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      * theta = 2.0 * Math.atan2(a, b); if (firstOrLastPoint == 1) { theta =
+      * theta + this.firstTheta0; } else if (firstOrLastPoint == 2) { theta =
+      * theta + this.lastTheta0; } if (theta > (2 * Math.PI)) { double value =
+      * theta % (2 * Math.PI); theta = value * (2 * Math.PI); value = theta % (2
+      * * Math.PI); theta = value * (2 * Math.PI); } if (firstOrLastPoint == 1)
+      * { if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) { if
+      * (this.firstTheta0 >= 0) { if (theta > this.firstTheta0) { theta =
+      * this.firstTheta0 + deltaThetaLimit; } else if (theta < this.firstTheta0)
+      * { theta = this.firstTheta0 - deltaThetaLimit; } } else { if (theta >
+      * this.firstTheta0) { theta = this.firstTheta0 + deltaThetaLimit; } else
+      * if (theta < this.firstTheta0) { theta = this.firstTheta0 -
+      * deltaThetaLimit; } } } } else if (firstOrLastPoint == 2) { if
+      * (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) { if
+      * (this.lastTheta0 >= 0) { if (theta > this.lastTheta0) { theta =
+      * this.lastTheta0 + deltaThetaLimit; } else if (theta < this.lastTheta0) {
+      * theta = this.lastTheta0 - deltaThetaLimit; } } else { if (theta >
+      * this.lastTheta0) { theta = this.lastTheta0 + deltaThetaLimit; } else if
+      * (theta < this.lastTheta0) { theta = this.lastTheta0 - deltaThetaLimit; }
+      * } } } System.out.println("\nTheta (degrees) of " + pointName + ":  " +
+      * Math.toDegrees(theta)); crackPropagationData.add(canPropagate);
+      * crackPropagationData.add(theta); } else { // No propagation
+      * crackPropagationData.add(canPropagate); theta = theta0; } } // Updates
+      * the first and last crack tips of this class if (firstOrLastPoint == 1) {
+      * this.nextFirstTheta = theta; } else if (firstOrLastPoint == 2) {
+      * this.nextLastTheta = theta; } return crackPropagationData; }
+      */
+  
+  public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint)
+      {
 
     ArrayList<Double> crackPropagationData = new ArrayList<Double>();
+    NewStressIntensityFactors interactionIntegral;
     double canPropagate = 0;
     double theta = 0;
+    double k_I = 0;
+    double k_II = 0;
+    // double kC =
+    // this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
+    
+    Model evaluationModel = this.getModel();  
 
-    double kI = 0.0;
-    double kII = 0.0;
+    if (this.evaluationModel.equals("Global")) {
+      evaluationModel = this.globalModel;
 
-    if (!this.isAdaptiveLocalModel) {
-      this.calculateStressIntensityFactors();
+    } else if (this.evaluationModel.equals("Local")) {
+      evaluationModel = this.model;
     }
-
-    if (firstOrLastPoint == 1) {
-      kI = this.sifsFirstCrackTip.get(0);
-      kII = this.sifsFirstCrackTip.get(1);
-    } else {
-      if (firstOrLastPoint == 2) {
-        kI = this.sifsSecondCrackTip.get(0);
-        kII = this.sifsSecondCrackTip.get(1);
-
-      }
-
-    }
-
-    double kC = this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
 
     // The change in direction angle is limited 15 degrees
     double deltaThetaLimit = Math.toRadians(15);
@@ -2043,13 +2098,20 @@ public class NewLefmCrackGrowthByGfem {
 
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
 
-      System.out.println("\n \n ----- SIFs evaluated  for discontinuity " + this.getLabel() + " -----");
+      int[] fracModes = { this.fractureMode };
 
-      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
 
-      if (Math.abs(kI) >= kC) {
-        canPropagate = 1;
-      }
+      k_I = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+
+      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model -----");
+
+      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + k_I);
+
+      // if (Math.abs(k_I) >= kC) {
+      // canPropagate = 1;
+      // }
 
       if (this.fractureMode == 1) {
         // Having the same theta for the mode I
@@ -2065,95 +2127,118 @@ public class NewLefmCrackGrowthByGfem {
     } else if (this.fractureMode == 4) {
       // Modes I and II
 
-      System.out.println("\n \n ----- SIFs evaluated for discontinuity " + this.getLabel() + " -----");
+      int[] fracModes = { 1, 2 };
 
-      System.out.println("\nMode I SIF of " + pointName + ":  " + kI);
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
 
-      System.out.println("Mode II SIF of " + pointName + ":  " + kII);
+      k_I = interactionIntegral.getInteractionIntegral().get(0);
 
-      if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2)) {
+      k_II = interactionIntegral.getInteractionIntegral().get(1);
 
-        canPropagate = 1;
+      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model -----");
 
-        double ratio = kII / kI;
-        double a = -2.0 * (ratio);
-        double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      System.out.println("\nMode I SIF of the " + pointName + ":  " + k_I);
 
-        theta = 2.0 * Math.atan2(a, b);
+      System.out.println("Mode II SIF of the " + pointName + ":  " + k_II);
 
-        if (firstOrLastPoint == 1) {
-          theta = theta + this.firstTheta0;
+      // if ((Math.pow(k_I, 2) + Math.pow(k_II, 2)) >= Math.pow(kC, 2)) {
+      //
+      // canPropagate = 1;
+      //
+      // double ratio = k_II / k_I;
+      // double a = -2.0 * (ratio);
+      // double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      //
+      // theta = 2.0 * Math.atan2(a, b);
+      //
+      // if (firstOrLastPoint == 1) {
+      // theta = theta + this.firstTheta0;
+      //
+      // } else if (firstOrLastPoint == 2) {
+      // theta = theta + this.lastTheta0;
+      //
+      // }
+      //
+      // if (theta > (2 * Math.PI)) {
+      // double value = theta % (2 * Math.PI);
+      // theta = value * (2 * Math.PI);
+      // value = theta % (2 * Math.PI);
+      // theta = value * (2 * Math.PI);
+      // }
+      //
+      // if (firstOrLastPoint == 1) {
+      // if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
+      // if (this.firstTheta0 >= 0) {
+      // if (theta > this.firstTheta0) {
+      // theta = this.firstTheta0 + deltaThetaLimit;
+      // } else if (theta < this.firstTheta0) {
+      // theta = this.firstTheta0 - deltaThetaLimit;
+      // }
+      // } else {
+      // if (theta > this.firstTheta0) {
+      // theta = this.firstTheta0 + deltaThetaLimit;
+      // } else if (theta < this.firstTheta0) {
+      // theta = this.firstTheta0 - deltaThetaLimit;
+      // }
+      // }
+      // }
+      // } else if (firstOrLastPoint == 2) {
+      // if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
+      // if (this.lastTheta0 >= 0) {
+      // if (theta > this.lastTheta0) {
+      // theta = this.lastTheta0 + deltaThetaLimit;
+      // } else if (theta < this.lastTheta0) {
+      // theta = this.lastTheta0 - deltaThetaLimit;
+      // }
+      // } else {
+      // if (theta > this.lastTheta0) {
+      // theta = this.lastTheta0 + deltaThetaLimit;
+      // } else if (theta < this.lastTheta0) {
+      // theta = this.lastTheta0 - deltaThetaLimit;
+      // }
+      // }
+      // }
+      // }
+      //
+      // System.out.println("\nTheta (degrees) of the \"" + pointName + ": " +
+      // Math.toDegrees(theta));
+      //
+      // crackPropagationData.add(canPropagate);
+      // crackPropagationData.add(theta);
+      //
+    } else {
 
-        } else if (firstOrLastPoint == 2) {
-          theta = theta + this.lastTheta0;
-
-        }
-
-        if (theta > (2 * Math.PI)) {
-          double value = theta % (2 * Math.PI);
-          theta = value * (2 * Math.PI);
-          value = theta % (2 * Math.PI);
-          theta = value * (2 * Math.PI);
-        }
-
-        if (firstOrLastPoint == 1) {
-          if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
-            if (this.firstTheta0 >= 0) {
-              if (theta > this.firstTheta0) {
-                theta = this.firstTheta0 + deltaThetaLimit;
-              } else if (theta < this.firstTheta0) {
-                theta = this.firstTheta0 - deltaThetaLimit;
-              }
-            } else {
-              if (theta > this.firstTheta0) {
-                theta = this.firstTheta0 + deltaThetaLimit;
-              } else if (theta < this.firstTheta0) {
-                theta = this.firstTheta0 - deltaThetaLimit;
-              }
-            }
-          }
-        } else if (firstOrLastPoint == 2) {
-          if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
-            if (this.lastTheta0 >= 0) {
-              if (theta > this.lastTheta0) {
-                theta = this.lastTheta0 + deltaThetaLimit;
-              } else if (theta < this.lastTheta0) {
-                theta = this.lastTheta0 - deltaThetaLimit;
-              }
-            } else {
-              if (theta > this.lastTheta0) {
-                theta = this.lastTheta0 + deltaThetaLimit;
-              } else if (theta < this.lastTheta0) {
-                theta = this.lastTheta0 - deltaThetaLimit;
-              }
-            }
-          }
-        }
-
-        System.out.println("\nTheta (degrees) of " + pointName + ":  " + Math.toDegrees(theta));
-
-        crackPropagationData.add(canPropagate);
-        crackPropagationData.add(theta);
-
-      } else {
-
-        // No propagation
-        crackPropagationData.add(canPropagate);
-        theta = theta0;
-      }
-
+      // No propagation
+      crackPropagationData.add(canPropagate);
+      theta = theta0;
     }
+
+    // }
 
     // Updates the first and last crack tips of this class
 
     if (firstOrLastPoint == 1) {
-      this.nextFirstTheta = theta;
+      this.firstTheta0 = theta;
     } else if (firstOrLastPoint == 2) {
-      this.nextLastTheta = theta;
+      this.lastTheta0 = theta;
     }
 
     return crackPropagationData;
   }
+  
+  public Model getModel() {
+    return model;
+  }
+
+  public void setModel(Model model) {
+    this.model = model;
+  } 
+  
+  
+ //karla doutorado
+
+
 
   /**
    * Checks if a node can be enriched by Heaviside or must neglected during

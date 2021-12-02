@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -558,9 +559,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
           XigaElement aux1 = new XigaElement();
 
           if (iteracao == 0) {
-            aux1 = (XigaElement) assembler.getModel().getElementsList().get(23);
+            aux1 = (XigaElement) assembler.getModel().getElementsList().get(34);
           } else {
-            aux1 = (XigaElement) assembler.getModel().getElementsList().get(28);
+            aux1 = (XigaElement) assembler.getModel().getElementsList().get(34);
           }
 
           for (int i = 0; i < a.size(); i++) {
@@ -641,6 +642,22 @@ public class SteadyState extends Solution implements Observer, Serializable {
           }
         }
       }
+      
+      System.out.println("KI");
+      
+      // SIF by JIntegral
+      IPoint3d crackTipPoint = new IPoint3d();
+      crackTipPoint.setX(8.0);
+      crackTipPoint.setY(10.0);
+      crackTipPoint.setZ(0);
+      double integRadius = 1.0;
+      NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
+      sif.setFractureMode(4);
+      sif.setIntegralRadiusMultiplier(integRadius);
+      sif.setModel(this.assembler.getModel());
+      sif.getCrackPropagationStatus(crackTipPoint, 3.141592, 2);
+      //endTime = System.currentTimeMillis();
+      //System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
 
       // Fim Karla doutorado
 
