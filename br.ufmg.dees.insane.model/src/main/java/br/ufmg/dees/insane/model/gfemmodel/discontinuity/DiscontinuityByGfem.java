@@ -2503,9 +2503,7 @@ public class DiscontinuityByGfem {
 
 		if (!nodesToBeEnrichedWithHeaviside.isEmpty()) {
 			for (int i = 0; i < this.referenceElement.getIncidence().size(); i++) {
-//				this.removeNodeFromList(this.referenceElement.getIncidence().get(i).getNode());
 				this.changeRestraintsOfCohesiveEnrich(this.referenceElement.getIncidence().get(i).getNode());
-
 			}
 		}
 
@@ -2823,7 +2821,6 @@ public class DiscontinuityByGfem {
 
 			gf = f.dot(d) / (t * length);
 		}
-		gf = 0.12;
 
 		double dinit;
 		if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -2841,7 +2838,6 @@ public class DiscontinuityByGfem {
 			dinit = bth * g / (length);
 //			dinit = 0.0;
 		}
-		dinit = 1.0;
 
 		double ft = 0.0;
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2849,7 +2845,6 @@ public class DiscontinuityByGfem {
 		} else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
 			ft = material.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		}
-		ft = 3.4;
 
 		// The transformation matrix of the global system (XYZ) to the crack local
 		// system (normal x tangential).
@@ -3077,25 +3072,39 @@ public class DiscontinuityByGfem {
 		if (!enrichmentArray.isEmpty()) {
 
 			EnrichmentType enrich = enrichmentArray.get(enrichmentArray.size() - 1);
+			
+			EnrichmentType enrichAux;
+			if (enrich instanceof StableEnrichmentType) {
+				enrichAux = ((StableEnrichmentType) enrich).getEnrich();
+			} else {
+				enrichAux = enrich;
+			}
 
 			// 2D
+			
+			if (enrichAux instanceof CohesiveCrackTipEnrichment) {
 
 			int enrichDofs = enrich.getAddedDofs() * 2;
 
 			ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+			ArrayList<Double> displacements = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
 			BooleanPointValues newRestraints = new BooleanPointValues();
+			DoublePointValues newDisplacements = new DoublePointValues();
 			for (int i = 0; i < restraints.size() - enrichDofs; i++) {
 				newRestraints.addPointValue(restraints.get(i));
+				newDisplacements.addPointValue(displacements.get(i));
 			}
 
 			for (int i = 0; i < enrichDofs; i++) {
 				newRestraints.addPointValue(true);
+				newDisplacements.addPointValue(0.0);
 			}
 
 			currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+			currentNode.setNodeValues(Node.STATE_VARIABLE, newDisplacements);
 		}
-
 	}
+}
 
 	/**
 	 * Defines the (IPoint3d) direction vector of the initial segment of this
@@ -3369,8 +3378,12 @@ public class DiscontinuityByGfem {
 				nonLocalStressTensor.getElement(0, 1) };
 		IVector stressVec = new IVector(stressTest);
 		double angle = elm.getAnalysisModel().getOrthogonalToPrincipalDirection(stressVec);
+		double referenceAngle = this.theta0;
+		if (this.theta0 > Math.PI) {
+			referenceAngle = this.theta0 - 2 * Math.PI;
+		}
 
-		if (!((angle > this.theta0 - Math.PI / 2) && (angle < this.theta0 + Math.PI / 2))) {
+		if (!((angle > referenceAngle - Math.PI / 2) && (angle < referenceAngle + Math.PI / 2))) {
 			angle += Math.PI;
 
 		}
