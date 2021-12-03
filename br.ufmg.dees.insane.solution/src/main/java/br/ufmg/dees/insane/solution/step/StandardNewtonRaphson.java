@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -194,6 +195,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         currentIteration++;
       } else {
+//    	IConsole.println("Step converged after " + currentIteration + " iterations.");  
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;

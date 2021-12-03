@@ -120,6 +120,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
 		if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
 			double ft = this.getDegenerations().get(0).getMaterial()
 					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+//		double ft = 3.4;
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				IVector stress = null;
@@ -206,6 +207,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
 	 */
 	public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
 		if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
+//			double ft = 3.4;
 			double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 			ListIterator<Degeneration> mps = degenerations.listIterator();
 			while (mps.hasNext()) {
