@@ -43,6 +43,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
@@ -77,7 +78,10 @@ public class SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDam
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    this.updateNonLocalVariables(e, am, mat, cv, previous);
+
+    if (!cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
+      this.updateNonLocalVariables(e, am, mat, cv, previous);
+    }
 
     double eqvStrain = (Double) cv.get(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.EQUIVALENT_STRAIN);
 
@@ -119,7 +123,7 @@ public class SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDam
 
       double[] vec = new double[1];
       vec[0] = this.getEquivalentStrain(eigenvalues);
-      cv.put(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.EQUIVALENT_STRAIN_LOCAL,vec[0]);
+      cv.put(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.EQUIVALENT_STRAIN_LOCAL, vec[0]);
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
 
