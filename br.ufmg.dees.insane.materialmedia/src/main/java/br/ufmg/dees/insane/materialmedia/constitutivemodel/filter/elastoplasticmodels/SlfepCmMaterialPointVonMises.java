@@ -214,7 +214,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return double
    */
-  protected double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double j2 = this.getJ2(cv);
     double q = ((IVector) cv.get(SlfepCmMaterialPointVonMises.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
@@ -235,7 +235,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @return IVector
    */
 
-  protected IVector getInternalVariables(ContinuousPointModel cpm, Material mat, IVector alpha, HashMap<Object, Object> cv) {
+  public IVector getInternalVariables(ContinuousPointModel cpm, Material mat, IVector alpha, HashMap<Object, Object> cv) {
     IVector q = new IVector(1);
     double a = alpha.getElement(0);
     double h = ((Hardenable) mat).getInelasticModulus(a);
@@ -257,7 +257,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IVector
    */
-  protected IVector getResidualPlasticFlow(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IVector getResidualPlasticFlow(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double dGamma = (Double) cv.get(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER);
     IVector fYg = this.getYieldGrad(cpm, mat, cv, previous);
     fYg.scale(dGamma);
@@ -315,7 +315,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IVector
    */
-  protected IVector getYieldGrad(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IVector getYieldGrad(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IVector dfds = this.getYieldGradStress(cpm, mat, cv, previous);
     IVector dfdq = this.getYieldGradInternalVar(cpm, mat, cv, previous);
     int size = dfds.getSize() + dfdq.getSize();
@@ -369,7 +369,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IVector
    */
-  private IVector getYieldGradInternalVar(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IVector getYieldGradInternalVar(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     // df/dq = 1.0 -> see book
     // "Computational Methods for Plasticity: Theory and Applications" -
     // authors: Souza Neto; Peric; Owen page 204
@@ -484,7 +484,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IMatrix
    */
-  protected IMatrix getModuliTangentConsistent(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IMatrix getModuliTangentConsistent(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
     if (this.getNumHardeningInternalVariables() != 0) {
       double alpha = ((IVector) cv.get(SlfepCmMaterialPointVonMises.ALPHA)).getElement(0);
@@ -508,7 +508,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IMatrix
    */
-  protected IMatrix getHeissianMatrix(IMatrix d, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IMatrix getHeissianMatrix(IMatrix d, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     // compliance is the matrix that applied to the stress vector, returns
     // the strain vector
     // for plane stress:
@@ -595,7 +595,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
    * @param previous previous
    * @return IMatrix
    */
-  protected IMatrix getOperator(IMatrix d, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IMatrix getOperator(IMatrix d, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix compliance = cpm.getCompliance(mat.getPs());
     int size = compliance.getNumCol() + d.getNumCol();
 

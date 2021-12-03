@@ -150,7 +150,7 @@ public class SlfepCmUnidimensionalPlasticity extends ElastoPlasticConstitutiveMo
    * @param previous previous
    * @return double
    */
-  protected double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     Tensor sig = (Tensor) cv.get(SlfepCmUnidimensionalPlasticity.STRESS);
     // double alpha = (Double)
     // (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
