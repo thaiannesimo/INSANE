@@ -351,20 +351,14 @@ public class VtkWriter {
 				}
 
 				//Appending the dual internal variables
-				try {
-					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-					int dualInternalVariablesCounter = 0;
-					for (double value : dualIntVar.getVector()) {
-						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-								value);
-						dualInternalVariablesCounter++;
-					}
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+				IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+				int dualInternalVariablesCounter = 0;
+				for (double value : dualIntVar.getVector()) {
+					smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+							value);
+					dualInternalVariablesCounter++;
 				}
-
 
 				//Appending the constitutive variables
 				//TODO
@@ -469,25 +463,20 @@ public class VtkWriter {
 					}
 					
 					//Appending the dual internal variables
-					try {
-						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-						int dualInternalVariablesCounter = 0;
-						for (double value : dualIntVar.getVector()) {
-							
-							int intCellCounter = 1;
-							for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+					IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
 
-								String label = integrationDomain.getLabel() + "-" + intCellCounter;
-								smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-								.SetValue(this.integrationDomainsIndices.get(label), 
-										value);
-								intCellCounter++;
-							}
-							dualInternalVariablesCounter++;
+						int intCellCounter = 1;
+						for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+
+							String label = integrationDomain.getLabel() + "-" + intCellCounter;
+							smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+							.SetValue(this.integrationDomainsIndices.get(label), 
+									value);
+							intCellCounter++;
 						}
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+						dualInternalVariablesCounter++;
 					}
 					
 					//Adding the value of the constitutive variables
@@ -526,18 +515,13 @@ public class VtkWriter {
 					}
 
 					//Appending the dual internal variables
-					try {
-						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-						int dualInternalVariablesCounter = 0;
-						for (double value : dualIntVar.getVector()) {
-							smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-							.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-									value);
-							dualInternalVariablesCounter++;
-						}
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+					IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+								value);
+						dualInternalVariablesCounter++;
 					}
 
 					//Adding the value of the constitutive variables
