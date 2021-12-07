@@ -509,19 +509,15 @@ public class VtkWriter {
 					}
 
 					//Appending the dual internal variables
-					try {
-						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-						int dualInternalVariablesCounter = 0;
-						for (double value : dualIntVar.getVector()) {
-							smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-							.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-									value);
-							dualInternalVariablesCounter++;
-						}
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+					IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+								value);
+						dualInternalVariablesCounter++;
 					}
+					
 
 					//Adding the value of the constitutive variables
 					//TODO see how to generalise
