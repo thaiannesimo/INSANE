@@ -25,6 +25,19 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import java.util.Iterator;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 public class NonLocalFemAssemblerSparseDiscreteCrack extends NonLocalFemAssemblerSparce {
 
   /**
@@ -37,5 +50,30 @@ public class NonLocalFemAssemblerSparseDiscreteCrack extends NonLocalFemAssemble
     this.numberEquations();
     this.setSparseDs();
   }
+  
+  public void updateLocalVariables() throws Exception {
+    // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
+    super.updateLocalVariables();
+    
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      Iterator<ElementNode> it = element.getIncidence().iterator();
+      while (it.hasNext()) {
+        ElementNode elmNode = it.next();
+        Degeneration dgn = (PrescribedDegeneration)elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        IVector intVar = element.getPointInternalVariables(dgn);
+        // dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE,intVar);
+        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
+        UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
+        ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
+            dgn.getRepresentation().getPreviousVariables());
+      }
+    }
+    
+    
+    
+  }
+  
   
 }

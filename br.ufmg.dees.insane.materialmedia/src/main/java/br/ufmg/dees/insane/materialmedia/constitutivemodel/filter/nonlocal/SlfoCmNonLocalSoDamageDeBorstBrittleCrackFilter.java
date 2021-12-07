@@ -81,6 +81,8 @@ public class SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDam
 
     if (!cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
       this.updateNonLocalVariables(e, am, mat, cv, previous);
+    } else{
+      System.out.println("");
     }
 
     double eqvStrain = (Double) cv.get(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.EQUIVALENT_STRAIN);
