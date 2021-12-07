@@ -451,26 +451,19 @@ public class VtkWriter {
 					}
 
 					//Appending the dual internal variables
-					try {
-						IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-						int dualInternalVariablesCounter = 0;
-						for (double value : dualIntVar.getVector()) {
-
-							int intCellCounter = 1;
-							for (int i = 0; i < integrationDomain.getIntegrationCells().size(); i++) {
-//							for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
-								String label = integrationDomain.getLabel() + "-" + intCellCounter;
-								smoothingDomainsVariables.get(
-										dualInternalVariables[dualInternalVariablesCounter]).SetValue(
-												this.integrationDomainsIndices.get(label), 
-										value);
-								intCellCounter++;
-							}
-							dualInternalVariablesCounter++;
+					IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						int intCellCounter = 1;
+						for (int i = 0; i < integrationDomain.getIntegrationCells().size(); i++) {
+							String label = integrationDomain.getLabel() + "-" + intCellCounter;
+							smoothingDomainsVariables.get(
+									dualInternalVariables[dualInternalVariablesCounter]).SetValue(
+											this.integrationDomainsIndices.get(label), 
+									value);
+							intCellCounter++;
 						}
-					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+						dualInternalVariablesCounter++;
 					}
 
 					//Adding the value of the constitutive variables
