@@ -961,7 +961,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           setInternalVariables.put(pvKey, newValue);
         } else {
           Boolean currentValue = (Boolean) setInternalVariables.get(pvKey);
-          if (currentValue) {
+          if (!currentValue) {
             setInternalVariables.put(pvKey, newValue);
           }
         }
@@ -981,6 +981,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
 //    // get the minimum and maximum values of the coordinates
 //    IVector minMax = this.minimumAndMaximumValuesOfCoordinates(degenerationList);
+    
+    
+    System.out.println("==================================================================================");
+    System.out.println("Nó coords: " + interestPoint.getX() + ", " + interestPoint.getY());
+    System.out.println("==================================================================================");
+    
     
     IMatrix A = new IMatrix(this.numberOfMonomials, this.numberOfMonomials);
     A.setZero();
@@ -1103,9 +1109,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         
         // if internal variable type is Boolean
       } else if (intVarType instanceof Boolean) {
-        Boolean intVarValue = true;
+        Boolean intVarValue = false;
         Iterator<Degeneration> ivIterator = degenerationList.iterator();
-        while (ivIterator.hasNext() && intVarValue) {
+        while (ivIterator.hasNext() && !intVarValue) {
           Degeneration dg = (Degeneration) ivIterator.next();
           if (variables.equals(Node.PREVIOUS_VARIABLE)) {
             intVarValue = (Boolean) dg.getRepresentation().getPreviousVariables((String) key);
@@ -1698,6 +1704,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           
           // internal variable
           if (isMid) {
+            numVertex = 2;
             if (((List<Vertex>) face.getIValue("VERTEX_END_POINTS")).contains(v)) {
 //***              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
               HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
@@ -1879,7 +1886,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * @param nodeList list of nodes
    * @return cell error
    */
-  private double cellErrorIndicator(List<Node> nodeList) {
+  @SuppressWarnings("unused")
+  private double cellErrorIndicator2(List<Node> nodeList) {
     double e1 = equivalentStrain((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
     double e2 = equivalentStrain((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
     double e3 = equivalentStrain((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
@@ -1891,7 +1899,39 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     return Math.max(e13, Math.max(e12, e23));
   }
   
-  
+  /**
+   * This method calculates an error based on the nodal strain energy of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return cell error
+   */
+  @SuppressWarnings("unchecked")
+  private double cellErrorIndicator(List<Node> nodeList) {
+    IVector s1 = ((HashMap<String, IVector>) nodeList.get(0).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+    IVector s2 = ((HashMap<String, IVector>) nodeList.get(1).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+    IVector s3 = ((HashMap<String, IVector>) nodeList.get(2).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("DIVAR");
+    
+    IVector e1 = ((HashMap<String, IVector>) nodeList.get(0).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+    IVector e2 = ((HashMap<String, IVector>) nodeList.get(1).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+    IVector e3 = ((HashMap<String, IVector>) nodeList.get(2).getNodeValues().get("CONSTITUTIVE_VARIABLE")).get("IVAR");
+    
+    IVector ds12 = s1.sub2(s2);
+    IVector ds23 = s2.sub2(s3);
+    IVector ds13 = s1.sub2(s3);
+    
+    IVector de12 = e1.sub2(e2);
+    IVector de23 = e2.sub2(e3);
+    IVector de13 = e1.sub2(e3);
+        
+    double u12 = 0.5 * de12.dot(ds12);  
+    double u23 = 0.5 * de23.dot(ds23);
+    double u13 = 0.5 * de13.dot(ds13);
+    
+    double e12 = Math.abs(u12);
+    double e23 = Math.abs(u23);
+    double e13 = Math.abs(u13);
+    
+    return Math.max(e13, Math.max(e12, e23));
+  }
   
 //  /**
 //   *   
