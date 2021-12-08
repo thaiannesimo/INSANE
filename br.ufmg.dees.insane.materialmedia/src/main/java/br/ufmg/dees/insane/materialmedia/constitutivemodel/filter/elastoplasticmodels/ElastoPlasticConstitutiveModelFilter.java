@@ -88,15 +88,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, am, mat, cv, previous);
   }
   
-  @Override
-  public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-<<<<<<< HEAD
-    this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, cpm, mat, cv, previous);
-=======
-   // this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, cpm, mat, cv, previous);
->>>>>>> branch 'GFEM_SHELL_MODEL' of https://git.insane.dees.ufmg.br/insane/insane.git
-  }
-  
   public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
     return mat.getMaterialValues(PhaseFieldGeneralMaterial.W_0);
   }
