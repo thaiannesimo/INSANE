@@ -70,5 +70,7 @@ public interface NonLinearAnalysisModel {
    */
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 
+  public IMatrix getNonLinearInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+
 }
 

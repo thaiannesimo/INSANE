@@ -164,24 +164,32 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
     IVector cAlpha = (IVector) cv.get(SlfepCmFsVonMises.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
-    int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
-
+   // int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
+    int size = pPs.getSize() + pAlpha.getSize();
+    
     IVector vPps = new IVector(size);
-    for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
+    //for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
+    for (int i = 0; i < pPs.getSize(); i++) {
       vPps.setElement(i, pPs.getElement(i));
     }
-    for (int i = am.getNumberOfInternalVariables(); i < size; i++) {
-      vPps.setElement(i, pAlpha.getElement(i - am.getNumberOfInternalVariables()));
+    //for (int i = am.getNumberOfInternalVariables(); i < size; i++) {
+    for (int i = pPs.getSize(); i < size; i++) {
+      //vPps.setElement(i, pAlpha.getElement(i - am.getNumberOfInternalVariables()));
+      vPps.setElement(i, pAlpha.getElement(i - pPs.getSize()));
     }
 
     IVector vCps = new IVector(size);
-    for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
+    //for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
+    for (int i = 0; i < cPs.getSize(); i++) {
       vCps.setElement(i, cPs.getElement(i));
     }
-    for (int i = am.getNumberOfInternalVariables(); i < size; i++) {
+    /*for (int i = am.getNumberOfInternalVariables(); i < size; i++) {
       vCps.setElement(i, cAlpha.getElement(i - am.getNumberOfInternalVariables()));
-    }
-
+    }*/
+    for (int i = cPs.getSize(); i < size; i++) {
+//    vCps.setElement(i, cAlpha.getElement(i - cpm.getNumberOfInternalVariables()));
+      vCps.setElement(i, cAlpha.getElement(i - cPs.getSize()));
+  }
     IVector r = new IVector(fYg.getSize());
     IVector aux1 = vCps.add2(vPps);
     r = aux1.add2(fYg);
@@ -195,7 +203,8 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
     IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
     int size = dfds.getSize() + dfdq.getSize();
     IVector fYg = new IVector(size);
-    for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+    //for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+    for (int i = 0; i < dfds.getSize(); i++) {
       fYg.setElement(i, dfds.getElement(i));
     }
     for (int i = dfds.getSize(); i < fYg.getSize(); i++) {

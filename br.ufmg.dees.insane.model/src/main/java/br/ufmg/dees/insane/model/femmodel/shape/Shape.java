@@ -292,10 +292,12 @@ public abstract class Shape {
     is.add(new LinearCubic1DCart());
     is.add(new Mzc());
     is.add(new Q4());
+    is.add(new Q4Deg());
     is.add(new Q8());
     is.add(new Q8QP1());
     is.add(new Q8QP2());
     is.add(new Q8QPc());
+    is.add(new Q8Deg());
     is.add(new Q9());
     is.add(new Q9H());
     is.add(new Q16());
@@ -495,8 +497,14 @@ public abstract class Shape {
     if (s.equals(FlatShellT6.class.getSimpleName())) {
       return new FlatShellT6();
     }
-    if (s.equals(FlatShellQ4.class.getSimpleName())) {
+    if (s.equals(FlatShellT10.class.getSimpleName())) {
       return new FlatShellT10();
+    }
+    if (s.equals(Q4Deg.class.getSimpleName())) {
+      return new Q4Deg();
+    }
+    if (s.equals(Q8Deg.class.getSimpleName())) {
+      return new Q8Deg();
     }
     return null;
   }

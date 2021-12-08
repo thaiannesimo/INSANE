@@ -96,5 +96,10 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
   public String getCoefficientCLabel() {
     return "Stiffness";
   }
+  
+  @Override
+  public String getNodalVectorLabel() {
+    return "NodalVector";
+  }
 
 }

@@ -269,7 +269,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
    * @return Theta.
    */
   protected double getTheta(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor sig = (Tensor) cv.get(SlfepCmMohrCoulomb.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
       double j2 = this.getJ2(cv);
@@ -286,6 +286,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     }
     return trSig;
   }
+
 
   /**
    * getDfdTheta.
@@ -344,7 +345,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
       double sinp = Math.sin(mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE));
       double cosp = Math.cos(mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE));
       double p = this.getI1(cv) / 3.0;
-      double phi = Math.sqrt(j2) * (cos - sin * sinp / Math.sqrt(3.0)) + p * sinp + (q - sy) * cosp;
+      double phi = Math.sqrt(j2) * (cos - sin * sinp / Math.sqrt(3.0)) + p * sinp - (q + sy) * cosp/2.0;
       return phi;
     }
   }

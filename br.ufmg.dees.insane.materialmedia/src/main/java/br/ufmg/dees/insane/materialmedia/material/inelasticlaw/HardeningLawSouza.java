@@ -65,7 +65,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
     this.setLabel("HSESouza");
     super.setInelasticLawValues(parameters);
 
-    // this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+    //this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
     this.setA(parameters.get(InelasticLaw.A));
     this.setB(parameters.get(InelasticLaw.B));
     this.setFy(parameters.get(InelasticLaw.FY));
@@ -89,7 +89,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
     double hsm = InelasticLaw.ZERO;
     double eps = this.getKappa0() + e;
     if (eps >= this.getKappa0()) {
-      hsm = b * a * Math.exp(-b * e);
+      hsm = a * b * Math.exp(-b * eps) + hardeningModulus;
     }
     return hsm;
   }

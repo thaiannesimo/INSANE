@@ -752,4 +752,10 @@ public class Axisymmetric extends NonLinearAxisymmetric implements Serializable 
 
   }
 
+  @Override
+  public IMatrix getNonLinearInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

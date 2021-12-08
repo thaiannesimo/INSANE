@@ -242,7 +242,13 @@ public abstract class NonLinearPlaneShell extends AnalysisModel implements NonLi
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix bm = ((NonLinearAnalysisModel) this.getPlaneAnalysisModel()).getNonLinearInternalVariablesOperator(d, d2, n, c);
     return bm;
-  }  
+  }
+  
+  @Override
+  public IMatrix getNonLinearInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    IMatrix bm = ((NonLinearAnalysisModel) this.getPlaneAnalysisModel()).getNonLinearInternalVariables(d, d2, n, c);
+    return bm;
+  }
   
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
@@ -528,5 +534,5 @@ public abstract class NonLinearPlaneShell extends AnalysisModel implements NonLi
     }
     return localCoords;
   }
-
+ 
 }

@@ -864,7 +864,12 @@ public class GFemElement extends ParametricElement {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix u = this.getCartesianNodalDisplacementsMatrix();
     IMatrix d = shape.getDerivedShapeFunction(a, this);
-    IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
+    IMatrix d2;
+    if (analysisModel instanceof GFemMarguerrePlaneShell) {
+      d2 = shape.getOriginalShape().getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
+    } else {
+      d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
+    }
     IMatrix n = shape.getShapeFunction(a, this);
     IMatrix c = this.getUpdatedCartesianNodalCoordsMatrix();
     return ((GFemNonLinearAnalysisModel) analysisModel).getAlmansiInternalVariables(d, d2, n, c, u);

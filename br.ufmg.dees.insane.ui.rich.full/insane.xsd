@@ -1570,6 +1570,7 @@
         <xs:element minOccurs="0" ref="PreVelocities" />
         <xs:element minOccurs="0" ref="Mass" />
         <xs:element minOccurs="0" ref="Damping" />
+        <xs:element minOccurs="0" ref="NodalVector" />
         <xs:element minOccurs="0" ref="Stiffness" />
         <xs:element minOccurs="0" ref="Displacements" />
         <xs:element minOccurs="0" ref="Velocities" />
@@ -1598,6 +1599,7 @@
   <xs:element name="PreVelocities" type="xs:string" />
   <xs:element name="Mass" type="xs:string" />
   <xs:element name="Damping" type="xs:string" />
+  <xs:element name="NodalVector" type="xs:string" />
   <xs:element name="Stiffness" type="xs:string" />
   <xs:element name="Displacements" type="xs:string" />
   <xs:element name="Velocities" type="xs:string" />
@@ -2618,6 +2620,7 @@
         <xs:element minOccurs="0" ref="PreVelocities" />
         <xs:element minOccurs="0" ref="Mass" />
         <xs:element minOccurs="0" ref="Damping" />
+        <xs:element minOccurs="0" ref="NodalVector" />
         <xs:element minOccurs="0" ref="Stiffness" />
         <xs:element minOccurs="0" ref="Displacements" />
         <xs:element minOccurs="0" ref="Velocities" />

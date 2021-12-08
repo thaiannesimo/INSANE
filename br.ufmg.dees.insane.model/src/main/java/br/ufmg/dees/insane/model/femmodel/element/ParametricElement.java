@@ -159,7 +159,6 @@ public abstract class ParametricElement extends Element {
   public IVector getCartesianPointCoords(double[] point) {
     IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
-
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
     return pointCoords;
   }

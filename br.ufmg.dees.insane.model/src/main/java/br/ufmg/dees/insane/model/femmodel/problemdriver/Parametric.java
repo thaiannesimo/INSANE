@@ -108,7 +108,7 @@ public class Parametric extends SolidMech {
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
-      IMatrix matrixC = degeneration.mountC();
+      IMatrix matrixC = degeneration.mountCs();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);

@@ -113,6 +113,7 @@ public class FillHedsFromElementsData {
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4Deg")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HpCloudMfreeCell.Q4")
@@ -189,6 +190,7 @@ public class FillHedsFromElementsData {
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ8")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8Deg")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HpQuadrilateralCell.Q8")

@@ -138,6 +138,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The coefficient C. */
   public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
+  
+  /** The coefficient V3. */
+  public static final String NODAL_V3 = "NODAL_V3";
 
   /** The type of enrichment. */
   public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";

@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm.ReturnNotAchieved;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -58,10 +57,6 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, tau);
-      //cv.put(ElastoPlasticConstitutiveModelFilter.KIRCHHOFF_STRESS_TENSOR, tau);
-      //Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
-      //cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-      //
       filter.getApex(am, mat, cv);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);
@@ -69,6 +64,7 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       // computing the yielding condition
       double f = filter.getLoadingFunction(am, mat, cv, previous);
       // computing the residual flow rule
+   // computing the residual flow rule
       IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
 
       // checking the convergence of the process
@@ -124,8 +120,7 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
 
       k++;
     } while (!conv);
-    Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
-    cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 

@@ -478,11 +478,11 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   /**
    * Returns the log strain tensor.
    * @param vector vector
-   * @param am am
+   * @param cpm cpm
    * @return the the log strain tensor
    */
   public Tensor getlogStrain(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-    IMatrix Be = (IMatrix) cv.get(SlfepCmFsVonMises.CAUCHY_GREEN);
+    IMatrix Be = (IMatrix) cv.get(ElastoPlasticConstitutiveModelFilter.CAUCHY_GREEN);
     Tensor LS = new Tensor(2);
     LS.setElement(0, 0, Math.log(Be.getElement(0, 0))/2);
     LS.setElement(0, 1, Math.log(1 + Be.getElement(0, 1))/2);
@@ -504,7 +504,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    * @return the the log strain tensor
    */
   public Tensor getlogStrain(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    IMatrix Be = (IMatrix) cv.get(SlfepCmFsVonMises.CAUCHY_GREEN);
+    IMatrix Be = (IMatrix) cv.get(ElastoPlasticConstitutiveModelFilter.CAUCHY_GREEN);
     Tensor LS = new Tensor(2);
     LS.setElement(0, 0, Math.log(Be.getElement(0, 0))/2);
     LS.setElement(0, 1, Math.log(1 + Be.getElement(0, 1))/2);

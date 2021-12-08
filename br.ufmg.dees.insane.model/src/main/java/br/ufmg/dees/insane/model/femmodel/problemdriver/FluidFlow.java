@@ -206,6 +206,12 @@ public class FluidFlow extends ProblemDriver {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  @Override
+  public String getNodalVectorLabel() {
+     // TODO Auto-generated method stub
+    return null;
+  }
 
   @Override
   public boolean isCombinable(AnalysisModel am) {

@@ -2309,6 +2309,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                   node.setNodeValues(Node.COEFFICIENTS_B, dpv);
                 } // end of Read "<Damping ...>"
+                
+             // Read "<NodalVector ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getNodalVectorLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.NODAL_V3, dpv);
+                } // end of Read "<NodalVector ...>"
 
                 // Read "<PreDisplacements ...>"
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getStateVariableLabel()));

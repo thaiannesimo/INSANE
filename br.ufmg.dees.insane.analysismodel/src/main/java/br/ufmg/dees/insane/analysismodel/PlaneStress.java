@@ -594,4 +594,9 @@ public class PlaneStress extends NonLinearPlane implements Serializable {
     return temperatureAffectedInternalVariables;
   }
 
+  @Override
+  public IMatrix getNonLinearInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    return null;
+  }
+
 }

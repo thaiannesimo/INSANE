@@ -100,11 +100,11 @@ public class Implex extends ReturnMappingAlgorithm {
       IMatrix compliance = am.getDualInternalVariablesOperator(mat.getPs());
       IVector yieldGradStress = filter.getYieldGradStress(am, mat, cv, previous);
       IVector yieldGradInternalVar = filter.getYieldGradInternalVar(am, mat, cv, previous);
-      IVector aux4 = yieldGradInternalVar.scale2(dGamma);
       double aux1 = yieldGradStress.dot(compliance.mul(yieldGradStress));
       double aux2 = yieldGradInternalVar.dot(d.mul(yieldGradInternalVar));
       double d2Gamma = f / (aux1 + aux2);
       IVector aux3 = yieldGradStress.scale2(d2Gamma);
+      IVector aux4 = yieldGradInternalVar.scale2(dGamma);
             
       // 4. Update state variables and consistency parameter
       Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);

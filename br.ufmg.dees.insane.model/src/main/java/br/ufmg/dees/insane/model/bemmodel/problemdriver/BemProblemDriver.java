@@ -508,6 +508,11 @@ public class BemProblemDriver extends ProblemDriver {
   public String getCoefficientCLabel() {
     return "Stiffness";
   }
+  
+  @Override
+  public String getNodalVectorLabel() {
+    return "NodalVector";
+  }
 
   @Override
   public IMatrix getA(Element e) {

@@ -521,6 +521,12 @@ public abstract class ProblemDriver implements Serializable {
    * @return a String with the coefficient C
    */
   public abstract String getCoefficientCLabel();
+  
+  /**
+   * A method to obtain a descritive text for the Nodal Vector.
+   * @return a String with the Nodal Vector 
+   */
+  public abstract String getNodalVectorLabel();
 
   /**
    * Checks if an given analysisModel is combinable with this problem driver.
@@ -580,6 +586,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("HpCloudParametricSCNI")) {
       return new HpCloudParametricScni();
+    }
+    if (s.equals("DegShellNonLinearTl")) {
+      return new DegShellNonLinearTl();
     }
     if (s.equals("FlatShellNonLinearTl")) {
       return new FlatShellNonLinearTl();

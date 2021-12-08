@@ -1149,6 +1149,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
     }
+    if (s.equals(DegeneratedShell.class.getSimpleName())) {
+      return new DegeneratedShell();
+    }
     if (s.equals(DiscreteKirchhoffQuadrilateralPlate.class.getSimpleName())) {
       return new DiscreteKirchhoffQuadrilateralPlate();
     }

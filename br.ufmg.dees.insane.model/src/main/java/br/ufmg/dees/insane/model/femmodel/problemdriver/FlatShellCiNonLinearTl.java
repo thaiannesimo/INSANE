@@ -108,6 +108,7 @@ public class FlatShellCiNonLinearTl extends Parametric {
       IMatrix apt = ((Colocation) shape).getApt(naturalCoords, cartesianNodalCoordsMatrix);
       matrixB = this.modifyInternalVariableOperator(matrixB, this.getSubstituteMatrix(j, apt, c, bc), cartesianNodalCoordsMatrix);
       IMatrix matrixB1 = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix, displacements);
+      matrixB1 = this.modifyInternalVariableOperator(matrixB1, this.getSubstituteMatrix(j, apt, c, bc), cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB1 = degeneration.internalVariableOperatorModifier(matrixB1); // CHECK
       matrixB.add(matrixB1);

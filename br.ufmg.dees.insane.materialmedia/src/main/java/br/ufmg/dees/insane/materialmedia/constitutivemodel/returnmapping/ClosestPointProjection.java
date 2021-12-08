@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm.ReturnNotAchieved;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -79,7 +78,9 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       // rule and the
       // hardening law
       // computing the elastic stresses    
-      Tensor sigma = filter.getSigma(plasticStrain, am, e, mat, cv, previous);      
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+      Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       //
       filter.getApex(am, mat, cv);
@@ -161,13 +162,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
       throws ReturnNotAchieved {
   // Simo and Hughes "Closest Point" Algorithm
-    IMatrix gradStrain = cpm.getActiveGradDeformationTensor(e);
-    IMatrix Be = gradStrain.mul2(gradStrain.transpose3());
-    cv.put(ElastoPlasticConstitutiveModelFilter.CAUCHY_GREEN, Be);
-    Tensor totalStrain = filter.getlogStrain(e, cpm, mat, cv);
-    IVector strainVector = cpm.getActiveInternalVariablesVector(totalStrain.getTensor());
-    Tensor tau = new Tensor(2);
-    cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, strainVector);
+    Tensor totalStrain = new Tensor(2);
+    totalStrain.setTensor(cpm.getActiveInternalVariablesTensor(e));
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
@@ -182,8 +178,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(cpm, mat, cv);
-      tau = elasticTensor.ijkldotkl(elasticStrain);
-      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, tau);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
+      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
       q = filter.getInternalVariables(cpm, mat, alpha, cv);
       cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
@@ -245,8 +241,7 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 
       k++;
     } while (!conv);
-    Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
-    cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+    
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
@@ -259,5 +254,6 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
     
   }
 
- 
 }
+
+ 

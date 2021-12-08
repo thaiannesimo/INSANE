@@ -169,4 +169,10 @@ public class Line3D extends NonLinearLine3D {
     return b;
   }
 
+  @Override
+  public IMatrix getNonLinearInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

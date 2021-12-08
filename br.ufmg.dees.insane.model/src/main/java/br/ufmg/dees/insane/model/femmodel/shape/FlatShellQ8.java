@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.femmodel.shape;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 /**
  * A class representing shape for flat shell element.
  * @author Samuel Silva Penna
@@ -49,5 +52,6 @@ public class FlatShellQ8 extends Q8 implements FlatShellShape {
   public Shape getMembraneShapeFunction() {
     return new Q8();
   }
+  
+ }
 
-}

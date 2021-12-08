@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.DegeneratedShell;
 import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.analysismodel.nonlinear.NonLinearPlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
@@ -704,14 +706,47 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
+    int position2 = this.getIncidence().size();
+    if (analysisModel instanceof DegeneratedShell) {
+      cN = new IMatrix(this.getIncidence().size() * 2, this.getAnalysisModel().getDominion());
+      while (nds.hasNext()) {
+        Node node = nds.next();
+        for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+          cN.setElement((position), i, node.getCoords()[i]);
+          cN.setElement((position2), i, node.getNodeValues(Node.NODAL_V3).getDoublePointValue(i));
+        }
+        position++;
+        position2++;
+      }
+    }else {
+      while (nds.hasNext()) {
+        Node node = nds.next();
+        for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+          cN.setElement((position), i, node.getCoords()[i]);
+        }
+        position++;
+      }
+    }
+    return (cN);
+  }
+  
+  /**
+   * Returns the cartesian nodal coordinates matrix of this Element.
+   * 
+   * @return The cartesian nodal coordinates matrix.
+   */
+  public IMatrix getCartesianNodalVectorCoordsMatrix() {
+    IMatrix cNV = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int position = 0;
     while (nds.hasNext()) {
       Node node = nds.next();
       for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-        cN.setElement((position), i, node.getCoords()[i]);
+        cNV.setElement((position), i, node.getNodeValues(Node.NODAL_V3).getDoublePointValue(i));
       }
       position++;
     }
-    return (cN);
+    return (cNV);
   }
 
   /**
@@ -732,13 +767,27 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getGeometricDominion());
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
+    int position2 = this.getIncidence().size();
+    if (analysisModel instanceof DegeneratedShell) {
+      cN = new IMatrix(this.getIncidence().size() * 2, this.getAnalysisModel().getDominion());
+      while (nds.hasNext()) {
+        Node node = nds.next();
+        for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+          cN.setElement((position), i, node.getCoords()[i]);
+          cN.setElement((position2), i, node.getNodeValues(Node.NODAL_V3).getDoublePointValue(i));
+        }
+        position++;
+        position2++;
+      }
+    }else {
     while (nds.hasNext()) {
       Node node = nds.next();
       for (int i = 0; i < this.getAnalysisModel().getGeometricDominion(); i++) {
         cN.setElement((position), i, node.getCoords()[i]);
+       }
+       position++;
       }
-      position++;
-    }
+     }
     return (cN);
   }
 
@@ -754,14 +803,31 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
     ListIterator<ElementNode> nodes = incidence.listIterator();
     int j = 0;
-    while (nodes.hasNext()) {
-      ElementNode node = nodes.next();
+    int k = 0;
+    if (analysisModel instanceof DegeneratedShell) {
+      elmNodeCoords = new IVector(6 * this.getIncidence().size());
+      IMatrix cartesianNodalV3 = getCartesianNodalVectorCoordsMatrix();
+      while (nodes.hasNext()) {
+        ElementNode node = nodes.next();
+        
+        for (int i = 0; i < 3; i++) {
+          elmNodeCoords.setElement(i + j, node.getCoords()[i]);
+          elmNodeCoords.setElement(i + j + 3 * cartesianNodalV3.getNumRow(), cartesianNodalV3.getElement(k, i));
+         }
+        // j = j + this.getAnalysisModel().getDominion();
+         j = j + 3;
+         k = k + 1;
+       } 
+     } else {    
+     while (nodes.hasNext()) {
+       ElementNode node = nodes.next();
       // for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-      for (int i = 0; i < 3; i++) {
-        elmNodeCoords.setElement(i + j, node.getCoords()[i]);
-      }
+       for (int i = 0; i < 3; i++) {
+         elmNodeCoords.setElement(i + j, node.getCoords()[i]);
+       }
       // j = j + this.getAnalysisModel().getDominion();
-      j = j + 3;
+       j = j + 3;
+     }
     }
     return (elmNodeCoords);
   }
@@ -913,7 +979,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
       matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
-    IVector res = (matrixB.mul(t.mul(displ)));
+    IVector res;
+    if (analysisModel instanceof DegeneratedShell) {
+    res = (t.mul(matrixB.mul(displ)));
+    } else {
+    res = (matrixB.mul(t.mul(displ))); 
+    }
     return res;
   }
   
@@ -931,7 +1002,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
     IMatrix matrixB;
     if (analysisModel instanceof PlaneShell) {
       matrixB = ((PlaneShell) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
-    } else {
+    } if (analysisModel instanceof NonLinearPlaneShell) {
+      matrixB = ((NonLinearPlaneShell) analysisModel).getNonLinearInternalVariables(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    }else {
       matrixB = ((NonLinearAnalysisModel) analysisModel).getNonLinearInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     }
     matrixB = dg.nonLinearInternalVariableOperatorModifier(matrixB);
