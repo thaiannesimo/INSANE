@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -25,6 +27,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -71,6 +74,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
 
+  private static final DecimalFormat df = new DecimalFormat("0.00");
+
   // END ATTRIBUTES
 
   // # BEGIN METHODS #z
@@ -90,6 +95,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     ArrayList<Double> sifs = this.getStressIntensityFactors();
     System.out.println("KI= " + sifs.get(0));
     System.out.println("KII= " + sifs.get(1));
+
+    this.printLatex(0);
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -132,6 +139,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     System.out.println("\nSolving Global Problem");
 
+    if (this.globalSolverType == 1) {
+      this.setGlobalAssembler(new GFemAssembler());
+    }
+
+    else {
+      this.setGlobalAssembler(new GFemAssemblerSparse());
+    }
+
     this.setUpGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
@@ -154,6 +169,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
 
     globalSolution.setSolverType(this.getGlobalSolverType());
+
+    if (this.isImposeAsymptoticSolution()) {
+      ((SteadyState) globalSolution).getSel().setAsymptoticProblem(true);
+    }
 
     // PROBLEMA ASSINTÃ“TICO:
     // if (!((GFemModel)
@@ -264,10 +283,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
-    if (this.isLocalProblemAdaptivity()) {
-      // Setting the initial polynomial order (in case of p1 in the input file)
-      this.setInitialPolyOrder();
-    }
+    // Setting the initial polynomial order (in case of p1 in the input file)
+    this.setInitialPolyOrder();
 
     // Creating the polynomial enrichments:
     ((GlobalSetuperGfem) this.globalSetuper).createPolynomialEnrichments();
@@ -356,17 +373,23 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         System.out.println("\nEnriching nodes with the following polynomial order:");
 
         // L = 1:
-        if (this.isOneLayerEnrichment()) {
+        if (this.isOneLayerEnrichment() || this.isTwoLayersEnrichment()) {
 
           if (this.isMinOrder()) {
             this.enrichingCloudNodesMinimumOrder(selectedCloudsChecked);
 
           } else if (this.isMaxOrder()) {
             this.enrichingCloudNodesMaximumOrder(selectedCloudsChecked);
-          } 
-          
-          else if(this.isMixedOrder()) {
-            this.enrichingCloudNodesMixedOrder(selectedCloudsChecked);
+          }
+
+          else if (this.isMixedOrder()) {
+
+            if (this.isTwoLayersEnrichment()) {
+              this.enrichingCloudNodesTwoLayersMixedOrder(selectedCloudsChecked);
+            } else {
+              this.enrichingCloudNodesMixedOrder(selectedCloudsChecked);
+            }
+
           }
           this.selectedNodesList.add(this.selectedNodesNumber);
 
@@ -376,8 +399,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         else {
           this.enrichWithPolynomials(selectedCloudsChecked);
         }
-
-      
 
         // Preparing the model:
         ((GlobalSetuperGfem) globalSetuper).setUpGlobalProblemAdaptivity();
@@ -404,7 +425,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // Checking the global error again:
         stopGlobalError = this.checkGlobalError();
 
-        if (this.isOneLayerEnrichment()) {
+        if (this.isOneLayerEnrichment() || this.isTwoLayersEnrichment()) {
           // Ao final da iteração, atualizar o grau de cada nó:
           for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
@@ -414,7 +435,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
           }
         }
-        
+
         if (this.isLatexFigures()) {
           this.printLatex(iter);
         }
@@ -455,10 +476,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       do {
         iter++;
 
-        if (iter != 1) {
-          this.setEnrichmentController(0.8);
-
-        }
+    
 
         System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
 
@@ -542,35 +560,15 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         if (iter == 1) {
           if (this.isOneLayerEnrichment()) {
             ArrayList<Node> newNodeslist = this.addAditionalLayer(selectedCloudsChecked);
-
             newNodeslist = this.checkCrackFunctionsEnrichment(newNodeslist);
-
-            // ArrayList<Node> nodes =
-            // this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
-            // ArrayList<Node> newNodeslist = new ArrayList<Node>();
-            // newNodeslist.add(nodes.get(260));
-            // newNodeslist.add(nodes.get(261));
-            // newNodeslist.add(nodes.get(262));
-            // newNodeslist.add(nodes.get(263));
-            // newNodeslist.add(nodes.get(264));
-            //
-            // newNodeslist.add(nodes.get(242));
-            // newNodeslist.add(nodes.get(243));
-            //
-            // newNodeslist.add(nodes.get(221));
-            // newNodeslist.add(nodes.get(222));
-            //
-            // newNodeslist.add(nodes.get(200));
-            // newNodeslist.add(nodes.get(201));
-            //
-            // newNodeslist.add(nodes.get(176));
-            // newNodeslist.add(nodes.get(177));
-            // newNodeslist.add(nodes.get(178));
-            // newNodeslist.add(nodes.get(179));
-            // newNodeslist.add(nodes.get(180));
-
             this.enrichWithCrackFunctions(newNodeslist);
+//          }
+//          else {
+//            selectedCloudsChecked = this.checkCrackFunctionsEnrichment(selectedCloudsChecked);
+//            this.enrichWithCrackFunctions(selectedCloudsChecked);
           }
+          
+          
         } else {
 
           // i > 1: Poly enrichments:
@@ -629,6 +627,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             }
 
           }
+        }
+
+        if (this.isLatexFigures()) {
+          this.printLatex(iter);
         }
 
         // repeat until the global error is achieved or the last iteration is
@@ -1367,6 +1369,34 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         }
       }
 
+      if (this.isTwoLayersEnrichment()) {
+
+        ArrayList<Node> cloudNodes2 = new ArrayList<Node>();
+        for (Node cloudNode2 : cloudNodes) {
+          ArrayList<Element> cloud2 = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(cloudNode2);
+          for (Element cloudElement2 : cloud2) {
+
+            if (!cloud.contains(cloudElement2)) {
+              cloud.add(cloudElement2);
+            }
+
+            for (ElementNode elmN2 : cloudElement2.getIncidence()) {
+              Node cloudElementNode2 = elmN2.getNode();
+              if (!cloudNodes2.contains(cloudElementNode2)) {
+                cloudNodes2.add(cloudElementNode2);
+              }
+            }
+          }
+
+        }
+
+        for (Node n2 : cloudNodes2) {
+          if (!cloudNodes.contains(n2)) {
+            cloudNodes.add(n2);
+          }
+        }
+      }
+
       // Getting the minimum order of the cloud:
       int minOrder = this.getMinimumPolyOrder(cloud);
 
@@ -1390,6 +1420,71 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             this.currentEnrichedNodes.add(node);
           }
         }
+      }
+
+    }
+
+  }
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param largerErrorVertices
+   */
+  public void enrichingCloudNodesTwoLayersMixedOrder(ArrayList<Node> largerErrorVertices) {
+
+    for (Node largerErrorVertex : largerErrorVertices) {
+      // Getting the cloud:
+
+      ArrayList<Element> cloud = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(largerErrorVertex);
+
+      // Getting all nodes of the cloud:
+      ArrayList<Node> cloudNodes = new ArrayList<Node>();
+      for (Element cloudElement : cloud) {
+        for (ElementNode elmN : cloudElement.getIncidence()) {
+          Node cloudElementNode = elmN.getNode();
+          if (!cloudNodes.contains(cloudElementNode)) {
+            cloudNodes.add(cloudElementNode);
+          }
+        }
+      }
+
+      if (this.isTwoLayersEnrichment()) {
+
+        ArrayList<Node> cloudNodes2 = new ArrayList<Node>();
+        for (Node cloudNode2 : cloudNodes) {
+          ArrayList<Element> cloud2 = ((LocalSetuperGfem) this.localSetuper).getGlobalNodeCloud(cloudNode2);
+          for (Element cloudElement2 : cloud2) {
+
+            for (ElementNode elmN2 : cloudElement2.getIncidence()) {
+              Node cloudElementNode2 = elmN2.getNode();
+              if (!cloudNodes2.contains(cloudElementNode2)) {
+                cloudNodes2.add(cloudElementNode2);
+              }
+            }
+          }
+
+        }
+
+        for (Node n2 : cloudNodes2) {
+          if (!cloudNodes.contains(n2)) {
+            cloudNodes.add(n2);
+          }
+        }
+      }
+
+      for (Node node : cloudNodes) {
+
+        int previousOrder = node.getPolynomialOrder();
+
+        if (previousOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
+          this.enrichWithPolynomials(node, (previousOrder + 1));
+          node.setEnrichedCurrentIteration(true);
+          this.currentEnrichedNodes.add(node);
+        }
+
       }
 
     }
@@ -1450,7 +1545,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
   }
-  
+
   public void enrichingCloudNodesMixedOrder(ArrayList<Node> largerErrorVertices) {
 
     for (Node largerErrorVertex : largerErrorVertices) {
@@ -1469,13 +1564,12 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         }
       }
 
-
       for (Node node : cloudNodes) {
-        
+
         int previousOrder = node.getPolynomialOrder();
-        
-        if(previousOrder <this.getMaxPolyOrder()) {
-          this.enrichWithPolynomials(node, (previousOrder +1));
+
+        if (previousOrder < this.getMaxPolyOrder()) {
+          this.enrichWithPolynomials(node, (previousOrder + 1));
         }
 
       }
@@ -1483,9 +1577,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
   }
-  
-  
-  
 
   /**
    * This method calculates the minimum polynomial order of the cloud.
@@ -2527,94 +2618,179 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("\\documentclass[a4paper,12pt,twocolumn]{article}\n" + "\n" + "\\usepackage{xcolor}\n" + "\n" + "\\definecolor{azul}{RGB}{0,128,255}\n"
           + "\\definecolor{verde}{RGB}{0,176,88}\n" + "\\definecolor{laranja}{RGB}{251,125,0}\n" + "\n" + "\n" + "\\usepackage{pgfplots}");
 
-      System.out.println(
-          "\\begin{document}\n" + "\n" + "\n" + "\n" + "\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
+      if (this.isMesh10()) {
+        System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
+            + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
+            + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
+            + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
+            + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
+            + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "    \n" + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "   \n"
+            + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "      \n" + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "    \n"
+            + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \n" + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \n"
+            + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "    \n" + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \n"
+            + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \n" + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "    \n"
+            + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
+            + "       \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n" + "     \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n" + "        \n"
+            + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n" + "          \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n" + "     \n"
+            + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n" + "      \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n" + "          \n"
+            + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n" + "        \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n" + "           \n"
+            + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n" + "      \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
+      }
+
+      else if (this.isMesh20()) {
+        System.out.println("\\begin{document}\n" + "\n" + "\n" + "\n" + "\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n"
+            + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n" + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n"
+            + "      ticks = none,\n" + "      axis lines = none,  \n" + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n"
+            + "            axis on top,\n" + "            point meta min=-4.0,\n" + "            point meta max=1.6,\n" + "                   ]\n"
+            + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n" + "        %Crack:\n"
+            + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
+            + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
+            + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
+            + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
+            + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
+            + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
+            + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
+            + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
+            + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
+            + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
+            + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
+            + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
+            + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
+            + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
+            + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
+            + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
+            + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
+            + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
+            + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
+            + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
+            + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
+            + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
+      }
+
+      ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
+
+      for (Node node : nodesList) {
+
+        IPoint3d point = node.getPoint();
+        double x = point.getX();
+        double y = point.getY();
+
+        double xLatex = -0.5 + 20 * x;
+        double yLatex = -0.5 + 20 * y;
+
+        int order = node.getPolynomialOrder();
+
+        String color = null;
+
+        if (order > 0) {
+          if (order == 1) {
+            color = "azul";
+          } else if (order == 2) {
+            color = "verde";
+          } else if (order == 3) {
+            color = "laranja";
+          }
+
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+
+          ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+          if (!enrich.isEmpty()) {
+            for (EnrichmentType e : enrich) {
+              if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              }
+              
+              else if(e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+                if(((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                }
+                
+              }
+            }
+          }
+        }
+
+        else {
+
+          ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+          if (!enrich.isEmpty()) {
+            for (EnrichmentType e : enrich) {
+              if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              }
+              
+              else if(e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+                if(((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                }
+                
+              }
+            }
+          }
+
+        }
+      }
+
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + " }");
+
+      System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
+    }
+
+    else {
+
+      if (this.isMesh20()) {
+
+        System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
+            + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
+            + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
+            + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
+            + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
+            + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
+            + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
+            + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
+            + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
+            + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
+            + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
+            + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
+            + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
+            + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
+            + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
+            + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
+            + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
+            + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
+            + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
+            + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
+            + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
+            + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
+            + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
+            + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
+            + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
+            + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
+
+      }
+
+      else {
+        if (this.isMesh10()) {
+          System.err.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
               + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
               + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
               + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
               + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
-              + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
-              + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
-              + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
-              + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
-              + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
-              + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
-              + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
-              + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
-              + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
-              + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
+              + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "    \n" + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "   \n"
+              + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "      \n" + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "    \n"
+              + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \n" + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \n"
+              + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "    \n" + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \n"
+              + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \n" + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "    \n"
               + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
-              + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
-              + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
-              + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
-              + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
-              + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
-              + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
-              + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
-              + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
-              + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
-              + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
-      ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
-
-      for (Node node : nodesList) {
-
-        IPoint3d point = node.getPoint();
-        double x = point.getX();
-        double y = point.getY();
-
-        double xLatex = -0.5 + 20 * x;
-        double yLatex = -0.5 + 20 * y;
-
-        int order = node.getPolynomialOrder();
-
-        String color = null;
-
-        if (order > 0) {
-          if (order == 1) {
-            color = "azul";
-          } else if (order == 2) {
-            color = "verde";
-          } else if (order == 3) {
-            color = "laranja";
-          }
-
-          System.out.println("\\node[fill=" + color + ",circle,scale=0.5] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              + "       \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n" + "     \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n" + "        \n"
+              + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n" + "          \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n" + "     \n"
+              + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n" + "      \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n" + "          \n"
+              + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n" + "        \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n" + "           \n"
+              + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n" + "      \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
         }
       }
-
-      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + "}");
-
-      System.out.println(" \\end{center}\n" + "  \\end{figure}\n" + "\n" + "\n" + "\n" + "\\end{document}");
-
-    }
-
-    else {
-      System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=10cm, width=10cm, grid=none,\n"
-          + "            view={0}{90},   \n" + "           xmin= 0.0, xmax=20.0,      \n" + "      ymin=0.0, ymax=20.0,\n" + "      ticks = none,\n" + "      axis lines = none,  \n"
-          + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n"
-          + "            point meta max=1.6,\n" + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n"
-          + "        %Crack:\n" + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \n" + "            \n" + "            %Elements edges:\n" + "        \n"
-          + "      \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:-0.5,19.5); \n" + "     \\draw [black](axis cs:0.5,-0.5) -- (axis cs:0.5,19.5); \n"
-          + "     \\draw [black](axis cs:1.5,-0.5) -- (axis cs:1.5,19.5); \n" + "     \\draw [black](axis cs:2.5,-0.5) -- (axis cs:2.5,19.5); \n"
-          + "      \\draw [black](axis cs:3.5,-0.5) -- (axis cs:3.5,19.5); \n" + "       \\draw [black](axis cs:4.5,-0.5) -- (axis cs:4.5,19.5); \n"
-          + "       \\draw [black](axis cs:5.5,-0.5) -- (axis cs:5.5,19.5); \n" + "     \\draw [black](axis cs:6.5,-0.5) -- (axis cs:6.5,19.5); \n"
-          + "     \\draw [black](axis cs:7.5,-0.5) -- (axis cs:7.5,19.5); \n" + "     \\draw [black](axis cs:8.5,-0.5) -- (axis cs:8.5,19.5); \n"
-          + "      \\draw [black](axis cs:9.5,-0.5) -- (axis cs:9.5,19.5); \n" + "       \\draw [black](axis cs:10.5,-0.5) -- (axis cs:10.5,19.5); \n"
-          + "           \\draw [black](axis cs:11.5,-0.5) -- (axis cs:11.5,19.5); \n" + "     \\draw [black](axis cs:12.5,-0.5) -- (axis cs:12.5,19.5); \n"
-          + "      \\draw [black](axis cs:13.5,-0.5) -- (axis cs:13.5,19.5); \n" + "       \\draw [black](axis cs:14.5,-0.5) -- (axis cs:14.5,19.5); \n"
-          + "       \\draw [black](axis cs:15.5,-0.5) -- (axis cs:15.5,19.5); \n" + "     \\draw [black](axis cs:16.5,-0.5) -- (axis cs:16.5,19.5); \n"
-          + "     \\draw [black](axis cs:17.5,-0.5) -- (axis cs:17.5,19.5); \n" + "     \\draw [black](axis cs:18.5,-0.5) -- (axis cs:18.5,19.5); \n"
-          + "      \\draw [black](axis cs:19.5,-0.5) -- (axis cs:19.5,19.5); \n" + "  \n" + "           \n" + "            \\draw [black](axis cs:-0.5,-0.5) -- (axis cs:19.5,-0.5);       \n"
-          + "        \\draw [black](axis cs:-0.5,0.5) -- (axis cs:19.5,0.5); \n" + "     \\draw [black](axis cs:-0.5,1.5) -- (axis cs:19.5,1.5); \n"
-          + "      \\draw [black](axis cs:-0.5,2.5) -- (axis cs:19.5,2.5); \n" + "       \\draw [black](axis cs:-0.5,3.5) -- (axis cs:19.5,3.5); \n"
-          + "        \\draw [black](axis cs:-0.5,4.5) -- (axis cs:19.5,4.5); \n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:19.5,5.5); \n"
-          + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:19.5,6.5); \n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:19.5,7.5); \n"
-          + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:19.5,8.5); \n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:19.5,9.5); \n"
-          + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:19.5,10.5); \n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:19.5,11.5); \n"
-          + "          \\draw [black](axis cs:-0.5,12.5) -- (axis cs:19.5,12.5); \n" + "           \\draw [black](axis cs:-0.5,13.5) -- (axis cs:19.5,13.5); \n"
-          + "        \\draw [black](axis cs:-0.5,14.5) -- (axis cs:19.5,14.5); \n" + "         \\draw [black](axis cs:-0.5,15.5) -- (axis cs:19.5,15.5); \n"
-          + "          \\draw [black](axis cs:-0.5,16.5) -- (axis cs:19.5,16.5); \n" + "           \\draw [black](axis cs:-0.5,17.5) -- (axis cs:19.5,17.5); \n"
-          + "      \\draw [black](axis cs:-0.5,18.5) -- (axis cs:19.5,18.5); \n" + "       \\draw [black](axis cs:-0.5,19.5) -- (axis cs:19.5,19.5); ");
 
       ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getGlobalModel().getNodesList();
 
@@ -2640,11 +2816,47 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             color = "laranja";
           }
 
-          System.out.println("\\node[fill=" + color + ",circle,scale=0.5] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+          ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+          if (!enrich.isEmpty()) {
+            for (EnrichmentType e : enrich) {
+              if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              }
+              
+              else if(e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+                if(((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                }
+                
+              }
+            }
+          }
+        }
+        //
+        else {
+          ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+          if (!enrich.isEmpty()) {
+            for (EnrichmentType e : enrich) {
+              if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              }
+              
+              else if(e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+                if(((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                }
+                
+              }
+            }
+          }
         }
       }
+      //
 
-      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + "}");
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + " }");
 
       System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
     }

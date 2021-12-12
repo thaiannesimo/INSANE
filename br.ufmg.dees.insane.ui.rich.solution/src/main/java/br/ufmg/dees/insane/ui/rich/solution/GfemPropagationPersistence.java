@@ -23,6 +23,8 @@ public class GfemPropagationPersistence {
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
   GlobalLocalSimulationManager simulationManager;
   Model global;
+  boolean mesh10 = false;
+  boolean mesh20 = false;
   static PersistenceAsXml p = new PersistenceAsXml();
   // # END TEST CLASS ATTRIBUTES #
   // ----------------------------------------------------------------------
@@ -62,6 +64,8 @@ public class GfemPropagationPersistence {
   public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
+    
+ 
 
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
@@ -74,11 +78,12 @@ public class GfemPropagationPersistence {
     simulationManager.setMode(3);
 
     simulationManager.setEnrichmentController(0.5);
-    simulationManager.setIterMax(15);
-    simulationManager.setGlobalErrorTolerance(0.01);
+    simulationManager.setIterMax(10);
+    simulationManager.setGlobalErrorTolerance(0.02);
     simulationManager.setMaxPolyOrder(3);
     
     simulationManager.setOneLayerEnrichment(true);
+//    simulationManager.setTwoLayersEnrichment(true);
 
 //     simulationManager.setMaxOrder(true);
     simulationManager.setMinOrder(true);
@@ -86,7 +91,7 @@ public class GfemPropagationPersistence {
     
 //    simulationManager.setStableCrackEnrichmentsStrategy(true);
 
-//     simulationManager.setCrackFunctionsAdaptivity(true);
+     simulationManager.setCrackFunctionsAdaptivity(true);
 
     simulationManager.setCompleteShapeFunctions(true);
 //     simulationManager.setCompletePolynomials(true);
@@ -95,8 +100,8 @@ public class GfemPropagationPersistence {
 
     
     
-    simulationManager.setLatexFigures(true);
-//     simulationManager.setWriteOutputFile(true);
+//    simulationManager.setLatexFigures(true);
+     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -106,6 +111,14 @@ public class GfemPropagationPersistence {
     //
     // }
 
+    
+    if(this.mesh10) {
+      simulationManager.setMesh10(true);
+    }
+    
+    if(this.mesh20) {
+      simulationManager.setMesh20(true);
+    }
   }
 
   /**
@@ -137,6 +150,15 @@ public class GfemPropagationPersistence {
         if (file.isFile()) {
           System.out.println("\n--------------------------------------------------");
           System.out.println("\nStart MODEL No_" + (i + 1) + ": " + file.getName());
+          
+          if(file.getName().startsWith("Lins2019_10x10")) {
+            this.mesh10 = true;
+          }  else {
+            if(file.getName().startsWith("Lins2019_20x20")) {
+              this.mesh20 = true;
+              
+            }
+          }
 
           // Setting file to persistence
           p.setPath(dir.getAbsolutePath());

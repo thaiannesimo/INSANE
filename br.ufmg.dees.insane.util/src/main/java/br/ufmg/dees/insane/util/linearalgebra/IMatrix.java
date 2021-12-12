@@ -51,6 +51,8 @@ public class IMatrix implements Serializable, Cloneable {
   private int numRow;
   private int numCol;
   private double[][] matrix;
+  
+  public boolean asymptoticProblem = false;
 
   /**
    * Default constructor.
@@ -2164,6 +2166,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @return ratio of largest to smallest singular value.
    */
   public double cond2norm() {
+    
     return new SingularValueDecomposition(this).cond();
   }
 
@@ -2318,6 +2321,14 @@ public class IMatrix implements Serializable, Cloneable {
     
     return nullCols;
     
+  }
+
+  public boolean isAsymptoticProblem() {
+    return asymptoticProblem;
+  }
+
+  public void setAsymptoticProblem(boolean asymptoticProblem) {
+    this.asymptoticProblem = asymptoticProblem;
   }
   
 }

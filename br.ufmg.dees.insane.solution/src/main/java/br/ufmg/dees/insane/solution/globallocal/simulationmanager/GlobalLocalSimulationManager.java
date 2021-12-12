@@ -156,7 +156,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double crackIncrement;
   protected int crackPropagationSteps;
   protected String evaluationModel;
-  protected boolean isAdaptiveLocalModel = false;
+  protected boolean isAutomatedLocalModel = false;
   protected boolean convergencekII;
   protected boolean subdivisionIntegration;
   /**
@@ -219,7 +219,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean oneCycle = false;
 
-  protected boolean adaptiveGlobalLocalCycles = false;
+  protected boolean adaptiveLocalDomain = false;
 
   protected boolean a2Gupta = false;
 
@@ -240,51 +240,52 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected PolynomialEnrichment poly1;
   protected PolynomialEnrichment poly2;
   protected PolynomialEnrichment poly3;
-  
+
   protected StableEnrichmentType stablePoly2;
   protected StableEnrichmentType stablePoly3;
 
-protected double cyclesErrorTolerance;
+  protected double cyclesErrorTolerance;
 
-protected boolean stopCyclesCriterion = false;
+  protected boolean stopCyclesCriterion = false;
 
-protected boolean oneLayerEnrichment = false;
+  protected boolean oneLayerEnrichment = false;
 
-protected boolean completePolynomials = false;
+  protected boolean completePolynomials = false;
 
-protected boolean completeShapeFunctions = false;
+  protected boolean completeShapeFunctions = false;
 
-protected boolean crackFunctionsAdaptivity = false;
+  protected boolean crackFunctionsAdaptivity = false;
 
-protected boolean coupledAdaptivity = false;
+  protected boolean coupledAdaptivity = false;
 
-protected int numberOfCycles = 0;
+  protected int numberOfCycles = 0;
 
+  protected boolean geometricalBranchFunctionsEnrichment = false;
 
-protected boolean geometricalBranchFunctionsEnrichment = false;
+  protected boolean stablePoly = false;
 
-protected boolean stablePoly = false;
+  protected boolean stableCrackEnrichmentsStrategy = false;
 
-protected boolean stableCrackEnrichmentsStrategy = false;
+  protected int sizeOfGlobalXu;
 
-protected int sizeOfGlobalXu ;
+  protected boolean minOrder = false;
+  protected boolean maxOrder = false;
 
+  protected boolean mixedOrder = false;
 
-protected boolean minOrder =  false;
-protected boolean maxOrder = false;
+  protected boolean interactionElementsTest = false;
 
-protected boolean mixedOrder = false;
+  protected boolean sifsGlobalProblem = false;
 
+  protected boolean latexFigures = false;
 
+  protected int maxPolyOrder = 0;
 
-protected boolean interactionElementsTest = false;
+  protected boolean twoLayersEnrichment = false;
 
-protected boolean sifsGlobalProblem = false;
+  protected boolean mesh10 = false;
 
-
-protected boolean latexFigures = false;
-
-protected int maxPolyOrder = 0;
+  protected boolean mesh20 = false;
 
   // END GMF - Crack Propagation
 
@@ -373,9 +374,8 @@ protected int maxPolyOrder = 0;
 
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
+
       globalSetuper = new GlobalSetuperGfem();
-//       globalAssembler = new GFemAssembler();
-      globalAssembler = new GFemAssemblerSparse();
 
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
@@ -388,8 +388,6 @@ protected int maxPolyOrder = 0;
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
-      localAssembler = new GFemAssemblerSparse();
-      // localAssembler = new GFemAssembler();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -885,12 +883,12 @@ protected int maxPolyOrder = 0;
     this.irregularMesh = irregularMesh;
   }
 
-  public boolean isAdaptiveLocalModel() {
-    return isAdaptiveLocalModel;
+  public boolean isAutomatedLocalModel() {
+    return isAutomatedLocalModel;
   }
 
-  public void setAdaptiveLocalModel(boolean isAdaptiveLocalModel) {
-    this.isAdaptiveLocalModel = isAdaptiveLocalModel;
+  public void setAutomatedLocalModel(boolean isAdaptiveLocalModel) {
+    this.isAutomatedLocalModel = isAdaptiveLocalModel;
   }
 
   public boolean isConvergencekII() {
@@ -1134,12 +1132,12 @@ protected int maxPolyOrder = 0;
     this.oneCycle = oneCycle;
   }
 
-  public boolean isAdaptiveGlobalLocalCycles() {
-    return adaptiveGlobalLocalCycles;
+  public boolean isAdaptiveLocalDomain() {
+    return adaptiveLocalDomain;
   }
 
-  public void setAdaptiveGlobalLocalCycles(boolean adaptiveGlobalLocalCycles) {
-    this.adaptiveGlobalLocalCycles = adaptiveGlobalLocalCycles;
+  public void setAdaptiveLocalDomain(boolean adaptiveGlobalLocalCycles) {
+    this.adaptiveLocalDomain = adaptiveGlobalLocalCycles;
   }
 
   public boolean isA2Gupta() {
@@ -1173,8 +1171,6 @@ protected int maxPolyOrder = 0;
   public void setCisalhamentoInclinada(boolean cisalhamentoInclinada) {
     this.cisalhamentoInclinada = cisalhamentoInclinada;
   }
-
-
 
   public double getEnrichmentController() {
     return enrichmentController;
@@ -1398,6 +1394,30 @@ protected int maxPolyOrder = 0;
 
   public void setMaxPolyOrder(int maxPolyOrder) {
     this.maxPolyOrder = maxPolyOrder;
+  }
+
+  public boolean isTwoLayersEnrichment() {
+    return twoLayersEnrichment;
+  }
+
+  public void setTwoLayersEnrichment(boolean twoLayersEnrichment) {
+    this.twoLayersEnrichment = twoLayersEnrichment;
+  }
+
+  public boolean isMesh10() {
+    return mesh10;
+  }
+
+  public void setMesh10(boolean mesh10) {
+    this.mesh10 = mesh10;
+  }
+
+  public boolean isMesh20() {
+    return mesh20;
+  }
+
+  public void setMesh20(boolean mesh20) {
+    this.mesh20 = mesh20;
   }
 
 } // end class

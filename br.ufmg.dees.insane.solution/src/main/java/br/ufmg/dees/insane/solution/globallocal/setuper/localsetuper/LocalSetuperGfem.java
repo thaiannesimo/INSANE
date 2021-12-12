@@ -169,94 +169,51 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    if (simulationManager.islPanel()) {
-      Node cornerNode = null;
+    // ********** ADAPTIVE LEFM:
+    if (simulationManager.isAdaptiveLEFMAnalysis()) {
 
-      for (Node node : simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+      // 2) Adaptive tests:
 
-        double xNode = node.getX();
-        double yNode = node.getY();
+      // 2.1) A1 or A2
+      if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
+        globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
 
-        double checkX = Math.abs(xNode - 250.0);
-        double checkY = Math.abs(yNode - 250.0);
-
-        if (checkX < 1e-6 && checkY < 1e-6) {
-          cornerNode = node;
-          System.out.println("\nCorner node = " + node.getLabel());
-          break;
-        }
+        // 2.2) ADAPTIVE GLOBAL-LOCAL CYCLES:
       }
 
-      // The cloud of the corner node:
-
-      ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(cornerNode);
-
-      for (Element cloudElement : cloud) {
-
-        for (ElementNode elmNode : cloudElement.getIncidence()) {
-          Node n = elmNode.getNode();
-
-          ArrayList<Element> cloud2 = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(n);
-
-          for (Element e : cloud2) {
-            if (!globalElementsForLocalModel.contains(e)) {
-              globalElementsForLocalModel.add(e);
-            }
-          }
-
-        }
+      // 2.3 GLOBAL ERROR PERCENTAGE
+      else if (simulationManager.isAdaptiveLocalDomain()) {
+        globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
       }
 
     }
 
+    // ********** AUTOMATED LEFM:
+    else if (simulationManager.isAutomatedLocalModel()) {
+
+      globalElementsForLocalModel = this.getGlobalElementsAutomatedLocalModel();
+      // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
+    }
+
+    // ********** PRESCRIBED LOCAL DOMAIN
     else {
 
-      // ********** ADAPTIVE LEFM:
-      if (simulationManager.isAdaptiveLEFMAnalysis()) {
+      ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-        // 2) Adaptive tests:
+      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
-        // 2.1) A1 or A2
-        if (simulationManager.isA1Strategy() || simulationManager.isA2Strategy()) {
-          globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();
+      for (Element globalElement : globalElements) {
 
-          // 2.2) ADAPTIVE GLOBAL-LOCAL CYCLES:
-        }
+        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
 
-        // 2.3 GLOBAL ERROR PERCENTAGE
-        else if (simulationManager.isAdaptiveGlobalLocalCycles()) {
-          globalElementsForLocalModel = this.getLocalDomain_AdaptiveGlobalLocalCycles();
-        }
+          // If the element has at least one node inside the polygon, it is
+          // added to globalElementsForLocalModel.
 
-      }
-
-      // ********** AUTOMATED LEFM:
-      else if (simulationManager.isAdaptiveLocalModel()) {
-
-        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
-        // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
-      }
-
-      // ********** PRESCRIBED LOCAL DOMAIN
-      else {
-
-        ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
-
-        ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
-
-        for (Element globalElement : globalElements) {
-
-          for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-            // If the element has at least one node inside the polygon, it is
-            // added to globalElementsForLocalModel.
-
-            if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-              globalElementsForLocalModel.add(globalElement);
-              break;
-            }
-
+          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+            globalElementsForLocalModel.add(globalElement);
+            break;
           }
+
         }
       }
     }
@@ -294,13 +251,13 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> getLocalDomain_AdaptiveGlobalLocalCycles() {
+  public ArrayList<Element> getLocalDomain_AdaptiveLocalDomain() {
 
     ArrayList<Element> localDomain = new ArrayList<Element>();
 
     ArrayList<Element> enrZone = new ArrayList<Element>();
 
-    enrZone = this.selectEnrichmentZoneAdaptiveGlobalLocalCycles();
+    enrZone = this.selectEnrichmentZoneAdaptiveLocalDomain();
 
     // Storing the enrichment zone in the data manager:
     this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
@@ -542,7 +499,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> selectEnrichmentZoneAdaptiveGlobalLocalCycles() {
+  public ArrayList<Element> selectEnrichmentZoneAdaptiveLocalDomain() {
 
     ArrayList<Element> enrZoneElements = new ArrayList<Element>();
 
@@ -1397,7 +1354,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public ArrayList<Element> getGlobalElementsForAdaptiveLocalModel() {
+  public ArrayList<Element> getGlobalElementsAutomatedLocalModel() {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
@@ -2066,12 +2023,26 @@ public class LocalSetuperGfem extends LocalSetuper {
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
-    if (simulationManager.isAdaptiveLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
+    if (simulationManager.isAutomatedLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
+
+      // if(this.simulationManager.isAdaptiveGlobalLocalCycles() &&
+      // this.simulationManager.isLocalProblemAdaptivity()) {
+      // ArrayList<Node> enrichedNodes =
+      // firstCrack.getEnrichedNodesByCrackEnrLastPoint();
+      //
+      //// for(Node n: enrichedNodes) {
+      //// String label = n.getLabel();
+      //// int position = Integer.parseInt(label);
+      ////
+      //// ((GlobalLocalCrackPropagationSimulationManager)this.simulationManager).getNodesCrackEnrichment().add(position,
+      // true);
+      //// }
+      // }
 
     } else {
       // firstCrack.setAdaptiveLocalModel(false);
@@ -3117,7 +3088,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.simulationManager.setPoly1(poly1);
       this.simulationManager.setPoly2(poly2);
       this.simulationManager.setPoly3(poly3);
-      
+
       // Adding the polynomial enrichments in the local model:
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);

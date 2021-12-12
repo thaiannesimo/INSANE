@@ -27,7 +27,9 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 /**
- * A class representing a Singular Value Decomposition for obtaining Matrix condition number and nomrs.
+ * A class representing a Singular Value Decomposition for obtaining Matrix
+ * condition number and nomrs.
+ * 
  * @author Felicio Barros, Mohammad Malekan
  * @since March 2015
  */
@@ -35,41 +37,53 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  public boolean asymptoticProblem = false;
+
   /**
    * Arrays for internal storage of U.
+   * 
    * @serial internal storage of U.
    */
   private double[][] U;
 
   /**
    * Arrays for internal storage of V.
+   * 
    * @serial internal storage of V.
    */
   private double[][] V;
 
   /**
    * Array for internal storage of singular values.
+   * 
    * @serial internal storage of singular values.
    */
   private double[] s;
 
   /**
    * Row dimension.
+   * 
    * @serial row dimension.
    */
   private int m;
 
   /**
    * Column dimension.
+   * 
    * @serial column dimension.
    */
   private int n;
 
   /**
    * Constructs the singular value decomposition.
+   * 
    * @param arg Rectangular matrix
    */
   public SingularValueDecomposition(IMatrix arg) {
+
+    if (arg.isAsymptoticProblem()) {
+      this.setAsymptoticProblem(true);
+    }
 
     // Initialize.
     double[][] a = arg.toDoubleArray();
@@ -469,6 +483,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the left singular vectors.
+   * 
    * @return U
    */
   public IMatrix getU() {
@@ -477,6 +492,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the right singular vectors.
+   * 
    * @return V
    */
   public IMatrix getV() {
@@ -485,6 +501,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Return the one-dimensional array of singular values.
+   * 
    * @return diagonal of S.
    */
   public double[] getSingularValues() {
@@ -493,6 +510,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the diagonal matrix of singular values.
+   * 
    * @return S
    */
   public IMatrix getS() {
@@ -509,6 +527,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Two norm. *
+   * 
    * @return max(S)
    */
   public double norm2() {
@@ -517,14 +536,28 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Two norm condition number.
+   * 
    * @return max(S)/min(S)
    */
   public double cond() {
-    return s[0] / s[Math.min(m, n) - 1];
+
+    double cN = 0.0;
+
+    // The stiffness matrix of the asymptotic problem has 3 zero eigenvalues.
+    // Disregarding them in the CN calculation:
+    if (this.isAsymptoticProblem()) {
+      cN = s[0] / s[Math.min(m, n) - 4];
+    } else {
+
+      cN = s[0] / s[Math.min(m, n) - 1];
+    }
+
+    return cN;
   }
 
   /**
    * Effective numerical matrix rank.
+   * 
    * @return Number of non-egligible singular values.
    */
   public int rank() {
@@ -555,5 +588,13 @@ public class SingularValueDecomposition implements java.io.Serializable {
       r = 0.0;
     }
     return r;
+  }
+
+  public boolean isAsymptoticProblem() {
+    return asymptoticProblem;
+  }
+
+  public void setAsymptoticProblem(boolean asymptoticProblem) {
+    this.asymptoticProblem = asymptoticProblem;
   }
 }

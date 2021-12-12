@@ -489,67 +489,67 @@ public class GFemAssembler extends FemAssembler {
     return (efv);
   }
 
-  public IVector getRpmKappaCalculation() {
-
-    IVector efv_aux = new IVector(this.getSizeOfXu());
-    efv_aux.zero();
-
-    int sizevector = 0;
-
-    int sizelocal = this.getSizeOfXu();
-    int sizeglobal = ((GFemModel) this.getModel()).getSizeOFGlobalXu();
-
-    if (sizeglobal > sizelocal) {
-      sizevector = sizeglobal;
-    } else {
-      sizevector = sizelocal;
-    }
-
-    IVector eMT = new IVector(sizevector);
-    IVector eMD = new IVector(sizevector);
-    eMT.zero();
-    eMT.zero();
-
-    for (Element element : this.getModel().getElementsList()) {
-
-      int[] redEquations = this.getElementEquations(element);
-
-      GFemElement globalElement = ((GFemElement) element.getElementValues(GFemElement.GLOBAL_ELEMENT));
-      int[] redEquationsofmaster = this.getElementEquations(globalElement);
-
-      IMatrix mT_MD = ((GFemElement) element).getKappaCalculation();
-
-      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];
-        if (a > 0) {
-
-          efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + mT_MD.getElement(1, i));
-        }
-      }
-      for (int j = 0; j < globalElement.getNumberOfDegreesOfFreedom(); j++) {
-        int b = redEquationsofmaster[j];
-        if (b > 0) {
-
-          eMT.setElement(b - 1, eMT.getElement(b - 1) + mT_MD.getElement(2, j));
-          eMD.setElement(b - 1, eMD.getElement(b - 1) + mT_MD.getElement(3, j));
-        }
-      }
-    }
-
-    double kappa = eMT.norm() / eMD.norm();
-
-    System.out.print("\nKappa parameter = " + kappa);
-
-    // Setting kappa (will be used in the stiffness matrix)
-    for (Element elem : this.getModel().getElementsList()) {
-      ((GFemElement) elem).setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
-
-    }
-
-    efv_aux.scale(kappa);
-    return efv_aux;
-
-  }
+//  public IVector getRpmKappaCalculation() {
+//
+//    IVector efv_aux = new IVector(this.getSizeOfXu());
+//    efv_aux.zero();
+//
+//    int sizevector = 0;
+//
+//    int sizelocal = this.getSizeOfXu();
+//    int sizeglobal = ((GFemModel) this.getModel()).getSizeOFGlobalXu();
+//
+//    if (sizeglobal > sizelocal) {
+//      sizevector = sizeglobal;
+//    } else {
+//      sizevector = sizelocal;
+//    }
+//
+//    IVector eMT = new IVector(sizevector);
+//    IVector eMD = new IVector(sizevector);
+//    eMT.zero();
+//    eMT.zero();
+//
+//    for (Element element : this.getModel().getElementsList()) {
+//
+//      int[] redEquations = this.getElementEquations(element);
+//
+//      GFemElement globalElement = ((GFemElement) element.getElementValues(GFemElement.GLOBAL_ELEMENT));
+//      int[] redEquationsofmaster = this.getElementEquations(globalElement);
+//
+//      IMatrix mT_MD = ((GFemElement) element).getKappaCalculation();
+//
+//      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+//        int a = redEquations[i];
+//        if (a > 0) {
+//
+//          efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + mT_MD.getElement(1, i));
+//        }
+//      }
+//      for (int j = 0; j < globalElement.getNumberOfDegreesOfFreedom(); j++) {
+//        int b = redEquationsofmaster[j];
+//        if (b > 0) {
+//
+//          eMT.setElement(b - 1, eMT.getElement(b - 1) + mT_MD.getElement(2, j));
+//          eMD.setElement(b - 1, eMD.getElement(b - 1) + mT_MD.getElement(3, j));
+//        }
+//      }
+//    }
+//
+//    double kappa = eMT.norm() / eMD.norm();
+//
+//    System.out.print("\nKappa parameter = " + kappa);
+//
+//    // Setting kappa (will be used in the stiffness matrix)
+//    for (Element elem : this.getModel().getElementsList()) {
+//      ((GFemElement) elem).setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+//
+//    }
+//
+//    efv_aux.scale(kappa);
+//    return efv_aux;
+//
+//  }
 
   public void addRestraints(ValueCombination vc) {
     this.addRestraints(vc, 0.0);

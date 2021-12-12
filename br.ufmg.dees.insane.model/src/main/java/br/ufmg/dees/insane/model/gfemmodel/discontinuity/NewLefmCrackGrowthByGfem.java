@@ -937,7 +937,7 @@ public class NewLefmCrackGrowthByGfem {
         if (element.getIncidence().size() == 4) {
 
           if (!this.isSubdivisionIntegration()) {
-            int[] integrationOrder = { 8, 8, 0 };
+            int[] integrationOrder = { 10, 10, 0 };
             ((ParametricElement) element).setIntegrationOrder(integrationOrder);
 
           } else {
@@ -998,7 +998,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 8, 8, 0 };
+                    int[] integrationOrder = { 10, 10, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -1061,11 +1061,15 @@ public class NewLefmCrackGrowthByGfem {
 
         double limInfY = 0.5 - h;
         double limSupY = 0.5 + h;
+        
+        double limSupX = 0.5 + h;
 
         double checkXSup = 0.5 - x;
+//        double checkXSup = limSupX - x;
 
         double checkYInf = y - limInfY;
         double checkYSup = limSupY - y;
+        
 
         double checkY = 0.5 - y;
 
@@ -1073,7 +1077,7 @@ public class NewLefmCrackGrowthByGfem {
         if (this.isLinsMinimal3Edges()) {
 
           // Apenas Atravessados pela trinca
-          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
+          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5+h
             if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
               if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
                 if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
@@ -1087,7 +1091,7 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      int[] integrationOrder = { 8, 8, 0 };
+                      int[] integrationOrder = { 10, 10, 0 };
                       ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
@@ -1118,7 +1122,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 8, 8, 0 };
+                    int[] integrationOrder = { 10, 10, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -1149,7 +1153,7 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      int[] integrationOrder = { 8, 8, 0 };
+                      int[] integrationOrder = { 10, 10, 0 };
                       ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
@@ -1178,7 +1182,7 @@ public class NewLefmCrackGrowthByGfem {
                 if (!this.elemDiscontinuity.contains(cloudElement)) {
                   this.elemDiscontinuity.add(cloudElement);
 
-                  int[] integrationOrder = { 8, 8, 0 };
+                  int[] integrationOrder = { 10, 10, 0 };
                   ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                 }

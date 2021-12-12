@@ -58,6 +58,8 @@ public class LinearEquationSystems implements Serializable {
 
   /** Number of iterations on the iterative solvers. */
   private int iterations;
+  
+  private boolean asymptoticProblem = false;
 
   /**
    * Returns the A IMatrix of this Solution.
@@ -572,6 +574,11 @@ public class LinearEquationSystems implements Serializable {
     IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
+    
+    if(this.isAsymptoticProblem()) {
+       kn.setAsymptoticProblem(true);
+    }
+    
     System.out.println("Condition number is: " + kn.cond2norm());
 //
     babuskaPerturb = 1e-10;
@@ -804,5 +811,13 @@ public class LinearEquationSystems implements Serializable {
     roots.setElement(1, y2 - a / 3.0);
     roots.setElement(2, y3 - a / 3.0);
     return roots;
+  }
+
+  public boolean isAsymptoticProblem() {
+    return asymptoticProblem;
+  }
+
+  public void setAsymptoticProblem(boolean asymptoticProblem) {
+    this.asymptoticProblem = asymptoticProblem;
   }
 }

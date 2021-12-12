@@ -90,6 +90,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
   private ValueCombination restraintCombination;
   // BRUNA BEGIN
   private double strainEnergy;
+  
   // BRUNA END
 
   // gmf:
@@ -243,7 +244,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // IVector desl1 = null;
       // if (this.assembler.getModel() instanceof HpCloudModel) {
       // desl = xuEn;
-      // IConsole.println("Displacement parameter = [" + xuEn + "]");
+       IConsole.println("Displacement parameter = [" + xuEn + "]");
       // desl1 = assembler.getX();
       // IConsole.println("Displacement = [" + desl1 + "]");
       // } else {
@@ -505,5 +506,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
   public void setNgl(int ngl) {
     this.ngl = ngl;
   }
+
 
 }

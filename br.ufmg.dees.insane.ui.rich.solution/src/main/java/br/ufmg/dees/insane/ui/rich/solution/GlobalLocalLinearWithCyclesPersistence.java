@@ -94,7 +94,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setMeshRefinementType("TransfiniteMapping"); 
 
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(false); 
+    simulationManager.setAutomatedLocalModel(false); 
     
     simulationManager.setlPanel(true);
 
