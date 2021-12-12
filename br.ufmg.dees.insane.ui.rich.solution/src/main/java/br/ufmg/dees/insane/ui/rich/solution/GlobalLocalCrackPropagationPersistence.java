@@ -78,7 +78,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // -----------------------------------------------------------------------------
 
       // OUTPUT FILE:
-//       smTest.simulationManager.setWriteOutputFile(true);
+       smTest.simulationManager.setWriteOutputFile(true);
 
       // -----------------------------------------------------------------------------
 
@@ -87,11 +87,11 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
       // LOCAL DOMAIN:
-//       smTest.simulationManager.setAdaptiveLocalDomaintrue);
-//       smTest.simulationManager.setErrorParam(0.7);
+       smTest.simulationManager.setAdaptiveLocalDomain(true);
+       smTest.simulationManager.setErrorParam(0.7);
 
-      smTest.simulationManager.setA2Strategy(true);
-      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+//      smTest.simulationManager.setA2Strategy(true);
+//      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
       // smTest.simulationManager.setA2Gupta(true);
 
       // -----------------------------------------------------------------------------
@@ -108,11 +108,11 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL PROBLEM ADAPTIVITY:
 
-      smTest.simulationManager.setLocalProblemAdaptivity(true);
-      smTest.simulationManager.setCoupledAdaptivity(true);
-      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-
-      smTest.simulationManager.setLatexFigures(true);
+//      smTest.simulationManager.setLocalProblemAdaptivity(true);
+//      smTest.simulationManager.setCoupledAdaptivity(true);
+//      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+//
+//      smTest.simulationManager.setLatexFigures(true);
 
       smTest.simulationManager.setEnrichmentController(0.8);
       smTest.simulationManager.setIterMax(1);
@@ -141,10 +141,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // BOUNDARY CONDITIONS:
       //
-      smTest.simulationManager.setKappaCalculation(true);
+//      smTest.simulationManager.setKappaCalculation(true);
 
-//       smTest.simulationManager.setKappaCalculation(false);
-//       smTest.simulationManager.setKappaParameter(1e10);
+       smTest.simulationManager.setKappaCalculation(false);
+       smTest.simulationManager.setKappaParameter(1e10);
 
       smTest.simulationManager.setTransferDiscontinuousStresses(false);
       smTest.simulationManager.setTransferAverageStresses(false);
