@@ -43,7 +43,7 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
     cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, strainVector);
     // 1. - Initializing the variables
     int k = 0;
-    Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    Tensor plasticStrain = new Tensor((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
     IVector alpha = new IVector((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
     double dGamma = 0.0;
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
