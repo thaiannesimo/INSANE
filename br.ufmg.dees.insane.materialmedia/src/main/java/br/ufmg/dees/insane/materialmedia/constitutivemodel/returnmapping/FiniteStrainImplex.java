@@ -119,8 +119,7 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
 
   @Override
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
-      throws ReturnNotAchieved {
-        
+      throws ReturnNotAchieved {   
   }
 
 }
