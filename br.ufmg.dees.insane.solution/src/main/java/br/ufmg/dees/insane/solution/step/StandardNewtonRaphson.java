@@ -192,6 +192,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
+//      this.getAssembler().getModel().update();
       if (!convResult) {
         currentIteration++;
       } else {
