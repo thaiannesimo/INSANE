@@ -197,6 +197,15 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
     return loadingPanel;
   }
+  
+  protected void setLoadsForFacesNodes(DoublePointValues values, ArrayList<Face> faceList2, ArrayList<PointLoad> list, int i) {
+	    for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+	      PointLoad pointLoad = new PointLoad();
+	      pointLoad.setLoad(values);
+	      pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());
+	      list.add(pointLoad);
+	    }
+	  }
 
   /**
    * Returns the area load panel.
