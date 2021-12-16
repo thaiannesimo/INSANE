@@ -102,8 +102,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	private String info;
 
 	/** The incidence of this Element. */
-//	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
-	private ArrayList<ElementNode> incidence;
+	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+//	private ArrayList<ElementNode> incidence;
 
 	/**
 	 * The cloud of this Element. The cloud represents the elements in the
