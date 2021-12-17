@@ -202,13 +202,24 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (this.isCoupledAdaptivity()) {
 
           if (this.isAdaptiveLocalDomain()) {
-            this.solveGlobalLocalCyclesCoupledAdaptivityTesteAdap();
+
+            if (this.isSingleSolve()) {
+              this.solveGlobalLocalCyclesCoupledAdaptivityAdapDomainSingleSolve();
+            } else {
+              this.solveGlobalLocalCyclesCoupledAdaptivityAdapDomain();
+            }
+
           } else {
 
-            this.solveGlobalLocalCyclesCoupledAdaptivityTesteFelicio();
-            ;
-            // this.solveGlobalLocalCyclesCoupledAdaptivity();
-            // this.solveGlobalLocalCyclesCoupledAdaptivityTeste3Iter();
+            if (this.isSingleSolve()) {
+              this.solveGlobalLocalCyclesCoupledAdaptivitySingleSolve();
+            } else {
+
+              this.solveGlobalLocalCyclesCoupledAdaptivity();
+              // this.solveGlobalLocalCyclesCoupledAdaptivityTeste3Iter();
+
+            }
+
           }
 
         } else {
@@ -661,23 +672,17 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void localProblemAdaptivityFirstCrackTesteFelicio() {
+  public void localProblemAdaptivityFirstCrackSingleSolve() {
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
-    ArrayList<Node> nodesList = localModel.getNodesList();
-
-    int numberOfNodes = nodesList.size();
-    // Criando as listas:
-    this.setCurrentNodesPolyOrder(new ArrayList<Integer>(numberOfNodes));
-    this.setCurrentNodesCrackFunctions(new ArrayList<Boolean>(numberOfNodes));
-
-    // Inicializando as listas:
-    for (int i = 0; i < numberOfNodes; i++) {
-      this.getCurrentNodesPolyOrder().add(0);
-      this.getCurrentNodesCrackFunctions().add(false);
+    if (!this.isAdaptiveLocalDomain()) {
+      // Aqui, eu posso zerar as listas de nós enriquecidos, pois o modelo local
+      // segue o mesmo
+      // e o enriquecimento já é cumulativo
+      this.initEnrichedNodesList();
     }
 
     // Creating the polynomial enrichments:
@@ -807,7 +812,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
               newNodeslist = this.checkCrackFunctionsEnrichment(newNodeslist);
 
-              this.saveEnrichedNodes_Crack(newNodeslist);
+              this.saveNodesToBeEnriched_Crack(newNodeslist);
               this.selectedNodesList.add(newNodeslist.size());
               // this.enrichWithCrackFunctions(newNodeslist);
             }
@@ -823,7 +828,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
               if (this.isMinOrder()) {
                 // this.enrichingCloudNodesMinimumOrder(selectedCloudsChecked);
 
-                this.saveCloudNodesMinimumOrder(selectedCloudsChecked);
+                this.saveCloudNodesToBeEnrichedMinimumOrder(selectedCloudsChecked);
                 this.selectedNodesList.add(this.selectedNodes);
               }
 
@@ -1036,7 +1041,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void localProblemAdaptivityFirstCrackTesteAdap() {
+  public void localProblemAdaptivityFirstCrackTesteAdapDomain() {
 
     System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
 
@@ -1227,14 +1232,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       } while (!stopGlobalError && iter < iterMax);
 
     }
-    this.saveEnrichedNodesAdaptiveLocalDomain();
+    this.saveAlreadyEnrichedNodes_CrakPoly();
   }
-
-  
-
-  
-
- 
 
   /**
    * This method enriches the nodes list with polynomials. Used in the
@@ -1611,6 +1610,177 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   public void enrichWithPolynomials(Node node, int order) {
     System.out.println("Node " + node.getLabel() + ", order: " + order);
+
+    PolynomialEnrichment poly1 = this.getPoly1();
+    PolynomialEnrichment poly2 = this.getPoly2();
+    PolynomialEnrichment poly3 = this.getPoly3();
+
+    // The enrcihment to be used:
+    PolynomialEnrichment poly = new PolynomialEnrichment();
+
+    if (order == 1) {
+      // Enrich with poly1:
+      poly = poly1;
+
+    } else if (order == 2) {
+      // Enrich with poly2:
+      poly = poly2;
+
+    } else if (order == 3) {
+
+      // Enrich with poly3:
+      poly = poly3;
+    }
+
+    // Setting the polynomial order:
+    node.setPolynomialOrder(order);
+
+    boolean erasePreviousPoly = false;
+    PolynomialEnrichment previousPoly = new PolynomialEnrichment();
+
+    ArrayList<EnrichmentType> newEnrichmentList = new ArrayList<EnrichmentType>();
+    if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+      // Adding the previous enrichment:
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+      ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
+
+      if (previousEnrichmentType != null) {
+        for (EnrichmentType previousEnrichment : previousEnrichmentType) {
+
+          if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
+            erasePreviousPoly = true;
+            previousPoly = (PolynomialEnrichment) previousEnrichment;
+
+          } else {
+            correctedPreviousEnrichmentType.add(previousEnrichment);
+          }
+
+        }
+        newEnrichmentList = correctedPreviousEnrichmentType;
+      }
+    }
+
+    // Adding the polynomial enrichment Poly1:
+    newEnrichmentList.add(poly);
+    node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentList);
+
+    if (erasePreviousPoly) {
+
+      // DOF LABELS:
+      int oldNumberOfDofs = node.getNumberOfDegreesOfFreedom();
+
+      StringPointValues newDofLabels = new StringPointValues();
+
+      int previousNumberOfParam = previousPoly.getNumberOfParameters();
+
+      // Considerando que o poly adaptativo foi adicionado por último: retiro
+      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
+      // com função de trinca (processo p partindo de poly em todos os nós,
+      // por exemplo). Neste caso, os dof labels podem ficar com nomes
+      // trocados. Mas o tamanho permanece certo.
+      for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
+        newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+      }
+
+      node.setNodeValues(Node.DOF_LABELS, newDofLabels);
+
+      // RESTRAINTS:
+
+      BooleanPointValues newRestraints = new BooleanPointValues();
+
+      for (int k = 0; k < oldNumberOfDofs - 2 * previousNumberOfParam; k++) {
+        newRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+      }
+      node.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+      // STATE VARIABLE:
+      // Deixando state variables do mesmo tamanho de newDofs
+      DoublePointValues stateVariable = new DoublePointValues();
+      for (int k = 0; k < newDofLabels.getSize(); k++) {
+        stateVariable.addDoublePointValue(k, 0.0);
+      }
+      node.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+      // PRE STATE VARIABLE:
+      DoublePointValues preStateVariable = new DoublePointValues();
+      for (int k = 0; k < newDofLabels.getSize(); k++) {
+        preStateVariable.addDoublePointValue(k, 0.0);
+      }
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVariable);
+
+      // Adding the terms related to the new poly:
+
+      int numberOfParameters = poly.getNumberOfParameters();
+
+      // Adding DOFS:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+      }
+
+      // Including restraints (all false):
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+        }
+      }
+
+      // STATE VARIABLE:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+      }
+
+      // PRE STATE VARIABLE:
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+      }
+
+    }
+
+    // No previous poly:
+    else {
+
+      // 2 for Poly 1:
+      int numberOfParameters = poly.getNumberOfParameters();
+
+      for (int j = 0; j < 2 * numberOfParameters; j++) {
+        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
+      }
+
+      // Including restraints (all false):
+      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+
+        }
+      }
+
+      // STATE VARIABLE:
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // PRE STATE VARIABLE:
+      if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < 2 * numberOfParameters; j++) {
+          ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+    }
+
+  }
+
+  /**
+   * This method enriches the nodes list with polynomials. Used in the
+   * adaptivity procedure.
+   * 
+   * @author Gabriela Fonseca
+   * @param nodesList
+   */
+  public void enrichWithPolynomialsInTheIteration(Node node, int order) {
+    System.out.println("Node " + node.getLabel() + ", order: " + order);
     this.selectedNodes = this.selectedNodes + 1;
 
     PolynomialEnrichment poly1 = this.getPoly1();
@@ -1759,182 +1929,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       // STATE VARIABLE:
-
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
-      }
-
-      // PRE STATE VARIABLE:
-
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-      }
-
-    }
-
-  }
-
-  public void enrichWithPreviousPolynomialsAdapDomain(Node node, int order) {
-
-    PolynomialEnrichment poly1 = this.getPoly1();
-    PolynomialEnrichment poly2 = this.getPoly2();
-    PolynomialEnrichment poly3 = this.getPoly3();
-
-    // The enrcihment to be used:
-    PolynomialEnrichment poly = new PolynomialEnrichment();
-
-    if (order == 1) {
-      // Enrich with poly1:
-      poly = poly1;
-
-    } else if (order == 2) {
-      // Enrich with poly2:
-      poly = poly2;
-
-    } else if (order == 3) {
-
-      // Enrich with poly3:
-      poly = poly3;
-    }
-
-    // Setting the polynomial order:
-
-    node.setPolynomialOrder(order);
-
-    boolean erasePreviousPoly = false;
-    PolynomialEnrichment previousPoly = new PolynomialEnrichment();
-
-    ArrayList<EnrichmentType> newEnrichmentList = new ArrayList<EnrichmentType>();
-    if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-
-      // Adding the previous enrichment:
-      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
-      ArrayList<EnrichmentType> correctedPreviousEnrichmentType = new ArrayList<EnrichmentType>();
-
-      if (previousEnrichmentType != null) {
-        for (EnrichmentType previousEnrichment : previousEnrichmentType) {
-
-          if (previousEnrichment.getClass().getSimpleName().equals(PolynomialEnrichment.class.getSimpleName())) {
-            erasePreviousPoly = true;
-            previousPoly = (PolynomialEnrichment) previousEnrichment;
-
-          } else {
-            correctedPreviousEnrichmentType.add(previousEnrichment);
-          }
-
-        }
-        newEnrichmentList = correctedPreviousEnrichmentType;
-      }
-    }
-
-    // Adding the polynomial enrichment Poly1:
-    newEnrichmentList.add(poly);
-    node.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentList);
-
-    if (erasePreviousPoly) {
-
-      // DOF LABELS:
-      int oldNumberOfDofs = node.getNumberOfDegreesOfFreedom();
-
-      StringPointValues newDofLabels = new StringPointValues();
-
-      int previousNumberOfParam = previousPoly.getNumberOfParameters();
-
-      // Considerando que o poly adaptativo foi adicionado por último: retiro
-      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-      // com função de trinca (processo p partindo de poly em todos os nós,
-      // por exemplo). Neste caso, os dof labels podem ficar com nomes
-      // trocados. Mas o tamanho permanece certo.
-      for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
-        newDofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
-      }
-
-      node.setNodeValues(Node.DOF_LABELS, newDofLabels);
-
-      // RESTRAINTS:
-
-      BooleanPointValues newRestraints = new BooleanPointValues();
-
-      for (int k = 0; k < oldNumberOfDofs - 2 * previousNumberOfParam; k++) {
-        newRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
-      }
-      node.setNodeValues(Node.RESTRAINTS, newRestraints);
-
-      // STATE VARIABLE:
-      // Deixando state variables do mesmo tamanho de newDofs
-      DoublePointValues stateVariable = new DoublePointValues();
-      for (int k = 0; k < newDofLabels.getSize(); k++) {
-        stateVariable.addDoublePointValue(k, 0.0);
-      }
-      node.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-
-      // PRE STATE VARIABLE:
-      DoublePointValues preStateVariable = new DoublePointValues();
-      for (int k = 0; k < newDofLabels.getSize(); k++) {
-        preStateVariable.addDoublePointValue(k, 0.0);
-      }
-      node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVariable);
-
-      // Adding the terms related to the new poly:
-
-      int numberOfParameters = poly.getNumberOfParameters();
-
-      // Adding DOFS:
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
-      }
-
-      // Including restraints (all false):
-      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-        }
-      }
-
-      // STATE VARIABLE:
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
-      }
-
-      // PRE STATE VARIABLE:
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-      }
-
-    }
-
-    // No previous poly:
-    else {
-
-      // 2 for Poly 1:
-      int numberOfParameters = poly.getNumberOfParameters();
-
-      for (int j = 0; j < 2 * numberOfParameters; j++) {
-        ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS)).addPointValue("E-adap" + (j + 1));
-      }
-
-      // Including restraints (all false):
-      if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < 2 * numberOfParameters; j++) {
-          ((BooleanPointValues) node.getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-
-        }
-      }
-
-      // STATE VARIABLE:
-      if (node.nodeValuesContainsKey(node.STATE_VARIABLE)) {
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < 2 * numberOfParameters; j++) {
           ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).addPointValue(0.0);
         }
       }
 
       // PRE STATE VARIABLE:
-      if (node.nodeValuesContainsKey(node.PRE_STATE_VARIABLE)) {
+      if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < 2 * numberOfParameters; j++) {
           ((DoublePointValues) node.getNodeValues(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
-
     }
 
   }
@@ -2407,7 +2413,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
   }
-  
+
   public ArrayList<Node> selectLargerErrorVertices() {
 
     // The maximum cloud error:
@@ -2481,7 +2487,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           // considerando outra nuvem
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
-            this.enrichWithPolynomials(node, (previousOrder + 1));
+            this.enrichWithPolynomialsInTheIteration(node, (previousOrder + 1));
             node.setEnrichedCurrentIteration(true);
           }
         }
@@ -2605,7 +2611,24 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void saveEnrichedNodes_Crack(ArrayList<Node> nodesToBeEnriched) {
+  public void initEnrichedNodesList() {
+
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    ArrayList<Node> nodesList = localModel.getNodesList();
+
+    int numberOfNodes = nodesList.size();
+    // Criando as listas:
+    this.setCurrentNodesPolyOrder(new ArrayList<Integer>(numberOfNodes));
+    this.setCurrentNodesCrackFunctions(new ArrayList<Boolean>(numberOfNodes));
+
+    // Inicializando as listas:
+    for (int i = 0; i < numberOfNodes; i++) {
+      this.getCurrentNodesPolyOrder().add(0);
+      this.getCurrentNodesCrackFunctions().add(false);
+    }
+  }
+
+  public void saveNodesToBeEnriched_Crack(ArrayList<Node> nodesToBeEnriched) {
     System.out.println("Saving the adaptive enrichments...");
 
     for (int a = 0; a < nodesToBeEnriched.size(); a++) {
@@ -2621,7 +2644,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void saveCloudNodesMinimumOrder(ArrayList<Node> largerErrorVertices) {
+  public void saveCloudNodesToBeEnrichedMinimumOrder(ArrayList<Node> largerErrorVertices) {
     System.out.println("Saving the adaptive enrichments...");
 
     for (Node largerErrorVertex : largerErrorVertices) {
@@ -2656,7 +2679,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
             // this.enrichWithPolynomials(node, (previousOrder + 1));
-            this.savePolyOrder(node, (previousOrder + 1));
+            this.saveNodesToBeEnriched_Poly(node, (previousOrder + 1));
             this.selectedNodes = this.selectedNodes + 1;
             node.setEnrichedCurrentIteration(true);
           }
@@ -2666,8 +2689,19 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
   }
-  
-  public void saveEnrichedNodesAdaptiveLocalDomain() {
+
+  public void saveNodesToBeEnriched_Poly(Node node, int order) {
+
+    String label = node.getLabel();
+    int position = Integer.parseInt(label);
+    position = position - 1;
+
+    this.getCurrentNodesPolyOrder().set(position, order);
+    System.out.println("Node " + node.getLabel() + ", order = " + order);
+
+  }
+
+  public void saveAlreadyEnrichedNodes_CrakPoly() {
     System.out.println("Saving the adaptive enrichments...");
 
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
@@ -2675,15 +2709,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ArrayList<Node> nodesList = localModel.getNodesList();
 
     int numberOfNodes = nodesList.size();
-    // Criando as listas:
-    this.setCurrentNodesPolyOrder(new ArrayList<Integer>(numberOfNodes));
-    this.setCurrentNodesCrackFunctions(new ArrayList<Boolean>(numberOfNodes));
-
-    // Inicializando as listas:
-    for (int i = 0; i < numberOfNodes; i++) {
-      this.getCurrentNodesPolyOrder().add(0);
-      this.getCurrentNodesCrackFunctions().add(false);
-    }
+    this.initEnrichedNodesList();
 
     for (int a = 0; a < numberOfNodes; a++) {
       Node node = nodesList.get(a);
@@ -2720,65 +2746,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void savePolyOrder(Node node, int order) {
-
-    String label = node.getLabel();
-    int position = Integer.parseInt(label);
-    position = position - 1;
-
-    this.getCurrentNodesPolyOrder().set(position, order);
-    System.out.println("Node " + node.getLabel() + ", order = " + order);
-
-  }
-  
-  public void addPreviousEnrichmentsAdapLocalDomain() {
+  public void addAdaptiveEnrichmentsFromPreviousCycle() {
     System.out.println("\nEnriching nodes from the previous cycle...");
 
     ArrayList<Node> currentNodesList = this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList();
 
-    ArrayList<Integer> previousPolyOrders = this.getCurrentNodesPolyOrder();
-    ArrayList<Boolean> previousCrackFunctions = this.getCurrentNodesCrackFunctions();
-
-    for (int i = 0; i < previousPolyOrders.size(); i++) {
-      int previousOrder = previousPolyOrders.get(i);
-
-      boolean previousCrack = previousCrackFunctions.get(i);
-
-      if (previousCrack) {
-        // Checar as f. de trinca, pois já passou pelo buildNotch
-        ArrayList<EnrichmentType> enrichList = currentNodesList.get(i).getArrayNodeValues(Node.ENRICHMENT_TYPE);
-
-        if (enrichList.isEmpty()) {
-          this.enrichWithCrackFunctions(currentNodesList.get(i));
-          System.out.println("Crack functions: " + currentNodesList.get(i).getLabel());
-
-        } else {
-          for (EnrichmentType enr : enrichList) {
-            if (!enr.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName()) && !enr.getClass().getSimpleName().equals(CrackEnrichmentMode2.class.getSimpleName())) {
-
-              //
-              this.enrichWithCrackFunctions(currentNodesList.get(i));
-              System.out.println("Crack functions: " + currentNodesList.get(i).getLabel());
-            }
-          }
-        }
-      }
-
-      if (previousOrder != 0) {
-        this.enrichWithPreviousPolynomialsAdapDomain(currentNodesList.get(i), previousOrder);
-        System.out.println("Poly order = " + previousOrder + " node :" + currentNodesList.get(i).getLabel());
-      }
-
-    }
-
-  }
-
-  public void addPreviousEnrichmentsFelicio() {
-    System.out.println("\nEnriching nodes from the previous cycle...");
-
-    ArrayList<Node> currentNodesList = this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList();
-
-    if (this.cycleNumber == 1) {
+    // Sempre enriquecer com poly e f. de trinca:
+    if (this.isAdaptiveLocalDomain()) {
 
       ArrayList<Boolean> previousCrackFunctions = this.getCurrentNodesCrackFunctions();
 
@@ -2787,16 +2761,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         boolean previousCrack = previousCrackFunctions.get(i);
 
         if (previousCrack) {
-          // não preciso checar as f. de trinca:
-          this.enrichWithCrackFunctions(currentNodesList.get(i));
-          System.out.println("Node " + currentNodesList.get(i).getLabel() + ", : crack");
+          boolean isEnriched = this.checkCrackFunctionsEnrichment(currentNodesList.get(i));
+
+          if (!isEnriched) {
+            this.enrichWithCrackFunctions(currentNodesList.get(i));
+            System.out.println("Node " + currentNodesList.get(i).getLabel() + ", : crack");
+
+          }
 
         }
 
       }
-    }
 
-    else {
       ArrayList<Integer> previousPolyOrders = this.getCurrentNodesPolyOrder();
 
       for (int i = 0; i < previousPolyOrders.size(); i++) {
@@ -2804,13 +2780,48 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         int previousOrder = previousPolyOrders.get(i);
 
         if (previousOrder != 0) {
-          this.enrichWithPreviousPolynomialsAdapDomain(currentNodesList.get(i), previousOrder);
-          System.out.println("Node " + currentNodesList.get(i).getLabel() + ", order = " + previousOrder);
+          this.enrichWithPolynomials(currentNodesList.get(i), previousOrder);
         }
 
       }
     }
 
+    else {
+      // Enriquecer com f. de trinca apenas no primeiro ciclo
+      if (this.cycleNumber == 1) {
+
+        ArrayList<Boolean> previousCrackFunctions = this.getCurrentNodesCrackFunctions();
+
+        for (int i = 0; i < previousCrackFunctions.size(); i++) {
+
+          boolean previousCrack = previousCrackFunctions.get(i);
+
+          if (previousCrack) {
+            // não preciso checar as f. de trinca:
+            this.enrichWithCrackFunctions(currentNodesList.get(i));
+            System.out.println("Node " + currentNodesList.get(i).getLabel() + ", : crack");
+
+          }
+
+        }
+      }
+
+      else {
+        ArrayList<Integer> previousPolyOrders = this.getCurrentNodesPolyOrder();
+
+        for (int i = 0; i < previousPolyOrders.size(); i++) {
+
+          int previousOrder = previousPolyOrders.get(i);
+
+          if (previousOrder != 0) {
+            this.enrichWithPolynomials(currentNodesList.get(i), previousOrder);
+            System.out.println("Node " + currentNodesList.get(i).getLabel() + ", order = " + previousOrder);
+          }
+
+        }
+      }
+
+    }
   }
 
   /**
@@ -2875,6 +2886,41 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
     return newNodesList;
+  }
+
+  /**
+   * This method checks if the nodes in the list are already enriched with crack
+   * functions.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public boolean checkCrackFunctionsEnrichment(Node node) {
+    boolean isEnriched = false;
+
+    int cont = 0;
+
+    ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+    if (!previousEnrichmentType.isEmpty()) {
+
+      for (EnrichmentType enrich : previousEnrichmentType) {
+
+        if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2) {
+          cont++;
+        } else if (enrich instanceof StableEnrichmentType) {
+
+          if (((StableEnrichmentType) enrich).getEnrich() instanceof CrackEnrichmentMode1 || ((StableEnrichmentType) enrich).getEnrich() instanceof CrackEnrichmentMode2) {
+            cont++;
+          }
+        }
+      }
+    }
+
+    if (cont != 0) {
+      isEnriched = true;
+    }
+
+    return isEnriched;
   }
 
   /**
@@ -2950,8 +2996,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     return newNodesList;
 
   }
-
-  
 
   /**
    * Executes the solution of Global-Local Cycles - until the convergence of kI.
@@ -3576,7 +3620,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
   }
 
-  public void solveGlobalLocalCyclesCoupledAdaptivityTesteAdap() {
+  public void solveGlobalLocalCyclesCoupledAdaptivityAdapDomain() {
 
     // THE FIRST CYCLE
 
@@ -3620,7 +3664,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
     }
 
-    this.localProblemAdaptivityFirstCrackTesteAdap();
+    this.localProblemAdaptivityFirstCrackTesteAdapDomain();
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -3678,7 +3722,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
             this.addAllCracks();
           }
 
-          this.addPreviousEnrichmentsAdapLocalDomain();
+          // No ciclo 3, vai enriquecer:
+          // 1) Os nós que estavam enriquecidos no ciclo 2
+
+          this.addAdaptiveEnrichmentsFromPreviousCycle();
 
         }
 
@@ -3700,7 +3747,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           sendMessage();
         }
 
-        this.localProblemAdaptivityFirstCrackTesteAdap();
+        this.localProblemAdaptivityFirstCrackTesteAdapDomain();
 
         // *********************************** ENRICHED GLOBAL PROBLEM
         // ***********************************
@@ -3727,7 +3774,181 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
   }
 
-  public void solveGlobalLocalCyclesCoupledAdaptivityTesteFelicio() {
+  public void solveGlobalLocalCyclesCoupledAdaptivitySingleSolve() {
+
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    if (this.stepNumber > 0) {
+
+      ((GlobalSetuperGfem) globalSetuper).setStep2();
+      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+    }
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    // Setting the initial polynomial order (in case of p1 in the input
+    // file)
+    this.setInitialPolyOrder();
+
+    // Adds the initial notch for the first crack propagation step:
+    if (this.stepNumber == 0) {
+      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    } else if (this.stepNumber != 0) {
+      // Adds all the crack segments for the current propagation step:
+      this.addAllCracks();
+    }
+
+    // SOLVING THE LOCAL PROBLEM
+    this.solveLocalProblem();
+
+    this.calculateStressIntensityFactors();
+
+    this.calculateLocalProblemError();
+
+    localModelDofs.add(((SteadyState) localSolution).getNgl());
+
+    this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+    if (this.isLins2019()) {
+      this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+      this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+      this.effectivityIndexesAdapLocalProblem.add(0.0);
+    }
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+    if (this.isLatexFigures()) {
+      this.printLatex();
+    }
+
+    this.localProblemAdaptivityFirstCrackSingleSolve();
+
+    if (this.isLatexFigures()) {
+      this.printLatex();
+    }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    if (!this.isTransferExactStresses()) {
+      this.solveEnrichedGlobalProblem();
+      this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+      }
+    }
+
+    if (this.isSifsGlobalProblem()) {
+      this.calculateStressIntensityFactorsGlobalModel();
+    }
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    if (!this.isOneCycle()) {
+      do {
+
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+        }
+
+        if (this.isAdaptiveLocalDomain()) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+
+          // Adds the initial notch for the first crack propagation step:
+          if (this.stepNumber == 0) {
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          } else if (this.stepNumber != 0) {
+            // Adds all the crack segments for the current propagation step:
+            this.addAllCracks();
+          }
+
+          // this.addPreviousEnrichmentsAdapLocalDomain();
+
+        }
+
+        // *********************************** LOCAL PROBLEM
+        // ***********************************
+
+        this.addAdaptiveEnrichmentsFromPreviousCycle();
+
+        // SOLVING THE LOCAL PROBLEM
+        this.solveLocalProblem();
+
+        this.calculateStressIntensityFactors();
+
+        this.calculateLocalProblemError();
+
+        localModelDofs.add(((SteadyState) localSolution).getNgl());
+
+        this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+        if (this.isLins2019()) {
+          this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+          this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+          this.effectivityIndexesAdapLocalProblem.add(0.0);
+        }
+
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        if (this.isLatexFigures()) {
+          this.printLatex();
+        }
+
+        this.currentNodesPolyOrder.clear();
+        this.currentNodesCrackFunctions.clear();
+
+        this.localProblemAdaptivityFirstCrackSingleSolve();
+
+        // *********************************** ENRICHED GLOBAL PROBLEM
+        // ***********************************
+
+        this.solveEnrichedGlobalProblem();
+        this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        if (this.isSifsGlobalProblem()) {
+          this.calculateStressIntensityFactorsGlobalModel();
+        }
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < this.getNumberOfCycles());
+    }
+
+    if (!this.isTransferExactStresses()) {
+      this.printCyclesResults();
+
+    }
+  }
+
+  public void solveGlobalLocalCyclesCoupledAdaptivityAdapDomainSingleSolve() {
 
     // THE FIRST CYCLE
 
@@ -3781,7 +4002,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       sendMessage();
     }
 
-    this.localProblemAdaptivityFirstCrackTesteFelicio();
+    this.initEnrichedNodesList();
+
+    this.localProblemAdaptivityFirstCrackSingleSolve();
 
     if (this.isLatexFigures()) {
       this.printLatex();
@@ -3821,29 +4044,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         }
 
-        if (this.isAdaptiveLocalDomain()) {
+        localSetuper.buildLocalProblem();
+        this.setUpLocalProblem();
 
-          localSetuper.buildLocalProblem();
-          this.setUpLocalProblem();
+        // Adds the initial notch for the first crack propagation step:
+        if (this.stepNumber == 0) {
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
-          // Adds the initial notch for the first crack propagation step:
-          if (this.stepNumber == 0) {
-            ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-          } else if (this.stepNumber != 0) {
-            // Adds all the crack segments for the current propagation step:
-            this.addAllCracks();
-          }
-
-          this.addPreviousEnrichmentsAdapLocalDomain();
-
+        } else if (this.stepNumber != 0) {
+          // Adds all the crack segments for the current propagation step:
+          this.addAllCracks();
         }
 
         // *********************************** LOCAL PROBLEM
         // ***********************************
 
-        this.addPreviousEnrichmentsFelicio();
-        ;
+        // No ciclo 3, vai enriquecer:
+        // 1) Os nós que estavam enriquecidos no ciclo 2
+        // 2) Os nós selecionados pelo procedimento adaptativo do ciclo 2
+        // Todos armazeandos em currentNodesPolyOrder e currentNodesCrack.
+        this.addAdaptiveEnrichmentsFromPreviousCycle();
 
         // SOLVING THE LOCAL PROBLEM
         this.solveLocalProblem();
@@ -3865,10 +4085,19 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           sendMessage();
         }
 
-        this.currentNodesPolyOrder.clear();
-        this.currentNodesCrackFunctions.clear();
+        // Salvando os nós enriquecidos: diferença em relação ao modelo local
+        // fixo
+        // Preparando para o próximo ciclo:
+        this.saveAlreadyEnrichedNodes_CrakPoly();
 
-        this.localProblemAdaptivityFirstCrackTesteFelicio();
+        // Aqui, as listas de nós a serem enriquecidos aumentam - com os já
+        // enriquecidos neste ciclo
+        // e os selecionados pelo processo adaptativo.
+        this.localProblemAdaptivityFirstCrackSingleSolve();
+
+        if (this.isLatexFigures()) {
+          this.printLatex();
+        }
 
         // *********************************** ENRICHED GLOBAL PROBLEM
         // ***********************************
@@ -3876,7 +4105,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveEnrichedGlobalProblem();
         this.numberofEnrichedNodes.add(this.getGlobalEnrichedNodes().size());
         if (this.isWriteOutputFile()) {
-          // sendMessage();
+          sendMessage();
         }
 
         if (this.isSifsGlobalProblem()) {
@@ -3894,8 +4123,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     }
   }
-
-  
 
   /**
    * Returns the SIFs of the last crack segment of the local model.
@@ -4174,9 +4401,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-
-  
-
   /**
    * Estimates de error in the global problem using the ZZ-BD error estimator.
    */
@@ -4194,7 +4418,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.globalLocalDataManager.setGlobalProblemEstError(estError);
 
   }
-  
+
   /**
    * Estimates de error in the local problem using the ZZ-BD error estimator.
    */
@@ -4252,7 +4476,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
   }
-  
+
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
@@ -4293,7 +4517,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
   }
 
-
   public void setUpGlobalErrorCalculation() {
     GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
     globalModel.setEnergyNormErrorEstimation(true);
@@ -4306,8 +4529,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
   }
-
- 
 
   public void setUpLocalErrorCalculation() {
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
@@ -4965,7 +5186,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       n.setPolynomialOrder(order);
     }
   }
-  
+
   /**
    * /** This method stores the results of each iteration of the adaptive
    * procedure in the local model.
@@ -5110,7 +5331,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
   }
-  
+
   /**
    * This method calculates the minimum polynomial order of the cloud.
    * 
@@ -5174,7 +5395,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     return maxOrder;
   }
-  
+
   /**
    * Executes the solution of Global-Local Cycles - until the convergence of kI.
    * 

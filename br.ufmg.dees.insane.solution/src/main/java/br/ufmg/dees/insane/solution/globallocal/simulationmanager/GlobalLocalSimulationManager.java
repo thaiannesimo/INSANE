@@ -286,6 +286,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean mesh10 = false;
 
   protected boolean mesh20 = false;
+  
+  protected boolean singleSolve = false;
 
   // END GMF - Crack Propagation
 
@@ -1418,6 +1420,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setMesh20(boolean mesh20) {
     this.mesh20 = mesh20;
+  }
+
+  public boolean isSingleSolve() {
+    return singleSolve;
+  }
+
+  public void setSingleSolve(boolean singleSolve) {
+    this.singleSolve = singleSolve;
   }
 
 } // end class

@@ -88,7 +88,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL DOMAIN:
 //       smTest.simulationManager.setAdaptiveLocalDomain(true);
-//       smTest.simulationManager.setErrorParam(0.7);
+//       smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
       smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
@@ -111,10 +111,11 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setLocalProblemAdaptivity(true);
       smTest.simulationManager.setCoupledAdaptivity(true);
       smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-//
-      smTest.simulationManager.setLatexFigures(true);
+      smTest.simulationManager.setSingleSolve(true);
 
-      smTest.simulationManager.setEnrichmentController(0.8);
+//      smTest.simulationManager.setLatexFigures(true);
+
+      smTest.simulationManager.setEnrichmentController(0.5);
       smTest.simulationManager.setIterMax(1);
       smTest.simulationManager.setGlobalErrorTolerance(0.001);
       smTest.simulationManager.setMaxPolyOrder(3);

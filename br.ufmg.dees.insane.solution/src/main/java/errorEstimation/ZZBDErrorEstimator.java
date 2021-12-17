@@ -2877,74 +2877,67 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     boolean polyEnr = false;
 
-    // The enrichment list of the model:
-    ArrayList<EnrichmentType> modelEnrichList = model.getEnrichList();
+    for (Node node : model.getNodesList()) {
 
-    if (modelEnrichList != null) {
+      ArrayList<EnrichmentType> enrichmentList = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
 
-      for (Node node : model.getNodesList()) {
+      if (!enrichmentList.isEmpty()) {
 
-        ArrayList<EnrichmentType> enrichmentList = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+        for (EnrichmentType enrich : enrichmentList) {
 
-        if (!enrichmentList.isEmpty()) {
+          // Looking for the polynomial enrichment:
+          if (enrich instanceof PolynomialEnrichment) {
 
-          for (EnrichmentType enrich : enrichmentList) {
+            polyEnr = true;
+            // Adding the polynomial enrichment:
+            ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+            newEnrichment.add(enrich);
 
-            // Looking for the polynomial enrichment:
-            if (enrich instanceof PolynomialEnrichment) {
+            // Getting the previous enrichment (possibly branch functions)
+            ArrayList<EnrichmentType> previousEnrichment = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
-              polyEnr = true;
-              // Adding the polynomial enrichment:
-              ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-              newEnrichment.add(enrich);
+            // No previous enrichment:
+            if (previousEnrichment == null || previousEnrichment.isEmpty()) {
+              node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
 
-              // Getting the previous enrichment (possibly branch functions)
-              ArrayList<EnrichmentType> previousEnrichment = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+              // Including DOFLabels:
+              int numberOfDofs = enrich.getNumberOfParameters();
 
-              // No previous enrichment:
-              if (previousEnrichment == null || previousEnrichment.isEmpty()) {
-                node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+              StringPointValues spv = new StringPointValues();
+              spv.addPointValue("D0");
+              for (int i = 0; i < numberOfDofs; i++) {
+                spv.addPointValue("E" + (i + 1));
+              }
 
-                // Including DOFLabels:
-                int numberOfDofs = enrich.getNumberOfParameters();
+              node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
 
-                StringPointValues spv = new StringPointValues();
-                spv.addPointValue("D0");
-                for (int i = 0; i < numberOfDofs; i++) {
-                  spv.addPointValue("E" + (i + 1));
-                }
+            } else {
 
-                node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+              // Node previously enriched with branch functions:
+              for (EnrichmentType enrichError_aux : previousEnrichment) {
+                newEnrichment.add(enrichError_aux);
+              }
 
-              } else {
+              node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
 
-                // Node previously enriched with branch functions:
-                for (EnrichmentType enrichError_aux : previousEnrichment) {
-                  newEnrichment.add(enrichError_aux);
-                }
+              // Including DOFLabels:
+              int numberOfDofs = enrich.getNumberOfParameters();
 
-                node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
+              for (int i = 0; i < numberOfDofs; i++) {
 
-                // Including DOFLabels:
-                int numberOfDofs = enrich.getNumberOfParameters();
-
-                for (int i = 0; i < numberOfDofs; i++) {
-
-                  ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("E" + (i + 1));
-                }
+                ((StringPointValues) node.getNodeValues().get(Node.DOF_LABELS_ERROR)).addPointValue("E" + (i + 1));
               }
             }
-
           }
 
-          // System.out.println("Nó: " + node.getLabel());
-          // for(EnrichmentType enrichError_aux:
-          // node.getArrayNodeValues(Node.ENRICHMENT_ERROR)) {
-          // System.out.println(enrichError_aux.getClass().getName());
-          // }
         }
-      }
 
+        // System.out.println("Nó: " + node.getLabel());
+        // for(EnrichmentType enrichError_aux:
+        // node.getArrayNodeValues(Node.ENRICHMENT_ERROR)) {
+        // System.out.println(enrichError_aux.getClass().getName());
+        // }
+      }
     }
 
     if (polyEnr) {
