@@ -77,8 +77,8 @@ public class BemCsda3DBar extends BemModelInstance {
   private static Double dispTotalFactor = +0.10; 
   // ----------------------------------------------
   private static int nunFactorlessElementsX = 1;   //2
-  private static int nunFactorlessElementsY = 4;   //4
-  private static int nunFactorlessElementsZ = 4;   //4
+  private static int nunFactorlessElementsY = 3;   //4
+  private static int nunFactorlessElementsZ = 3;   //4
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
   private static boolean tensionLoad = true;
@@ -87,6 +87,7 @@ public class BemCsda3DBar extends BemModelInstance {
   private static boolean shearLoad = false;              // *************** carga vertical na extremidade
   private static Double f2 = 1.0 / (lengthy * lengthz);
   // ----------------------------------------------
+  private static double[] matVonParams0 = new double[] { 1.0, +0.032 * dE};
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -115,6 +116,10 @@ public class BemCsda3DBar extends BemModelInstance {
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
       MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10.0, 1.0, 3.0 });  //* { 0.0001, 0.95, 10000.0, 1.0, 3000.0 }
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) 

@@ -63,7 +63,7 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   private static double gf = 0.1;
   private static double chLength = 40.0;
 
-  private static Double thickness = 1.0 * w;      // 0.5 * w
+  private static Double thickness = 0.5 * w;      // 0.5 * w
   private static Double radius = 5.0 * w;         // 2.5 * w
   private static Double halfbase = 5.0 * w;       // 2.5 * w
   private static Double halfheight = 18.0 * w;     // 9.0 * w
@@ -74,9 +74,9 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   
   private static Double[] dispCtrlParameters = new Double[] { 10., 2., 0.1 };  // {9., 2., 0.051}
 
-  private static int numberElementsHalfSemiCircle = 3;
-  private static int numberElementsBases = 3;
-  private static int numberElementsHalfHeights = 3;
+  private static int numberElementsHalfSemiCircle = 16;
+  private static int numberElementsBases = 16;
+  private static int numberElementsHalfHeights = 16;
   private static int numberElementsThickness = 1;
  
   @Override
@@ -102,11 +102,11 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-      model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-      model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-      return true;
-    }
+//    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+//      model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+//      model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+//      return true;
+//    }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
       MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10000.0, 1.0, 3000.0 });
       return true;
@@ -286,8 +286,8 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
 //v2    
     GeometryVolume volumA = new GeometryVolume("volumA", faceB, faceH, bfaceA, ffaceA, faceInternal1, faceA);
-    GeometryVolume volumB = new GeometryVolume("volumB", faceInternal2, faceG, bfaceB, ffaceB, faceF, faceInternal1);
-    GeometryVolume volumC = new GeometryVolume("volumC", faceD, faceInternal2, bfaceC, ffaceC, faceE, faceC);
+//    GeometryVolume volumB = new GeometryVolume("volumB", faceInternal2, faceG, bfaceB, ffaceB, faceF, faceInternal1);
+//    GeometryVolume volumC = new GeometryVolume("volumC", faceD, faceInternal2, bfaceC, ffaceC, faceE, faceC);
     
 //v3    
 //    GeometryVolume volumA = new GeometryVolume("volumA", bfaceA, ffaceA, faceInternal1, faceA, faceB, faceH);
@@ -302,8 +302,8 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     
     
     volumeGeometry.add(volumA);
-    volumeGeometry.add(volumB);
-    volumeGeometry.add(volumC);
+//    volumeGeometry.add(volumB);
+//    volumeGeometry.add(volumC);
     
     //  ----------------------
     

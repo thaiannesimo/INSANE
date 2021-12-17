@@ -482,11 +482,15 @@ public class BemSolidElasticity extends BemSolid {
 
     c.setElement(2, 0, -vxz / ex);
     c.setElement(2, 1, -vyz / ey);
-    c.setElement(2, 2, 1.0 / ey);
+//    c.setElement(2, 2, 1.0 / ey);
+    c.setElement(2, 2, 1.0 / ez);  //dez21
 
-    c.setElement(3, 3, 1.0 / gxy);
-    c.setElement(4, 4, 1.0 / gxz);
-    c.setElement(5, 5, 1.0 / gyz);
+//    c.setElement(3, 3, 1.0 / gxy);
+//    c.setElement(4, 4, 1.0 / gxz);
+//    c.setElement(5, 5, 1.0 / gyz);
+    c.setElement(3, 3, 1.0 / (2.0 * gxy));   //dez21
+    c.setElement(4, 4, 1.0 / (2.0 * gxz));
+    c.setElement(5, 5, 1.0 / (2.0 * gyz));
 
     return c;
   }
@@ -717,15 +721,21 @@ public class BemSolidElasticity extends BemSolid {
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
     tensor.setElement(0, 0, a.getElement(0));
-    tensor.setElement(0, 1, a.getElement(3) / 2.0);
-    tensor.setElement(0, 2, a.getElement(4) / 2.0);
+//    tensor.setElement(0, 1, a.getElement(3) / 2.0);
+//    tensor.setElement(0, 2, a.getElement(4) / 2.0);
+    tensor.setElement(0, 1, a.getElement(3));  //dez21
+    tensor.setElement(0, 2, a.getElement(4)); 
 
-    tensor.setElement(1, 0, a.getElement(3) / 2.0);
+//    tensor.setElement(1, 0, a.getElement(3) / 2.0);
+    tensor.setElement(1, 0, a.getElement(3));  //dez21
     tensor.setElement(1, 1, a.getElement(1));
-    tensor.setElement(1, 2, a.getElement(5) / 2.0);
-
-    tensor.setElement(2, 0, a.getElement(4) / 2.0);
-    tensor.setElement(2, 1, a.getElement(5) / 2.0);
+//    tensor.setElement(1, 2, a.getElement(5) / 2.0);
+    tensor.setElement(1, 2, a.getElement(5));  //dez21
+    
+//    tensor.setElement(2, 0, a.getElement(4) / 2.0);
+//    tensor.setElement(2, 1, a.getElement(5) / 2.0);
+    tensor.setElement(2, 0, a.getElement(4));  //dez21
+    tensor.setElement(2, 1, a.getElement(5)); 
     tensor.setElement(2, 2, a.getElement(2));
 
     return tensor;

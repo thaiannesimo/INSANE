@@ -73,19 +73,23 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_3D_PERFORATED_STRIP_8;
+  //private static ModelSelector problem = ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4;
+  private static ModelSelector problem = ModelSelector.BEM_3D_THREE_POINT_BENDING;
   
+     
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
   private static int threadsToAssembly = 8;  //@ default = 8;  
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
+  private static String material = MaterialSelector.M_OLIVER;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -97,7 +101,7 @@ public class SolverPreDefinedModel {
 
   private static String solverType = AnalysisSelector.FLAME;
 
-  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;  // DISPLACEMENT_CONTROL
 
   private static int maxNumberOfIterations = 30000;
   private static double convergenceTolerance = 1E-4;
@@ -139,7 +143,7 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;   // LINEAR  OR  CELL_WITH_EMBEDDED_DISCONT(2D)
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // CELL_WITH_EMBEDDED_DISCONT  OR  NONE(2D)
+  private static String shapeType3D = ShapeTypeSelector.LINEAR;   // CELL_WITH_EMBEDDED_DISCONT  OR  NONE(2D)
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
@@ -147,13 +151,13 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // true
 
-  private static boolean progressiveCellActivation = true;    // true
+  private static boolean progressiveCellActivation = false;    // true
 
   private static boolean allowStrayNodes = false;
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL; 
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL;  //. AS_DEFINED_BY_MODEL 
   private static Double boundaryLambda = 0.0;     //* valor 0.0 -> elemento convencional, com traction discont. localizadas 
   private static Double boundaryDeltaTheta = Math.PI / 8.0;   //. limite para considerar "corner node" em 2D
 
@@ -1353,7 +1357,7 @@ public class SolverPreDefinedModel {
 
     // - 3D Elasticity
 
-    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4, BEM_3D_BAR, BEM_3D_SIMPLE_BEAM_1,
+    BEM_3D_RECTANGULAR_STRIP_8, BEM_3D_PERFORATED_STRIP_8, BEM_3D_PRESSURIZED_CYLINDER_4, BEM_3D_BAR, BEM_3D_SIMPLE_BEAM_1, BEM_3D_THREE_POINT_BENDING,
 
     // - Strong Discontinuity analysis
 

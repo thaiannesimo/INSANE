@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * BemLoadings class.
@@ -344,6 +345,7 @@ public class BemLoadings {
       PointLoad ptLoadn = new PointLoad();
       ptLoadn.setLoad(dpv);
       elmLoad.add(ptLoadn);
+
     }
 
     for (int j = 0; j < g.getElementsList().size(); j++) {
@@ -689,4 +691,70 @@ public class BemLoadings {
 
   }
 
+  
+  
+  
+  
+  
+  /**
+   * applyConstantLoad at a surface in 3D model.
+   * @param load A double.
+   * @param g A GeometryElement of surface.
+   * @param model A BemModel.
+   */
+  public static void applyConstantLoadOnSurfaceNormalDirection(double load, Geometry g, BemModel model) {
+
+    consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
+
+    // ------------------------------------
+    // Particular case. Attention.
+    // Specific for 3D.
+    
+    
+    for (int i = 0; i < g.getElementsList().size(); i++) {
+
+      ElementLoad elmLoad = new ElementLineLoad();
+      Element e = g.getElementsList().get(i);
+      
+      for (int j = 0; j < e.getIncidence().size(); j++) {
+
+        DoublePointValues nodalDpv = new DoublePointValues();
+        BemNode node = (BemNode) e.getIncidence().get(j).getNode();
+        ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
+        IVector vNormal = new IVector(3);
+
+        for (int j1 = 0; j1 < g.getElementsList().size(); j1++) {
+          for (int j2 = 0; j2 < nodeElements.size(); j2++) {
+            if (nodeElements.get(j2).equals(g.getElementsList().get(j1))) {
+              vNormal = vNormal.add2(nodeElements.get(j2).getNodeNormal(node));
+            }
+          }
+        }
+        vNormal.scale(1.0 / vNormal.norm());
+        IVector vLoad =  vNormal.scaleVector(load);
+        for (int k = 0; k < vLoad.getSize(); k++) {
+          nodalDpv.addPointValue(vLoad.getElement(k));
+        }
+        PointLoad ptLoadn = new PointLoad();
+        ptLoadn.setLoad(nodalDpv);
+        elmLoad.add(ptLoadn);
+      }
+
+      model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(i), elmLoad);
+    
+    }
+
+    // ------------------------------------
+
+    String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+    s += "p" + load + "at" + g.getLabel();
+    addToModelLabel(model, s);
+
+  }
+
+  
+  
+  
+  
+  
 }

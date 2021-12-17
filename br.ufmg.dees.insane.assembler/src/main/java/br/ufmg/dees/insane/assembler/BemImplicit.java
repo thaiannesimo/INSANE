@@ -895,7 +895,7 @@ public class BemImplicit extends BemAssembler {
       }
       int numberOfThreads = this.getNumberOfThreads();
 
-      if (numberOfThreads >= functionalNodesList.size()) {
+      if (numberOfThreads == 1 || numberOfThreads >= functionalNodesList.size()) {
         // processamento em 1 thread-------------------------------------------------
         for (BemNode bn : functionalNodesList) {
           IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
@@ -922,7 +922,7 @@ public class BemImplicit extends BemAssembler {
         } //. end loop for
       } //. one thread
       
-      if (numberOfThreads < functionalNodesList.size()) {
+      if (numberOfThreads > 1 && numberOfThreads < functionalNodesList.size()) {
         // processamento para multiplas threads---------------------------------------------
         int nodesPerThread = functionalNodesList.size() / this.getNumberOfThreads();
         int remainder = functionalNodesList.size() % this.getNumberOfThreads();

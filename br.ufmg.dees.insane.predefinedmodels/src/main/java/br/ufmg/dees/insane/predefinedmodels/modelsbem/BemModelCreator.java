@@ -247,7 +247,14 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BAR)) {
       modI = new BemCsdaSimpleBar();
     }    
-       
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) {
+      modI = new Bem3DPressurizedCylinder4();
+    }    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_THREE_POINT_BENDING)) {
+      modI = new Bem3DThreePointBending();
+    }    
+    
+    
     
     // ----------------------------------------------------------------
 

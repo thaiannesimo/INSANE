@@ -184,6 +184,15 @@ public abstract class BemSolid extends BemAnalysisModel {
     tensor.setElement(2, 0, a.getElement(4) / 2.0);
     tensor.setElement(2, 1, a.getElement(5) / 2.0);
     tensor.setElement(2, 2, a.getElement(2));
+//    tensor.setElement(0, 0, a.getElement(0));  //tentativa 15dez21
+//    tensor.setElement(0, 1, a.getElement(3));
+//    tensor.setElement(0, 2, a.getElement(4));
+//    tensor.setElement(1, 0, a.getElement(3));
+//    tensor.setElement(1, 1, a.getElement(1));
+//    tensor.setElement(1, 2, a.getElement(5));
+//    tensor.setElement(2, 0, a.getElement(4));
+//    tensor.setElement(2, 1, a.getElement(5));
+//    tensor.setElement(2, 2, a.getElement(2));
     return tensor;
   }
   
