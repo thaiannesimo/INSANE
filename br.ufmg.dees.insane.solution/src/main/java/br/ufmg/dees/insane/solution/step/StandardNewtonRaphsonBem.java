@@ -94,8 +94,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
     for (int j = 0; j < numMaxIterations; j++) {
 
-      System.out.print(".");
-
+      if (j % 5 == 0) {System.out.print(".");}
+      
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
@@ -181,15 +181,15 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.notifyObservers();
 
       if (!convResult) {
-        if (tempCount == 50) {
+        if (tempCount == 100) {
           tempCount = 0;
-          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          System.out.println(" Step: " + stepCount + "; Iter: " + currentIteration + "; Error = " + currentError);
         }
         currentIteration++;
         tempCount++;
       } else {
         System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
-            + "\nTotal load factor = " + this.loadFactorTotal + "\n");
+            + ";  Total load factor = " + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;

@@ -61,7 +61,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -81,7 +81,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_3D_PERFORATED_STRIP_8;
   //private static ModelSelector problem = ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4;
-  private static ModelSelector problem = ModelSelector.BEM_3D_THREE_POINT_BENDING;
+  //private static ModelSelector problem = ModelSelector.BEM_3D_THREE_POINT_BENDING;
   
      
   private static MethodSelector method = MethodSelector.AUTO;
@@ -89,7 +89,7 @@ public class SolverPreDefinedModel {
 
   private static int threadsToAssembly = 8;  //@ default = 8;  
 
-  private static String material = MaterialSelector.M_OLIVER;    // M_OLIVER_WITH_STRONG_DISCONT
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -128,8 +128,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 50;  //100
-  private static Integer numberOfStepsFinal = 50;    //100
+  private static Integer numberOfStepsInitial = 20;  //100
+  private static Integer numberOfStepsFinal = 20;    //100
   private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
@@ -143,7 +143,7 @@ public class SolverPreDefinedModel {
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
   private static String shapeType2D = ShapeTypeSelector.LINEAR;   // LINEAR  OR  CELL_WITH_EMBEDDED_DISCONT(2D)
-  private static String shapeType3D = ShapeTypeSelector.LINEAR;   // CELL_WITH_EMBEDDED_DISCONT  OR  NONE(2D)
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;   // CELL_WITH_EMBEDDED_DISCONT  OR  NONE(2D)
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 

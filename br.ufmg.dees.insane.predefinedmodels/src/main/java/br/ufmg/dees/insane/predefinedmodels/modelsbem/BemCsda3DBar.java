@@ -60,31 +60,31 @@ import java.util.ArrayList;
 
 public class BemCsda3DBar extends BemModelInstance {
 
-  private static double dE = 100.0;   //* 100
-  private static double dNu = 0.0;    //* 0.0
+  private static double dE = 2500.0;   //* 100
+  private static double dNu = 0.2;    //* 0.0
   private static double ft = 1.0;     //* 1.0   
   private static double gf = 0.02;
   private static double chLength = 400.0;
   // ----------------------------------------------
-  private static Double lengthx = 1.0;
+  private static Double lengthx = 4.0;
   private static Double lengthy = 1.0;
-  private static Double lengthz = 1.0;
+  private static Double lengthz = 0.5;
   private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
   //private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
   private static String nodeControl = "13";  // 13E2  13E5  86E22  34E5
-  private static int directionControl = 1; 
-  private static Double dispTotalFactor = +0.10; 
+  private static int directionControl = 2; 
+  private static Double dispTotalFactor = +0.075; 
   // ----------------------------------------------
-  private static int nunFactorlessElementsX = 1;   //2
-  private static int nunFactorlessElementsY = 3;   //4
+  private static int nunFactorlessElementsX = 2;   //6
+  private static int nunFactorlessElementsY = 3;   //22
   private static int nunFactorlessElementsZ = 3;   //4
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
-  private static boolean tensionLoad = true;
+  private static boolean tensionLoad = false;
   private static Double f1 = 1.0 / (lengthy * lengthz);
 
-  private static boolean shearLoad = false;              // *************** carga vertical na extremidade
+  private static boolean shearLoad = true;              // *************** carga vertical na extremidade
   private static Double f2 = 1.0 / (lengthy * lengthz);
   // ----------------------------------------------
   private static double[] matVonParams0 = new double[] { 1.0, +0.032 * dE};
@@ -151,18 +151,18 @@ public class BemCsda3DBar extends BemModelInstance {
     cornersGeometry.add(vlb1);
     cornersGeometry.add(vlt1);
     cornersGeometry.add(vrt1);
-    GeometryCorner vrb2 = new GeometryCorner("vrb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb2 = new GeometryCorner("vlb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
-    GeometryCorner vrt2 = new GeometryCorner("vrt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
-    GeometryCorner vlt2 = new GeometryCorner("vlt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));
+    GeometryCorner vrb2 = new GeometryCorner("vrb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb2 = new GeometryCorner("vlb2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrt2 = new GeometryCorner("vrt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip, 0.5 * +lengthy, 0.5 * +lengthz));
+    GeometryCorner vlt2 = new GeometryCorner("vlt2", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx - 0.5 * strip, 0.5 * +lengthy, 0.5 * -lengthz));
     cornersGeometry.add(vrb2);
     cornersGeometry.add(vlb2);
     cornersGeometry.add(vlt2);
     cornersGeometry.add(vrt2);
-    GeometryCorner vrb3 = new GeometryCorner("vrb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * +lengthz));
-    GeometryCorner vlb3 = new GeometryCorner("vlb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * -lengthy, 0.5 * -lengthz));
-    GeometryCorner vrt3 = new GeometryCorner("vrt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * +lengthz));
-    GeometryCorner vlt3 = new GeometryCorner("vlt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip * lengthx, 0.5 * +lengthy, 0.5 * -lengthz));  
+    GeometryCorner vrb3 = new GeometryCorner("vrb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip, 0.5 * -lengthy, 0.5 * +lengthz));
+    GeometryCorner vlb3 = new GeometryCorner("vlb3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip, 0.5 * -lengthy, 0.5 * -lengthz));
+    GeometryCorner vrt3 = new GeometryCorner("vrt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip, 0.5 * +lengthy, 0.5 * +lengthz));
+    GeometryCorner vlt3 = new GeometryCorner("vlt3", Mesh.BPV_FFF, new IPoint3d(0.5 * lengthx + 0.5 * strip, 0.5 * +lengthy, 0.5 * -lengthz));  
     cornersGeometry.add(vrb3);
     cornersGeometry.add(vlb3);
     cornersGeometry.add(vlt3);
@@ -369,8 +369,8 @@ public class BemCsda3DBar extends BemModelInstance {
     if (SolverPreDefinedModel.getProgressiveCellActivation()) {      //-- for progressive activation of cells
 
       double tol = 0.001;
-      double x1 = 0.5 * lengthx - 0.5 * strip * lengthx - tol;
-      double x2 = 0.5 * lengthx + 0.5 * strip * lengthx + tol;
+      double x1 = 0.5 * lengthx - 0.5 * strip - tol;
+      double x2 = 0.5 * lengthx + 0.5 * strip + tol;
       double y1 = 0.5 * -lengthy - tol;
       double y2 = 0.5 * -lengthy + tol; 
 //      double y1a = 0.5 * -lengthy - tol; 
