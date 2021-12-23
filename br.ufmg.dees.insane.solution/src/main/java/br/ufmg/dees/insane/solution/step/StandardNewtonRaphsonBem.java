@@ -43,6 +43,12 @@ import java.util.Iterator;
 public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
   private static final long serialVersionUID = 1L;
+  
+  /** Temporary. For timing tests. */
+  private boolean print = false;
+
+  /** Temporary. For timing tests. */
+  private long startingTime;
 
   /**
    * Constructor method.
@@ -68,7 +74,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
   @Override
   public void execute() throws Exception {
-
+  //print = true;
+    
     int tempCount = 1;
 
     x = assembler.getXu();
@@ -94,12 +101,13 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
     for (int j = 0; j < numMaxIterations; j++) {
 
-      if (j % 5 == 0) {System.out.print(".");}
+      //if (j % 5 == 0) {System.out.print(".");}
       
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
-
+      
+      startTimer("assembler.getIncrementalCuu()");
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -109,8 +117,11 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-
+      endTimer();
+      
+      startTimer("this.getXpXq()");
       this.getXpXq();
+      endTimer();
       // this.getXpAndXq();
 
       double lf;
@@ -123,24 +134,35 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       } else {
         lf = is.getCorrector();
       }
+      
+      startTimer("this.assignStepState(lf)");
       this.assignStepState(lf);
-
+      endTimer();
+      
+      startTimer("assembler.getFp()");
       this.f = assembler.getFp();
-
+      endTimer();
+      
       boolean newDiscontinuityActivationAfterUpdateAssembler = false;
 
       do {
-
+        
+        startTimer("solverAdapter.updateAssemblerForNewNodes(loadFactorTotal)");
         boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
-
+        endTimer();
+        startTimer("this.getNumberOfCellsWithActivatedDiscontinuity()");
         int numberOfActivatedDiscontinuity = this.getNumberOfCellsWithActivatedDiscontinuity();
+        endTimer();
         newDiscontinuityActivationAfterUpdateAssembler = false;
 
         if (updatedAssembler) {
+          startTimer("160 ate 164");
           this.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.setConstantLoad(this.getAssembler().setConstantLoad());
           this.setR(p.scale2(loadFactorTotal));
           this.setX(assembler.getXu());
+          endTimer();
+          startTimer("ifs");
           if (r.getSize() != f.getSize()) {
             f.setSize(r.getSize());
           }
@@ -156,6 +178,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
           if (x.getSize() != dxq.getSize()) {
             dxq.setSize(x.getSize());
           }
+          endTimer();
           if (is instanceof ArcLengthControl) {
             if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
               ((ArcLengthControl) is).getIncX().setSize(x.getSize());
@@ -164,24 +187,26 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
               ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
             }
           }
+          startTimer("assembler.getFp()");
           this.f = assembler.getFp();
-
+          endTimer();
+          startTimer("numberOfActivatedDiscontinuity < this.getNumberOfCellsWithActivatedDiscontinuity()");
           if (numberOfActivatedDiscontinuity < this.getNumberOfCellsWithActivatedDiscontinuity()) {
             newDiscontinuityActivationAfterUpdateAssembler = true;
           }
-
+          endTimer();
         }
       } while (newDiscontinuityActivationAfterUpdateAssembler);
-
+      startTimer("q.sub(r, this.f)");
       q.sub(r, this.f);
-
+      endTimer();
       setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
 
       if (!convResult) {
-        if (tempCount == 100) {
+        if (tempCount == 0) {
           tempCount = 0;
           System.out.println(" Step: " + stepCount + "; Iter: " + currentIteration + "; Error = " + currentError);
         }
@@ -214,4 +239,28 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     return numActivatedDisc;
   }
 
+  /**
+   * Start timer (and print a heading if variable print is true).
+   * @param s A string containing the header to be printed.
+   */
+  public void startTimer(String s) {
+    startingTime = System.currentTimeMillis();
+    if (print) {
+      System.out.print(s);
+      System.out.flush();
+    }
+  }
+
+  /**
+   * End timer (and print the time spent (difference) if variable print is true).
+   */
+  public void endTimer() {
+    long end = System.currentTimeMillis();
+    float seconds = (end - startingTime) / 1000F;
+    if (print) {
+      // System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+      System.out.print(" [" + String.valueOf(seconds) + " seconds]\n");
+      System.out.flush();
+    }
+  }
 }

@@ -53,15 +53,16 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
   //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";
   //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -73,7 +74,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
