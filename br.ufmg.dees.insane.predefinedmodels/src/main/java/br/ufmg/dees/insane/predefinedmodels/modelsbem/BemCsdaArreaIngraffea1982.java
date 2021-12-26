@@ -553,7 +553,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
         .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.CYLINDRICAL_ARC_LENGTH_CONTROL)) {
       double loadFactor = 400.0;
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;

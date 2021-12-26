@@ -55,7 +55,7 @@ public class SolverPreDefinedModel {
 
   //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
   //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
-  public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";
+  public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";  // google cloud
   //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 8;  //@ default = 8;  
+  private static int threadsToAssembly = 32;  //@ default = 8;  
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
@@ -102,11 +102,11 @@ public class SolverPreDefinedModel {
 
   private static String solverType = AnalysisSelector.FLAME;
 
-  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;  // DISPLACEMENT_CONTROL
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL; // UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL; //GENERALIZED_DISPLACEMENT_CONTROL; //ARC_LENGTH_CYLINDRICAL; // DISPLACEMENT_CONTROL
 
   private static int maxNumberOfIterations = 30000;
   private static double convergenceTolerance = 1E-4;
-  private static int convergenceType = 1;
+  private static int convergenceType = 2; // 1 = force; 2 = displacement; 3 = both
 
   private static boolean toleranceControl = false;
   private static int numberOfIterationsToChangeTolerance = 30;
@@ -129,8 +129,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 20;  //100
-  private static Integer numberOfStepsFinal = 20;    //100
+  private static Integer numberOfStepsInitial = 50;//20;  //100
+  private static Integer numberOfStepsFinal = 50;//20;    //100
   private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
@@ -152,7 +152,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;    // true
 
-  private static boolean progressiveCellActivation = false;    // true
+  private static boolean progressiveCellActivation = true;    // true
 
   private static boolean allowStrayNodes = false;
   

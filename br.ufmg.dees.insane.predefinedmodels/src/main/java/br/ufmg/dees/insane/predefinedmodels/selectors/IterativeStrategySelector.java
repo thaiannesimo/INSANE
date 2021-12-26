@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLength
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.StrainControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -47,10 +48,11 @@ public class IterativeStrategySelector {
   public static final String LOAD_CONTROL = "LC";
   public static final String DISPLACEMENT_CONTROL = "DC";
 
-  public static final String DISPLACEMENT_GENERALIZED_CONTROL = "GDC";
-  public static final String ARC_LENGHT_CYLINDRICAL = "ALC";
-  public static final String ARC_LENGHT_INITIAL_ORTHOGONAL = "ALIO";
-
+  public static final String GENERALIZED_DISPLACEMENT_CONTROL = "GDC";
+  public static final String CYLINDRICAL_ARC_LENGTH_CONTROL = "CALC";
+  public static final String INITIAL_ORTHOGONAL_ARC_LENGTH_CONTROL = "IOALC";
+  public static final String UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL = "UOALC";
+  
   public static final String STRAIN_CONTROL = "SC";
 
   /**
@@ -62,22 +64,28 @@ public class IterativeStrategySelector {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
 
+    // Por que loadFactor / numMaxSteps????  -- rps
+    
     if (SolverPreDefinedModel.getIterativeStrategy().equals(LOAD_CONTROL)) {
       its[0] = new LoadControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(GENERALIZED_DISPLACEMENT_CONTROL)) {
       its[0] = new GeneralizedDisplacementControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_CYLINDRICAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(CYLINDRICAL_ARC_LENGTH_CONTROL)) {
       its[0] = new CilindricalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(INITIAL_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
       its[0] = new InitialOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
+      its[0] = new UpdateOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
+    }
+    
     solution.setIterativeStrategy(its);
 
   }

@@ -307,17 +307,17 @@ public class BemCsdaRectangularStrip4 extends BemModelInstance {
       return true;
     }
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.GENERALIZED_DISPLACEMENT_CONTROL)) {
       double loadFactor = 19.1 * a; // 19.13425
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;
     }
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.CYLINDRICAL_ARC_LENGTH_CONTROL)) {
       double loadFactor = 0.0217 * a;
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;
     }
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.INITIAL_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
       double loadFactor = 0.0188 * a;
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;

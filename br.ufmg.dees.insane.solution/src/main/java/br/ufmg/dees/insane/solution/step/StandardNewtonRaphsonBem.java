@@ -206,7 +206,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.notifyObservers();
 
       if (!convResult) {
-        if (tempCount == 0) {
+        if (tempCount == 0) { // == 100
           tempCount = 0;
           System.out.println(" Step: " + stepCount + "; Iter: " + currentIteration + "; Error = " + currentError);
         }

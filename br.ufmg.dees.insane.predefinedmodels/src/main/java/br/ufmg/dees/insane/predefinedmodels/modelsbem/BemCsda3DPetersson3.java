@@ -53,17 +53,17 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
   private static Double strip = 3.0;    //-- w2: central strip width (strip < notchW)
   private static Double gapY = 4.0;     //-- w4: distance between discretized domain and top of the beam (> 0.0)
   
-  private static int neY = 14;    //30-- num. cells dir. y
-  private static int neX = 15;    //30-- num. b. elem. dir. x (from extremity to internal subdivision)
-  private static int ndivX2 = 1;  //5-- num. b. elem. dir. x superior (internal subdivision)
-  private static int neA = 6;     //19-- num. b.elem. dir. y, from notch bottom to notch top
-  private static int neZ = 4;     //10-- num. cells dir. z = num. b.elem. dir. z
+  private static int neY = 34;//14; 4;    //30-- num. cells dir. y
+  private static int neX = 50;//15; 6;    //30-- num. b. elem. dir. x (from extremity to internal subdivision)
+  private static int ndivX2 = 5;//2; 1;  //5-- num. b. elem. dir. x superior (internal subdivision)
+  private static int neA = 20;//6; 2;     //19-- num. b.elem. dir. y, from notch bottom to notch top
+  private static int neZ = 10;//4; 2;     //10-- num. cells dir. z = num. b.elem. dir. z
   private static double lYdiv = ly / (neA+1);
   
 //  private static Double[] dispCtrlParameters = new Double[] { 30., 2., -2.0 };
   private static String nodeControl = "30";  // 30
   private static int directionControl = 2; 
-  private static Double dispTotalFactor = -2.0;   // -1.0
+  private static Double dispTotalFactor = -1.0;   // -1.0
   
   private static Double q = 1000.0;
   
@@ -641,6 +641,12 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, nodeControl, directionControl, dispTotalFactor);
+      return true;
+    } else if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.INITIAL_ORTHOGONAL_ARC_LENGTH_CONTROL) ||
+        SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.CYLINDRICAL_ARC_LENGTH_CONTROL) ||
+        SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.GENERALIZED_DISPLACEMENT_CONTROL) ||
+        SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
+      IterativeStrategySelector.setUplIterativeStrategy(dispTotalFactor, solution);
       return true;
     }
     return false;
