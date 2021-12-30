@@ -263,4 +263,32 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       System.out.flush();
     }
   }
+  
+  @Override
+  public void setConvergence() {
+    Convergence conv = new Convergence(tolerance);
+    
+    if (print) {
+      System.out.println("                 q                 r");
+      for (int i = 0; i < q.getSize(); i++) {
+        System.out.format("  %25.19f  %25.19f\n", q.getElement(i), r.getElement(i));
+      }
+      System.out.println();
+      System.out.println("                dx                 x");
+      for (int i = 0; i < dx.getSize(); i++) {
+        System.out.format("  %25.19f  %25.19f\n", dx.getElement(i), x.getElement(i));
+      }
+      System.out.println();
+    }
+
+    if (convType == FORCE) {
+      convResult = conv.checkConvergence(q, r);
+    } else if (convType == DISPLACEMENT) {
+      convResult = conv.checkConvergence(dx, x);
+    } else if (convType == BOTH) {
+      convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+    }
+    this.currentError = conv.getError();
+  }
+
 }

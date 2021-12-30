@@ -47,6 +47,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -250,96 +257,126 @@ public abstract class BemAssembler implements Assembler {
 
     startFirstTimer();
 
-    final HashMap<String, IMatrix> matrices = initMatrices();
-
-    BemModel model = ((BemModel) getModel());
-    int numCollocationNodes = getNumberOfCollocationNodes();
-
-    if (numberOfThreads == 1 || numCollocationNodes < numberOfThreads) {
-
-      // (* Only one thread for all collocation nodes. *)
-
-      for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-        final BemNode ccp = (BemNode) nl.next();
-        if (getCollocationPointCondition(ccp)) {
-
-          assembleMatricesRowsForGivenNode(matrices, ccp);
-          print("CP: " + ccp.getLabel() + " ...[ok] \n");
-
-        }
-      }
-
-    } else {
-
-      // (* Multiple threads. *)
-
-      int nodesPerThread = numCollocationNodes / numberOfThreads;
-      int remainder = numCollocationNodes % numberOfThreads;
-
-      Thread[] threads = new Thread[numberOfThreads];
-
-      for (int n = 0; n < numberOfThreads; n++) {
-
-        final int bLimit = n * nodesPerThread;
-
-        final int uLimit;
-        if (n == numberOfThreads - 1) {
-          uLimit = bLimit + nodesPerThread + remainder - 1;
-        } else {
-          uLimit = bLimit + nodesPerThread - 1;
-        }
-
-        threads[n] = new Thread() {
-
-          public void run() {
-            int check = 0;
-            int iter = 1;
-            for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
-              final BemNode ccp = (BemNode) nl.next();
-
-              if (BemAssembler.this.getCollocationPointCondition(ccp)) {
-
-                if (bLimit <= check && check <= uLimit) {
-
-                  BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
-//                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
-                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
-                  
-                  if (iter <= nodesPerThread) {
-                    int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
-                    BemAssembler.this.print(" <=> +-" + a + "% of 1st thread\n");
-                    } else {
-                      BemAssembler.this.print("\n");
-                  }
-                  
-                }
-
-                check++;
-                iter++;
-              }
-            }
-          }
-
-        };
-
-      }
-
-      try {
-        for (int i = 0; i < numberOfThreads; i++) {
-          threads[i].start();
-        }
-        for (int i = 0; i < numberOfThreads; i++) {
-          threads[i].join();
-        }
-      } catch (Exception e) {
-        e.printStackTrace();
-      }
-
+    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
+    boolean assemble = true;
+    File matObj = new File(filepath);
+    if (matObj.exists()) {
+      assemble = false;
     }
 
-    endFirstTimer("Assembled in ");
+    if (assemble) {
+      final HashMap<String, IMatrix> matrices = initMatrices();
+      BemModel model = ((BemModel) getModel());
+      int numCollocationNodes = getNumberOfCollocationNodes();
 
-    prepareMatrices(matrices);
+      if (numberOfThreads == 1 || numCollocationNodes < numberOfThreads) {
+
+        // (* Only one thread for all collocation nodes. *)
+
+        for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+          final BemNode ccp = (BemNode) nl.next();
+          if (getCollocationPointCondition(ccp)) {
+
+            assembleMatricesRowsForGivenNode(matrices, ccp);
+            print("CP: " + ccp.getLabel() + " ...[ok] \n");
+
+          }
+        }
+
+      } else {
+
+        // (* Multiple threads. *)
+
+        int nodesPerThread = numCollocationNodes / numberOfThreads;
+        int remainder = numCollocationNodes % numberOfThreads;
+
+        Thread[] threads = new Thread[numberOfThreads];
+
+        for (int n = 0; n < numberOfThreads; n++) {
+
+          final int bLimit = n * nodesPerThread;
+
+          final int uLimit;
+          if (n == numberOfThreads - 1) {
+            uLimit = bLimit + nodesPerThread + remainder - 1;
+          } else {
+            uLimit = bLimit + nodesPerThread - 1;
+          }
+
+          threads[n] = new Thread() {
+
+            public void run() {
+              int check = 0;
+              int iter = 1;
+              for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
+                final BemNode ccp = (BemNode) nl.next();
+
+                if (BemAssembler.this.getCollocationPointCondition(ccp)) {
+
+                  if (bLimit <= check && check <= uLimit) {
+
+                    BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
+                    //                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
+                    BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
+
+                    if (iter <= nodesPerThread) {
+                      int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
+                      BemAssembler.this.print(" <=> +-" + a + "% of 1st thread\n");
+                    } else {
+                      BemAssembler.this.print("\n");
+                    }
+
+                  }
+
+                  check++;
+                  iter++;
+                }
+              }
+            }
+
+          };
+
+        }
+
+        try {
+          for (int i = 0; i < numberOfThreads; i++) {
+            threads[i].start();
+          }
+          for (int i = 0; i < numberOfThreads; i++) {
+            threads[i].join();
+          }
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+      }
+      // writes object 'matrices' to file
+      try {
+        FileOutputStream fo = new FileOutputStream(filepath);
+        ObjectOutputStream oo = new ObjectOutputStream(fo);
+        oo.writeObject(matrices);
+        oo.close();
+        System.out.println("The Object (matrices) was succesfully written to a file");
+
+      } catch (Exception ex) {
+        ex.printStackTrace();
+      }
+      prepareMatrices(matrices);
+    } 
+    // Read 'matrices' from file
+    else {
+      HashMap<String, IMatrix> matricesObj = null;
+      try {
+        FileInputStream fi = new FileInputStream(filepath);
+        ObjectInputStream oi = new ObjectInputStream(fi);
+        matricesObj = (HashMap<String, IMatrix>) oi.readObject();
+        oi.close();
+        System.out.println("The Object (matrices) was succesfully read from file");
+      } catch (Exception ex) {
+        ex.printStackTrace();
+      }
+      prepareMatrices(matricesObj);
+    }
+    endFirstTimer("Assembled in ");
 
   }
 

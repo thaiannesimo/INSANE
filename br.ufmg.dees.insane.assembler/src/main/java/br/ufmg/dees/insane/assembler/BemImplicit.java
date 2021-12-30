@@ -1181,7 +1181,13 @@ public class BemImplicit extends BemAssembler {
     
     print("\n Matrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
           + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
-          + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");    
+          + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
+    
+//    int numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
+//    int numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
+//    double sum = numRow * numCol * 8 / 1024 / 1024;
+//    print("\nStorage for matrices = " + sum + " MB\n");
+    
     return matrices;
 
   }
