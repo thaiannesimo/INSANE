@@ -398,6 +398,11 @@ public abstract class Controller {
     return dataStructure;
   }
 
+  public void setHalfEdgeDataStructure(HalfEdgeDataStructure dataStructure) {
+	    //Use for run without generating graphics
+	    this.dataStructure = dataStructure;
+  }
+  
   /**
    * Sets the dataStructure.
    * @param dataStructure the dataStructure to set
