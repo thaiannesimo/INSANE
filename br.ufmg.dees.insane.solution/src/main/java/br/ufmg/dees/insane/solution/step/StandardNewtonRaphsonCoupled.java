@@ -100,6 +100,8 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
     stepCount++;
 
     currentIteration = 1;
+    
+    boolean aux = false;
     for (int j = 0; j < numMaxIterations; j++) {
 
       if (!changedModel) {
@@ -152,14 +154,21 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
       if (!convResult) {
         currentIteration++;
       } else {
-        ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).updateCoupledSmoothedModel();
-        if (((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isSubstitutionRealized() 
-            && ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isConvertIntegrationPoint() 
-            || ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isRefined()) {
-            this.updateNewNodes();
-            currentIteration++;
-            this.changedModel = true;
-            this.convResult = false;
+        // verify if model will be changed, but it only change one time to step
+        if (!this.checkModelChange()) {
+          ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).updateCoupledSmoothedModel();
+        } 
+        
+        // update nodes' equations and resizes vectors if new nodes are added
+        if (this.checkModelChange() && !aux) {
+          if (this.addedNewNodesInTheModel()) {
+            this.updateEquationsAndResizeVectorsDueNewNodes();
+          }
+          aux = true;
+          currentIteration++;
+          this.changedModel = true;
+          this.convResult = false;
+          
         } else {
           this.initialLoadFactor = this.loadFactorTotal;
           this.initialX = this.x;
@@ -169,6 +178,14 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
     }
   }
 
+  
+  private boolean checkModelChange() {
+    return ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isSubstitutionRealized() || ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isRefined();
+  }
+  
+  private boolean addedNewNodesInTheModel() {
+    return ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isConvertIntegrationPoint() || ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isRefined();
+  }
   
 //  public void execute() throws Exception {
 //      
@@ -249,7 +266,7 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
   /**
    * Update the equation values of the new nodes
    */
-  private void updateNewNodes() {
+  private void updateEquationsAndResizeVectorsDueNewNodes() {
     if (((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isSubstitutionRealized() 
         && ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isConvertIntegrationPoint() 
         || ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).isRefined()) {

@@ -32,6 +32,7 @@ import vtk.vtkNativeLibrary;
 import vtk.vtkPoints;
 import vtk.vtkPolyData;
 import vtk.vtkPolygon;
+import vtk.vtkStringArray;
 import vtk.vtkXMLMultiBlockDataWriter;
 import vtk.vtkXMLPolyDataWriter;
 
@@ -247,9 +248,9 @@ public class VtkWriter {
 
 	public void fillNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
 		//Preparing the vtk objects that will store the field variables for each step
-		vtkDoubleArray displacements = new vtkDoubleArray();
-		displacements.SetNumberOfComponents(3);
-		displacements.SetName("displacements");
+    vtkDoubleArray displacements = new vtkDoubleArray();
+    displacements.SetNumberOfComponents(3);
+    displacements.SetName("displacements");
 		displacements.SetNumberOfTuples(nodesList.size());
 
 		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
@@ -288,6 +289,7 @@ public class VtkWriter {
 				variableCounter++;
 			}
 			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+			
 			nodeCounter++;
 		}
 
@@ -394,16 +396,27 @@ public class VtkWriter {
 		HashMap<String, vtkDoubleArray> smoothingDomainsVariables = new HashMap<String, vtkDoubleArray>();
 		HashMap<String, vtkDoubleArray> femVariables = new HashMap<String, vtkDoubleArray>();
 
+    vtkStringArray spimLabels = new vtkStringArray();
+    vtkStringArray femLabels = new vtkStringArray();
+		
 		for (String variable : internalVariables) {
 			vtkDoubleArray spimVariablesArray = new vtkDoubleArray();
 			spimVariablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
 			spimVariablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, spimVariablesArray);
+			
+	    spimLabels.SetNumberOfComponents(1);
+	    spimLabels.SetName("SPIM Label");
+	    spimLabels.SetNumberOfTuples(this.integrationDomainsIndices.size());
 
 			vtkDoubleArray femVariablesArray = new vtkDoubleArray();
 			femVariablesArray.SetNumberOfTuples(elements.size());
 			femVariablesArray.SetName(variable);
 			femVariables.put(variable, femVariablesArray);
+			
+	    femLabels.SetNumberOfComponents(1);
+	    femLabels.SetName("FEM Label");
+	    femLabels.SetNumberOfTuples(elements.size());
 		}
 		for (String variable : dualInternalVariables) {
 			vtkDoubleArray spimVariablesArray = new vtkDoubleArray();
@@ -439,10 +452,13 @@ public class VtkWriter {
 		}
 
 
+    int intLabelCounter = 0;
 		for (IntegrationDomain integrationDomain : integrationDomains) {
 			if (integrationDomain instanceof SmoothingDomain) {
+        spimLabels.SetValue(intLabelCounter, integrationDomain.getLabel());
+        intLabelCounter++;
 
-				if (integrationDomain instanceof NodeBasedSmoothingDomain) {
+        if (integrationDomain instanceof NodeBasedSmoothingDomain) {
 					Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
 
 					//Appending the internal variables
@@ -549,9 +565,13 @@ public class VtkWriter {
 		for (vtkDoubleArray value : smoothingDomainsVariables.values()) {
 			spimPolydata.GetCellData().AddArray(value);
 		}
-
+		spimPolydata.GetCellData().AddArray(spimLabels);
+		
+		int intLabelElementCounter = 0;
 		for (Element element : elements) {
-
+      femLabels.SetValue(intLabelElementCounter, element.getLabel());	
+      intLabelElementCounter++;
+      
 			//Appending the internal variables
 			IVector intVar = element.getPointInternalVariables(element.getDegenerations().get(0));
 			int internalVariablesCounter = 0;
@@ -597,6 +617,7 @@ public class VtkWriter {
 		for (vtkDoubleArray value : femVariables.values()) {
 			femPolydata.GetCellData().AddArray(value);
 		}
+		femPolydata.GetCellData().AddArray(femLabels);
 
 		vtkMultiBlockDataSet multiBlocks = new vtkMultiBlockDataSet();
 		multiBlocks.SetBlock(0, femPolydata);
@@ -617,7 +638,12 @@ public class VtkWriter {
 		displacements.SetNumberOfComponents(3);
 		displacements.SetName("displacements");
 		displacements.SetNumberOfTuples(nodesList.size());
-
+		
+    vtkStringArray labels = new vtkStringArray();
+    labels.SetNumberOfComponents(1);
+    labels.SetName("label");
+    labels.SetNumberOfTuples(nodesList.size());
+    
 		ArrayList<vtkDoubleArray> otherFieldVariables = new ArrayList<vtkDoubleArray>();
 		for (String fieldVarLabel : analysisModel.getDofLabels().getStringPointValue()) {
 			if ((!fieldVarLabel.equals("Dx")) && (!fieldVarLabel.equals("Dy")) 
@@ -654,6 +680,9 @@ public class VtkWriter {
 				variableCounter++;
 			}
 			displacements.SetTuple3(nodeIndex, dx, dy, dz);
+			
+      labels.SetValue(nodeIndex, node.getLabel());
+      
 			nodeCounter++;
 		}
 
@@ -666,6 +695,7 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			femPolyData.GetPointData().AddArray(value);
 		}
+    femPolyData.GetPointData().AddArray(labels);
 		multiBlocks.SetBlock(0, femPolyData);
 
 		vtkPolyData spimPolyData = new vtkPolyData();
@@ -675,8 +705,8 @@ public class VtkWriter {
 		for (vtkDoubleArray value : otherFieldVariables) {
 			spimPolyData.GetPointData().AddArray(value);
 		}
+    spimPolyData.GetPointData().AddArray(labels);
 		multiBlocks.SetBlock(1, spimPolyData);
-
 
 		vtkXMLMultiBlockDataWriter writer = new vtkXMLMultiBlockDataWriter();
 		writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
