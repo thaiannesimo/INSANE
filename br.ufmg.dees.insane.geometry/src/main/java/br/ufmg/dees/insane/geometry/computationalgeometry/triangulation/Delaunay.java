@@ -48,6 +48,7 @@ public class Delaunay extends Triangulation {
   protected Vector<TriangleD> tris;
   protected EdgeD hullStart;
   protected EdgeD actE;
+  protected int swapTestCounter = 0;
   protected double tolerance = 0.000000001;
 
   /**
@@ -516,6 +517,7 @@ public class Delaunay extends Triangulation {
    * @param e11 The edge to be tested.
    */
   private void swapTest(EdgeD e11) {
+    swapTestCounter ++;
     EdgeD e21 = e11.getInvE();
     if (e21 == null || e21.getTri() == null) {
       return;
@@ -524,6 +526,10 @@ public class Delaunay extends Triangulation {
     EdgeD e13 = e12.getNextE();
     EdgeD e22 = e21.getNextE();
     EdgeD e23 = e22.getNextE();
+    if(swapTestCounter >10) {
+      swapTestCounter =0;
+      return;
+    }
     if (e11.getTri().inCircle(e22.getP2()) || e21.getTri().inCircle(e12.getP2())) {
       e11.update(e22.getP2(), e12.getP2(), tolerance);
       e21.update(e12.getP2(), e22.getP2(), tolerance);
