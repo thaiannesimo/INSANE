@@ -235,7 +235,7 @@ public abstract class BemAssembler implements Assembler {
   public void init() {
 
     bemmodel.init();
-
+    bemmodel.setInitialElastic(bemmodel.getDegenerationsList().get(0).getMaterial().getPs());
     this.numberEquations();
     setDiagonalTerms();
     assembleMatrices();
@@ -257,7 +257,8 @@ public abstract class BemAssembler implements Assembler {
 
     startFirstTimer();
 
-    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
+//    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
+    final String filepath = "C:/Insane/files/matrices.obj";
     boolean assemble = true;
     File matObj = new File(filepath);
     if (matObj.exists()) {
@@ -355,7 +356,7 @@ public abstract class BemAssembler implements Assembler {
         ObjectOutputStream oo = new ObjectOutputStream(fo);
         oo.writeObject(matrices);
         oo.close();
-        System.out.println("The Object (matrices) was succesfully written to a file");
+        System.out.println("\nThe Object (matrices) was succesfully written to a file");
 
       } catch (Exception ex) {
         ex.printStackTrace();
@@ -370,7 +371,7 @@ public abstract class BemAssembler implements Assembler {
         ObjectInputStream oi = new ObjectInputStream(fi);
         matricesObj = (HashMap<String, IMatrix>) oi.readObject();
         oi.close();
-        System.out.println("The Object (matrices) was succesfully read from file");
+        System.out.println("\nThe Object (matrices) was succesfully read from file");
       } catch (Exception ex) {
         ex.printStackTrace();
       }

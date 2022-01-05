@@ -228,41 +228,58 @@ public class BemSolverAdapter extends SolverAdapter {
 
     final boolean updated = ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor);
 
-    b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
+    if (updated) {
+      b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
+      if (b.getSize() != db.getSize()) {db.setSize(b.getSize());}
+      if (b.getSize() != bp.getSize()) {bp.setSize(b.getSize());}
+      if (b.getSize() != dbq.getSize()) {dbq.setSize(b.getSize());}
 
-    if (b.getSize() != db.getSize()) {
-      db.setSize(b.getSize());
-    }
-    if (b.getSize() != bp.getSize()) {
-      bp.setSize(b.getSize());
-    }
-    if (b.getSize() != dbq.getSize()) {
-      dbq.setSize(b.getSize());
-    }
+      u = ((BemImplicit) getAssembler()).getInternalDisplacementSolutionVector();
+      if (u.getSize() != du.getSize()) {du.setSize(u.getSize());}
+      if (u.getSize() != up.getSize()) {up.setSize(u.getSize());}
+      if (u.getSize() != duq.getSize()) {duq.setSize(u.getSize());}
 
-    u = ((BemImplicit) getAssembler()).getInternalDisplacementSolutionVector();
-
-    if (u.getSize() != du.getSize()) {
-      du.setSize(u.getSize());
+      e = ((BemImplicit) getAssembler()).getStrainSolutionVector();
+      if (e.getSize() != de.getSize()) {de.setSize(e.getSize());}
+      if (e.getSize() != ep.getSize()) {ep.setSize(e.getSize());}
+      if (e.getSize() != deq.getSize()) {deq.setSize(e.getSize());}
     }
-    if (u.getSize() != up.getSize()) {
-      up.setSize(u.getSize());
-    }
-    if (u.getSize() != duq.getSize()) {
-      duq.setSize(u.getSize());
-    }
-
-    e = ((BemImplicit) getAssembler()).getStrainSolutionVector();
-
-    if (e.getSize() != de.getSize()) {
-      de.setSize(e.getSize());
-    }
-    if (e.getSize() != ep.getSize()) {
-      ep.setSize(e.getSize());
-    }
-    if (e.getSize() != deq.getSize()) {
-      deq.setSize(e.getSize());
-    }
+    
+//    b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
+//
+//    if (b.getSize() != db.getSize()) {
+//      db.setSize(b.getSize());
+//    }
+//    if (b.getSize() != bp.getSize()) {
+//      bp.setSize(b.getSize());
+//    }
+//    if (b.getSize() != dbq.getSize()) {
+//      dbq.setSize(b.getSize());
+//    }
+//
+//    u = ((BemImplicit) getAssembler()).getInternalDisplacementSolutionVector();
+//
+//    if (u.getSize() != du.getSize()) {
+//      du.setSize(u.getSize());
+//    }
+//    if (u.getSize() != up.getSize()) {
+//      up.setSize(u.getSize());
+//    }
+//    if (u.getSize() != duq.getSize()) {
+//      duq.setSize(u.getSize());
+//    }
+//
+//    e = ((BemImplicit) getAssembler()).getStrainSolutionVector();
+//
+//    if (e.getSize() != de.getSize()) {
+//      de.setSize(e.getSize());
+//    }
+//    if (e.getSize() != ep.getSize()) {
+//      ep.setSize(e.getSize());
+//    }
+//    if (e.getSize() != deq.getSize()) {
+//      deq.setSize(e.getSize());
+//    }
 
     return updated;
 
