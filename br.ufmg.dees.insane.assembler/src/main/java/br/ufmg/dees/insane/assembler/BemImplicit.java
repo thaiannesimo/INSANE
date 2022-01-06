@@ -1183,11 +1183,6 @@ public class BemImplicit extends BemAssembler {
           + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
           + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
     
-//    int numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
-//    int numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
-//    double sum = numRow * numCol * 8 / 1024 / 1024;
-//    print("\nStorage for matrices = " + sum + " MB\n");
-    
     return matrices;
 
   }
@@ -1214,6 +1209,19 @@ public class BemImplicit extends BemAssembler {
     setmBif(mBs);
     setmQif(mQs);
     
+    print("\n Matrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
+
+    int numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
+    int numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
+    double sum = numRow * numCol * 8 / 1024 / 1024;
+    if (sum > 1024) {
+      print("\n*** Storage for matrices = " + sum/1024 + " GB ***\n\n");
+    } else {
+      print("\n*** Storage for matrices = " + sum + " MB ***\n\n");
+    }
+
     startSecondTimer("Inverting matrix Adisp  " + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() + "|...");
     final IMatrix ai = mAdisp.inverse();
     setmAinv(ai);

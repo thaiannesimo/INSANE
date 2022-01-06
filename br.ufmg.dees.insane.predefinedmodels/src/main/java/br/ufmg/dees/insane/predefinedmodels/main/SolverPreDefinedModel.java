@@ -83,7 +83,6 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_3D_PERFORATED_STRIP_8;
   //private static ModelSelector problem = ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4;
   //private static ModelSelector problem = ModelSelector.BEM_3D_THREE_POINT_BENDING;
-  
      
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
@@ -104,8 +103,8 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL; // UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL; //GENERALIZED_DISPLACEMENT_CONTROL; //ARC_LENGTH_CYLINDRICAL; // DISPLACEMENT_CONTROL
 
-  private static int maxNumberOfIterations = 30000;
-  private static double convergenceTolerance = 1E-4;
+  private static int maxNumberOfIterations = 30000; //30000;
+  private static double convergenceTolerance = 1E-6; // convergenceType = 1 -> 1e-4; convergenceType = 2 -> 1e-6
   private static int convergenceType = 2; // 1 = force; 2 = displacement; 3 = both
 
   private static boolean toleranceControl = false;
@@ -129,9 +128,9 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 20;//20;  //100
-  private static Integer numberOfStepsFinal = 20;//20;    //100
-  private static Integer numberOfStepsStep = 10;      //40
+  private static Integer numberOfStepsInitial = 6;//20;  //100
+  private static Integer numberOfStepsFinal = 6;//20;    //100
+  private static Integer numberOfStepsStep = 1;      //40
 
   private static Integer sizeFactorInitial = 1;
   private static Integer sizeFactorFinal = 1;
@@ -184,14 +183,14 @@ public class SolverPreDefinedModel {
 
     //Wait 1 minute until I get ready to setup the profiling tool
 
-    //try {
-    //  System.out.println("Start..." + new Date());
-    //  TimeUnit.MINUTES.sleep(1);
-    //  System.out.println("End....." + new Date());
-    //} catch (InterruptedException ie) {
-    //Thread.currentThread().interrupt();
-    //System.err.format("IOException: %s%n", ie);
-    //}
+//    try {
+//      System.out.println("Start..." + new Date());
+//      TimeUnit.MINUTES.sleep(1);
+//      System.out.println("End....." + new Date());
+//    } catch (InterruptedException ie) {
+//    Thread.currentThread().interrupt();
+//    System.err.format("IOException: %s%n", ie);
+//    }
     
     SolverPreDefinedModel.execute();
 
