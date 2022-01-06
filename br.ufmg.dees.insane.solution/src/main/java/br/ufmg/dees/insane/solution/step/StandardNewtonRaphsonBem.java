@@ -27,11 +27,13 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.solution.iterativestrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.Iterator;
 
@@ -49,7 +51,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
   /** Temporary. For timing tests. */
   private long startingTime;
-
+  
   /**
    * Constructor method.
    */
@@ -76,6 +78,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
   public void execute() throws Exception {
   //print = true;
     
+    BemModel bm = (BemModel) assembler.getModel();
     int tempCount = 1;
 
     x = assembler.getXu();
@@ -98,9 +101,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     stepCount++;
 
     currentIteration = 1;
-
+        
     for (int j = 0; j < numMaxIterations; j++) {
-
       //if (j % 5 == 0) {System.out.print(".");}
       
       if (toleranceControl.isControled()) {
@@ -148,7 +150,10 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       do {
         
         startTimer("solverAdapter.updateAssemblerForNewNodes(loadFactorTotal)");
-        boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+        boolean updatedAssembler = false;
+        if (bm.isNewCellDiscontActivated() ) {
+          updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);  
+        }
         endTimer();
         startTimer("this.getNumberOfCellsWithActivatedDiscontinuity()");
         int numberOfActivatedDiscontinuity = this.getNumberOfCellsWithActivatedDiscontinuity();
@@ -213,8 +218,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         currentIteration++;
         tempCount++;
       } else {
-        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
-            + ";  Total load factor = " + this.loadFactorTotal + "\n");
+        System.out.println(" Step " + stepCount + " converged after  " + currentIteration + "; Error = " + currentError + " iter." + "\n Load factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+            + ";  Total load factor = " + this.loadFactorTotal + " ");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;
@@ -269,18 +274,24 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     Convergence conv = new Convergence(tolerance);
     
     if (print) {
-      System.out.println("                 q                 r");
-      for (int i = 0; i < q.getSize(); i++) {
-        System.out.format("  %25.19f  %25.19f\n", q.getElement(i), r.getElement(i));
+    
+      if (currentIteration % 1 == 0) {
+        System.out.println("                 q                      r             iter=" + currentIteration);
+        for (int i = 0; i < q.getSize(); i++) {
+          System.out.format("  %25.19f  %25.19f\n", q.getElement(i), r.getElement(i));
+        }
+        System.out.println();
+        
+        System.out.println("                dx                     x             iter=" + currentIteration);
+        for (int i = 0; i < dx.getSize(); i++) {
+          System.out.format("  %25.19f  %25.19f\n", dx.getElement(i), x.getElement(i));
+        }
+        System.out.println();
       }
-      System.out.println();
-      System.out.println("                dx                 x");
-      for (int i = 0; i < dx.getSize(); i++) {
-        System.out.format("  %25.19f  %25.19f\n", dx.getElement(i), x.getElement(i));
-      }
-      System.out.println();
-    }
 
+    }
+    
+    
     if (convType == FORCE) {
       convResult = conv.checkConvergence(q, r);
     } else if (convType == DISPLACEMENT) {

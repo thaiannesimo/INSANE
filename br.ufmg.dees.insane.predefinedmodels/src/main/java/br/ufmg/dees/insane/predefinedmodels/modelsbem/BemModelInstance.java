@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -47,6 +48,7 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -124,7 +126,10 @@ public abstract class BemModelInstance {
     AnalysisSelector.changeModelDueToChosenSolution(model, SolverPreDefinedModel.getProgressiveCellActivation());
 
     activateParticularCells(model);
-
+    
+    setInternalElementsAsCells(model);
+    
+    
     // ---------------------------------------------------------------
 
     BemLoadings.setUpLoadingObjects(model);
@@ -173,6 +178,21 @@ public abstract class BemModelInstance {
 
     model.setLabel(model.getLabel() + "_" + SolverPreDefinedModel.getAnalysis());
 
+  }
+
+  /**
+   * Set internal elements in a list of cells in BemModel
+   * @param model a BemModel
+   */
+  private void setInternalElementsAsCells(BemModel model) {
+    ArrayList<BemElement> cells = new ArrayList<BemElement>();
+    for (int i = 0; i < model.getElementsList().size(); i++) {
+      BemElement e = (BemElement) model.getElementsList().get(i);
+      if (e.isInternal()) {
+        cells.add(e);
+      }
+    }    
+    model.setCellsList(cells);
   }
 
   // --------------------------------------------------------------------------------------------

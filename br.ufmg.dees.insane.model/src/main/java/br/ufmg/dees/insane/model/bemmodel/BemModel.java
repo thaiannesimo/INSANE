@@ -65,6 +65,20 @@ public class BemModel extends Model implements java.io.Serializable {
 
   private boolean infiniteDomain = false;
 
+  private IMatrix initialElastic;
+  
+  private ArrayList<BemElement> cellsList = new ArrayList<BemElement>();
+
+  private boolean newCellDiscontActivated = false;
+  
+  public IMatrix getInitialElastic() {
+    return initialElastic;
+  }
+
+  public void setInitialElastic(IMatrix initialElastic) {
+    this.initialElastic = initialElastic;
+  }
+
   private boolean constantDomainLoad = false;
   private IVector constantDomainLoadValue;
 
@@ -135,6 +149,13 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public void setConstantDomainLoadValue(IVector constantDomainLoadValue) {
     this.constantDomainLoadValue = constantDomainLoadValue;
+  }
+
+  public ArrayList<BemElement> getCellsList() {
+    return cellsList;
+  }
+  public void setCellsList(ArrayList<BemElement> cellsList) {
+    this.cellsList = cellsList;
   }
 
   @Override
@@ -1870,6 +1891,14 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public ArrayList<Node> getGeometricNodesList() {
     return (geometricNodes);
+  }
+
+  public boolean isNewCellDiscontActivated() {
+    return newCellDiscontActivated;
+  }
+
+  public void setNewCellDiscontActivated(boolean newCellDiscontActivated) {
+    this.newCellDiscontActivated = newCellDiscontActivated;
   }
 
   
