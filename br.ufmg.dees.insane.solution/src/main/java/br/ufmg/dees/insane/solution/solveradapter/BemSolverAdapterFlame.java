@@ -26,7 +26,9 @@
 
 package br.ufmg.dees.insane.solution.solveradapter;
 
+import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -59,13 +61,15 @@ public class BemSolverAdapterFlame extends BemSolverAdapter {
     if (print) {
       System.out.print("            ... {ep} done! \n");
     }
+    
+    IVector vecXp = ((BemImplicit) getAssembler()).getXp();
 
-    bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep);
+    bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep, vecXp);
     if (print) {
       System.out.print("            ... {bp} done! \n");
     }
 
-    up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep);
+    up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep, vecXp);
     if (print) {
       System.out.print("            ... {up} done! \n");
     }
@@ -97,6 +101,50 @@ public class BemSolverAdapterFlame extends BemSolverAdapter {
       System.out.print("            ... {dxq} done! \n");
     }
 
+//--------------------------    
+   
+//    x = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), aux, pq);
+//    ep = x.getVector(0, n);
+//    deq = x.getVector(n, n);
+//    
+//    Thread[] threads = new Thread[4];
+//
+//    threads[0] = new Thread() {
+//      @Override
+//      public void run() {
+//        bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep);
+//      }
+//    };
+//    threads[1] = new Thread() {
+//     @Override
+//      public void run() {
+//       up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep);
+//      }
+//    };
+//    threads[2] = new Thread() {
+//      @Override
+//       public void run() {
+//        dbq = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToQ(deq);
+//       }
+//     };
+//     threads[3] = new Thread() {
+//       @Override
+//        public void run() {
+//         duq = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToQ(deq);
+//        }
+//      };
+//    try {
+//      for (int i = 0; i < 4; i++) {threads[i].start();}
+//      for (int i = 0; i < 4; i++) {threads[i].join();}
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
+//        
+//    IVector xp = ((BemImplicit) getAssembler()).collectDisplacementSolutionVector(bp, up);
+//    IVector dxq = ((BemImplicit) getAssembler()).collectDisplacementSolutionVector(dbq, duq);
+//    
+//---------------------------    
+    
     n = xp.getSize();
     x = new IVector(2 * n);
     for (int i = 0; i < n; i++) {

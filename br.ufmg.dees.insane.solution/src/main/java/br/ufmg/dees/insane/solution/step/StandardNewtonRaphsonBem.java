@@ -155,9 +155,8 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
           updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);  
         }
         endTimer();
-        startTimer("this.getNumberOfCellsWithActivatedDiscontinuity()");
+
         int numberOfActivatedDiscontinuity = this.getNumberOfCellsWithActivatedDiscontinuity();
-        endTimer();
         newDiscontinuityActivationAfterUpdateAssembler = false;
 
         if (updatedAssembler) {
@@ -168,21 +167,11 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
           this.setX(assembler.getXu());
           endTimer();
           startTimer("ifs");
-          if (r.getSize() != f.getSize()) {
-            f.setSize(r.getSize());
-          }
-          if (r.getSize() != q.getSize()) {
-            q.setSize(r.getSize());
-          }
-          if (x.getSize() != dx.getSize()) {
-            dx.setSize(x.getSize());
-          }
-          if (x.getSize() != dxp.getSize()) {
-            dxp.setSize(x.getSize());
-          }
-          if (x.getSize() != dxq.getSize()) {
-            dxq.setSize(x.getSize());
-          }
+          if (r.getSize() != f.getSize()) {f.setSize(r.getSize());}
+          if (r.getSize() != q.getSize()) {q.setSize(r.getSize());}
+          if (x.getSize() != dx.getSize()) {dx.setSize(x.getSize());}
+          if (x.getSize() != dxp.getSize()) {dxp.setSize(x.getSize());}
+          if (x.getSize() != dxq.getSize()) {dxq.setSize(x.getSize());}
           endTimer();
           if (is instanceof ArcLengthControl) {
             if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
@@ -232,10 +221,19 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
    * @return An int
    */
   public int getNumberOfCellsWithActivatedDiscontinuity() {
+    BemModel bm = (BemModel) assembler.getModel();
     int numActivatedDisc = 0;
 
-    for (Iterator<Element> el = this.getAssembler().getModel().getElementsList().iterator(); el.hasNext();) {
-      BemElement element = (BemElement) el.next();
+//    for (Iterator<Element> el = this.getAssembler().getModel().getElementsList().iterator(); el.hasNext();) {
+//      BemElement element = (BemElement) el.next();
+//      if (element instanceof Bem3dCellWithEmbeddedDiscont 
+//          && ((BemDegenerationForCsda) element.getDegenerations().get(0)).getDiscontActiveStatus()) {
+//        numActivatedDisc++;
+//      }
+//    }
+
+    for (int i = 0; i < bm.getCellsList().size(); i++) {
+      BemElement element = (BemElement) bm.getCellsList().get(i);
       if (element instanceof Bem3dCellWithEmbeddedDiscont 
           && ((BemDegenerationForCsda) element.getDegenerations().get(0)).getDiscontActiveStatus()) {
         numActivatedDisc++;

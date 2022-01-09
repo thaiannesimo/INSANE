@@ -105,8 +105,8 @@ public class SolverPreDefinedModel {
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL; // UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL; //GENERALIZED_DISPLACEMENT_CONTROL; //ARC_LENGTH_CYLINDRICAL; // DISPLACEMENT_CONTROL
 
   private static int maxNumberOfIterations = 30000;
-  private static double convergenceTolerance = 1E-4;   // force 1E-3; displ 1E-6
-  private static int convergenceType = 1; // 1 = force; 2 = displacement; 3 = both
+  private static double convergenceTolerance = 1E-6;  //default 1E-4; force 1E-3; displ 1E-6
+  private static int convergenceType = 2; // 1 = force; 2 = displacement; 3 = both
 
   private static boolean toleranceControl = false;
   private static int numberOfIterationsToChangeTolerance = 30;
@@ -129,8 +129,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 50;//20;  //100
-  private static Integer numberOfStepsFinal = 50;//20;    //100
+  private static Integer numberOfStepsInitial = 50;   //100
+  private static Integer numberOfStepsFinal = 50;     //100
   private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
