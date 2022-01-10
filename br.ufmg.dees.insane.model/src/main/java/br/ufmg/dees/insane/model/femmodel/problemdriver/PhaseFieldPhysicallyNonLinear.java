@@ -55,7 +55,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       Degeneration degeneration = gns.next();
       
       //Update Values
-      IVector def = this.calculatesPfDeformations(e, degeneration, analysisModel);
+      IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
       Representation repr = degeneration.getRepresentation();
       Material mat = degeneration.getMaterial();
       HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
@@ -73,11 +73,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       double l0 = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
       double gc = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
       double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-      double phix = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_X);
-      double phiy = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI_Y);
-      IVector nablaPhi = new IVector(2);
-      nablaPhi.setElement(0, phix);
-      nablaPhi.setElement(1, phiy);
+      IVector nablaPhi = getReducedPhaseFieldGradient(analysisModel, def);
       IVector aux = new IVector(res.getSize());
       aux.set(shapeFunction);
       aux.scale(g.getFirstDerivative(phi) * y + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
@@ -142,7 +138,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfDeformations(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
+  private IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
     Representation repr = dgn.getRepresentation();
     Shape shp = e.getShape();
     IMatrix c = e.getCartesianNodalCoordsMatrix();
@@ -171,6 +167,24 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       k++;
     }
     return (elmNodeStateVariables);
+  }
+  
+  /**
+   * Returns the reduced phase-field gradient (nabla phi) to be used in 
+   * the method getPfF.
+   * @param am The analysis model.
+   * @param e The vector obtained with calculatesPfGradients method. This vector
+   * is composed by [phi phi_x phi_y] for a 2D analysis and [phi phi_x phi_y phi_z]
+   * for a 3D analysis.
+   * @return The reduced phase field gradient [phi_x phi_y] or [phi_x phi_y phi_z]
+   */
+  private IVector getReducedPhaseFieldGradient(AnalysisModel am, IVector e) {
+    int dim = am.getDominion();
+    IVector nablaPhi = new IVector(dim);
+    for (int i=0; i<dim; i++) {
+      nablaPhi.setElement(i, e.getElement(i+1));
+    }
+    return nablaPhi;
   }
   
 }
