@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,6 +59,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 	// --> more information see pag 170 Finite Element
 	// Analysis B. Szabo and I. Babuska 1991
 	private double lambda;
+	private LefmCrackGrowthByGfem discontinuity;
 
 	@Override
 	public String getLabel() {
@@ -773,6 +775,11 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
 	public void setCrackIntersectionPoint(IPoint3d crackMouth) {
 		this.crackIntersectionPoint = crackMouth;
+	}
+
+	public void setDiscontinuity(LefmCrackGrowthByGfem crackGrowthByGfem, IPoint3d lastPoint, double d, double e,
+			double lastTheta0) {
+		// TODO Auto-generated method stub	
 	}
 
 }

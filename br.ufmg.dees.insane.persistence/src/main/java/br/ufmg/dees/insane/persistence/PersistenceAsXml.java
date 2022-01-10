@@ -260,7 +260,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6Qp;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
@@ -8619,7 +8619,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 						if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim()
 								.equals(DiscontinuityByGfem.class.getSimpleName())
 								|| discontinuityNode.getAttributeValue(new QName(null, "class")).trim()
-										.equals(CrackGrowthByGfem.class.getSimpleName())) {
+										.equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
 							DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
 							String label = "";
 							IPoint3d firstPoint = null;
@@ -8674,9 +8674,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 										.add(new DiscontinuityByGfem(firstPoint, secondPoint, label,
 												(GFemModelDiscreteCrack) model, methodApproach, heavisideApproach));
 								((GFemModelDiscreteCrack) model).setDiscontinuityType(DiscontinuityType);
-							} else if (DiscontinuityType.equals(CrackGrowthByGfem.class.getSimpleName())) {
-								((GFemModelDiscreteCrack) model).getDiscontinuities1().add(new CrackGrowthByGfem(
-										firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));
+							} else if (DiscontinuityType.equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
+								((GFemModelDiscreteCrack) model).getDiscontinuities1().add(new LefmCrackGrowthByGfem(
+										firstPoint, secondPoint, label, model, this.qCrack, this.lambda, cont, this.theta0, cont, lambda));
 								((GFemModelDiscreteCrack) model).setDiscontinuityType(DiscontinuityType);
 								((GFemElementDiscreteCrack) this.element).setDiscontinuityType(DiscontinuityType);
 
@@ -12569,7 +12569,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				} // End of creating elements "Discontinuity"
 			} else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
 				// All the objects which will be serializes are referenced here
-				CrackGrowthByGfem discontinuity;
+				LefmCrackGrowthByGfem discontinuity;
 
 				// ***DISCONTINUITIES TREE***
 
@@ -12578,7 +12578,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 				elmModel.addChild(elmDiscontinuityList);
 
 				// Creating DOM elements "Discontinuity"
-				ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities1()
+				ListIterator<LefmCrackGrowthByGfem> discontinuities = ((GFemModelDiscreteCrack) model).getDiscontinuities1()
 						.listIterator();
 				ArrayList<IPoint3d> allPoints;
 				while (discontinuities.hasNext()) {
