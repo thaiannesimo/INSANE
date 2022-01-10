@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -1919,9 +1920,11 @@ public class DiscontinuityByGfem {
 
 	/**
 	 * Updates the representation of this discontinuity due to the propagation.
+	 * 
+	 * @throws Exception
 	 */
 
-	public void update() {
+	public void update() throws Exception {
 
 		ArrayList<ElementLine> firstElementEdges;
 		ArrayList<ElementLine> lastElementEdges;
@@ -2083,12 +2086,10 @@ public class DiscontinuityByGfem {
 					ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(
 							currentElement, this.lastPoint, this.firstPoint);
 					if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization(degenerations)) {
-//					if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalizationForPropagation(position)) {
 						currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-//						directionVector = this.getDiscontinuityDirectionByLocalPrincipalStress(currentElement, position,
-//								this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
-						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement,
-								lastPoint);
+//						directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement,
+//								lastPoint);
+						directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
 						double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX()
 								+ directionVector.getY() * directionVector.getY()
 								+ directionVector.getZ() * directionVector.getZ());
@@ -2916,7 +2917,8 @@ public class DiscontinuityByGfem {
 
 			// Assigns enrichment.
 			if (currentNode.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE)).add(enrichment);
+				((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+						.add(enrichment);
 			} else {
 				ArrayList<EnrichmentType> enrichAux = new ArrayList<EnrichmentType>();
 				enrichAux.add(enrichment);
@@ -3072,7 +3074,7 @@ public class DiscontinuityByGfem {
 		if (!enrichmentArray.isEmpty()) {
 
 			EnrichmentType enrich = enrichmentArray.get(enrichmentArray.size() - 1);
-			
+
 			EnrichmentType enrichAux;
 			if (enrich instanceof StableEnrichmentType) {
 				enrichAux = ((StableEnrichmentType) enrich).getEnrich();
@@ -3081,30 +3083,30 @@ public class DiscontinuityByGfem {
 			}
 
 			// 2D
-			
+
 			if (enrichAux instanceof CohesiveCrackTipEnrichment) {
 
-			int enrichDofs = enrich.getAddedDofs() * 2;
+				int enrichDofs = enrich.getAddedDofs() * 2;
 
-			ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
-			ArrayList<Double> displacements = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-			BooleanPointValues newRestraints = new BooleanPointValues();
-			DoublePointValues newDisplacements = new DoublePointValues();
-			for (int i = 0; i < restraints.size() - enrichDofs; i++) {
-				newRestraints.addPointValue(restraints.get(i));
-				newDisplacements.addPointValue(displacements.get(i));
+				ArrayList<Boolean> restraints = currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+				ArrayList<Double> displacements = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+				BooleanPointValues newRestraints = new BooleanPointValues();
+				DoublePointValues newDisplacements = new DoublePointValues();
+				for (int i = 0; i < restraints.size() - enrichDofs; i++) {
+					newRestraints.addPointValue(restraints.get(i));
+					newDisplacements.addPointValue(displacements.get(i));
+				}
+
+				for (int i = 0; i < enrichDofs; i++) {
+					newRestraints.addPointValue(true);
+					newDisplacements.addPointValue(0.0);
+				}
+
+				currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+				currentNode.setNodeValues(Node.STATE_VARIABLE, newDisplacements);
 			}
-
-			for (int i = 0; i < enrichDofs; i++) {
-				newRestraints.addPointValue(true);
-				newDisplacements.addPointValue(0.0);
-			}
-
-			currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-			currentNode.setNodeValues(Node.STATE_VARIABLE, newDisplacements);
 		}
 	}
-}
 
 	/**
 	 * Defines the (IPoint3d) direction vector of the initial segment of this
@@ -3333,6 +3335,53 @@ public class DiscontinuityByGfem {
 			directionAux.scale(-1);
 			discontinuityDirection = new IPoint3d(directionAux);
 		}
+
+		return discontinuityDirection;
+	}
+
+	public IPoint3d getDiscontinuityDirectionBySifs(Element elm, IPoint3d tip) throws Exception {
+
+		StressIntensityFactors interactionIntegral;
+		double integRadius = 2.0;
+
+		int[] fracModes = { 1, 2 };
+
+		interactionIntegral = new StressIntensityFactors(tip, this.theta0, integRadius, fracModes, this.model);
+
+		double k_I = interactionIntegral.getInteractionIntegral().get(0);
+
+		double k_II = interactionIntegral.getInteractionIntegral().get(1);
+
+		// A revisar se funcionar; já poderia setar nextLastTheta/nextFirstTheta aqui
+		// talvez
+
+		double newTheta = 0.0;
+		double ratio = k_I / k_II;
+		double tol = 2.0e-6;
+		if (Math.abs(k_II) < tol) {
+			newTheta = this.theta0;
+		} else {
+			double signal = 0.0;
+			if (k_II > 0) {
+				signal = 1;
+			} else {
+				signal = -1;
+			}
+			double auxValue = (1 / 4) * (ratio - signal * Math.sqrt(ratio * ratio + 8));
+			newTheta = 2 * Math.atan(auxValue);
+
+			double referenceAngle = this.theta0;
+			if (this.theta0 > Math.PI) {
+				referenceAngle = this.theta0 - 2 * Math.PI;
+			}
+
+			if (!((newTheta > referenceAngle - Math.PI / 2) && (newTheta < referenceAngle + Math.PI / 2))) {
+				newTheta += Math.PI;
+			}
+		}
+		IPoint3d discontinuityDirection = new IPoint3d();
+		discontinuityDirection.setX(Math.cos(newTheta));
+		discontinuityDirection.setY(Math.sin(newTheta));
 
 		return discontinuityDirection;
 	}
