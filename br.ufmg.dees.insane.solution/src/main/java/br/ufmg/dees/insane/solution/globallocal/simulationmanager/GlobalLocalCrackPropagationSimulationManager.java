@@ -212,7 +212,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           } else {
 
             if (this.isSingleSolve()) {
+
               this.solveGlobalLocalCyclesCoupledAdaptivitySingleSolve();
+
             } else {
 
               this.solveGlobalLocalCyclesCoupledAdaptivity();
@@ -835,6 +837,145 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
             }
 
           }
+        }
+
+      } while (!stopGlobalError && iter < iterMax);
+
+    }
+
+  }
+
+  public void localProblemAdaptivitySingleSolve() {
+
+    System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
+
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    if (!this.isAdaptiveLocalDomain()) {
+      // Aqui, eu posso zerar as listas de nós enriquecidos, pois o modelo local
+      // segue o mesmo
+      // e o enriquecimento já é cumulativo
+      this.initEnrichedNodesList();
+    }
+
+    // Creating the polynomial enrichments:
+    ((LocalSetuperGfem) this.localSetuper).createPolynomialEnrichments();
+
+    // The maximum number of iterations:
+    int iterMax = this.getIterMax();
+
+    int iter = 0;
+
+    boolean stopPolyOrder = false;
+
+    // Checking the global error for the first iteration:
+    boolean stopGlobalError = this.checkGlobalError();
+
+    if (!stopGlobalError) {
+
+      do {
+        iter++;
+
+        System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
+
+        if (this.isOneLayerEnrichment()) {
+          this.selectedNodes = 0;
+          for (Node n : localModel.getNodesList()) {
+            n.setEnrichedCurrentIteration(false);
+          }
+        }
+
+        // Searching for nodes to be enriched, with the initial value of v:
+        ArrayList<Node> selectedClouds = this.selectLargerErrorVertices();
+
+        // Checking the polynomial order and removing the nodes with p =
+        // p_max:
+        ArrayList<Node> selectedCloudsChecked = new ArrayList<Node>();
+
+        selectedCloudsChecked = this.checkPolyOrder(selectedClouds);
+
+        // Printing the clouds:
+        System.out.println("\nSelected clouds - largest errors:");
+        for (Node n : selectedCloudsChecked) {
+          System.out.println(n.getLabel());
+        }
+
+        // No clouds selected:
+        if (selectedCloudsChecked.isEmpty()) {
+          stopPolyOrder = true;
+        }
+
+        if (stopPolyOrder) {
+          // If all nodes have p = p_max: reduce v
+
+          do {
+            stopPolyOrder = false;
+
+            // Reducing v by 10%:
+            this.enrichmentController = 0.9 * this.enrichmentController;
+            System.out.println("\nReducing v:  = " + this.enrichmentController);
+
+            // Selecting new nodes:
+            ArrayList<Node> selectedClouds2 = this.selectLargerErrorVertices();
+            System.out.println("Selecting new Nodes....");
+
+            // Checking the polynomial order and removing the nodes with p =
+            // p_max:
+
+            ArrayList<Node> selectedCloudsChecked2 = new ArrayList<Node>();
+
+            if (this.isCoupledAdaptivity()) {
+              if (this.cycleNumber != 0) {
+
+                selectedCloudsChecked2 = this.checkPolyOrder(selectedClouds2);
+              } else {
+
+                selectedCloudsChecked2 = selectedClouds2;
+              }
+            }
+
+            else {
+              if (iter != 1) {
+
+                selectedCloudsChecked2 = this.checkPolyOrder(selectedClouds2);
+              } else {
+
+                selectedCloudsChecked2 = selectedClouds2;
+              }
+            }
+
+            // Updating the nodes list:
+            selectedCloudsChecked = selectedCloudsChecked2;
+
+            // If all nodes have p = p_max:
+            if (selectedCloudsChecked.isEmpty()) {
+              stopPolyOrder = true;
+            }
+
+            System.out.println("\nSelected clouds - largest errors:");
+            for (Node n : selectedCloudsChecked) {
+              System.out.println(n.getLabel());
+            }
+
+            // continues until the nodes list is not empty.
+          } while (stopPolyOrder);
+
+        }
+
+        // Poly enrichments:
+
+        System.out.println("\nSelecting nodes with the following polynomial order:");
+
+        // L = 1:
+        if (this.isOneLayerEnrichment()) {
+
+          if (this.isMinOrder()) {
+            // this.enrichingCloudNodesMinimumOrder(selectedCloudsChecked);
+
+            this.saveCloudNodesToBeEnrichedMinimumOrder(selectedCloudsChecked);
+            this.selectedNodesList.add(this.selectedNodes);
+          }
+
         }
 
       } while (!stopGlobalError && iter < iterMax);
@@ -3191,6 +3332,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
+    
+    if (this.isLatexFigures()) {
+      this.printLatex();
+    }
 
     // Calculating the error in the fixed region:
     // if (this.isLins2019()) {
@@ -3831,7 +3976,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.printLatex();
     }
 
-    this.localProblemAdaptivityFirstCrackSingleSolve();
+    if (this.isCrackFunctionsAdaptivity()) {
+      this.localProblemAdaptivityFirstCrackSingleSolve();
+
+    } else {
+      this.localProblemAdaptivitySingleSolve();
+
+    }
 
     if (this.isLatexFigures()) {
       this.printLatex();
@@ -3921,7 +4072,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.currentNodesPolyOrder.clear();
         this.currentNodesCrackFunctions.clear();
 
-        this.localProblemAdaptivityFirstCrackSingleSolve();
+        if (this.isCrackFunctionsAdaptivity()) {
+          this.localProblemAdaptivityFirstCrackSingleSolve();
+
+        } else {
+          this.localProblemAdaptivitySingleSolve();
+
+        }
 
         // *********************************** ENRICHED GLOBAL PROBLEM
         // ***********************************

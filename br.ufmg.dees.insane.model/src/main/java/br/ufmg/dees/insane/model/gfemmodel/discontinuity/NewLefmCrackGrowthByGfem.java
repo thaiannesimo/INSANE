@@ -1061,15 +1061,14 @@ public class NewLefmCrackGrowthByGfem {
 
         double limInfY = 0.5 - h;
         double limSupY = 0.5 + h;
-        
+
         double limSupX = 0.5 + h;
 
         double checkXSup = 0.5 - x;
-//        double checkXSup = limSupX - x;
+        // double checkXSup = limSupX - x;
 
         double checkYInf = y - limInfY;
         double checkYSup = limSupY - y;
-        
 
         double checkY = 0.5 - y;
 
@@ -1140,54 +1139,59 @@ public class NewLefmCrackGrowthByGfem {
 
           // Apenas Atravessados pela trinca
           if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-                if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-                  nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+            if (Math.abs(checkY) < 1e-6) { // y=0.5
+              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
 
-                  // Changing the integration order
-                  ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+                // Changing the integration order
+                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
 
-                  for (Element cloudElement : cloud) {
+                for (Element cloudElement : cloud) {
 
-                    if (!this.elemDiscontinuity.contains(cloudElement)) {
-                      this.elemDiscontinuity.add(cloudElement);
+                  if (!this.elemDiscontinuity.contains(cloudElement)) {
+                    this.elemDiscontinuity.add(cloudElement);
 
-                      int[] integrationOrder = { 10, 10, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    }
+                    int[] integrationOrder = { 10, 10, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
+
                 }
 
               }
             }
           }
 
-          double radius = 0.075;
+          // Raio de enriquecimento
 
-          double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - x), 2) + Math.pow((this.lastPoint.getY() - y), 2));
+          xEsq = 0.39;
+          xDir = 0.61;
 
-          if (rad <= radius) {
+          yInf = 0.39;
+          ySup = 0.61;
 
-            if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-              nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
+          if (x >= xEsq && x <= xDir) {
+            if (y >= yInf && y <= ySup) {
 
-              // Changing the integration order
-              ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
 
-              for (Element cloudElement : cloud) {
+                // Changing the integration order
+                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
 
-                if (!this.elemDiscontinuity.contains(cloudElement)) {
-                  this.elemDiscontinuity.add(cloudElement);
+                for (Element cloudElement : cloud) {
 
-                  int[] integrationOrder = { 10, 10, 0 };
-                  ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+                  if (!this.elemDiscontinuity.contains(cloudElement)) {
+                    this.elemDiscontinuity.add(cloudElement);
+
+                    int[] integrationOrder = { 10, 10, 0 };
+                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                  }
 
                 }
-
               }
+
             }
           }
 
@@ -2928,23 +2932,23 @@ public class NewLefmCrackGrowthByGfem {
 
     // Printing the enriched nodes:
 
-     System.out.println("\nNodes enriched with Heaviside function:");
-     for (Node node : nodesToBeEnrichedWithHeaviside) {
-     System.out.println(node.getLabel());
-     }
-     if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
-     System.out.println("\nNodes enriched with Crack Enrichment functions-first crack tip point:");
-     for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
-     System.out.println(node.getLabel());
-     }
-     }
-    
-     if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-     System.out.println("\nNodes enriched with Crack Enrichment functions-last crack tip point:");
-     for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
-     System.out.println(node.getLabel());
-     }
-     }
+    System.out.println("\nNodes enriched with Heaviside function:");
+    for (Node node : nodesToBeEnrichedWithHeaviside) {
+      System.out.println(node.getLabel());
+    }
+    if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size() != 0) {
+      System.out.println("\nNodes enriched with Crack Enrichment functions-first crack tip point:");
+      for (Node node : nodesToBeEnrichedWithCrackEnrichmentFirstPoint) {
+        System.out.println(node.getLabel());
+      }
+    }
+
+    if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
+      System.out.println("\nNodes enriched with Crack Enrichment functions-last crack tip point:");
+      for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+        System.out.println(node.getLabel());
+      }
+    }
 
     System.out.println("\nNodes enriched with Crack Enrichment functions: " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
@@ -3383,9 +3387,9 @@ public class NewLefmCrackGrowthByGfem {
           // ((BooleanPointValues)
           // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           boolean stop;
-          
-          if(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getLabel().equals("221")) {
-            stop=true;
+
+          if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getLabel().equals("221")) {
+            stop = true;
           }
           ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
               .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));

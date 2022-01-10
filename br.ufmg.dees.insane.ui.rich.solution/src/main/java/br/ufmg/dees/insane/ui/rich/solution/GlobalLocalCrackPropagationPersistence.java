@@ -91,7 +91,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //       smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
-      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
       // smTest.simulationManager.setA2Gupta(true);
 
       // -----------------------------------------------------------------------------
@@ -108,14 +108,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // LOCAL PROBLEM ADAPTIVITY:
 
-      smTest.simulationManager.setLocalProblemAdaptivity(true);
-      smTest.simulationManager.setCoupledAdaptivity(true);
-      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-      smTest.simulationManager.setSingleSolve(true);
+//      smTest.simulationManager.setLocalProblemAdaptivity(true);
+//      smTest.simulationManager.setCoupledAdaptivity(true);
+//      smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+//      smTest.simulationManager.setSingleSolve(true);
 
 //      smTest.simulationManager.setLatexFigures(true);
 
-      smTest.simulationManager.setEnrichmentController(0.5);
+      smTest.simulationManager.setEnrichmentController(0.8);
       smTest.simulationManager.setIterMax(1);
       smTest.simulationManager.setGlobalErrorTolerance(0.001);
       smTest.simulationManager.setMaxPolyOrder(3);
@@ -224,13 +224,13 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setLins2019(true);
 
       // Lins 2019 with minimal enrichments
-      smTest.simulationManager.setLinsMinimal1Edge(true);
+//      smTest.simulationManager.setLinsMinimal1Edge(true);
 
       // Lins 2019 with minimal enrichments
       // smTest.simulationManager.setLinsMinimal3Edges(true);
 
       // Crack enrichment in the local model:
-      // smTest.simulationManager.setSmallGeometricalEnrichment(true);
+       smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // -----------------------------------------------------------------------------
 
