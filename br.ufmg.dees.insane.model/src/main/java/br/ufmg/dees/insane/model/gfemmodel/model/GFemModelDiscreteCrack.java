@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
@@ -50,7 +50,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
 	/** This FemModel's discontinuity by GFEM list. */
 	private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-	private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
+	private final ArrayList<LefmCrackGrowthByGfem> discontinuities1 = new ArrayList<LefmCrackGrowthByGfem>();
 
 	/** DiscontinuityType. */
 	private String discontinuityType;
@@ -96,9 +96,10 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	 * method checks if the propagation occurs in the last or in the first point,
 	 * and creates as well a new object DiscontinuityByGfem. Those objects are added
 	 * to the model's discontinuities list.
+	 * @throws Exception 
 	 */
 
-	private void evaluateCracksPropagation() {
+	private void evaluateCracksPropagation() throws Exception {
 		boolean isFirstCrackSeg;
 		boolean isLastCrackSeg;
 		for (int i = 0; i < discontinuities.size(); i++) {
@@ -192,7 +193,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	 * 
 	 * @return the discontinuities1
 	 */
-	public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
+	public ArrayList<LefmCrackGrowthByGfem> getDiscontinuities1() {
 		return discontinuities1;
 	}
 

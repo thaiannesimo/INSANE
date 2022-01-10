@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -47,7 +47,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   //private CrackGrowthByGfem crackgrowthByGFfem;
 
-  public void setDiscontinuity(CrackGrowthByGfem crackgrowthByGfem, ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+  public void setDiscontinuity(LefmCrackGrowthByGfem crackgrowthByGfem, ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     //this.crackgrowthByGFfem = crackgrowthByGfem;
     this.setEnrichmentParameters(parX, parY, parZ);
   }

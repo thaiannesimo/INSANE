@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -399,8 +399,8 @@ public class GFemElementDiscreteCrack extends GFemElement {
 			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
 		} else if (discontinuityType.equals("crackgrowthByGFEM")) {
-			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
+			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
+			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
 		}
 
 		IVector crackOrientation = new IVector(
@@ -576,6 +576,17 @@ public class GFemElementDiscreteCrack extends GFemElement {
 	 */
 	public void setFullyDivided(boolean isFullyDivided) {
 		this.isFullyDivided = isFullyDivided;
+	}
+	
+	/**
+	 * To avoid errors in CrackGrowthByGfem
+	 * Needs to be corrected
+	 * @param label
+	 */
+
+	public void setDiscontTypeLabel(String label) {
+		// TODO Auto-generated method stub
+		
 	}
 
 
