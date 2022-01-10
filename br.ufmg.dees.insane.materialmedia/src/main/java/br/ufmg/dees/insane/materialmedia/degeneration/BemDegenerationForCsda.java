@@ -304,16 +304,29 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     IVector duJump = new IVector(displJump.getSize());
     this.setConvergence(false);
     LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    
+    
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+    IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+    IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+    mbNcT.transpose();
+ 
+    
     do {
       j++;
       if (j > maxIter) {
-        System.out.print("\n\n Non-convergence during displacement jump evaluation. \n\n");
+        System.out.print(" Non-convergence during displacement jump evaluation.  -<<<<<<<<<<<<<<<<< \n");
         break;
       }
-
-      IVector f = this.getResidualDiscontEquilibriumVector(e);
+      
+//      IVector f = this.getResidualDiscontEquilibriumVector(e);
+      IVector f = this.getResidualDiscontEquilibriumVector(e, matrixEo, mdPhi, matrixNc, mbNcT);
       f.scale(-1.0);
-      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+//      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation(mbNcT);
       sel.setSystem(dfdu, f);
       sel.solveEquations();
       duJump.set(sel.getXVector());
@@ -338,17 +351,16 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
    * @return resDiscontEqVector An IVector with the residual vector.
    * @throws Exception An Exception can be thrown.
    */
-  public IVector getResidualDiscontEquilibriumVector(IVector regStrain) throws Exception {
+//  public IVector getResidualDiscontEquilibriumVector(IVector regStrain) throws Exception {
+  public IVector getResidualDiscontEquilibriumVector(IVector regStrain, IMatrix matrixEo, IMatrix mdPhi, IMatrix matrixNc, IMatrix mbNcT) throws Exception {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
 
-    IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-
-    IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-    mbNcT.transpose();
+//    IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+//    IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+//    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+//    mbNcT.transpose();
 
     IVector vdPhiJumpU = mdPhi.mul(displJump);
 
@@ -360,7 +372,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress, this.getGeometricProperties());
 
     IVector resid = new IVector(interfaceStress.scale2(-1.0));
-    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+//    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
     resid.add(matrixEo.mul(regStrain));
     resid.add((matrixEo.mul(vdPhiJumpU)).scale2(-1.0));
 
@@ -376,17 +388,15 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
-  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception {
+  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(IMatrix mbNcT) throws Exception {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
 
     IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-
     IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-    mbNcT.transpose();
+//    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+//    mbNcT.transpose();
 
     IMatrix matrixInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
     matrixInterfaceEt = am.modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties());
@@ -452,18 +462,24 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
+        
+//    matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+//    mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+//    matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+//    mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+//    mbNcT.transpose();
 
-    IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-
+    IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
+//    IMatrix mEo = matrixEo;
     if (this.getDiscontActiveStatus()) {
 
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
       mbNcT.transpose();
       IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
       mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
 
       mInterfaceEt.scale(-1.0);
-      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation(mbNcT);
       IMatrix invDfDu = dfdu.inverse();
       IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
       IMatrix mAux1 = new IMatrix(mEo.add2(mInterfaceEt));
@@ -539,8 +555,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             double[] vector1 = {1.0 , 0.0 , 0.0};
             firstPrincipalDir.set(vector1);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
-            // ********************************************************************************************
-            
+            System.out.print("  Imposed orientation");
+            // ********************************************************************************************   
             
             
             this.updateBandwidthFromInelasticLaw();

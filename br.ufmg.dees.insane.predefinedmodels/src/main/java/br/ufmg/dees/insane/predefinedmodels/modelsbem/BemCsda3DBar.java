@@ -60,31 +60,31 @@ import java.util.ArrayList;
 
 public class BemCsda3DBar extends BemModelInstance {
 
-  private static double dE = 2500.0;   //* 100
-  private static double dNu = 0.2;    //* 0.0
+  private static double dE = 100.0;   //* 2500
+  private static double dNu = 0.0;    //* 0.2
   private static double ft = 1.0;     //* 1.0   
   private static double gf = 0.02;
   private static double chLength = 400.0;
   // ----------------------------------------------
-  private static Double lengthx = 4.0;
-  private static Double lengthy = 1.0;
-  private static Double lengthz = 0.5;
+  private static Double lengthx = 1.0;  // 4.0
+  private static Double lengthy = 1.0;  // 1.0
+  private static Double lengthz = 1.0;  // 0.5
   private static double strip = 0.2;  // -- central strip width, relative to total lenght (0 < strip < 1)
 
   //private static Double[] dispCtrlParameters = new Double[] { 13., 1., +0.10 };
   private static String nodeControl = "13";  // 13E2  13E5  86E22  34E5
-  private static int directionControl = 2; 
-  private static Double dispTotalFactor = +0.075; 
+  private static int directionControl = 1;  // 2
+  private static Double dispTotalFactor = +0.1; //+0.075
   // ----------------------------------------------
-  private static int nunFactorlessElementsX = 2;   //6
-  private static int nunFactorlessElementsY = 3;   //22
-  private static int nunFactorlessElementsZ = 3;   //4
+  private static int nunFactorlessElementsX = 1;   //6
+  private static int nunFactorlessElementsY = 4;   //22
+  private static int nunFactorlessElementsZ = 4;   //4
   private static int nunFactorlessElemAlongStrip = 1;
   // ----------------------------------------------
-  private static boolean tensionLoad = false;
+  private static boolean tensionLoad = true;
   private static Double f1 = 1.0 / (lengthy * lengthz);
 
-  private static boolean shearLoad = true;              // *************** carga vertical na extremidade
+  private static boolean shearLoad = false;              // *************** carga vertical na extremidade
   private static Double f2 = 1.0 / (lengthy * lengthz);
   // ----------------------------------------------
   private static double[] matVonParams0 = new double[] { 1.0, +0.032 * dE};
@@ -357,6 +357,21 @@ public class BemCsda3DBar extends BemModelInstance {
 
     if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, nodeControl, directionControl, dispTotalFactor);
+      return true;
+    }
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.GENERALIZED_DISPLACEMENT_CONTROL)) {
+      double loadFactor = 0.5; // 1.0
+      IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+      return true;
+    }
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.CYLINDRICAL_ARC_LENGTH_CONTROL)) {
+      double loadFactor = 0.01;
+      IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+      return true;
+    }
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.INITIAL_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
+      double loadFactor = 0.01;
+      IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;
     }
     return false;
