@@ -26,19 +26,24 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.util.Observable;
+
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
-import java.io.Serializable;
-import java.util.Observable;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class defining a Standard Newton-Raphson.
@@ -184,6 +189,21 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+        
+        
+        Node n16 = ((FemModel)this.assembler.getModel()).getNode("16");
+        Node n2 = ((FemModel)this.assembler.getModel()).getNode("2");
+        
+        double dy16 = ((DoublePointValues)n16.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(1);
+        double dx2 = ((DoublePointValues)n2.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(0);
+        double fator = this.loadFactorTotal;
+        
+        DecimalFormat fmt = new DecimalFormat();
+        fmt.applyPattern("0.00000E00");
+        
+        IConsole.println(fmt.format(dx2)+"    "+fmt.format(dy16)+"   "+fmt.format(fator));
+        
+        
         return;
       }
     }
