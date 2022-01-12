@@ -603,7 +603,8 @@ public class GFemPhysicallyNonLinearForCrackSurface extends GFemParametric {
       //IMatrix derivedShapeFunction = shape.getDerivedShapeFunctionOnCohesiveSurfaceDiscontinuityTip(localPoint, e, 0.0);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(localPoint, cartesianNodalCoordsMatrix);
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix matrixC = dg.mountCt();
+      //IMatrix matrixC = dg.mountCt();
+      IMatrix matrixC = dg.mountCs();
       
       IMatrix sCurrent = new IMatrix(matrixM.getNumCol(), matrixB.getNumCol());
       IMatrix s1 = new IMatrix(matrixM.getNumCol(), matrixC.getNumCol());

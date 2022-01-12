@@ -5925,7 +5925,7 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Verifies the propagation criterion at the crack front. The propagation criterion is reached when the maximum 
+   * Verifies the propagation criterion. The propagation criterion is reached when the maximum 
    * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
    * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
    * criterion isn't reached.
@@ -5934,6 +5934,106 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception throws the exception
    */
   public boolean verifiesPropagationCriterion(double ft) throws Exception {
+    boolean result = false;
+    if (this.isCohesiveCrack) {
+      result = verifiesPropagationCriterionAtCrackFront(ft);
+    } else {
+      result = verifiesPropagationCriterionAheadOfCrackFront(ft);
+    }
+    return result;
+  }
+  
+  /**
+   * Verifies the propagation criterion ahead of the crack front. The propagation criterion is reached when the maximum 
+   * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
+   * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
+   * criterion isn't reached.
+   * @param ft the tensile strength of the material
+   * @return true if the propagation criterion is reached and false if it isn't.
+   * @throws Exception throws the exception
+   */
+  private boolean verifiesPropagationCriterionAheadOfCrackFront(double ft) throws Exception {
+    boolean result = false;
+    List<double[]> iPointsList = new ArrayList<double[]>();
+    double tensileStrength = ft;
+    int numberOfTipVertices = 0;
+    int numberOfTipVerticesThatReachedPropagationCriteria = 0;
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+        Element elmThatOwnsVertex = this.getElementThatOwnsPoint(currentTipVertex.getCoords().getCoords());
+        currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
+        Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
+        int countIntegrationPointsThatReachedPropagationCriteria = 0;
+        if (!integrationPointsMap.isEmpty()) {
+          for (Element elm : integrationPointsMap.keySet()) {
+            ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
+            boolean stopDgns = false;
+            while (dgns.hasNext() && !stopDgns) {
+              Degeneration dg = dgns.next();
+              IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
+              IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+              IMatrix stressTensor3d = new IMatrix(3, 3);
+              for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                  stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+                }
+              }
+              IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+              IMatrix principalStresses = eigenValues.getD();
+              double sigma1 = Double.NEGATIVE_INFINITY;
+              for (int i = 0; i < principalStresses.getNumRow(); i++) {
+                for (int j = 0; j < principalStresses.getNumCol(); j++) {
+                  if (i == j) {
+                    if (principalStresses.getElement(i, j) > sigma1) {
+                      sigma1 = principalStresses.getElement(i, j);
+                    }
+                  }
+                }
+              }
+              if (sigma1 >= tensileStrength) {
+                countIntegrationPointsThatReachedPropagationCriteria++;
+                stopDgns = true;
+                System.out.println("Maximum traction stress = " + Double.toString(sigma1));
+                System.out.println("Tensile strength = " + Double.toString(tensileStrength));
+              }
+              INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+              IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
+              iPointsList.add(cCoords.getVector());
+            }
+          }
+        }
+        numberOfTipVertices++;
+        if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
+          numberOfTipVerticesThatReachedPropagationCriteria++;
+        }
+      }
+    }
+    if (numberOfTipVerticesThatReachedPropagationCriteria > 0) {
+      System.out.println("number of tip vertices = " + numberOfTipVertices);
+      System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
+    }
+    result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+
+    if (result == true) {
+      if (!iPointsList.isEmpty()) {
+        this.setIntegrationPointsForCrackInitiation(iPointsList);
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Verifies the propagation criterion at crack front. The propagation criterion is reached when the maximum 
+   * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
+   * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
+   * criterion isn't reached.
+   * @param ft the tensile strength of the material
+   * @return true if the propagation criterion is reached and false if it isn't.
+   * @throws Exception throws the exception
+   */
+  private boolean verifiesPropagationCriterionAtCrackFront(double ft) throws Exception {
     boolean result = false;
     List<double[]> iPointsList = new ArrayList<double[]>();
     if (this.isCohesiveCrack() && this.cohesivePropagationWasStarted) {
@@ -5948,59 +6048,47 @@ public class SurfaceDiscontinuityByGfem {
         if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
           Element elmThatOwnsVertex = this.getElementThatOwnsPoint(currentTipVertex.getCoords().getCoords());
           currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
-          Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
-          int countIntegrationPointsThatReachedPropagationCriteria = 0;
-          if (!integrationPointsMap.isEmpty()) {
-            for (Element elm : integrationPointsMap.keySet()) {
-              ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
-              boolean stopDgns = false;
-              while (dgns.hasNext() && !stopDgns) {
-                Degeneration dg = dgns.next();
-                IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
-                IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
-                IMatrix stressTensor3d = new IMatrix(3, 3);
-                for (int i = 0; i < 3; i++) {
-                  for (int j = 0; j < 3; j++) {
-                    stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
-                  }
+          IPoint3d ptG = currentTipVertex.getCoords();
+          double[] pga = ptG.getCoords();
+          GFemElement elm = (GFemElement) elmThatOwnsVertex;
+          double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(pga)).getCoords();
+          IVector stresses = elmThatOwnsVertex.getPointDualInternalVariables(naturalCoords);
+          IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+          IMatrix stressTensor3d = new IMatrix(3, 3);
+          for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+              stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+            }
+          }
+          IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+          IMatrix principalStresses = eigenValues.getD();
+          double sigma1 = Double.NEGATIVE_INFINITY;
+          for (int i = 0; i < principalStresses.getNumRow(); i++) {
+            for (int j = 0; j < principalStresses.getNumCol(); j++) {
+              if (i == j) {
+                if (principalStresses.getElement(i, j) > sigma1) {
+                  sigma1 = principalStresses.getElement(i, j);
                 }
-                IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
-                IMatrix principalStresses = eigenValues.getD();
-                double sigma1 = Double.NEGATIVE_INFINITY;
-                for (int i = 0; i < principalStresses.getNumRow(); i++) {
-                  for (int j = 0; j < principalStresses.getNumCol(); j++) {
-                    if (i == j) {
-                      if (principalStresses.getElement(i, j) > sigma1) {
-                        sigma1 = principalStresses.getElement(i, j);
-                      }
-                    }
-                  }
-                }
-                if (sigma1 >= tensileStrength) {
-                  countIntegrationPointsThatReachedPropagationCriteria++;
-                  stopDgns = true;
-                }
-                INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
-                IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
-                iPointsList.add(cCoords.getVector());
               }
             }
           }
-          numberOfTipVertices++;
-          if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
+          if (sigma1 >= tensileStrength) {
             numberOfTipVerticesThatReachedPropagationCriteria++;
           }
+          iPointsList.add(pga);
+          numberOfTipVertices++;
+          System.out.println("Crack tip vertex " + currentTipVertex.getLabel());
+          System.out.println("Maximum traction stress = " + Double.toString(sigma1));
+          System.out.println("Tensile strength = " + Double.toString(tensileStrength));
+          System.out.println("======================================");
         }
       }
       if (numberOfTipVerticesThatReachedPropagationCriteria > 0) {
         System.out.println("number of tip vertices = " + numberOfTipVertices);
         System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
       }
-      if (this.isCohesiveCrack) {
-        result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
-      } else {
-        result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
-      } 
+      result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+      //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices); 
     }
 
     if (result == true) {
@@ -7635,6 +7723,8 @@ public class SurfaceDiscontinuityByGfem {
         List<Point_3> crackTipPoints = this.geometryHandler.getCrackTipPointsInsideElement(element, getSurfaceTipEdges());
         if (!crackTipPoints.isEmpty()) {
           element.getElementValues().put("CRACK_TIP_POINTS", crackTipPoints);
+        } else {
+          System.out.println("Element " + element.getLabel() + " has no CRACK_TIP_POINTS");
         }
       }
     }

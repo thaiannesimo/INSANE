@@ -40,6 +40,8 @@ public class MaterialTranscription {
   private double ft;
   private double fractureEnery;
   private double initCrackShearStiff;
+  private double intermedCrackShearStiff;
+  private double criticalOpening;
   private String id;
   private String classM;
 
@@ -208,6 +210,38 @@ public class MaterialTranscription {
    */
   public void setInitCrackShearStiff(double initCrackShearStiff) {
     this.initCrackShearStiff = initCrackShearStiff;
+  }
+  
+  /**
+   * Returns the intermedCrackShearStiff.
+   * @return the intermedCrackShearStiff
+   */
+  public double getIntermedCrackShearStiff() {
+    return intermedCrackShearStiff;
+  }
+
+  /**
+   * Sets the intermedCrackShearStiff.
+   * @param intermedCrackShearStiff the intermedCrackShearStiff to set
+   */
+  public void setIntermedCrackShearStiff(double intermedCrackShearStiff) {
+    this.intermedCrackShearStiff = intermedCrackShearStiff;
+  }
+  
+  /**
+   * Returns the criticalOpening.
+   * @return the criticalOpening
+   */
+  public double getCriticalOpening() {
+    return this.criticalOpening;
+  }
+
+  /**
+   * Sets the criticalOpening.
+   * @param criticalOpening the criticalOpening to set
+   */
+  public void setCriticalOpening(double criticalOpening) {
+    this.criticalOpening = criticalOpening;
   }
 
 }

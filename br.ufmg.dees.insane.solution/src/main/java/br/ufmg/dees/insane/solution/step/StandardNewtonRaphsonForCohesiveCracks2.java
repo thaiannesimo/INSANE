@@ -102,8 +102,8 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       this.k = assembler.getIncrementalCuu();
       this.ktcoh = assembler.getCohesiveIncrementalCuu();
       this.kt = new IMatrix(k.getNumRow(), k.getNumCol());
-      kt.add(k, ktcoh);
-      //kt.sub(k, ktcoh);
+      //kt.add(k, ktcoh);
+      kt.sub(k, ktcoh);
       
       if (currentIteration == 1) {
         
@@ -156,8 +156,8 @@ public class StandardNewtonRaphsonForCohesiveCracks2 extends StandardNewtonRaphs
       f_int_P = assembler.getFp(); //internal force
       f_coh = assembler.getCohesiveFp(); //cohesive force
       IVector f_total = new IVector(f_int_P.getSize());
-      f_total.add(f_int_P, f_coh);
-      //f_total.sub(f_int_P, f_coh);
+      //f_total.add(f_int_P, f_coh);
+      f_total.sub(f_int_P, f_coh);
       
       s = assembler.getS().get(0);
       if (nCrackTipElms > 0 && isMultiplePointsComputation) {

@@ -3395,16 +3395,14 @@ public class DiscontinuityGeometryHandler3D {
           while (intersectionPoints.hasNext()) {
             Object_and_Polyhedron_3_Facet_handle intersectionPoint = intersectionPoints.next();
             if (intersectionPoint.getFirst().is_Point_3()) {
-              Point_3 point = intersectionPoint.getFirst().get_Point_3();
-              if (this.pointIsInsideTetrahedron(tetrahedron, point)) {
-                elementAndSegmentTipIntersectionPoints.add(point);
-              }
+              Point_3 intPoint1 = intersectionPoint.getFirst().get_Point_3();
+              elementAndSegmentTipIntersectionPoints.add(intPoint1);
             }
           }
         } 
       }
-      removingDuplicatedPoints(elementAndSegmentTipIntersectionPoints, 1.0e-6);
-      removingDuplicatedPoints(pointsFromSegmentTipInsideOfElement, 1.0e-6);
+      //removingDuplicatedPoints(elementAndSegmentTipIntersectionPoints, 1.0e-6);
+      //removingDuplicatedPoints(pointsFromSegmentTipInsideOfElement, 1.0e-6);
       /*if (elementAndSegmentTipIntersectionPoints.size() >= 2) {
         if (pointsFromSegmentTipInsideOfElement.size() == 0) {
           double x = (elementAndSegmentTipIntersectionPoints.get(0).x() + elementAndSegmentTipIntersectionPoints.get(1).x()) / 2;

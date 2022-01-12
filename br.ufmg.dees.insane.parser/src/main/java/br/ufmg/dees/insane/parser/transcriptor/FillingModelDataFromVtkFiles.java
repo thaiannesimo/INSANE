@@ -353,6 +353,8 @@ public class FillingModelDataFromVtkFiles {
     double ft = 0;
     double fractureEnery = 0;
     double initCrackShearStiff = 0;
+    double intermedCrackShearStiff = 0;
+    double criticalOpening = 0;
     String materialClass = null;
 
     //findLineStartingWithString(fi, "NUMBER OF INTEGRATION POINTS:");
@@ -363,6 +365,8 @@ public class FillingModelDataFromVtkFiles {
     StringBuilder auxBuilder4 = new StringBuilder();
     StringBuilder auxBuilder5 = new StringBuilder();
     StringBuilder auxBuilder6 = new StringBuilder();
+    StringBuilder auxBuilder7 = new StringBuilder();
+    StringBuilder auxBuilder8 = new StringBuilder();
 
     do {
       try {
@@ -415,6 +419,22 @@ public class FillingModelDataFromVtkFiles {
           }
           initCrackShearStiff = Double.parseDouble(auxBuilder6.toString().substring(27, auxBuilder6.length()));
         }
+        if (line.startsWith("INTERMEDIATE CRACK SHEAR STIFFNESS:")) {
+          StringTokenizer st = new StringTokenizer(line);
+          while (st.hasMoreTokens()) {
+            String aux = st.nextToken();
+            auxBuilder7.append(aux);
+          }
+          intermedCrackShearStiff = Double.parseDouble(auxBuilder7.toString().substring(32, auxBuilder7.length()));
+        }
+        if (line.startsWith("CRITICAL OPENING:")) {
+          StringTokenizer st = new StringTokenizer(line);
+          while (st.hasMoreTokens()) {
+            String aux = st.nextToken();
+            auxBuilder8.append(aux);
+          }
+          criticalOpening = Double.parseDouble(auxBuilder8.toString().substring(16, auxBuilder8.length()));
+        }
         
       } catch (Exception e) {
         e.printStackTrace();
@@ -430,6 +450,9 @@ public class FillingModelDataFromVtkFiles {
       mat[0].setFt(ft);
       mat[0].setFractureEnery(fractureEnery);
       mat[0].setInitCrackShearStiff(initCrackShearStiff);
+      mat[0].setInitCrackShearStiff(initCrackShearStiff);
+      mat[0].setIntermedCrackShearStiff(intermedCrackShearStiff);
+      mat[0].setCriticalOpening(criticalOpening);
       md.setMaterials(mat);
     } 
 

@@ -105,6 +105,8 @@ public class XmlWritterVtkToFemModel {
       text.println("        <FractureEnergy>" + materiais[i].getFractureEnery() + "</FractureEnergy>");
       text.println("        <TensileStrength>" + materiais[i].getFt() + "</TensileStrength>");
       text.println("        <InitialCrackShearStiffness>" + materiais[i].getInitCrackShearStiff() + "</InitialCrackShearStiffness>");
+      text.println("        <IntermediateCrackShearStiffness>" + materiais[i].getIntermedCrackShearStiff() + "</IntermediateCrackShearStiffness>");
+      text.println("        <CriticalOpening>" + materiais[i].getCriticalOpening() + "</CriticalOpening>");
       text.println("      </Material>");
     }
     text.println("    </MaterialList>");

@@ -568,6 +568,42 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     System.out.println(list);
   }
   
+  private static void testGetCrackTipPointsInsideElement() {
+    IPoint3d vCoords1 = new IPoint3d(1.0, 0.2, 0.1);
+    IPoint3d vCoords2 = new IPoint3d(-1.0, 0.2, 0.1);
+    IPoint3d vCoords3 = new IPoint3d(0.2, -1.0, 0.1);
+    IPoint3d vCoords4 = new IPoint3d(0.2, 1.0, 0.1);
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    Vertex vtx4 = new Vertex();
+    vtx4.setLabel(3);
+    vtx4.setCoords(vCoords4);
+    
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx3);
+    edge23.addVertex(vtx4);
+   
+    List<FacetEdge> surfaceTip = new ArrayList<FacetEdge>();
+    surfaceTip.add(edge12);
+    surfaceTip.add(edge23);
+    
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    Element elm = getTetrahedron();
+    List<Point_3> list = geoHand.getCrackTipPointsInsideElement(elm, surfaceTip);
+    System.out.println(list);
+  }
+  
   private static void purgeTrianglesAndWriteSurface() {
     //read all the data from the file
     String filenameIn = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization.vtk";
@@ -657,7 +693,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testSetPointsInDescendingOrder();
     
-    testGetSurfacePointsInsideElement();
+    //testGetSurfacePointsInsideElement();
+    
+    testGetCrackTipPointsInsideElement();
     
     //purgeTrianglesAndWriteSurface();
   }
