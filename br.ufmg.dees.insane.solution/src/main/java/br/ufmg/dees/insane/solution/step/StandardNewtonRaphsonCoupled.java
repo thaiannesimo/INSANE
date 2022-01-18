@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -168,7 +169,6 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
           currentIteration++;
           this.changedModel = true;
           this.convResult = false;
-          
         } else {
           this.initialLoadFactor = this.loadFactorTotal;
           this.initialX = this.x;
@@ -310,7 +310,6 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
     newP.add2(currentP, 0);
     this.setProportionalLoad(newP);
     
-    // modificação realizada deste ponto para baixo
     x = this.assembler.getXu();
     initialX = x;
     
@@ -357,6 +356,7 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
       Representation rep = ((SmoothingDomain) intDom).getDg().getRepresentation();
       HashMap<Object, Object> computed = rep.getConstitutiveVariables();
       HashMap<Object, Object> mapped = rep.getMappedConstitutiveVariables();
+      boolean aux = false;
       for (String damage : damageKeys) {
         if (rep.constitutiveContainsKey(damage)) {
           if ((double) mapped.get(damage) > (double) computed.get(damage)) {
@@ -365,9 +365,12 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
           } else {
             mapped.clear();
           }
+          aux = true;
           break;
-        } else {
-          System.out.println("Necessary to include the damage variable of the respective constitutive model!!!");
+        } 
+        
+        if (!aux){
+          System.out.println("Necessary to include the damage variable for the respective constitutive model!!!");
         }
       }
     }

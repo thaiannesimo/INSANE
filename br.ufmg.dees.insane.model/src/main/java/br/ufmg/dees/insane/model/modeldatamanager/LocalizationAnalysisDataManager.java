@@ -100,6 +100,37 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     }
   }
 
+  /**
+   * Verify if strain localization occurs in somewhere and ends the method.
+   * @return boolean informing if strain localization occurs
+   * @throws Exception
+   */
+  public boolean strainLocalizationHappens() throws Exception {
+    boolean aux = false;
+    ListIterator<Element> itElem = this.getModel().getElementsList().listIterator();
+    while (itElem.hasNext() && !aux) {
+      Element elm = itElem.next();
+      ListIterator<Degeneration> itDegen = elm.getDegenerations().listIterator();
+      while (itDegen.hasNext()) {
+        Degeneration degen = itDegen.next();
+        Material mat = degen.getMaterial();
+        AnalysisModel am = degen.getRepresentation().getAnalysisModel();
+        HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
+        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
+        Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
+        CartesianParametrization cp = new CartesianParametrization();
+        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+        if (incipientWeakDiscontinuity) {
+          if(elm.getShape() instanceof T3) {
+            this.elementList.add(elm);
+            aux = true;
+          }
+        }
+      }
+    }
+    return aux;
+  }
+
   public boolean isActive() {
     return isActive;
   }
