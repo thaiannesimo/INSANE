@@ -594,7 +594,13 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		return ddf;
 	}
 
-	private double getJ2(IVector effectiveStress, Material mat) {
+	/**
+	 * OK
+	 * @param effectiveStress
+	 * @param mat
+	 * @return
+	 */
+	public double getJ2(IVector effectiveStress, Material mat) {
 
 		double bendingLength = mat.getPs().getElement(0, 3);
 		//the effective stress is ordered as: sxx sxy syx syy mxz myz)
@@ -605,16 +611,26 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double m13 = effectiveStress.getElement(4);
 		double m23 = effectiveStress.getElement(5);
 
-		double j2 = this.a_2 * (
-				(s11 / 3 - (2 * s22) / 3) * (s11 / 3 - (2 * s22) / 3)
-				+ ((2 * s11) / 3 - s22 / 3) * ((2 * s11) / 3 - s22 / 3) + 2 * s12 * s21) 
-				+ this.a_1*( (s11 / 3 - (2 * s22) / 3) * (s11 / 3 - (2 * s22) / 3) 
-						+ ((2 * s11) / 3 - s22 / 3) * ((2 * s11) / 3 - s22 / 3) 
-						+ s21 * s21 + s12 * s12) 
-				+ (this.a_3*(m23 * m23 + m13 * m13)) / Math.pow(bendingLength, 2);
+//		double j2 = this.a_2 * (
+//				(s11 / 3 - (2 * s22) / 3) * (s11 / 3 - (2 * s22) / 3)
+//				+ ((2 * s11) / 3 - s22 / 3) * ((2 * s11) / 3 - s22 / 3) + 2 * s12 * s21) 
+//				+ this.a_1*( (s11 / 3 - (2 * s22) / 3) * (s11 / 3 - (2 * s22) / 3) 
+//						+ ((2 * s11) / 3 - s22 / 3) * ((2 * s11) / 3 - s22 / 3) 
+//						+ s21 * s21 + s12 * s12) 
+//				+ (this.a_3*(m23 * m23 + m13 * m13)) / Math.pow(bendingLength, 2);
+		double j2 = a_2 * (2 * (s11 / 2 - s22 / 2) * (s11 / 2 - s22 / 2) + 2 * s12 * s21) 
+				+ a_1 * (2 * (s11 / 2 - s22 / 2) * (s11 / 2 - s22 / 2) + s21 * s21 + s12 * s12) 
+				+ (a_3 * (m23 * m23 + m13 * m13)) / (bendingLength * bendingLength);
+				
 		return j2;
 	}
-
+	
+	/**
+	 * OK
+	 * @param effectiveStress
+	 * @param mat
+	 * @return
+	 */
 	private IVector getJ2Gradient(IVector effectiveStress, Material mat) {
 
 		double bendingLength = mat.getPs().getElement(0, 3);
@@ -627,27 +643,39 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double m23 = effectiveStress.getElement(5);
 
 		IVector j2Grad = new IVector(6);
-
-		j2Grad.setElement(0, ((10 * s11) / 9 - (8 * s22) / 9) * this.a_2 
-				+ ((10 * s11) / 9 - (8 * s22) / 9) * this.a_1);
-		j2Grad.setElement(1,  2 * this.a_2 * s21 + 2 * this.a_1 * s12);
+		
+		j2Grad.setElement(0, this.a_1 * (-s22 + s11) + this.a_2 * (- s22 + s11));
+		j2Grad.setElement(1, 2 * this.a_2 * s21 + 2 * this.a_1 * s12);
 		j2Grad.setElement(2, 2 * this.a_1 * s21 + 2 * this.a_2 * s12);
-		j2Grad.setElement(3, (-(8 * s11) / 9 + (10 * s22) / 9) * this.a_2 
-				+ (-(8 * s11) / 9 + (10 * s22) / 9) * this.a_1);
+		j2Grad.setElement(3, -this.a_1 * (-s22 + s11) - this.a_2 * (-s22 + s11));
 		j2Grad.setElement(4, (2 * this.a_3 * m13) / Math.pow(bendingLength, 2));
 		j2Grad.setElement(5, (2 * this.a_3 * m23) / Math.pow(bendingLength, 2));
+		
+//		j2Grad.setElement(0, ((10 * s11) / 9 - (8 * s22) / 9) * this.a_2 
+//				+ ((10 * s11) / 9 - (8 * s22) / 9) * this.a_1);
+//		j2Grad.setElement(1,  2 * this.a_2 * s21 + 2 * this.a_1 * s12);
+//		j2Grad.setElement(2, 2 * this.a_1 * s21 + 2 * this.a_2 * s12);
+//		j2Grad.setElement(3, (-(8 * s11) / 9 + (10 * s22) / 9) * this.a_2 
+//				+ (-(8 * s11) / 9 + (10 * s22) / 9) * this.a_1);
+//		j2Grad.setElement(4, (2 * this.a_3 * m13) / Math.pow(bendingLength, 2));
+//		j2Grad.setElement(5, (2 * this.a_3 * m23) / Math.pow(bendingLength, 2));
 
 		return j2Grad;
 	}
 
+	/**
+	 * OK
+	 * @param mat
+	 * @return
+	 */
 	private IMatrix getJ2SecondGradient(Material mat) {
 		double bendingLength = mat.getPs().getElement(0, 3);
 
 		IMatrix j2SecondGrad = new IMatrix(6, 6);
 
 		//1st row 
-		j2SecondGrad.setElement(0, 0, (10 * this.a_2) / 9 + (10 * this.a_1) / 9);
-		j2SecondGrad.setElement(0, 3, - (8 * this.a_1) / 9 - (8 * this.a_2) / 9);
+		j2SecondGrad.setElement(0, 0, this.a_2 + this.a_1);
+		j2SecondGrad.setElement(0, 3, -this.a_2 - this.a_1);
 
 		//2nd row
 		j2SecondGrad.setElement(1, 1, 2 * this.a_1);
@@ -658,8 +686,8 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		j2SecondGrad.setElement(2, 2, 2 * this.a_1);
 
 		//4th row 
-		j2SecondGrad.setElement(3, 0, - (8 * this.a_1) / 9 - (8 * this.a_2) / 9);
-		j2SecondGrad.setElement(3, 3, (10 * this.a_2) / 9 + (10 * this.a_1) / 9);
+		j2SecondGrad.setElement(3, 0, - this.a_2 - this.a_1);
+		j2SecondGrad.setElement(3, 3, this.a_2 + this.a_1);
 
 		//5th row
 		j2SecondGrad.setElement(4, 4, (2 * this.a_3) / Math.pow(bendingLength, 2));

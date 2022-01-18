@@ -562,7 +562,7 @@ public class MicropolarPlaneStrainElastoplasticDamage extends ConstitutiveModel 
 		return ddf;
 	}
 
-	private double getJ2(IVector effectiveStress, Material mat) {
+	public double getJ2(IVector effectiveStress, Material mat) {
 
 		double bendingLength = mat.getPs().getElement(0, 3);
 		//the effective stress is ordered as: sxx sxy syx syy szz mxz myz)
