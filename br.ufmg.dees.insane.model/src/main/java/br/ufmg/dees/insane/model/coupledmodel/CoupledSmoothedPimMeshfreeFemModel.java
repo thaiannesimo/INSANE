@@ -122,6 +122,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private String variableTransferStrategy = "";
   private int numberOfMonomials = 3; // number of monomials used to extrapolate the values using the least square method
   private int levelOfRefinement = 2; // define the maximum number of refinements by vertex
+  private String refinementMethod = "";
+  private double factorDecayRate = 0.0; // factor to scale the decay rate
     
 //  private ArrayList<Double> strainEnergyList;
 //  private ArrayList<Double> nodalStrainEnergyList;
@@ -317,6 +319,12 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       else if (!this.getDomainTopologies().isEmpty() && this.numberOfRefinements < maxNumberOfRefinements && this.refineMeshfreeArea) {
 //        // auxiliary
 //        boolean wasRefined = false;
+        
+        // update extrapolate nodes list
+        this.updateExtrapolateNodesList(this.meshfreeNodesList);        
+        
+        // extrapolate the internal variables to nodes
+        this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
 
         // scrolls through the list of topological domains.
         IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
@@ -331,7 +339,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           
           List<Face> faceList = new ArrayList<>();
           if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-            faceList = this.phaseFieldCriteria(this.getDomainTopologies().get(key).getFacesList());
+            //faceList = this.phaseFieldCriteria(this.getDomainTopologies().get(key).getFacesList());
+            faceList = this.averageParameterCriteria(this.getDomainTopologies().get(key).getFacesList());
           } else {
             faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList());
           }
@@ -348,10 +357,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         if (!faceMap.isEmpty()) {
           
           // update extrapolate nodes list
-          this.updateExtrapolateNodesList(this.meshfreeNodesList);        
+          //this.updateExtrapolateNodesList(this.meshfreeNodesList);        
           
           // extrapolate the internal variables to nodes
-          this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
+          //this.extrapolateInternalVariablesToNodesByLeastSquares(this.extrapolateNodesList);
           
           this.getIntegrationDomains().clear();
           this.getIntegrationCellsVertices().clear();
@@ -834,20 +843,22 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       ArrayList<Degeneration> degenerationList = new ArrayList<>(degenerationHSList);
           
       // extrapolate to node
-      //if (degenerationList.size() > 2) {
       if (degenerationList.size() > 2) {
-//**        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
-        //this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
-        HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
-        boolean isFirst = true;
-        for (Degeneration dg : degenerationList) {
-//**          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
-          HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
-//**          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
-          this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, degenerationList.size(), isFirst);
-          isFirst = false;
-        }
-        node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
+        if (this.variableTransferStrategy.equals("SPR")) {
+        //**        this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+          this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
+        } else {
+          HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
+          boolean isFirst = true;
+          for (Degeneration dg : degenerationList) {
+  //**          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+            HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
+  //**          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
+            this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, degenerationList.size(), isFirst);
+            isFirst = false;
+          }
+          node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
+        }       
       } else if (degenerationList.size() == 2) {
 //**        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
         HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
@@ -1947,16 +1958,71 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   }
   
   /**
+   * This method return a list of faces based on a strain criterion of average parameter.  
+   * @param faceList list of faces to be analyzed
+   * @return list of faces that meet the criteria
+   */
+  private List<Face> averageParameterCriteria(List<Face> faceList) {
+    IHashMap<Face, Double> cellsErrorIndicator = new IHashMap<>();
+    List<Face> criticalFacesList = new ArrayList<>();
+    List<Node> nodeList;
+    double localCriticalValue = 0.0;
+    double totalArea = 0.0;
+    
+    for (Face face : faceList) {
+      double area = face.faceToPolygon().getArea();
+      totalArea = totalArea + area;
+      nodeList = new ArrayList<>();
+      for (Vertex vertex : face.getVertices()) {
+        nodeList.add(this.getNode(vertex.getId()));
+      }
+      
+      // Differ of criteria 
+      double cellErrorIndicator = 0.0;
+      if (this.refinementMethod.equals("PhaseField")) {
+        cellErrorIndicator = cellIndicatorPf(nodeList);
+      } else if (this.refinementMethod.equals("StrainEnergy")) {
+        cellErrorIndicator = cellIndicatorSe(nodeList);
+      } else if (this.refinementMethod.equals("EquivalentStrain")) {
+        cellErrorIndicator = cellIndicatorEs(nodeList);
+      } 
+      cellsErrorIndicator.put(face, cellErrorIndicator);
+      localCriticalValue = localCriticalValue + cellErrorIndicator * area;
+    }
+    
+    localCriticalValue = localCriticalValue / totalArea;
+    
+    double factor = 0.0;    
+    if (this.numberOfRefinements >= this.levelOfRefinement) {
+      factor = this.getFactorCriticalValue();
+    } else {
+      // Decay rate
+      factor = this.getFactorCriticalValue() - (this.levelOfRefinement - this.numberOfRefinements)*this.getFactorDecayRate();
+    }
+    
+    Set<Face> keyList = cellsErrorIndicator.keySet();
+    Iterator<Face> keyListIterator = keyList.iterator();
+    while (keyListIterator.hasNext()) {
+      Face face = (Face) keyListIterator.next();
+      if (cellsErrorIndicator.get(face) >= localCriticalValue * factor) {
+        criticalFacesList.add(face);
+      }
+    }
+    
+    return criticalFacesList;
+  }
+  
+  /**
    * This method return a list of faces based on a phase-field criterion.  
    * @param faceList list of faces to be analyzed
    * @return faceLlist list of faces that meet the criteria
    */
   private List<Face> phaseFieldCriteria(List<Face> faceList) {  
     List<Face> criticalFacesList = new ArrayList<>();
-    double localCriticalValue = 0.0;
     double cellErrorIndicator = 0.0;
     
     for (Face face : faceList) {
+      double localCriticalValue = 0.0;
       for (Vertex vertex : face.getVertices()) {
         localCriticalValue += this.getNode(vertex.getId()).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
       }
@@ -1984,6 +2050,85 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     double e13 = Math.abs(e1 - e3);
     
     return Math.max(e13, Math.max(e12, e23));
+  }
+  
+  /**
+   * This method calculates the average phasefield of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return phasefield of the cell
+   */
+  private double cellIndicatorPf(List<Node> nodeList) {
+    double pf1 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+    double pf2 = nodeList.get(1).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+    double pf3 = nodeList.get(2).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+    
+    double pfm = (pf1 + pf2 + pf3) / 3;
+    
+    return pfm;
+  }
+  
+  /**
+   * This method calculates the equivalent nodal strain of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return equivalent strain of the cell
+   */
+  private double cellIndicatorEs(List<Node> nodeList) {
+    double e1 = equivalentStrain((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    double e2 = equivalentStrain((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    double e3 = equivalentStrain((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE));
+    
+    double em = (e1 + e2 + e3) / 3;
+    
+    return em;
+  }
+  
+  /**
+   * This method calculates average strain energy of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return strain energy of the cell
+   */
+  private double cellIndicatorSe(List<Node> nodeList) {
+    
+    IVector stress1 = (IVector) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain1 = (IVector) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    double strainEnergy1 = 0.5 * stress1.dot(strain1);
+    
+    IVector stress2 = (IVector) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain2 = (IVector) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    double strainEnergy2 = 0.5 * stress2.dot(strain2);
+    
+    IVector stress3 = (IVector) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain3 = (IVector) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    double strainEnergy3 = 0.5 * stress3.dot(strain3);    
+    
+    double em = (strainEnergy1 + strainEnergy2 + strainEnergy3) / 3;
+    
+    return em;
+  }
+  
+  /**
+   * This method calculates average strain energy of a meshfree cell.
+   * @param nodeList list of nodes
+   * @return cell error
+   */
+  private double cellIndicatorBoth(List<Node> nodeList) {
+    
+    double yMax1 = (Double) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
+    //double pf1 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+    //double both1 = (1-pf1)*(1-pf1)*yMax1;     
+    
+    double yMax2 = (Double) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
+    //double pf2 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(1);
+    //double both2 = (1-pf2)*(1-pf2)*yMax2; 
+    
+    double yMax3 = (Double) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
+    //double pf3 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(2);
+    //double both3 = (1-pf3)*(1-pf3)*yMax3; 
+    
+    double em = (yMax1 + yMax2 + yMax3)/3;
+    //double em = (both1 + both2 + both3)/3;
+    
+    return em;
   }
   
   /**
@@ -2389,6 +2534,38 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
 
   public void setLevelOfRefinement(int levelOfRefinement) {
     this.levelOfRefinement = levelOfRefinement;
+  }
+  
+  /**
+   * Get the method used to refinement of the meshfree area.
+   * @return name of method
+   */
+  public String getRefinementMethod() {
+    return refinementMethod;
+  }
+
+  /**
+   * Set the method to be used to refinement of the meshfree area.
+   * @param refinementMethod name of method
+   */
+  public void setRefinementMethod(String refinementMethod) {
+    this.refinementMethod = refinementMethod;
+  }
+  
+  /**
+   * Returns the factor decay rate used to calculate the value considered critical for performing the refinements.
+   * @return factor used in the decay rate of the factorCriticalValue
+   */
+  public double getFactorDecayRate() {
+    return factorDecayRate;
+  }
+
+  /**
+   * Set the factor decay rate used to calculate the value considered critical for carrying out the refinements.
+   * @param factorDecayRate used in the decay rate of the factorCriticalValue
+   */
+  public void setFactorDecayRate(double factorDecayRate) {
+    this.factorDecayRate = factorDecayRate;
   }
   
 }

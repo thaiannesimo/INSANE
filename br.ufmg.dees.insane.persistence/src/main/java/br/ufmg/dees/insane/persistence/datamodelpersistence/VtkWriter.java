@@ -525,6 +525,16 @@ public class VtkWriter {
 									value);
 						}
 					}
+					
+				// Appending the phase field
+          if (analysisModel instanceof PhaseFieldStaggeredAnalysisModel) {
+            String[] additionalInternalVariables = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getAdditionalInternalVariablesLabels();
+            String pfInternalVariables = additionalInternalVariables[0];
+            double pfvalue = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+            smoothingDomainsVariables.get(pfInternalVariables)
+            .SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+                pfvalue);
+          }
 				}
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
