@@ -85,6 +85,8 @@ public class FillHedsFromElementsData {
     StringPointValues localEffectivityVar = new StringPointValues();
     StringPointValues recovErrorVar = new StringPointValues();
     
+    StringPointValues geErrorVar = new StringPointValues();
+    
 //    GMF END
     ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
     try {
@@ -1295,6 +1297,7 @@ public class FillHedsFromElementsData {
             errorVar = new StringPointValues();
             localEffectivityVar = new StringPointValues();
             recovErrorVar = new StringPointValues();
+            geErrorVar = new StringPointValues();
             
             // Read <ElementInternalValues>
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
@@ -1331,6 +1334,16 @@ public class FillHedsFromElementsData {
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
                     errorVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <ErrorLabels>
+                
+                // Read <GoalOrientedErrorLabels>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("GoalOrientedErrorLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    geErrorVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ErrorLabels>
                 
@@ -1592,6 +1605,38 @@ public class FillHedsFromElementsData {
 
                     }
                   } // End of <NodalErrorEnergyNorm>
+                  
+                  // Read <NodalErrorGoalOriented>
+                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorGoalOriented"))) {
+                    text = elmNode.getText().trim();
+                    StringTokenizer stk = new StringTokenizer(text, " \t");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      String key = geErrorVar.getPointValue(i);
+                      double token = Double.parseDouble(stk.nextToken());
+
+                      if (v.getValues().containsKey(key)) {
+                        double value = (Double) v.getValue(key) + token;
+                        v.setValue(key, value);
+                      } else {
+                        double value = token;
+                        v.setValue(key, value);
+                      }
+
+                      if (solid.getValues().containsKey(key)) {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      } else {
+                        double value = token;
+                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                        elmDualIntVar.add(value);
+                        solid.setValue(key, elmDualIntVar);
+                      }
+
+                    }
+                  } // End of <NodalErrorGoalOriented>
                   
                   // Read <ExactNodalErrorEnergyNorm>
                   if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("ExactNodalErrorEnergyNorm"))) {

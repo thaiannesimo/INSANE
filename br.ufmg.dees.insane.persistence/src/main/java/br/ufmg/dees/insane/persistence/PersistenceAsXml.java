@@ -12518,6 +12518,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             elmInternalValues.addChild(errorLabels);
           }
+          
+          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+            OMElement goalOrientedErrorLabels = fac.createOMElement("GoalOrientedErrorLabels", omNs);
+            String[] goalOrientedErrorLabels2 = new String[1];
+            goalOrientedErrorLabels2[0] = "GOAL_ORIENTED";
+            for (int i = 0; i < goalOrientedErrorLabels2.length; i++) {
+              goalOrientedErrorLabels.addChild(fac.createOMText(goalOrientedErrorLabels2[i]));
+            }
+            elmInternalValues.addChild(goalOrientedErrorLabels);
+          }
 
           // Creating elements "ExactErrorLabels"
 
@@ -13522,6 +13532,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   ArrayList<Double> error = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM).getDoublePointValue();
                   elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
                   elmNode.addChild(elmNodalError);
+                }
+                
+                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+                  // Creating elements "NodalErrorEnergyNorm"
+                  OMElement elmNodalErrorGoalOriented = fac.createOMElement("NodalErrorGoalOriented", omNs);
+                  fmt.applyPattern("0.000000000E00"); // rps
+
+                  ArrayList<Double> goalOrientedError = en.getElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR).getDoublePointValue();
+                  elmNodalErrorGoalOriented.addChild(fac.createOMText(String.valueOf(fmt.format(goalOrientedError.get(0)))));
+                  elmNode.addChild(elmNodalErrorGoalOriented);
                 }
 
                 if (((GFemModel) model).isAsymptoticProblem()) {

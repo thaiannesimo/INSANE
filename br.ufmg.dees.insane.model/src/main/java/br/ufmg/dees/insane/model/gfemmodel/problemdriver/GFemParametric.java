@@ -32,10 +32,13 @@ import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -53,13 +56,16 @@ import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -249,51 +255,59 @@ public class GFemParametric extends SolidMech {
 
       e = le.next();
 
-      // add Point Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-        ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-        Iterator<PointLoad> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          PointLoad el = it.next();
-          EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
-          e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+      // Dual problem - GMF
+      if (e.elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
+        e1 = this.getEDualProblem(e, 1);
+      }
+
+      else {
+
+        // add Point Equivalent Node Values
+        if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+          ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+          Iterator<PointLoad> it = dualVariables.iterator();
+          while (it.hasNext()) {
+            PointLoad el = it.next();
+            EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+            e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+          }
         }
-      }
 
-      // add Line Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
-        Iterator<ElementLoad> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementLoad el = it.next();
-          EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        // add Line Equivalent Node Values
+        if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+          Iterator<ElementLoad> it = dualVariables.iterator();
+          while (it.hasNext()) {
+            ElementLoad el = it.next();
+            EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          }
         }
-      }
 
-      // add Line Equivalent Node Values for Global Elements
-      if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-      }
-
-      // add Area Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
-        Iterator<ElementLoad> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementLoad el = it.next();
-          EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        // add Line Equivalent Node Values for Global Elements
+        if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
         }
-      }
 
-      // add Volume Equivalent Node Values
-      if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
-        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
-        Iterator<ElementLoad> it = dualVariables.iterator();
-        while (it.hasNext()) {
-          ElementLoad el = it.next();
-          EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        // add Area Equivalent Node Values
+        if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+          Iterator<ElementLoad> it = dualVariables.iterator();
+          while (it.hasNext()) {
+            ElementLoad el = it.next();
+            EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          }
+        }
+
+        // add Volume Equivalent Node Values
+        if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
+          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+          Iterator<ElementLoad> it = dualVariables.iterator();
+          while (it.hasNext()) {
+            ElementLoad el = it.next();
+            EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
+            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          }
         }
       }
 
@@ -1277,4 +1291,735 @@ public class GFemParametric extends SolidMech {
     return null;
   }
 
+  // GMF BEGIN
+  /**
+   * Returns the element's E vector used in the dual problem (goal oriented
+   * error estimation).
+   * 
+   * @author Gabriela Fonseca
+   */
+  public IVector getEDualProblem(Element element, int fractureMode) {
+
+    IVector feq = new IVector(element.getNumberOfDegreesOfFreedom());
+    feq.zero();
+
+    ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+      Element localElement = le.next();
+      ListIterator<Degeneration> gns = localElement.getDegenerations().listIterator();
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) localElement.getAnalysisModel();
+      EnrichedShape shape = (EnrichedShape) element.getShape();
+      EnrichedShape shapeSon = (EnrichedShape) localElement.getShape();
+
+      IMatrix cartesianNodalCoordsMatrix = localElement.getLocalCartesianNodalCoordsMatrix();
+
+      // Loop over integration points:
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 1) The terms from the auxiliary field:
+        IVector auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, fractureMode); // eps_11;
+        // eps_22;
+        // eps_12
+        IVector auxStressState2 = this.getAuxStressState2(element, naturalCoords, fractureMode);// sig_11;
+        // sig_22;
+        // sig_12
+        IMatrix auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, fractureMode); // [u,x1
+        // u,x2];
+        // [v,x1
+        // v,x2]
+
+        // Derivatives of weight function q
+        IVector dqCrackTipSystem = this.getdQ(element, degeneration); // q,x1;
+                                                                      // q,x2
+
+        IVector aux1 = new IVector(3);
+
+        aux1.setElement(0, auxGradDisplacementsState2.getElement(0, 0) * dqCrackTipSystem.getElement(0));
+        aux1.setElement(1, auxGradDisplacementsState2.getElement(1, 0) * dqCrackTipSystem.getElement(1));
+        aux1.setElement(2, auxGradDisplacementsState2.getElement(1, 0) * dqCrackTipSystem.getElement(0) + auxGradDisplacementsState2.getElement(0, 0) * dqCrackTipSystem.getElement(1));
+
+        IVector aux2 = new IVector(3);
+
+        aux2.setElement(0, auxEpslonState2.getElement(0) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(1, auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(2, auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
+
+        IVector eps_zero = aux1.sub2(aux2);
+
+        IVector b = new IVector(2);
+
+        b.setElement(0, auxStressState2.getElement(0) * dqCrackTipSystem.getElement(0) + auxStressState2.getElement(2) * dqCrackTipSystem.getElement(1));
+        b.setElement(1, auxStressState2.getElement(2) * dqCrackTipSystem.getElement(0) + auxStressState2.getElement(1) * dqCrackTipSystem.getElement(1));
+
+        // 2) The terms from the shape functions:
+
+        // 2-a) (DB)^T
+
+        IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, localElement);
+        final IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, localElement);
+        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);// matrixB:
+                                                                                                                                                                  // 3x8
+        matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+        IMatrix matrixC = null;
+        try {
+          matrixC = degeneration.mountC();
+        } catch (Exception e3) {
+          // TODO Auto-generated catch block
+          e3.printStackTrace();
+        }
+        IMatrix dBTransp = new IMatrix(matrixC.getNumCol(), matrixB.getNumCol());
+        dBTransp.mul(matrixC, matrixB);
+        dBTransp.transpose();
+
+        // 2-b) LN
+
+        IMatrix lN = this.getlN(matrixB);
+
+        // double n1dx1 = matrixB.getElement(0, 0);
+        // double n2dx1 = matrixB.getElement(0, 2);
+        // double n3dx1 = matrixB.getElement(0, 4);
+        // double n4dx1 = matrixB.getElement(0, 6);
+        //
+        // IMatrix lN = new IMatrix(2, 8);
+        //
+        // lN.setElement(0, 0, n1dx1);
+        // lN.setElement(0, 1, 0);
+        // lN.setElement(1, 0, 0);
+        // lN.setElement(1, 1, n1dx1);
+        //
+        // lN.setElement(0, 2, n2dx1);
+        // lN.setElement(0, 3, 0);
+        // lN.setElement(1, 2, 0);
+        // lN.setElement(1, 3, n2dx1);
+        //
+        // lN.setElement(0, 4, n3dx1);
+        // lN.setElement(0, 5, 0);
+        // lN.setElement(1, 4, 0);
+        // lN.setElement(1, 5, n3dx1);
+        //
+        // lN.setElement(0, 6, n4dx1);
+        // lN.setElement(0, 7, 0);
+        // lN.setElement(1, 6, 0);
+        // lN.setElement(1, 7, n4dx1);
+
+        lN.transpose();
+
+        // 3) Multiplying the terms from the auxiliary field and the shape
+        // functions:
+
+        IVector e1 = dBTransp.mul(eps_zero);
+
+        IVector e2 = lN.mul(b);
+
+        IVector e = e1.add2(e2);
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        if (localElement.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = localElement.getElmCoefficient();
+
+        // Computing vector e in the current integration point:
+        e.scale(weight * jac * integrationFactor * coeff);
+        feq.add(e);
+
+      }
+    }
+
+    return feq;
+  }
+
+  public IMatrix getlN(IMatrix matrixB) {
+
+    IMatrix lN = new IMatrix(2, matrixB.getNumCol());
+    lN.setZero();
+
+    // Setting the first row:
+    IVector firstRow = matrixB.getRowInVectorForm(0);
+    double[] firstRowArray = firstRow.getVector();
+    lN.setRow(0, firstRowArray);
+
+    // Setting the second row
+
+    for (int i = 0; i < matrixB.getNumCol() - 1; i++) {
+      double aux = matrixB.getElement(0, i);
+      lN.setElement(1, (i + 1), aux);
+
+    }
+
+    return lN;
+  }
+
+  public IMatrix getDisplacementsDerivativesState1(Element elm, Degeneration dg) {
+
+    double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+
+    IVector displ = null;
+
+    // Deslocamentos nodais do elemento global:
+    if (((GFemElement) elm).isStep3()) {
+      Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.GLOBAL_ELEMENT);
+      displ = new IVector(globalElement.getStateVariables());
+
+    } else {
+      displ = new IVector(elm.getStateVariables());
+    }
+
+    // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
+    IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
+
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(dG, elm.getCartesianNodalCoordsMatrix());
+
+    // DG matrix (considering enrichment)
+
+    int nGl = dG.getNumCol();
+
+    IMatrix matrixB = new IMatrix(4, nGl * 2);
+
+    for (int i = 0; i < nGl; i++) {
+      matrixB.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
+      matrixB.setElement(1, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
+      matrixB.setElement(2, ((2 * i)), dG.getElement(2, i)); // du/dy
+      matrixB.setElement(3, ((2 * i) + 1), dG.getElement(3, i)); // dy/dy
+    }
+
+    IVector dispDerivativesGlobalVector = matrixB.mul(t.mul(displ));
+
+    // Transforming the displacements derivatives into a matrix
+
+    double duDx = dispDerivativesGlobalVector.getElement(0);
+    double dvDx = dispDerivativesGlobalVector.getElement(1);
+    double duDy = dispDerivativesGlobalVector.getElement(2);
+    double dvDy = dispDerivativesGlobalVector.getElement(3);
+
+    IMatrix dispDerivativesGlobalMatrix = new IMatrix(2, 2);
+    dispDerivativesGlobalMatrix.setElement(0, 0, duDx);
+    dispDerivativesGlobalMatrix.setElement(0, 1, dvDx);
+    dispDerivativesGlobalMatrix.setElement(1, 0, duDy);
+    dispDerivativesGlobalMatrix.setElement(1, 1, dvDy);
+
+    // Rotation to crack tip local coordinate system
+
+    // The rotation matrix:
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) elm).getElementValues(GFemElement.CRACK);
+
+    double theta = crack.getLastTheta0();
+
+    rotationMatrix.setElement(0, 0, Math.cos(theta));
+    rotationMatrix.setElement(0, 1, Math.sin(theta));
+    rotationMatrix.setElement(1, 0, -Math.sin(theta));
+    rotationMatrix.setElement(1, 1, Math.cos(theta));
+
+    IMatrix aux = rotationMatrix.mul2(dispDerivativesGlobalMatrix);
+    IMatrix dispDerivativesLocalMatrix = aux.mul2(rotationMatrix.transpose3());
+
+    return dispDerivativesLocalMatrix;
+  }
+
+  // /**
+  // * Returns the rotation matrix between the local crack tip system (x1, x2)
+  // and
+  // * the global coordinates system (X, Y).
+  // *
+  // * @author Gabriela Fonseca
+  // * @return The rotation Matrix.
+  // */
+  // public IMatrix getRotationMatrix() {
+  //
+  // IMatrix rotationMatrix = new IMatrix(2, 2);
+  //
+  // Model globalModel =
+  // this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+  // NewLefmCrackGrowthByGfem crack = ((GFemModel)
+  // globalModel).getDiscontinuitiesNewLefmCrack().get(0);
+  //
+  // double theta = crack.getLastTheta0();
+  //
+  // // Alterar para o angulo correto da trinca:
+  //
+  // rotationMatrix.setElement(0, 0, Math.cos(theta));
+  // rotationMatrix.setElement(0, 1, Math.sin(theta));
+  // rotationMatrix.setElement(1, 0, -Math.sin(theta));
+  // rotationMatrix.setElement(1, 1, Math.cos(theta));
+  //
+  // return rotationMatrix;
+  // }
+
+  public IVector getAuxEpslonState2(Element element, double[] g, int n) {
+
+    IVector auxEpslon = new IVector(3);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
+
+    double thetaCrack = crack.getLastTheta0();
+
+    double poisson = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_POISSON);
+
+    IPoint3d crackTipCoords = crack.getLastPoint();
+
+    // Aqui usamos o elemento filho, para transformar em coordenadas
+    // cartesianas:
+
+    double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
+
+    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords.getCoords(), natCoordsInCartesian);
+
+    double r = geometricProperties.get(0);
+
+    double theta = geometricProperties.get(1);
+
+    theta = theta - thetaCrack;
+
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    double sqr = Math.sqrt(r);
+    double cosT = Math.cos(theta);
+    double sinT = Math.sin(theta);
+    double cosT2 = Math.cos(theta / 2);
+    double sinT2 = Math.sin(theta / 2);
+
+    // Derivatives of r and theta with respect to crack tip coordinate system
+    double drdx = cosT;
+    double drdy = sinT;
+    double dtdx = -sinT / r;
+    double dtdy = cosT / r;
+
+    double e = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_E);
+    // The Kolosov coefficient
+    double k = 0;
+    if (element.getAnalysisModel() instanceof PlaneStress) {
+      k = (3 - poisson) / (1 + poisson);
+    } else if (element.getAnalysisModel() instanceof PlaneStrain) {
+      k = 3 - 4 * poisson;
+    }
+    double mu = e / (2 * (1 + poisson));
+
+    double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
+
+    double du1dr;
+    double du1dt;
+    double du2dr;
+    double du2dt;
+
+    if (n == 1) {
+      // Mode I
+      du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
+
+      du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
+
+      // Compute strain vector of auxiliary field - state 2
+      auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
+      auxEpslon.setElement(1, du2dr * drdy + du2dt * dtdy); // epslon_yy
+      auxEpslon.setElement(2, (0.5) * ((du1dr * drdy + du1dt * dtdy) + (du2dr * drdx + du2dt * dtdx))); // epslon_xy
+
+    } else if (n == 2) {
+      // Mode II
+      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2 + cosT);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
+
+      du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
+
+      // Compute strain vector of auxiliary field - state 2
+      auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
+      auxEpslon.setElement(1, du2dr * drdy + du2dt * dtdy); // epslon_yy
+      auxEpslon.setElement(2, (0.5) * ((du1dr * drdy + du1dt * dtdy) + (du2dr * drdx + du2dt * dtdx))); // epslon_xy
+
+    }
+
+    return auxEpslon;
+  }
+
+  /**
+   * Returns the IMatrix containing the displacements derivatives from State 2.
+   * 
+   * @author Mohammad Malekan - modified by Gabriela Fonseca
+   * @see Table A.1 from
+   *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
+   *      (Malekan, 2017 - PhD Thesis).
+   * @param element The element for witch the displacements derivatives are
+   *          evaluated.
+   * @param g The natural coordinates of the gauss point.
+   * @param n Integer that represents the fracture mode (1 or 2).
+   * @return IMatrix
+   */
+  public IMatrix getAuxGradDisplacementsState2(Element element, double[] g, int n) {
+
+    IMatrix auxGradDisplacements = new IMatrix(2, 2);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
+
+    double thetaCrack = crack.getLastTheta0();
+
+    double poisson = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_POISSON);
+
+    IPoint3d crackTipCoords = crack.getLastPoint();
+
+    // Aqui usamos o elemento local, para transformar em coordenadas
+    // cartesianas:
+
+    double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
+
+    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords.getCoords(), natCoordsInCartesian);
+
+    double r = geometricProperties.get(0);
+
+    double theta = geometricProperties.get(1);
+
+    theta = theta - thetaCrack;
+
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    double sqr = Math.sqrt(r);
+    double cosT = Math.cos(theta);
+    double sinT = Math.sin(theta);
+    double cosT2 = Math.cos(theta / 2);
+    double sinT2 = Math.sin(theta / 2);
+
+    // derivatives of r and theta w.r.t local coordinate system
+    double drdx = cosT;
+    double drdy = sinT;
+    double dtdx = -sinT / r;
+    double dtdy = cosT / r;
+
+    double e = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_E);
+
+    // the Kolosov coefficient
+    double k = 0;
+    if (element.getAnalysisModel() instanceof PlaneStress) {
+      k = (3 - poisson) / (1 + poisson);
+    } else if (element.getAnalysisModel() instanceof PlaneStrain) {
+      k = 3 - 4 * poisson;
+    }
+    double mu = e / (2 * (1 + poisson));
+
+    double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
+
+    double du1dr;
+    double du1dt;
+    double du2dr;
+    double du2dt;
+
+    if (n == 1) {
+      // Mode I
+      du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
+
+      du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
+
+      auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
+      auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
+      auxGradDisplacements.setElement(1, 0, du2dr * drdx + du2dt * dtdx);
+      auxGradDisplacements.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
+
+    } else if (n == 2) {
+      // Mode II
+      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2 + cosT);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
+
+      du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
+
+      auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);  // du_dx
+      auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
+      auxGradDisplacements.setElement(1, 0, du2dr * drdx + du2dt * dtdx);// dv_dx
+      auxGradDisplacements.setElement(1, 1, du2dr * drdy + du2dt * dtdy);// dv_dy
+
+    }
+    return auxGradDisplacements;
+  }
+
+  /**
+   * Returns the IVector containing the stress field from State 2.
+   * 
+   * @author Mohammad Malekan - modified by Gabriela Fonseca
+   * @see Table A.1 from
+   *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
+   *      (Malekan, 2017 - PhD Thesis).
+   * @param e The element for witch the stress field is evaluated.
+   * @param g The natural coordinates of the Gauss point.
+   * @param n Integer that represents the fracture mode (1 or 2).
+   * @return IVector
+   */
+  public IVector getAuxStressState2(Element e, double[] g, int n) {
+
+    IVector auxStress = new IVector(3);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) e).getElementValues(GFemElement.CRACK);
+
+    double thetaCrack = crack.getLastTheta0();
+
+    double[] crackTipCoords = crack.getLastPoint().getCoords();
+
+    double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
+
+    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords, natCoordsInCartesian);
+
+    double r = geometricProperties.get(0);
+
+    double theta = geometricProperties.get(1);
+
+    theta = theta - thetaCrack;
+
+    if (theta > Math.PI) {
+      theta = theta - 2 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2 * Math.PI;
+    }
+
+    double cosT2 = Math.cos(theta / 2);
+    double sinT2 = Math.sin(theta / 2);
+    double cos3T2 = Math.cos(3 * theta / 2);
+    double sin3T2 = Math.sin(3 * theta / 2);
+
+    double constant = 1 / (Math.sqrt(2 * (Math.PI) * r));
+
+    if (n == 1) {
+      // Mode I
+
+      // Compute stress vector - State 2
+      auxStress.setElement(0, constant * cosT2 * (1.0 - sinT2 * sin3T2)); // sigma_xx
+      auxStress.setElement(1, constant * cosT2 * (1.0 + sinT2 * sin3T2)); // sigma_yy
+      auxStress.setElement(2, constant * sinT2 * cosT2 * cos3T2); // sigma_xy
+
+    } else if (n == 2) {
+      // Mode II
+
+      // Compute stress vector - State 2
+      auxStress.setElement(0, -constant * sinT2 * (2.0 + cosT2 * cos3T2)); // sigma_xx
+      auxStress.setElement(1, constant * sinT2 * cosT2 * cos3T2); // sigma_yy
+      auxStress.setElement(2, constant * cosT2 * (1.0 - sinT2 * sin3T2)); // sigma_xy
+
+    }
+
+    return auxStress;
+  }
+
+  /**
+   * Return r & theta of a point in relation to the crack tip coordinate system.
+   * 
+   * @author Phillipe Alves - modified by Gabriela Fonseca
+   * @param coordinates Cartesian coordinates of the point.
+   * @return ArrayList<Double> (r is the first term and theta is the second).
+   */
+  public ArrayList<Double> geometricProperties(double[] crackTip, double[] coordinates) {
+
+    double r;
+    double theta;
+
+    double a = coordinates[0];
+    double b = coordinates[1];
+
+    double lx;
+    double ly;
+
+    double x0 = crackTip[0];
+    double y0 = crackTip[1];
+
+    lx = a - x0;
+    ly = b - y0;
+
+    double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
+    r = Math.sqrt(temp);
+
+    if (r == 0) {
+      theta = 0;
+    } else {
+      lx = lx / r;
+      ly = ly / r;
+
+      theta = Math.acos(lx);
+
+      if (lx > 0) {
+        if (ly * lx < 0) {
+          theta = 2 * Math.PI - theta; // fourth quadrant
+        }
+      } else if (lx < 0) {
+        if (ly * lx > 0) {
+          theta = 2 * Math.PI - theta; // third quadrant pi +theta? GMF
+                                       // 15/10/2020
+        }
+      } else if (lx == 0) {
+        if (ly < 0) {
+          theta = 3 * Math.PI / 2; // third quadrant
+        }
+      }
+    }
+
+    // Storing r and theta at ArrayList
+
+    ArrayList<Double> geoProp = new ArrayList<Double>();
+    geoProp.add(r);
+    geoProp.add(theta);
+
+    return geoProp;
+  }
+
+  /**
+   * Returns the IVector containing the local derivatives (with respect to crack
+   * tip coordinate system) of the weight function q. This function is taken to
+   * have a value of unity for all nodes within the circle defined by the radius
+   * of the interaction integral and zero on the outer contour.
+   * 
+   * @author Gabriela Fonseca
+   * @param element The element for witch the q function is calculated.
+   * @return IVector
+   */
+  public IVector getdQ(Element element, Degeneration deg) {
+
+    Element localElement = element;
+
+    double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+
+    if (((GFemElement) element).isStep3()) {
+      Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+      element = globalElement;
+
+    }
+
+    ArrayList<Double> q = new ArrayList<Double>();
+
+    // Aqui, coordenadas nodais do elemento global: usar element
+    for (int i = 0; i < element.getIncidence().size(); i++) {
+
+      // Definition of the weight function q:
+
+      double xp = element.getIncidence().get(i).getX();
+      double yp = element.getIncidence().get(i).getY();
+
+      IPoint3d crackTipPoint = new IPoint3d(0.5, 0.5, 0.0);
+
+      double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+
+      if (rad <= this.getRadius(element)) {
+        q.add(1.0);
+
+      } else {
+        q.add(0.0);
+      }
+    }
+
+    IVector qNodalVector = new IVector(q.size());
+    for (int i = 0; i < q.size(); i++) {
+      qNodalVector.setElement(i, q.get(i));
+
+    }
+
+    // Aqui: monta dL e dG de original shape funcion - usar o global (element),
+    // pois não
+    // envolve enriquecimento.
+
+    // Calculating the local derivatives:
+
+    EnrichedShape shape = (EnrichedShape) element.getShape();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    // Cuidado apenas com as coordenadas do ponto de gauss: naturais do elemento
+    // global
+    if (((GFemElement) element).isStep3()) {
+      IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
+      // Natural coords in the global element:
+      naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+    }
+
+    // Local Derivatives - DL Matrix
+    IMatrix puLocalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+
+    // Jacobian Matrix
+    IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    jacobian.mul(puLocalDerivedShapeFunction, cN);
+
+    // Inverse of Jacobian
+    IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    j1.setElement(0, 0, jacobian.getElement(1, 1));
+    j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+    j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+    j1.setElement(1, 1, jacobian.getElement(0, 0));
+    j1.transpose();
+    j1.setScale(1.0 / jacobian.determinantLu());
+
+    // Global Derivatives - DG Matrix
+    IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+    puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
+
+    // Weight function derivatives
+    IVector dq = puGlobalDerivedShapeFunc.mul(qNodalVector);
+
+    // The rotation matrix:
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
+
+    double theta = crack.getLastTheta0();
+
+    rotationMatrix.setElement(0, 0, Math.cos(theta));
+    rotationMatrix.setElement(0, 1, Math.sin(theta));
+    rotationMatrix.setElement(1, 0, -Math.sin(theta));
+    rotationMatrix.setElement(1, 1, Math.cos(theta));
+
+    // Rotation matrix - crack tip coordinate system:
+    IVector dqCrackTipSystem = rotationMatrix.mul(dq);
+
+    return dqCrackTipSystem;
+  }
+
+  public double getRadius(Element e) {
+
+    // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
+    // elemento que contém a ponta
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+
+    double diameter = Math.sqrt(area);
+
+    double radiusMultiplier = (Double) ((GFemElement) e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
+
+    double radius = diameter * radiusMultiplier;
+
+    return radius;
+  }
+
+  // GMF END
 }

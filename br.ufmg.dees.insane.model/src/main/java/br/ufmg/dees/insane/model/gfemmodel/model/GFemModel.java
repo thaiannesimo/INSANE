@@ -106,6 +106,8 @@ public class GFemModel extends FemModel {
    * The kappa parameter in global-local analysis
    */
  private double kappaParameter; 
+ 
+ private boolean dualProblem = false;
   /**
    * getEnrichList.
    * 
@@ -562,6 +564,20 @@ public class GFemModel extends FemModel {
 
   public void setKappaParameter(double kappaParameter) {
     this.kappaParameter = kappaParameter;
+  }
+
+
+
+
+  public boolean isDualProblem() {
+    return dualProblem;
+  }
+
+
+
+
+  public void setDualProblem(boolean dualProblem) {
+    this.dualProblem = dualProblem;
   }
 
 }

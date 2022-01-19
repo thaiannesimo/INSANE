@@ -91,7 +91,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //       smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
-      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
       // smTest.simulationManager.setA2Gupta(true);
 
       // -----------------------------------------------------------------------------

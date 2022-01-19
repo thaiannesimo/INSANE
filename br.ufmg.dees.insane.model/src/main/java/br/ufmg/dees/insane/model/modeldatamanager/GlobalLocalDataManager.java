@@ -74,6 +74,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   private double globalProblemEstError;
 
   private double cloudError;
+  
+  /** The global model of a Global-Local analysis. */
+  private Model dualGlobalModel;
 
   // # END ATTRIBUTES #
 
@@ -1052,6 +1055,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setCloudError(double cloudError) {
     this.cloudError = cloudError;
+  }
+
+  public Model getDualGlobalModel() {
+    return dualGlobalModel;
+  }
+
+  public void setDualGlobalModel(Model dualGlobalModel) {
+    this.dualGlobalModel = dualGlobalModel;
   }
 
 } // end class

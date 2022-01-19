@@ -204,7 +204,17 @@ public class GFemElement extends ParametricElement {
 
   public Double estimatedErrorZZBD;
   
-//  public boolean cycle2;
+  public static final String DUAL_PROBLEM_ELEMENT = "DUAL_PROBLEM_ELEMENT";
+  public static final String MATERIAL_E = "MATERIAL_E";
+  public static final String MATERIAL_POISSON = "MATERIAL_POISSON";
+  public static final String CRACK = "CRACK";
+  public static final String RADIUS_MULTIPLIER = "RADIUS_MULTIPLIER";
+  
+  public static final String GOAL_ORIENTED_ERROR = "GOAL_ORIENTED_ERROR";
+  
+ 
+  
+  
 
   /**
    * Return the Internal Variables in a provided point.
@@ -893,6 +903,10 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getE() {
     return this.getProblemDriver().getE(this);
+  }
+  
+  public IVector getEDualProblem() {
+    return ((GFemParametric)this.getProblemDriver()).getEDualProblem(this,1);
   }
 
   /**

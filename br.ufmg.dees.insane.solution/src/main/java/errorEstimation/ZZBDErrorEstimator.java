@@ -149,6 +149,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   private boolean geometricalBranchFunctionsEnrichment = false;
 
+//  private boolean dualProblem = false;
+
   // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
@@ -181,16 +183,18 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   @Override
   public void initError() {
 
-    // Clearing DOFs in the enriched global problem:
-    if (this.enrichedGlobalProblem) {
-      this.clearErrorDOFSEnrichedGlobalProblem();
-    }
+    
+      // Clearing DOFs in the enriched global problem:
+      if (this.enrichedGlobalProblem) {
+        this.clearErrorDOFSEnrichedGlobalProblem();
+      }
 
-    // Branch functions enrichment:
-    this.enrichWithBranchFunctions();
+      // Branch functions enrichment:
+      this.enrichWithBranchFunctions();
 
-    // Polynomial enrichment:
-    this.enrichWithPolynomials();
+      // Polynomial enrichment:
+      this.enrichWithPolynomials();
+    
 
     // Initializing DOF Labels:
     ((GFemModel) this.getModel()).initErrorZZBD();
@@ -380,6 +384,160 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.setXErrorZZBD(sel.getXVector(), d);
 
   }
+
+//  public double getGoalOrientedEstimatedError() throws Exception {
+//
+//    double globalError = 0.0;
+//
+//    // Calculating the error in each element:
+//    for (Element element : this.getModel().getElementsList()) {
+//
+//      double elementError = this.getElementGoalOrientedEstimatedError((GFemElement) element);
+//
+//      double e2 = Math.pow(elementError, 2.0);
+//
+//      // Adding the contribution of each element
+//      globalError += e2;
+//
+//    }
+//
+//    // Maximum error:
+//
+//    // Error norm:
+//    double globalErrorNorm = Math.sqrt(globalError);
+//
+//    return globalErrorNorm;
+//  }
+
+//  public double getElementGoalOrientedEstimatedError(GFemElement element) throws Exception {
+
+//    double norms = 0.0;
+//
+//    double energyError = 0.0;
+//
+//    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+//
+//    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+//
+//    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//    while (le.hasNext()) {
+//
+//      GFemElement sonElement = le.next();
+//
+//      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+//
+//      while (gns.hasNext()) { // Loop over the integration points
+//
+//        Degeneration degeneration = gns.next();
+//
+//        // Natural coordinates in localCloudElement (son):
+//        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//
+//        // Cartesian coordinates:
+//        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+//
+//        // Natural coordinates in cloudElement (father):
+//        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+//
+//        // 1) Getting the GFEM stresses:
+//        // The local element must call this method, with its natural
+//        // coordinates.
+//        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+//
+//        // 2) Getting the recovered stresses:
+//
+//        // Corrigir aqui para os elementos filhos no GL 20/10/20
+//        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+//
+//        // 3) Subtracting Sigma* - Sigma
+//
+//        IVector diff = recoveredStresses.sub2(stresses);
+//
+//        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+//        // {Stresses})
+//        IMatrix C = null;
+//
+//        if (analysisModel instanceof GFemPlaneStress) {
+//          PlaneStress auxAnalysisModel = new PlaneStress();
+//
+//          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+//
+//        } else if (analysisModel instanceof GFemPlaneStrain) {
+//
+//          PlaneStrain auxAnalysisModel = new PlaneStrain();
+//
+//          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+//
+//        }
+//
+//        // 4) Multiplying by C: estimated error
+//
+//        IVector cxDiff = C.mul(diff);
+//
+//        // 4) Multiplying by C: aprox. solution norm
+//
+//        IVector cxSigma = C.mul(stresses);
+//
+//        // Computing the error in energy norm:
+//
+//        double tempEnergyNormError = IVector.mul(diff, cxDiff);
+//
+//        // Computing the aprox. solution norm:
+//
+//        double tempSolutionNorm = IVector.mul(stresses, cxSigma);
+//
+//        // Getting the integration factors
+//
+//        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+//        double weight = degeneration.getRepresentation().getWeight();
+//        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+//            sonElement.getLocalCartesianNodalCoordsMatrix());
+//        // if (element.isRedefined()) {
+//        // jac = 1.0;
+//        // }
+//        double coeff = element.getElmCoefficient();
+//
+//        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+//        tempSolutionNorm = tempSolutionNorm * weight * jac * integrationFactor * coeff;
+//
+//        energyError += tempEnergyNormError;
+//
+//        solutionNorm += tempSolutionNorm;
+//
+//      }
+//
+//    }
+//
+//    // Estimated error:
+//    energyError = Math.sqrt(energyError);
+//
+//    element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+//
+//    element.setEstimatedErrorZZBD(energyError);
+//
+//    // Used in the post processor:
+//
+//    DoublePointValues aux = new DoublePointValues();
+//
+//    aux.addDoublePointValue(0, energyError);
+//
+//    for (ElementNode n : element.getIncidence()) {
+//      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+//    }
+//
+//    // System.out.println("Elemento:" +element.getLabel() + " erro = " +
+//    // energyNormError);
+//
+//    norms[0] = energyError;
+//
+//    // Solution norm:
+//
+//    solutionNorm = Math.sqrt(solutionNorm);
+//    element.setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, solutionNorm);
+//    norms[1] = solutionNorm;
+//
+//    return norms;
+//  }
 
   /**
    * Returns the estimated global error in energy norm.
@@ -3904,5 +4062,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setGlobalExactSolutionNorm(double globalExactSolutionNorm) {
     this.globalExactSolutionNorm = globalExactSolutionNorm;
   }
+
+//  public boolean isDualProblem() {
+//    return dualProblem;
+//  }
+//
+//  public void setDualProblem(boolean dualProblem) {
+//    this.dualProblem = dualProblem;
+//  }
 
 } // end class

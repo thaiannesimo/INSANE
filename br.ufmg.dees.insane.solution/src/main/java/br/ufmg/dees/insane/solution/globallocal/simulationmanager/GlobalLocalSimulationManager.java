@@ -132,12 +132,15 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The global problem solver class. */
   protected Solution globalSolution;
+  protected Solution dualGlobalSolution;
 
   /** The local problem solver class. */
   protected Solution localSolution;
 
   /** The global assembler. */
   protected Assembler globalAssembler;
+  
+  protected Assembler dualGlobalAssembler;
 
   /** The local assembler. */
   protected Assembler localAssembler;
@@ -370,6 +373,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     LocalSetuper localSetuper = null;
     Assembler globalAssembler = null;
     Assembler localAssembler = null;
+    Assembler dualGlobalAssembler = null;
 
     // The Global Local Data Manager
     GlobalLocalDataManager glDataManager = new GlobalLocalDataManager();
@@ -508,6 +512,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setGlobalLocalDataManager(glDataManager);
       Solution solution = new SteadyState();
       glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setDualGlobalSolution(solution);
       glSimulationManager.setLocalSolution(solution);
       glSimulationManager.setGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
@@ -1428,6 +1433,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSingleSolve(boolean singleSolve) {
     this.singleSolve = singleSolve;
+  }
+
+  public Assembler getDualGlobalAssembler() {
+    return dualGlobalAssembler;
+  }
+
+  public void setDualGlobalAssembler(Assembler dualGlobalAssembler) {
+    this.dualGlobalAssembler = dualGlobalAssembler;
+  }
+
+  public Solution getDualGlobalSolution() {
+    return dualGlobalSolution;
+  }
+
+  public void setDualGlobalSolution(Solution dualGlobalSolution) {
+    this.dualGlobalSolution = dualGlobalSolution;
   }
 
 } // end class

@@ -81,6 +81,8 @@ public class ElementNode extends Node implements java.io.Serializable {
   
   public static final String LOCAL_DOMAIN = "LOCAL_DOMAIN";
   
+  public static final String GOAL_ORIENTED_ERROR = "GOAL_ORIENTED_ERROR";
+  
 //  GMF END
 
   /**

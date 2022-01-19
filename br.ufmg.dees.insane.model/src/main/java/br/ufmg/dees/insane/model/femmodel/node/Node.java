@@ -52,7 +52,7 @@ import java.util.ListIterator;
  * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
  * @since September 2003, last modified September 2007
  */
-public class Node extends IPoint3d  {
+public class Node extends IPoint3d {
 
   private static final long serialVersionUID = 1L;
 
@@ -205,18 +205,21 @@ public class Node extends IPoint3d  {
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
 
+  public static final String DUAL_PROBLEM_PARAM = "DUAL_PROBLEM_PARAM";
 
   private int polynomialOrder = 0;
 
   private double cloudError;
-  
+
   private ArrayList<IMatrix> adList;
-  
+
   private ArrayList<IVector> fdList;
-  
+
   private boolean enrichedCurrentIteration = false;
+
+  private int polyOrderCurrentIteration = 0;
   
-  private int polyOrderCurrentIteration =0;
+
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -242,7 +245,7 @@ public class Node extends IPoint3d  {
    */
   public Node() {
     super();
-    point = new IPoint3d(super.getX(),super.getY(),super.getZ());
+    point = new IPoint3d(super.getX(), super.getY(), super.getZ());
     this.nodeValues = new HashMap<String, Object>(3);
     nodeLabels = new HashMap<String, String>(3);
   }
@@ -612,6 +615,7 @@ public class Node extends IPoint3d  {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
   }
 
+
   /**
    * Assigns initial state.
    */
@@ -684,26 +688,23 @@ public class Node extends IPoint3d  {
   // stream.defaultWriteObject();
   // }
   // }
-  
-  
 
-//  /**
-//   * readObject.
-//   * 
-//   * @param stream stream.
-//   * @throws IOException exception
-//   * @throws ClassNotFoundException exception
-//   */
-//  private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
-//    stream.defaultReadObject();
-//  }
-  
-  
+  // /**
+  // * readObject.
+  // *
+  // * @param stream stream.
+  // * @throws IOException exception
+  // * @throws ClassNotFoundException exception
+  // */
+  // private void readObject(ObjectInputStream stream) throws IOException,
+  // ClassNotFoundException {
+  // stream.defaultReadObject();
+  // }
+
   public String toString() {
     String info = super.toString();
     return info;
   }
-
 
   public int getPolynomialOrder() {
     return polynomialOrder;
