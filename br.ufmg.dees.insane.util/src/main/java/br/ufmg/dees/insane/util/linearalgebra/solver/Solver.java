@@ -154,6 +154,8 @@ public abstract class Solver {
         return new SuiteSparse();
       case BabuskaSuiteSparseGlobalLocal:
         return new SuiteSparse();
+      case Jeigen:
+        return new Jeigen();  
       default:
         return new Crout();
     }
@@ -187,7 +189,8 @@ public abstract class Solver {
     PreConditionedConjugateGradientIncompleteCholesky(9,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
     BabuskaSuiteSparse(201, "Babuska SuiteSparse"),
     BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local"),
-    SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local");
+    SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local"),
+    Jeigen(20, "Jeigen");
     
     private int index;
     private String label;

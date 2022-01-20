@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
@@ -243,6 +244,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -317,6 +319,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.SphericalArcLengthControlWithZeroSIFCondition;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
@@ -327,6 +330,8 @@ import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
@@ -448,21 +453,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private String subPath = null;
 
   /** creating the axiom factory. */
-  private static OMFactory fac;
+  protected static OMFactory fac;
 
   /** creating a namespace. */
   private static OMNamespace omNs;
 
   /** Creating root element "Insane". */
-  private static OMElement root;
+  protected static OMElement root;
 
   private static OMElement elementRoot;
 
   /** Creating root element "Model". */
-  private static OMElement elmModel;
+  protected static OMElement elmModel;
 
   /** The OMElement (root xml element=insane) which will be serialized. */
-  private static OMElement docOutput;
+  protected static OMElement docOutput;
 
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
@@ -1219,6 +1224,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks")) {
+          step = new StandardNewtonRaphsonForCohesiveCracks();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
+          step = new StandardNewtonRaphsonForCohesiveCracks2();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -1361,6 +1370,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               is = new OrthogonalResidueControl();
             } else if (isClass.equals("WorkControl")) {
               is = new WorkControl();
+            } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
+              is = new SphericalArcLengthControlWithZeroSIFCondition();
             } else {
               throw new Exception("Invalid IterativeStrategy Class");
             }
@@ -4066,6 +4077,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
             }
+            // Read "<IntermediateCrackShearStiffness ...>" used in materials
+            // ConcreteCohesiveCrack
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IntermediateCrackShearStiffness"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+            }
+            // Read "<CriticalOpening ...>" used in materials
+            // ConcreteCohesiveCrack
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CriticalOpening"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING, Double.parseDouble(text));
+            }
             // Read "<Conductivity ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
             if (!(xmlElement == null)) {
@@ -5448,6 +5473,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("Solid")) {
+              Solid sdg = new Solid();
+              dg = sdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
@@ -5928,7 +5957,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // end a Read "<IntegrationPointType>"
             }
 
-            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
+            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear
+                || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinearForCrackSurface) {
               Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
@@ -8464,7 +8494,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
-    fillFileFromSolution();
+    /*fillFileFromSolution();
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
@@ -8490,7 +8520,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
-    }
+    }*/
 
     fillFileFromLoadings();
   }
@@ -10274,6 +10304,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmInitialCrackShearStiffness = fac.createOMElement("InitialCrackShearStiffness", omNs);
           elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
           elmMaterial.addChild(elmInitialCrackShearStiffness);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS)) {
+          // Creating element "IntermediateCrackShearStiffness"
+          OMElement elmIntermediateCrackShearStiffness = fac.createOMElement("IntermediateCrackShearStiffness", omNs);
+          elmIntermediateCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INTERMEDIATE_CRACK_SHEAR_STIFFNESS))));
+          elmMaterial.addChild(elmIntermediateCrackShearStiffness);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.CRITICAL_OPENING)) {
+          // Creating element "CriticalOpening"
+          OMElement elmCriticalOpening = fac.createOMElement("CriticalOpening", omNs);
+          elmCriticalOpening.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING))));
+          elmMaterial.addChild(elmCriticalOpening);
         }
         
         // Micromorphic linear elastic isotropic material parameters

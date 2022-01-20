@@ -266,6 +266,7 @@
 		<xs:element minOccurs="0" ref="Indexed" />								   
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
+        <xs:element minOccurs="0" ref="SurfaceDiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
         <xs:element minOccurs="0" ref="PenaltyParameter" />
         <xs:element minOccurs="0" ref="IntegrationScheme" />
@@ -505,6 +506,8 @@
         <xs:element minOccurs="0" ref="FractureEnergy" />
         <xs:element minOccurs="0" ref="TensileStrength" />
         <xs:element minOccurs="0" ref="InitialCrackShearStiffness" />
+        <xs:element minOccurs="0" ref="IntermediateCrackShearStiffness" />
+        <xs:element minOccurs="0" ref="CriticalOpening" />
         <xs:element minOccurs="0" ref="at" />
         <xs:element minOccurs="0" ref="bt" />
         <xs:element minOccurs="0" ref="kat" />
@@ -720,6 +723,8 @@
   <xs:element name="FractureEnergy" type="xs:double" />
   <xs:element name="TensileStrength" type="xs:double" />
   <xs:element name="InitialCrackShearStiffness" type="xs:double" />
+  <xs:element name="IntermediateCrackShearStiffness" type="xs:double" />
+  <xs:element name="CriticalOpening" type="xs:double" />
   <xs:element name="at" type="xs:double" />
   <xs:element name="bt" type="xs:double" />
   <xs:element name="kat" type="xs:double" />
@@ -1514,6 +1519,51 @@
   <xs:element name="FirstPoint" type="xs:string" />
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SURFACE_DISCONTINUITY_LIST -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SurfaceDiscontinuityList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SurfaceDiscontinuity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SurfaceDiscontinuity">
+    <xs:complexType>
+      <xs:sequence>
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="CrackTipVertices" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfAdditionalBranchEnrichedLayers" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="DiscardBranchEnrichedElementsOnDCMComputations" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="TreatBlendingElements" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="OffsetSurfaceDiscontinuity" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="DisplacedMeshScaleFactor" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontTangentVector" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="GlobalCrackFrontConormalVector" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="IsCohesiveCrack" />
+      </xs:sequence>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="NumberOfIntegrationPoints" type="xs:string" />
+  <xs:element name="CrackTipVertices" type="xs:string" />
+  <xs:element name="NumberOfAdditionalBranchEnrichedLayers" type="xs:string" />
+  <xs:element name="DiscardBranchEnrichedElementsOnDCMComputations" type="xs:string" />
+  <xs:element name="TreatBlendingElements" type="xs:string" />
+  <xs:element name="OffsetSurfaceDiscontinuity" type="xs:string" />
+  <xs:element name="DisplacedMeshScaleFactor" type="xs:string" />
+  <xs:element name="PolynomialEnrichmentDegree" type="xs:string" />
+  <xs:element name="GlobalCrackFrontTangentVector" type="xs:string" />
+  <xs:element name="GlobalCrackFrontConormalVector" type="xs:string" />
+  <xs:element name="NumberOfStepsUsingAveragedStressesForCrackDirectionComputation" type="xs:string" />
+  <xs:element name="IsCohesiveCrack" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

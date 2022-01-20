@@ -120,7 +120,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrosssection",
         intFrame.getOwner().getLocale());
     this.selectedFacesList = ((CrossSectionController) ((IView) intFrame.getView()).getController())
         .getSelectedFacesList();

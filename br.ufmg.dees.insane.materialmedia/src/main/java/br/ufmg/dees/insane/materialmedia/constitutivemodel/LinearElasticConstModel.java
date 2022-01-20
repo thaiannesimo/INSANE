@@ -90,7 +90,7 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 
   @Override
   public void check(Material mat) throws MaterialNotValid {
-    
+  
   }
 
   /**

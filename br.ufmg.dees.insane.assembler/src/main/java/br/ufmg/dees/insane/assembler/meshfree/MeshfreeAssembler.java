@@ -49,6 +49,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
@@ -67,7 +68,7 @@ import java.util.Set;
  * .
  *
  * @author Lapo Gori
- * @since february 2017
+ * @since february 2017, last modified Dedember 2020
  *
  */
 public class MeshfreeAssembler implements Assembler, Serializable {
@@ -2038,6 +2039,24 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       i += nDofs;
     }
     return equations;
+  }
+
+  @Override
+  public List<IVector> getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getCohesiveFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getCohesiveIncrementalCuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

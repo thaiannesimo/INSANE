@@ -109,7 +109,13 @@ public class DoublePointValues extends PointValues implements Serializable {
 
   @Override
   public void setPointValueAsDouble(ArrayList<Double> dpv) {
-    this.doublePointValue = dpv;
+    if (this.doublePointValue.isEmpty()) {
+      this.doublePointValue.addAll(dpv);
+    } else {
+      for (int i = 0; i < dpv.size(); i++) {
+        this.doublePointValue.set(i, dpv.get(i));
+      }
+    }
   }
 
 

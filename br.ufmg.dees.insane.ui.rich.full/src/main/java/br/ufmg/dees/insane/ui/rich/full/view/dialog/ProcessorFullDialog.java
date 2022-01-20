@@ -57,7 +57,6 @@ import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
-import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
@@ -900,13 +899,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     if (stepId.equals(bundle.getString("dlgSolution_msg21"))) {
       this.step = new StandardNewtonRaphson();
       this.step.setConvType(convType);
-      this.step.setSolverAdapter(new FemSolverAdapter());
 
       // Modified Newton-Raphson
     } else {
       this.step = new ModifiedNewtonRaphson();
       this.step.setConvType(convType);
-      this.step.setSolverAdapter(new FemSolverAdapter());
     }
 
     // Orthogonal Residue Standard Newton-Raphson

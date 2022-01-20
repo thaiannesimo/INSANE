@@ -64,7 +64,7 @@ public class CohesiveContactConstitutiveModel extends ConstitutiveModel {
 
     previous.put(CohesiveContactConstitutiveModel.HISTORY_STRESS, new IVector(nIv));
     previous.put(CohesiveContactConstitutiveModel.HISTORY_SLIP, new IVector(nIv));
-    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, 0.0);
+    previous.put(CohesiveContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 
   }
 
