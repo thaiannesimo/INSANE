@@ -129,6 +129,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -371,8 +372,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       keys[0] = "Not Supported";
       return keys;
     } else if (this.getAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-      String[] keys = new String[1];
+      String[] keys = new String[2];
       keys[0] = "PhaseFieldStandardNewtonRaphsonStaggeredSolver";
+      keys[1] = "PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver";
       return keys;
     } else {
       String[] keys = new String[2];
@@ -392,6 +394,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
     if (key.equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
       return new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
+    }
+    if (key.equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
+      return new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
     }
     return null;
   }

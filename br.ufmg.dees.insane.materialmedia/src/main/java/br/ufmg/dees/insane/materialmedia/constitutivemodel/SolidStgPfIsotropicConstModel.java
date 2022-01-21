@@ -1,0 +1,139 @@
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import java.util.HashMap;
+
+public class SolidStgPfIsotropicConstModel extends SolidPhaseFieldStaggeredConstitutiveModel {
+  
+  public static final String PSI_0 = "PSI_0";
+  
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    IMatrix c = am.getDualInternalVariablesOperator(mat.getPs());
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    c.scale(g.getFunctionValue(phi));
+    return c;
+  }
+  
+  @Override
+  public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    IMatrix c = this.mountCt(am, mat, cv);
+    return c;
+  }
+  
+  @Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
+    
+    //Calculating psi0 = ycur
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    IMatrix compDefMatrix = am.getInternalVariablesTensor(e, mat.getPs());
+    Tensor defTensor = new Tensor(2);
+    defTensor.setTensor(compDefMatrix);
+    double tr = defTensor.trace();
+    double mi = (Double) mat.getShearModulus();
+    double psi0 = mi * defTensor.ijdotij(defTensor).getValue();
+    psi0 = psi0 + 0.5 * lambda * tr * tr;
+    cv.put(StgPfIsotropicConstModel.PSI_0, psi0);
+    
+    //Updating effective crack driving force
+    double ycur = psi0;
+    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ycur);
+    double ymax = (Double)previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    if (ycur > ymax) {
+      cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ycur);
+      ymax = ycur;
+    } else {
+      cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ymax);
+    }
+    
+    //Setting the effective crack driving force
+    this.setEffectiveCrackDrivingForce(cv);
+    
+    IMatrix cs = this.mountCs(am, mat, cv);
+    IVector s = cs.mul(e);
+    return s;
+  }
+  
+  
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    super.init(previous, cv, am, mat);
+    previous.put(StgPfIsotropicConstModel.PSI_0, 0.0);
+    cv.put(StgPfIsotropicConstModel.PSI_0, 0.0);
+
+  }
+  
+  
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof PhaseFieldGeneralMaterial)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    super.update(previous, cv);
+    previous.put(StgPfIsotropicConstModel.PSI_0, cv.get(StgPfIsotropicConstModel.PSI_0));
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    return 8;
+  }
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 8;
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    return true;
+  }
+  
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    if (!(this.isCombinable(am))) {
+      throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+    }
+  }
+  
+  /**
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+   * @param am The AnalysisModel to check.
+   * @param mat The Material to check.
+   * @throws Exception An Exception can be thrown
+   */
+  public void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    }
+  }
+
+}

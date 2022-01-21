@@ -21,6 +21,7 @@ public class GmshFaceTranscription extends Face implements GmshElementTranscript
    */
   private static final long serialVersionUID = 1L;
   private String[] edges;
+  private String[] nodes;
   private int idGmsh;
   private GmshEntityBlock block;
   
@@ -29,12 +30,13 @@ public class GmshFaceTranscription extends Face implements GmshElementTranscript
    * @param edges list of edges
    */
   
-  public GmshFaceTranscription(String[] edges, int id, GmshEntityBlock block) {
+  public GmshFaceTranscription(String[] edges, int id, GmshEntityBlock block, String[] nodes) {
     super();
     this.setIdGmsh(Integer.valueOf(id));
     this.edges = edges.clone();
     this.setBlock(block);
     this.setId(Integer.toString(idGmsh));
+    this.nodes = nodes;
   }
 
   public GmshFaceTranscription() {
@@ -156,6 +158,10 @@ public class GmshFaceTranscription extends Face implements GmshElementTranscript
     face.setValues(this.getValues());
     
     return face;
+  }
+
+  public String[] getNodes() {
+    return nodes;
   }
 
 }
