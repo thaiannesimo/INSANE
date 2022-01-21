@@ -1,0 +1,703 @@
+/**
+ * 
+ */
+
+package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
+
+import CGAL.Kernel.Point_3;
+import CGAL.Kernel.Triangle_3;
+import CGAL.Polyhedron_3.Polyhedron_3;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemSolid;
+import br.ufmg.dees.insane.geometry.surface3d.Facet;
+import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
+import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem.PolygonSignedArea;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
+import vtk.vtkCell;
+import vtk.vtkGenericDataObjectReader;
+import vtk.vtkIdList;
+import vtk.vtkNativeLibrary;
+import vtk.vtkPoints;
+import vtk.vtkTriangle;
+import vtk.vtkUnstructuredGrid;
+import vtk.vtkUnstructuredGridWriter;
+
+/**
+ * Temporary test.
+ * @author Kelson Wolff
+ * @since October, 2017
+ *
+ */
+public class SurfaceDiscontinuityByGfemTemporaryTest {
+  
+  /* Load VTK shared libraries (.dll) on startup, print message if not found */
+  static {        
+    if (!vtkNativeLibrary.LoadAllNativeLibraries()) {
+      for (vtkNativeLibrary lib : vtkNativeLibrary.values()) {
+        if (!lib.IsLoaded()) {
+          System.out.println(lib.GetLibraryName() + " not loaded"); 
+        }
+      }
+
+      System.out.println("Make sure the search path is correct: ");
+      System.out.println(System.getProperty("java.library.path"));
+    }
+    vtkNativeLibrary.DisableOutputWindow(null);
+  }
+
+  private static void testWriteTipNormalVectorsToVtkFile() { 
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    String surfaceFile = "C:\\Users\\Kelson\\Desktop\\Insane\\Test orthonormal basis vectors\\VTKGEO2D4.vtk";
+    geoHand.setSurface3d(surfaceFile); 
+    sd.setGeometryHandler(geoHand); 
+    Surface3d surfaceGeometry = geoHand.getSurface3d();
+    sd.setSurfaceGeometry(surfaceGeometry);
+
+    List<Vertex> vertices = surfaceGeometry.getMyVertices();
+    ListIterator<Vertex> vts = vertices.listIterator();
+    while (vts.hasNext()) {
+      Vertex vt = vts.next();
+      vt.setTipVertex(true);
+    }
+    sd.setSurfaceTip(vertices); 
+    // computes normal vector at vertices belonging to the surface tip
+    //surfaceGeometry.computeWeightedAveragingNormalVectors(vertices); 
+    surfaceGeometry.computeOffsetQuadricNormalVectors(vertices);
+    // computes tangent vector at vertices belonging to the surface tip
+    surfaceGeometry.computeTangentVectors(vertices);
+    // computes conormal vector at vertices belonging to the surface tip
+    surfaceGeometry.computeConormalVectors(vertices);
+
+    // define output filename 
+    StringBuilder sbBaseFileName = new StringBuilder();
+    sbBaseFileName.append("C:").append(File.separator).append("Users").append(File.separator).append("Kelson").append(File.separator).append("Desktop").append(File.separator);
+    sbBaseFileName.append("Test orthonormal basis vectors").append(File.separator);
+    File directory = new File(String.valueOf(sbBaseFileName));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+
+    Facet facet = surfaceGeometry.getMyFacets().get(0);
+    double sizeOfFacet = Math.sqrt(facet.getMyArea());
+    double scale = 0.5 * sizeOfFacet;
+
+    StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+    completeFilename1.append("Normal_Vectors");
+    completeFilename1.append(".vtk");
+
+    // Test the writeTipNormalVectorsToVtkFile method
+    sd.writeVertexNormalVectorsToVtkFile(completeFilename1.toString(), scale);
+
+    StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
+    completeFilename2.append("Facets_Normal_Vectors");
+    completeFilename2.append(".vtk");
+
+    // Test the writeFacetsNormalVectorsToVtkFile method
+    //sd.writeFacetsNormalVectorsToVtkFile(completeFilename2.toString(), scale);
+  }
+  
+  private static Element getTetrahedron() {
+    Shape shape = new Tetra4();
+    ProblemDriver pd = new GFemPhysicallyNonLinear();
+    Element element = new Tetrahedral();
+    element.setShape(shape);
+    element.setMyProblemDriver(pd);
+    Element oldElm = element;
+    element = new GFemElement();
+    element.setParametricElm(oldElm);
+    element.setLabel("E1");
+    
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("Dx");
+    spv.addPointValue("Dy");
+    spv.addPointValue("Dz");
+    BooleanPointValues bpv = new BooleanPointValues();
+    bpv.addPointValue(false);
+    bpv.addPointValue(false);
+    bpv.addPointValue(false);
+    
+    Node node1 = new Node();
+    node1.setLabel(Integer.toString(1));
+    IPoint3d coord1 = new IPoint3d();
+    coord1.setX(0.0);
+    coord1.setY(0.0);
+    coord1.setZ(0.0);
+    node1.setPoint(coord1);
+    node1.setNodeValues(Node.DOF_LABELS, spv);
+    node1.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    Node node2 = new Node();
+    node2.setLabel(Integer.toString(2));
+    IPoint3d coord2 = new IPoint3d();
+    coord2.setX(1.0);
+    coord2.setY(0.0);
+    coord2.setZ(0.0);
+    node2.setPoint(coord2);
+    node2.setNodeValues(Node.DOF_LABELS, spv);
+    node2.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    Node node3 = new Node();
+    node3.setLabel(Integer.toString(3));
+    IPoint3d coord3 = new IPoint3d();
+    coord3.setX(0.0);
+    coord3.setY(1.0);
+    coord3.setZ(0.0);
+    node3.setPoint(coord3);
+    node3.setNodeValues(Node.DOF_LABELS, spv);
+    node3.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    Node node4 = new Node();
+    node4.setLabel(Integer.toString(4));
+    IPoint3d coord4 = new IPoint3d();
+    coord4.setX(0.0);
+    coord4.setY(0.0);
+    coord4.setZ(1.0);
+    node4.setPoint(coord4);
+    node4.setNodeValues(Node.DOF_LABELS, spv);
+    node4.setNodeValues(Node.RESTRAINTS, bpv);
+
+    element.addNode(node1);
+    element.addNode(node2);
+    element.addNode(node3);
+    element.addNode(node4);
+    
+    int[] io = {1, 0, 0};
+    ((ParametricElement) element).setIntegrationOrder(io);
+    
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    element.setConstitutiveModel(cm);
+    
+    Material mat = new LinearElasticIsotropic();
+    mat.setMaterialValues(Material.ELASTICITY, 100000.0);
+    mat.setMaterialValues(Material.POISSON, 0.45);
+    
+    Degeneration dg = new PrescribedDegeneration();
+    ((PrescribedDegeneration) dg).setMaterial(mat);
+    element.addDegeneration(dg);
+    
+    AnalysisModel am = new GFemSolid();
+    element.setAnalysisModel(am);
+    
+    return element; 
+  }
+  
+  private static void testIsInsideTetrahedron() {
+    Element elm = getTetrahedron();
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    final double[] pt1 = {0.5, 0.5, 0.5};
+    final double[] pt2 = {1.0, 1.0, 1.0};
+    final double[] pt3 = {1.5, 1.5, 1.5};
+    sd.isInsideTetrahedron(pt1, elm);
+
+    // define output filename 
+    StringBuilder sbBaseFileName = new StringBuilder();
+    sbBaseFileName.append("C:").append(File.separator).append("Users").append(File.separator).append("Kelson").append(File.separator).append("Desktop").append(File.separator);
+    sbBaseFileName.append("INSANE").append(File.separator).append("Test orthonormal basis vectors").append(File.separator);
+    File directory = new File(String.valueOf(sbBaseFileName));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    
+    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+    completeFilename.append("Points");
+    completeFilename.append(".vtk");
+    
+    List<double[]> points = new ArrayList<double[]>();
+    points.add(pt1);
+    points.add(pt2);
+    points.add(pt3);
+    
+    sd.writeVertexPointToVtkFile(completeFilename.toString(), points);
+    
+  }
+  
+  private static void testPointLiesInsideMe() {
+    final IPoint3d vCoords1 = new IPoint3d(1.0, 0.0, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 1.0, 0.0);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.0, 1.0);
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    
+    Facet facet1 = new Facet();
+    facet1.setLabel(0);
+    facet1.addVertex(vtx1);
+    facet1.addVertex(vtx2);
+    facet1.addVertex(vtx3);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    facet1.addEdge(edge12);
+    facet1.addEdge(edge23);
+    facet1.addEdge(edge31);
+    
+    Point_3 pt1 = new Point_3();
+    pt1.set_coordinates(facet1.getMyVertices().get(0).getCoords().getX(), facet1.getMyVertices().get(0).getCoords().getY(), facet1.getMyVertices().get(0).getCoords().getZ());
+    Point_3 pt2 = new Point_3();
+    pt2.set_coordinates(facet1.getMyVertices().get(1).getCoords().getX(), facet1.getMyVertices().get(1).getCoords().getY(), facet1.getMyVertices().get(1).getCoords().getZ());
+    Point_3 pt3 = new Point_3();
+    pt3.set_coordinates(facet1.getMyVertices().get(2).getCoords().getX(), facet1.getMyVertices().get(2).getCoords().getY(), facet1.getMyVertices().get(2).getCoords().getZ());
+    Triangle_3 tri = new Triangle_3(pt1, pt2, pt3);
+    
+    double[] point1 = {0.5, 0, 0.5};
+    Point_3 point1A = new Point_3(point1[0], point1[1], point1[2]);
+    double[] point2 = {0, 0.5, 0.5};
+    Point_3 point2A = new Point_3(point2[0], point2[1], point2[2]);
+    double[] point3 = {0.25, 0.25, 0.5};
+    Point_3 point3A = new Point_3(point3[0], point3[1], point3[2]);
+    double[] point4 = {-1.0, 1.0, 1.0};
+    Point_3 point4A = new Point_3(point4[0], point4[1], point4[2]);
+    
+    boolean result1 = facet1.pointLiesInsideMe(point1);
+    System.out.println("Test1 : The point 1 is inside the facet1 = " + result1); 
+    System.out.println("The distance between point 1 and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2 = facet1.pointLiesInsideMe(point2);
+    System.out.println("Test2 : The point 2 is inside the facet1 = " + result2);
+    System.out.println("The distance between point 2 and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3 = facet1.pointLiesInsideMe(point3);
+    System.out.println("Test3 : The point 3 is inside the facet1 = " + result3);
+    System.out.println("The distance between point 3 and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4 = facet1.pointLiesInsideMe(point4);
+    System.out.println("Test4 : The point 4 is inside the facet1 = " + result4);
+    System.out.println("The distance between point 4 and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+    
+    boolean result1A = tri.has_on(point1A);
+    System.out.println("Test1A : The point 1A is inside the facet1 = " + result1A);
+    System.out.println("The distance between point 1A and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2A = tri.has_on(point2A);
+    System.out.println("Test2A : The point 2A is inside the facet1 = " + result2A);
+    System.out.println("The distance between point 2A and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3A = tri.has_on(point3A);
+    System.out.println("Test3A : The point 3A is inside the facet1 = " + result3A);
+    System.out.println("The distance between point 3A and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4A = tri.has_on(point4A);
+    System.out.println("Test4A : The point 4A is inside the facet1 = " + result4A);
+    System.out.println("The distance between point 4A and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+  }
+  
+  private static void testPointLiesInsideMeOnPlane() {
+    final IPoint3d vCoords1 = new IPoint3d(1.0, 0.0, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 1.0, 0.0);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.0, 1.0);
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    
+    Facet facet1 = new Facet();
+    facet1.setLabel(0);
+    facet1.addVertex(vtx1);
+    facet1.addVertex(vtx2);
+    facet1.addVertex(vtx3);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    facet1.addEdge(edge12);
+    facet1.addEdge(edge23);
+    facet1.addEdge(edge31);
+    
+    Point_3 pt1 = new Point_3();
+    pt1.set_coordinates(facet1.getMyVertices().get(0).getCoords().getX(), facet1.getMyVertices().get(0).getCoords().getY(), facet1.getMyVertices().get(0).getCoords().getZ());
+    Point_3 pt2 = new Point_3();
+    pt2.set_coordinates(facet1.getMyVertices().get(1).getCoords().getX(), facet1.getMyVertices().get(1).getCoords().getY(), facet1.getMyVertices().get(1).getCoords().getZ());
+    Point_3 pt3 = new Point_3();
+    pt3.set_coordinates(facet1.getMyVertices().get(2).getCoords().getX(), facet1.getMyVertices().get(2).getCoords().getY(), facet1.getMyVertices().get(2).getCoords().getZ());
+    Triangle_3 tri = new Triangle_3(pt1, pt2, pt3);
+    
+    double[] point1 = {0.5, 0, 0.5};
+    Point_3 point1A = new Point_3(point1[0], point1[1], point1[2]);
+    double[] point2 = {0, 0.5, 0.5};
+    Point_3 point2A = new Point_3(point2[0], point2[1], point2[2]);
+    double[] point3 = {0.25, 0.25, 0.0};
+    Point_3 point3A = new Point_3(point3[0], point3[1], point3[2]);
+    double[] point4 = {-1.0, 1.0, 1.0};
+    Point_3 point4A = new Point_3(point4[0], point4[1], point4[2]);
+    
+    boolean result1 = facet1.pointLiesInsideMeOnPlane(point1);
+    System.out.println("Test1 : The point 1 is inside the facet1 = " + result1); 
+    System.out.println("The distance between point 1 and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2 = facet1.pointLiesInsideMeOnPlane(point2);
+    System.out.println("Test2 : The point 2 is inside the facet1 = " + result2);
+    System.out.println("The distance between point 2 and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3 = facet1.pointLiesInsideMeOnPlane(point3);
+    System.out.println("Test3 : The point 3 is inside the facet1 = " + result3);
+    System.out.println("The distance between point 3 and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4 = facet1.pointLiesInsideMeOnPlane(point4);
+    System.out.println("Test4 : The point 4 is inside the facet1 = " + result4);
+    System.out.println("The distance between point 4 and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+    
+    boolean result1A = tri.has_on(point1A);
+    System.out.println("Test1A : The point 1A is inside the facet1 = " + result1A);
+    System.out.println("The distance between point 1A and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2A = tri.has_on(point2A);
+    System.out.println("Test2A : The point 2A is inside the facet1 = " + result2A);
+    System.out.println("The distance between point 2A and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3A = tri.has_on(point3A);
+    System.out.println("Test3A : The point 3A is inside the facet1 = " + result3A);
+    System.out.println("The distance between point 3A and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4A = tri.has_on(point4A);
+    System.out.println("Test4A : The point 4A is inside the facet1 = " + result4A);
+    System.out.println("The distance between point 4A and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+  }
+  
+  private static void testPolygonSignedArea() {
+    List<double[]> poly = new ArrayList<double[]>();
+    poly.add(new double[]{0, 0, 0});
+    poly.add(new double[]{10.0, 0, 0});
+    poly.add(new double[]{10.0, 3.0, 4.0});
+    poly.add(new double[]{0, 3.0, 4.0});
+    
+    List<double[]> polyTranslated = new ArrayList<double[]>();
+    polyTranslated.add(new double[]{5.0, 5.0, 5.0});
+    polyTranslated.add(new double[]{15.0, 5.0, 5.0});
+    polyTranslated.add(new double[]{15.0, 8.0, 9.0});
+    polyTranslated.add(new double[]{5.0, 8.0, 9.0});
+    
+    PolygonSignedArea a1 = new PolygonSignedArea();
+    double area1 = a1.area(poly);
+    
+    PolygonSignedArea a2 = new PolygonSignedArea();
+    double area2 = a2.area(polyTranslated);
+    
+    System.out.println("Area of polygon = " + area1);
+    System.out.println("Area of polygon translated = " + area2);
+  }
+  
+  private static void testSetPointsInAscendingOrder() {
+    Point_3 point1 = new Point_3(1, 1, 1);
+    Point_3 point2 = new Point_3(2, 2, 2);
+    Point_3 point3 = new Point_3(3, 3, 3);
+    List<Point_3> listOfPoints1 = new ArrayList<Point_3>();
+    listOfPoints1.add(point3);
+    listOfPoints1.add(point2);
+    listOfPoints1.add(point1);
+    
+    List<Point_3> listOfPoints2 = new ArrayList<Point_3>();
+    listOfPoints2.add(point2);
+    listOfPoints2.add(point3);
+    listOfPoints2.add(point1);
+    
+    List<Point_3> listOfPoints3 = new ArrayList<Point_3>();
+    listOfPoints3.add(point1);
+    listOfPoints3.add(point3);
+    listOfPoints3.add(point2);
+    
+    List<Point_3> listOfPoints4 = new ArrayList<Point_3>();
+    listOfPoints4.add(point1);
+    listOfPoints4.add(point2);
+    listOfPoints4.add(point3);
+    
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    
+    sd.setPointsInAscendingOrder(listOfPoints1);
+    System.out.println("List of Points 1: ");
+    ListIterator<Point_3> points = listOfPoints1.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints2);
+    System.out.println("List of Points 2: ");
+    points = listOfPoints2.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints3);
+    System.out.println("List of Points 3: ");
+    points = listOfPoints3.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints4);
+    System.out.println("List of Points 4: ");
+    points = listOfPoints4.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+  }
+  
+  private static void testSetPointsInDescendingOrder() {
+    Point_3 point1 = new Point_3(1, 1, 1);
+    Point_3 point2 = new Point_3(2, 2, 2);
+    Point_3 point3 = new Point_3(3, 3, 3);
+    List<Point_3> listOfPoints1 = new ArrayList<Point_3>();
+    listOfPoints1.add(point3);
+    listOfPoints1.add(point2);
+    listOfPoints1.add(point1);
+    
+    List<Point_3> listOfPoints2 = new ArrayList<Point_3>();
+    listOfPoints2.add(point2);
+    listOfPoints2.add(point3);
+    listOfPoints2.add(point1);
+    
+    List<Point_3> listOfPoints3 = new ArrayList<Point_3>();
+    listOfPoints3.add(point1);
+    listOfPoints3.add(point3);
+    listOfPoints3.add(point2);
+    
+    List<Point_3> listOfPoints4 = new ArrayList<Point_3>();
+    listOfPoints4.add(point1);
+    listOfPoints4.add(point2);
+    listOfPoints4.add(point3);
+    
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    
+    sd.setPointsInDescendingOrder(listOfPoints1);
+    System.out.println("List of Points 1: ");
+    ListIterator<Point_3> points = listOfPoints1.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints2);
+    System.out.println("List of Points 2: ");
+    points = listOfPoints2.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints3);
+    System.out.println("List of Points 3: ");
+    points = listOfPoints3.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints4);
+    System.out.println("List of Points 4: ");
+    points = listOfPoints4.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+  }
+  
+  private static void testGetSurfacePointsInsideElement(){
+    Point_3 p1 = new Point_3(0.0, 0.0, 0.1);
+    Point_3 p2 = new Point_3(0.5, 0.0, 0.1);
+    Point_3 p3 = new Point_3(0.0, 0.5, 0.1);
+    List<Point_3> pointsList = new ArrayList<Point_3>();
+    pointsList.add(p1);
+    pointsList.add(p2);
+    pointsList.add(p3);
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    Polyhedron_3 meshSurface = geoHand.advancingFrontSurfaceReconstruction(pointsList);
+    Element elm = getTetrahedron();
+    List<Point_3> list = geoHand.getSurfacePointsInsideElement(elm, meshSurface);
+    System.out.println(list);
+  }
+  
+  private static void testGetCrackTipPointsInsideElement() {
+    IPoint3d vCoords1 = new IPoint3d(1.0, 0.2, 0.1);
+    IPoint3d vCoords2 = new IPoint3d(-1.0, 0.2, 0.1);
+    IPoint3d vCoords3 = new IPoint3d(0.2, -1.0, 0.1);
+    IPoint3d vCoords4 = new IPoint3d(0.2, 1.0, 0.1);
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    Vertex vtx4 = new Vertex();
+    vtx4.setLabel(3);
+    vtx4.setCoords(vCoords4);
+    
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx3);
+    edge23.addVertex(vtx4);
+   
+    List<FacetEdge> surfaceTip = new ArrayList<FacetEdge>();
+    surfaceTip.add(edge12);
+    surfaceTip.add(edge23);
+    
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    Element elm = getTetrahedron();
+    List<Point_3> list = geoHand.getCrackTipPointsInsideElement(elm, surfaceTip);
+    System.out.println(list);
+  }
+  
+  private static void purgeTrianglesAndWriteSurface() {
+    //read all the data from the file
+    String filenameIn = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization.vtk";
+
+    vtkGenericDataObjectReader reader = new vtkGenericDataObjectReader();
+    reader.SetFileName(filenameIn);
+    reader.Update();
+
+    if(reader.IsFileUnstructuredGrid() == 1) {
+      System.out.println("Input mesh is a unstructured grid");
+      vtkUnstructuredGrid mesh = reader.GetUnstructuredGridOutput();
+      int nOfInputPoints = mesh.GetNumberOfPoints();
+      System.out.println("Input mesh has " + nOfInputPoints + " point(s)");
+      int nOfInputCells = mesh.GetNumberOfCells();
+      System.out.println("Input mesh has " + nOfInputCells + " cell(s)");
+
+      vtkUnstructuredGrid grid = new vtkUnstructuredGrid();
+      grid.Allocate(1, 1);
+      
+      int numberOfFaces = mesh.GetNumberOfCells();
+      vtkPoints pointsMesh = mesh.GetPoints();
+      for (int j = 0; j < numberOfFaces; j++) {
+        vtkIdList faceIndex = new vtkIdList();
+        mesh.GetCellPoints(j, faceIndex);
+        vtkCell oldTri = mesh.GetCell(j);
+        vtkTriangle newTri = new vtkTriangle();
+        int numberOfExcludedPointsInAFace = 0;
+        for (int k = 0; k < 3; k++) {
+          int vertexIndex = faceIndex.GetId(k);
+          double[] coordsOfAPoint = oldTri.GetPoints().GetPoint(k);
+          if (coordsOfAPoint[0] >= -5.0 && coordsOfAPoint[0] <= 105.0
+              && coordsOfAPoint[1] >= -15.0 && coordsOfAPoint[1] <= 5.0
+              && coordsOfAPoint[2] >= -5.0 && coordsOfAPoint[2] <= 40.0) {
+            numberOfExcludedPointsInAFace++;
+          } 
+          // Sets the id vtk triangles CCW 
+          newTri.GetPointIds().SetId(k, vertexIndex);
+        }
+        if (numberOfExcludedPointsInAFace < 3) {
+          grid.InsertNextCell(newTri.GetCellType(), newTri.GetPointIds());
+        }
+      }
+      grid.SetPoints(pointsMesh);
+      
+      int nOfOutputPoints = grid.GetNumberOfPoints();
+      System.out.println("Output mesh has " + nOfOutputPoints + " point(s)");
+      int nOfOutputCells = grid.GetNumberOfCells();
+      System.out.println("Output mesh has " + nOfOutputCells + " cell(s)");
+      
+      // Write file
+      String filenameOut = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization_Purged.vtk";
+      File file = new File(filenameOut);
+      if (file.exists()) {
+        if (file.delete()) {
+          System.out.println("File " + filenameOut + " was successfuly deleted");
+        } else {
+          System.out.println("File " + filenameOut + " wasn't deleted");
+        }
+      }
+      vtkUnstructuredGridWriter writer = new vtkUnstructuredGridWriter();
+      writer.SetFileName(filenameOut);
+      writer.SetInputData(grid);
+      writer.Update();
+      writer.Write();
+      System.out.println("The file " + filenameOut + " was created.");
+    }
+  }
+
+  /**
+   * The main method of this class.
+   * @param args the arguments
+   */
+  public static void main(String[] args) {
+    // TODO Auto-generated method stub
+    
+    //testWriteTipNormalVectorsToVtkFile();
+
+    //testIsInsideTetrahedron();
+    
+    //testPointLiesInsideMe();
+    
+    //testPointLiesInsideMeOnPlane();
+    
+    //testPolygonSignedArea();
+    
+    //testSetPointsInAscendingOrder();
+    
+    //testSetPointsInDescendingOrder();
+    
+    //testGetSurfacePointsInsideElement();
+    
+    testGetCrackTipPointsInsideElement();
+    
+    //purgeTrianglesAndWriteSurface();
+  }
+
+}

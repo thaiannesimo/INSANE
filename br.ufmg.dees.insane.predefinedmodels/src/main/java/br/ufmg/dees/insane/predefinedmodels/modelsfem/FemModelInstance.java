@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
@@ -65,10 +65,10 @@ public abstract class FemModelInstance {
 
     femMesh = new ArrayList<FemMesh>();
 
-    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
       model.setProblemDriver(new Parametric());
     }
-    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
       model.setProblemDriver(new PhysicallyNonLinear());
     }
 
@@ -83,7 +83,7 @@ public abstract class FemModelInstance {
     dgn.setMaterial(model.getMaterialsList().get(0));
     model.add(dgn);
 
-    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
+    if (Solver.getFolderWithModelParameters()) {
       setModelIdentification(model);
     }
 
@@ -111,13 +111,13 @@ public abstract class FemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (!SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
+    if (!Solver.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
       setIterativeStrategy(solution);
     }
 
     // ---------------------------------------------------------------
 
-    model.setLabel(model.getLabel() + "_" + SolverPreDefinedModel.getAnalysis());
+    model.setLabel(model.getLabel() + "_" + Solver.getAnalysis());
 
   }
 
@@ -205,7 +205,7 @@ public abstract class FemModelInstance {
 
     if (solution instanceof StaticEquilibriumPath) {
 
-      if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
+      if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
         IterativeStrategySelector.setUplIterativeStrategy(1.0, (StaticEquilibriumPath) solution);
         return;
 
@@ -230,22 +230,22 @@ public abstract class FemModelInstance {
 
     String s = "";
 
-    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
+    if (Solver.getFolderWithModelParameters()) {
       s += factorLessCode + "_";
     }
 
     if (model.getGlobalAnalysisModel().getDominion() == 2) {
-      s += SolverPreDefinedModel.getShapeType2D();
+      s += Solver.getShapeType2D();
     }
     if (model.getGlobalAnalysisModel().getDominion() == 3) {
-      s += SolverPreDefinedModel.getShapeType3D();
+      s += Solver.getShapeType3D();
     }
 
-    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-      s += "_" + SolverPreDefinedModel.getIterativeStrategy();
+    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+      s += "_" + Solver.getIterativeStrategy();
     }
 
-    s += "_" + SolverPreDefinedModel.getMaterial();
+    s += "_" + Solver.getMaterial();
 
     return s;
 

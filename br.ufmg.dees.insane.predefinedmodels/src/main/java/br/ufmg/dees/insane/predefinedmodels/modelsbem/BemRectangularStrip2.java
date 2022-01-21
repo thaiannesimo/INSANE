@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -176,12 +176,12 @@ public class BemRectangularStrip2 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDE", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.);
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFA", edgesGeometryI), 1., SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDE", edgesGeometryI), Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFA", edgesGeometryI), 1., Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
 
   }
 
@@ -298,16 +298,16 @@ public class BemRectangularStrip2 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
       MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
       return true;
     }
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
       MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
       return true;
@@ -320,7 +320,7 @@ public class BemRectangularStrip2 extends BemModelInstance {
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }

@@ -9,6 +9,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
+/**
+ * This class represents an isotropic phase-field constitutive model for staggered solver.
+ * @author Hugo Mouro Leão, Leilane Rodel Souza Gomes
+ * @since January, 2022
+ */
+
 public class SolidStgPfIsotropicConstModel extends SolidPhaseFieldStaggeredConstitutiveModel {
   
   public static final String PSI_0 = "PSI_0";
@@ -71,7 +77,6 @@ public class SolidStgPfIsotropicConstModel extends SolidPhaseFieldStaggeredConst
     super.init(previous, cv, am, mat);
     previous.put(StgPfIsotropicConstModel.PSI_0, 0.0);
     cv.put(StgPfIsotropicConstModel.PSI_0, 0.0);
-
   }
   
   

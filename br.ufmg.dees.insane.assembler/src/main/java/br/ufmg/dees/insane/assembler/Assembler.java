@@ -43,11 +43,12 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
- * @since July 2005, last modified February 2019
+ * @since July 2005, last modified December 2020
  */
 public interface Assembler {
 
@@ -407,6 +408,16 @@ public interface Assembler {
    * @throws Exception An exception can be thrown
    */
   public abstract IVector getFp() throws Exception;
+  
+  /**
+   * Returns the cohesive Fp of this Assembler Model.
+   * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: Fp[0] is related to equation 1.
+   * @return The Fp of this Assembler Model.
+   * @throws Exception An exception can be thrown
+   */
+  public abstract IVector getCohesiveFp() throws Exception;
 
   /**
    * Returns the matrix C of this Assembler Model.
@@ -442,6 +453,13 @@ public interface Assembler {
    * @throws Exception An exception can be thrown
    */
   public abstract IMatrix getIncrementalCuu() throws Exception;
+  
+  /**
+   * Returns the cohesive reduced matrix Cuu of this Assembler Model.
+   * @return The cohesive reduced matrix Cuu of this Assembler Model.
+   * @throws Exception An exception can be thrown
+   */
+  public abstract IMatrix getCohesiveIncrementalCuu() throws Exception;
 
   /**
    * Returns the submatrix C of this Assembler Model.
@@ -751,6 +769,15 @@ public interface Assembler {
    * FrameElement non-linear analysis.
    */
   public abstract void setIterationEnd();
+  
+  /**
+   * Returns the row matrix S of this assembler. 
+   * If the model's elements contains a cohesive crack tip, computes the nodal stress 
+   * projection vector in the normal direction of the fictitious crack at its tip. 
+   * For the cohesive crack problems, the stress projection at the crack tip is required 
+   * to be equal to the tensile strength of the material.
+   */
+   public abstract List<IVector> getS();
 
   /**
    * Assembler Factory class.

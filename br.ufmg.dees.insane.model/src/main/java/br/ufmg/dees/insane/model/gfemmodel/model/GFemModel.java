@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -65,6 +66,7 @@ public class GFemModel extends FemModel {
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
+  private final ArrayList<SurfaceDiscontinuityByGfem> discontinuities2 = new ArrayList<SurfaceDiscontinuityByGfem>();
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -161,7 +163,7 @@ public class GFemModel extends FemModel {
       this.evaluateCracksPropagation();
       if (!onlyOneCrack) {
         this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
+      } else if (this.discontinuities.size() == 0 && this.discontinuities2.size() == 0) {
         this.evaluateCracksNucleation();
       }
     }
@@ -339,6 +341,14 @@ public class GFemModel extends FemModel {
   public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
     return discontinuities1;
   }
+  
+  /**
+   * Returns the surface discontinuities.
+   * @return the discontinuities2 (surface discontinuities)
+   */
+  public ArrayList<SurfaceDiscontinuityByGfem> getDiscontinuities2() {
+    return discontinuities2;
+  }
 
   /**
    * setWithCrackPropagation.
@@ -374,10 +384,14 @@ public class GFemModel extends FemModel {
 
   /**
    * Method responsible for evaluating the cracks propagation.
+   * @throws Exception the exception
    */
-  private void evaluateCracksPropagation() {
+  private void evaluateCracksPropagation() throws Exception {
     for (int i = 0; i < discontinuities.size(); i++) {
       discontinuities.get(i).update();
+    }
+    for (int j = 0; j < discontinuities2.size(); j++) {
+      discontinuities2.get(j).update();
     }
   }
 

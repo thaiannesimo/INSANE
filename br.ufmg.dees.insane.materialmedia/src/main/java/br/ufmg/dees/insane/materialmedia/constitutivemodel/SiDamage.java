@@ -225,24 +225,24 @@ public class SiDamage extends ScalarDamageConstitutiveModel implements Serializa
 
     previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
     previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIv, nIv));
-    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 
     previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamage(0.0));
     previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getInelasticModulus(0.0));
 
     double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
-    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
     previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
     cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
     cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIv, nIv));
     cv.put(ScalarDamageConstitutiveModel.STRAINS, new IVector(nIv));
-    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
-    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, 0.0);
-    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
+    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
 
-    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
     cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
   }
 

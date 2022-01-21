@@ -109,17 +109,19 @@
         </exclusion>
       </exclusions>
     </dependency>
-    
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>itextpdf</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-math3</artifactId>
+      <version>3.6.1</version>
+    </dependency>
     <dependency>
       <groupId>vtk</groupId>
       <artifactId>vtk-fatjar</artifactId>
       <version>8.1.1</version>
-    </dependency>
-
-    <!-- https://mvnrepository.com/artifact/com.itextpdf/itextpdf -->
-    <dependency>
-      <groupId>com.itextpdf</groupId>
-      <artifactId>itextpdf</artifactId>
     </dependency>
 
   </dependencies>

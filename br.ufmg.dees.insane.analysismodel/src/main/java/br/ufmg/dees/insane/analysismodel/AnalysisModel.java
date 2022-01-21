@@ -1160,6 +1160,9 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
+    if (s.equals(SolidPhaseField.class.getSimpleName())) {
+      return new SolidPhaseField();
+    }
     if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
       return new PlaneStressPhaseFieldStaggeredSolver();
     }

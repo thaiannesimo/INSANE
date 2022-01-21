@@ -553,7 +553,7 @@ public final class GeneralSettingsDialog extends JDialog {
     this.edgesLabelsOnCheckBox.setSelected(this.state.getEdgeVisualizable().isLabelOn());
     this.edgesLabelsOffCheckBox.setSelected(!this.state.getEdgeVisualizable().isLabelOn());
     this.edgesLinesColorField.setBackground(this.state.getEdgeVisualizable().getColor());
-    this.edgesLinesWidthDecimalField.setValue(Double.parseDouble(numberFormat.format(this.state.getEdgeVisualizable().getWidth())));
+    this.edgesLinesWidthDecimalField.setValue(new Double(numberFormat.format(this.state.getEdgeVisualizable().getWidth())));
 
     this.verticesLabelsFontCombo.setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
     this.verticesLabelsFontSizeDecimalField.setValue(this.state.getVertexVisualizable().getLabelSize());

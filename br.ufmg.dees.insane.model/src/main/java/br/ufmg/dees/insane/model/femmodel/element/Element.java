@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpBarCell;
@@ -85,7 +86,6 @@ import java.util.TreeSet;
 
 /**
  * A class representing an element.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Leandro Lopes
  * @since September 2003, last modified 25/06/2015
  */
@@ -124,20 +124,17 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private HashMap<String, Object> elementValues = new HashMap<String, Object>(11);
 
   /**
-   * The key for point dual variable (Ex.: Concentrated loads on structural
-   * analysis) of this Element.
+   * The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.
    */
   public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
 
   /**
-   * The key for line dual variable (Ex.: line loads on structural analysis) of
-   * this Element.
+   * The key for line dual variable (Ex.: line loads on structural analysis) of this Element.
    */
   public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
 
   /**
-   * The key for line initial internal variable (Ex.: line initial strain on
-   * structural analysis) of this Element.
+   * The key for line initial internal variable (Ex.: line initial strain on structural analysis) of this Element.
    */
   public static final String LINE_INITIAL_INTERNAL_VARIABLE = "LINE_INITIAL_INTERNAL_VARIABLE";
 
@@ -147,14 +144,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public static final String LINE_TEMPERATURE_VARIATION = "LINE_TEMPERATURE_VARIATION";
 
   /**
-   * The key for area dual variable (Ex.: surface loads on structural analysis)
-   * of this Element.
+   * The key for area dual variable (Ex.: surface loads on structural analysis) of this Element.
    */
   public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
 
   /**
-   * The key for area initial internal variable (Ex.: line initial strain on
-   * structural analysis) of this Element.
+   * The key for area initial internal variable (Ex.: line initial strain on structural analysis) of this Element.
    */
   public static final String AREA_INITIAL_INTERNAL_VARIABLE = "AREA_INITIAL_INTERNAL_VARIABLE";
 
@@ -164,14 +159,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public static final String AREA_TEMPERATURE_VARIATION = "AREA_TEMPERATURE_VARIATION";
 
   /**
-   * The key for volume dual variable (Ex.: body loads on structural analysis)
-   * of this Element.
+   * The key for volume dual variable (Ex.: body loads on structural analysis) of this Element.
    */
   public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
 
   /**
-   * The key for volume initial internal variable (Ex.: line initial strain on
-   * structural analysis) of this Element.
+   * The key for volume initial internal variable (Ex.: line initial strain on structural analysis) of this Element.
    */
   public static final String VOLUME_INITIAL_INTERNAL_VARIABLE = "VOLUME_INITIAL_INTERNAL_VARIABLE";
 
@@ -186,26 +179,22 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
 
   /**
-   * The key for point dual variable (Ex.: Concentrated restraint on structural
-   * analysis) of this Element.
+   * The key for point dual variable (Ex.: Concentrated restraint on structural analysis) of this Element.
    */
   public static final String POINT_DUAL_VARIABLE_RESTRAINT = "POINT_DUAL_VARIABLE_RESTRAINT";
 
   /**
-   * The key for line dual variable (Ex.: line restraint on structural analysis)
-   * of this Element.
+   * The key for line dual variable (Ex.: line restraint on structural analysis) of this Element.
    */
   public static final String LINE_DUAL_VARIABLE_RESTRAINT = "LINE_DUAL_VARIABLE_RESTRAINT";
 
   /**
-   * The key for area dual variable (Ex.: surface restraint on structural
-   * analysis) of this Element.
+   * The key for area dual variable (Ex.: surface restraint on structural analysis) of this Element.
    */
   public static final String AREA_DUAL_VARIABLE_RESTRAINT = "AREA_DUAL_VARIABLE_RESTRAINT";
 
   /**
-   * The key for volume dual variable (Ex.: body restraint on structural
-   * analysis) of this Element.
+   * The key for volume dual variable (Ex.: body restraint on structural analysis) of this Element.
    */
   public static final String VOLUME_DUAL_VARIABLE_RESTRAINT = "VOLUME_DUAL_VARIABLE_RESTRAINT";
 
@@ -221,7 +210,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the label of this Element.
-   * 
    * @return The label of this Element.
    */
   public String getLabel() {
@@ -230,7 +218,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the label of this Element.
-   * 
    * @param a The label of this Element.
    */
   public void setLabel(String a) {
@@ -239,7 +226,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the AnalysisModel of this Element.
-   * 
    * @return The AnalysisModel of this Element.
    */
   public AnalysisModel getAnalysisModel() {
@@ -248,7 +234,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the AnalysisModel of this Element.
-   * 
    * @param a The AnalysisModel of this Element.
    */
   public void setAnalysisModel(AnalysisModel a) {
@@ -257,7 +242,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the constitutiveModel of this Element.
-   * 
    * @return Returns the constitutiveModel.
    */
   public ConstitutiveModel getConstitutiveModel() {
@@ -266,7 +250,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the constitutiveModel of this Element.
-   * 
    * @param constitutiveModel The constitutiveModel to set.
    */
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
@@ -275,7 +258,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the Shape of this Element.
-   * 
    * @return The Shape of this Element.
    */
   public Shape getShape() {
@@ -284,7 +266,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the Shape of this Element.
-   * 
    * @param a The Shape of this Element.
    */
   public void setShape(Shape a) {
@@ -293,7 +274,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Gets the problem driver of this element.
-   * 
    * @return Returns the problem driver of this element.
    */
   public ProblemDriver getMyProblemDriver() {
@@ -302,7 +282,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the problem driver of this element.
-   * 
    * @param myProblemDriver The ProblemDriver to set.
    */
   public void setMyProblemDriver(ProblemDriver myProblemDriver) {
@@ -311,7 +290,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the incidence of this Element.
-   * 
    * @return The incidence of this Element.
    */
   public ArrayList<ElementNode> getIncidence() {
@@ -320,7 +298,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the vertices of this Element.
-   * 
    * @return The vertices of this Element.
    */
   public ArrayList<ElementNode> getVertices() {
@@ -334,7 +311,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the incidence of this Element.
-   * 
    * @param a The incidence of this Element.
    */
   public void setIncidence(ArrayList<ElementNode> a) {
@@ -342,12 +318,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the Node in the specified position of the incidence of this
-   * Element.
-   * 
+   * Returns the Node in the specified position of the incidence of this Element.
    * @param a The position of the desired Node in the incidence.
-   * @return The Node in the specified position of the incidence of this
-   *         Element.
+   * @return The Node in the specified position of the incidence of this Element.
    */
   public ElementNode getNode(int a) {
     return (incidence.get(a));
@@ -355,7 +328,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the ElementNode which contains a Node with the specified label.
-   * 
    * @param a The label of the Node of the desired ElementNode.
    * @return A ElementNode.
    */
@@ -373,7 +345,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the node to this Element.
-   * 
    * @param a A Node a in a specified position b.
    * @param b The position of the Node in the incidence.
    */
@@ -388,7 +359,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Adds the specified Node to the incidence.
-   * 
    * @param a The Node to be added to the incidence.
    */
   public void addNode(Node a) {
@@ -397,7 +367,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the degeneration list of this Element.
-   * 
    * @return The degeneration list of this Element.
    */
   public ArrayList<Degeneration> getDegenerations() {
@@ -406,7 +375,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the degeneration with the specified label.
-   * 
    * @param label The specified label.
    * @return The degeneration with the specified label.
    */
@@ -423,7 +391,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Add a degeneration to this Element(cloned from model).
-   * 
    * @param dg The Degeneration to clone.
    */
   public abstract void addDegeneration(Degeneration dg);
@@ -433,7 +400,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * The method return a IVector with the extrapolated values.
-   * 
    * @param a The natural coords of a set of points.
    * @param d The values of a set of points.
    * @return values The extrapolated values to the element nodes.
@@ -449,22 +415,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Inits this element.
    */
   public void init() {
-
-    // int size = this.getIncidence().size();
-    // ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-    // for(int i = 0;i<size;i++) {
-    // Node n = this.getIncidence().get(i);
-    // points.add(n.getPoint());
-    // }
-    // double area = ComputationalGeometry.polygonArea(points);
-
     this.initDegenerations();
     ListIterator<Degeneration> dgs = this.degenerations.listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();
-      // dgn.getMaterial().getMaterialValues().put(FractureMechanicsBasedMaterials.H,
-      // Math.sqrt(area));
     }
     this.setDofLabels();
     this.setElementGlobalIndexes();
@@ -485,7 +440,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the matrix A of this Element in the global coords.
-   * 
    * @return The matrix A of this Element in the global coords.
    */
   public IMatrix getA() {
@@ -494,7 +448,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the matrix B of this Element in the global coords.
-   * 
    * @return The matrix B of this Element in the global coords.
    */
   public IMatrix getB() {
@@ -503,7 +456,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the matrix C of this Element in the global coords.
-   * 
    * @return The matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
@@ -513,7 +465,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the vector E of this Element in the global coords.
-   * 
    * @return The vector E of this Element in the global coords.
    */
   public IVector getE() {
@@ -522,51 +473,58 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the vector F of this Element in the global coords.
-   * 
    * @return The vector F of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getF() throws Exception {
     return this.problemDriver.getF(this);
   }
+  
+  /**
+   * Returns the cohesive vector F of this Element in the global coords.
+   * @return The cohesive vector F of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getCohesiveF() throws Exception {
+    return this.problemDriver.getCohesiveF(this);
+  }
 
   /**
-   * Returns the incremental form of matrix A of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix A of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix A of this Element in the global coords.
+   * @return The incremental form of matrix A of this Element in the global coords.
    */
   public IMatrix getIncrementalA() {
     return this.problemDriver.getIncrementalA(this);
   }
 
   /**
-   * Returns the incremental form of matrix B of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix B of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix B of this Element in the global coords.
+   * @return The incremental form of matrix B of this Element in the global coords.
    */
   public IMatrix getIncrementalB() {
     return this.problemDriver.getIncrementalB(this);
   }
 
   /**
-   * Returns the incremental form of matrix C of this Element in the global
-   * coords.
-   * 
-   * @return The incremental form of matrix C of this Element in the global
-   *         coords.
+   * Returns the incremental form of matrix C of this Element in the global coords.
+   * @return The incremental form of matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalC() throws Exception {
     return this.problemDriver.getIncrementalC(this);
   }
+  
+  /**
+   * Returns the cohesive incremental form of matrix C of this Element in the global coords.
+   * @return The cohesive incremental form of matrix C of this Element in the global coords.
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix getCohesiveIncrementalC() throws Exception {
+    return this.problemDriver.getCohesiveIncrementalC(this);
+  }
 
   /**
    * Returns the total form of matrix A of this Element in the global coords.
-   * 
    * @return The total form of matrix A of this Element in the global coords.
    */
   public IMatrix getTotalA() {
@@ -575,7 +533,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the total form of matrix B of this Element in the global coords.
-   * 
    * @return The total form of matrix B of this Element in the global coords.
    */
   public IMatrix getTotalB() {
@@ -584,7 +541,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the total form of matrix C of this Element in the global coords.
-   * 
    * @return The total form of matrix C of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
@@ -593,11 +549,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the matrix Cpm (C of the Penalty Method) of this Element in the
-   * global coords.
-   * 
-   * @return The matrix Cpm (C of the Penalty Method) of this Element in the
-   *         global coords.
+   * Returns the matrix Cpm (C of the Penalty Method) of this Element in the global coords.
+   * @return The matrix Cpm (C of the Penalty Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getCpm() throws Exception {
@@ -605,11 +558,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the matrix Cnm (C of the Nitsche Method) of this Element in the
-   * global coords.
-   * 
-   * @return The matrix Cnm (C of the Nitsche Method) of this Element in the
-   *         global coords.
+   * Returns the matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+   * @return The matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getCnm() throws Exception {
@@ -617,11 +567,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the incremental form of matrix Cnm (C of the Nitsche Method) of
-   * this Element in the global coords.
-   * 
-   * @return The incremental form of matrix Cnm (C of the Nitsche Method) of
-   *         this Element in the global coords.
+   * Returns the incremental form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+   * @return The incremental form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalCnm() throws Exception {
@@ -629,11 +576,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the total form of matrix Cnm (C of the Nitsche Method) of this
-   * Element in the global coords.
-   * 
-   * @return The total form of matrix Cnm (C of the Nitsche Method) of this
-   *         Element in the global coords.
+   * Returns the total form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
+   * @return The total form of matrix Cnm (C of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getTotalCnm() throws Exception {
@@ -641,11 +585,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the matrix Cpn (C of the Nitsche Method) of this Element in the
-   * global coords.
-   * 
-   * @return The matrix Cpn (C of the Nitsche Method) of this Element in the
-   *         global coords.
+   * Returns the matrix Cpn (C of the Nitsche Method) of this Element in the global coords.
+   * @return The matrix Cpn (C of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getCpn() throws Exception {
@@ -653,11 +594,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the matrix Glm (G of the Lagrange Multipliers Method) of this
-   * Element in the global coords.
-   * 
-   * @return The matrix Glm (G of the Lagrange Multipliers Method) of this
-   *         Element in the global coords.
+   * Returns the matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
+   * @return The matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getGlm() throws Exception {
@@ -666,7 +604,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the number of degrees of freedom of this Element.
-   * 
    * @return The number of degrees of freedom.
    */
   public int getNumberOfDegreesOfFreedom() {
@@ -682,7 +619,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
-   * 
    * @return The number of enriched degrees of freedom.
    */
   public int getNumberOfEnrichedDof() {
@@ -697,7 +633,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getCartesianNodalCoordsMatrix() {
@@ -716,7 +651,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getLocalCartesianNodalCoordsMatrix() {
@@ -725,7 +659,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getGlobalCartesianNodalCoordsMatrix() {
@@ -744,7 +677,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getCartesianNodalCoordsVector() {
@@ -768,7 +700,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the updated cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The updated cartesian nodal coordinates matrix.
    */
   public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
@@ -787,7 +718,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getUpdatedCartesianNodalCoordsVector() {
@@ -811,7 +741,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal displacements matrix of this Element.
-   * 
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
@@ -830,7 +759,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the cartesian nodal displacements vector of this Element.
-   * 
    * @return The cartesian nodal displacements vector.
    */
   public IVector getCartesianNodalDisplacementsVector() {
@@ -849,11 +777,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the element integration coefficient. For frame elements returns the
-   * area of transversal section.
-   * 
-   * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid
-   *         elements.<br>
+   * Return the element integration coefficient. For frame elements returns the area of transversal section.
+   * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements.<br>
    */
   public abstract double getElmCoefficient();
 
@@ -884,7 +809,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the IVector containing the cartesian coordinates of a point.
-   * 
    * @param point The natural coordinates of the point.
    * @return The IVector containing the cartesian coordinates of a point.
    */
@@ -894,7 +818,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
@@ -924,10 +847,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables(double[] a) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -950,10 +871,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Almansi Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Almansi Internal Variables in a provided
-   *         point
+   * @return The IVector containing the Almansi Internal Variables in a provided point
    */
   public IVector getPointAlmansiInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -967,10 +886,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Green Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Gree Internal Variables in a provided
-   *         point
+   * @return The IVector containing the Gree Internal Variables in a provided point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -984,7 +901,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the nodal state variable of this Element.
-   * 
    * @return state variables array
    */
   public double[] getStateVariables() {
@@ -1012,10 +928,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Stresses in a provided point.
-   * 
    * @param a The array containing the tree natural coordinates of point.
-   * @return sigma The IVector containing the dual internal variables in a
-   *         provided point
+   * @return sigma The IVector containing the dual internal variables in a provided point
    * @throws Exception An Exception can be thrown
    */
   @SuppressWarnings("unchecked")
@@ -1092,10 +1006,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    */
   public IMatrix getNodalPointInternalVariables() {
@@ -1114,10 +1026,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes.
-   * This method places all Internal Variables at each node in one column of
-   * output matrix.
-   * 
+   * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal
+   * Variables at each node in one column of output matrix.
    * @return nodalInternalVar The Internal Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
@@ -1137,19 +1047,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated Internal Variables in all
-   * element nodes. This method places all Extrapolated Internal Variables at
-   * each node in one column of output matrix.
-   * 
-   * @param key The key of the internal values of the element (ex: strains ->
-   *          Key = IVAR, stresses -> Key = DIVAR).
+   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
+   * Extrapolated Internal Variables at each node in one column of output matrix.
+   * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
    * @param nRow number of values
    * @param nCols number of integration points
    * @param isNormalized indicates if the extrapolated values are normalized
    * @param supValue superior value of normalization
    * @param infValue inferior value of normalization
-   * @return nodalInternalVar The Extrapolated Internal Variables in all element
-   *         nodes.
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
    */
   public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
@@ -1189,19 +1095,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Return the Internal Variables in a provided degeneration.
-   * 
    * @param dg The degeneration.
-   * @return The IVector containing the InternalVariables in a provided
-   *         degeneration
+   * @return The IVector containing the InternalVariables in a provided degeneration
    */
   public IVector getDegenerationInternalVariables(Degeneration dg) {
     return this.getPointInternalVariables(dg);
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a
-   * degeneration.
-   * 
+   * Return the Internal Variables in a provided material point of a degeneration.
    * @param dg dg
    * @param mplabel label
    * @param mp mp
@@ -1212,26 +1114,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a
-   * degeneration.
-   * 
+   * Return the Internal Variables in a provided material point of a degeneration.
    * @param dg The degeneration.
    * @param mplabel The material point label.
-   * @return The IVector containing the InternalVariables in a provided material
-   *         point of a degeneration.
+   * @return The IVector containing the InternalVariables in a provided material point of a degeneration.
    */
   public IVector getMpInternalVariables(Degeneration dg, String mplabel) {
     return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
   /**
-   * Return the Dual Internal Variables in a provided material point of a
-   * degeneration.
-   * 
+   * Return the Dual Internal Variables in a provided material point of a degeneration.
    * @param dg The degeneration.
    * @param mplabel The material point label.
-   * @return sigma The IVector containing the DualInternalVariables in a
-   *         provided material point of a degeneration.
+   * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
    * @throws Exception An Exception can be thrown
    */
   @SuppressWarnings("unchecked")
@@ -1309,9 +1205,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Return the Dual Internal Variables in a provided material point of a
-   * degeneration.
-   * 
+   * Return the Dual Internal Variables in a provided material point of a degeneration.
    * @param dg dg
    * @param mpLabel label
    * @param mp mp
@@ -1394,7 +1288,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * The method returns the elementValues.
-   * 
    * @return Returns The elementValues.
    */
   public HashMap<String, Object> getElementValues() {
@@ -1403,7 +1296,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the element point values.
-   * 
    * @param key The key of the point values.
    * @return The node point values.
    */
@@ -1413,7 +1305,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * The method set the field elementValues from the parameter elementValues.
-   * 
    * @param elementValues The elementValues to set.
    */
   public void setElementValues(HashMap<String, Object> elementValues) {
@@ -1422,7 +1313,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets an object at a key of Element Values.
-   * 
    * @param key The key to set the object.
    * @param obj The object to set.
    */
@@ -1432,7 +1322,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns true if the element has the values for the key.
-   * 
    * @param key The key of the values.
    * @return True if the element has the values for the key.
    */
@@ -1442,7 +1331,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the given point in natural coordinates.
-   * 
    * @param aPoint The XYZ coordinates of the point.
    * @return natCoord The natural coordinates of the point.
    */
@@ -1488,7 +1376,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * convergence.
-   * 
    * @param dV dv
    * @param v v
    * @param tol tol
@@ -1500,7 +1387,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the problemDriver.
-   * 
    * @return the problemDriver
    */
   public ProblemDriver getProblemDriver() {
@@ -1509,7 +1395,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the problemDriver.
-   * 
    * @param problemDriver the problemDriver to set
    */
   public void setProblemDriver(ProblemDriver problemDriver) {
@@ -1517,16 +1402,25 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Sets the problemDriver in the element according with global analysis model.
-   * In case of gfem analysis is necessary store the old shape and replance the
-   * real shape.<br>
+   * Sets the problemDriver in the element according with global analysis model. In case of gfem analysis is necessary
+   * store the old shape and replance the real shape.<br>
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")
+        || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinearForCrackSurface")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
-      Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
+      Shape newShape; // make the new shape (now the shape is enriched)
+      if ((boolean) this.getElementValues().containsKey("SurfaceDiscontinuityByGfem")) {
+        if ((boolean) this.getElementValues("SurfaceDiscontinuityByGfem") == true) {
+          newShape = new EnrichedShape3D();
+        } else {
+          newShape = new EnrichedShape();
+        }
+      } else {
+        newShape = new EnrichedShape();
+      }
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.shape = newShape; // now the shape is enriched too
     } else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")
@@ -1570,8 +1464,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Tells the element that the non-linear analysis iteration has ended. Then,
-   * the element makes what he is supposed to do (default: does nothing).<br>
+   * Tells the element that the non-linear analysis iteration has ended. Then, the element makes what he is supposed to
+   * do (default: does nothing).<br>
    * Used in FrameElement non-linear analysis.
    */
   public void setIterationEnd() {
@@ -1579,7 +1473,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the globalAnalysisModel.
-   * 
    * @return the globalAnalysisModel
    */
   public AnalysisModel getGlobalAnalysisModel() {
@@ -1588,7 +1481,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the globalAnalysisModel.
-   * 
    * @param globalAnalysisModel the globalAnalysisModel to set
    */
   public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
@@ -1596,8 +1488,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Sets the dof indexes in the element according with global analysis
-   * model.<br>
+   * Sets the dof indexes in the element according with global analysis model.<br>
    * Method must be called after the method init() of the element.
    */
   public void setElementGlobalIndexes() {
@@ -1619,7 +1510,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns the local stiffness.
-   * 
    * @return localStifness
    */
   public IMatrix getLocalStiffness() {
@@ -1628,7 +1518,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the element.
-   * 
    * @param elm element
    */
   public void setParametricElm(Element elm) {
@@ -1645,7 +1534,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Checks if an given analysisModel is combinable with this element.
-   * 
    * @param a The analysis model to be checked.
    * @return Returns true if the analysis model is combinable with this element.
    */
@@ -1653,10 +1541,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Generates a list of the elements that combine with a given analysis model.
-   * 
    * @param am The given analysis model
-   * @return An array with the elements that combine with the given analysis
-   *         model
+   * @return An array with the elements that combine with the given analysis model
    */
   public static ArrayList<Element> getCombinables(AnalysisModel am) {
     ArrayList<Element> elementList = new ArrayList<Element>();
@@ -1672,7 +1558,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns a list with all instanciable elements.
-   * 
    * @return A list with all instanciable elements.
    */
   public static ArrayList<Element> getInstanciables() {
@@ -1691,7 +1576,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Creates a instance of Element according with its label.
-   * 
    * @param s The string label of the Element to be created
    * @return A instance of Element according with its label
    */
@@ -1775,7 +1659,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       return new BemElement();
     }
 
-    if (s.equals("ParametricElement.XFEMElement.XFEMTriangular")) {
+    if (s.equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")) {
       return new XfemElementT6();
     }
 
@@ -1796,8 +1680,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private MfreeShape mfShape;
 
   /**
-   * Cell's support domain, which is a list of all field nodes whose influence
-   * domains touch the cell's interior or boundaries.
+   * Cell's support domain, which is a list of all field nodes whose influence domains touch the cell's interior or
+   * boundaries.
    */
   private ArrayList<MfreeNode> sd;
 
@@ -1813,14 +1697,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets the list of inner boundaries.
-   * 
    * @param listOfSegments segments
    */
   public abstract void setListOfSegments(List<Segment> listOfSegments);
 
   /**
    * Finds this cell's support domain given an ArrayList of mesh free nodes.
-   * 
    * @param domainNodes The ArrayList of MfreeNode of the problem domain.
    * @param listOfSegments A list of segments defining an inner boundary.
    * @return An ArrayList containing this cell's support domain.
@@ -1830,15 +1712,13 @@ public abstract class Element implements Serializable, Comparable<Element> {
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
     ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
-    // Asks each domain node whether it is inside the influence domain of cell's
-    // incidence nodes
+    // Asks each domain node whether it is inside the influence domain of cell's incidence nodes
     System.out.println("Element # " + this.getLabel());
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
         if (node.isInside(incidence.get(i).getPoint())) {
-          // if (node.isInside(incidence.get(i).getPoint()) &&
-          // !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+          // if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
           Segment sAb = new Segment(node.getPoint(), incidence.get(i).getPoint());
           ListIterator<Segment> segments = listOfSegments.listIterator();
           boolean intersects = false;
@@ -1849,9 +1729,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
               System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" + seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["
                   + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
             } else {
-              // System.out.println("Segment (" + node.getLabel() + "," +
-              // incidence.get(i).getLabel() + ") does not intercept segment (["
-              // +
+              // System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") does not intercept segment ([" +
               // seg.getFirstPoint().getX() + "," +
               // seg.getFirstPoint().getY() + "],["+
               // seg.getSecondPoint().getX() + "," +
@@ -1867,20 +1745,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
         }
       }
     }
-    // // Asks each incidence node whether it is inside the influence domain of
-    // cell's incidence nodes
+    // // Asks each incidence node whether it is inside the influence domain of cell's incidence nodes
     // for (int i = 0; i < incidence.size(); i++) {
-    // Iterator<MfreeNode> in = (((MfreeNode)
-    // incidence.get(i)).getSupportDomain()).iterator();
+    // Iterator<MfreeNode> in = (((MfreeNode) incidence.get(i)).getSupportDomain()).iterator();
     // while (nodes.hasNext()) {
     // sn.add(nodes.next());
     // }
     // }
 
-    // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods expect such an object
-    // TODO Think about changing this decision by replacing these methods'
-    // signatures
+    // Eventually, I should convert the TreeSet to an ArrayList since some methods expect such an object
+    // TODO Think about changing this decision by replacing these methods' signatures
     ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
     Iterator<MfreeNode> nodeIterator = sn.iterator();
     // int eqn = 0;
@@ -1900,7 +1774,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Finds this cell's support domain given a TreeSet of mesh free nodes.
-   * 
    * @param domainNodes The TreeSet of MfreeNode of the problem domain.
    * @return A TreeSet containing this cell's support domain.
    */
@@ -1910,21 +1783,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Finds a point's support domain given an ArrayList of mesh free nodes.
-   * 
-   * @param x The Cartesian Coordinates of the point of interest, i.e., a
-   *          degeneration.
-   * @param cellSupportNodes The ArrayList of mesh free nodes comprising the
-   *          support domain of a cell.
+   * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
+   * @param cellSupportNodes The ArrayList of mesh free nodes comprising the support domain of a cell.
    * @return An ArrayList of mesh free nodes forming its support domain.
    */
   public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
-    // TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-    // making the cell's support domain
-    // ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-    // iterator
+    // TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+    // ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
     //
-    // // Asks whether point x is inside the influence domain of each node given
-    // in domainNodes
+    // // Asks whether point x is inside the influence domain of each node given in domainNodes
     // while (nodes.hasNext()) {
     // MfreeNode node = nodes.next();
     // if (node.isInside(x)) {
@@ -1932,10 +1799,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // }
     // }
     //
-    // // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods // expect such an object
-    // // TODO Think about changing this decision by replacing these methods'
-    // signatures
+    // // Eventually, I should convert the TreeSet to an ArrayList since some methods // expect such an object
+    // // TODO Think about changing this decision by replacing these methods' signatures
     // ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
     // Iterator<MfreeNode> nodeIterator = sn.iterator();
     // while (nodeIterator.hasNext()) {
@@ -1948,11 +1813,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Finds a point's support domain given a set of mesh free nodes.
-   * 
-   * @param x The Cartesian Coordinates of the point of interest, i.e., a
-   *          degeneration.
-   * @param cellSupportNodes The set of mesh free nodes comprising the support
-   *          domain of a cell.
+   * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
+   * @param cellSupportNodes The set of mesh free nodes comprising the support domain of a cell.
    * @return A set of mesh free nodes forming its support domain.
    */
   public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
@@ -1961,7 +1823,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Finds this cell's local number of equations.
-   * 
    * @return This cell's local number of equations.
    */
   public int[] getCellLocalEquationsNumber() {
@@ -1988,7 +1849,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Gets cell's support domain.
-   * 
    * @return This cell's support domain.
    */
   public ArrayList<MfreeNode> getSupportDomain() {
@@ -1998,9 +1858,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Sets cell's support domain, which is comprised of all field nodes whose
-   * influence domains touch the cell's interior or boundaries.
-   * 
+   * Sets cell's support domain, which is comprised of all field nodes whose influence domains touch the cell's interior
+   * or boundaries.
    * @param nodes The nodes.
    */
   // public void setSupportDomain(TreeSet<MfreeNode> nodes) {
@@ -2022,11 +1881,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the vector Rpm (force vector R of the Penalty Method) of this
-   * Element in the global coords.
-   * 
-   * @return The vector Rpm (force vector R of the Penalty Method) of this
-   *         Element in the global coords.
+   * Returns the vector Rpm (force vector R of the Penalty Method) of this Element in the global coords.
+   * @return The vector Rpm (force vector R of the Penalty Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getRpm() throws Exception {
@@ -2034,11 +1890,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the vector RNm (force vector R of the Nitsche's Method) of this
-   * Element in the global coords.
-   * 
-   * @return The vector RNm (force vector R of the Nitsche's Method) of this
-   *         Element in the global coords.
+   * Returns the vector RNm (force vector R of the Nitsche's Method) of this Element in the global coords.
+   * @return The vector RNm (force vector R of the Nitsche's Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getRNm() throws Exception {
@@ -2046,11 +1899,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the complementary force vector Rnm (force vector R of the Nitsche
-   * Method) of this Element in the global coords.
-   * 
-   * @return The vector Rpm (force vector R of the Nitsche Method) of this
-   *         Element in the global coords.
+   * Returns the complementary force vector Rnm (force vector R of the Nitsche Method) of this Element in the global
+   * coords.
+   * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getRNmComplementary() throws Exception {
@@ -2058,11 +1909,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the incremental form or the complementary force vector Rnm (force
-   * vector R of the Nitsche Method) of this Element in the global coords.
-   * 
-   * @return The vector Rpm (force vector R of the Nitsche Method) of this
-   *         Element in the global coords.
+   * Returns the incremental form or the complementary force vector Rnm (force vector R of the Nitsche Method) of this
+   * Element in the global coords.
+   * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getIncrementalRNmComplementary() throws Exception {
@@ -2070,11 +1919,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the total form or the complementary force vector Rnm (force vector
-   * R of the Nitsche Method) of this Element in the global coords.
-   * 
-   * @return The vector Rpm (force vector R of the Nitsche Method) of this
-   *         Element in the global coords.
+   * Returns the total form or the complementary force vector Rnm (force vector R of the Nitsche Method) of this Element
+   * in the global coords.
+   * @return The vector Rpm (force vector R of the Nitsche Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getTotalRNmComplementary() throws Exception {
@@ -2082,11 +1929,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the vector Qlm (force vector Q of the Lagrange Multipliers Method)
-   * of this Element in the global coords.
-   * 
-   * @return The vector Qlm (force vector Q of the Lagrange Multipliers Method)
-   *         of this Element in the global coords.
+   * Returns the vector Qlm (force vector Q of the Lagrange Multipliers Method) of this Element in the global coords.
+   * @return The vector Qlm (force vector Q of the Lagrange Multipliers Method) of this Element in the global coords.
    * @throws Exception An Exception can be thrown
    */
   public IVector getQlm() throws Exception {
@@ -2095,7 +1939,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns info of this element.
-   * 
    * @return info of this element
    */
   public String getInfo() {
@@ -2104,7 +1947,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets info of this element.
-   * 
    * @param info return info of this element
    */
   public void setInfo(String info) {
@@ -2112,12 +1954,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Checks, by singularity of acoustical tensor, if the strain localization
-   * phenomenon occurs in any Gauss point. Note: If the medium is linear
-   * isotropic (ConcreteCohesiveCrack), checks by tensile strength.
-   * 
-   * @return True if the strain localization phenomenon occurs in any Gauss
-   *         point.
+   * Checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in any Gauss point. Note:
+   * If the medium is linear isotropic (ConcreteCohesiveCrack), checks by tensile strength.
+   * @return True if the strain localization phenomenon occurs in any Gauss point.
    */
   public boolean checksStrainLocalization() {
     ListIterator<Degeneration> mps = getDegenerations().listIterator();
@@ -2159,7 +1998,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Returns if is Split.
-   * 
    * @return the isSplit
    */
   public boolean isSplit() {
@@ -2168,7 +2006,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /**
    * Sets if is Split.
-   * 
    * @param isSplit the isSplit to set
    */
   public void setSplit(boolean isSplit) {
@@ -2176,9 +2013,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Returns the IntegrationPointType of this Element (working for
-   * ParametricElement.Bar).
-   * 
+   * Returns the IntegrationPointType of this Element (working for ParametricElement.Bar).
    * @return The IntegrationPointType of this Element.
    */
   public int getIntegrationPointType() {
@@ -2186,11 +2021,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * Sets the IntegrationPointType of this Element (working for
-   * ParametricElement.Bar - 0 for GaussPoint, 2 for GuassLobattoPoint).
-   * 
-   * @param integrationPointType will be 0 for GaussPoint and 2 for
-   *          GaussLobattoPoint.
+   * Sets the IntegrationPointType of this Element (working for ParametricElement.Bar - 0 for GaussPoint, 2 for
+   * GuassLobattoPoint).
+   * @param integrationPointType will be 0 for GaussPoint and 2 for GaussLobattoPoint.
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;

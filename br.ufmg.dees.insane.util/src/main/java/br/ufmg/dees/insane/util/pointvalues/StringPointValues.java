@@ -137,7 +137,13 @@ public class StringPointValues extends PointValues implements Serializable {
   
   @Override
   public void setPointValueAsString(ArrayList<String> spv) {
-    this.stringPointValue.addAll(spv);
+    if (this.stringPointValue.isEmpty()) {
+      this.stringPointValue.addAll(spv);
+    } else {
+      for (int i = 0; i < spv.size(); i++) {
+        this.stringPointValue.set(i, spv.get(i));
+      }
+    }
   }
 
   @Override
@@ -171,6 +177,10 @@ public class StringPointValues extends PointValues implements Serializable {
   @Override
   public int getSize() {
     return this.stringPointValue.size();
+  }
+  
+  public void clearPointValue() {
+    this.stringPointValue.clear();
   }
 
 }

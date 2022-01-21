@@ -1084,7 +1084,7 @@ public final class ComputationalGeometry {
       return null;
     }
   }
-  
+ 
   
   /**
    * Returns the area of a polygon.
@@ -1100,4 +1100,5 @@ public final class ComputationalGeometry {
     double area = Math.abs(sum / 2);
     return area;
   }
+
 } // end of this class
