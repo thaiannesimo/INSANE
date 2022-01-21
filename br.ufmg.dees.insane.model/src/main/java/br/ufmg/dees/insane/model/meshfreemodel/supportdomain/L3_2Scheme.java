@@ -68,10 +68,11 @@ public class L3_2Scheme extends SupportNodesStrategy {
 
 		Vertex vertex = (Vertex) sd.getDegeneration().getMeshFreeValues().get(Degeneration.VERTEX);
 		Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
-    Vertex edgeVertexLeft = edge.getLeftHalfEdge().getVertex();
-    Vertex edgeVertexRight = edge.getLeftHalfEdge().getVertex();
     
 		if (vertex != null && edge != null) {
+		  
+	    Vertex edgeVertexLeft = edge.getLeftHalfEdge().getVertex();
+	    Vertex edgeVertexRight = edge.getRightHalfEdge().getVertex();
 			//Getting the vertices of the edge and adding them to the support domain. 
 			//In this case the edge is coincident with the background cell
 			sd.addNode((MeshfreeNode) edgeVertexLeft.getValue(MeshfreeModel.NODE));
@@ -98,7 +99,7 @@ public class L3_2Scheme extends SupportNodesStrategy {
 				Iterator<Edge> edgesList = domainTopology.getEdges(vertex).iterator();
 				while (edgesList.hasNext()) {
 					Edge auxEdge = edgesList.next();
-					//if(!(edge.equals(auxEdge))) {
+					if(!(edge.equals(auxEdge))) {
 
 						//Getting the left vertex of the left edge or the right vertex of the right edge and
 						//adding to the support domain
@@ -109,7 +110,7 @@ public class L3_2Scheme extends SupportNodesStrategy {
 							sd.addNode((MeshfreeNode) auxEdge.getRightHalfEdge().getVertex().getValue(MeshfreeModel.NODE));
 						}
 
-					//}
+					}
 				}
 			}
 		} else {
@@ -119,7 +120,12 @@ public class L3_2Scheme extends SupportNodesStrategy {
 			IPoint3d ip = sd.getDegeneration().getRepresentation().getCartesianCoords();
 			Vertex ipVertex = domainTopology.getVertex(ip);
 			
-			
+			if(ipVertex == null) {
+			  ArrayList<Vertex> vertices = findEdgeVertices(ip, domainTopology);
+			  sd.addNode((MeshfreeNode) vertices.get(0).getValue(MeshfreeModel.NODE));
+			  sd.addNode((MeshfreeNode) vertices.get(1).getValue(MeshfreeModel.NODE));
+			  
+			}else {
 			//Find the two edges at this vertex 
 			
 			/*
@@ -181,7 +187,29 @@ public class L3_2Scheme extends SupportNodesStrategy {
     //  }
 			
 		}
-
+		}
 
 	}// End of method findSupportDomain
+	
+	
+	   public ArrayList<Vertex> findEdgeVertices(IPoint3d ip, HalfEdgeDataStructure domainTopology){
+	     double distance = domainTopology.getVerticesList().get(0).distanceTo(domainTopology.getVerticesList().get(1));
+	     double checkDist;
+	     ArrayList<Vertex> vertices = new ArrayList<Vertex>();
+	     int count = 0;
+	     
+	     Iterator<Vertex> vertexList = domainTopology.getVerticesList().iterator();
+	     while (vertexList.hasNext()) {
+	        Vertex auxVertex = vertexList.next();
+	        checkDist = auxVertex.getCoords().distance(ip);
+	        if(distance > checkDist) {
+	              vertices.add(auxVertex);
+	              count++;
+	        }
+	        if(count == 2) {
+	            return vertices;
+	        }
+	     }
+	     return null;
+	   }
 }

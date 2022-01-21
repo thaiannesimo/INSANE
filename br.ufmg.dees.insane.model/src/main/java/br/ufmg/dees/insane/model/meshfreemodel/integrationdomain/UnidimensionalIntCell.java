@@ -83,7 +83,8 @@ public class UnidimensionalIntCell extends IntegrationCell {
       //A new instance for the representation of natural coordinates
       INaturalCoords nc = new INaturalCoords();
       //Set the natural coordinate
-      nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
+//      nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
+      nc.setCsi1(ip.getCoord(integrationOrder[0] - 2, i));
       //Assign the natural coordinates to the representation
       representation.setNaturalcoords(nc);
       //Set the cartesian coordinates of this representations

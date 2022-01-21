@@ -50,14 +50,8 @@ public class AlphaPimShape extends MeshfreeShape{
   
   @Override
   public IMatrix getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes) {
-    //double alpha = 0.651210442076643; // L43------------L32 and L43
-    //double alpha = 0.606187649611079; //L42
-    //double alpha = 0.606187650950591; //L32 right
-    //double alpha = 0.587641117052639; //Exact value for 5NodesL43
-    //double alpha = 0.653348978218599; //Exact value for 23NodesL32
-    //double alpha = 0.587641117052813; //Exact value for 5NodesL32
-    double alpha = 0.529787852355220; //Exact value for 11NodesL32
-    //double alpha = 0.9;
+
+    double alpha = 0.664659959295801;
     //Array of support nodes for the L2Scheme
     ArrayList<MeshfreeNode> supportNodesL2 = new ArrayList<MeshfreeNode>();
     supportNodesL2.add(supportNodes.get(0));
