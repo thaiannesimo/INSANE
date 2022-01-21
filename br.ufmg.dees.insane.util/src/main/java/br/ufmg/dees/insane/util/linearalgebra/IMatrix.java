@@ -27,6 +27,8 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import static jeigen.Shortcuts.eye;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -34,6 +36,7 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
+import jeigen.DenseMatrix;
 
 import Jama.Matrix;
 
@@ -1591,6 +1594,31 @@ public class IMatrix implements Serializable, Cloneable {
     IMatrix matU1 = matU.inverseTriangleUpper();
     IMatrix matL1 = matL.inverseTriangleLower();
     inverse.mul(matU1, matL1);
+    if (inverse.hasNaN()) {
+      inverse = this.inverseJeigen();
+    }
+    return inverse;
+  }
+  
+  /**
+   * Returns the inverse of any square matrix using Jeigen.
+   * 
+   * @return The inverse matrix of this matrix using Jeigen.
+   * @see "https://github.com/hughperkins/jeigen"
+   */
+  public final IMatrix inverseJeigen() {
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.inverseJeigen() demands a square matrix."));
+    }
+    IMatrix inverse = new IMatrix(this.numRow, this.numCol);
+    DenseMatrix dm1 = new DenseMatrix(this.toDoubleArray());
+    DenseMatrix dm2 = eye(this.numRow);
+    DenseMatrix result = dm1.fullPivHouseholderQRSolve(dm2);
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        inverse.setElement(i, j, result.get(i, j));
+      }
+    }
     return inverse;
   }
 
@@ -1813,6 +1841,44 @@ public class IMatrix implements Serializable, Cloneable {
     ata.mul(at, this);
     inv.mul(ata.inverse(), at);
     return inv;
+  }
+  
+  /**
+   * If the number of rows of this matrix is equal the number of rows of
+   * provided follower matrix, then attaches the provided matrix (follower) at
+   * left side of this matrix.
+   * 
+   * @param follower The provided matrix to append at left side of this matrix.
+   */
+  public void followedByAtLeft(IMatrix follower) {
+    IMatrix answer = null;
+    if (this.numRow == 1 && this.numCol == 1) {
+      if (follower != null) {
+        this.setSize(follower.numRow, follower.numCol);
+        answer = (IMatrix) follower.clone();
+      }
+    } else {
+      if (follower == null) {
+        answer = (IMatrix) this.clone();
+      } else {
+        assert this.numRow == follower.numRow : "The number of rows don't matches!";
+        int rows = follower.getNumRow();
+        int cols = follower.getNumCol();
+        answer = new IMatrix(this.getNumRow(), this.getNumCol() + cols);
+        for (int i = 0; i < this.numRow; i++) {
+          for (int j = 0; j < this.numCol; j++) {
+            answer.setElement(i, j + cols, this.getElement(i, j));
+          }
+        }
+        for (int i = 0; i < rows; i++) {
+          for (int j = 0; j < cols; j++) {
+            answer.setElement(i, j, follower.getElement(i, j));
+          }
+        }
+        this.setSize(this.numRow, this.numCol + cols);
+      }
+    }
+    this.set(answer);
   }
 
   /**
@@ -2385,6 +2451,28 @@ public class IMatrix implements Serializable, Cloneable {
       trace += this.getElement(i, i);
     }
     return trace;    
+  }
+ 
+  /**
+   * Search for NaN (Not a Number) inside this IMatrix.
+   * 
+   * @return True if this IMatrix has at least one NaN and false if it doesn't.
+   */
+  public boolean hasNaN() {
+    boolean result = false;
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        double a = this.getElement(i, j);
+        if (Double.isNaN(a)) {
+          result = true;
+          break;
+        }
+      }
+      if (result == true) {
+        break;
+      }
+    }
+    return result;
   }
   
   /**

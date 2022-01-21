@@ -81,7 +81,7 @@ public class ChangeColorDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (CrossSectionViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrosssection",
         intFrame.getOwner().getLocale());
     initComponents();
   }

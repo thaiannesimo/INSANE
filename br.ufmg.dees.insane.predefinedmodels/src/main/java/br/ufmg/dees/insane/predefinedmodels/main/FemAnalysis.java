@@ -69,9 +69,9 @@ public class FemAnalysis implements Observer {
 
     long overall = System.currentTimeMillis();
 
-    for (int s = SolverPreDefinedModel.getSizeFactorInitial(); s <= SolverPreDefinedModel.getSizeFactorFinal(); s += SolverPreDefinedModel.getSizeFactorStep()) {
-      for (int i = SolverPreDefinedModel.getDiscretizationFactorInitial(); i <= SolverPreDefinedModel.getDiscretizationFactorFinal(); i += SolverPreDefinedModel.getDiscretizationFactorStep()) {
-        for (int j = SolverPreDefinedModel.getNumberOfStepsInitial(); j <= SolverPreDefinedModel.getNumberOfStepsFinal(); j += SolverPreDefinedModel.getNumberOfStepsStep()) {
+    for (int s = Solver.getSizeFactorInitial(); s <= Solver.getSizeFactorFinal(); s += Solver.getSizeFactorStep()) {
+      for (int i = Solver.getDiscretizationFactorInitial(); i <= Solver.getDiscretizationFactorFinal(); i += Solver.getDiscretizationFactorStep()) {
+        for (int j = Solver.getNumberOfStepsInitial(); j <= Solver.getNumberOfStepsFinal(); j += Solver.getNumberOfStepsStep()) {
 
           currentParameterFactor = s;
           currentDiscretizationFactor = i;
@@ -83,11 +83,11 @@ public class FemAnalysis implements Observer {
           solution = AnalysisSelector.create(currentNumberOfSteps);
           model = FemModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
-          if (SolverPreDefinedModel.solveConsistencyChecks(model)) {
+          if (Solver.solveConsistencyChecks(model)) {
 
             setUpPersistence();
 
-            if (SolverPreDefinedModel.getSolve()) {
+            if (Solver.getSolve()) {
 
               setUpAssembler();
               try {
@@ -155,7 +155,7 @@ public class FemAnalysis implements Observer {
     persistence = new PersistenceAsXml();
 
     subPath = model.getLabel();
-    if (!SolverPreDefinedModel.getSolve()) {
+    if (!Solver.getSolve()) {
       subPath += "_ONLY_MESH";
     }
 
@@ -174,7 +174,7 @@ public class FemAnalysis implements Observer {
 
     persistence.setModel(model);
     persistence.setSolution(solution);
-    persistence.setPath(SolverPreDefinedModel.MAIN_FOLDER);
+    persistence.setPath(Solver.MAIN_FOLDER);
     persistence.setFileName(modelId2);
     persistence.setSubPath(path);
 
@@ -204,9 +204,9 @@ public class FemAnalysis implements Observer {
    **/
   private void printInputFile() {
 
-    (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
+    (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
     persistence.fillFileFromModelInputData();
-    persistence.serializeTreeIntoXmlDocument(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
+    persistence.serializeTreeIntoXmlDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
 
   }
 
@@ -219,11 +219,11 @@ public class FemAnalysis implements Observer {
 
     MaxValuesOutput.printMaxValues(model, subPath, model.getNumberOfNodes(), MaxValuesOutput.BY_NUMBER_OF_NODES);
 
-    if (SolverPreDefinedModel.getSizeFactorInitial() != SolverPreDefinedModel.getSizeFactorFinal()) {
+    if (Solver.getSizeFactorInitial() != Solver.getSizeFactorFinal()) {
       MaxValuesOutput.printMaxValues(model, subPath, currentParameterFactor, MaxValuesOutput.BY_SIZE_FACTOR);
     }
 
-    if (SolverPreDefinedModel.getNumberOfStepsInitial() != SolverPreDefinedModel.getNumberOfStepsFinal()) {
+    if (Solver.getNumberOfStepsInitial() != Solver.getNumberOfStepsFinal()) {
       MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps, MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
     }
 
@@ -237,11 +237,11 @@ public class FemAnalysis implements Observer {
 
     final float seconds = (System.currentTimeMillis() - overall) / 1000F;
 
-    MaxValuesOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
-    SequenceOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
-    CompactOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
+    MaxValuesOutput.printFileOperationsInformation(Solver.getPrint());
+    SequenceOutput.printFileOperationsInformation(Solver.getPrint());
+    CompactOutput.printFileOperationsInformation(Solver.getPrint());
 
-    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, SolverPreDefinedModel.getPrint()));
+    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, Solver.getPrint()));
 
   }
 

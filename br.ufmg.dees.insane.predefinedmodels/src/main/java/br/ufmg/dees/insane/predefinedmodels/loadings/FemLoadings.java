@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -345,7 +345,7 @@ public class FemLoadings {
    */
   private static void addToModelLabel(Model model, String s) {
 
-    if (SolverPreDefinedModel.getFolderWithLoadParameters()) {
+    if (Solver.getFolderWithLoadParameters()) {
       String l = model.getLabel();
       model.setLabel(l + "_" + s);
     }

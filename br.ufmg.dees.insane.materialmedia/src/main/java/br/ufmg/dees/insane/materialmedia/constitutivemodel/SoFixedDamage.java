@@ -143,7 +143,7 @@ public class SoFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
       // Checking if starts cracking
       if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur > 0.0) {
-        cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, true);
+        cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
         previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
       }
 
@@ -216,15 +216,15 @@ public class SoFixedDamage extends ScalarDamageConstitutiveModel implements Seri
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     int nIv = am.getNumberOfInternalVariables();
 
-    cv.put("IS_LOADING", true);
+    cv.put("IS_LOADING", new Boolean(true));
 
     previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
     previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
-    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
     IMatrix itmp = new IMatrix(nIv, nIv);
     itmp.setIdentity();
     previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmp);
-    previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, false);
+    previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
     // IMatrix e1 = new IMatrix(3, 3);
     // e1.setZero();
@@ -233,19 +233,19 @@ public class SoFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
     double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
-    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
     previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
     IMatrix itmc = new IMatrix(nIv, nIv);
     itmc.setIdentity();
     cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmc);
     cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
     cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
-    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, 0.0);
-    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, 0.0);
-    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, 0.0);
-    cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, false);
+    cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
+    cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
+    cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
-    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, 0.0);
+    cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
     cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
   }
 

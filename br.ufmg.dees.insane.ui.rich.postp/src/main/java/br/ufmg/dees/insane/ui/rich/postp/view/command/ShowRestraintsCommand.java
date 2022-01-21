@@ -72,7 +72,7 @@ public class ShowRestraintsCommand implements Command {
       this.state.getRestraintsVisualizable().setIsOn(true);
       GeneralInternalInterfacePostp.getShowRestraintsButton().setBackground(Color.cyan);
     }
-    ((IView) this.parent.getView()).getDrawingArea().display();
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
   @Override

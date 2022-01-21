@@ -73,7 +73,7 @@ public class ShowMeshCommand implements Command {
       this.state.getEdgeVisualizable().setIsOn(true);
       GeneralInternalInterfacePostp.getShowMeshButton().setBackground(Color.cyan);
     }
-    ((IView) this.parent.getView()).getDrawingArea().display();
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
   @Override

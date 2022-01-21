@@ -30,6 +30,7 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
  * A class that represents the data model of ANSYS.
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
+ * @version last modified November 2017
  */
 
 public class TranscriptionModel {
@@ -44,6 +45,8 @@ public class TranscriptionModel {
   private String problemP;
   private String analysis;
   private LoadingTranscription[] car;
+  private SurfaceDiscontinuityTranscription surfaceDiscontinuity;
+  private CrackTranscription crack;
 
   /**
    * The constructor of this class.
@@ -409,6 +412,38 @@ public class TranscriptionModel {
    */
   public void setCar(LoadingTranscription[] car) {
     this.car = car;
+  }
+
+  /**
+   * Returns the surfaceDiscontinuity.
+   * @return the surfaceDiscontinuity
+   */
+  public SurfaceDiscontinuityTranscription getSurfaceDiscontinuity() {
+    return surfaceDiscontinuity;
+  }
+
+  /**
+   * Sets the surfaceDiscontinuity.
+   * @param surfaceDiscontinuity the surfaceDiscontinuity to set
+   */
+  public void setSurfaceDiscontinuity(SurfaceDiscontinuityTranscription surfaceDiscontinuity) {
+    this.surfaceDiscontinuity = surfaceDiscontinuity;
+  }
+
+  /**
+   * Returns the crack information of the Model.
+   * @return the crack
+   */
+  public CrackTranscription getCrack() {
+    return crack;
+  }
+
+  /**
+   * Sets the crack information of the Model.
+   * @param crack the crack to set
+   */
+  public void setCrack(CrackTranscription crack) {
+    this.crack = crack;
   }
 
 }
