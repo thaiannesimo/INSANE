@@ -531,6 +531,18 @@ public abstract class ConstitutiveModel {
     if (StgPfWu2013ConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2013")) {
       cm = new StgPfWu2013ConstModel();
     }
+    if (SolidStgPfIsotropicConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Isotropic")) {
+      cm = new SolidStgPfIsotropicConstModel();
+    }
+    if (SolidStgPfMieheConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Miehe")) {
+      cm = new SolidStgPfMieheConstModel();
+    }
+    if (SolidStgPfLancioniConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Lancioni")) {
+      cm = new SolidStgPfLancioniConstModel();
+    }
+    if (SolidStgPfAmorConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Amor")) {
+      cm = new SolidStgPfAmorConstModel();
+    }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }
