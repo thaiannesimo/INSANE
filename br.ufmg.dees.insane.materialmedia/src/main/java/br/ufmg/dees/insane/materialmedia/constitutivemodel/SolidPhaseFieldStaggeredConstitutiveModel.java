@@ -83,7 +83,7 @@ public class SolidPhaseFieldStaggeredConstitutiveModel extends PhaseFieldStagger
     cv.put(SolidPhaseFieldStaggeredConstitutiveModel.PHI_Z, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
-  }//inicializando
+  }
   
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, cv.get(PhaseFieldStaggeredConstitutiveModel.STRAINS));
