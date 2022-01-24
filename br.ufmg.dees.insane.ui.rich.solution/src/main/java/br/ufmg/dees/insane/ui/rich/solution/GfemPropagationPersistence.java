@@ -70,6 +70,7 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    simulationManager.getGlobalLocalDataManager().setDualGlobalModel(global);
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
@@ -101,7 +102,7 @@ public class GfemPropagationPersistence {
     
     
 //    simulationManager.setLatexFigures(true);
-     simulationManager.setWriteOutputFile(true);
+//     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {

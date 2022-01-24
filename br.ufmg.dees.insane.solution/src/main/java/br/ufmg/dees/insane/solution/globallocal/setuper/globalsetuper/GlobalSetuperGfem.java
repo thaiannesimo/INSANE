@@ -69,16 +69,17 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   public void setUpDualProblem() {
 
-    Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
-//    Setting the dual model:
-    this.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(globalModel);
+    Model dualGlobalModel = new GFemModel();
+    dualGlobalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    // Setting the dual model:
+    this.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(dualGlobalModel);
 
     // Daqui para frente, chamar sempre o dualModel do dataManager.
 
     ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
 
     this.setInteractionIntegralElements();
-    
+
     this.removeDegenerationsDualProblem();
 
   }
@@ -1031,7 +1032,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   }
 
-  
   /**
    * This method removes the cloned degenerations from the global elements. This
    * is necessary when the third stage of Global-Local analysis is started -
@@ -1056,6 +1056,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
 
   }
+
   /**
    * Sets the value "2" in the key "STEP_GL" for the elements of the third stage
    * of Global-Local analysis.

@@ -211,6 +211,11 @@ public class GFemElement extends ParametricElement {
   public static final String RADIUS_MULTIPLIER = "RADIUS_MULTIPLIER";
   
   public static final String GOAL_ORIENTED_ERROR = "GOAL_ORIENTED_ERROR";
+  public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
+
+  public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
+
+  public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
   
  
   
@@ -435,6 +440,15 @@ public class GFemElement extends ParametricElement {
 
       }
       j = (j + nDof);
+    }
+    
+    
+    if(d==1) {
+      this.setElementValues(NODAL_PARAM_ZZBD_1, new IVector(elmNodeStateVariables));
+    } else if(d==2) {
+      this.setElementValues(NODAL_PARAM_ZZBD_2, new IVector(elmNodeStateVariables));
+    } else if(d==3) {
+      this.setElementValues(NODAL_PARAM_ZZBD_3, new IVector(elmNodeStateVariables));
     }
     return (elmNodeStateVariables);
   }

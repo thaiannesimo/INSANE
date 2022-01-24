@@ -1380,32 +1380,7 @@ public class GFemParametric extends SolidMech {
 
         IMatrix lN = this.getlN(matrixB);
 
-        // double n1dx1 = matrixB.getElement(0, 0);
-        // double n2dx1 = matrixB.getElement(0, 2);
-        // double n3dx1 = matrixB.getElement(0, 4);
-        // double n4dx1 = matrixB.getElement(0, 6);
-        //
-        // IMatrix lN = new IMatrix(2, 8);
-        //
-        // lN.setElement(0, 0, n1dx1);
-        // lN.setElement(0, 1, 0);
-        // lN.setElement(1, 0, 0);
-        // lN.setElement(1, 1, n1dx1);
-        //
-        // lN.setElement(0, 2, n2dx1);
-        // lN.setElement(0, 3, 0);
-        // lN.setElement(1, 2, 0);
-        // lN.setElement(1, 3, n2dx1);
-        //
-        // lN.setElement(0, 4, n3dx1);
-        // lN.setElement(0, 5, 0);
-        // lN.setElement(1, 4, 0);
-        // lN.setElement(1, 5, n3dx1);
-        //
-        // lN.setElement(0, 6, n4dx1);
-        // lN.setElement(0, 7, 0);
-        // lN.setElement(1, 6, 0);
-        // lN.setElement(1, 7, n4dx1);
+    
 
         lN.transpose();
 

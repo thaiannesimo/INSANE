@@ -108,6 +108,9 @@ public class GFemModel extends FemModel {
  private double kappaParameter; 
  
  private boolean dualProblem = false;
+ 
+
+ 
   /**
    * getEnrichList.
    * 
