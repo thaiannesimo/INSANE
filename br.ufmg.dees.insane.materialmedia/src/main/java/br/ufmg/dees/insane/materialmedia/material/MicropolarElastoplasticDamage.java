@@ -3,26 +3,36 @@
  */
 package br.ufmg.dees.insane.materialmedia.material;
 
+import java.util.HashMap;
+
 /**
  * @author lapo
  *
  */
 public class MicropolarElastoplasticDamage extends PolarLinearElasticIsotropic {
 
-	private double hardeningModulus = 0.0;
-	private double damageHardeningModulus = 0.0;
-	private double yieldStress = 0.0;
-	private double yieldDamageThForce = 0.0;
+	public static final String DAMAGE_HARDENING_MODULUS = "DAMAGE_HARDENING_MODULUS";
+	public static final String DAMAGE_TH_FORCE_YIELDING = "DAMAGE_TH_FORCE_YIELDING";
+	
+//	private double hardeningModulus = 0.0;
+//	private double damageHardeningModulus = 0.0;
+//	private double yieldStress = 0.0;
+//	private double yieldDamageThForce = 0.0;
 
 	/**
 	 * 
 	 */
 	public MicropolarElastoplasticDamage() {
-		this.hardeningModulus = 500;
-		this.damageHardeningModulus = 1.25e-3; //Lower than one
-		this.yieldStress = 2.9445;
-		this.yieldDamageThForce = 4.7e-4;
-//		this.yieldDamageThForce = 10;
+		
+		String label = this.getClass().getSimpleName();
+	    this.setLabel(label);
+	    this.setMaterialValues(new HashMap<String, Double>());
+		
+//		this.hardeningModulus = 500;
+//		this.damageHardeningModulus = 1.25e-3; //Lower than one
+//		this.yieldStress = 2.9445;
+//		this.yieldDamageThForce = 4.7e-4;
+////		this.yieldDamageThForce = 10;
 	}
 
 	/**
@@ -69,39 +79,39 @@ public class MicropolarElastoplasticDamage extends PolarLinearElasticIsotropic {
 	}
 
 	public double getYieldStress() {
-		return this.yieldStress;
+		return this.getMaterialValues(ElastoPlasticMaterial.YIELDING);
 	}
 	
 	public double getYieldDamageThermodynamicalForce() {
-		return this.yieldDamageThForce;
+		return this.getMaterialValues(MicropolarElastoplasticDamage.DAMAGE_TH_FORCE_YIELDING);
 	}
 	
 	/**
 	 * @return the hardeningModulus
 	 */
 	public double getHardeningModulus() {
-		return hardeningModulus;
+		return this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS);
 	}
 
 	/**
 	 * @param hardeningModulus the hardeningModulus to set
 	 */
-	public void setHardeningModulus(double hardeningModulus) {
-		this.hardeningModulus = hardeningModulus;
-	}
+//	public void setHardeningModulus(double hardeningModulus) {
+//		this.hardeningModulus = hardeningModulus;
+//	}
 
 	/**
 	 * @return the damageHardeningModulus
 	 */
 	public double getDamageHardeningModulus() {
-		return damageHardeningModulus;
+		return this.getMaterialValues(MicropolarElastoplasticDamage.DAMAGE_HARDENING_MODULUS);
 	}
 
 	/**
 	 * @param damageHardeningModulus the damageHardeningModulus to set
 	 */
-	public void setDamageHardeningModulus(double damageHardeningModulus) {
-		this.damageHardeningModulus = damageHardeningModulus;
-	}
+//	public void setDamageHardeningModulus(double damageHardeningModulus) {
+//		this.damageHardeningModulus = damageHardeningModulus;
+//	}
 
 }

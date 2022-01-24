@@ -109,6 +109,7 @@ import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicropolarElastoplasticDamage;
 import br.ufmg.dees.insane.materialmedia.material.MomentCurvatureMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Ottosen;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
@@ -3720,6 +3721,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
+            // Read "<DAMAGE_HARDENING_MODULUS>" used in
+            // MicropolarElastoplasticDamage
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DAMAGE_HARDENING_MODULUS"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MicropolarElastoplasticDamage.DAMAGE_HARDENING_MODULUS, Double.parseDouble(text));
+            }
+            // Read "<DAMAGE_TH_FORCE_YIELDING>" used in
+            // MicropolarElastoplasticDamage
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DAMAGE_TH_FORCE_YIELDING"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MicropolarElastoplasticDamage.DAMAGE_TH_FORCE_YIELDING, Double.parseDouble(text));
+            }
+            
 
             //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
