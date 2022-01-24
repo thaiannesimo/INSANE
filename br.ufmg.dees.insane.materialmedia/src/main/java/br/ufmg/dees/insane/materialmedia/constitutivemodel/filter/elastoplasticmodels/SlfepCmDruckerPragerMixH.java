@@ -635,6 +635,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     previous.put(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmDruckerPragerMixH.ALPHA, aux);
     previous.put(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmDruckerPragerMixH.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, 0.0);
     double k0 = ((DruckerPrager) mat).getMaterialValues(DruckerPrager.YIELDING);
     previous.put(SlfepCmDruckerPragerMixH.KAPPA, k0);
@@ -645,6 +646,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     cv.put(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmDruckerPragerMixH.ALPHA, aux);
     cv.put(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmDruckerPragerMixH.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmDruckerPragerMixH.KAPPA, k0);
     cv.put(SlfepCmDruckerPragerMixH.APEX, false);
@@ -659,6 +661,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     previous.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, cv.get(SlfepCmDruckerPragerMixH.LOADING_FUNCTION));
     previous.put(SlfepCmDruckerPragerMixH.KAPPA, cv.get(SlfepCmDruckerPragerMixH.KAPPA));
     previous.put(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER, cv.get(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmDruckerPragerMixH.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmDruckerPragerMixH.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmDruckerPragerMixH.ALPHA, cv.get(SlfepCmDruckerPragerMixH.ALPHA));
     previous.put(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES, cv.get(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES));
     previous.put(SlfepCmDruckerPragerMixH.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmDruckerPragerMixH.PLASTIC_STRAIN)));

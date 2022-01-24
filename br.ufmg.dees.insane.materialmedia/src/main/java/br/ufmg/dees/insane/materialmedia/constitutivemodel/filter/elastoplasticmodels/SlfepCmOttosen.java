@@ -848,6 +848,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmOttosen.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmOttosen.ALPHA, aux);
     previous.put(SlfepCmOttosen.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmOttosen.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmOttosen.LOADING_FUNCTION, 0.0);
     double k0 = ((Ottosen) mat).getMaterialValues(Ottosen.YIELDING);
     previous.put(SlfepCmOttosen.KAPPA, k0);
@@ -858,6 +859,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     cv.put(SlfepCmOttosen.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmOttosen.ALPHA, aux);
     cv.put(SlfepCmOttosen.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmOttosen.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmOttosen.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmOttosen.KAPPA, k0);
 
@@ -871,6 +873,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmOttosen.LOADING_FUNCTION, cv.get(SlfepCmOttosen.LOADING_FUNCTION));
     previous.put(SlfepCmOttosen.KAPPA, cv.get(SlfepCmOttosen.KAPPA));
     previous.put(SlfepCmOttosen.PLASTIC_MULTIPLIER, cv.get(SlfepCmOttosen.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmOttosen.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmOttosen.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmOttosen.ALPHA, cv.get(SlfepCmOttosen.ALPHA));
     previous.put(SlfepCmOttosen.INTERNAL_VARIABLES, cv.get(SlfepCmOttosen.INTERNAL_VARIABLES));
     previous.put(SlfepCmOttosen.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmOttosen.PLASTIC_STRAIN)));

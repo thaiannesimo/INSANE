@@ -403,6 +403,7 @@ public interface Assembler {
    * 
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: Fp[0] is related to equation 1.
+   * @param delta 
    * @return The Fp of this Assembler Model.
    * @throws Exception An exception can be thrown
    */

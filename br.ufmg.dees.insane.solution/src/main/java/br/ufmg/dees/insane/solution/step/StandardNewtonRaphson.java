@@ -192,6 +192,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
   
   /**Computes the unbalanced Forces
+   * @param delta 
    * @throws Exception
    */
   public void residue() throws Exception {

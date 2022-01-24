@@ -40,6 +40,7 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
     IVector strainVector = am.getActiveInternalVariablesVector(totalStrain.getTensor());
     Tensor tau = new Tensor(2);
     cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, strainVector);
+    
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
@@ -52,11 +53,12 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       // 2. - Checking the yielding condition and evaluating the residuals flow
       // rule and the
       // hardening law
-      // computing the elastic stresses
+      // computing the elastic stresses    
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, tau);
+      //
       filter.getApex(am, mat, cv);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);
@@ -64,7 +66,6 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       // computing the yielding condition
       double f = filter.getLoadingFunction(am, mat, cv, previous);
       // computing the residual flow rule
-   // computing the residual flow rule
       IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
 
       // checking the convergence of the process
@@ -120,7 +121,8 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
 
       k++;
     } while (!conv);
-
+    Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
+    cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 

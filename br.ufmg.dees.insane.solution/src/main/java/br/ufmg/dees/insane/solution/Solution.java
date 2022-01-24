@@ -254,7 +254,7 @@ public abstract class Solution extends Observable {
       } else if (solutionName.equals(InfluenceLine.class.getSimpleName())) {
         return new InfluenceLine();
       } else if (solutionName.equals(StaticEquilibriumPath.class.getSimpleName())) {
-        return new StaticEquilibriumPath();//LÍVIA - start
+         return new StaticEquilibriumPath();//LÍVIA - start
       } else if (solutionName.equals(StaticCyclicEquilibriumPath.class.getSimpleName())) {
         return new StaticCyclicEquilibriumPath();//LÍVIA - end
       } else if (solutionName.equals(ModalVibration.class.getSimpleName())) {

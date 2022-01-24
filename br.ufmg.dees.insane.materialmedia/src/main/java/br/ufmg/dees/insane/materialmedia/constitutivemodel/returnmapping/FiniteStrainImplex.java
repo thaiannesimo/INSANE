@@ -21,7 +21,7 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
 
   /** The tolerance used to verify plastic flow. */
   private final double tol = 0.00000001;
-  /** The number maximum of iteractions. */
+  /** The number maximum of iterations. */
   private final int maxIte = 1000;
   private boolean conv = false;
 
@@ -41,12 +41,13 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
     IVector strainVector = am.getActiveInternalVariablesVector(totalStrain.getTensor());
     Tensor tau = new Tensor(2);
     cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, strainVector);
+    
     // 1. - Initializing the variables
     int k = 0;
-    Tensor plasticStrain = new Tensor((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-    IVector alpha = new IVector((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-    double dGamma = 0.0;
-    cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
+    Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    Tensor plasticStrainInc = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN));
+    IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    double dGamma =  (double) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER);
     IVector q = null;
 
     do {
@@ -54,7 +55,7 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
       // rule and the
       // hardening law
       // computing the elastic stresses
-      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain.sub3(plasticStrainInc));
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, tau);
@@ -76,7 +77,7 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
       }
       if (k > maxIte) {
         conv = false;
-        throw new ReturnNotAchieved("Cutting-Plane");
+        throw new ReturnNotAchieved("IMPLEX");
       }
 
       // 3. Compute increment to plastic consistency parameter
@@ -100,14 +101,20 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
 
       dGamma += d2Gamma;
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
-
+      
       k++;
     } while (!conv);
     Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
+    
+    plasticStrainInc = plasticStrain.sub3((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    cv.put(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN, plasticStrainInc);
+    
+    plasticStrainInc = plasticStrain.sub3((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    cv.put(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN, plasticStrainInc);
     cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
-
+    
     double[] intvar = new double[3];
     intvar[0] = alpha.getElement(0);
     intvar[1] = q.getElement(0);

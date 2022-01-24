@@ -97,17 +97,12 @@ public class FiniteStrainCuttingPlane extends ReturnMappingAlgorithm {
       plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-      // IVector internalVariablesINC =
-      // filter.getInternalVariblesIncrements(aux4, am);
-      // IVector internalVariablesINC =
-      // filter.getInternalVariblesIncrements(aux4, am);
-      // alpha = alpha.add2(internalVariablesINC);
       alpha = alpha.add2(aux4);
       cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
       dGamma += d2Gamma;
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
-
+      
       k++;
     } while (!conv);
     Tensor sigma = tau.scale(1 / gradStrain.determinantLu());

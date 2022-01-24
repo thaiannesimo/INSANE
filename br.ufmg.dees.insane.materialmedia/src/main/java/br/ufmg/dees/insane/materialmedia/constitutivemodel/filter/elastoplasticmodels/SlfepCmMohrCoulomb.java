@@ -608,6 +608,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     previous.put(SlfepCmMohrCoulomb.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmMohrCoulomb.ALPHA, aux);
     previous.put(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmMohrCoulomb.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, 0.0);
     double k0 = ((DruckerPrager) mat).getMaterialValues(DruckerPrager.YIELDING);
     previous.put(SlfepCmMohrCoulomb.KAPPA, k0);
@@ -618,6 +619,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     cv.put(SlfepCmMohrCoulomb.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmMohrCoulomb.ALPHA, aux);
     cv.put(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmMohrCoulomb.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmMohrCoulomb.KAPPA, k0);
     cv.put(SlfepCmMohrCoulomb.APEX, false);
@@ -632,6 +634,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     previous.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, cv.get(SlfepCmMohrCoulomb.LOADING_FUNCTION));
     previous.put(SlfepCmMohrCoulomb.KAPPA, cv.get(SlfepCmMohrCoulomb.KAPPA));
     previous.put(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER, cv.get(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmMohrCoulomb.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmMohrCoulomb.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmMohrCoulomb.ALPHA, cv.get(SlfepCmMohrCoulomb.ALPHA));
     previous.put(SlfepCmMohrCoulomb.INTERNAL_VARIABLES, cv.get(SlfepCmMohrCoulomb.INTERNAL_VARIABLES));
     previous.put(SlfepCmMohrCoulomb.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmMohrCoulomb.PLASTIC_STRAIN)));

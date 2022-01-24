@@ -75,7 +75,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String Y_MAX = "Y_MAX";  
   public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";  
   public static final String Y = "Y";  
-  public static final String PSI_0 = "PSI_0";  
+  public static final String PSI_0 = "PSI_0"; 
+  public static final String DELTA_PLASTIC_STRAIN = "DELTA_PLASTIC_STRAIN"; 
   public static final double ZERO = 0.00000000001;
 
   /** Constructs this Constitutive Model. */

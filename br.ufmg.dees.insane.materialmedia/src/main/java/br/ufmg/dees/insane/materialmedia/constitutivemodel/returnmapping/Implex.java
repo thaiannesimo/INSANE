@@ -63,13 +63,14 @@ public class Implex extends ReturnMappingAlgorithm {
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-    IVector alpha = new IVector((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-    double dGamma = 0.0;
+    Tensor plasticStrainInc = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN));
+    IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    double dGamma =  (double) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER);
     IVector q = null;
 
     do {
       // 2. - Compute stresses, hardening moduli, and yield function
-      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain.sub3(plasticStrainInc));
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
@@ -120,6 +121,8 @@ public class Implex extends ReturnMappingAlgorithm {
       k++;
     } while (!conv);
 
+    plasticStrainInc = plasticStrain.sub3((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    cv.put(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN, plasticStrainInc);
     cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 

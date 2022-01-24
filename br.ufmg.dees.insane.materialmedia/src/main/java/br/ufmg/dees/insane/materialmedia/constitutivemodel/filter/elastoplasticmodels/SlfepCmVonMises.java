@@ -353,7 +353,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
    * @param cv cv
    * @return Tensor
    */
-  public Tensor getTangentConsistent1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor tangentOperator = new Tensor(4);
     if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
       Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
@@ -383,7 +383,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
       Tensor aux4 = elasticTensor.add2(aux3);
       tangentOperator = new Tensor(aux4);
 
-    }
+    } else { tangentOperator = this.getElasticTensor(am, mat, cv); }
     return tangentOperator;
   }
 
@@ -562,6 +562,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmVonMises.ALPHA, aux);
     previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmVonMises.KAPPA, k0);
@@ -572,6 +573,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     cv.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmVonMises.ALPHA, aux);
     cv.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmVonMises.KAPPA, k0);
 
@@ -585,6 +587,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     previous.put(SlfepCmVonMises.LOADING_FUNCTION, cv.get(SlfepCmVonMises.LOADING_FUNCTION));
     previous.put(SlfepCmVonMises.KAPPA, cv.get(SlfepCmVonMises.KAPPA));
     previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMises.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmVonMises.ALPHA, cv.get(SlfepCmVonMises.ALPHA));
     previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, cv.get(SlfepCmVonMises.INTERNAL_VARIABLES));
     previous.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN)));

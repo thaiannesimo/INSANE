@@ -170,14 +170,22 @@ public class PlaneStress extends NonLinearPlane implements Serializable {
     s.setElement(0, 0, a.getElement(0, 0));
     s.setElement(1, 1, a.getElement(0, 1));
     s.setElement(0, 1, a.getElement(0, 2));
+    s.setElement(1, 0, a.getElement(0, 2));
 
     s.setElement(3, 3, a.getElement(1, 0));
     s.setElement(4, 4, a.getElement(1, 1));
     s.setElement(3, 4, a.getElement(1, 2));
+    s.setElement(3, 4, a.getElement(2, 1));
 
     s.setElement(0, 3, a.getElement(2, 0));
     s.setElement(1, 4, a.getElement(2, 1));
     s.setElement(0, 4, a.getElement(2, 2));
+    s.setElement(1, 3, a.getElement(2, 1));
+    
+    s.setElement(3, 0, a.getElement(2, 0));
+    s.setElement(3, 1, a.getElement(2, 1));
+    s.setElement(4, 1, a.getElement(2, 1));
+    s.setElement(4, 0, a.getElement(2, 2));
 
     return s;
   }

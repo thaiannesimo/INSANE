@@ -775,7 +775,8 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmRankine.PLASTIC_STRAIN, new Tensor(2));
     previous.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmRankine.ALPHA, aux);
-    previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0); 
+    previous.put(SlfepCmRankine.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmRankine.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmRankine.KAPPA, k0);
@@ -786,6 +787,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     cv.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmRankine.ALPHA, aux);
     cv.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmRankine.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmRankine.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmRankine.KAPPA, k0);
 
@@ -799,6 +801,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmRankine.LOADING_FUNCTION, cv.get(SlfepCmRankine.LOADING_FUNCTION));
     previous.put(SlfepCmRankine.KAPPA, cv.get(SlfepCmRankine.KAPPA));
     previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, cv.get(SlfepCmRankine.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmRankine.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmRankine.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmRankine.ALPHA, cv.get(SlfepCmRankine.ALPHA));
     previous.put(SlfepCmRankine.INTERNAL_VARIABLES, cv.get(SlfepCmRankine.INTERNAL_VARIABLES));
     previous.put(SlfepCmRankine.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmRankine.PLASTIC_STRAIN)));

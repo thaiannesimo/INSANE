@@ -672,6 +672,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
     previous.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmTresca.ALPHA, aux);
     previous.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmTresca.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     previous.put(SlfepCmTresca.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmTresca.KAPPA, k0);
@@ -682,6 +683,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
     cv.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmTresca.ALPHA, aux);
     cv.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmTresca.DELTA_PLASTIC_STRAIN,  new Tensor(2));
     cv.put(SlfepCmTresca.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmTresca.KAPPA, k0);
 
@@ -695,6 +697,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
     previous.put(SlfepCmTresca.LOADING_FUNCTION, cv.get(SlfepCmTresca.LOADING_FUNCTION));
     previous.put(SlfepCmTresca.KAPPA, cv.get(SlfepCmTresca.KAPPA));
     previous.put(SlfepCmTresca.PLASTIC_MULTIPLIER, cv.get(SlfepCmTresca.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmTresca.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmTresca.DELTA_PLASTIC_STRAIN)));
     previous.put(SlfepCmTresca.ALPHA, cv.get(SlfepCmTresca.ALPHA));
     previous.put(SlfepCmTresca.INTERNAL_VARIABLES, cv.get(SlfepCmTresca.INTERNAL_VARIABLES));
     previous.put(SlfepCmTresca.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmTresca.PLASTIC_STRAIN)));
