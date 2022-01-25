@@ -3,12 +3,14 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveModel {
+public class CohesiveCrackUnidimensionalConstitutiveModel extends UnifiedConstitutiveModel {
   
   private static final long serialVersionUID = 1L;
   
@@ -16,7 +18,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
   
   private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
   private static final String SECANT_MODULUS = "SECANT_MODULUS";
-
+  private UnifiedConstitutiveModelFilter filter = new SlfConstitutiveModelFilter();
  
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -121,6 +123,14 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     this.label = label;
   }
 
+  public UnifiedConstitutiveModelFilter getFilter() {
+    return filter;
+  }
+
+  public void setFilter(UnifiedConstitutiveModelFilter filter) {
+    this.filter = filter;
+  }
+  
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 
@@ -157,5 +167,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends ConstitutiveMo
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, aux);
 
   }
+
+
 
 }
