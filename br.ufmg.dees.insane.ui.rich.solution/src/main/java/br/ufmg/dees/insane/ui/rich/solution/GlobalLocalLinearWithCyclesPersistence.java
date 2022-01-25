@@ -22,12 +22,13 @@ import java.util.ArrayList;
 
 public class GlobalLocalLinearWithCyclesPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
+  //static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
+  static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ4\\ProblemaCompletoQ4EnrNovo";
+  //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ4\\ProblemaCompletoQ4EnrNovo";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
-  //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\Modelo Completo Placa\\ModeloCompletoPlacaQ4\\PlacaCompQ4Enr";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMistoQ4EnrNovo";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------

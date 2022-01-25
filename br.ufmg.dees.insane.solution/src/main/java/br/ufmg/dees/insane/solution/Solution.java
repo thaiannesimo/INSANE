@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.notifications.EventNotifier;
 import br.ufmg.dees.insane.util.values.ValueCombination;

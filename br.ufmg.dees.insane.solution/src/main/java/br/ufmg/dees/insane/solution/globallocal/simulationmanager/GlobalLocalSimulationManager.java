@@ -139,6 +139,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The local assembler. */
   protected Assembler localAssembler;
+  
+  
+  /** The nodal force model assembler. */
+  //protected Assembler nodalForceAssembler;
 
   // BEGIN GMF - Crack Propagation
 
@@ -295,6 +299,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // GlobalLocalLinearWithCyclesSimulationManager
     if (glsmType.equals(GlobalLocalLinearWithCyclesSimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearWithCyclesSimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+    
+    // The Global Local Simulation Manager
+    // CoupleGlobalLocalSimulationManager
+    if (glsmType.equals(CoupleGlobalLocalSimulationManager.class.getSimpleName())) {
+      glSimulationManager = new CoupleGlobalLocalSimulationManager();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       glSimulationManager.setGlobalProblemSetuper(globalSetuper);
