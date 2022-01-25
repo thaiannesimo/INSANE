@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmGenericFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -18,7 +19,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends UnifiedConstit
   
   private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
   private static final String SECANT_MODULUS = "SECANT_MODULUS";
-  private UnifiedConstitutiveModelFilter filter = new SlfConstitutiveModelFilter();
+  private UnifiedConstitutiveModelFilter filter = new SlfiCmGenericFilter();
  
   @Override
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
