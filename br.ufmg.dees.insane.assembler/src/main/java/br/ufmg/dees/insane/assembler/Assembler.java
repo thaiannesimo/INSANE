@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
@@ -793,6 +793,16 @@ public interface Assembler {
      * @throws Exception exception in case 
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
+      
+      if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new PhaseFieldFemAssemblerSparse();
+          default:
+            return new PhaseFieldFemAssembler();
+        }
+                
+      }
 
       if (m instanceof XFemModel) {
         return new XFemAssembler();

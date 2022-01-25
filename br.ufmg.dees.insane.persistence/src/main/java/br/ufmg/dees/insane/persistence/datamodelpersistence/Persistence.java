@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
@@ -83,6 +84,7 @@ import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
@@ -128,6 +130,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGh
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
@@ -164,6 +170,8 @@ import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
@@ -255,12 +263,12 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The file path.
    */
-  private String path = "";
+  protected String path = "";
 
   /**
    * The file name.
    */
-  private String fileName = "model";
+  protected String fileName = "model";
 
   /**
    * The sub-path.
@@ -282,7 +290,7 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The geometric model.
    */
-  private HalfEdgeDataStructure geometricModel;
+  protected HalfEdgeDataStructure geometricModel;
 
   /**
    * A list of materials.
@@ -604,6 +612,10 @@ public abstract class Persistence extends Observable implements Observer {
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
+          step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
+          step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
         } else {
           throw new Exception("Invalid Step Class");
         }
@@ -666,6 +678,13 @@ public abstract class Persistence extends Observable implements Observer {
           step.setLoadFactorMultiplier(Double.parseDouble(text));
         } else {
           step.setLoadFactorMultiplier(1.0);
+        }
+        
+        // Read "<GlobalTolerance ...>" -- In phase-field models
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "GlobalTolerance"));
+        if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
         }
 
         ((StaticEquilibriumPath) solution).setStep(step);
@@ -2526,6 +2545,12 @@ public abstract class Persistence extends Observable implements Observer {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text));
             }
+            // Read "<BulkModulus ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BulkModulus"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Material.BULK_MODULUS, Double.parseDouble(text));
+            }
             // Read "<ShearFactor ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
             if (!(xmlElement == null)) {
@@ -3239,6 +3264,78 @@ public abstract class Persistence extends Observable implements Observer {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
+            
+            //LIVIA PHASE-FIELD START
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LENGTH_SCALE"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE, Double.parseDouble(text));
+            }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY, Double.parseDouble(text));
+            }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "PlasticEnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              EnergeticDegradationFunction gp = EnergeticDegradationFunction.createInstance(text);
+              ((VonMisesPhaseField) mat).setGp(gp);
+            }
+            
+            //Read "<GeometricCrackFunction ...>" used in Phase Field materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeometricCrackFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getFirstChildWithName(new QName(ns, "GCFClass")).getText().trim();
+              Iterator<Node> geoCrackItr = xmlElement.getChildElements();
+              HashMap<String, Double> geoCrackValues = new HashMap<>();
+              while (geoCrackItr.hasNext()) {
+                OMElement prop = (OMElement) geoCrackItr.next();
+                if (prop.getLocalName().trim().equals("GCFClass")){
+                  continue;
+                } else {
+                  geoCrackValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              GeometricCrackFunction alpha = GeometricCrackFunction.createInstance(text, geoCrackValues);
+              ((PhaseFieldGeneralMaterial) mat).setAlpha(alpha);
+            }
+            
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EnergeticDegradationFunction"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getFirstChildWithName(new QName(ns, "EDFClass")).getText().trim();
+              Iterator<Node> energItr = xmlElement.getChildElements();
+              HashMap<String, Double> energDegValues = new HashMap<>();
+              while (energItr.hasNext()) {
+                OMElement prop = (OMElement) energItr.next();
+                if (prop.getLocalName().trim().equals("EDFClass")) {
+                  continue;
+                } else {
+                  energDegValues.put(prop.getLocalName(), Double.valueOf(prop.getText()));
+                }
+              }
+              EnergeticDegradationFunction g = EnergeticDegradationFunction.createInstance(text, energDegValues);
+              if (g.requiresMatProperties()) {
+                try {
+                  g.setMaterialProperties(mat.getMaterialValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              if (g.requiresGeoCrackProperties()) {
+                try {
+                  g.setGeoCrackProperties(((PhaseFieldGeneralMaterial) mat).getAlpha().getGeoCrackFuncValues());
+                } catch (Exception e1) {
+                  e1.printStackTrace();
+                }
+              }
+              g.initVariables();
+              ((PhaseFieldGeneralMaterial) mat).setG(g);
+            }
+     
+            //LIVIA PHASE-FIELD END
 
             //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
@@ -4519,6 +4616,9 @@ public abstract class Persistence extends Observable implements Observer {
           } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
             PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
             dg = xFemPdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
+            PrescribedDegeneration pfPdg = new PhaseFieldPrescribedDegeneration();
+            dg = pfPdg;
           } else {
             throw new Exception("Invalid Degeneration Class");
           }
@@ -5592,5 +5692,7 @@ public abstract class Persistence extends Observable implements Observer {
   public abstract void setCsvBaseFileName(String aux);
 
   public abstract void fillCsvFilesFromInputData();
+
+  public abstract void fillVtkFilesFromInputData();
 
 }

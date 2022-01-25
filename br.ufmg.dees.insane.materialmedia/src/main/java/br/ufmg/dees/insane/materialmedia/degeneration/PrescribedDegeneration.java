@@ -33,7 +33,9 @@ import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
+import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
@@ -359,6 +361,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
+    if(am instanceof PlaneStrainPhaseFieldStaggeredSolver || am instanceof PlaneStressPhaseFieldStaggeredSolver) {
+      return false;
+    }
     return true;
   }
 

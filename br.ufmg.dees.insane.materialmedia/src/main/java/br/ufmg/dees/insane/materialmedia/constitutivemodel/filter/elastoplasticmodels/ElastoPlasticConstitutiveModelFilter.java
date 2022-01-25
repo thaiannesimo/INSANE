@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnM
 //import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -57,11 +58,33 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   public static final String STRESS_TENSOR = "STRESS_TENSOR";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  public static final String STRAIN_MATRIX = "STRAIN_MATRIX";
   public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
   public static final String KAPPA = "KAPPA";
   public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
   public static final String J_ACT = "J_ACT";
   public static final String DUAL_INTERNAL_VARIABLES = "DUAL_INTERNAL_VARIABLES";
+  //Phase Field hash maps
+  public static final String PHI = "PHI";  
+  public static final String PHI_X = "PHI_X";  
+  public static final String PHI_Y = "PHI_Y";  
+  public static final String DELTA_PHI = "DELTA_PHI";  
+  public static final String G_PHI = "G_PHI";  
+  public static final String G_P_PHI = "G_P_PHI";  
+  public static final String Y_MAX = "Y_MAX";  
+  public static final String Y_PLASTIC_MAX = "Y_PLASTIC_MAX";  
+  public static final String Y = "Y";  
+  public static final String PSI_0 = "PSI_0";  
+  public static final double ZERO = 0.00000000001;
+  public static final String P_POSITIVE = "P_POSITIVE";  
+  public static final String P_NEGATIVE = "P_NEGATIVE";  
+  public static final String PSI0_POSITIVE = "PSI0_POSITIVE";  
+  public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";  
+  public static final String TR_STRAINS = "TR_STRAINS";
+  public static final String ACTIVE_TR_STRAINS = "ACTIVE_TR_STRAINS";
+  public static final String TR_ELASTIC_STRAINS = "TR_ELASTIC_STRAINS";
+  public static final String ACTIVE_TR_ELASTIC_STRAINS = "ACTIVE_TR_ELASTIC_STRAINS";
+  public static final String TANGENT_CONSTITUTIVE_TENSOR = "TANGENT_CONSTITUTIVE_TENSOR";
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
@@ -73,6 +96,10 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, am, mat, cv, previous);
   }
   
+  public double getEffectivePlasticWork(HashMap<Object, Object> cv, Material mat) {
+    return mat.getMaterialValues(PhaseFieldGeneralMaterial.W_0);
+  }
+  
   /**
    * getElasticTensor.
    * @param am The analysis model.
@@ -82,6 +109,24 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+  }
+  
+  /** This methods calculates sigma trial for the return algorithm.
+   * @param filter the constitutive model filter.
+   * @param am analysis model.
+   * @param e strain vector.
+   * @param mat material
+   * @param cv constitutive variables (current).
+   * @param previous contitutive variables (previous).
+   * @return
+   */
+  public Tensor getSigma(Tensor plasticStrain, AnalysisModel am, IVector e, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    Tensor totalStrain = new Tensor(2);
+    totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+    Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
+    return sigma;
   }
 
   /**

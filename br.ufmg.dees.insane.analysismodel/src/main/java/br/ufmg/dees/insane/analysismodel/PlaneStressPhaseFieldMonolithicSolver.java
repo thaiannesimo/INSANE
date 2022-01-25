@@ -6,11 +6,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 /**
  * This class represents a plane stress analysis model for a monolithic phase-field solver.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since May, 2020
  *
  */
-public class MonPFPlaneStress extends Plane {
+public class PlaneStressPhaseFieldMonolithicSolver extends PlaneStress {
 
   
   private static final long serialVersionUID = 1L;
@@ -163,4 +163,31 @@ public class MonPFPlaneStress extends Plane {
     return this.getClass().getSimpleName();
   }
 
+  /** This method returns the number of standard internal variables (strains).
+   * @return number of standard internal variables.
+   */
+  public int getNumberOfStandardInternalVariables() {
+    return 3;
+  }
+
+  /** This method returns the number of standard dual internal variables (stresses).
+   * @return number of standard dual internal variables.
+   */
+  public int getNumberOfStandardDualInternalVariables() {
+    return 3;
+  }
+  
+  /** This method returns the number of phase field internal variables (phi and its derivatives).
+   * @return number of phase field internal variables.
+   */
+  public int getNumberOfPhaseFieldInternalVariables() {
+    return 3;
+  }
+
+  /** This method returns the number of phase field dual internal variables (?).
+   * @return number of phase field dual internal variables.
+   */
+  public int getNumberOfPhaseFieldDualInternalVariables() {
+    return 3;
+  }
 }

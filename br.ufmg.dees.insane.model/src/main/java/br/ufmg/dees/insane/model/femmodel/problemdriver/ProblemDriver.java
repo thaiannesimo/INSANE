@@ -39,7 +39,10 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScn
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.GeometricallyNonlinearTotalLagrangianSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
@@ -648,6 +651,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) {
       return new MicromorphicMediaPhysicallyNonLinear();
     }
+    if (s.equals(PhaseFieldPhysicallyNonLinear.class.getSimpleName())) {
+    return new PhaseFieldPhysicallyNonLinear();
+    }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();
     }
@@ -665,6 +671,18 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(PhysicallyNonlinearMeshfreeSolidMech.class.getSimpleName())) {
       return new PhysicallyNonlinearMeshfreeSolidMech();
+    }    
+    if (s.equals(PhaseFieldPhysicallyNonLinearMeshfree.class.getSimpleName())) {
+      return new PhaseFieldPhysicallyNonLinearMeshfree();
+    }
+    if (s.equals(PhaseFieldPhysicallyNonLinearSmoothedPim.class.getSimpleName())) {
+      return new PhaseFieldPhysicallyNonLinearSmoothedPim();
+    }
+    if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagrangianSmoothedPim();
+    }
+    if (s.equals(GeometricallyNonlinearTotalLagragianSolidPlaneFem.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagragianSolidPlaneFem();
     }
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();
