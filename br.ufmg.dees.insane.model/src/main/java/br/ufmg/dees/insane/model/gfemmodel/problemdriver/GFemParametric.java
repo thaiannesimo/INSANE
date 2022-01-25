@@ -1309,10 +1309,10 @@ public class GFemParametric extends SolidMech {
       Element localElement = le.next();
       ListIterator<Degeneration> gns = localElement.getDegenerations().listIterator();
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) localElement.getAnalysisModel();
-      EnrichedShape shape = (EnrichedShape) element.getShape();
+      // EnrichedShape shape = (EnrichedShape) element.getShape();
       EnrichedShape shapeSon = (EnrichedShape) localElement.getShape();
 
-      IMatrix cartesianNodalCoordsMatrix = localElement.getLocalCartesianNodalCoordsMatrix();
+      IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
 
       // Loop over integration points:
       while (gns.hasNext()) {
@@ -1320,20 +1320,20 @@ public class GFemParametric extends SolidMech {
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 
         // 1) The terms from the auxiliary field:
-        IVector auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, fractureMode); // eps_11;
+        IVector auxEpslonState2 = this.getAuxEpslonState2(localElement, naturalCoords, fractureMode); // eps_11;
         // eps_22;
         // eps_12
-        IVector auxStressState2 = this.getAuxStressState2(element, naturalCoords, fractureMode);// sig_11;
+        IVector auxStressState2 = this.getAuxStressState2(localElement, naturalCoords, fractureMode);// sig_11;
         // sig_22;
         // sig_12
-        IMatrix auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, fractureMode); // [u,x1
+        IMatrix auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(localElement, naturalCoords, fractureMode); // [u,x1
         // u,x2];
         // [v,x1
         // v,x2]
 
         // Derivatives of weight function q
-        IVector dqCrackTipSystem = this.getdQ(element, degeneration); // q,x1;
-                                                                      // q,x2
+        IVector dqCrackTipSystem = this.getdQ(localElement, degeneration); // q,x1;
+        // q,x2
 
         IVector aux1 = new IVector(3);
 
@@ -1343,11 +1343,11 @@ public class GFemParametric extends SolidMech {
 
         IVector aux2 = new IVector(3);
 
-        aux2.setElement(0, auxEpslonState2.getElement(0) * dqCrackTipSystem.getElement(0));
-        aux2.setElement(1,  auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
-        aux2.setElement(2, 2.0* auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(0, -1.0 * auxEpslonState2.getElement(0) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(1, -1.0 * auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(2, -2.0 * auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
 
-        IVector eps_zero = aux1.sub2(aux2);
+        IVector eps_zero = aux1.add2(aux2);
 
         IVector b = new IVector(2);
 
@@ -1358,44 +1358,67 @@ public class GFemParametric extends SolidMech {
 
         // 2-a) (DB)^T
 
-        IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, localElement);
-        final IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, localElement);
-        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        // IMatrix shapeFunction = shape.getShapeFunction(naturalCoords,
+        // localElement);
+        // final IMatrix originalDerivedShapeFunction =
+        // shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+        // cartesianNodalCoordsMatrix);
+        // IMatrix derivedShapeFunction =
+        // shape.getDerivedShapeFunction(naturalCoords, localElement);
+        // IMatrix secondDerivedShapeFunction =
+        // shape.getSecondDerivedShapeFunction(naturalCoords,
+        // cartesianNodalCoordsMatrix);
+        //
+        // IMatrix matrixB =
+        // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
+        // secondDerivedShapeFunction, shapeFunction,
+        // cartesianNodalCoordsMatrix);// matrixB:
+        // // 3x8
+        // matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 
-        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);// matrixB:
-                                                                                                                                                                  // 3x8
-        matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-        IMatrix matrixC = null;
+        // The local element (son) call this methods to calculate the B matrix
+        // of
+        // the global (father) element // GMF
+        IMatrix matrixB;
+        IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(naturalCoords, localElement);
+        IMatrix secondDerivedShapeFunction = localElement.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
+        IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
+        matrixB = ((GFemAnalysisModel) localElement.getAnalysisModel()).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cN);
+        matrixB = localElement.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+        IMatrix matrixD = null;
         try {
-          matrixC = degeneration.mountC();
+          matrixD = degeneration.mountC();
         } catch (Exception e3) {
           // TODO Auto-generated catch block
           e3.printStackTrace();
         }
-        IMatrix BTranspD = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
-        BTranspD.mulTransposeLeft(matrixB, matrixC);
-//        dBTransp.mul(matrixC, matrixB);
-//        dBTransp.transpose();
+        IMatrix BTranspD = new IMatrix(matrixB.getNumCol(), matrixD.getNumCol());
+        BTranspD.mulTransposeLeft(matrixB, matrixD);
+        // dBTransp.mul(matrixC, matrixB);
+        // dBTransp.transpose();
 
         // 2-b) LN
 
-        IMatrix lNtransp = this.getlN(matrixB);
+        // IMatrix lNtransp = this.getlN(matrixB);
 
-        lNtransp.transpose();
+        IMatrix lNtransp2 = this.getlN(localElement, degeneration);
+
+        lNtransp2.transpose();
 
         // 3) Multiplying the terms from the auxiliary field and the shape
         // functions:
 
         IVector e1 = BTranspD.mul(eps_zero);
 
-        IVector e2 = lNtransp.mul(b);
+        IVector e2 = lNtransp2.mul(b);
 
         IVector e = e1.add2(e2);
 
-        double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cN);
         if (localElement.isRedefined()) {
           jac = 1.0;
         }
@@ -1407,14 +1430,138 @@ public class GFemParametric extends SolidMech {
         // E*/2:
 
         double e_modified = this.getElasticModule(localElement);
-        e.scale(0.5*e_modified);
-        
+        e.scale(e_modified / 2.0);
+
         feq.add(e);
 
       }
     }
 
     return feq;
+  }
+
+  public double getKi(Element element, int fractureMode) {
+    double kI = 0.0;
+
+    ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+      Element localElement = le.next();
+      ListIterator<Degeneration> gns = localElement.getDegenerations().listIterator();
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) localElement.getAnalysisModel();
+      // EnrichedShape shape = (EnrichedShape) element.getShape();
+      EnrichedShape shapeSon = (EnrichedShape) localElement.getShape();
+
+      IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+
+      // Loop over integration points:
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // 1) The terms from the auxiliary field:
+        IVector auxEpslonState2 = this.getAuxEpslonState2(localElement, naturalCoords, fractureMode); // eps_11;
+        // eps_22;
+        // eps_12
+        IVector auxStressState2 = this.getAuxStressState2(localElement, naturalCoords, fractureMode);// sig_11;
+        // sig_22;
+        // sig_12
+        IMatrix auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(localElement, naturalCoords, fractureMode); // [u,x1
+        // u,x2];
+        // [v,x1
+        // v,x2]
+
+        // Derivatives of weight function q
+        IVector dqCrackTipSystem = this.getdQ(localElement, degeneration); // q,x1;
+        // q,x2
+
+        IVector aux1 = new IVector(3);
+
+        aux1.setElement(0, auxGradDisplacementsState2.getElement(0, 0) * dqCrackTipSystem.getElement(0));
+        aux1.setElement(1, auxGradDisplacementsState2.getElement(1, 0) * dqCrackTipSystem.getElement(1));
+        aux1.setElement(2, auxGradDisplacementsState2.getElement(1, 0) * dqCrackTipSystem.getElement(0) + auxGradDisplacementsState2.getElement(0, 0) * dqCrackTipSystem.getElement(1));
+
+        IVector aux2 = new IVector(3);
+
+        aux2.setElement(0, -1.0 * auxEpslonState2.getElement(0) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(1, -1.0 * auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(2, -2.0 * auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
+
+        IVector eps_zero = aux1.add2(aux2);
+
+        IVector b = new IVector(2);
+
+        b.setElement(0, auxStressState2.getElement(0) * dqCrackTipSystem.getElement(0) + auxStressState2.getElement(2) * dqCrackTipSystem.getElement(1));
+        b.setElement(1, auxStressState2.getElement(2) * dqCrackTipSystem.getElement(0) + auxStressState2.getElement(1) * dqCrackTipSystem.getElement(1));
+
+        // 2) The terms from the shape functions:
+
+        // 2-a) (DB)^T
+
+        IMatrix matrixB;
+        IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(naturalCoords, localElement);
+        IMatrix secondDerivedShapeFunction = localElement.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
+        IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
+        matrixB = ((GFemAnalysisModel) localElement.getAnalysisModel()).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cN);
+        matrixB = localElement.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+        IMatrix matrixD = null;
+        try {
+          matrixD = degeneration.mountC();
+        } catch (Exception e3) {
+          // TODO Auto-generated catch block
+          e3.printStackTrace();
+        }
+        IMatrix BTranspD = new IMatrix(matrixB.getNumCol(), matrixD.getNumCol());
+        BTranspD.mulTransposeLeft(matrixB, matrixD);
+        // dBTransp.mul(matrixC, matrixB);
+        // dBTransp.transpose();
+
+        // 2-b) LN
+
+        // IMatrix lNtransp = this.getlN(matrixB);
+
+        IMatrix lNtransp2 = this.getlN(localElement, degeneration);
+
+        lNtransp2.transpose();
+
+        // 3) Multiplying the terms from the auxiliary field and the shape
+        // functions:
+
+        IVector e1 = BTranspD.mul(eps_zero);
+
+        IVector e2 = lNtransp2.mul(b);
+
+         IVector e = e1.add2(e2);
+         
+         IVector displ = new IVector(element.getStateVariables());
+         double k = e.dot(displ);
+       
+        
+        
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cN);
+        if (localElement.isRedefined()) {
+          jac = 1.0;
+        }
+        double coeff = localElement.getElmCoefficient();
+
+        // Computing vector e in the current integration point:
+        k = k*weight * jac * integrationFactor * coeff;
+
+        // E*/2:
+
+        double e_modified = this.getElasticModule(localElement);
+        k = k*(e_modified / 2.0);
+
+        kI+= k;
+
+      }
+    }
+
+    return kI;
+
   }
 
   public double getElasticModule(Element localElement) {
@@ -1451,6 +1598,33 @@ public class GFemParametric extends SolidMech {
       lN.setElement(1, (i + 1), aux);
 
     }
+
+    return lN;
+  }
+
+  public IMatrix getlN(Element element, Degeneration deg) {
+
+    double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+
+    // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
+    IMatrix dG = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords, element);
+
+    // DG matrix (considering enrichment)
+
+    int nGl = dG.getNumCol();
+
+    IMatrix matrixB = new IMatrix(4, nGl * 2);
+
+    for (int i = 0; i < nGl; i++) {
+      matrixB.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
+      matrixB.setElement(1, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
+      matrixB.setElement(2, ((2 * i)), dG.getElement(2, i)); // du/dy
+      matrixB.setElement(3, ((2 * i) + 1), dG.getElement(3, i)); // dy/dy
+    }
+
+    IMatrix lN = new IMatrix(2, matrixB.getNumCol());
+    lN.setRow(0, matrixB.getRowInVectorForm(0));
+    lN.setRow(1, matrixB.getRowInVectorForm(1));
 
     return lN;
   }
@@ -1562,21 +1736,20 @@ public class GFemParametric extends SolidMech {
 
     double poisson = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_POISSON);
 
-    IPoint3d crackTipCoords = crack.getLastPoint();
+    double[] crackTipCoords = crack.getLastPoint().getCoords();
 
     // Aqui usamos o elemento filho, para transformar em coordenadas
     // cartesianas:
 
     double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
 
-    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords.getCoords(), natCoordsInCartesian);
+    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords, natCoordsInCartesian);
 
     double r = geometricProperties.get(0);
 
     double theta = geometricProperties.get(1);
 
     theta = theta - thetaCrack;
-
     if (theta > Math.PI) {
       theta = theta - 2 * Math.PI;
     } else if (theta < -Math.PI) {
@@ -1595,7 +1768,9 @@ public class GFemParametric extends SolidMech {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
+    // double e = this.getElasticModule();
     double e = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_E);
+
     // The Kolosov coefficient
     double k = 0;
     if (element.getAnalysisModel() instanceof PlaneStress) {
@@ -1666,14 +1841,14 @@ public class GFemParametric extends SolidMech {
 
     double poisson = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_POISSON);
 
-    IPoint3d crackTipCoords = crack.getLastPoint();
+    double[] crackTipCoords = { crack.getLastPoint().getX(), crack.getLastPoint().getY() };
 
     // Aqui usamos o elemento local, para transformar em coordenadas
     // cartesianas:
 
     double[] natCoordsInCartesian = element.getCartesianPointCoords(g).getVector();
 
-    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords.getCoords(), natCoordsInCartesian);
+    ArrayList<Double> geometricProperties = this.geometricProperties(crackTipCoords, natCoordsInCartesian);
 
     double r = geometricProperties.get(0);
 
@@ -1767,7 +1942,7 @@ public class GFemParametric extends SolidMech {
 
     double thetaCrack = crack.getLastTheta0();
 
-    double[] crackTipCoords = crack.getLastPoint().getCoords();
+    double[] crackTipCoords = { crack.getLastPoint().getX(), crack.getLastPoint().getY() };
 
     double[] natCoordsInCartesian = e.getCartesianPointCoords(g).getVector();
 
@@ -1895,6 +2070,8 @@ public class GFemParametric extends SolidMech {
 
     }
 
+    double radius = this.getRadius(element);
+
     ArrayList<Double> q = new ArrayList<Double>();
 
     // Aqui, coordenadas nodais do elemento global: usar element
@@ -1909,7 +2086,7 @@ public class GFemParametric extends SolidMech {
 
       double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
 
-      if (rad <= this.getRadius(element)) {
+      if (rad <= radius) {
         q.add(1.0);
 
       } else {
@@ -1967,9 +2144,7 @@ public class GFemParametric extends SolidMech {
     // The rotation matrix:
     IMatrix rotationMatrix = new IMatrix(2, 2);
 
-    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
-
-    double theta = crack.getLastTheta0();
+    double theta = ((NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK)).getLastTheta0();
 
     rotationMatrix.setElement(0, 0, Math.cos(theta));
     rotationMatrix.setElement(0, 1, Math.sin(theta));

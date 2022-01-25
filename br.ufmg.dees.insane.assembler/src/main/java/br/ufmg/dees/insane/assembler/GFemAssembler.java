@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -407,7 +408,7 @@ public class GFemAssembler extends FemAssembler {
     efv.zero();
 
     if (((GFemModel) this.getModel()).isDualProblem()) {
-   
+
       System.out.println("\nAssembling Ep - Dual problem:");
       efv = this.getEpDualProblem();
     }
@@ -535,6 +536,7 @@ public class GFemAssembler extends FemAssembler {
 
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
+
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
 
@@ -542,7 +544,7 @@ public class GFemAssembler extends FemAssembler {
 
       if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
         if ((Boolean) ((GFemElement) element).getElementValues(GFemElement.DUAL_PROBLEM_ELEMENT)) {
-          
+
           System.out.println("getEDualProblem(), element " + element.getLabel());
           e = ((GFemElement) element).getEDualProblem();
 
@@ -574,6 +576,7 @@ public class GFemAssembler extends FemAssembler {
 
         }
       }
+
     }
 
     return (efv);

@@ -172,8 +172,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     Element crackTipElement = null;
 
-    ListIterator<Element> elements = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel().getElementsList().listIterator();
-    IPoint3d crackTipPoint = ((GFemModel) this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0).getLastPoint();
+    ListIterator<Element> elements = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getDualGlobalModel().getElementsList().listIterator();
+    IPoint3d crackTipPoint = ((GFemModel) this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getDualGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0).getLastPoint();
 
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -346,6 +346,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       localElements.add(globalElement);
       ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
+      
+
 
     }
 

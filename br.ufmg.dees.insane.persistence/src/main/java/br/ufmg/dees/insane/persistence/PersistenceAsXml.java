@@ -12313,8 +12313,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String auxShape = elm.getShape().getClass().getSimpleName();
             String auxElm = elm.getClass().getSimpleName();
             if (model instanceof GFemModel) {
-              auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
+//              auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
               auxElm = ((GFemElement) elm).getElm().getClass().getSimpleName();
+              
+//            GMF BEGIN: Correcting enrichedShape in the output file:
+            auxShape = "Q4";
+//            GMF END
             }
             if (model instanceof XFemModel) {
               auxShape = auxElm;
@@ -12504,7 +12508,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           elmInternalValues.addChild(dualIntVarLabels);
 
-          // GMF BEGIN
+       // GMF BEGIN
           // Creating elements "ErrorLabels"
           if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation()) {
             OMElement errorLabels = fac.createOMElement("ErrorLabels", omNs);
@@ -12514,6 +12518,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               errorLabels.addChild(fac.createOMText(errorLabels2[i]));
             }
             elmInternalValues.addChild(errorLabels);
+          }
+          
+          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+            OMElement goalOrientedErrorLabels = fac.createOMElement("GoalOrientedErrorLabels", omNs);
+            String[] goalOrientedErrorLabels2 = new String[1];
+            goalOrientedErrorLabels2[0] = "GOAL_ORIENTED";
+            for (int i = 0; i < goalOrientedErrorLabels2.length; i++) {
+              goalOrientedErrorLabels.addChild(fac.createOMText(goalOrientedErrorLabels2[i]));
+            }
+            elmInternalValues.addChild(goalOrientedErrorLabels);
           }
 
           // Creating elements "ExactErrorLabels"
@@ -12528,19 +12542,48 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmInternalValues.addChild(exactErrorLabels);
           }
 
-          // Creating elements "LocalEffectivity"
+          // Creating elements "ExactErrorLabels"
 
-          // if (elm instanceof GFemElement && ((GFemElement)
-          // elm).isAsymptoticProblemBoundaryConditions()) {
-          // OMElement localEffectivity =
-          // fac.createOMElement("LocalEffectivityLabels", omNs);
-          // String[] localEffectivity2 = new String[1];
-          // localEffectivity2[0] = "LocalEffectivityIndex";
-          // for (int i = 0; i < localEffectivity2.length; i++) {
-          // localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
-          // }
-          // elmInternalValues.addChild(localEffectivity);
-          // }
+          if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation()) {
+
+            if (((GFemElement) elm).elementValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
+
+              OMElement localDomainLabels = fac.createOMElement("LocalDomainLabels", omNs);
+              String[] localDomainLabels2 = new String[1];
+              localDomainLabels2[0] = "LocalDomain";
+              for (int i = 0; i < localDomainLabels2.length; i++) {
+                localDomainLabels.addChild(fac.createOMText(localDomainLabels2[i]));
+              }
+              elmInternalValues.addChild(localDomainLabels);
+            }
+
+            // Creating elements "LocalEffectivity"
+            // MUDAR - GMF
+             if ( elm instanceof GFemElement && ((GFemElement) elm).isAsymptoticProblemBoundaryConditions())
+             {
+             OMElement localEffectivity =
+             fac.createOMElement("LocalEffectivityLabels", omNs);
+             String[] localEffectivity2 = new String[1];
+             localEffectivity2[0] = "LocalEffectivityIndex";
+             for (int i = 0; i < localEffectivity2.length; i++) {
+             localEffectivity.addChild(fac.createOMText(localEffectivity2[i]));
+             }
+             elmInternalValues.addChild(localEffectivity);
+             }
+             // //MUDAR - GMF
+             // if ( ((GFemElement)
+             // elm).isAsymptoticProblemBoundaryConditions())
+             // {
+             // OMElement recovError =
+             // fac.createOMElement("RecovSolutionErrorLabels", omNs);
+             // String[] recovError2 = new String[1];
+             // recovError2[0] = "RecovSolutionError";
+             // for (int i = 0; i < recovError2.length; i++) {
+             // recovError.addChild(fac.createOMText(recovError2[i]));
+             // }
+             // elmInternalValues.addChild(recovError);
+             // }
+          }
 
           // GMF END
 
@@ -13346,6 +13389,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
                   elmNode.addChild(elmNodalError);
                 }
+                
+                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation() &&((GFemModel) model).isDualProblem()) {
+                  // Creating elements "NodalErrorEnergyNorm"
+                  OMElement elmGoalNodalError = fac.createOMElement("NodalErrorGoalOriented", omNs);
+                  fmt.applyPattern("0.000000000E00"); // rps
+
+                  ArrayList<Double> goalError = en.getElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR).getDoublePointValue();
+                  elmGoalNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(goalError.get(0)))));
+                  elmNode.addChild(elmGoalNodalError);
+                }
+                
 
                 if (((GFemModel) model).isAsymptoticProblem()) {
                   // Creating elements "ExactNodalErrorEnergyNorm"

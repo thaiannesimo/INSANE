@@ -539,6 +539,17 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // Listening to global model
     globalLocalDataManager.getGlobalModel().addObserver(this);
   }
+  
+  protected void manageDualGlobalListening() {
+    // Observing the global solution
+    dualGlobalSolution.addObserver(this);
+
+    // Listening to global (solution)
+    dualGlobalSolution.addPropertyChangeListener(this);
+
+    // Listening to global model
+    globalLocalDataManager.getDualGlobalModel().addObserver(this);
+  }
 
   /**
    * Manages the listening of local instances.

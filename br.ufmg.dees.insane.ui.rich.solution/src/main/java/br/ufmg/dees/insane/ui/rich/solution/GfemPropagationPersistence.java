@@ -108,7 +108,7 @@ public class GfemPropagationPersistence {
     
     
 //    simulationManager.setLatexFigures(true);
-     simulationManager.setWriteOutputFile(true);
+//     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -203,7 +203,10 @@ public class GfemPropagationPersistence {
 
         if (file.isFile()) {
           
-
+       // Setting file to persistence
+          p.setPath(dir.getAbsolutePath());
+          p.setSubPath(file.getName().replace(".xml", ""));
+          p.setFileName(file.getName().replace(".xml", ""));
 
           // Filling Insane from file
           try {
