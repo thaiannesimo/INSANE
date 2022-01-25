@@ -2,10 +2,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
@@ -26,11 +23,11 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import java.awt.List;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -47,9 +44,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
   // # BEGIN ATTRIBUTES #
   /** The global model of a Global-Local analysis. */
   private Model globalModel;
-
-  /** The global model of a Global-Local analysis. */
-  private Model initialGlobalModel;
 
   /** A list of local models of a Global-Local analysis. */
   private ArrayList<Model> localModelsList;
@@ -74,9 +68,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   private double globalProblemEstError;
 
   private double cloudError;
-  
+
   /** The global model of a Global-Local analysis. */
-  private Model dualGlobalModel;
+  private Model dualGlobalModel = new GFemModel();
 
   // # END ATTRIBUTES #
 
@@ -1031,14 +1025,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setGlobalProblemEstError(double globalProblemEstError) {
     this.globalProblemEstError = globalProblemEstError;
-  }
-
-  public Model getInitialGlobalModel() {
-    return initialGlobalModel;
-  }
-
-  public void setInitialGlobalModel(Model initialGlobalModel) {
-    this.initialGlobalModel = initialGlobalModel;
   }
 
   public ArrayList<Element> getBoundaryElements2() {

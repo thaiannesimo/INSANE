@@ -407,6 +407,8 @@ public class GFemAssembler extends FemAssembler {
     efv.zero();
 
     if (((GFemModel) this.getModel()).isDualProblem()) {
+   
+      System.out.println("\nAssembling Ep - Dual problem:");
       efv = this.getEpDualProblem();
     }
 
@@ -540,6 +542,8 @@ public class GFemAssembler extends FemAssembler {
 
       if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
         if ((Boolean) ((GFemElement) element).getElementValues(GFemElement.DUAL_PROBLEM_ELEMENT)) {
+          
+          System.out.println("getEDualProblem(), element " + element.getLabel());
           e = ((GFemElement) element).getEDualProblem();
 
         }

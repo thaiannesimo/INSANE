@@ -149,7 +149,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   private boolean geometricalBranchFunctionsEnrichment = false;
 
-//  private boolean dualProblem = false;
+  private boolean dualProblem = false;
 
   // END ATTRIBUTES
 
@@ -188,9 +188,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       if (this.enrichedGlobalProblem) {
         this.clearErrorDOFSEnrichedGlobalProblem();
       }
-
-      // Branch functions enrichment:
-      this.enrichWithBranchFunctions();
+if(!this.isDualProblem()) {
+  // Branch functions enrichment:
+  this.enrichWithBranchFunctions();
+}
+   
 
       // Polynomial enrichment:
       this.enrichWithPolynomials();
@@ -4063,12 +4065,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.globalExactSolutionNorm = globalExactSolutionNorm;
   }
 
-//  public boolean isDualProblem() {
-//    return dualProblem;
-//  }
-//
-//  public void setDualProblem(boolean dualProblem) {
-//    this.dualProblem = dualProblem;
-//  }
+  public boolean isDualProblem() {
+    return dualProblem;
+  }
+
+  public void setDualProblem(boolean dualProblem) {
+    this.dualProblem = dualProblem;
+  }
 
 } // end class

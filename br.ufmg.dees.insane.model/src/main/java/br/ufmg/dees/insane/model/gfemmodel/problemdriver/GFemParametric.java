@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -1343,8 +1344,8 @@ public class GFemParametric extends SolidMech {
         IVector aux2 = new IVector(3);
 
         aux2.setElement(0, auxEpslonState2.getElement(0) * dqCrackTipSystem.getElement(0));
-        aux2.setElement(1, auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
-        aux2.setElement(2, auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(1,  auxEpslonState2.getElement(1) * dqCrackTipSystem.getElement(0));
+        aux2.setElement(2, 2.0* auxEpslonState2.getElement(2) * dqCrackTipSystem.getElement(0));
 
         IVector eps_zero = aux1.sub2(aux2);
 
@@ -1372,24 +1373,23 @@ public class GFemParametric extends SolidMech {
           // TODO Auto-generated catch block
           e3.printStackTrace();
         }
-        IMatrix dBTransp = new IMatrix(matrixC.getNumCol(), matrixB.getNumCol());
-        dBTransp.mul(matrixC, matrixB);
-        dBTransp.transpose();
+        IMatrix BTranspD = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
+        BTranspD.mulTransposeLeft(matrixB, matrixC);
+//        dBTransp.mul(matrixC, matrixB);
+//        dBTransp.transpose();
 
         // 2-b) LN
 
-        IMatrix lN = this.getlN(matrixB);
+        IMatrix lNtransp = this.getlN(matrixB);
 
-    
-
-        lN.transpose();
+        lNtransp.transpose();
 
         // 3) Multiplying the terms from the auxiliary field and the shape
         // functions:
 
-        IVector e1 = dBTransp.mul(eps_zero);
+        IVector e1 = BTranspD.mul(eps_zero);
 
-        IVector e2 = lN.mul(b);
+        IVector e2 = lNtransp.mul(b);
 
         IVector e = e1.add2(e2);
 
@@ -1403,12 +1403,35 @@ public class GFemParametric extends SolidMech {
 
         // Computing vector e in the current integration point:
         e.scale(weight * jac * integrationFactor * coeff);
+
+        // E*/2:
+
+        double e_modified = this.getElasticModule(localElement);
+        e.scale(0.5*e_modified);
+        
         feq.add(e);
 
       }
     }
 
     return feq;
+  }
+
+  public double getElasticModule(Element localElement) {
+
+    double e_modified = 0;
+
+    double e = (double) ((GFemElement) localElement).getElementValues(GFemElement.MATERIAL_E);
+    double poisson = (double) ((GFemElement) localElement).getElementValues(GFemElement.MATERIAL_POISSON);
+
+    if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+
+      e_modified = e / (1 - poisson * poisson);
+    } else {
+      e_modified = e;
+    }
+
+    return e_modified;
   }
 
   public IMatrix getlN(IMatrix matrixB) {
@@ -1702,10 +1725,10 @@ public class GFemParametric extends SolidMech {
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
       du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
 
-      auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
-      auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
-      auxGradDisplacements.setElement(1, 0, du2dr * drdx + du2dt * dtdx);
-      auxGradDisplacements.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
+      auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);// du_dx
+      auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
+      auxGradDisplacements.setElement(1, 0, du2dr * drdx + du2dt * dtdx);// dv_dx
+      auxGradDisplacements.setElement(1, 1, du2dr * drdy + du2dt * dtdy);// dv_dy
 
     } else if (n == 2) {
       // Mode II
@@ -1882,7 +1905,7 @@ public class GFemParametric extends SolidMech {
       double xp = element.getIncidence().get(i).getX();
       double yp = element.getIncidence().get(i).getY();
 
-      IPoint3d crackTipPoint = new IPoint3d(0.5, 0.5, 0.0);
+      IPoint3d crackTipPoint = ((NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK)).getLastPoint();
 
       double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
 

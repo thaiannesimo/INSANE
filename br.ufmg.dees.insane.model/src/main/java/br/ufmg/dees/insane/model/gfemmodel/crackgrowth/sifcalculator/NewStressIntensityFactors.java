@@ -127,7 +127,7 @@ public class NewStressIntensityFactors {
 
             // Computing the interaction strain energy W(1,2)=
             // sigma_{ij}*epslon_{ij}
-            double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
+            double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2.0 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
                 + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
 
             // double w = sigmaCrackTipSystem.getElement(0) *
@@ -515,9 +515,13 @@ public class NewStressIntensityFactors {
    */
   public ArrayList<Element> getIntegrationElements(double radius) {
 
+//    System.out.println("\nIntegration elements:");
+
     ArrayList<Element> integrationElements = new ArrayList<Element>();
 
     for (Element element : this.model.getElementsList()) {
+
+      int cont = 0;
 
       for (int i = 0; i < element.getIncidence().size(); i++) {
 
@@ -527,9 +531,18 @@ public class NewStressIntensityFactors {
         double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
 
         if (rad <= radius) {
-          integrationElements.add(element);
-          break;
+          cont++;
+
+          if (!integrationElements.contains(element)) {
+            integrationElements.add(element);
+          }
+
         }
+      }
+      
+      
+      if(cont >0 && cont != element.getIncidence().size()) {
+//        System.out.println(element.getLabel());
       }
     }
     return integrationElements;

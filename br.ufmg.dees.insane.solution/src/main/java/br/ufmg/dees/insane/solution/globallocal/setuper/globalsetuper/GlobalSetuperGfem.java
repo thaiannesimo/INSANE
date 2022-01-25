@@ -67,20 +67,19 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   }
 
-  public void setUpDualProblem() {
-
-    Model dualGlobalModel = new GFemModel();
-    dualGlobalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
-    // Setting the dual model:
-    this.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(dualGlobalModel);
-
-    // Daqui para frente, chamar sempre o dualModel do dataManager.
+  /**
+   * This method sets up the GFEM dual global model.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setUpDualGlobalProblem() {
 
     ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
+    this.setDualLocalElementsStage1();
+    this.setDualStep1();
 
+    // Setting the key: GFemElement.DUAL_PROBLEM_ELEMENT:
     this.setInteractionIntegralElements();
-
-    this.removeDegenerationsDualProblem();
 
   }
 
@@ -100,9 +99,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     double radiusMultiplier = this.simulationManager.getInteractIntegRadiusMultiplier();
 
     double radius = this.getRadius();
-
     for (Element element : dualGlobalModel.getElementsList()) {
+
       int cont = 0;
+
       for (int i = 0; i < element.getIncidence().size(); i++) {
 
         double xp = element.getIncidence().get(i).getX();
@@ -117,18 +117,24 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       }
 
       if (cont > 0 && cont != element.getIncidence().size()) {
+//        System.out.println(element.getLabel());
+
         ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
+
+        // Usados no problem driver, para conseguir calcular o vetor Ep usando
+        // os dados da trinca (precisam estar dentro do elemento):
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
         ((GFemElement) element).setElementValues(GFemElement.RADIUS_MULTIPLIER, radiusMultiplier);
-
       }
     }
+
   }
 
   public double getRadius() {
 
+    // Aqui n„o tem problema pegar o crack tip element do modelo primal:
     Element e = this.getCrackTipElement();
 
     ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
@@ -279,6 +285,57 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ArrayList<Element> neighbors = this.getNeighbors(globalElement);
         ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS, neighbors);
       }
+
+      // if (simulationManager.isTransferExactStresses()) {
+      // ((GFemElement) globalElement).setTransferExactStresses(true);
+      // }
+
+      // Setting the local elements:
+      ArrayList<Element> localElements = new ArrayList<Element>();
+
+      localElements.add(globalElement);
+      ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
+
+    }
+
+  }
+
+  /**
+   * Fills the "LOCAL_ELEMENTS" field for the dual global model's elements in
+   * the first stage of Global-Local analysis. Each global element is defined as
+   * his own local element.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setDualLocalElementsStage1() {
+
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
+
+      // Por enquanto, seta true em todos os elementos globais. Para evitar de
+      // procurar quais elementos est√£o no contorno.
+      // if (this.simulationManager.isImposeAsymptoticSolution()) {
+      //
+      // ((GFemElement)
+      // globalElement).setAsymptoticProblemBoundaryConditions(true);
+      // ((GFemElement)
+      // globalElement).setMode(this.simulationManager.getMode());
+      // }
+      //
+      // // Cauchy b.c.:
+      // if (simulationManager.isTransferRecovSolution()) {
+      // ((GFemElement) globalElement).setTransferRecovSolution(true);
+      // }
+      //
+      // if (simulationManager.isTransferDiscontinuousStresses()) {
+      // ((GFemElement) globalElement).setTransferDiscontinuousStresses(true);
+      // }
+      //
+      // if (simulationManager.isTransferAverageStresses()) {
+      // ((GFemElement) globalElement).setTransferAverageStresses(true);
+      // ArrayList<Element> neighbors = this.getNeighbors(globalElement);
+      // ((Element) globalElement).setElementValues(GFemElement.NEIGHBORS,
+      // neighbors);
+      // }
 
       // if (simulationManager.isTransferExactStresses()) {
       // ((GFemElement) globalElement).setTransferExactStresses(true);
@@ -1001,6 +1058,21 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public void setStep1() {
 
     for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+      globalElement.setElementValues(GFemElement.STEP_GL, 1);
+
+    }
+  }
+
+  /**
+   * Sets the value "1" in the key "STEP_GL" for the elements of initial global
+   * problem
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setDualStep1() {
+
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 1);
 
@@ -2545,8 +2617,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       double xp = element.getIncidence().get(i).getX();
       double yp = element.getIncidence().get(i).getY();
 
-      IPoint3d crackTipPoint = new IPoint3d(0.5, 0.5, 0.0);
-
+      NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
+      IPoint3d crackTipPoint = crack.getLastPoint();
       double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
 
       if (rad <= this.getRadius()) {

@@ -23,6 +23,7 @@ public class GfemPropagationPersistence {
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
   GlobalLocalSimulationManager simulationManager;
   Model global;
+  Model dualGlobal;
   boolean mesh10 = false;
   boolean mesh20 = false;
   static PersistenceAsXml p = new PersistenceAsXml();
@@ -64,19 +65,24 @@ public class GfemPropagationPersistence {
   public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
+    this.fillDualGlobalModel();
     
  
 
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.getGlobalLocalDataManager().setDualGlobalModel(global);
+    simulationManager.getGlobalLocalDataManager().setDualGlobalModel(dualGlobal);
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-    simulationManager.setLins2019(true);
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(1);
+//    simulationManager.setLins2019(true);
+//    simulationManager.setImposeAsymptoticSolution(true);
+//    simulationManager.setMode(1);
+    
+//    Como foi lido via arquivo de entrada, preciso informar:
+    
+    simulationManager.setInteractIntegRadiusMultiplier(2.0);
 
 //    simulationManager.setEnrichmentController(0.5);
 //    simulationManager.setIterMax(10);
@@ -102,7 +108,7 @@ public class GfemPropagationPersistence {
     
     
 //    simulationManager.setLatexFigures(true);
-//     simulationManager.setWriteOutputFile(true);
+     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -174,6 +180,38 @@ public class GfemPropagationPersistence {
             e.printStackTrace();
           }
           this.global = p.getModel();
+        }
+      }
+    }
+
+  } // end fillGlobalModel
+  
+  /**
+   * fillGlobalModel.
+   */
+  public void fillDualGlobalModel() {
+
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      for (int i = 0; i < files.length; i++) {
+        File file = files[i];
+
+        if (file.isFile()) {
+          
+
+
+          // Filling Insane from file
+          try {
+            p.fillInsaneFromFile(file.getPath());
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+          this.dualGlobal = p.getModel();
         }
       }
     }

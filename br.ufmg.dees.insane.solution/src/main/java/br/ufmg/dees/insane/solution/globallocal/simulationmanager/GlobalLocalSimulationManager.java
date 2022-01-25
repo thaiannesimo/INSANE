@@ -515,6 +515,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setDualGlobalSolution(solution);
       glSimulationManager.setLocalSolution(solution);
       glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setDualGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }

@@ -4448,9 +4448,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-    Model initialGlobalModel = new GFemModel();
-    initialGlobalModel = globalModel;
-    this.globalLocalDataManager.setInitialGlobalModel(initialGlobalModel);
   }
 
   /**
