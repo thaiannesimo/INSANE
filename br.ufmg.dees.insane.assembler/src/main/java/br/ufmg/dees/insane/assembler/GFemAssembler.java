@@ -530,6 +530,7 @@ public class GFemAssembler extends FemAssembler {
   }
 
   public IVector getEpDualProblem() {
+    System.out.println("getEDualProblem() ");
 
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -543,12 +544,9 @@ public class GFemAssembler extends FemAssembler {
       IVector e = new IVector(this.getSizeOfXu());
 
       if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
-        if ((Boolean) ((GFemElement) element).getElementValues(GFemElement.DUAL_PROBLEM_ELEMENT)) {
 
-          System.out.println("getEDualProblem(), element " + element.getLabel());
-          e = ((GFemElement) element).getEDualProblem();
+        e = ((GFemElement) element).getEDualProblem();
 
-        }
       }
 
       else {

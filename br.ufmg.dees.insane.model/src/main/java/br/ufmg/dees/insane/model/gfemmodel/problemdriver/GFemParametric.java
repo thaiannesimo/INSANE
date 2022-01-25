@@ -2070,7 +2070,7 @@ public class GFemParametric extends SolidMech {
 
     }
 
-    double radius = this.getRadius(element);
+    double radius = (double) ((GFemElement) element).getElementValues(GFemElement.RADIUS_SIFS);
 
     ArrayList<Double> q = new ArrayList<Double>();
 
@@ -2157,42 +2157,47 @@ public class GFemParametric extends SolidMech {
     return dqCrackTipSystem;
   }
 
-  public double getRadius(Element e) {
-
-    // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-    // elemento que contém a ponta
-    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-    }
-
-    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-
-    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-
-    double secondaryDiagonal = 0.0;
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-
-    double diameter = Math.sqrt(area);
-
-    double radiusMultiplier = (Double) ((GFemElement) e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
-
-    double radius = diameter * radiusMultiplier;
-
-    return radius;
-  }
+//  public double getRadius() {
+//    
+//    // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
+//       // elemento que contém a ponta
+//       
+////     Element e = this.getCrackTipElement();
+//     Element e = this.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
+//
+//       
+//       ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+//
+//       IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+//
+//       for (int i = 0; i < elemEdges.size(); i++) {
+//         coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+//         coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+//       }
+//
+//       coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+//
+//       coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+//
+//       double principalDiagonal = 0.0;
+//
+//       double secondaryDiagonal = 0.0;
+//
+//       for (int i = 0; i < elemEdges.size(); i++) {
+//         principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+//         secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+//       }
+//
+//       double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+//
+//       double diameter = Math.sqrt(area);
+//
+//       double radiusMultiplier = (Double) ((GFemElement) e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
+//
+//       double radius = diameter * radiusMultiplier;
+//
+//       return radius;
+//     }
 
   // GMF END
 }

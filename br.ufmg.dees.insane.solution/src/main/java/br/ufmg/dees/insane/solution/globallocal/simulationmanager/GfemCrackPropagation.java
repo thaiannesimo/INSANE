@@ -116,31 +116,23 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     ArrayList<Double> sifs = this.getStressIntensityFactors();
     System.out.println("KI= " + sifs.get(0));
     System.out.println("KII= " + sifs.get(1));
-    
+
     double kI = 0.0;
     Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
-    double elasti = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
-    double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
-    double radiusMultiplier = this.getInteractIntegRadiusMultiplier();
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
-    
-    for(Element element: globalModel.getElementsList()) {
-      
-      ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, elasti);
-      ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-      ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
-      ((GFemElement) element).setElementValues(GFemElement.RADIUS_MULTIPLIER, radiusMultiplier);
-      double k = this.getKi(element, 1);
-      kI += k;
-      
+
+    for (Element element : globalModel.getElementsList()) {
+//      if (((GFemElement) element).elementValuesContainsKey("InteractionIntegral")) {
+        double k = this.getKi(element, 1);
+        kI += k;
+//      }
+
     }
     System.out.println("   KI = " + kI);
-   
 
     // this.printLatex(0);
 
     if (this.isWriteOutputFile()) {
-//       sendMessage();
+      // sendMessage();
     }
 
     // SOLVING THE DUAL PROBLEM:
@@ -149,8 +141,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     } catch (Exception e) {
       e.printStackTrace();
     }
-    
-   
 
     // CALCULATING THE GOAL ORIENTED ERROR:
     double goalOrientedError = 0.0;
@@ -160,8 +150,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       e.printStackTrace();
     }
     System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
-    
-//    Após salvar o erro goal oriented no problema dual:
+
+    // Após salvar o erro goal oriented no problema dual:
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
@@ -196,7 +186,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     // Condition number calculation:
     if (this.isImposeAsymptoticSolution()) {
-//      ((SteadyState) dualGlobalSolution).getSel().setAsymptoticProblem(true);
+      // ((SteadyState) dualGlobalSolution).getSel().setAsymptoticProblem(true);
     }
 
     // ERROR ESTIMATION:
@@ -436,11 +426,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     GFemModel dualGlobalModel = (GFemModel) globalLocalDataManager.getDualGlobalModel();
 
     this.zz_DualGlobalProblem = new ZZBDErrorEstimator((GFemModel) dualGlobalModel, 201);
-//    this.zz_DualGlobalProblem.setDualProblem(true);
+    // this.zz_DualGlobalProblem.setDualProblem(true);
 
-//    if (this.isLins2019()) {
-//      this.zz_DualGlobalProblem.setAsymptoticProblem(true);
-//    }
+    // if (this.isLins2019()) {
+    // this.zz_DualGlobalProblem.setAsymptoticProblem(true);
+    // }
 
     if (this.isGeometricalBranchFunctionsEnrichment()) {
       zz_DualGlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
@@ -3541,41 +3531,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     return nodeslist;
   }
 
-  public double getRadius() {
 
-    Element e = this.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
-
-    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-    }
-
-    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-
-    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-
-    double secondaryDiagonal = 0.0;
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-
-    double diameter = Math.sqrt(area);
-
-    double radius = diameter * 2.0;
-
-    return radius;
-  }
-  
   /**
    * Returns the element's E vector used in the dual problem (goal oriented
    * error estimation).
@@ -3801,7 +3757,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         // 2-b) LN
 
-//         IMatrix lNtransp = this.getlN(matrixB);
+        // IMatrix lNtransp = this.getlN(matrixB);
 
         IMatrix lNtransp = this.getlN(localElement, degeneration);
 
@@ -3814,13 +3770,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         IVector e2 = lNtransp.mul(b);
 
-         IVector e = e1.add2(e2);
-         
-         IVector displ = new IVector(element.getStateVariables());
-         double k = e.dot(displ);
-       
-        
-        
+        IVector e = e1.add2(e2);
+
+        IVector displ = new IVector(element.getStateVariables());
+        double k = e.dot(displ);
+
         double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
@@ -3831,14 +3785,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         double coeff = localElement.getElmCoefficient();
 
         // Computing vector e in the current integration point:
-        k = k*weight * jac * integrationFactor * coeff;
+        k = k * weight * jac * integrationFactor * coeff;
 
         // E*/2:
 
         double e_modified = this.getElasticModule(localElement);
-        k = k*(e_modified / 2.0);
+        k = k * (e_modified / 2.0);
 
-        kI+= k;
+        kI += k;
 
       }
     }
@@ -4353,7 +4307,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     }
 
-    double radius = this.getRadius(element);
+    double radius = (double) ((GFemElement) element).getElementValues(GFemElement.RADIUS_SIFS);
 
     ArrayList<Double> q = new ArrayList<Double>();
 
@@ -4440,41 +4394,5 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     return dqCrackTipSystem;
   }
 
-  public double getRadius(Element e) {
-
-    // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-    // elemento que contém a ponta
-    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-    }
-
-    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-
-    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-
-    double secondaryDiagonal = 0.0;
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-
-    double diameter = Math.sqrt(area);
-
-    double radiusMultiplier = (Double) ((GFemElement) e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
-
-    double radius = diameter * radiusMultiplier;
-
-    return radius;
-  }
 
 } // end class
