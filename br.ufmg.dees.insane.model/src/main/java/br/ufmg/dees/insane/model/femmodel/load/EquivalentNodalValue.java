@@ -413,6 +413,76 @@ public abstract class EquivalentNodalValue {
     return feq;
   }
 
+  public IVector getGFemEquivalentNodalValues2() {
+
+    IVector feqV = new IVector(1);
+    double feq = 0.0;
+
+    // using same integration order from element to integrate elementLoad
+    int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+    int iO = integrationOrder[0];
+
+
+    IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsNaturalCoords(iO);
+    IVector integrationPointsWeights = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsWeights(iO);
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords);
+      // 8x2:
+      IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+
+      // 8x1
+      IVector nodalDisplacementsGlobalElm = new IVector(element.getStateVariables());
+
+      // The global displacements in the integration point: [u,v]: 2x1
+      IVector dualU = n.mul(nodalDisplacementsGlobalElm);
+
+      // 2x1:
+
+      IVector load = new IVector(n.getNumRow());
+
+      if (((GFemElement) element).isAsymptoticProblemBoundaryConditions()) {
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          load = this.getAsymptoticSolutionMode1(rst);
+        }
+
+        else if (mode == 2) {
+          load = this.getAsymptoticSolutionMode2(rst);
+        }
+
+        else if (mode == 3) {
+          load = this.getAsymptoticSolutionMixedMode(rst);
+        }
+
+      }
+
+      else {
+
+        // GMF END
+
+        load = this.getLoadVector(naturalCoords); // Load vector as an
+                                                  // interpolation of the load
+                                                  // function
+      }
+
+      // cHECAR! GMF
+      double j = this.getTransformationFactor(naturalCoords); 
+
+     double feqi = dualU.dot(load);
+//      IVector feqi = n.mul(load);
+      feqi = feqi*integrationPointsWeights.getElement(i) * (j);
+      feq+=feqi ; // adds the contribution of each Gauss point
+    }
+    
+    feqV.addElement(0, feq);
+    return feqV;
+  }
+
   /**
    * Obtains the equivalente nodal values based on the integration of the state
    * variable shape function matrix times the prescribed dual value vector.

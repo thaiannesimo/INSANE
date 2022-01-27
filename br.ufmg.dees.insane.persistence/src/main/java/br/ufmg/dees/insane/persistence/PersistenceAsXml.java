@@ -12259,6 +12259,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * This Method fill a xml file with nodes output data.
    */
   public void fillFileFromElementsOutputData() {
+
     try {
       // Creating formator
       DecimalFormat fmt = new DecimalFormat();
@@ -13392,12 +13393,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 
                 if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation() &&((GFemModel) model).isDualProblem()) {
                   // Creating elements "NodalErrorEnergyNorm"
-                  OMElement elmGoalNodalError = fac.createOMElement("NodalErrorGoalOriented", omNs);
+                  OMElement elmNodalError = fac.createOMElement("NodalErrorGoalOriented", omNs);
                   fmt.applyPattern("0.000000000E00"); // rps
 
-                  ArrayList<Double> goalError = en.getElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR).getDoublePointValue();
-                  elmGoalNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(goalError.get(0)))));
-                  elmNode.addChild(elmGoalNodalError);
+                  ArrayList<Double> error = en.getElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR).getDoublePointValue();
+                  elmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
+                  elmNode.addChild(elmNodalError);
                 }
                 
 
@@ -13770,7 +13771,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } catch (Exception e) {
       System.out.println("Error fill file from elements output data!");
     }
+  
   }
+
+  /**
+   * This Method fill a xml file with nodes output data.
+   */
 
   /**
    * This Method fill a xml file with nodes output data.

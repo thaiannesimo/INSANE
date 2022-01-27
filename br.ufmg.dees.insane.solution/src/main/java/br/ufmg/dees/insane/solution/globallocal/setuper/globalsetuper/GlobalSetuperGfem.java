@@ -64,7 +64,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // Setar isTransferRecov neste método para aproveitar o loop
     this.setLocalElementsStage1();
     this.setStep1();
-    this.setInteractionIntegralElementsGlobal();
+    // this.setInteractionIntegralElementsGlobal();
 
   }
 
@@ -99,7 +99,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     double poisson = dualGlobalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
 
     double radius = this.getRadius();
-//    double radius = 0.2;
+
     for (Element element : dualGlobalModel.getElementsList()) {
 
       int cont = 0;
@@ -118,11 +118,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       }
 
       if (cont > 0 && cont != element.getIncidence().size()) {
-
+        // Required in the problem driver:
         ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
-
-        // Usados no problem driver, para conseguir calcular o vetor Ep usando
-        // os dados da trinca (precisam estar dentro do elemento):
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
@@ -149,45 +146,33 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     double radius = this.getRadius();
     for (Element element : globalModel.getElementsList()) {
 
-      ((GFemElement) element).setElementValues("InteractionIntegral", true);
+      int cont = 0;
 
-      // Usados no problem driver, para conseguir calcular o vetor Ep usando
-      // os dados da trinca (precisam estar dentro do elemento):
-      ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
-      ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-      ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
-      ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
+      for (int i = 0; i < element.getIncidence().size(); i++) {
 
-      // int cont = 0;
-      //
-      // for (int i = 0; i < element.getIncidence().size(); i++) {
-      //
-      // double xp = element.getIncidence().get(i).getX();
-      // double yp = element.getIncidence().get(i).getY();
-      //
-      // double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) +
-      // Math.pow((crackTipPoint.getY() - yp), 2));
-      //
-      // if (rad <= radius) {
-      // cont++;
-      //
-      // }
-      // }
-      //
-      // if (cont > 0 && cont != element.getIncidence().size()) {
-      //// System.out.println(element.getLabel());
-      //
-      // ((GFemElement) element).setElementValues("InteractionIntegral", true);
-      //
-      // // Usados no problem driver, para conseguir calcular o vetor Ep usando
-      // // os dados da trinca (precisam estar dentro do elemento):
-      // ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
-      // ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON,
-      // poisson);
-      // ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
-      // ((GFemElement) element).setElementValues(GFemElement.RADIUS_MULTIPLIER,
-      // radiusMultiplier);
-      // }
+        double xp = element.getIncidence().get(i).getX();
+        double yp = element.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          cont++;
+
+        }
+      }
+
+      if (cont > 0 && cont != element.getIncidence().size()) {
+        // System.out.println(element.getLabel());
+
+        ((GFemElement) element).setElementValues("InteractionIntegral", true);
+
+        // Usados no problem driver, para conseguir calcular o vetor Ep usando
+        // os dados da trinca (precisam estar dentro do elemento):
+        ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
+        ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+        ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
+      }
     }
 
   }
@@ -1978,7 +1963,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).add(poly3);
     }
   }
-
 
   public double getRadius() {
 

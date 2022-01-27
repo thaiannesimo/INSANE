@@ -250,68 +250,88 @@ public class GFemParametric extends SolidMech {
   public IVector getE(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+    IVector e1 =null;
+    if (e.elementValuesContainsKey("Teste")) {
+      e1 = new IVector(1);
+    }
+    else {
+      e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+    }
+     
 
     while (le.hasNext()) {
 
       e = le.next();
 
-      // Dual problem - GMF
-      if (e.elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
-        e1 = this.getEDualProblem(e, 1);
-      }
-
-      else {
-
-        // add Point Equivalent Node Values
-        if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-          ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-          Iterator<PointLoad> it = dualVariables.iterator();
-          while (it.hasNext()) {
-            PointLoad el = it.next();
-            EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
-            e1.add(equivalenteNodalValues.getEquivalentNodalValues());
-          }
-        }
-
-        // add Line Equivalent Node Values
+      if (e.elementValuesContainsKey("Teste")) {
         if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
-          Iterator<ElementLoad> it = dualVariables.iterator();
-          while (it.hasNext()) {
-            ElementLoad el = it.next();
-            EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+        ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+        Iterator<ElementLoad> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          ElementLoad el = it.next();
+          EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+        }
+      } 
+      
+    }else {
+
+        // Dual problem - GMF
+        if (e.elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
+          e1 = this.getEDualProblem(e, 1);
+        }
+
+        else {
+
+          // add Point Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+            ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+            Iterator<PointLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              PointLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+            }
           }
-        }
 
-        // add Line Equivalent Node Values for Global Elements
-        if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        }
-
-        // add Area Equivalent Node Values
-        if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
-          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
-          Iterator<ElementLoad> it = dualVariables.iterator();
-          while (it.hasNext()) {
-            ElementLoad el = it.next();
-            EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
-            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          // add Line Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
           }
-        }
 
-        // add Volume Equivalent Node Values
-        if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
-          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
-          Iterator<ElementLoad> it = dualVariables.iterator();
-          while (it.hasNext()) {
-            ElementLoad el = it.next();
-            EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
-            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          // add Line Equivalent Node Values for Global Elements
+          if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+          }
+
+          // add Area Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
+          }
+
+          // add Volume Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
           }
         }
       }
-
     }
     return e1;
   }
@@ -1531,13 +1551,11 @@ public class GFemParametric extends SolidMech {
 
         IVector e2 = lNtransp2.mul(b);
 
-         IVector e = e1.add2(e2);
-         
-         IVector displ = new IVector(element.getStateVariables());
-         double k = e.dot(displ);
-       
-        
-        
+        IVector e = e1.add2(e2);
+
+        IVector displ = new IVector(element.getStateVariables());
+        double k = e.dot(displ);
+
         double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         IMatrix originalDerivedShapeFunction = shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
@@ -1548,14 +1566,14 @@ public class GFemParametric extends SolidMech {
         double coeff = localElement.getElmCoefficient();
 
         // Computing vector e in the current integration point:
-        k = k*weight * jac * integrationFactor * coeff;
+        k = k * weight * jac * integrationFactor * coeff;
 
         // E*/2:
 
         double e_modified = this.getElasticModule(localElement);
-        k = k*(e_modified / 2.0);
+        k = k * (e_modified / 2.0);
 
-        kI+= k;
+        kI += k;
 
       }
     }
@@ -2157,47 +2175,53 @@ public class GFemParametric extends SolidMech {
     return dqCrackTipSystem;
   }
 
-//  public double getRadius() {
-//    
-//    // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-//       // elemento que contém a ponta
-//       
-////     Element e = this.getCrackTipElement();
-//     Element e = this.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
-//
-//       
-//       ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-//
-//       IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-//
-//       for (int i = 0; i < elemEdges.size(); i++) {
-//         coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-//         coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-//       }
-//
-//       coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-//
-//       coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-//
-//       double principalDiagonal = 0.0;
-//
-//       double secondaryDiagonal = 0.0;
-//
-//       for (int i = 0; i < elemEdges.size(); i++) {
-//         principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-//         secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-//       }
-//
-//       double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-//
-//       double diameter = Math.sqrt(area);
-//
-//       double radiusMultiplier = (Double) ((GFemElement) e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
-//
-//       double radius = diameter * radiusMultiplier;
-//
-//       return radius;
-//     }
+  // public double getRadius() {
+  //
+  // // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
+  // // elemento que contém a ponta
+  //
+  //// Element e = this.getCrackTipElement();
+  // Element e =
+  // this.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
+  //
+  //
+  // ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+  //
+  // IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+  //
+  // for (int i = 0; i < elemEdges.size(); i++) {
+  // coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+  // coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+  // }
+  //
+  // coordsVertices.addElement(elemEdges.size(), 0,
+  // elemEdges.get(0).getNodes().get(0).getX());
+  //
+  // coordsVertices.addElement(elemEdges.size(), 1,
+  // elemEdges.get(0).getNodes().get(0).getY());
+  //
+  // double principalDiagonal = 0.0;
+  //
+  // double secondaryDiagonal = 0.0;
+  //
+  // for (int i = 0; i < elemEdges.size(); i++) {
+  // principalDiagonal += coordsVertices.getElement(i, 0) *
+  // coordsVertices.getElement(i + 1, 1);
+  // secondaryDiagonal += coordsVertices.getElement(i, 1) *
+  // coordsVertices.getElement(i + 1, 0);
+  // }
+  //
+  // double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+  //
+  // double diameter = Math.sqrt(area);
+  //
+  // double radiusMultiplier = (Double) ((GFemElement)
+  // e).getElementValues(GFemElement.RADIUS_MULTIPLIER);
+  //
+  // double radius = diameter * radiusMultiplier;
+  //
+  // return radius;
+  // }
 
   // GMF END
 }

@@ -183,20 +183,15 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   @Override
   public void initError() {
 
-    
-      // Clearing DOFs in the enriched global problem:
-      if (this.enrichedGlobalProblem) {
-        this.clearErrorDOFSEnrichedGlobalProblem();
-      }
-if(!this.isDualProblem()) {
-  // Branch functions enrichment:
-  this.enrichWithBranchFunctions();
-}
-   
+    // Clearing DOFs in the enriched global problem:
+    if (this.enrichedGlobalProblem) {
+      this.clearErrorDOFSEnrichedGlobalProblem();
+    }
+    // Branch functions enrichment:
+    this.enrichWithBranchFunctions();
 
-      // Polynomial enrichment:
-      this.enrichWithPolynomials();
-    
+    // Polynomial enrichment:
+    this.enrichWithPolynomials();
 
     // Initializing DOF Labels:
     ((GFemModel) this.getModel()).initErrorZZBD();
@@ -387,159 +382,176 @@ if(!this.isDualProblem()) {
 
   }
 
-//  public double getGoalOrientedEstimatedError() throws Exception {
-//
-//    double globalError = 0.0;
-//
-//    // Calculating the error in each element:
-//    for (Element element : this.getModel().getElementsList()) {
-//
-//      double elementError = this.getElementGoalOrientedEstimatedError((GFemElement) element);
-//
-//      double e2 = Math.pow(elementError, 2.0);
-//
-//      // Adding the contribution of each element
-//      globalError += e2;
-//
-//    }
-//
-//    // Maximum error:
-//
-//    // Error norm:
-//    double globalErrorNorm = Math.sqrt(globalError);
-//
-//    return globalErrorNorm;
-//  }
+  // public double getGoalOrientedEstimatedError() throws Exception {
+  //
+  // double globalError = 0.0;
+  //
+  // // Calculating the error in each element:
+  // for (Element element : this.getModel().getElementsList()) {
+  //
+  // double elementError =
+  // this.getElementGoalOrientedEstimatedError((GFemElement) element);
+  //
+  // double e2 = Math.pow(elementError, 2.0);
+  //
+  // // Adding the contribution of each element
+  // globalError += e2;
+  //
+  // }
+  //
+  // // Maximum error:
+  //
+  // // Error norm:
+  // double globalErrorNorm = Math.sqrt(globalError);
+  //
+  // return globalErrorNorm;
+  // }
 
-//  public double getElementGoalOrientedEstimatedError(GFemElement element) throws Exception {
+  // public double getElementGoalOrientedEstimatedError(GFemElement element)
+  // throws Exception {
 
-//    double norms = 0.0;
-//
-//    double energyError = 0.0;
-//
-//    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
-//
-//    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-//
-//    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
-//    while (le.hasNext()) {
-//
-//      GFemElement sonElement = le.next();
-//
-//      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
-//
-//      while (gns.hasNext()) { // Loop over the integration points
-//
-//        Degeneration degeneration = gns.next();
-//
-//        // Natural coordinates in localCloudElement (son):
-//        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
-//
-//        // Cartesian coordinates:
-//        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
-//
-//        // Natural coordinates in cloudElement (father):
-//        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
-//
-//        // 1) Getting the GFEM stresses:
-//        // The local element must call this method, with its natural
-//        // coordinates.
-//        IVector stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-//
-//        // 2) Getting the recovered stresses:
-//
-//        // Corrigir aqui para os elementos filhos no GL 20/10/20
-//        IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
-//
-//        // 3) Subtracting Sigma* - Sigma
-//
-//        IVector diff = recoveredStresses.sub2(stresses);
-//
-//        // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
-//        // {Stresses})
-//        IMatrix C = null;
-//
-//        if (analysisModel instanceof GFemPlaneStress) {
-//          PlaneStress auxAnalysisModel = new PlaneStress();
-//
-//          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-//
-//        } else if (analysisModel instanceof GFemPlaneStrain) {
-//
-//          PlaneStrain auxAnalysisModel = new PlaneStrain();
-//
-//          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
-//
-//        }
-//
-//        // 4) Multiplying by C: estimated error
-//
-//        IVector cxDiff = C.mul(diff);
-//
-//        // 4) Multiplying by C: aprox. solution norm
-//
-//        IVector cxSigma = C.mul(stresses);
-//
-//        // Computing the error in energy norm:
-//
-//        double tempEnergyNormError = IVector.mul(diff, cxDiff);
-//
-//        // Computing the aprox. solution norm:
-//
-//        double tempSolutionNorm = IVector.mul(stresses, cxSigma);
-//
-//        // Getting the integration factors
-//
-//        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
-//        double weight = degeneration.getRepresentation().getWeight();
-//        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
-//            sonElement.getLocalCartesianNodalCoordsMatrix());
-//        // if (element.isRedefined()) {
-//        // jac = 1.0;
-//        // }
-//        double coeff = element.getElmCoefficient();
-//
-//        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
-//        tempSolutionNorm = tempSolutionNorm * weight * jac * integrationFactor * coeff;
-//
-//        energyError += tempEnergyNormError;
-//
-//        solutionNorm += tempSolutionNorm;
-//
-//      }
-//
-//    }
-//
-//    // Estimated error:
-//    energyError = Math.sqrt(energyError);
-//
-//    element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
-//
-//    element.setEstimatedErrorZZBD(energyError);
-//
-//    // Used in the post processor:
-//
-//    DoublePointValues aux = new DoublePointValues();
-//
-//    aux.addDoublePointValue(0, energyError);
-//
-//    for (ElementNode n : element.getIncidence()) {
-//      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
-//    }
-//
-//    // System.out.println("Elemento:" +element.getLabel() + " erro = " +
-//    // energyNormError);
-//
-//    norms[0] = energyError;
-//
-//    // Solution norm:
-//
-//    solutionNorm = Math.sqrt(solutionNorm);
-//    element.setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, solutionNorm);
-//    norms[1] = solutionNorm;
-//
-//    return norms;
-//  }
+  // double norms = 0.0;
+  //
+  // double energyError = 0.0;
+  //
+  // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+  // element.getAnalysisModel();
+  //
+  // IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+  //
+  // ListIterator<GFemElement> le = ((ArrayList<GFemElement>)
+  // element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+  // while (le.hasNext()) {
+  //
+  // GFemElement sonElement = le.next();
+  //
+  // ListIterator<Degeneration> gns =
+  // sonElement.getDegenerations().listIterator();
+  //
+  // while (gns.hasNext()) { // Loop over the integration points
+  //
+  // Degeneration degeneration = gns.next();
+  //
+  // // Natural coordinates in localCloudElement (son):
+  // double[] naturalCoordsSon =
+  // degeneration.getRepresentation().getNaturalcoords().toDouble();
+  //
+  // // Cartesian coordinates:
+  // IVector cartesianCoords =
+  // sonElement.getCartesianPointCoords(naturalCoordsSon);
+  //
+  // // Natural coordinates in cloudElement (father):
+  // double[] naturalCoordsFather = element.getNaturalCoords(new
+  // IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1),
+  // cartesianCoords.getElement(2))).getCoords();
+  //
+  // // 1) Getting the GFEM stresses:
+  // // The local element must call this method, with its natural
+  // // coordinates.
+  // IVector stresses =
+  // sonElement.getPointDualInternalVariables(naturalCoordsSon);
+  //
+  // // 2) Getting the recovered stresses:
+  //
+  // // Corrigir aqui para os elementos filhos no GL 20/10/20
+  // IVector recoveredStresses = this.getRecoveredStressesAtGaussPoint(element,
+  // naturalCoordsFather, cartesianCoords);
+  //
+  // // 3) Subtracting Sigma* - Sigma
+  //
+  // IVector diff = recoveredStresses.sub2(stresses);
+  //
+  // // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+  // // {Stresses})
+  // IMatrix C = null;
+  //
+  // if (analysisModel instanceof GFemPlaneStress) {
+  // PlaneStress auxAnalysisModel = new PlaneStress();
+  //
+  // C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+  //
+  // } else if (analysisModel instanceof GFemPlaneStrain) {
+  //
+  // PlaneStrain auxAnalysisModel = new PlaneStrain();
+  //
+  // C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+  //
+  // }
+  //
+  // // 4) Multiplying by C: estimated error
+  //
+  // IVector cxDiff = C.mul(diff);
+  //
+  // // 4) Multiplying by C: aprox. solution norm
+  //
+  // IVector cxSigma = C.mul(stresses);
+  //
+  // // Computing the error in energy norm:
+  //
+  // double tempEnergyNormError = IVector.mul(diff, cxDiff);
+  //
+  // // Computing the aprox. solution norm:
+  //
+  // double tempSolutionNorm = IVector.mul(stresses, cxSigma);
+  //
+  // // Getting the integration factors
+  //
+  // double integrationFactor = analysisModel.getIntegrationFactor(null, cN,
+  // degeneration.getGeometricProperties());
+  // double weight = degeneration.getRepresentation().getWeight();
+  // double jac =
+  // analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon,
+  // sonElement.getLocalCartesianNodalCoordsMatrix()),
+  // sonElement.getLocalCartesianNodalCoordsMatrix());
+  // // if (element.isRedefined()) {
+  // // jac = 1.0;
+  // // }
+  // double coeff = element.getElmCoefficient();
+  //
+  // tempEnergyNormError = tempEnergyNormError * weight * jac *
+  // integrationFactor * coeff;
+  // tempSolutionNorm = tempSolutionNorm * weight * jac * integrationFactor *
+  // coeff;
+  //
+  // energyError += tempEnergyNormError;
+  //
+  // solutionNorm += tempSolutionNorm;
+  //
+  // }
+  //
+  // }
+  //
+  // // Estimated error:
+  // energyError = Math.sqrt(energyError);
+  //
+  // element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+  //
+  // element.setEstimatedErrorZZBD(energyError);
+  //
+  // // Used in the post processor:
+  //
+  // DoublePointValues aux = new DoublePointValues();
+  //
+  // aux.addDoublePointValue(0, energyError);
+  //
+  // for (ElementNode n : element.getIncidence()) {
+  // n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+  // }
+  //
+  // // System.out.println("Elemento:" +element.getLabel() + " erro = " +
+  // // energyNormError);
+  //
+  // norms[0] = energyError;
+  //
+  // // Solution norm:
+  //
+  // solutionNorm = Math.sqrt(solutionNorm);
+  // element.setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM,
+  // solutionNorm);
+  // norms[1] = solutionNorm;
+  //
+  // return norms;
+  // }
 
   /**
    * Returns the estimated global error in energy norm.
@@ -2855,6 +2867,14 @@ if(!this.isDualProblem()) {
 
       // Nodes enriched with Heaviside or crack funcions:
       nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
+      // ArrayList<Node> nodestobeenriched2 =
+      // this.getGeometricalEnrichmentNodes();
+      // for(Node n:nodestobeenriched2) {
+      // if(!nodesToBeEnriched.contains(n)) {
+      // nodesToBeEnriched.add(n);
+      // }
+      //
+      // }
 
     }
     // }
@@ -2914,112 +2934,114 @@ if(!this.isDualProblem()) {
 
     NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
 
-    if (crack.isLins2019()) {
-
-      Element elm = this.model.getElementsList().get(0);
-
-      double h = elm.getIncidence().get(0).getNode().getY() - elm.getIncidence().get(2).getNode().getY();
-      h = Math.abs(h);
-
-      double xDir = 0.625;
-      double xEsq = 0.375;
-
-      double ySup = 0.625;
-      double yInf = 0.375;
-
-      for (Node node : this.model.getNodesList()) {
-
-        // SMALL GEOMETRICAL ENRICHMENT
-        double x = node.getX();
-        double y = node.getY();
-
-        double limInfY = 0.5 - h;
-        double limSupY = 0.5 + h;
-
-        double checkXSup = 0.5 - x;
-
-        double checkYInf = y - limInfY;
-        double checkYSup = limSupY - y;
-
-        double checkY = 0.5 - y;
-
-        // Apenas Atravessados pela trinca
-        if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-          if (Math.abs(checkY) < 1e-6) { // y=0.5
-            if (!nodesToBeEnriched.contains(node)) {
-              nodesToBeEnriched.add(node);
-
-            }
-
-          }
-        }
-
-        double radius = 0.05;
-
-        double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - x), 2) + Math.pow((crack.getLastPoint().getY() - y), 2));
-
-        if (rad <= radius) {
-
-          if (!nodesToBeEnriched.contains(node)) {
-            nodesToBeEnriched.add(node);
-
-          }
-        }
-      }
-
-      // Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
-
-      // // Atravessados pela trinca
-      //
-      // if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) { // x<=0.5
-      // if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-      // if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-      // if (!nodesToBeEnriched.contains(node)) {
-      // nodesToBeEnriched.add(node);
-      //
-      // }
-      //
-      // }
-      // }
-      //
-      // }
-      //
-      // // Raio de enriquecimento
-      //
-      // if (x >= xEsq && x <= xDir) {
-      // if (y >= yInf && y <= ySup) {
-      //
-      // if (!nodesToBeEnriched.contains(node)) {
-      // nodesToBeEnriched.add(node);
-      //
-      // }
-      //
-      // }
-      //
-      // }
-    }
+    // if (crack.isLins2019()) {
+    //
+    // Element elm = this.model.getElementsList().get(0);
+    //
+    // double h = elm.getIncidence().get(0).getNode().getY() -
+    // elm.getIncidence().get(2).getNode().getY();
+    // h = Math.abs(h);
+    //
+    // double xDir = 0.625;
+    // double xEsq = 0.375;
+    //
+    // double ySup = 0.625;
+    // double yInf = 0.375;
+    //
+    // for (Node node : this.model.getNodesList()) {
+    //
+    // // SMALL GEOMETRICAL ENRICHMENT
+    // double x = node.getX();
+    // double y = node.getY();
+    //
+    // double limInfY = 0.5 - h;
+    // double limSupY = 0.5 + h;
+    //
+    // double checkXSup = 0.5 - x;
+    //
+    // double checkYInf = y - limInfY;
+    // double checkYSup = limSupY - y;
+    //
+    // double checkY = 0.5 - y;
+    //
+    // // Apenas Atravessados pela trinca
+    // if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) { // x<=0.5
+    // if (Math.abs(checkY) < 1e-6) { // y=0.5
+    // if (!nodesToBeEnriched.contains(node)) {
+    // nodesToBeEnriched.add(node);
+    //
+    // }
+    //
+    // }
+    // }
+    //
+    // double radius = 0.05;
+    //
+    // double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - x), 2) +
+    // Math.pow((crack.getLastPoint().getY() - y), 2));
+    //
+    // if (rad <= radius) {
+    //
+    // if (!nodesToBeEnriched.contains(node)) {
+    // nodesToBeEnriched.add(node);
+    //
+    // }
+    // }
+    // }
+    //
+    // // Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
+    //
+    // // // Atravessados pela trinca
+    // //
+    // // if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) { // x<=0.5
+    // // if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
+    // // if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+    // // if (!nodesToBeEnriched.contains(node)) {
+    // // nodesToBeEnriched.add(node);
+    // //
+    // // }
+    // //
+    // // }
+    // // }
+    // //
+    // // }
+    // //
+    // // // Raio de enriquecimento
+    // //
+    // // if (x >= xEsq && x <= xDir) {
+    // // if (y >= yInf && y <= ySup) {
+    // //
+    // // if (!nodesToBeEnriched.contains(node)) {
+    // // nodesToBeEnriched.add(node);
+    // //
+    // // }
+    // //
+    // // }
+    // //
+    // // }
+    // }
 
     // Not Lins 2019:
-    else {
+    // else {
 
-      double radius = crack.getEnrichmentRadius();
+    double radius = 0.25;
 
-      for (Node n : this.model.getNodesList()) {
-        double xp = n.getX();
-        double yp = n.getY();
+    for (Node n : this.model.getNodesList()) {
+      double xp = n.getX();
+      double yp = n.getY();
 
-        double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - xp), 2) + Math.pow((crack.getLastPoint().getY() - yp), 2));
+      double rad = Math.sqrt(Math.pow((crack.getLastPoint().getX() - xp), 2) + Math.pow((crack.getLastPoint().getY() - yp), 2));
 
-        if (rad <= radius) {
-          if (!nodesToBeEnriched.contains(n)) {
-            nodesToBeEnriched.add(n);
+      if (rad <= radius) {
+        if (!nodesToBeEnriched.contains(n)) {
+          nodesToBeEnriched.add(n);
 
-          }
         }
-
       }
 
     }
+
+    // }
     nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
 

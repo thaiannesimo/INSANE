@@ -530,7 +530,6 @@ public class GFemAssembler extends FemAssembler {
   }
 
   public IVector getEpDualProblem() {
-    System.out.println("getEDualProblem() ");
 
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
