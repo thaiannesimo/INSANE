@@ -1283,6 +1283,28 @@ public class BemImplicit extends BemAssembler {
   @Override
   public HashMap<String, IMatrix> initMatrices() {
 
+    print("\nMatrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
+
+    print("Matrices sizes: Ai [" + getiSizeEqInternalDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  Bi [" + getiSizeEqInternalDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Qi [" + getiSizeEqInternalDoF() + " x " + getSizeOfS() + "] \n");
+    
+    print("Matrices sizes: As [" + getSizeOfS() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  Bs [" + getSizeOfS() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Qs [" + getSizeOfS() + " x " + getSizeOfS() + "] \n");
+    
+    double numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
+    double numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
+    double sum = numRow * numCol * 8 / 1024 / 1024;
+    if (sum > 1024) {
+      print("\n*** Storage for matrices = " + sum/1024 + " GB ***\n\n");
+    } else {
+      print("\n*** Storage for matrices = " + sum + " MB ***\n\n");
+    }
+    System.out.flush();
+
     HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
 
     matrices.put(mAdisp, new FlameMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF()));
@@ -1296,17 +1318,35 @@ public class BemImplicit extends BemAssembler {
     matrices.put(mAs, new FlameMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
     matrices.put(mBs, new FlameMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
     matrices.put(mQs, new FlameMatrix(getSizeOfS(), getSizeOfS()));
-    
-    print("\n Matrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
-          + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
-          + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
-    
+
     return matrices;
 
   }
 
   @Override
   public void prepareMatrices(HashMap<String, IMatrix> matrices) {
+
+    print("\nMatrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
+    
+    print("Matrices sizes: Ai [" + getiSizeEqInternalDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  Bi [" + getiSizeEqInternalDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Qi [" + getiSizeEqInternalDoF() + " x " + getSizeOfS() + "] \n");
+    
+    print("Matrices sizes: As [" + getSizeOfS() + " x " + getiSizeEqBoundaryDoF() + "] ;"
+        + "  Bs [" + getSizeOfS() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
+        + "  Qs [" + getSizeOfS() + " x " + getSizeOfS() + "] \n");
+
+    double numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
+    double numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
+    double sum = numRow * numCol * 8 / 1024 / 1024;
+    if (sum > 1024) {
+      print("\n*** Storage for matrices = " + sum/1024 + " GB ***\n\n");
+    } else {
+      print("\n*** Storage for matrices = " + sum + " MB ***\n\n");
+    }
+    System.out.flush();
     
     final IMatrix mAdisp = matrices.get(this.mAdisp);
     final IMatrix mBdisp = matrices.get(this.mBdisp);
@@ -1326,20 +1366,7 @@ public class BemImplicit extends BemAssembler {
     setmAif(mAs);
     setmBif(mBs);
     setmQif(mQs);
-    
-    print("\n Matrices sizes: A [" + getiSizeEqBoundaryDoF() + " x " + getiSizeEqBoundaryDoF() + "] ;"
-        + "  B [" + getiSizeEqBoundaryDoF() + " x " + getiSizeExpEqElementNodesDoF() + "] ;"
-        + "  Q [" + getiSizeEqBoundaryDoF() + " x " + getSizeOfS() + "] \n");
-
-    int numCol = getiSizeEqBoundaryDoF() + getiSizeExpEqElementNodesDoF() + getSizeOfS();
-    int numRow = getiSizeEqBoundaryDoF() + getiSizeEqInternalDoF() + getSizeOfS();
-    double sum = numRow * numCol * 8 / 1024 / 1024;
-    if (sum > 1024) {
-      print("\n*** Storage for matrices = " + sum/1024 + " GB ***\n\n");
-    } else {
-      print("\n*** Storage for matrices = " + sum + " MB ***\n\n");
-    }
-
+     
     startSecondTimer("Inverting matrix Adisp  " + "|" + mAdisp.getNumRow() + " x " + mAdisp.getNumCol() + "|...");
     final IMatrix ai = mAdisp.inverse();
     setmAinv(ai);

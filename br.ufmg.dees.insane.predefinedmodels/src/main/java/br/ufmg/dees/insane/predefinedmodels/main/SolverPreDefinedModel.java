@@ -54,8 +54,8 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
-  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
-  //public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";  // google cloud
+  //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";  // google cloud
   //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 8;  //@ default = 8;  
+  private static int threadsToAssembly = 32;  //@ default = 8;  
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;

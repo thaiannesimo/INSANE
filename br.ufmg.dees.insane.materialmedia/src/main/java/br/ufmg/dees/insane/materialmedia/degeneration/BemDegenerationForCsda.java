@@ -555,7 +555,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             double[] vector1 = {1.0 , 0.0 , 0.0};
             firstPrincipalDir.set(vector1);
             this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
-            System.out.print("  Imposed orientation");
+            System.out.println("  Imposed orientation");
             // ********************************************************************************************   
             
             

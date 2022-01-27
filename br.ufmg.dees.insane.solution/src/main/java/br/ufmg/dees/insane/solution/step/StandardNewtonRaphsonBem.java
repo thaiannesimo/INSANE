@@ -207,8 +207,9 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         currentIteration++;
         tempCount++;
       } else {
-        System.out.println(" Step " + stepCount + " converged after  " + currentIteration + "; Error = " + currentError + " iter." + "\n Load factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
-            + ";  Total load factor = " + this.loadFactorTotal + " ");
+        System.out.println(" Step " + stepCount + " converged after " + currentIteration + " iterations; Error = " + currentError 
+            + "\n Load factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+            + ";  Total load factor = " + this.loadFactorTotal + ";");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;
