@@ -49,12 +49,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 
 /**
  * A class representing an implicit assembler for a getModel().
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011
+ * @since June 2011, last modified December 2020
  */
 public class BemImplicit extends BemAssembler {
 
@@ -3207,7 +3208,23 @@ public class BemImplicit extends BemAssembler {
     return elemSharingNode;
   }
 
-  
+  @Override
+  public List<IVector> getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getCohesiveFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getCohesiveIncrementalCuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
   
 }   // end BemImplicit.java 
     
@@ -3425,4 +3442,3 @@ public class BemImplicit extends BemAssembler {
 //
 //    } //. end if active node
 //  } //. each node from model
-

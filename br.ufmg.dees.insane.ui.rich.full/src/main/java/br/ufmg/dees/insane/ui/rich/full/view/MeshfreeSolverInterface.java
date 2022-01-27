@@ -443,6 +443,7 @@ public class MeshfreeSolverInterface extends JFrame {
       discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
       discreteModelPersistence.setCsvBaseFileName(aux);
       discreteModelPersistence.fillCsvFilesFromInputData();
+      discreteModelPersistence.fillVtkFilesFromInputData();
 
       final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));
       MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));

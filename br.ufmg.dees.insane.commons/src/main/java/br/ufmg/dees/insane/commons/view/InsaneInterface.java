@@ -114,6 +114,8 @@ public class InsaneInterface extends Interface {
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemAbaqusToInsaneFiles = new CmdMenu("Abaqus Files To Attributes",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+  private static CmdMenu itemVtkToInsaneFiles = new CmdMenu("Vtk Files To Attributes",
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemGmshToInsane = new CmdMenu("Import Gmsh mesh file",
@@ -512,7 +514,8 @@ public class InsaneInterface extends Interface {
     itemSave.setText(bundle.getString("itmSave"));
     itemSaveAs.setText(bundle.getString("itmSaveAs"));
     itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
-    // itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
+    //itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
+    itemVtkToInsaneFiles.setText(bundle.getString("itemVtkToInsaneFiles"));
     itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
     itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
     itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));
@@ -602,6 +605,11 @@ public class InsaneInterface extends Interface {
     itemAbaqusToInsaneFiles.removeListeners();
     itemAbaqusToInsaneFiles.addActionListener(this);
     itemAbaqusToInsaneFiles.setMnemonic(KeyEvent.VK_A);
+    
+    menuImport.add(itemVtkToInsaneFiles);
+    itemVtkToInsaneFiles.removeListeners();
+    itemVtkToInsaneFiles.addActionListener(this);
+    itemVtkToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 
     menuImport.add(itemMeshlessnodes);
     itemMeshlessnodes.removeListeners();
@@ -1189,6 +1197,14 @@ public class InsaneInterface extends Interface {
     return itemAbaqusToInsaneFiles;
   }
   
+  /**
+   * Returns ItemVtkToInsaneFiles.
+   * @return CmdMenu.
+   */
+  public CmdMenu getItemVtkToInsaneFiles() {
+    return itemVtkToInsaneFiles;
+  }
+  
   public CmdMenu getItemGmshToInsane() {
     return itemGmshToInsane;
   }
@@ -1225,10 +1241,18 @@ public class InsaneInterface extends Interface {
     InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
   }
   
+  /**
+   * Sets ItemVtkToInsaneFiles.
+   * @param itemVtkToInsaneFiles CmdMenu
+   */
+  public void setItemVtkToInsaneFiles(CmdMenu itemVtkToInsaneFiles) {
+    InsaneInterface.itemVtkToInsaneFiles = itemVtkToInsaneFiles;
+  }
+
   public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
     InsaneInterface.itemGmshToInsane = itemGmshToInsane;
   }
-
+  
   /**
    * Returns itemShowConsoleCheckBox.
    * @return itemShowConsoleCheckBox

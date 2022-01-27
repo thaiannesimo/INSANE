@@ -1293,7 +1293,12 @@ public class DataModelPersistenceAsXml extends Persistence {
 	@Override
 	public void fillCsvFilesFromInputData() {
 		// TODO Auto-generated method stub
+	}
 
+	@Override
+	public void fillVtkFilesFromInputData() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

@@ -42,11 +42,11 @@ public class PhaseFieldTest {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.analysismodel.MonPFPlaneStress#getInternalVariablesOperator(br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.util.linearalgebra.IMatrix)}.
+   * Test method for {@link br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldMonolithicSolver#getInternalVariablesOperator(br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.util.linearalgebra.IMatrix)}.
    */
   @Test
   public void testGetInternalVariablesOperatorIMatrixIMatrixIVectorIMatrix() {
-    MonPFPlaneStress aux = new MonPFPlaneStress();
+    PlaneStressPhaseFieldMonolithicSolver aux = new PlaneStressPhaseFieldMonolithicSolver();
     IMatrix b = aux.getInternalVariablesOperator(d, null, n, c);
     
     assertEquals(-1.0, b.getElement(0, 0), 1.0e-7);

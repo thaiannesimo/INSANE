@@ -364,31 +364,31 @@ public class SlfgiCmDeviatoricVolumetricMicroPolarMazars extends SlfGeneralIsotr
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SDAMAGE, 0.0);
-    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.TDAMAGE, 0.0);
+    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SDAMAGE, new Double(0.0));
+    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.TDAMAGE, new Double(0.0));
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.STRAIN_TENSOR, strp);
-    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
     previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SYMMETRIC_STRAIN_EIGENVALUES, new Tensor(2, 3));
     previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SYMMETRIC_STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.LOADING_FUNCTION, 0.0);
+    previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.KAPPA, k0);
 
-    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SDAMAGE, 0.0);
-    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.TDAMAGE, 0.0);
+    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SDAMAGE, new Double(0.0));
+    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.TDAMAGE, new Double(0.0));
     Tensor strcv = new Tensor(2, 6);
     cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.STRAIN_TENSOR, strcv);
     cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SYMMETRIC_STRAIN_EIGENVALUES, new Tensor(2, 3));
     cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.SYMMETRIC_STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.LOADING_FUNCTION, 0.0);
+    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.KAPPA, k0);
 
-    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    cv.put(SlfgiCmDeviatoricVolumetricMicroPolarMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

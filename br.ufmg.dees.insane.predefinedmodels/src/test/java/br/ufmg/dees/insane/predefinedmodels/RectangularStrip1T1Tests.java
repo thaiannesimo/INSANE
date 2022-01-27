@@ -32,18 +32,18 @@ import br.ufmg.dees.insane.model.bemmodel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemmodel.integration.Strongly2D3DGaoDavies;
 import br.ufmg.dees.insane.model.bemmodel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemmodel.integration.Weakly2D3DLachatWatson;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.AssemblerSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainContinuity;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry3DSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.FirstBieFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.FirstBieSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ModelSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.SecondBieFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.SecondBieSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.AssemblerSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry3DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
@@ -72,24 +72,24 @@ public class RectangularStrip1T1Tests extends TestCase {
   @Override
   public void setUp() {
 
-    SolverPreDefinedModel.setPrintAndWriteParameters(false, false, false, false);
+    Solver.setPrintAndWriteParameters(false, false, false, false);
 
-    SolverPreDefinedModel.setDiscretizationFactors(1, 1, 1);
-    SolverPreDefinedModel.setSizeFactors(1, 1, 1);
-    SolverPreDefinedModel.setNumberOfSteps(1, 1, 1);
+    Solver.setDiscretizationFactors(1, 1, 1);
+    Solver.setSizeFactors(1, 1, 1);
+    Solver.setNumberOfSteps(1, 1, 1);
 
-    SolverPreDefinedModel.setDomainDiscretization(true, false);
+    Solver.setDomainDiscretization(true, false);
 
-    SolverPreDefinedModel.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
+    Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
 
-    SolverPreDefinedModel.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-    SolverPreDefinedModel.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-8, 1, false);
-    SolverPreDefinedModel.setToleranceControlParameters(false, 0, 0, 0);
+    Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
+    Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-8, 1, false);
+    Solver.setToleranceControlParameters(false, 0, 0, 0);
 
-    SolverPreDefinedModel.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
-    SolverPreDefinedModel.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
-    SolverPreDefinedModel.setSolveMethodProblem(true, MethodSelector.BEM, ModelSelector.BEM_RECTANGULAR_STRIP_1);
+    Solver.setSolveMethodProblem(true, MethodSelector.BEM, ModelSelector.BEM_RECTANGULAR_STRIP_1);
 
     // -------------------------------------------------------------------------------
 
@@ -179,29 +179,29 @@ public class RectangularStrip1T1Tests extends TestCase {
                             for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
                               if (pSecondBieDomainFormulation == SecondBieFormulation.C || pSecondBieDomainFormulation == SecondBieFormulation.SR) {
 
-                                SolverPreDefinedModel.setBemAssembler(pAssembler, 4);
-                                SolverPreDefinedModel.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
-                                SolverPreDefinedModel.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
+                                Solver.setBemAssembler(pAssembler, 4);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
-                                SolverPreDefinedModel.execute();
+                                Solver.execute();
 
                                 if (printComparisons) {
-                                  System.out.println(SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
+                                  System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                IVector displacementBoundarySol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
+                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
                                 BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector, displacementBoundarySol, tol, printComparisons);
 
-                                IVector displacementDomainSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
+                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
                                 BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector, displacementDomainSol, tol, printComparisons);
 
-                                IVector tractionSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getBoundaryTractionFromElmentNodes();
+                                IVector tractionSol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryTractionFromElmentNodes();
                                 BemTestsAuxiliaryClass.compareTwoVectors(tractionSolutionVector, tractionSol, tol, printComparisons);
                                 
-                                IVector stressSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
                                 BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol, printComparisons);
 
-                                IVector strainSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
                                 BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol, printComparisons);
 
                                 if (printComparisons) {
@@ -250,26 +250,26 @@ public class RectangularStrip1T1Tests extends TestCase {
                             for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
                               if (pSecondBieDomainFormulation == SecondBieFormulation.C || pSecondBieDomainFormulation == SecondBieFormulation.SR) {
 
-                                SolverPreDefinedModel.setBemAssembler(pAssembler, 4);
-                                SolverPreDefinedModel.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
-                                SolverPreDefinedModel.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
+                                Solver.setBemAssembler(pAssembler, 4);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
-                                SolverPreDefinedModel.execute();
+                                Solver.execute();
 
                                 if (printComparisons) {
-                                  System.out.println(SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
+                                  System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
                                 }
 
-                                IVector displacementBoundarySol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
+                                IVector displacementBoundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundaryDisplacementFromNodes();
                                 BemTestsAuxiliaryClass.compareTwoVectors(displacementBoundarySolutionVector, displacementBoundarySol, tol, printComparisons);
                                 
-                                IVector displacementDomainSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
+                                IVector displacementDomainSol = Solver.getCurrentBemAnalysis().getBemModel().getInternalDisplacementSolutionFromNodesAsVector();
                                 BemTestsAuxiliaryClass.compareTwoVectors(displacementDomainSolutionVector, displacementDomainSol, tol, printComparisons);
 
-                                IVector stressSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+                                IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
                                 BemTestsAuxiliaryClass.compareTwoVectors(stressSolutionVector, stressSol, tol, printComparisons);
                                 
-                                IVector strainSol = SolverPreDefinedModel.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+                                IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
                                 BemTestsAuxiliaryClass.compareTwoVectors(strainSolutionVector, strainSol, tol, printComparisons);
 
                                 if (printComparisons) {

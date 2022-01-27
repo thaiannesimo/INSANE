@@ -419,13 +419,8 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
                 .setLoadValue((Double) tableLoads.getComponentValue(j));
           }
 
-          for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-            PointLoad pointLoad = new PointLoad();
-            pointLoad.setLoad(values);
-            pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());
-            list.add(pointLoad);
-          }
-
+          this.setLoadsForFacesNodes(values,faceList,list, i);
+          
           DomainAreaLoad pl = new DomainAreaLoad((String) areaLoads.getSelectedItem());
           pl.setList(list);
           pl.setId((String) areaLoads.getSelectedItem());
@@ -461,6 +456,15 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
         JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"),
             JOptionPane.ERROR_MESSAGE);
       }
+    }
+  }
+
+  protected void setLoadsForFacesNodes(DoublePointValues values, ArrayList<Face> faceList2, ArrayList<PointLoad> list, int i) {
+    for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+      PointLoad pointLoad = new PointLoad();
+      pointLoad.setLoad(values);
+      pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());
+      list.add(pointLoad);
     }
   }
 

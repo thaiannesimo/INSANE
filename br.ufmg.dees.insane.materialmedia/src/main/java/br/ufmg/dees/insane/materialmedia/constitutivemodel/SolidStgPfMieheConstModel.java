@@ -1,0 +1,351 @@
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
+
+/**
+ * This class represents an anisotropic constitutive model of Miehe et al.(2010b)
+ * Article: Thermodynamically consistent phase-field models of fracture:
+ * Variational principles and multi-field FE implementations. International
+ * Journal for Numerical Methods in Engineering, 83(10):1273–1311, 2010b.
+ * @author Hugo Mouro Leão, Leilane Rodel Souza Gomes
+ * @since January, 2022
+ */
+
+public class SolidStgPfMieheConstModel extends SolidPhaseFieldStaggeredConstitutiveModel {
+  
+  public static final String P_POSITIVE = "P_POSITIVE";
+  
+  public static final String P_NEGATIVE = "P_NEGATIVE";
+  
+  public static final String PSI0_POSITIVE = "PSI0_POSITIVE";
+  
+  public static final String PSI0_NEGATIVE = "PSI0_NEGATIVE";
+  
+  public static final String TR_STRAINS = "TR_STRAINS";
+  
+  
+  @Override
+  public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    double mi = (Double) mat.getShearModulus();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    Tensor pPos = (Tensor) cv.get(SolidStgPfMieheConstModel.P_POSITIVE);
+    Tensor pNeg = (Tensor) cv.get(SolidStgPfMieheConstModel.P_NEGATIVE);
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    double tr = (Double) cv.get(SolidStgPfMieheConstModel.TR_STRAINS);
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
+    c.scale(lambda * this.heaviside(tr));
+    c.add(pPos.scale2(2 * mi));
+    c.scale(g.getFunctionValue(phi));
+    c.add(pNeg.scale2(2 * mi));
+    c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
+    
+    IMatrix resp = ((PhaseFieldStaggeredAnalysisModel) am).reduceToVoigtMatrix(c);
+    return resp;
+  }
+  
+  @Override
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    //Setting the deformation in map
+    cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
+    
+    //Calculating the strain tensor
+    Tensor c = this.mountTensorCt(am, mat, cv);
+    IMatrix compDefMatrix = ((PhaseFieldStaggeredAnalysisModel) am).getInternalVariablesTensor(e, c);
+    Tensor compDef = new Tensor(2);
+    compDef.setTensor(compDefMatrix);
+    double tr = compDef.trace();
+    cv.put(SolidStgPfMieheConstModel.TR_STRAINS, tr);
+    
+    //Getting P positive and negative tensors
+    Tensor pPos = (Tensor) cv.get(SolidStgPfMieheConstModel.P_POSITIVE);
+    Tensor pNeg = (Tensor) cv.get(SolidStgPfMieheConstModel.P_NEGATIVE);
+    
+    //Calculating positive and negative deformations
+    Tensor defPos = pPos.ijkldotkl(compDef);
+    Tensor defNeg = pNeg.ijkldotkl(compDef);
+    
+    //Calculating the strain energies
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    double mi = (Double) mat.getShearModulus();
+    double psi0Pos = defPos.ijdotij(defPos).getValue() * mi;
+    psi0Pos += 0.5 * lambda * this.positiveRampFunction(tr) * this.positiveRampFunction(tr);
+    cv.put(SolidStgPfMieheConstModel.PSI0_POSITIVE, psi0Pos);
+    
+    double psi0Neg = defNeg.ijdotij(defNeg).getValue() * mi;
+    psi0Neg += 0.5 * lambda * -1 * this.negativeRampFunction(tr) * this.negativeRampFunction(tr);
+    cv.put(SolidStgPfMieheConstModel.PSI0_NEGATIVE, psi0Neg);
+    
+    //Updating P positive and negative
+    if ((psi0Pos + psi0Neg) > 0) {
+    pPos = this.getPPos(compDefMatrix);
+    pNeg = this.getPNeg(compDefMatrix);
+    cv.put(SolidStgPfMieheConstModel.P_POSITIVE, pPos);
+    cv.put(SolidStgPfMieheConstModel.P_NEGATIVE, pNeg);
+    }
+    
+    //Updating effective crack driving force
+    double ycur = psi0Pos;
+    cv.put(PhaseFieldStaggeredConstitutiveModel.Y, ycur);
+    double ymax = (Double) previous.get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+    if (ycur > ymax) {
+      ymax = ycur;
+      cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, ymax);
+    }
+    
+    //Setting the effective crack driving force
+    this.setEffectiveCrackDrivingForce(cv);
+    
+    //Calculating stress
+    IMatrix identity = new IMatrix(3,3);
+    identity.setIdentity();
+    Tensor sigma = new Tensor(2);
+    Tensor idTensor = new Tensor(2);
+    idTensor.setTensor(identity);
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    
+    sigma.add(pPos.ijkldotkl(compDef));
+    sigma.scale(2 * mi);
+    sigma.add(idTensor.scale2(lambda * this.heaviside(tr) * tr));
+    sigma.scale(g.getFunctionValue(phi));
+    sigma.add(idTensor.scale2(lambda * this.heaviside(-1 * tr) * tr));
+    Tensor aux = new Tensor(2);
+    aux = pNeg.ijkldotkl(compDef);
+    aux.scale(2 * mi);
+    sigma.add(aux);
+    
+    IVector s = new IVector(6);
+    s.setElement(0, sigma.getValue(1, 1));
+    s.setElement(1, sigma.getValue(2, 2));
+    s.setElement(2, sigma.getValue(3, 3));
+    s.setElement(3, sigma.getValue(1, 2));
+    s.setElement(4, sigma.getValue(1, 3));
+    s.setElement(5, sigma.getValue(2, 3));
+    return s;
+  }
+
+  /**
+   * Mounts the positive fourth order tensor P+ from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P+ tensor.
+   */
+  public Tensor getPPos(IMatrix def) {
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(def);
+    IMatrix values = r3.getD();
+    IMatrix vectors = r3.getV();
+    Tensor p = new Tensor(4);
+    for (int n = 0; n < 3; n++) {
+      IVector autovector = vectors.getColumn(n);
+      double autovalue = values.getElement(n, n);
+      for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+          for (int k = 0; k < 3; k++) {
+            for (int l = 0; l < 3; l++) {
+              double value = p.getValue(i + 1, j + 1, k + 1, l + 1) + this.heaviside(autovalue) * autovector.getElement(i) * autovector.getElement(j) * autovector.getElement(k) * autovector.getElement(l);
+              p.setValue(i + 1, j + 1, k + 1, l + 1, value);
+            }
+          }
+        }
+      }
+    }
+    return p;
+  }
+
+  
+  /**
+   * Mounts the negative fourth order tensor P- from the deformation matrix.
+   * @param def Deformation matrix.
+   * @return Fourth-order P- tensor.
+   */
+  public Tensor getPNeg(IMatrix def) {
+    Tensor pPos = this.getPPos(def);
+    Tensor pNeg = new Tensor(4);
+    pNeg = pNeg.symmetricIdentity();
+    pNeg.sub2(pPos);
+    return pNeg;
+  }
+  
+  /**
+   * Negative ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| - x)/2
+   */
+  private double negativeRampFunction (double x) {
+    double value = Math.abs(x) - x;
+    return value / 2;
+  }
+  
+  /**
+   * Positive ramp function.
+   * @param x Double.
+   * @return  f(x) = (|x| + x)/2
+   */
+  private double positiveRampFunction (double x) {
+    double value = Math.abs(x) + x;
+    return value / 2;
+  }
+
+  /**
+   * The Heaviside function.
+   * @param x Double.
+   * @return 0, if x < 0; 0.5, if x = 0; 1.0, if x >0.
+   */
+  private double heaviside(double x) {
+    if (x < 0) {
+      return 0;
+    } else if (x == 0) {
+      return 0.5;
+    } else {
+      return 1.0;
+    }
+  }
+  
+  /**
+   * Mounts the fourth-order tensor resulting from the Kronecker product between two identity matrices.
+   * @return The fourth-order tensor.
+   */
+  private Tensor identityProductKronecker() {
+    IMatrix k = new IMatrix(3,3);
+    k.setIdentity();
+    Tensor i = new Tensor(2);
+    i.setTensor(k);
+    Tensor tensor = new Tensor(4);
+    tensor = i.ijveckl(i);
+    return tensor;
+  }
+
+  @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+  
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    super.init(previous, cv, am, mat);
+    
+    previous.put(SolidStgPfMieheConstModel.PSI0_POSITIVE, 0.0);
+    previous.put(SolidStgPfMieheConstModel.PSI0_NEGATIVE, 0.0);
+    previous.put(SolidStgPfMieheConstModel.P_NEGATIVE, new Tensor(4));
+    Tensor symmetric = new Tensor(4);
+    symmetric = symmetric.symmetricIdentity();
+    previous.put(SolidStgPfMieheConstModel.P_POSITIVE, symmetric);
+    previous.put(SolidStgPfMieheConstModel.TR_STRAINS, 0.0);
+    
+    cv.put(SolidStgPfMieheConstModel.PSI0_POSITIVE, 0.0);
+    cv.put(SolidStgPfMieheConstModel.PSI0_NEGATIVE, 0.0);
+    cv.put(SolidStgPfMieheConstModel.P_NEGATIVE, new Tensor(4));
+    cv.put(SolidStgPfMieheConstModel.P_POSITIVE, symmetric);
+    cv.put(SolidStgPfMieheConstModel.TR_STRAINS, 0.0);
+  }
+
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    super.update(previous, cv);   
+    previous.put(SolidStgPfMieheConstModel.P_NEGATIVE, cv.get(SolidStgPfMieheConstModel.P_NEGATIVE));
+    previous.put(SolidStgPfMieheConstModel.P_POSITIVE, cv.get(SolidStgPfMieheConstModel.P_POSITIVE));
+    previous.put(SolidStgPfMieheConstModel.PSI0_NEGATIVE, cv.get(SolidStgPfMieheConstModel.PSI0_NEGATIVE));
+    previous.put(SolidStgPfMieheConstModel.PSI0_POSITIVE, cv.get(SolidStgPfMieheConstModel.PSI0_POSITIVE));
+    previous.put(SolidStgPfMieheConstModel.TR_STRAINS, cv.get(SolidStgPfMieheConstModel.TR_STRAINS));
+  }
+  
+  /**
+   * This method mounts fourth-order constitutive tangent tensor.
+   * @param am Analysis Model.
+   * @param mat Material.
+   * @param cv A hashmap with constitutive model values.
+   * @return The fourth-order constitutive tensor.
+   * @throws Exception
+   */
+  private Tensor mountTensorCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    this.check(am, mat);
+    double elasticity = (Double) mat.getMaterialValues(Material.ELASTICITY);
+    double v = (Double) mat.getMaterialValues(Material.POISSON);
+    double lambda = elasticity * v / ((1 + v) * (1 - 2 * v));
+    double mi = (Double) mat.getShearModulus();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    Tensor pPos = (Tensor) cv.get(SolidStgPfMieheConstModel.P_POSITIVE);
+    Tensor pNeg = (Tensor) cv.get(SolidStgPfMieheConstModel.P_NEGATIVE);
+    double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+    double tr = (Double) cv.get(SolidStgPfMieheConstModel.TR_STRAINS);
+    Tensor c = new Tensor(4);
+    c = this.identityProductKronecker();
+    c.scale(lambda * this.heaviside(tr));
+    c.add(pPos.scale2(2 * mi));
+    c.scale(g.getFunctionValue(phi));
+    c.add(pNeg.scale2(2 * mi));
+    c.add(this.identityProductKronecker().scale2(lambda * this.heaviside(-1 * tr)));
+    
+    return c;
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    return 13;
+  }
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    return 13;
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    return true;
+  }
+
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    if (!(mat instanceof PhaseFieldGeneralMaterial)) {
+      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+    }
+  }
+
+  @Override
+  public void check(AnalysisModel am) throws AnalysisModelNotValid {
+    if (!(this.isCombinable(am))) {
+      throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+    }
+  }
+
+  /**
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
+   * throws the exception, if necessary.
+   * 
+   * @param am The AnalysisModel to check.
+   * @param mat The Material to check.
+   * @throws Exception An Exception can be thrown
+   */
+  public void check(AnalysisModel am, Material mat) throws Exception {
+    try {
+      this.check(am);
+      this.check(mat);
+    } catch (AnalysisModelNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    } catch (MaterialNotValid e) {
+      e.printStackTrace();
+      // System.exit(0);
+      throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+    }
+  }
+
+}
+

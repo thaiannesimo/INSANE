@@ -72,7 +72,6 @@ public class ShowNodesCoordsCommand implements Command {
       GeneralInternalInterfacePostp.getShowNodesCoordsButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

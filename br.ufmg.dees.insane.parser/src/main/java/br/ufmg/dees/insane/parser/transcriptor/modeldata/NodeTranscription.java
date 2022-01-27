@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 /**
  * A class that represents the node model in ANSYS.
  * @author Igor Silva & Samuel Penna
- * @since 14/12/2011
+ * @since 14/12/2011, modified October 2017
  */
 
 public class NodeTranscription {
@@ -40,6 +40,7 @@ public class NodeTranscription {
   private String id;
   private boolean[] restraint;
   private boolean[] restraintDof;
+  private double[] preDisplacements;
   private EnrichedTranscription enr;
   private ElementTranscription[] elem;
   private double scalarFactor;
@@ -47,6 +48,8 @@ public class NodeTranscription {
   private double loadX;
   private double loadY;
   private double loadZ;
+  private boolean hasPointLoad;
+  private String pointLoadElementId;
 
   /**
    * The constructor of this class.
@@ -75,7 +78,8 @@ public class NodeTranscription {
     this.loadX = loadX;
     this.loadY = loadY;
     this.loadZ = laodZ;
-
+    this.hasPointLoad = false;
+    this.pointLoadElementId = "";
   }
 
   /**
@@ -103,7 +107,8 @@ public class NodeTranscription {
     this.loadX = 0.0;
     this.loadY = 0.0;
     this.loadZ = 0.0;
-
+    this.hasPointLoad = false;
+    this.pointLoadElementId = "";
   }
 
   /**
@@ -129,7 +134,8 @@ public class NodeTranscription {
     this.loadX = 0.0;
     this.loadY = 0.0;
     this.loadZ = 0.0;
-
+    this.hasPointLoad = false;
+    this.pointLoadElementId = "";
   }
 
   /**
@@ -212,6 +218,23 @@ public class NodeTranscription {
     s += "" + this.getX() + " " + this.getY() + " " + this.getZ() + "";
 
     return s;
+  }
+  
+  /**
+   * printPreDisplacements method.
+   * @return string
+   */
+  public String printPreDisplacements() {
+    StringBuffer s = new StringBuffer();
+    
+    for (int i = 0; i < this.getPreDisplacements().length; i++) {
+      double preDisp = this.getPreDisplacements()[i];
+      s.append(preDisp).append(" ");
+    }
+    
+    s.setLength(s.length() - 1);
+
+    return s.toString();
   }
 
   /**
@@ -513,6 +536,54 @@ public class NodeTranscription {
    */
   public void setLoadZ(double loadZ) {
     this.loadZ = loadZ;
+  }
+
+  /**
+   * Returns the preDisplacements.
+   * @return the preDisplacements
+   */
+  public double[] getPreDisplacements() {
+    return preDisplacements;
+  }
+
+  /**
+   * Sets the preDisplacements.
+   * @param preDisplacements the preDisplacements to set
+   */
+  public void setPredisplacements(double[] preDisplacements) {
+    this.preDisplacements = preDisplacements;
+  }
+
+  /**
+   * Returns the hasPointLoad boolean value.
+   * @return the hasPointLoad
+   */
+  public boolean hasPointLoad() {
+    return hasPointLoad;
+  }
+
+  /**
+   * Sets the hasPointLoad boolean value.
+   * @param hasPointLoad the hasPointLoad to set
+   */
+  public void setHasPointLoad(boolean hasPointLoad) {
+    this.hasPointLoad = hasPointLoad;
+  }
+
+  /**
+   * Returns the pointLoadElementId.
+   * @return the pointLoadElementId
+   */
+  public String getPointLoadElementId() {
+    return pointLoadElementId;
+  }
+
+  /**
+   * Sets the pointLoadElementId.
+   * @param pointLoadElementId the pointLoadElementId to set
+   */
+  public void setPointLoadElementId(String pointLoadElementId) {
+    this.pointLoadElementId = pointLoadElementId;
   }
 
 }

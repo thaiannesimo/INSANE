@@ -384,7 +384,8 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    degenerationValues.put(key, d);
+    Double od = new Double(d);
+    degenerationValues.put(key, od);
   }
 
   public void setDegenerationValues(HashMap<String, Double> map) {

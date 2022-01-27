@@ -322,20 +322,20 @@ public class SlfmmLeukartRamm extends VdSplitToMicroplaneModelFilter implements 
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-    previous.put(SlfmmLeukartRamm.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfmmLeukartRamm.SDAMAGE, 0.0);
-    previous.put(SlfmmLeukartRamm.TDAMAGE, 0.0);
+    previous.put(SlfmmLeukartRamm.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfmmLeukartRamm.SDAMAGE, new Double(0.0));
+    previous.put(SlfmmLeukartRamm.TDAMAGE, new Double(0.0));
     double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-    previous.put(SlfmmLeukartRamm.LOADING_FUNCTION, 0.0);
+    previous.put(SlfmmLeukartRamm.LOADING_FUNCTION, new Double(0.0));
     previous.put(SlfmmLeukartRamm.KMIC, kappa0);
     cv.put(SlfmmLeukartRamm.KMIC, kappa0);
-    cv.put(SlfmmLeukartRamm.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfmmLeukartRamm.SDAMAGE, 0.0);
-    cv.put(SlfmmLeukartRamm.TDAMAGE, 0.0);
-    cv.put(SlfmmLeukartRamm.LOADING_FUNCTION, 0.0);
+    cv.put(SlfmmLeukartRamm.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfmmLeukartRamm.SDAMAGE, new Double(0.0));
+    cv.put(SlfmmLeukartRamm.TDAMAGE, new Double(0.0));
+    cv.put(SlfmmLeukartRamm.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfmmLeukartRamm.STRESS, new IVector(4));
     cv.put(SlfmmLeukartRamm.STRAINS, new IVector(4));
-    cv.put(SlfmmLeukartRamm.DER_EQUIV_STRAIN_EV, 0.0);
+    cv.put(SlfmmLeukartRamm.DER_EQUIV_STRAIN_EV, new Double(0.0));
     cv.put(SlfmmLeukartRamm.DER_EQUIV_STRAIN_ED, new Tensor(1));
   }
 

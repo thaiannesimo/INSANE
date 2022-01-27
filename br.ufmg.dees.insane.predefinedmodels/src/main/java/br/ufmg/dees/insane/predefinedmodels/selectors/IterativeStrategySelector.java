@@ -85,7 +85,7 @@ public class IterativeStrategySelector {
     if (SolverPreDefinedModel.getIterativeStrategy().equals(UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL)) {
       its[0] = new UpdateOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
-    
+
     solution.setIterativeStrategy(its);
 
   }
