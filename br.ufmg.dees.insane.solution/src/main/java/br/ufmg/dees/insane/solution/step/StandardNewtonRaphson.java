@@ -192,7 +192,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
   
   /**Computes the unbalanced Forces
-   * @param delta 
    * @throws Exception
    */
   public void residue() throws Exception {
@@ -238,12 +237,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected void getXpAndXq() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuu, p);
-    IMatrix aux = new IMatrix(cuu.getNumRow(), cuu.getNumRow());
-    for (int i = 0; i < cuu.getNumRow(); i++) {
-      for (int j = 0; j < cuu.getNumCol(); j++) {
-      aux.setElement(i, j, cuu.getElement(i, j));
-      }
-    }
     sel.solveEquations();
     dxp = sel.getXVector();
 
