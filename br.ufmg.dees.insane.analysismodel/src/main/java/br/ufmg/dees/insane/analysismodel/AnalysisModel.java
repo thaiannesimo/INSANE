@@ -32,9 +32,6 @@ import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagran
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
-import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
-import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlaneShell;
-import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlate;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
