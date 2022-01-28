@@ -108,7 +108,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   @Override
   public void execute() {
 
-    // this.execute2();
 
     long startTime = System.currentTimeMillis();
 

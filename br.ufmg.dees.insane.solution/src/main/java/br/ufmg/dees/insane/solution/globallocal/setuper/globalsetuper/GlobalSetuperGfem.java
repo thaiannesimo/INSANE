@@ -1969,6 +1969,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
     // elemento que contém a ponta
 
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
+    double radiusMultiplier = crack.getIntegralRadiusMultiplier();
+
     // Element e = this.getCrackTipElement();
     Element e = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
 
@@ -1997,8 +2000,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
 
     double diameter = Math.sqrt(area);
-
-    double radiusMultiplier = this.simulationManager.getInteractIntegRadiusMultiplier();
 
     double radius = diameter * radiusMultiplier;
 

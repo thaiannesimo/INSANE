@@ -76,13 +76,11 @@ public class GfemPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-//    simulationManager.setLins2019(true);
-//    simulationManager.setImposeAsymptoticSolution(true);
-//    simulationManager.setMode(1);
+    simulationManager.setLins2019(true);
+    simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setMode(1);
     
-//    Como foi lido via arquivo de entrada, preciso informar:
     
-    simulationManager.setInteractIntegRadiusMultiplier(2.0);
 
 //    simulationManager.setEnrichmentController(0.5);
 //    simulationManager.setIterMax(10);
@@ -108,7 +106,7 @@ public class GfemPropagationPersistence {
     
     
 //    simulationManager.setLatexFigures(true);
-//     simulationManager.setWriteOutputFile(true);
+     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
