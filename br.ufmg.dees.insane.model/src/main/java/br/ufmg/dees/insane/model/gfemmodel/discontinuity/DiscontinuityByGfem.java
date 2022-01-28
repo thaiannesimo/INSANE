@@ -3356,28 +3356,39 @@ public class DiscontinuityByGfem {
 		// talvez
 
 		double newTheta = 0.0;
-		double ratio = k_I / k_II;
+		double ratio = Math.abs(k_I) / k_II;
+		double r = 1.0/ratio;
 		double tol = 2.0e-6;
 		if (Math.abs(k_II) < tol) {
 			newTheta = this.theta0;
 		} else {
 			double signal = 0.0;
 			if (k_II > 0) {
-				signal = 1;
+				signal = 1.0;
 			} else {
-				signal = -1;
+				signal = -1.0;
 			}
-			double auxValue = (1 / 4) * (ratio - signal * Math.sqrt(ratio * ratio + 8));
-			newTheta = 2 * Math.atan(auxValue);
+			double auxValue = 0.0;
+			double parcial = 0.0;
+			parcial = Math.sqrt(ratio * ratio + 8.0);
+			parcial = parcial * signal;
+			auxValue = ratio - parcial;
+			auxValue = auxValue/4.0;
+			newTheta = 2.0 * Math.atan(auxValue);
+			
+			newTheta = this.theta0 + newTheta;
 
-			double referenceAngle = this.theta0;
-			if (this.theta0 > Math.PI) {
-				referenceAngle = this.theta0 - 2 * Math.PI;
-			}
-
-			if (!((newTheta > referenceAngle - Math.PI / 2) && (newTheta < referenceAngle + Math.PI / 2))) {
-				newTheta += Math.PI;
-			}
+//			double referenceAngle = this.theta0;
+//			if (this.theta0 > Math.PI) {
+//				referenceAngle = this.theta0 - 2.0 * Math.PI;
+//			}
+//			
+//			double quadrantLimit1 = referenceAngle - Math.PI / 2.0;
+//			double quadrantLimit2 = referenceAngle + Math.PI / 2.0;
+//			
+//			if (!((newTheta > quadrantLimit1) && (newTheta < quadrantLimit2))) {
+//				newTheta += Math.PI;
+//			}
 		}
 		IPoint3d discontinuityDirection = new IPoint3d();
 		discontinuityDirection.setX(Math.cos(newTheta));
