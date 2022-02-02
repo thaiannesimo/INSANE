@@ -130,6 +130,12 @@ import br.ufmg.dees.insane.materialmedia.equivalentstrain.MazarsVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.SimoJuVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.ThermodynamicVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.VreeVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsMohrCoulomb;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsOttosen;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsRankine;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsTresca;
+import br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels.SlfepCmFsVonMises;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -813,6 +819,12 @@ public abstract class ConstitutiveModel {
       SlfepCmVonMises filter = new SlfepCmVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFFSCM_VonMises")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_VonMises");
+      SlfepCmFsVonMises filter = new SlfepCmFsVonMises();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     //test Livia start
     if (constModel.equals("SLFOCM_Plasticity_VonMisesPhaseField")) {
       cm = new UcmSingleLoadingFunctionPhaseField();
@@ -833,6 +845,12 @@ public abstract class ConstitutiveModel {
       SlfepCmTresca filter = new SlfepCmTresca();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFFSPCM_Tresca")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_Tresca");
+      SlfepCmFsTresca filter = new SlfepCmFsTresca();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFEPCM_Mix_Hardening_VonMises")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Mix_Hardening_VonMises");
@@ -843,6 +861,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_DruckerPrager");
       SlfepCmDruckerPrager filter = new SlfepCmDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFFSCM_DruckerPrager")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_DruckerPrager");
+      SlfepCmFsDruckerPrager filter = new SlfepCmFsDruckerPrager();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_DruckerPrager_MixH")) {
@@ -857,16 +881,34 @@ public abstract class ConstitutiveModel {
       SlfepCmMohrCoulomb filter = new SlfepCmMohrCoulomb();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFFSCM_MohrCoulomb")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_MohrCoulomb");
+      SlfepCmFsMohrCoulomb filter = new SlfepCmFsMohrCoulomb();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFEPCM_Rankine")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Rankine");
       SlfepCmRankine filter = new SlfepCmRankine();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFFSCM_Rankine")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_Rankine");
+      SlfepCmFsRankine filter = new SlfepCmFsRankine();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFEPCM_Ottosen")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Ottosen");
       SlfepCmOttosen filter = new SlfepCmOttosen();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SLFFSCM_Ottosen")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFFSCM_Ottosen");
+      SlfepCmFsOttosen filter = new SlfepCmFsOttosen();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Micromorphic_Plasticity_VonMises")) {

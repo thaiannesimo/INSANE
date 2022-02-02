@@ -57,7 +57,7 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
-      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, tau);
+      cv.put(ElastoPlasticConstitutiveModelFilter.KIRCHHOFF_STRESS_TENSOR, tau);
       //
       filter.getApex(am, mat, cv);
       // computing hardening law
