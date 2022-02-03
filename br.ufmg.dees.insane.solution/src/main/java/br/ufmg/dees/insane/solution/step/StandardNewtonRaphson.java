@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
@@ -157,16 +158,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         this.cuu = assembler.getIncrementalCuu();
       }
       
-		// Computing condition number in G/XFEM Analysis
-
-		double scn = cuu.getScaledConditionNumberMatrixByEigenValues();
-		this.setConditionNumber(scn);
+      IMatrix originalC = this.cuu;
+//      SparseMatrix originalC = (SparseMatrix) this.cuu;
 		
-		// For SparseMatrix:
-		
-//		double scn = ((SparseMatrix) cuu).getScaledConditionNumber();
-//		this.setConditionNumber(scn);
-
       // this.getXPXQ();
       this.getXpAndXq();
       
@@ -197,6 +191,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         currentIteration++;
       } else {
+        
+        // For SparseMatrix:
+        
+//      double scn = ((SparseMatrix) originalC).getScaledConditionNumber();
+//      this.setConditionNumber(scn);
+        
+        // Computing condition number in G/XFEM Analysis
+
+        double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+        this.setConditionNumber(scn);
+        
 //    	IConsole.println("Step converged after " + currentIteration + " iterations.");  
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
