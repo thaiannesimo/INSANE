@@ -31,8 +31,10 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -40,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -80,7 +83,7 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
           ElementNode elmNode = elmNodesList.get(j);
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
+            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
 
             boolean isRestricted = false;
             for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
@@ -98,8 +101,9 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
 
               if (!aux1) {
                 crackNodes.add(node);
-                IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
-                node.getNodeValues().put("PrincipalDirection", principalD);
+                // IVector principalD = (IVector)
+                // dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
+                // node.getNodeValues().put("PrincipalDirection", principalD);
               }
             }
 
@@ -165,12 +169,19 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
         cy = cy / incidence.size();
         cz = cz / incidence.size();
 
-        IVector principalD = (IVector) node.getNodeValues().get("PrincipalDirection");
-        double cx_rot = cx * principalD.getElement(1) - cy * principalD.getElement(0);
-        double cy_rot = cx * principalD.getElement(0) + cy * principalD.getElement(1);
-
-        double coordX_node = node.getPoint().getX() * principalD.getElement(1) + node.getPoint().getY() * principalD.getElement(0);
-        double coordY_node = -node.getPoint().getX() * principalD.getElement(0) + node.getPoint().getY() * principalD.getElement(1);
+        // IVector principalD = (IVector)
+        // node.getNodeValues().get("PrincipalDirection");
+        // double cx_rot = cx * principalD.getElement(1) - cy *
+        // principalD.getElement(0);
+        // double cy_rot = cx * principalD.getElement(0) + cy *
+        // principalD.getElement(1);
+        //
+        // double coordX_node = node.getPoint().getX() *
+        // principalD.getElement(1) + node.getPoint().getY() *
+        // principalD.getElement(0);
+        // double coordY_node = -node.getPoint().getX() *
+        // principalD.getElement(0) + node.getPoint().getY() *
+        // principalD.getElement(1);
 
         // if (cx_rot > coordX_node) {
         if (cx > node.getPoint().getX()) {
@@ -411,10 +422,13 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     // label
     cohesiveElm.setLabel(labelCohesiveElm);
 
-    ArrayList<ElementNode> incidence = new ArrayList();
-    incidence.add(elmNode);
-    incidence.add(newElmNode);
-    cohesiveElm.setIncidence(incidence);
+    // ArrayList<ElementNode> incidence = new ArrayList();
+    // incidence.add(elmNode);
+    // incidence.add(newElmNode);
+    // cohesiveElm.setIncidence(incidence);
+
+    cohesiveElm.addNode(elmNode.getNode());
+    cohesiveElm.addNode(newElmNode.getNode());
 
     CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
     cohesiveElm.setConstitutiveModel(constmodel);
@@ -444,8 +458,27 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     cohesiveElm.setGlobalAnalysisModel(this.getAnalysisModel(aGlobalModel));
     cohesiveElm.init();
 
-    this.getElementsList().add(cohesiveElm);
+    Iterator<ElementNode> iterator = cohesiveElm.getIncidence().iterator();
+    while (iterator.hasNext()) {
+      ElementNode elmNode1 = iterator.next();
+      IPoint3d naturalCoordsC = cohesiveElm.getNaturalCoords(elmNode1.getPoint());
+      double[] coords = naturalCoordsC.getCoords();
+      PrescribedDegeneration degeneration = new PrescribedDegeneration();
+      Representation representation = new Representation();
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(coords[0]);
+      nc.setCsi2(coords[1]);
+      representation.setNaturalcoords(nc);
+      representation.setCartesianCoords(new IPoint3d(elmNode1.getPoint().getCoords()));
+      representation.setAnalysisModel(cohesiveElm.getAnalysisModel());
+      representation.setCm(cohesiveElm.getConstitutiveModel());
+      degeneration.setRepresentation(representation);
+      degeneration.setMaterial(cohesiveElm.getDegenerations().get(0).getMaterial());
+      degeneration.setLabel("ND-" + elmNode1.getLabel());
+      elmNode1.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
+    }
 
+    this.getElementsList().add(cohesiveElm);
     elementList.add(cohesiveElm);
 
     // IVector f = cohesiveElm.getF();
