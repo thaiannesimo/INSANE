@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.materialmedia.finitestrainelastoplasticmodels;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.finitestrain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;

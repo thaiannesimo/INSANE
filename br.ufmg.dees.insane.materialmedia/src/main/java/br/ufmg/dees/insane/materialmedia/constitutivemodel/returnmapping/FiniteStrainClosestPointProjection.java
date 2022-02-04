@@ -36,15 +36,19 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
     IMatrix gradStrain = am.getActiveGradDeformationTensor(e);
     IMatrix Be = gradStrain.mul2(gradStrain.transpose3());
     cv.put(ElastoPlasticConstitutiveModelFilter.CAUCHY_GREEN, Be);
+    
     Tensor totalStrain = filter.getlogStrain(e, am, mat, cv);
     IVector strainVector = am.getActiveInternalVariablesVector(totalStrain.getTensor());
-    Tensor tau = new Tensor(2);
+    Tensor tau = new Tensor(2);              
     cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, strainVector);
-    
+   
     // 1. - Initializing the variables
     int k = 0;
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+    // cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN,
+    // plasticStrain);
     IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+    // cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     double dGamma = 0.0;
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
     IVector q = null;
@@ -53,11 +57,13 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
       // 2. - Checking the yielding condition and evaluating the residuals flow
       // rule and the
       // hardening law
-      // computing the elastic stresses    
+      // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.KIRCHHOFF_STRESS_TENSOR, tau);
+      Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
+      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       //
       filter.getApex(am, mat, cv);
       // computing hardening law
@@ -121,8 +127,8 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
 
       k++;
     } while (!conv);
-    Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
-    cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+
+                                    
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
@@ -134,7 +140,8 @@ public class FiniteStrainClosestPointProjection extends ReturnMappingAlgorithm {
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
   } // end of "closest point" method
-
+  
+  
   @Override
   public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
       throws ReturnNotAchieved {
