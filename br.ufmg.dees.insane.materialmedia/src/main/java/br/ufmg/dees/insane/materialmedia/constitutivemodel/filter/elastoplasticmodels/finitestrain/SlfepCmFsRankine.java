@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.finitestrain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmOttosen;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmRankine;
@@ -610,6 +611,42 @@ public class SlfepCmFsRankine extends ElastoPlasticConstitutiveModelFilter imple
       d.setElement(0, 0, h);
     }
     return d;
+  }
+  
+  @Override
+  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+    Tensor d = new Tensor(2);
+    d.getTensor().setIdentity();
+    Tensor i = new Tensor(4);
+
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor aux = d.ijveckl(d);
+    Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+
+    if (am instanceof PlaneStress) {
+      Tensor p = new Tensor(4);
+      p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+      p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+      p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+      p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+      p.setValue(3, 3, 3, 3, 2.0);
+      aux1 = p;
+    }
+
+    Tensor m = this.getInelasticGrad(am, mat, cv);
+    double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
+    Tensor a = m.scale2(1.0 / normM);
+
+    Tensor aux2 = aux1.sub3(a.ijveckl(a));
+    Tensor d2fds2 = new Tensor(4);
+    double dGamma = (Double) cv.get(SlfepCmFsRankine.PLASTIC_MULTIPLIER);
+    d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));
+    Tensor compliance = am.getComplianceTensor(mat.getPs());
+    Tensor p = compliance.add2(d2fds2);
+
+    return am.reduceToMatrix(p);
   }
 
   @Override

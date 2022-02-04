@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm.ReturnNotAchieved;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -20,7 +21,8 @@ import java.util.HashMap;
 public class FiniteStrainImplex extends ReturnMappingAlgorithm {
 
   /** The tolerance used to verify plastic flow. */
-  private final double tol = 0.00000001;
+  private final double tol1 = 0.00001;
+  private final double tol2 = 0.00000001;
   /** The number maximum of iterations. */
   private final int maxIte = 1000;
   private boolean conv = false;
@@ -47,7 +49,8 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
     Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
     Tensor plasticStrainInc = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN));
     IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-    double dGamma =  (double) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER);
+    double dGamma = 0.0;
+    cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
     IVector q = null;
 
     do {
@@ -55,63 +58,81 @@ public class FiniteStrainImplex extends ReturnMappingAlgorithm {
       // rule and the
       // hardening law
       // computing the elastic stresses
-      Tensor elasticStrain = totalStrain.sub3(plasticStrain.sub3(plasticStrainInc));
+      plasticStrain.add2(plasticStrainInc);
+      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
       tau = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.KIRCHHOFF_STRESS_TENSOR, tau);
+      Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
+      cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       filter.getApex(am, mat, cv);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);
       cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
       // computing the yielding condition
       double f = filter.getLoadingFunction(am, mat, cv, previous);
-      // computing the residual flow rule
-      if (k == 0 && f <= tol) {
+      IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
+
+      // checking the convergence of the process
+      if (k == 0 && f <= tol1) {
         conv = true;
-        break;
-      }
-      if (k > 0 && Math.abs(f) <= tol) {
         break;
       } else {
         conv = false;
       }
       if (k > maxIte) {
         conv = false;
-        throw new ReturnNotAchieved("IMPLEX");
+        throw new ReturnNotAchieved(" Closest Point ");
+      }
+      if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
+        conv = true;
+        break;
+      } else {
+        conv = false;
       }
 
-      // 3. Compute increment to plastic consistency parameter
+      // 3. Computing the elastic moduli and the tangent consistent moduli and
+      // the inverse of
+      // [A] matrix
       IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);
-      IMatrix compliance = am.getDualInternalVariablesOperator(mat.getPs());
-      IVector yieldGradStress = filter.getYieldGradStress(am, mat, cv, previous);
-      IVector yieldGradInternalVar = filter.getYieldGradInternalVar(am, mat, cv, previous);
-      double aux1 = yieldGradStress.dot(compliance.mul(yieldGradStress));
-      double aux2 = yieldGradInternalVar.dot(d.mul(yieldGradInternalVar));
-      double d2Gamma = f / (aux1 + aux2);
-      IVector aux3 = yieldGradStress.scale2(d2Gamma);
-      IVector aux4 = yieldGradInternalVar.scale2(d2Gamma);
-      
-      // 4. Update state variables and consistency parameter
-      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);
+      IMatrix invA = filter.getHeissianMatrix(d, am, mat, cv, previous);
+      IMatrix a = invA.inverse();
+
+      // 4. Computing the increment of consistency parameter
+      IVector yieldGrad = filter.getYieldGrad(am, mat, cv, previous);
+      double aux1 = f - yieldGrad.dot(a.mul(r));
+      double aux2 = yieldGrad.dot(a.mul(yieldGrad));
+      double d2Gamma = aux1 / aux2;
+
+      // 5. Obtain incremental plastic strains and internal variables
+      IVector aux3 = yieldGrad.scale2(d2Gamma);
+      IVector aux4 = r.add2(aux3);
+      IVector aux5 = a.mul(aux4);
+      IMatrix operator = filter.getOperator(d, am, mat, cv, previous);
+      IVector aux6 = operator.mul(aux5);
+
+      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux6, am);
+      IVector internalVariablesInc = filter.getInternalVariblesIncrements(aux6, am);
+
+      // 6. Updating the state variables and the consistency parameters
       plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-      alpha = alpha.add2(aux4);
+      alpha = alpha.add2(internalVariablesInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
       dGamma += d2Gamma;
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
-      
+
       k++;
     } while (!conv);
-    Tensor sigma = tau.scale(1 / gradStrain.determinantLu());
-    
+
+        
     plasticStrainInc = plasticStrain.sub3((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
     cv.put(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN, plasticStrainInc);
     
     plasticStrainInc = plasticStrain.sub3((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
     cv.put(ElastoPlasticConstitutiveModelFilter.DELTA_PLASTIC_STRAIN, plasticStrainInc);
-    cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
     

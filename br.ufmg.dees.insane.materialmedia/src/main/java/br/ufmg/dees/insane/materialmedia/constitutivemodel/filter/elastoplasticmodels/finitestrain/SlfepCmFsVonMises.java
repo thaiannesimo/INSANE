@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplastic
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -61,7 +60,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
     // df/ds -> see page 191 book:
     // "Computational Methods for Plasticity: Theory and Applications" -
     // authors: Souza Neto; Peric; Owen
-    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR));
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR));
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
       Tensor d = new Tensor(2);
@@ -85,7 +84,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
     Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
-    double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
+    double alpha = ((IVector) cv.get(SlfepCmFsVonMises.ALPHA)).getElement(0);
     double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
     h.setElement(0, 0, hsModulus);
 
@@ -105,7 +104,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
    * @return j2.
    */
   private double getJ2(HashMap<Object, Object> cv) {
-    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR));
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR));
     double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     Tensor aux = new Tensor(2);
     aux.setElement(0, 0, -(1.0 / 3.0) * tr);
@@ -120,7 +119,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
   @Override
   public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double j2 = this.getJ2(cv);
-    double q = ((IVector) cv.get(SlfepCmVonMises.INTERNAL_VARIABLES)).getElement(0);
+    double q = ((IVector) cv.get(SlfepCmFsVonMises.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
     double phi = Math.sqrt(3.0 * j2) + q - sy;
     return phi;
@@ -138,16 +137,16 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
 
   @Override
   public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmFsVonMises.PLASTIC_MULTIPLIER);
     IVector fYg = this.getYieldGrad(am, mat, cv, previous);
     fYg.scale(dGamma);
 
-    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmVonMises.PLASTIC_STRAIN)).getTensor());
-    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN)).getTensor());
+    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmFsVonMises.PLASTIC_STRAIN)).getTensor());
+    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmFsVonMises.PLASTIC_STRAIN)).getTensor());
     cPs = cPs.scale2(-1.0);
 
-    IVector pAlpha = (IVector) previous.get(SlfepCmVonMises.ALPHA);
-    IVector cAlpha = (IVector) cv.get(SlfepCmVonMises.ALPHA);
+    IVector pAlpha = (IVector) previous.get(SlfepCmFsVonMises.ALPHA);
+    IVector cAlpha = (IVector) cv.get(SlfepCmFsVonMises.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
     int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
@@ -315,7 +314,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
   public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
     if (this.getNumHardeningInternalVariables() != 0) {
-      double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
+      double alpha = ((IVector) cv.get(SlfepCmFsVonMises.ALPHA)).getElement(0);
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
       d.setElement(0, 0, h);
     }
@@ -330,15 +329,15 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
    * @param cv cv
    * @return Tensor
    */
-  public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+ /* public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor tangentOperator = new Tensor(4);
     if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
       Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-      double dgamma = ((Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER));
+      double dgamma = ((Double) cv.get(SlfepCmFsVonMises.PLASTIC_MULTIPLIER));
       double g = mat.getShearModulus();
       double j2 = this.getJ2(cv);
       double q = Math.sqrt(3.0 * j2);
-      double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
+      double alpha = ((IVector) cv.get(SlfepCmFsVonMises.ALPHA)).getElement(0);
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
 
       Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
@@ -362,7 +361,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
 
     } else { tangentOperator = this.getElasticTensor(am, mat, cv); }
     return tangentOperator;
-  }
+  }*/
 
   @Override
   public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
@@ -378,7 +377,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
     // size = 4, for 2D problems and, size = 7, for 3D problems
     int size = compliance.getNumCol() + d.getNumCol();
 
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmFsVonMises.PLASTIC_MULTIPLIER);
     // d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
     // where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
@@ -436,7 +435,7 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
 
     Tensor aux2 = aux1.sub3(a.ijveckl(a));
     Tensor d2fds2 = new Tensor(4);
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmFsVonMises.PLASTIC_MULTIPLIER);
     d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));
     Tensor compliance = am.getComplianceTensor(mat.getPs());
     Tensor p = compliance.add2(d2fds2);
@@ -533,26 +532,26 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
-    previous.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    previous.put(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor(2));
-    previous.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor(2));
-    previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
-    previous.put(SlfepCmVonMises.ALPHA, aux);
-    previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
-    previous.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
+    previous.put(SlfepCmFsVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor(2));
+    previous.put(SlfepCmFsVonMises.PLASTIC_STRAIN, new Tensor(2));
+    previous.put(SlfepCmFsVonMises.INTERNAL_VARIABLES, aux);
+    previous.put(SlfepCmFsVonMises.ALPHA, aux);
+    previous.put(SlfepCmFsVonMises.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmFsVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
+    previous.put(SlfepCmFsVonMises.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
-    previous.put(SlfepCmVonMises.KAPPA, k0);
+    previous.put(SlfepCmFsVonMises.KAPPA, k0);
 
-    cv.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor(2));
-    cv.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor(2));
-    cv.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
-    cv.put(SlfepCmVonMises.ALPHA, aux);
-    cv.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
-    cv.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
-    cv.put(SlfepCmVonMises.KAPPA, k0);
+    cv.put(SlfepCmFsVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor(2));
+    cv.put(SlfepCmFsVonMises.PLASTIC_STRAIN, new Tensor(2));
+    cv.put(SlfepCmFsVonMises.INTERNAL_VARIABLES, aux);
+    cv.put(SlfepCmFsVonMises.ALPHA, aux);
+    cv.put(SlfepCmFsVonMises.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmFsVonMises.DELTA_PLASTIC_STRAIN,  new Tensor(2));
+    cv.put(SlfepCmFsVonMises.LOADING_FUNCTION, 0.0);
+    cv.put(SlfepCmFsVonMises.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -561,15 +560,15 @@ public class SlfepCmFsVonMises extends ElastoPlasticConstitutiveModelFilter impl
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfepCmVonMises.LOADING_FUNCTION, cv.get(SlfepCmVonMises.LOADING_FUNCTION));
-    previous.put(SlfepCmVonMises.KAPPA, cv.get(SlfepCmVonMises.KAPPA));
-    previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER));
-    previous.put(SlfepCmVonMises.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMises.DELTA_PLASTIC_STRAIN)));
-    previous.put(SlfepCmVonMises.ALPHA, cv.get(SlfepCmVonMises.ALPHA));
-    previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, cv.get(SlfepCmVonMises.INTERNAL_VARIABLES));
-    previous.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN)));
-    previous.put(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmVonMises.KIRCHHOFF_STRESS_TENSOR)));
-    previous.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmVonMises.TOTAL_STRAIN_VECTOR)));
+    previous.put(SlfepCmFsVonMises.LOADING_FUNCTION, cv.get(SlfepCmFsVonMises.LOADING_FUNCTION));
+    previous.put(SlfepCmFsVonMises.KAPPA, cv.get(SlfepCmFsVonMises.KAPPA));
+    previous.put(SlfepCmFsVonMises.PLASTIC_MULTIPLIER, cv.get(SlfepCmFsVonMises.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmFsVonMises.DELTA_PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmFsVonMises.DELTA_PLASTIC_STRAIN)));
+    previous.put(SlfepCmFsVonMises.ALPHA, cv.get(SlfepCmFsVonMises.ALPHA));
+    previous.put(SlfepCmFsVonMises.INTERNAL_VARIABLES, cv.get(SlfepCmFsVonMises.INTERNAL_VARIABLES));
+    previous.put(SlfepCmFsVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmFsVonMises.PLASTIC_STRAIN)));
+    previous.put(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmFsVonMises.KIRCHHOFF_STRESS_TENSOR)));
+    previous.put(SlfepCmFsVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmFsVonMises.TOTAL_STRAIN_VECTOR)));
 
   }
 
