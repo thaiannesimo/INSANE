@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MicropolarElastoplasticDamage;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -321,7 +322,9 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		double strainEnergy = 0.5 * IVector.mul(
 				elasticMatrix.mul(recoverableStrain), recoverableStrain);
 		double previousDamage = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE);
-		double damageThForce = 2.0 * (1.0 - damage) * strainEnergy;
+//		double damageThForce = 2.0 * (1.0 - damage) * strainEnergy;
+		double positiveStrainEn = this.getPositiveStrainEn(mat, recoverableStrain);
+		double damagePositiveThForce = 2.0 * (1.0 - damage) * positiveStrainEn;
 		double damageHardening = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING);
 		double previousDamageHardening = (double) previous.get(MicropolarPlaneStressElastoplasticDamage.DAMAGE_HARDENING);;
 		double damageHardeningModulus = ((MicropolarElastoplasticDamage) mat).getDamageHardeningModulus();
@@ -334,8 +337,10 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 
 		do {
 			//Check the onset of damage
-			double damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
-					damageHardeningThForce);
+//			double damageLoadingFunction = this.getDamageLoadingFunction(mat, damageThForce, 
+//					damageHardeningThForce);
+			double damageLoadingFunction = this.getDamageLoadingFunction(mat, 
+					damagePositiveThForce, damageHardeningThForce);
 			
 			//Check the convergence
 			// checking the convergence of the process
@@ -375,7 +380,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 			damageHardening = previousDamageHardening + damageMultiplier;
 
 			//Update the thermodynamical forces
-			damageThForce = 2 * (1.0 - damage) * strainEnergy;
+			damagePositiveThForce = 2 * (1.0 - damage) * positiveStrainEn;
 			damageHardeningThForce = - damageHardeningModulus * damageHardening;
 
 			damageIter++;
@@ -390,7 +395,7 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		intvar[2] = plasticMultiplier;
 		intvar[3] = damage;
 		intvar[4] = damageHardening;
-		intvar[5] = damageThForce;
+		intvar[5] = damagePositiveThForce;
 		IVector aux = new IVector(intvar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
@@ -399,13 +404,63 @@ public class MicropolarPlaneStressElastoplasticDamage extends ConstitutiveModel 
 		return stress;
 	}
 
+//	private double getDamageLoadingFunction(Material mat, 
+//			double damageThForce, double damageHardeningThForce) {
+//
+//		double yieldDamageThForce = ((MicropolarElastoplasticDamage) mat).getYieldDamageThermodynamicalForce();
+//		double f = damageThForce - (yieldDamageThForce - damageHardeningThForce);
+//
+//		return f;
+//	}
+	
 	private double getDamageLoadingFunction(Material mat, 
-			double damageThForce, double damageHardeningThForce) {
+			double damagePositiveThForce, double damageHardeningThForce) {
 
 		double yieldDamageThForce = ((MicropolarElastoplasticDamage) mat).getYieldDamageThermodynamicalForce();
-		double f = damageThForce - (yieldDamageThForce - damageHardeningThForce);
+		
+		double f = damagePositiveThForce - (yieldDamageThForce - damageHardeningThForce);
 
 		return f;
+	}
+	
+	private double getPositiveStrainEn(Material mat, IVector recoverableStrain) {
+		double elasticMod = mat.getPs().getElement(0, 0);
+		double poisson = mat.getPs().getElement(0, 1);
+		double shearMod = mat.getPs().getElement(3, 3);
+		
+		double a1Mod = elasticMod * poisson / ( (1.0 - 2.0 * poisson) * (1.0 + poisson) );
+		
+		IMatrix symStrain = new IMatrix(2, 2);
+		symStrain.setElement(0, 0, recoverableStrain.getElement(0));
+		symStrain.setElement(1, 1, recoverableStrain.getElement(3));
+		double e12 = 0.5 * (recoverableStrain.getElement(1) + recoverableStrain.getElement(2));
+		symStrain.setElement(0, 1, e12);
+		symStrain.setElement(1, 0, e12);
+		
+		IEigenvalueDecomposition eig = new IEigenvalueDecomposition(symStrain);
+	    IMatrix eigSymStrain = eig.getD();
+		
+	    double trace = eigSymStrain.getElement(0, 0) + eigSymStrain.getElement(0, 0);
+	    double posTrace = 0;
+	    if (trace > 0) {
+	    	posTrace = trace;
+	    }
+	    
+	    IMatrix posSymStrain = new IMatrix(2, 2);
+	    for (int i = 0; i < symStrain.getNumRow(); i++) {
+	    	if (eigSymStrain.getElement(i, i) > 0) {
+	    		posSymStrain.setElement(i, i, eigSymStrain.getElement(i, i));
+	    	}
+	    }
+	    
+	    double strainContraction = posSymStrain.getElement(0, 0) * posSymStrain.getElement(0, 0) 
+	    		+ posSymStrain.getElement(1, 1) * posSymStrain.getElement(1, 1);
+	    
+		
+		double posStrainEn = 0.5 * (posTrace * posTrace * a1Mod 
+				+ 2.0 * shearMod * strainContraction);
+		
+		return posStrainEn;
 	}
 
 	/**
