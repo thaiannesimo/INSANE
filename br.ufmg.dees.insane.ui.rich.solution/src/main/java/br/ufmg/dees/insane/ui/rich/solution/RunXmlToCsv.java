@@ -36,7 +36,7 @@ public class RunXmlToCsv {
         persistance.setPath(parentPath);
         persistance.setFileName(name);
         persistance.fillInsaneFromFile(path);
-        //((PersistenceAsCsv) persistance).fillInsaneFromCsvFile(path);
+//        ((PersistenceAsCsv) persistance).fillInsaneFromCsvFile(path);
       } catch (Exception e) {
         e.printStackTrace();
       }
