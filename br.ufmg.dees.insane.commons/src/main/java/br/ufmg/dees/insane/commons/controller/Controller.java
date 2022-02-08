@@ -397,6 +397,11 @@ public abstract class Controller {
   public HalfEdgeDataStructure getModel() {
     return dataStructure;
   }
+  
+  public void setHalfEdgeDataStructure(HalfEdgeDataStructure dataStructure) {
+    //Use for run without generating graphics
+    this.dataStructure = dataStructure;
+  }
 
   /**
    * Sets the dataStructure.

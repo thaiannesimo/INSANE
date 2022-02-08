@@ -35,6 +35,10 @@ import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotr
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 import java.awt.BorderLayout;
@@ -56,6 +60,7 @@ import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import javax.naming.OperationNotSupportedException;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -95,6 +100,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private TwoPanelsTable tableTensionLaw;
   private TwoPanelsTable tableCompressionLaw;
   private TwoPanelsTable tableDeviatoricLaw;
+  private TwoPanelsTable tableEnergDegFunc;
+  private TwoPanelsTable tableGeoCrackFunc;
   private InternalInterface intFrame;
   private InsaneInterface frame;
   private Combinable combinable;
@@ -113,6 +120,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JComboBox<String> cmbCompressionLaw;
   private JComboBox<String> cmbDeviatoricLaw;
   private JComboBox<String> cmbMicrocontinuum;
+  private JComboBox<String> cmbEnergDegFunc;
+  private JComboBox<String> cmbGeoCrackFunc;
+  
+  private String materialCategory = "none";
+  private final String PHASE_FIELD_MATERIAL = "PHASE_FIELD_GENERAL_MATERIAL";
+  
 
   /**
    * Default constructor.
@@ -131,9 +144,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     columnName = new String[2];
     columnName[0] = bundle.getString("dlgMaterial_msg5");
     columnName[1] = bundle.getString("dlgMaterial_msg6");
+    
+    if ((combinable.getMaterialsMap().get(materialsList.get(0)) instanceof PhaseFieldGeneralMaterial)) {
+      materialCategory = this.PHASE_FIELD_MATERIAL;
+    }
+    
     init();
     this.setTitle(bundle.getString("dlgMaterial_msg0"));
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+    if (materialCategory.equals(this.PHASE_FIELD_MATERIAL)) {
+      this.setDimensionComponent(this, new Dimension(w, 550));
+    } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 455));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 550));
@@ -167,7 +187,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
    */
   private JPanel getMaterialPanel() {
     JPanel sectionPanel = new JPanel();
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+    if (materialCategory.equals(this.PHASE_FIELD_MATERIAL)) {
+      this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
+    } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
@@ -189,7 +211,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     Dimension dimMaterialPanel;
     Dimension dimPanelList;
     Dimension dimScrollPanel;
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+    
+    if (materialCategory.equals(this.PHASE_FIELD_MATERIAL)) {
+      dimMaterialPanel = new Dimension(200, 415);
+      dimPanelList = new Dimension(200, 355);
+      dimScrollPanel = new Dimension(180, 320);
+    } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       dimMaterialPanel = new Dimension(200, 320);
       dimPanelList = new Dimension(200, 260);
       dimScrollPanel = new Dimension(180, 225);
@@ -277,7 +304,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
    */
   private JPanel getPropertiesPanel() {
     Dimension dimPanelC2;
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+    
+    if (this.materialCategory.equals(PHASE_FIELD_MATERIAL)) {
+      dimPanelC2 = new Dimension(290, 575);
+    } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       dimPanelC2 = new Dimension(290, 320);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimPanelC2 = new Dimension(290, 415);
@@ -615,6 +645,141 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       propertiesPanel.add(panel3);
       
     }
+    
+    //Phase Field General Material
+    if(Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(materialsList.get(0)))) {
+      Dimension dimPanelCombo = new Dimension(290, 50);
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Geometric Crack Function"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+      
+      // ComboBox
+      ArrayList<String> idGeoCrackFuncList = combinable.getValidGeometricCrackFunctionTypes();
+
+      cmbGeoCrackFunc = new JComboBox<String>();
+      for (int i = 0; i < idGeoCrackFuncList.size(); i++) {
+        cmbGeoCrackFunc.addItem(idGeoCrackFuncList.get(i));
+      }
+
+      try {
+        cmbGeoCrackFunc.setSelectedItem(
+            GeometricCrackFunction.getDescription(combinable.getMaterialsMap().get(materialsList.get(0))
+                .getGeometricCrackFunction()));
+      } catch (NullPointerException e) {
+        //TODO
+      }
+
+      Dimension dimComboBox = new Dimension(270, 20);
+      cmbGeoCrackFunc.setPreferredSize(dimComboBox);
+      cmbGeoCrackFunc.setEnabled(false);
+      cmbGeoCrackFunc.addActionListener(this);
+      panel1.add(cmbGeoCrackFunc);
+
+      propertiesPanel.add(panel1);
+      
+      ArrayList<String> keys1 = new ArrayList<String>();
+      HashMap<String, Double> geoCrackValues;
+
+      try {
+        geoCrackValues = combinable.getMaterialsMap().get(materialsList.get(0)).getGeometricCrackFunction().getGeoCrackFuncValues();
+        Iterator<String> itr1 = geoCrackValues.keySet().iterator();
+        while (itr1.hasNext()) {
+          String st = itr1.next();
+          keys1.add(st);
+        }
+      } catch (NullPointerException e) {
+        geoCrackValues = null;
+        keys1 = new ArrayList<String>();
+      }
+      
+      Collections.sort(keys1);
+
+      tableGeoCrackFunc = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableGeoCrackFunc.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableGeoCrackFunc.setColors(Color.BLACK, Color.GREEN);
+      tableGeoCrackFunc.enable();
+      tableGeoCrackFunc.setEnabled(false);
+
+      try {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableGeoCrackFunc.setComponentValue(i, geoCrackValues.get(keys1.get(i)));
+        }
+      } catch (NullPointerException e) {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableGeoCrackFunc.setComponentValue(i, keys1.get(i));
+        }
+      }
+    }
+    
+    if (Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(materialsList.get(0)))) {
+      Dimension dimPanelCombo = new Dimension(290, 50);
+
+      JPanel panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Energetic Degradation Function"));
+      panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+      this.setDimensionComponent(panel1, dimPanelCombo);
+      
+      // ComboBox
+      ArrayList<String> idEnergDegFuncList = combinable.getValidEnergeticDegradationFunctionTypes();
+
+      cmbEnergDegFunc = new JComboBox<String>();
+      for (int i = 0; i < idEnergDegFuncList.size(); i++) {
+        cmbEnergDegFunc.addItem(idEnergDegFuncList.get(i));
+      }
+
+      try {
+        cmbEnergDegFunc.setSelectedItem(
+            EnergeticDegradationFunction.getDescription(combinable.getMaterialsMap().get(materialsList.get(0))
+                .getEnergeticDegradationFunction()));
+      } catch (NullPointerException e) {
+        //TODO
+      }
+
+      Dimension dimComboBox = new Dimension(270, 20);
+      cmbEnergDegFunc.setPreferredSize(dimComboBox);
+      cmbEnergDegFunc.setEnabled(false);
+      cmbEnergDegFunc.addActionListener(this);
+      panel1.add(cmbEnergDegFunc);
+
+      propertiesPanel.add(panel1);
+      
+      ArrayList<String> keys1 = new ArrayList<String>();
+      HashMap<String, Double> energValues;
+
+      try {
+        energValues = combinable.getMaterialsMap().get(materialsList.get(0)).getEnergeticDegradationFunction().getEnergDegFuncValues();
+        Iterator<String> itr1 = energValues.keySet().iterator();
+        while (itr1.hasNext()) {
+          String st = itr1.next();
+          keys1.add(st);
+        }
+      } catch (NullPointerException e) {
+        energValues = null;
+        keys1 = new ArrayList<String>();
+      }
+      
+      Collections.sort(keys1);
+
+      tableEnergDegFunc = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+      tableEnergDegFunc.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+      tableEnergDegFunc.setColors(Color.BLACK, Color.GREEN);
+      tableEnergDegFunc.enable();
+      tableEnergDegFunc.setEnabled(false);
+
+      try {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableEnergDegFunc.setComponentValue(i, energValues.get(keys1.get(i)));
+        }
+      } catch (NullPointerException e) {
+        for (int i = 0; i < keys1.size(); i++) {
+          tableEnergDegFunc.setComponentValue(i, keys1.get(i));
+        }
+      }
+    }
+    
+    
 
     return propertiesPanel;
   }
@@ -927,7 +1092,97 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         }
         
       }
+      
+      if (Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(mat))) {
+        try {
+          cmbGeoCrackFunc
+              .setSelectedItem(GeometricCrackFunction.getDescription(combinable.getMaterialsMap().get(mat).getGeometricCrackFunction()));
+        } catch (NullPointerException e) {
+          // TODO
+        }
+
+        ArrayList<String> keys1 = new ArrayList<String>();
+        HashMap<String, Double> geoCrackValues;
+
+        try {
+          geoCrackValues = combinable.getMaterialsMap().get(mat).getGeometricCrackFunction().getGeoCrackFuncValues();
+          Iterator<String> itr1 = geoCrackValues.keySet().iterator();
+          while (itr1.hasNext()) {
+            String st = itr1.next();
+            keys1.add(st);
+          }
+        } catch (NullPointerException e) {
+          geoCrackValues = null;
+          keys1 = new ArrayList<String>();
+        }
+
+        Collections.sort(keys1);
+
+        tableGeoCrackFunc.updateLeftList(keys1);
+
+        try {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableGeoCrackFunc.setComponentValue(i, geoCrackValues.get(keys1.get(i)));
+          }
+        } catch (NullPointerException e) {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableGeoCrackFunc.setComponentValue(i, keys1.get(i));
+          }
+        }
+
+        tableGeoCrackFunc.setEnabled(false);
+        tableGeoCrackFunc.setForeground(new Color(0, 255, 0));
+        tableGeoCrackFunc.setBackground(new Color(0, 0, 0));
+
+        tableGeoCrackFunc.repaint();
+      }
+      
+      if (Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(mat))) {
+        try {
+          cmbEnergDegFunc
+              .setSelectedItem(EnergeticDegradationFunction.getDescription(combinable.getMaterialsMap().get(mat).getEnergeticDegradationFunction()));
+        } catch (NullPointerException e) {
+          // TODO
+        }
+
+        ArrayList<String> keys1 = new ArrayList<String>();
+        HashMap<String, Double> energValues;
+
+        try {
+          energValues = combinable.getMaterialsMap().get(mat).getEnergeticDegradationFunction().getEnergDegFuncValues();
+          Iterator<String> itr1 = energValues.keySet().iterator();
+          while (itr1.hasNext()) {
+            String st = itr1.next();
+            keys1.add(st);
+          }
+        } catch (NullPointerException e) {
+          energValues = null;
+          keys1 = new ArrayList<String>();
+        }
+
+        Collections.sort(keys1);
+
+        tableEnergDegFunc.updateLeftList(keys1);
+
+        try {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableEnergDegFunc.setComponentValue(i, energValues.get(keys1.get(i)));
+          }
+        } catch (NullPointerException e) {
+          for (int i = 0; i < keys1.size(); i++) {
+            tableEnergDegFunc.setComponentValue(i, keys1.get(i));
+          }
+        }
+
+        tableEnergDegFunc.setEnabled(false);
+        tableEnergDegFunc.setForeground(new Color(0, 255, 0));
+        tableEnergDegFunc.setBackground(new Color(0, 0, 0));
+
+        tableEnergDegFunc.repaint();
+      }
     }
+    
+    
   }
 
   /**
@@ -1088,6 +1343,77 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       }
     }
   }
+  
+  private void updateEnergDegFuncParameters(String dam) {
+    HashMap<String, Double> energDegFuncValues;
+
+    try {
+      if (dam.equals(EnergeticDegradationFunction
+          .getDescription((combinable.getMaterialsMap().get(materialsList.get(matIndex)))
+              .getEnergeticDegradationFunction()))) {
+        energDegFuncValues = (combinable.getMaterialsMap().get(materialsList.get(matIndex)))
+            .getEnergeticDegradationFunction().getEnergDegFuncValues();
+      } else {
+        energDegFuncValues = combinable.getEnergeticDegradationFunctionParametersDefault(dam);
+      }
+    } catch (NullPointerException e) {
+      energDegFuncValues = combinable.getEnergeticDegradationFunctionParametersDefault(dam);
+    }
+
+    if (energDegFuncValues != null) {
+      ArrayList<String> keys1 = new ArrayList<String>();
+
+      Iterator<String> itr = energDegFuncValues.keySet().iterator();
+      while (itr.hasNext()) {
+        String st = itr.next();
+        keys1.add(st);
+      }
+
+      Collections.sort(keys1);
+
+      tableEnergDegFunc.updateLeftList(keys1);
+
+      for (int i = 0; i < keys1.size(); i++) {
+        tableEnergDegFunc.setComponentValue(i, energDegFuncValues.get(keys1.get(i)));
+      }
+    }
+  }
+    
+    private void updateGeoCrackFuncParameters(String dam) {
+      HashMap<String, Double> geoCrackFuncValues;
+
+      try {
+        if (dam.equals(GeometricCrackFunction
+            .getDescription((combinable.getMaterialsMap().get(materialsList.get(matIndex)))
+                .getGeometricCrackFunction()))) {
+          geoCrackFuncValues = (combinable.getMaterialsMap().get(materialsList.get(matIndex)))
+              .getGeometricCrackFunction().getGeoCrackFuncValues();
+        } else {
+          geoCrackFuncValues = combinable.getGeometricCrackFunctionParametersDefault(dam);
+        }
+      } catch (NullPointerException e) {
+        geoCrackFuncValues = combinable.getGeometricCrackFunctionParametersDefault(dam);
+      }
+
+      if (geoCrackFuncValues != null) {
+        ArrayList<String> keys1 = new ArrayList<String>();
+
+        Iterator<String> itr = geoCrackFuncValues.keySet().iterator();
+        while (itr.hasNext()) {
+          String st = itr.next();
+          keys1.add(st);
+        }
+
+        Collections.sort(keys1);
+
+        tableGeoCrackFunc.updateLeftList(keys1);
+
+        for (int i = 0; i < keys1.size(); i++) {
+          tableGeoCrackFunc.setComponentValue(i, geoCrackFuncValues.get(keys1.get(i)));
+        }
+      }
+    
+  }
 
   /**
    * Adds a new material.
@@ -1148,6 +1474,21 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       cmbMatMedia.setEnabled(false);
       listPanel.setEnabled(false);
     }
+    
+    if(Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+      cmbGeoCrackFunc.setEnabled(true);
+      tableGeoCrackFunc.setEnabled(true);
+      tableGeoCrackFunc.setForeground(new Color(0, 0, 0));
+      tableGeoCrackFunc.setBackground(Color.WHITE);
+    }
+    
+    if(Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+      cmbEnergDegFunc.setEnabled(true);
+      tableEnergDegFunc.setEnabled(true);
+      tableEnergDegFunc.setForeground(new Color(0, 0, 0));
+      tableEnergDegFunc.setBackground(Color.WHITE);
+    }
+
   }
 
   /**
@@ -1244,6 +1585,20 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       btnModify.setEnabled(false);
       cmbMatMedia.setEnabled(false);
       listPanel.setEnabled(false);
+    }
+    
+    if (Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+      cmbGeoCrackFunc.setEnabled(true);
+      tableGeoCrackFunc.setEnabled(true);
+      tableGeoCrackFunc.setForeground(new Color(0, 0, 0));
+      tableGeoCrackFunc.setBackground(Color.WHITE);
+    }
+    
+    if (Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+      cmbEnergDegFunc.setEnabled(true);
+      tableEnergDegFunc.setEnabled(true);
+      tableEnergDegFunc.setForeground(new Color(0, 0, 0));
+      tableEnergDegFunc.setBackground(Color.WHITE);
     }
   }
 
@@ -1382,6 +1737,90 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           this.combinable.getMaterialsMap().get(mat).setMicrocontinuumGeometry(microcontinuum);
         }
       }
+      
+      if (Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+        if (cmbGeoCrackFunc.getSelectedItem() != null) {
+          String geoCrack = (String) cmbGeoCrackFunc.getSelectedItem();
+
+          HashMap<String, Double> parameters = new HashMap<String, Double>();
+
+          ArrayList<String> keys1 = new ArrayList<String>();
+          
+          try {
+            Iterator<String> itr1 = GeometricCrackFunction.getParameters(geoCrack).keySet().iterator();
+            while (itr1.hasNext()) {
+              keys1.add(itr1.next());
+            }
+          } catch (NullPointerException none){
+            keys1 = new ArrayList<String>();
+          }
+          
+
+          Collections.sort(keys1);
+
+          
+          for (int i = 0; i < keys1.size(); i++) {
+            Double value = ((Double) tableGeoCrackFunc.getComponentValue(i));
+            parameters.put(keys1.get(i), value);
+          }
+
+          this.combinable.getMaterialsMap().get(mat).setGeometricCrackFunction(GeometricCrackFunction.createInstance(geoCrack, parameters));
+        }
+      }
+      
+      if (Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+        if (cmbEnergDegFunc.getSelectedItem() != null) {
+          String energDeg = (String) cmbEnergDegFunc.getSelectedItem();
+
+          HashMap<String, Double> parameters = new HashMap<String, Double>();
+
+          ArrayList<String> keys1 = new ArrayList<String>();
+          
+          try {
+            Iterator<String> itr1 = EnergeticDegradationFunction.getParameters(energDeg).keySet().iterator();
+            while (itr1.hasNext()) {
+              keys1.add(itr1.next());
+            }
+          } catch (NullPointerException none){
+            keys1 = new ArrayList<String>();
+          }
+          
+          Collections.sort(keys1);
+
+          for (int i = 0; i < keys1.size(); i++) {
+            Double value = ((Double) tableEnergDegFunc.getComponentValue(i));
+            parameters.put(keys1.get(i), value);
+          }
+          EnergeticDegradationFunction energ = EnergeticDegradationFunction.createInstance(energDeg, parameters);
+          
+          if (energ.requiresMatProperties()) {
+            try {
+              energ.setMaterialProperties(this.combinable.getMaterialsMap().get(mat).getMaterialValues());
+            } catch (OperationNotSupportedException e1) {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          }
+          
+          if (energ.requiresGeoCrackProperties()) {
+            try {
+              energ.setGeoCrackProperties(this.combinable.getMaterialsMap().get(mat).getGeometricCrackFunction().getGeoCrackFuncValues());
+            } catch (OperationNotSupportedException e1) {
+              // TODO Auto-generated catch block
+              e1.printStackTrace();
+            }
+          }
+
+          energ.initVariables();
+
+
+          this.combinable.getMaterialsMap().get(mat).setEnergeticDegradationFunction(energ);
+
+        }
+            
+      }
+      
+      
 
       tableMaterial.setEnabled(false);
 
@@ -1405,6 +1844,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       
       if (combinable.getAnalysisModel() instanceof MicromorphicMedia && !(combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof MicromorphicLinearElasticIsotropic)) {
         cmbMicrocontinuum.setEnabled(false);
+      }
+      
+      if (Material.requiresEnergeticDegradationFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+        cmbEnergDegFunc.setEnabled(false);
+        tableEnergDegFunc.setEnabled(false);
+      }
+      
+      if (Material.requiresGeometricCrackFunction(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+        cmbGeoCrackFunc.setEnabled(false);
+        tableGeoCrackFunc.setEnabled(false);
       }
 
       btnApply.setEnabled(false);
@@ -1437,11 +1886,19 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     } else if (e.getSource() == cmbDeviatoricLaw) {
       this.updateDeviatoricLawParameters((String) cmbDeviatoricLaw.getSelectedItem());
 
+    } else if(e.getSource() == cmbEnergDegFunc) {
+      this.updateEnergDegFuncParameters((String) cmbEnergDegFunc.getSelectedItem());
+      
+    } else if(e.getSource() == cmbGeoCrackFunc) {
+      this.updateGeoCrackFuncParameters((String) cmbGeoCrackFunc.getSelectedItem());
+      
     } else if (e.getSource() != cmbMicrocontinuum) {
       this.setVisible(false);
       this.dispose();
     }
   }
+
+
 
   /**
    * Sets a material media to show.

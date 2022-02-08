@@ -40,7 +40,6 @@ import java.awt.geom.GeneralPath;
 
 /**
  * PointDraw class.
- * 
  * @author Samuel Penna, Carlos Belem
  * @since September 2008
  * @version 11/02/2009
@@ -56,7 +55,6 @@ public class PointDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    */
   public PointDraw(IPoint3d point) {
@@ -65,7 +63,6 @@ public class PointDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    * @param view the view.
    * @param represents the represents.
@@ -94,9 +91,9 @@ public class PointDraw extends Draw {
       gl.glVertex3d(x, y, z);
       gl.glEnd();
       gl.glDisable(GL2.GL_DEPTH_TEST);
-      // gl.glFlush();
+      gl.glFlush();
     } else {
-      // does nothing
+      //does nothing
     }
 
   }
@@ -117,7 +114,6 @@ public class PointDraw extends Draw {
 
   /**
    * Returns if the given point is contained.
-   * 
    * @param p the point to be checked
    * @return if the given point is contained
    */
@@ -182,7 +178,6 @@ public class PointDraw extends Draw {
 
   /**
    * Return the int.
-   * 
    * @return the size the int.
    */
   public int getSize() {
@@ -191,7 +186,6 @@ public class PointDraw extends Draw {
 
   /**
    * Set the int to size.
-   * 
    * @param size the size to set
    */
   public void setSize(int size) {
@@ -200,7 +194,6 @@ public class PointDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the point the IPoint3d.
    */
   public IPoint3d getPoint() {
@@ -209,7 +202,6 @@ public class PointDraw extends Draw {
 
   /**
    * Set the IPoint3d to point.
-   * 
    * @param point the point to set
    */
   public void setPoint(IPoint3d point) {

@@ -73,7 +73,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
             if (!this.checkKey(keys, key)) {
               keys.add(key);
             }
-          } 
+          }
         }
       }
       String[] keysString = new String[keys.size()];
@@ -86,6 +86,36 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
       String message = "Select a Frame!";
       JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
+
+    // if (this.parent != null) {
+    // ArrayList<String> keys = new ArrayList<String>();
+    // this.model = this.parent.getModel();
+    // this.postpModel = this.parent.getPostpModel();
+    // for (int i = 0; i <
+    // (this.model.getGeoPostpModelList().get(0)).getPatches().size(); i++) {
+    // Patch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
+    // for (int j = 0; j < p.getValues().size(); j++) {
+    // String key = (String) (p.getValues()).keySet().toArray()[j];
+    // // add the keys if only the keys wasn't add yet.
+    // if (!this.checkKey(keys, key)) {
+    // //System.out.println(key);
+    // keys.add(key);
+    // }
+    // }
+    // }
+    // String[] keysString = new String[keys.size()];
+    // for (int k = 0; k < keys.size(); k++) {
+    // keysString[k] = keys.get(k);
+    // }
+    // ContoursDiscontinuousElementResultsDialog dlg = new
+    // ContoursDiscontinuousElementResultsDialog(parent, keysString);
+    // dlg.setPostpModel(this.postpModel);
+    // dlg.setStePostp(this.model);
+    // } else {
+    // String message = "Select a Frame!";
+    // JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error
+    // Message", JOptionPane.ERROR_MESSAGE);
+    // }
   }
 
   /**

@@ -123,7 +123,13 @@ public class IntPointValues extends PointValues implements Serializable {
   
   @Override
   public void setPointValueAsInt(ArrayList<Integer> ipv) {
-    this.intPointValue = ipv;
+    if (this.intPointValue.isEmpty()) {
+      this.intPointValue.addAll(ipv);
+    } else {
+      for (int i = 0; i < ipv.size(); i++) {
+        this.intPointValue.set(i, ipv.get(i));
+      }
+    }
   }
 
   @Override

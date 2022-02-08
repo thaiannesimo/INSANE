@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsfem;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ModelSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
@@ -50,34 +50,34 @@ public class FemModelCreator {
 
     // ----------------------------------------------------------------
 
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_PERFORATED_STRIP_4)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_PERFORATED_STRIP_4)) {
       mI = new FemPerfuratedStrip4();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) {
       mI = new FemCircularNotchedStrip4();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) {
       mI = new FemThreePointBending2();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) {
       mI = new FemFourPointBendingType1();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_PRESSURIZED_CYLINDER_4)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_PRESSURIZED_CYLINDER_4)) {
       mI = new FemPressurizedCylinder4();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) {
       mI = new FemTensionTestSpecimen4();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_DAMAGED_BEAM)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_DAMAGED_BEAM)) {
       mI = new FemDamagedBeam();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_1)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_1)) {
       mI = new FemRectangularStrip1();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_2)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_2)) {
       mI = new FemRectangularStrip2();
     }
-    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_4)) {
+    if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_4)) {
       mI = new FemRectangularStrip4();
     }
 
@@ -94,7 +94,7 @@ public class FemModelCreator {
 
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
-    if (SolverPreDefinedModel.getPrint()) {
+    if (Solver.getPrint()) {
       System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 

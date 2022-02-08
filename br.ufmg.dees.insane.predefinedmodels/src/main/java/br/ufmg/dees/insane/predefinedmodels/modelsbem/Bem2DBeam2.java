@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
@@ -252,12 +252,12 @@ public class Bem2DBeam2 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
-        || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
+        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       double[] param = new double[] {ft / Math.sqrt(dE), 1.0, 
           chLength * ft / (gf * Math.sqrt(dE))};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
@@ -271,7 +271,7 @@ public class Bem2DBeam2 extends BemModelInstance {
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector
         .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;

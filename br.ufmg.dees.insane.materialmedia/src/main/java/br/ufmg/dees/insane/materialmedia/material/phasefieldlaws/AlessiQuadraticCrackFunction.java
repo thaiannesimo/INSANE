@@ -5,7 +5,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  * Article: R. Alessi, J.-J. Marigo, and S. Vidoli.
  * Gradient damage models coupled with plasticity: Variational formulation and main properties.
  * Mechanics of Materials, 80, Part B:351 to 367, 2015.
- * @author Hugo Mouro Leao
+ * @author Hugo Mouro Leão
  * @since May, 2020
  *
  */

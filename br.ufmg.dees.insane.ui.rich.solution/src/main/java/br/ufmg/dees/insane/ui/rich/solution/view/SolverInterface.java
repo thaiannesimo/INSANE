@@ -29,10 +29,12 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.persistence.PersistenceAsVtk;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -69,10 +71,12 @@ public class SolverInterface extends JFrame {
 
   private final Interface parent;
   private JButton loadFileButton;
+  private JButton loadFileButtonVtk;
   private JButton saveToButton;
   private JButton solveButton;
   private JButton closeButton;
   private JPanel loadPanel;
+  private JPanel loadSubPanel;
   private JPanel savePanel;
   private static JTextArea consoleTextArea;
   private JTextField loadPathTextField;
@@ -109,10 +113,10 @@ public class SolverInterface extends JFrame {
    * Inits components.
    */
   private void initComponents() {
-    this.setSize(new Dimension(755, 190));
-    this.setMaximumSize(new Dimension(755, 190));
-    this.setMinimumSize(new Dimension(755, 190));
-    this.setPreferredSize(new Dimension(755, 190));
+    this.setSize(new Dimension(800, 200));
+    this.setMaximumSize(new Dimension(800, 200));
+    this.setMinimumSize(new Dimension(800, 200));
+    this.setPreferredSize(new Dimension(800, 200));
     this.setLocation(230, 200);
     this.setResizable(false);
     this.setTitle(bundle.getString("siSolverTitle"));
@@ -122,8 +126,10 @@ public class SolverInterface extends JFrame {
     this.setIconImage(ico);
 
     loadPanel = new JPanel();
+    loadSubPanel = new JPanel();
     savePanel = new JPanel();
     loadFileButton = new JButton();
+    loadFileButtonVtk = new JButton();
     saveToButton = new JButton();
     loadPathTextField = new JTextField();
     saveToPathTextField = new JTextField();
@@ -135,19 +141,30 @@ public class SolverInterface extends JFrame {
     setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
     // Load Panel
-    loadPanel.setLayout(null);
-    loadPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), bundle.getString("siLoad"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
+    loadPanel.setLayout(new BorderLayout());
+    loadPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1),
+        bundle.getString("siLoad"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
+        new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
     loadFileButton.setText(bundle.getString("siLoadFile"));
+    loadFileButtonVtk.setText(bundle.getString("siLoadFileVtk"));
     loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
-    loadPanel.add(loadFileButton);
-    loadFileButton.setBounds(10, 20, 90, 23);
+    loadFileButtonVtk.setFont(new Font("Arial", Font.PLAIN, 12));
+    loadSubPanel.add(loadFileButton);
+    loadSubPanel.add(loadFileButtonVtk);
+    loadSubPanel.setBounds(10, 20, 90, 23);
+    loadPanel.add(loadSubPanel, BorderLayout.LINE_START);
+    
+    final class MyListener implements ActionListener {
+      private String buttonLabel;
 
-    loadFileButton.addActionListener(new ActionListener() {
+      MyListener(String buttonLabel) {
+        this.buttonLabel = buttonLabel;
+      }
+
       public void actionPerformed(ActionEvent event) {
-        persistence = new PersistenceAsXml();
-        // dataModelPersistence = new DataModelPersistenceAsXml();
+        
+        int retVal;
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -160,7 +177,34 @@ public class SolverInterface extends JFrame {
         if (path != null) {
           fileChooser.setSelectedFile(new File(path));
         }
-        int retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+
+        switch (buttonLabel) {
+
+          case "Load file (default)":
+            persistence = new PersistenceAsXml();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+            break;
+
+          case "Carregar arquivo (padrão)":
+            persistence = new PersistenceAsXml();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+            break;
+
+          case "Load file (VTK)":
+            persistence = new PersistenceAsVtk();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFileVtk"));
+            break;
+
+          case "Carregar arquivo (VTK)":
+            persistence = new PersistenceAsVtk();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFileVtk"));
+            break;
+
+          default:
+            persistence = new PersistenceAsXml();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+            break;
+        }
 
         if (retVal == JFileChooser.APPROVE_OPTION) {
           // Getting the file name
@@ -208,7 +252,10 @@ public class SolverInterface extends JFrame {
         }
         // InsaneInterface.setSolverPath(parentPath);
       }
-    });
+    } 
+
+    loadFileButton.addActionListener(new MyListener(bundle.getString("siLoadFile"))); 
+    loadFileButtonVtk.addActionListener(new MyListener(bundle.getString("siLoadFileVtk")));
 
     loadPathTextField.setText("");
     loadPanel.add(loadPathTextField);

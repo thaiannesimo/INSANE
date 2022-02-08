@@ -96,7 +96,6 @@ public class ShowDefaultCommand implements Command {
     GeneralInternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
 
     ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

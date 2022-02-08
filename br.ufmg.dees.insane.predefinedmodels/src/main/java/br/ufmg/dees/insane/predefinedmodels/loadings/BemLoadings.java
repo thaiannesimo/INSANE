@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BU1;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -402,7 +402,7 @@ public class BemLoadings {
 
         IVector vNormal = new IVector(local.getSize());
 
-        if (!SolverPreDefinedModel.getShapeType1D().equals(ShapeTypeSelector.CONSTANT)) {
+        if (!Solver.getShapeType1D().equals(ShapeTypeSelector.CONSTANT)) {
 
           if (g.getElementsList().contains(nodeElements.get(0))) {
             vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
@@ -683,7 +683,7 @@ public class BemLoadings {
    */
   private static void addToModelLabel(BemModel model, String s) {
 
-    if (SolverPreDefinedModel.getFolderWithLoadParameters()) {
+    if (Solver.getFolderWithLoadParameters()) {
       String l = model.getLabel();
       model.setLabel(l + "_" + s);
     }

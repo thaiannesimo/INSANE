@@ -72,7 +72,6 @@ public class ShowElementLoadsCommand implements Command {
       GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

@@ -72,7 +72,6 @@ public class ShowElementsLabelsCommand implements Command {
       GeneralInternalInterfacePostp.getShowElementsLabelsButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

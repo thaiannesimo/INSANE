@@ -33,6 +33,10 @@ import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeF
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
+import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldMeshfreeAssembler;
+import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldMeshfreeAssemblerSparse;
+import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldSmoothedMeshfreeAssembler;
+import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldSmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -40,6 +44,8 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -88,12 +94,27 @@ public class MeshfreeSolverClass implements Runnable {
         } else {
           a = new CoupledSmoothedMeshfreeFemAssembler();
         }
+        
       } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new SmoothedMeshfreeAssemblerSparse();
+        if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new PhaseFieldSmoothedMeshfreeAssemblerSparse();
+          } else {
+            a = new PhaseFieldSmoothedMeshfreeAssembler();
+          }
         } else {
-          a = new SmoothedMeshfreeAssembler();
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new SmoothedMeshfreeAssemblerSparse();
+          } else {
+            a = new SmoothedMeshfreeAssembler();
+          }          
         }
+     // } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
+       // if (dmP.getSolution().getSolverType().getIndex() == 200) {
+       //   a = new SmoothedMeshfreeAssemblerSparse();
+        //} else {
+        //  a = new SmoothedMeshfreeAssembler();
+        //}
       } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new CoupledMeshfreeFemAssemblerSparse();
@@ -101,10 +122,18 @@ public class MeshfreeSolverClass implements Runnable {
           a = new CoupledMeshfreeFemAssembler();
         }
       } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new MeshfreeAssemblerSparse();
+        if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearMeshfree) {
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new PhaseFieldMeshfreeAssemblerSparse();
+          } else {
+            a = new PhaseFieldMeshfreeAssembler();
+          }
         } else {
-          a = new MeshfreeAssembler();
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new MeshfreeAssemblerSparse();
+          } else {
+            a = new MeshfreeAssembler();
+          }          
         }
       }
 
