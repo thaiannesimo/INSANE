@@ -190,7 +190,7 @@ public class NewLefmCrackGrowthByGfem {
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
   ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
 
-  private boolean subdivisionIntegration;
+  private boolean subdivisionIntegration = true;
 
   private boolean lins2019;
 
@@ -316,7 +316,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Integration by Bruna Caroline
 
-    this.subdivisionIntegration = isSubdivisionIntegration;
+    this.subdivisionIntegration = true;
 
     if (this.buildNotch) {
       this.buildNotch();
@@ -937,7 +937,7 @@ public class NewLefmCrackGrowthByGfem {
         if (element.getIncidence().size() == 4) {
 
           if (!this.isSubdivisionIntegration()) {
-            int[] integrationOrder = { 10, 10, 0 };
+            int[] integrationOrder = { 12, 12, 0 };
             ((ParametricElement) element).setIntegrationOrder(integrationOrder);
 
           } else {
@@ -990,20 +990,21 @@ public class NewLefmCrackGrowthByGfem {
               if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
                 nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
 
-                // Changing the integration order
-                ArrayList<Element> cloud = this.getNodeCloud(n, this.model);
-
-                for (Element cloudElement : cloud) {
-
-                  if (!this.elemDiscontinuity.contains(cloudElement)) {
-                    this.elemDiscontinuity.add(cloudElement);
-
-                    int[] integrationOrder = { 10, 10, 0 };
-                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                  }
-
-                }
+                // // Changing the integration order
+                // ArrayList<Element> cloud = this.getNodeCloud(n, this.model);
+                //
+                // for (Element cloudElement : cloud) {
+                //
+                //// if (!this.elemDiscontinuity.contains(cloudElement)) {
+                //// this.elemDiscontinuity.add(cloudElement);
+                //
+                // int[] integrationOrder = { 24, 24, 0 };
+                // ((ParametricElement)
+                // cloudElement).setIntegrationOrder(integrationOrder);
+                //
+                //// }
+                //
+                // }
               }
             }
 
@@ -1090,7 +1091,7 @@ public class NewLefmCrackGrowthByGfem {
                     if (!this.elemDiscontinuity.contains(cloudElement)) {
                       this.elemDiscontinuity.add(cloudElement);
 
-                      int[] integrationOrder = { 10, 10, 0 };
+                      int[] integrationOrder = { 12, 12, 0 };
                       ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                     }
@@ -1121,7 +1122,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 10, 10, 0 };
+                    int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -1151,7 +1152,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 10, 10, 0 };
+                    int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -1184,7 +1185,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (!this.elemDiscontinuity.contains(cloudElement)) {
                     this.elemDiscontinuity.add(cloudElement);
 
-                    int[] integrationOrder = { 10, 10, 0 };
+                    int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
 
                   }
@@ -1205,21 +1206,50 @@ public class NewLefmCrackGrowthByGfem {
           if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
             if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
               if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
+                // if (Math.abs(checkY) < 1e-6) { // y=0.5
                 if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
                   nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
 
-                  // Changing the integration order
-                  ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+                  //// Changing the integration order:
+                  if (Math.abs(checkY) < 1e-6) { // y=0.5
 
-                  for (Element cloudElement : cloud) {
+//                    if (Math.abs(0.5 - x) < 1e-6) {// x=0.5
+//
+//                      // Ponta da trinca: nuvem com 24x24 PGs
+//                      ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+//
+//                      for (Element cloudElement : cloud) {
+//                        int[] integrationOrder = { 24, 24, 0 };
+//                        ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+//
+//                        if (!this.elemDiscontinuity.contains(cloudElement)) {
+//                          this.elemDiscontinuity.add(cloudElement);
+//
+//                        }
+//
+//                      }
+//
+//                    }
 
-                    if (!this.elemDiscontinuity.contains(cloudElement)) {
-                      this.elemDiscontinuity.add(cloudElement);
+                    // y=0,5: aresta da trinca: 12x12 PGs
+//                    else {
+                      ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
 
-                      int[] integrationOrder = { 10, 10, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+                      for (Element cloudElement : cloud) {
 
-                    }
+                        // Garanto que os elementos da ponta não terão a ordem
+                        // trocada para 12x12:
+                        if (!this.elemDiscontinuity.contains(cloudElement)) {
+                          this.elemDiscontinuity.add(cloudElement);
+
+                          int[] integrationOrder = { 12, 12, 0 };
+                          ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
+
+                        }
+
+                      }
+
+//                    }
 
                   }
 
@@ -1239,19 +1269,21 @@ public class NewLefmCrackGrowthByGfem {
                 nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
 
                 // Changing the integration order
-                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
+                // ArrayList<Element> cloud = this.getNodeCloud(node,
+                // this.model);
 
-                for (Element cloudElement : cloud) {
-
-                  if (!this.elemDiscontinuity.contains(cloudElement)) {
-                    this.elemDiscontinuity.add(cloudElement);
-
-                    int[] integrationOrder = { 10, 10, 0 };
-                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                  }
-
-                }
+                // for (Element cloudElement : cloud) {
+                //
+                // if (!this.elemDiscontinuity.contains(cloudElement)) {
+                // this.elemDiscontinuity.add(cloudElement);
+                //
+                // int[] integrationOrder = { 12, 12, 0 };
+                // ((ParametricElement)
+                // cloudElement).setIntegrationOrder(integrationOrder);
+                //
+                // }
+                //
+                // }
               }
 
             }
@@ -1915,7 +1947,7 @@ public class NewLefmCrackGrowthByGfem {
     //
     // for (Element element : this.elemDiscontinuity) {
     // if (element.getIncidence().size() == 4) {
-    // int[] integrationOrder = { 10, 10, 0 };
+    // int[] integrationOrder = { 24, 24, 0 };
     // ((ParametricElement) element).setIntegrationOrder(integrationOrder);
     // } else if (element.getIncidence().size() == 3) {
     // int[] integrationOrder = { 9, 0, 0 };
@@ -2431,7 +2463,7 @@ public class NewLefmCrackGrowthByGfem {
     //
     // for (Element element : this.elemDiscontinuity) {
     // if (element.getIncidence().size() == 4) {
-    // int[] integrationOrder = { 10, 10, 0 };
+    // int[] integrationOrder = { 24, 24, 0 };
     // ((ParametricElement) element).setIntegrationOrder(integrationOrder);
     // } else if (element.getIncidence().size() == 3) {
     // int[] integrationOrder = { 9, 0, 0 };
@@ -2977,7 +3009,7 @@ public class NewLefmCrackGrowthByGfem {
 
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
-    // 1) For Heaviside Enrichment:
+    // 1) Heaviside Enrichment:
 
     for (int i = 0; i < nodesToBeEnrichedWithHeaviside.size(); i++) {
       // Assigns Heaviside enrichment.
@@ -3099,7 +3131,7 @@ public class NewLefmCrackGrowthByGfem {
       // End of loop over Heaviside enrichment
     }
 
-    // 2) For Crack Enrichment Mode I, first Point:
+    // 2) Crack Enrichment Mode I, first Point:
 
     for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size(); i++) {
 
@@ -3220,7 +3252,7 @@ public class NewLefmCrackGrowthByGfem {
       // End of loop over Crack Enrichment Mode I
     }
 
-    // 3) For Crack Enrichment Mode II, first Point
+    // 3) Crack Enrichment Mode II, first Point
 
     for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size(); i++) {
 
@@ -3340,7 +3372,7 @@ public class NewLefmCrackGrowthByGfem {
       // End of loop over Crack Enrichment Mode II
     }
 
-    // 4) For Crack Enrichment Mode I, last Point:
+    // 4) Crack Enrichment Mode I, last Point:
 
     for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentLastPoint.size(); i++) {
 
@@ -3463,122 +3495,122 @@ public class NewLefmCrackGrowthByGfem {
       // End of loop over Crack Enrichment Mode I
     }
 
-    // 5) For Crack Enrichment Mode II, last Point
+    // 5) Crack Enrichment Mode II, last Point
 
-//    for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentLastPoint.size(); i++) {
-//
-//      // Assigns Crack Enrichment Mode II
-//
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-//
-//        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-//
-//        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
-//
-//        for (EnrichmentType enrichmentType : previousEnrichment) {
-//          newEnrichment.add(enrichmentType);
-//
-//        }
-//        newEnrichment.add(enrichmentCrack2LastPoint);
-//        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-//      } else {
-//        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-//        enrich.add(enrichmentCrack2LastPoint);
-//        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-//      }
-//
-//      // Includes DOFLabels relating to Crack Enrichment Mode I
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
-//        }
-//      } else {
-//        StringPointValues spvDofLabels = new StringPointValues();
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          spvDofLabels.addPointValue(dofLabels.get(j));
-//        }
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          spvDofLabels.addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
-//        }
-//        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
-//      }
-//
-//      // Includes restraint relating to Crack Enrichment Mode II
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          // ((BooleanPointValues)
-//          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-//          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
-//              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
-//        }
-//      }
-//
-//      // Includes spring relating to Crack Enrichment Mode II, if the node
-//      // requires this
-//      // information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes pre state variable relating to Crack Enrichment Mode II, if
-//      // the node requires this
-//      // information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes state variable relating to Crack Enrichment Mode II, if the
-//      // node requires this
-//      // information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes derived state variable relating to Crack Enrichment Mode II,
-//      // if the node requires
-//      // this information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes second derived state variable relating to Crack Enrichment
-//      // Mode II, if the node
-//      // requires this information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes unknown dual variable relating to Crack Enrichment Mode II, if
-//      // the node requires
-//      // this information.
-//      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-//        for (int j = 0; j < dofLabels.size(); j++) {
-//          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
-//        }
-//      }
-//
-//      // Includes nodal loads relating to Crack Enrichment Mode II, if the node
-//      // requires this
-//      // information.
-//      for (int j = 0; j < model.getLoadingList().size(); j++) {
-//        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
-//          for (int k = 0; k < dofLabels.size(); k++) {
-//            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
-//          }
-//        }
-//      }
-//      // End of loop over Crack Enrichment Mode II
-//    }
+    for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentLastPoint.size(); i++) {
+
+      // Assigns Crack Enrichment Mode II
+
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+        for (EnrichmentType enrichmentType : previousEnrichment) {
+          newEnrichment.add(enrichmentType);
+
+        }
+        newEnrichment.add(enrichmentCrack2LastPoint);
+        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+      } else {
+        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+        enrich.add(enrichmentCrack2LastPoint);
+        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to Crack Enrichment Mode I
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
+        }
+        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to Crack Enrichment Mode II
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          // ((BooleanPointValues)
+          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
+              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+        }
+      }
+
+      // Includes spring relating to Crack Enrichment Mode II, if the node
+      // requires this
+      // information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+        }
+      }
+
+      // Includes pre state variable relating to Crack Enrichment Mode II, if
+      // the node requires this
+      // information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes state variable relating to Crack Enrichment Mode II, if the
+      // node requires this
+      // information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes derived state variable relating to Crack Enrichment Mode II,
+      // if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes second derived state variable relating to Crack Enrichment
+      // Mode II, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes unknown dual variable relating to Crack Enrichment Mode II, if
+      // the node requires
+      // this information.
+      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes nodal loads relating to Crack Enrichment Mode II, if the node
+      // requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
+          for (int k = 0; k < dofLabels.size(); k++) {
+            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
+          }
+        }
+      }
+      // End of loop over Crack Enrichment Mode II
+    }
 
   }
 

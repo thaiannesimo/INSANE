@@ -187,8 +187,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     if (this.enrichedGlobalProblem) {
       this.clearErrorDOFSEnrichedGlobalProblem();
     }
+
     // Branch functions enrichment:
-    this.enrichWithBranchFunctions();
+    if (!this.isDualProblem()) {
+      this.enrichWithBranchFunctions();
+    }
 
     // Polynomial enrichment:
     this.enrichWithPolynomials();
@@ -2851,8 +2854,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public ArrayList<Node> selectBranchFunctionsNodes() {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
-
-    // Enriched Global Problem:
     if (this.isEnrichedGlobalProblem()) {
       nodesToBeEnriched = this.getNodesEnrichedWithGL();
     }
@@ -2869,8 +2870,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
       // ArrayList<Node> nodestobeenriched2 =
       // this.getGeometricalEnrichmentNodes();
-      // for(Node n:nodestobeenriched2) {
-      // if(!nodesToBeEnriched.contains(n)) {
+      // for (Node n : nodestobeenriched2) {
+      // if (!nodesToBeEnriched.contains(n)) {
       // nodesToBeEnriched.add(n);
       // }
       //
@@ -2918,6 +2919,27 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
     nodesToBeEnriched.trimToSize();
 
+    return nodesToBeEnriched;
+  }
+
+  public ArrayList<Node> getEdgeNodes() {
+
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+    for (Node node : this.model.getNodesList()) {
+
+      double checkXSup = 0.5 - node.getX();
+
+      if (Math.abs(node.getY() - 0.5) < 1e-6) {
+
+        if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {
+          if (!nodesToBeEnriched.contains(node)) {
+            nodesToBeEnriched.add(node);
+          }
+        }
+
+      }
+    }
     return nodesToBeEnriched;
   }
 
@@ -3024,7 +3046,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Not Lins 2019:
     // else {
 
-    double radius = 0.25;
+    double radius = 1.6;
 
     for (Node n : this.model.getNodesList()) {
       double xp = n.getX();
@@ -3042,7 +3064,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     // }
-    nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
 
   }

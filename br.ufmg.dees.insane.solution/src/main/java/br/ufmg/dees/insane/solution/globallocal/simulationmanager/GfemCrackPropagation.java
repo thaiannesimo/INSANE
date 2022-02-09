@@ -108,6 +108,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   @Override
   public void execute() {
 
+    // this.executeDualSolutionTest();
 
     long startTime = System.currentTimeMillis();
 
@@ -132,7 +133,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     // }
     // System.out.println(" KI = " + kI);
 
-    // this.printLatex(0);
+//     this.printLatex(1);
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -425,7 +426,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     GFemModel dualGlobalModel = (GFemModel) globalLocalDataManager.getDualGlobalModel();
 
     this.zz_DualGlobalProblem = new ZZBDErrorEstimator((GFemModel) dualGlobalModel, 201);
-    // this.zz_DualGlobalProblem.setDualProblem(true);
+     this.zz_DualGlobalProblem.setDualProblem(true);
 
     if (this.isGeometricalBranchFunctionsEnrichment()) {
       zz_DualGlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
@@ -3005,12 +3006,12 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           if (!enrich.isEmpty()) {
             for (EnrichmentType e : enrich) {
               if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
-                System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                System.out.println("\\node[fill= red" + ",circle,scale=0.4] at (axis cs:" + xLatex + "," + yLatex + ") {};");
               }
 
               else if (e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
                 if (((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
-                  System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.4] at (axis cs:" + xLatex + "," + yLatex + ") {};");
                 }
 
               }

@@ -291,6 +291,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean mesh20 = false;
   
   protected boolean singleSolve = false;
+  
+  protected boolean kIErrorEstimation = false;
+  protected boolean kIIErrorEstimation = false;
 
   // END GMF - Crack Propagation
 
@@ -1461,6 +1464,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setDualGlobalSolution(Solution dualGlobalSolution) {
     this.dualGlobalSolution = dualGlobalSolution;
+  }
+
+  public boolean iskIErrorEstimation() {
+    return kIErrorEstimation;
+  }
+
+  public void setkIErrorEstimation(boolean kIErrorEstimation) {
+    this.kIErrorEstimation = kIErrorEstimation;
+  }
+
+  public boolean iskIIErrorEstimation() {
+    return kIIErrorEstimation;
+  }
+
+  public void setkIIErrorEstimation(boolean kIIErrorEstimation) {
+    this.kIIErrorEstimation = kIIErrorEstimation;
   }
 
 } // end class

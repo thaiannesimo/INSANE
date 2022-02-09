@@ -124,6 +124,23 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
         ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
+
+        int mode = 0;
+        if (this.simulationManager.getMode() == 3) {
+          if (this.simulationManager.iskIErrorEstimation()) {
+            mode = 1;
+          } else if (this.simulationManager.iskIIErrorEstimation()) {
+            mode = 2;
+          }
+
+        } else if(this.simulationManager.getMode()==2){
+          mode = 2;
+        } 
+        
+        else {
+          mode=1;
+        }
+        ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE, mode);
       }
     }
 

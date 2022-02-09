@@ -160,15 +160,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-    if (sigma_xx_Node != 0) {
+    if (sigma_xx_Node != 0.0) {
       aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
     }
 
-    if (sigma_yy_Node != 0) {
+    if (sigma_yy_Node != 0.0) {
       aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
     }
 
-    if (sigma_xy_Node != 0) {
+    if (sigma_xy_Node != 0.0) {
       aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
     }
 
@@ -265,15 +265,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double aux_yy = sigma_yy;
     double aux_xy = sigma_xy;
 
-    if (sigma_xx_Node != 0) {
+    if (sigma_xx_Node != 0.0) {
       aux_xx = (aux_xx / sigma_xx_Node) - 1.0;
     }
 
-    if (sigma_yy_Node != 0) {
+    if (sigma_yy_Node != 0.0) {
       aux_yy = (aux_yy / sigma_yy_Node) - 1.0;
     }
 
-    if (sigma_xy_Node != 0) {
+    if (sigma_xy_Node != 0.0) {
       aux_xy = (aux_xy / sigma_xy_Node) - 1.0;
     }
     // Setting the vector with the g functions:
@@ -332,15 +332,15 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // Correcting theta in the 3rd and 4th quadrants: necessary due to Java's
     // "acos" function.
 
-    if (xp < 0 & yp < 0) { // 3rd quadrant
+    if (xp < 0.0 & yp < 0.0) { // 3rd quadrant
 
       theta = 2.0 * Math.PI - theta;
 
-    } else if (xp > 0 & yp < 0) { // 4th quadrant
+    } else if (xp > 0.0 & yp < 0.0) { // 4th quadrant
 
       theta = 2.0 * Math.PI - theta;
 
-    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+    } else if (Math.abs(xp) < 1E-9 & yp < 0.0) {
 
       theta = 3.0 * Math.PI / 2.0;
     }
@@ -381,28 +381,28 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     // //ly = lx;
     // }
 
-    double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
+    double temp = Math.pow(lx, 2.0) + Math.pow(ly, 2.0);
     r = Math.sqrt(temp);
 
-    if (r == 0) {
-      theta = 0;
+    if (r == 0.0) {
+      theta = 0.0;
     } else {
       lx = lx / r;
       ly = ly / r;
 
       theta = Math.acos(lx);
 
-      if (lx > 0) {
-        if (ly * lx < 0) {
-          theta = 2 * Math.PI - theta; // 4th quadrant
+      if (lx > 0.0) {
+        if (ly * lx < 0.0) {
+          theta = 2.0 * Math.PI - theta; // 4th quadrant
         }
-      } else if (lx < 0) {
-        if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // 3rd quadrant
+      } else if (lx < 0.0) {
+        if (ly * lx > 0.0) {
+          theta = 2.0 * Math.PI - theta; // 3rd quadrant
         }
-      } else if (lx == 0) {
-        if (ly < 0) {
-          theta = 3 * Math.PI / 2;
+      } else if (lx == 0.0) {
+        if (ly < 0.0) {
+          theta = 3.0 * Math.PI / 2.0;
         }
       }
     }

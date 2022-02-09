@@ -124,24 +124,24 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double temp = Math.pow(lx, 2.0) + Math.pow(ly, 2.0);
     r = Math.sqrt(temp);
 
-    if (r == 0) {
-      theta = 0;
+    if (r == 0.0) {
+      theta = 0.0;
     } else {
       lx = lx / r;
       ly = ly / r;
 
       theta = Math.acos(lx);
 
-      if (lx > 0) {
-        if (ly * lx < 0) {
+      if (lx > 0.0) {
+        if (ly * lx < 0.0) {
           theta = 2.0 * Math.PI - theta; // 4th quadrant
         }
-      } else if (lx < 0) {
-        if (ly * lx > 0) {
+      } else if (lx < 0.0) {
+        if (ly * lx > 0.0) {
           theta =  2.0 * Math.PI - theta; // 3rd quadrant
         }
-      } else if (lx == 0) {
-        if (ly < 0) {
+      } else if (lx == 0.0) {
+        if (ly < 0.0) {
           theta = 3.0 * Math.PI / 2.0; 
         }
       }
@@ -159,7 +159,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-    double k = 0;
+    double k = 0.0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
@@ -207,7 +207,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     // in x direction
     phi = phiEps * cost - phiEta * sint;
     phiI = phiIEps * cost - phiIEta * sint;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       phi = (phi / phiI) - 1.0; // !Normalizing ad make zero on the point
     }
     multipliersX.add(phi);
@@ -215,7 +215,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     // in y direction
     phi = phiEps * sint + phiEta * cost;
     phiI = phiIEps * sint + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       phi = (phi / phiI) - 1.0; // !Normalizing ad make zero on the point
     }
     multipliersY.add(phi);
@@ -247,7 +247,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double b = naturalCoordsInGlobalCoords.getElement(1);
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-    double k = 0;
+    double k = 0.0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
@@ -312,7 +312,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
     dPHIdx = dPHIepsDeps * Math.pow(cost, 2.0) + dPHIetaDeta * Math.pow(sint, 2.0) - (dPHIepsDeta + dPHIetaDeps) * sint * cost;
     phiI = phiIEps * cost - phiIEta * sint;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdx = dPHIdx / phiI; // !Normalizing ad make zero on the point x_i,y_i
     }
     xDerivedMult1.add(dPHIdx);
@@ -321,7 +321,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
     dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIepsDeta * Math.pow(sint, 2.0) + dPHIetaDeps * Math.pow(cost, 2.0);
     phiI = phiIEps * sint + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdx = dPHIdx / phiI; // !Normalizing ad make zero on the point x_i,y_i
     }
     xDerivedMult2.add(dPHIdx);
@@ -345,7 +345,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double b = naturalCoordsInGlobalCoords.getElement(1);
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-    double k = 0;
+    double k = 0.0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
@@ -410,7 +410,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
     dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sint * cost) - dPHIetaDeps * Math.pow(sint, 2.0) + dPHIepsDeta * Math.pow(cost, 2.0);
     phiI = phiIEps * cost - phiIEta * sint;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdy = dPHIdy / phiI; // !Normalizing ad make zero on the point x_i,y_i
     }
     yDerivedMult1.add(dPHIdy);
@@ -419,7 +419,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
     dPHIdy = dPHIepsDeps * Math.pow(sint, 2.0) + dPHIetaDeta * Math.pow(cost, 2.0) + (dPHIepsDeta + dPHIetaDeps) * sint * cost;
     phiI = phiIEps * sint + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdy = dPHIdy / phiI; // !Normalizing ad make zero on the point x_i,y_i
     }
     yDerivedMult2.add(dPHIdy);

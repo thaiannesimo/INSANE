@@ -109,7 +109,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     double temp = Math.pow(lx, 2.0) + Math.pow(ly, 2.0);
     r = Math.sqrt(temp);
 
-    if (r == 0) {
+    if (r == 0.0) {
       theta = 0.0;
     } else {
       lx = lx / r;
@@ -117,16 +117,16 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
       theta = Math.acos(lx);
 
-      if (lx > 0) {
-        if (ly * lx < 0) {
+      if (lx > 0.0) {
+        if (ly * lx < 0.0) {
           theta = 2.0 * Math.PI - theta; // 4th quadrant
         }
-      } else if (lx < 0) {
-        if (ly * lx > 0) {
+      } else if (lx < 0.0) {
+        if (ly * lx > 0.0) {
           theta =  2.0 * Math.PI - theta; // 3rd quadrant
         }
-      } else if (lx == 0) {
-        if (ly < 0) {
+      } else if (lx == 0.0) {
+        if (ly < 0.0) {
           theta = 3.0 * Math.PI / 2.0; 
         }
       }
@@ -194,7 +194,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     // em x
     phi = phiEps * cost - phiEta * sent;
     phiI = phiIEps * cost - phiIEta * sent;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       phi = (phi / phiI) - 1.0;
     }
     multipliersX.add(phi);
@@ -202,7 +202,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     // em y
     phi = phiEps * sent + phiEta * cost;
     phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       phi = (phi / phiI) - 1.0;
     }
     multipliersY.add(phi);
@@ -234,7 +234,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     double b = naturalCoordsInGlobalCoords.getElement(1);
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-    double k = 0;
+    double k = 0.0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
@@ -298,7 +298,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
     dPHIdx = dPHIepsDeps * Math.pow(cost, 2.0) + dPHIetaDeta * Math.pow(sent, 2.0) - (dPHIepsDeta + dPHIetaDeps) * sent * cost;
     phiI = phiIEps * cost - phiIEta * sent;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
       // x_i,y_i
     }
@@ -306,9 +306,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
     // em Y
     ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
-    dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2) + dPHIetaDeps * Math.pow(cost, 2.0);
+    dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2.0) + dPHIetaDeps * Math.pow(cost, 2.0);
     phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
       // x_i,y_i
     }
@@ -370,7 +370,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     double b = naturalCoordsInGlobalCoords.getElement(1);
 
     double g = localElement.getDegenerations().get(0).getMaterial().getShearModulus();
-    double k = 0;
+    double k = 0.0;
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
@@ -445,7 +445,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
     dPHIdy = dPHIepsDeps * Math.pow(sent, 2.0) + dPHIetaDeta * Math.pow(cost, 2.0) + (dPHIepsDeta + dPHIetaDeps) * sent * cost;
     phiI = phiIEps * sent + phiIEta * cost;
-    if (phiI != 0) {
+    if (phiI != 0.0) {
       dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto
       // x_i,y_i
     }

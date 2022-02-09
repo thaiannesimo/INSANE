@@ -1584,14 +1584,14 @@ public class GFemParametric extends SolidMech {
 
   public double getElasticModule(Element localElement) {
 
-    double e_modified = 0;
+    double e_modified = 0.0;
 
     double e = (double) ((GFemElement) localElement).getElementValues(GFemElement.MATERIAL_E);
     double poisson = (double) ((GFemElement) localElement).getElementValues(GFemElement.MATERIAL_POISSON);
 
     if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
 
-      e_modified = e / (1 - poisson * poisson);
+      e_modified = e / (1.0 - poisson * poisson);
     } else {
       e_modified = e;
     }
@@ -1769,16 +1769,16 @@ public class GFemParametric extends SolidMech {
 
     theta = theta - thetaCrack;
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     double sqr = Math.sqrt(r);
     double cosT = Math.cos(theta);
     double sinT = Math.sin(theta);
-    double cosT2 = Math.cos(theta / 2);
-    double sinT2 = Math.sin(theta / 2);
+    double cosT2 = Math.cos(theta / 2.0);
+    double sinT2 = Math.sin(theta / 2.0);
 
     // Derivatives of r and theta with respect to crack tip coordinate system
     double drdx = cosT;
@@ -1790,15 +1790,15 @@ public class GFemParametric extends SolidMech {
     double e = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_E);
 
     // The Kolosov coefficient
-    double k = 0;
+    double k = 0.0;
     if (element.getAnalysisModel() instanceof PlaneStress) {
-      k = (3 - poisson) / (1 + poisson);
+      k = (3.0 - poisson) / (1.0 + poisson);
     } else if (element.getAnalysisModel() instanceof PlaneStrain) {
-      k = 3 - 4 * poisson;
+      k = 3.0 - 4.0 * poisson;
     }
-    double mu = e / (2 * (1 + poisson));
+    double mu = e / (2.0 * (1.0 + poisson));
 
-    double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
+    double constant = Math.sqrt(1.0 / (2.0 * Math.PI)) / (2.0 * mu);
 
     double du1dr;
     double du1dt;
@@ -1808,10 +1808,10 @@ public class GFemParametric extends SolidMech {
     if (n == 1) {
       // Mode I
       du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 - 1.0);
 
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0 * sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1.0);
 
       // Compute strain vector of auxiliary field - state 2
       auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
@@ -1820,11 +1820,11 @@ public class GFemParametric extends SolidMech {
 
     } else if (n == 2) {
       // Mode II
-      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
+      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1.0);
 
-      du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
+      du2dr = -constant * 0.5 * (1.0 / sqr) * cosT2 * (k - 2.0 + cosT);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1.0);
 
       // Compute strain vector of auxiliary field - state 2
       auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
@@ -1875,16 +1875,16 @@ public class GFemParametric extends SolidMech {
     theta = theta - thetaCrack;
 
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
     double sqr = Math.sqrt(r);
     double cosT = Math.cos(theta);
     double sinT = Math.sin(theta);
-    double cosT2 = Math.cos(theta / 2);
-    double sinT2 = Math.sin(theta / 2);
+    double cosT2 = Math.cos(theta / 2.0);
+    double sinT2 = Math.sin(theta / 2.0);
 
     // derivatives of r and theta w.r.t local coordinate system
     double drdx = cosT;
@@ -1895,15 +1895,15 @@ public class GFemParametric extends SolidMech {
     double e = (Double) ((GFemElement) element).getElementValues(GFemElement.MATERIAL_E);
 
     // the Kolosov coefficient
-    double k = 0;
+    double k = 0.0;
     if (element.getAnalysisModel() instanceof PlaneStress) {
-      k = (3 - poisson) / (1 + poisson);
+      k = (3.0 - poisson) / (1.0 + poisson);
     } else if (element.getAnalysisModel() instanceof PlaneStrain) {
-      k = 3 - 4 * poisson;
+      k = 3.0 - 4.0 * poisson;
     }
-    double mu = e / (2 * (1 + poisson));
+    double mu = e / (2.0 * (1.0 + poisson));
 
-    double constant = Math.sqrt(1 / (2 * Math.PI)) / (2 * mu);
+    double constant = Math.sqrt(1.0 / (2.0 * Math.PI)) / (2.0 * mu);
 
     double du1dr;
     double du1dt;
@@ -1913,10 +1913,10 @@ public class GFemParametric extends SolidMech {
     if (n == 1) {
       // Mode I
       du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 - 1);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 - 1.0);
 
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4 * sinT2 * sinT2 - 2 * cosT2 * cosT2 + 1);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0 * sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1.0);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);// du_dx
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
@@ -1925,11 +1925,11 @@ public class GFemParametric extends SolidMech {
 
     } else if (n == 2) {
       // Mode II
-      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4 * sinT2 * sinT2 + 2 * cosT2 * cosT2 + 1);
+      du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1.0);
 
-      du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2 * sinT2 * sinT2 - 4 * cosT2 * cosT2 + 1);
+      du2dr = -constant * 0.5 * (1.0 / sqr) * cosT2 * (k - 2.0 + cosT);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1.0);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);  // du_dx
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
@@ -1973,17 +1973,17 @@ public class GFemParametric extends SolidMech {
     theta = theta - thetaCrack;
 
     if (theta > Math.PI) {
-      theta = theta - 2 * Math.PI;
+      theta = theta - 2.0 * Math.PI;
     } else if (theta < -Math.PI) {
-      theta = theta + 2 * Math.PI;
+      theta = theta + 2.0 * Math.PI;
     }
 
-    double cosT2 = Math.cos(theta / 2);
-    double sinT2 = Math.sin(theta / 2);
-    double cos3T2 = Math.cos(3 * theta / 2);
-    double sin3T2 = Math.sin(3 * theta / 2);
+    double cosT2 = Math.cos(theta / 2.0);
+    double sinT2 = Math.sin(theta / 2.0);
+    double cos3T2 = Math.cos(3.0 * theta / 2.0);
+    double sin3T2 = Math.sin(3.0 * theta / 2.0);
 
-    double constant = 1 / (Math.sqrt(2 * (Math.PI) * r));
+    double constant = 1.0 / (Math.sqrt(2.0 * (Math.PI) * r));
 
     if (n == 1) {
       // Mode I
@@ -2030,29 +2030,29 @@ public class GFemParametric extends SolidMech {
     lx = a - x0;
     ly = b - y0;
 
-    double temp = Math.pow(lx, 2) + Math.pow(ly, 2);
+    double temp = Math.pow(lx, 2.0) + Math.pow(ly, 2.0);
     r = Math.sqrt(temp);
 
-    if (r == 0) {
-      theta = 0;
+    if (r == 0.0) {
+      theta = 0.0;
     } else {
       lx = lx / r;
       ly = ly / r;
 
       theta = Math.acos(lx);
 
-      if (lx > 0) {
-        if (ly * lx < 0) {
-          theta = 2 * Math.PI - theta; // fourth quadrant
+      if (lx > 0.0) {
+        if (ly * lx < 0.0) {
+          theta = 2.0 * Math.PI - theta; // fourth quadrant
         }
-      } else if (lx < 0) {
-        if (ly * lx > 0) {
-          theta = 2 * Math.PI - theta; // third quadrant pi +theta? GMF
+      } else if (lx < 0.0) {
+        if (ly * lx > 0.0) {
+          theta = 2.0 * Math.PI - theta; // third quadrant pi +theta? GMF
                                        // 15/10/2020
         }
-      } else if (lx == 0) {
-        if (ly < 0) {
-          theta = 3 * Math.PI / 2; // third quadrant
+      } else if (lx == 0.0) {
+        if (ly < 0.0) {
+          theta = 3.0 * Math.PI / 2.0; // third quadrant
         }
       }
     }
@@ -2102,7 +2102,7 @@ public class GFemParametric extends SolidMech {
 
       IPoint3d crackTipPoint = ((NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK)).getLastPoint();
 
-      double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+      double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2.0) + Math.pow((crackTipPoint.getY() - yp), 2.0));
 
       if (rad <= radius) {
         q.add(1.0);
