@@ -61,6 +61,7 @@ public class PimShape extends MeshfreeShape {
     IVector aux = new IVector(supportNodes.size());
 
     //Computing the moment matrix and its inverse
+//    IMatrix pqInv = this.computeMomentMatrix(supportNodes).pseudoInverse();
     IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverseJama();
 
     //The vector containing the basis functions evaluated at the informed point
@@ -82,6 +83,7 @@ public class PimShape extends MeshfreeShape {
     this.getBasisFunction().setnBasisFunctions(supportNodes.size());
 
     //Computing the moment matrix and its inverse
+//    IMatrix pqInv = this.computeMomentMatrix(supportNodes).pseudoInverse();
     IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverseJama();
 
     //The shape functions vector
