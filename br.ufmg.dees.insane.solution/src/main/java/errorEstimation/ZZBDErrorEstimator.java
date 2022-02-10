@@ -189,9 +189,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     // Branch functions enrichment:
-    if (!this.isDualProblem()) {
+//    if (!this.isDualProblem()) {
       this.enrichWithBranchFunctions();
-    }
+//    }
 
     // Polynomial enrichment:
     this.enrichWithPolynomials();

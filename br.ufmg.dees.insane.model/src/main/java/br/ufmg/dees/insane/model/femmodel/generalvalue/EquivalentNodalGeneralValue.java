@@ -128,6 +128,41 @@ public abstract class EquivalentNodalGeneralValue {
 
     return feq;
   }
+  
+  public IVector getRpmCauchy2() {
+
+    IVector feq = new IVector(1);
+
+    // The integration order of the local element:
+    int integrationOrder = ((GFemElement) this.element).getIntegrationOrder()[0];
+
+    IMatrix integrationPoints = new IMatrix(1, integrationOrder);
+    IVector weights = new IVector(integrationOrder);
+
+    IntegrationPoint ip = new GaussPoint();
+
+    // Getting the unidimensional coordinates that are equivalent to the
+    // integration order of the local element:
+    for (int m = 0; m < (integrationOrder); m++) {
+      integrationPoints.setElement(0, m, ip.getCoord(integrationOrder - 1, m));
+    }
+
+    // Getting the weights:
+    for (int m = 0; m < (integrationOrder); m++) {
+      weights.setElement(m, ip.getWeight(integrationOrder - 1, m));
+    }
+
+    // The integers related to the boundary conditions transferring (see
+    // setGlobalElementAndBoundaryInfo() in the class "LocalSetuperGfem")
+    ArrayList<Boolean> boundaryInfo = ((ArrayList<Boolean>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
+
+    // Quadrilateral Element:
+      feq = this.getRpmCauchyQuadrilateralElem2(boundaryInfo, integrationPoints, weights);
+
+
+
+    return feq;
+  }
 
   /**
    * Returns the Cauchy integral for quadrilateral elements.
@@ -250,6 +285,130 @@ public abstract class EquivalentNodalGeneralValue {
     }
 
     return feq;
+  }
+
+  
+  public IVector getRpmCauchyQuadrilateralElem2(ArrayList<Boolean> boundaryInfo, IMatrix integrationPoints, IVector weights) {
+
+    double feq = 0.0;
+    IVector feqV = new IVector(1);
+
+    // Loop over the edges of the local element
+    for (int countEdge = 0; countEdge < boundaryInfo.size(); countEdge++) {
+
+      // Check whether the the boundary conditions are to be calculated:
+      if (boundaryInfo.get(countEdge) == true) {
+
+        // Loop over the integration points of the local element
+        for (int i = 0; i < integrationPoints.getNumCol(); i++) {
+
+          // The current integration point
+          double[] naturalCoords = integrationPoints.getColumn(i).toDoubleArray();
+
+          // Integration point of the line integral (to be defined)
+          double[] edgeIntegrationPoint = new double[2];
+
+          // Points to be used in the jacobian of the line integral
+          IPoint3d p0 = new IPoint3d();
+          IPoint3d p1 = new IPoint3d();
+
+          if (countEdge == 0) {
+            // The first edge
+            edgeIntegrationPoint[0] = naturalCoords[0];
+            edgeIntegrationPoint[1] = -1;
+
+            p0 = this.element.getIncidence().get(0).getPoint();
+            p1 = this.element.getIncidence().get(1).getPoint();
+
+          } else if (countEdge == 1) {
+            // The second edge
+            edgeIntegrationPoint[0] = 1;
+            edgeIntegrationPoint[1] = naturalCoords[0];
+
+            p0 = this.element.getIncidence().get(1).getPoint();
+            p1 = this.element.getIncidence().get(2).getPoint();
+
+          } else if (countEdge == 2) {
+            // The third edge
+            edgeIntegrationPoint[0] = naturalCoords[0];
+            edgeIntegrationPoint[1] = 1;
+
+            p0 = this.element.getIncidence().get(2).getPoint();
+            p1 = this.element.getIncidence().get(3).getPoint();
+
+          } else if (countEdge == 3) {
+            // The fourth edge
+            edgeIntegrationPoint[0] = -1;
+            edgeIntegrationPoint[1] = naturalCoords[0];
+
+            p0 = this.element.getIncidence().get(3).getPoint();
+            p1 = this.element.getIncidence().get(0).getPoint();
+
+          }
+
+          // The cartesian coordinates of the integration point:
+          IVector cartesianCoords = this.element.getCartesianPointCoords(edgeIntegrationPoint);
+
+          // The global element (father) of the local element:
+
+          GFemElement globalElement = ((GFemElement) this.element.getElementValues(GFemElement.GLOBAL_ELEMENT));
+
+          // The coordinates of the integration point in the global element's
+          // parametric system:
+
+          double[] naturalCoordsInGlobalElement = globalElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), 0.0)).getCoords();
+
+          // Calculating the global displacement to be imposed:
+
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+
+          // Multiplying the global displacements by the spring stiffness
+
+          globalDisplacementOnPoint.scale((Double) this.element.getElementValues(GFemElement.KAPPA_PARAMETER));
+
+          // 2) Calculating the traction vector from the global element
+
+         
+          
+//          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+//          globalDisplacementOnPoint.add(traction);
+          // 3) Computing the equivalent nodal forces:
+
+          // Jacobian of the line integral: L/2
+          double j = (p0.distance(p1)) / 2.0;
+
+          // The shape functions of the local element:
+
+          // Aqui: // enrichedShape precisa tirar isStep3
+          IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
+          
+        
+          // 8x1
+          IVector nodalDisplacements = new IVector(element.getStateVariables());
+
+          // The global displacements in the integration point: [u,v]: 2x1
+          IVector dualU = n.mul(nodalDisplacements);
+
+
+          double feqi = 0.0;
+
+          // F_eq = N(local) * (traction + u (global)*kappa):
+
+          feq = dualU.dot(globalDisplacementOnPoint);
+
+          // feqi = n.mul(traction.add2(globalDisplacementOnPoint));
+          feqi = feqi *weights.getElement(i) * (j);
+          feq+= feqi; // adds the contribution of each Gauss point and
+                         // edge
+
+        }
+      }
+
+    }
+    
+    feqV.addElement(0, feq);
+
+    return feqV;
   }
 
   

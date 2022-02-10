@@ -250,21 +250,12 @@ public class GFemParametric extends SolidMech {
   public IVector getE(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IVector e1 =null;
+    IVector e1 = null;
+
     if (e.elementValuesContainsKey("Teste")) {
       e1 = new IVector(1);
-    }
-    else {
-      e1 = new IVector(e.getNumberOfDegreesOfFreedom());
-    }
-     
 
-    while (le.hasNext()) {
-
-      e = le.next();
-
-      if (e.elementValuesContainsKey("Teste")) {
-        if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+      if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
         ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
         Iterator<ElementLoad> it = dualVariables.iterator();
         while (it.hasNext()) {
@@ -272,16 +263,36 @@ public class GFemParametric extends SolidMech {
           EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
           e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
         }
-      } 
-      
-    }else {
+      }
 
-        // Dual problem - GMF
-        if (e.elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
-          e1 = this.getEDualProblem(e, 1);
-        }
+    }
 
-        else {
+    else {
+      e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+
+      while (le.hasNext()) {
+
+        // e = le.next();
+
+        if (e.elementValuesContainsKey("Teste")) {
+
+          if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+            }
+          }
+
+          if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+            e1.add(((GFemElement) e).getRpmCauchy2());
+          }
+
+        } else {
+
+          e = le.next();
 
           // add Point Equivalent Node Values
           if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
@@ -1300,6 +1311,16 @@ public class GFemParametric extends SolidMech {
     return e1;
   }
 
+  public IVector getRpmCauchy2(Element e) {
+
+    IVector e1 = new IVector(1);
+
+    EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+    e1 = equivalenteNodalValues.getRpmCauchy2();
+
+    return e1;
+  }
+
   @Override
   public IVector getRpm(Element e) {
     // TODO Auto-generated method stub
@@ -1326,11 +1347,15 @@ public class GFemParametric extends SolidMech {
 
     ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
     while (le.hasNext()) {
+      
+      if(element.getLabel().equals("E37")) {
+        boolean stop=true;
+      }
       Element localElement = le.next();
       ListIterator<Degeneration> gns = localElement.getDegenerations().listIterator();
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) localElement.getAnalysisModel();
       // EnrichedShape shape = (EnrichedShape) element.getShape();
-      EnrichedShape shapeSon = (EnrichedShape) localElement.getShape();
+      Shape shapeSon =  localElement.getShape();
 
       IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
 
@@ -2048,7 +2073,7 @@ public class GFemParametric extends SolidMech {
       } else if (lx < 0.0) {
         if (ly * lx > 0.0) {
           theta = 2.0 * Math.PI - theta; // third quadrant pi +theta? GMF
-                                       // 15/10/2020
+          // 15/10/2020
         }
       } else if (lx == 0.0) {
         if (ly < 0.0) {
@@ -2077,6 +2102,7 @@ public class GFemParametric extends SolidMech {
    * @return IVector
    */
   public IVector getdQ(Element element, Degeneration deg) {
+//    System.out.println("get dQ ELEMENTO" + element.getLabel());
 
     Element localElement = element;
 
@@ -2085,6 +2111,11 @@ public class GFemParametric extends SolidMech {
     if (((GFemElement) element).isStep3()) {
       Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
       element = globalElement;
+//      System.out.println("GLOBALELEMENT = " + element.getLabel());
+      boolean stop=false;
+      if(element.getLabel().equals("E37")) {
+        stop=true;
+      }
 
     }
 

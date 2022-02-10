@@ -552,12 +552,14 @@ public class GFemAssembler extends FemAssembler {
         e.zero();
       }
 
-      IVector rpmCauchy = new IVector(element.getNumberOfDegreesOfFreedom());
+      // IVector rpmCauchy = new IVector(element.getNumberOfDegreesOfFreedom());
 
       // Global-local analysis with pre-defined kappa parameter:
-      if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemModel) this.getModel()).isKappaCalculation()) {
-        rpmCauchy = ((GFemElement) element).getRpmCauchy();
-      }
+      // if (((GFemElement)
+      // element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) &&
+      // !((GFemModel) this.getModel()).isKappaCalculation()) {
+      // rpmCauchy = ((GFemElement) element).getRpmCauchy();
+      // }
 
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
@@ -565,11 +567,14 @@ public class GFemAssembler extends FemAssembler {
         int a = redEquations[i];
         if (a > 0) {
 
-          if (((GFemElement) element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) && !((GFemModel) this.getModel()).isKappaCalculation()) {
-            efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i) + rpmCauchy.getElement(i));
-          } else {
-            efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
-          }
+          // if (((GFemElement)
+          // element).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER) &&
+          // !((GFemModel) this.getModel()).isKappaCalculation()) {
+          // efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i) +
+          // rpmCauchy.getElement(i));
+          // } else {
+          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+          // }
 
         }
       }

@@ -1,9 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStrain;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
@@ -25,6 +21,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -75,12 +72,25 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    */
   public void setUpDualGlobalProblem() {
 
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
+   
     this.setDualLocalElementsStage1();
     this.setDualStep1();
 
-    // Setting the key: GFemElement.DUAL_PROBLEM_ELEMENT:
-    this.setInteractionIntegralElements();
+    if (this.simulationManager instanceof GlobalLocalCrackPropagationSimulationManager) {
+
+      if (((GlobalLocalCrackPropagationSimulationManager) this.simulationManager).getCycleNumber() != 0) {
+        // Setting the key: GFemElement.DUAL_PROBLEM_ELEMENT:
+        this.setInteractionIntegralElements();
+        ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
+      }
+    }
+
+    else {
+      
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
+      // Setting the key: GFemElement.DUAL_PROBLEM_ELEMENT:
+      this.setInteractionIntegralElements();
+    }
 
   }
 
@@ -133,14 +143,108 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             mode = 2;
           }
 
-        } else if(this.simulationManager.getMode()==2){
+        } else if (this.simulationManager.getMode() == 2) {
           mode = 2;
-        } 
-        
+        }
+
         else {
-          mode=1;
+          mode = 1;
         }
         ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE, mode);
+      }
+    }
+
+  }
+
+  /**
+   * Sets the elements involved in the interaction integral calculation of the
+   * dual problem.
+   */
+  public void setInteractionIntegralElementsDualEnrichedGlobalModel() {
+    
+
+    // Precisa ser chamado após setLocalElementsStep3
+
+    Model dualGlobalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getDualGlobalModel();
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0);
+    IPoint3d crackTipPoint = crack.getLastPoint();
+
+    double e = dualGlobalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
+    double poisson = dualGlobalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
+
+    double radius = this.getRadiusDualEnrichedGlobalModel();
+
+    for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+
+      int cont = 0;
+
+      for (int i = 0; i < dualGlobalElement.getIncidence().size(); i++) {
+
+        double xp = dualGlobalElement.getIncidence().get(i).getX();
+        double yp = dualGlobalElement.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          cont++;
+
+        }
+      }
+
+      if (cont > 0 && cont != dualGlobalElement.getIncidence().size()) {
+        // Required in the problem driver:
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_E, e);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+
+        int mode = 0;
+        if (this.simulationManager.getMode() == 3) {
+          if (this.simulationManager.iskIErrorEstimation()) {
+            mode = 1;
+          } else if (this.simulationManager.iskIIErrorEstimation()) {
+            mode = 2;
+          }
+
+        } else if (this.simulationManager.getMode() == 2) {
+          mode = 2;
+        }
+
+        else {
+          mode = 1;
+        }
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+
+        // Armanezar também nos elementos filhos e no elemento global- se houver
+
+        ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+        for (Element localElement : localElements) {
+          // ((GFemElement)
+          // dualLocalElement).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT,
+          // true);
+          ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_E, e);
+          ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+          ((GFemElement) localElement).setElementValues(GFemElement.CRACK, crack);
+          ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+          ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+          
+          if( ((GFemElement) localElement).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+            Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+            
+            ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_E, e);
+            ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+            ((GFemElement) globalElement).setElementValues(GFemElement.CRACK, crack);
+            ((GFemElement) globalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+            ((GFemElement) globalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+          }
+          
+         
+          
+
+        }
+
       }
     }
 
@@ -252,6 +356,24 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setGlobalLocalEnrichment();
     this.setStep3();
     this.removeDegenerations();
+
+    // this.setGlobalElement(); // - HM
+  }
+
+  public void setUpDualEnrichedGlobalProblem() {
+    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
+    this.setDualLocalElementsStage3();
+
+    // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
+    // System.out.println(n.getLabel());
+    // }
+    this.getAllDualEnrichedGlobalNodes();
+    this.createDualGlDofs();
+    this.setDualGlobalLocalEnrichment();
+    this.setDualStep3();
+    this.removeDegenerationsDualProblem();
+
+    this.setInteractionIntegralElementsDualEnrichedGlobalModel();
 
     // this.setGlobalElement(); // - HM
   }
@@ -429,6 +551,42 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
   }
 
+  public void setDualLocalElementsStage3() {
+
+    for (Element dualGlobal : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
+
+      if (this.simulationManager.isImposeAsymptoticSolution()) {
+
+        ((GFemElement) dualGlobal).setAsymptoticProblemBoundaryConditions(true);
+        ((GFemElement) dualGlobal).setMode(this.simulationManager.getMode());
+      }
+
+      ArrayList<Element> localElements = new ArrayList<Element>();
+      int cont = 0;
+
+      Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+        for (Element localElement : localModel.getElementsList()) {
+
+          Element globalElement = (Element) localElement.getElementValues(GFemElement.GLOBAL_ELEMENT);
+
+          if (globalElement.getLabel().equals(dualGlobal.getLabel())) {
+            cont++;
+            localElements.add(localElement);
+            dualGlobal.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
+
+          }
+        }
+
+      if (cont == 0) {
+        localElements.add(dualGlobal);
+        dualGlobal.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
+
+      }
+
+    }
+  }
+
   /**
    * Returns the global nodes to be enriched with the Global-Local enrichement
    * function.
@@ -530,6 +688,25 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   }
 
+  public void getAllDualEnrichedGlobalNodes() {
+
+    ArrayList<Node> dualEnrNodes = new ArrayList<Node>();
+    ArrayList<Node> enrNodes = this.simulationManager.getGlobalEnrichedNodes();
+
+    for (Node node : enrNodes) {
+
+      for (Node dualNode : this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getNodesList()) {
+        if (node.getLabel().equals(dualNode.getLabel())) {
+          dualEnrNodes.add(dualNode);
+          break;
+        }
+      }
+    }
+
+    simulationManager.setDualGlobalEnrichedNodes(dualEnrNodes);
+
+  }
+
   /**
    * Creates two additional degrees of freedom for the global nodes enriched
    * with the Global-Local enrichment function.
@@ -614,6 +791,78 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
       }
 
+    }
+  }
+
+  public void createDualGlDofs() {
+
+    for (Node dualGlobalNode : simulationManager.getDualGlobalEnrichedNodes()) {
+
+      // DOF labels
+
+      StringPointValues newDofLabel = new StringPointValues();
+
+      for (int i = 0; i < dualGlobalNode.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+        String dof = dualGlobalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(i);
+        newDofLabel.addPointValue(dof);
+      }
+
+      String gl1 = new String("gl1");
+      String gl2 = new String("gl2");
+      newDofLabel.addPointValue(gl1);
+      newDofLabel.addPointValue(gl2);
+      dualGlobalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+      // Restraints
+      BooleanPointValues newRestraints = new BooleanPointValues();
+
+      for (int j = 0; j < dualGlobalNode.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+        Boolean r = dualGlobalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(j);
+        newRestraints.addPointValue(r);
+      }
+
+      newRestraints.addPointValue(false);
+      newRestraints.addPointValue(false);
+      dualGlobalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+      // Stiffness (Coefficient C)
+
+      if (dualGlobalNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        DoublePointValues newStiffness = new DoublePointValues();
+        for (int j = 0; j < dualGlobalNode.getNodeValues(Node.COEFFICIENTS_C).getSize(); j++) {
+          Double s = dualGlobalNode.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue().get(j);
+          newStiffness.addPointValue(s);
+        }
+
+        newStiffness.addPointValue(0.0);
+        newStiffness.addPointValue(0.0);
+        dualGlobalNode.setNodeValues(Node.COEFFICIENTS_C, newStiffness);
+
+      }
+
+      // Pre-displacements
+
+      if (dualGlobalNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        DoublePointValues newPreDip = new DoublePointValues();
+        for (int j = 0; j < dualGlobalNode.getNodeValues(Node.PRE_STATE_VARIABLE).getSize(); j++) {
+          Double pD = dualGlobalNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue().get(j);
+          newPreDip.addPointValue(pD);
+        }
+
+        newPreDip.addPointValue(0.0);
+        newPreDip.addPointValue(0.0);
+        dualGlobalNode.setNodeValues(Node.PRE_STATE_VARIABLE, newPreDip);
+      }
+
+      // Nodal Loads
+
+      for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().size(); j++) {
+        if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(dualGlobalNode)) {
+          for (int k = 0; k < dualGlobalNode.getNodeValues(Node.DOF_LABELS).getSize(); k++) {
+            simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().get(dualGlobalNode).addPointValue(0.0);
+          }
+        }
+      }
     }
   }
 
@@ -1019,6 +1268,108 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
   }
 
+  public void eraseDualGlobalLocalDofs() {
+
+    ArrayList<Node> globalEnrichedNodes = simulationManager.getDualGlobalEnrichedNodes();
+
+    for (Node globalNode : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getNodesList()) {
+
+      for (Node globalEnrichedNode : globalEnrichedNodes) {
+        if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
+
+          Node currentNode = simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getNode(globalEnrichedNode.getLabel());
+
+          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+          int numberOfEnrichTypes = enrichmentArray.size();
+
+          int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
+          DoublePointValues stateVariable = new DoublePointValues();
+
+          if (numberOfEnrichTypes == 1) {
+
+            StringPointValues newDofLabel = new StringPointValues();
+
+            String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+            String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+            newDofLabel.addPointValue(dof1);
+            newDofLabel.addPointValue(dof2);
+
+            currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+            BooleanPointValues newRestraints = new BooleanPointValues();
+            for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+              newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+            }
+
+            currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+            ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+
+            currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+            // 1st dof
+            double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+
+            stateVariable.addDoublePointValue(0, stateVar);
+
+            // 2nd dof
+            stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+            stateVariable.addDoublePointValue(1, stateVar);
+
+            currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+          } else {
+            StringPointValues newDofLabel = new StringPointValues();
+
+            String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+            String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+            newDofLabel.addPointValue(dof1);
+            newDofLabel.addPointValue(dof2);
+
+            for (int k = 2; k < numberOfNodalDofLabels; k++) {
+              if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1") && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
+                newDofLabel.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+              }
+            }
+            currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+            // 1st dof
+            double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+            stateVariable.addDoublePointValue(0, stateVar);
+
+            // 2nd dof
+            stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+            stateVariable.addDoublePointValue(1, stateVar);
+            ;
+
+            for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+              stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+            }
+
+            currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+            BooleanPointValues newRestraints = new BooleanPointValues();
+
+            for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+              newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+            }
+            currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+          }
+
+          ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+          for (int k = 0; k < numberOfEnrichTypes; k++) {
+
+            if (!enrichmentArray.get(k).getLabel().equals(GlobalLocalEnrichment.class.getSimpleName())) {
+              newEnrichmentArray.add(enrichmentArray.get(k));
+            }
+          }
+          currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+        }
+      }
+    }
+  }
+
   /**
    * This method adds the Global-Local enrichment to the global enriched nodes.
    * 
@@ -1060,6 +1411,39 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   }
 
+  public void setDualGlobalLocalEnrichment() {
+
+    for (Node dualNode : this.simulationManager.getDualGlobalEnrichedNodes()) {
+
+      EnrichmentType enrichmentGl = new GlobalLocalEnrichment();
+      enrichmentGl.setLabel(GlobalLocalEnrichment.class.getSimpleName());
+
+      ArrayList<EnrichmentType> enrichmentArray = dualNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+
+      if (!enrichmentArray.isEmpty()) {
+        for (EnrichmentType enrichmentType : enrichmentArray) {
+          newEnrichmentArray.add(enrichmentType);
+        }
+      }
+
+      if (simulationManager.isStableGlobalLocalEnrichment()) {
+
+        StableEnrichmentType stableGl = new StableEnrichmentType(enrichmentGl);
+        stableGl.setLocalModel(simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0));
+        newEnrichmentArray.add(stableGl);
+
+      } else {
+
+        newEnrichmentArray.add(enrichmentGl);
+      }
+
+      dualNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+    }
+
+  }
+
   /**
    * Sets the value "3" in the key "STEP_GL" for the elements of the third stage
    * of Global-Local analysis.
@@ -1071,6 +1455,15 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 3);
+
+    }
+  }
+
+  public void setDualStep3() {
+
+    for (Element dualGlobalElement : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
+
+      dualGlobalElement.setElementValues(GFemElement.STEP_GL, 3);
 
     }
   }
@@ -1164,6 +1557,15 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public void setStep2() {
 
     for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+      globalElement.setElementValues(GFemElement.STEP_GL, 2);
+
+    }
+  }
+
+  public void setDualStep2() {
+
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 2);
 
@@ -1987,6 +2389,48 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // elemento que contém a ponta
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
+    double radiusMultiplier = crack.getIntegralRadiusMultiplier();
+
+    // Element e = this.getCrackTipElement();
+    Element e = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
+
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
+
+    double diameter = Math.sqrt(area);
+
+    double radius = diameter * radiusMultiplier;
+
+    return radius;
+  }
+
+  public double getRadiusDualEnrichedGlobalModel() {
+
+    // Considerando malha regular - qualquer elemento tem o mesmo tamanho doa
+    // elemento que contém a ponta
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0);
     double radiusMultiplier = crack.getIntegralRadiusMultiplier();
 
     // Element e = this.getCrackTipElement();

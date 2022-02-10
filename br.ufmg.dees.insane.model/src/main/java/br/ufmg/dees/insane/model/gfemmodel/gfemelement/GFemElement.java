@@ -1617,6 +1617,9 @@ public class GFemElement extends ParametricElement {
   public IVector getRpmCauchy() {
     return this.elm.getProblemDriver().getRpmCauchy(this);
   }
+  public IVector getRpmCauchy2() {
+    return ((GFemParametric) this.elm.getProblemDriver()).getRpmCauchy2(this);
+  }
 
   /**
    * getElm.

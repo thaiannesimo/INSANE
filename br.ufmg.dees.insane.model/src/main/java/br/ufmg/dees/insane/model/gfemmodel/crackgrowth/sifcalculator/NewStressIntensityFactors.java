@@ -523,7 +523,7 @@ public class NewStressIntensityFactors {
    */
   public ArrayList<Element> getIntegrationElements(double radius) {
 
-    // System.out.println("\nIntegration elements:");
+//     System.out.println("\nIntegration elements - NEWSIFS");
 
     // ArrayList<Element> integrationElements = new ArrayList<Element>();
     ArrayList<Element> integrationElements2 = new ArrayList<Element>();
@@ -554,7 +554,7 @@ public class NewStressIntensityFactors {
         if (!integrationElements2.contains(element)) {
           integrationElements2.add(element);
         }
-        // System.out.println(element.getLabel());
+//         System.out.println(element.getLabel());
       }
     }
     return integrationElements2;

@@ -263,27 +263,26 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // System.out.println("Degrees of freedom = " + ngl);
 
       // DO MASTER: BEGIN
-      // if (this.assembler.getModel() instanceof GFemModel ||
-      // this.assembler.getModel() instanceof MfreeModel) {
-      // IVector desl = null;
-      // IVector desl1 = null;
-      // if (this.assembler.getModel() instanceof HpCloudModel) {
-      // desl = xuEn;
-      // IConsole.println("Displacement parameter = [" + xuEn + "]");
-      // desl1 = assembler.getX();
-      // IConsole.println("Displacement = [" + desl1 + "]");
-      // } else {
-      // desl = assembler.getX();
-      // }
-      // IVector forc = assembler.getE();
-      // IConsole.println("Force = [" + forc + "]");
-      //
-      // forc.add(assembler.getN());
-      // double strainEnergy = (desl.dot(forc)) / 2;
-      // int ngl = forc.getSize();
-      // System.out.println("Strain Energy = " + strainEnergy);
-      // System.out.println("Degrees of freedom = " + ngl);
-      // }
+      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
+        IVector desl = null;
+        IVector desl1 = null;
+        if (this.assembler.getModel() instanceof HpCloudModel) {
+          desl = xuEn;
+          IConsole.println("Displacement parameter = [" + xuEn + "]");
+          desl1 = assembler.getX();
+          IConsole.println("Displacement = [" + desl1 + "]");
+        } else {
+          desl = assembler.getX();
+        }
+        IVector forc = assembler.getE();
+        IConsole.println("Force = [" + forc + "]");
+
+        forc.add(assembler.getN());
+        double strainEnergy = (desl.dot(forc)) / 2;
+        int ngl = forc.getSize();
+        System.out.println("Strain Energy = " + strainEnergy);
+        System.out.println("Degrees of freedom = " + ngl);
+      }
       // DO MASTER: END
 
       // double strainEnergy2 = 0.0;

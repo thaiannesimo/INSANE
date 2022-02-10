@@ -34,6 +34,7 @@ public class GlobalLocalCrackPropagationPersistence {
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
   GlobalLocalSimulationManager simulationManager;
   Model global;
+  Model dualGlobal;
   static PersistenceAsXml p = new PersistenceAsXml();
   // # END TEST CLASS ATTRIBUTES #
   // ----------------------------------------------------------------------
@@ -61,19 +62,19 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Fill global model
       smTest.fillGlobalModel(i);
+      smTest.fillDualGlobalModel();
 
       // SimulationManager
       smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
       smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+      smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
 
       // -----------------------------------------------------------------------------
       // ASYMPTOTIC PROBLEM
 
       smTest.simulationManager.setImposeAsymptoticSolution(true);
-      smTest.simulationManager.setMode(3);
-      // smTest.simulationManager.setMode(0);
+      smTest.simulationManager.setMode(1);
 
-      smTest.simulationManager.setSifsGlobalProblem(true);
 
       // -----------------------------------------------------------------------------
 
@@ -99,7 +100,9 @@ public class GlobalLocalCrackPropagationPersistence {
       // The STOPPING CRITERION for the global-local cycles:
 
       smTest.simulationManager.setNumberOfCycles(6);
-      // smTest.simulationManager.setOneCycle(true);
+//       smTest.simulationManager.setOneCycle(true);
+      
+      smTest.simulationManager.setSifsGlobalProblem(true);
 
       // smTest.simulationManager.setStopCyclesCriterion(true);
       // smTest.simulationManager.setCyclesErrorTolerance(0.01);
@@ -115,17 +118,17 @@ public class GlobalLocalCrackPropagationPersistence {
 
 //      smTest.simulationManager.setLatexFigures(true);
 
-      smTest.simulationManager.setEnrichmentController(0.8);
-      smTest.simulationManager.setIterMax(1);
-      smTest.simulationManager.setGlobalErrorTolerance(0.001);
-      smTest.simulationManager.setMaxPolyOrder(3);
+//      smTest.simulationManager.setEnrichmentController(0.8);
+//      smTest.simulationManager.setIterMax(1);
+//      smTest.simulationManager.setGlobalErrorTolerance(0.001);
+//      smTest.simulationManager.setMaxPolyOrder(3);
 
-      smTest.simulationManager.setOneLayerEnrichment(true);
+//      smTest.simulationManager.setOneLayerEnrichment(true);
       // smTest.simulationManager.setMaxOrder(true);
-      smTest.simulationManager.setMinOrder(true);
+//      smTest.simulationManager.setMinOrder(true);
       // smTest.simulationManager.setInteractionElementsTest(true);
 
-      smTest.simulationManager.setCompleteShapeFunctions(true);
+//      smTest.simulationManager.setCompleteShapeFunctions(true);
       // smTest.simulationManager.setCompletePolynomials(true);
 
       // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
@@ -142,14 +145,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // BOUNDARY CONDITIONS:
       //
-      smTest.simulationManager.setKappaCalculation(true);
+//      smTest.simulationManager.setKappaCalculation(F);
 
-//       smTest.simulationManager.setKappaCalculation(false);
-//       smTest.simulationManager.setKappaParameter(1e10);
+       smTest.simulationManager.setKappaCalculation(false);
+       smTest.simulationManager.setKappaParameter(1e10);
 
-      smTest.simulationManager.setTransferDiscontinuousStresses(false);
+      smTest.simulationManager.setTransferDiscontinuousStresses(true);
       smTest.simulationManager.setTransferAverageStresses(false);
-      smTest.simulationManager.setTransferRecovSolution(true);
+      smTest.simulationManager.setTransferRecovSolution(false);
       smTest.simulationManager.setTransferExactStresses(false);
 
       // -----------------------------------------------------------------------------
@@ -214,11 +217,11 @@ public class GlobalLocalCrackPropagationPersistence {
       // smTest.simulationManager.setOnlyODenrichments(true);
 
       // Enrichment radius
-      // double enrichmentRadius = 0.6;
-      // smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+//       double enrichmentRadius = 0.4;
+//       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
       // Geometrical Enrichment
-      // smTest.simulationManager.setGeometricalEnrichment(true);
+//       smTest.simulationManager.setGeometricalEnrichment(true);
 
       // Lins 2019
       smTest.simulationManager.setLins2019(true);
@@ -464,6 +467,37 @@ public class GlobalLocalCrackPropagationPersistence {
           e.printStackTrace();
         }
         this.global = p.getModel();
+      }
+    }
+
+  }
+  
+  public void fillDualGlobalModel() {
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      for (int i = 0; i < files.length; i++) {
+        File file = files[i];
+
+        if (file.isFile()) {
+          
+       // Setting file to persistence
+          p.setPath(dir.getAbsolutePath());
+          p.setSubPath(file.getName().replace(".xml", ""));
+          p.setFileName(file.getName().replace(".xml", ""));
+
+          // Filling Insane from file
+          try {
+            p.fillInsaneFromFile(file.getPath());
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+          this.dualGlobal = p.getModel();
+        }
       }
     }
 

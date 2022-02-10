@@ -71,6 +71,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /** The global model of a Global-Local analysis. */
   private Model dualGlobalModel = new GFemModel();
+  
+  /** The global model of a Global-Local analysis. */
+  private Model dualLocalModel = new GFemModel();
 
   // # END ATTRIBUTES #
 
@@ -1049,6 +1052,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public void setDualGlobalModel(Model dualGlobalModel) {
     this.dualGlobalModel = dualGlobalModel;
+  }
+
+  public Model getDualLocalModel() {
+    return dualLocalModel;
+  }
+
+  public void setDualLocalModel(Model dualLocalModel) {
+    this.dualLocalModel = dualLocalModel;
   }
 
 } // end class
