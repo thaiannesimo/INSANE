@@ -100,37 +100,36 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
 
-      // IVector stress = null;
-      // if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
-      // Tensor s = (Tensor)
-      // cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
-      // stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-      // } else {
-      // IMatrix secantTensor = this.mountCs(am, mat, cv);
-      // stress = secantTensor.mul(e);
-      // }
+      IVector stress = null;
+      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+      } else {
+        IMatrix secantTensor = this.mountCs(am, mat, cv);
+        stress = secantTensor.mul(e);
+      }
 
       double d = (double) cv.get(SlfoCmSoDamageDeBorstBrittleCrackFilter.SDAMAGE);
 
       // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      double ft = 0.25;
+      double ft = 33800;
 
-      // FailureCriterion criterion = this.getCriterion();
-      // criterion.setStress(stress);
-      // criterion.setStrain(e);
-      // criterion.setAnlModel(am);
-      // criterion.setMaterialResistance(ft);
-      // criterion.setMat(mat);
+      FailureCriterion criterion = this.getCriterion();
+      criterion.setStress(stress);
+      criterion.setStrain(e);
+      criterion.setAnlModel(am);
+      criterion.setMaterialResistance(ft);
+      criterion.setMat(mat);
+
+      double v = criterion.computeCriterion();
+      double materialResistance = criterion.materialResistanceCalc();
       //
-      // double v = criterion.computeCriterion();
-      // double materialResistance = criterion.materialResistanceCalc();
-      //
-      // double alfa = criterion.principalDirection();
-      // IVector principalD = new IVector(2);
-      // principalD.setElement(0, Math.sin(alfa));
-      // principalD.setElement(1, Math.cos(alfa));
-      //
-      // cv.put("PrincipalDirection", principalD);
+      double alfa = criterion.principalDirection();
+      IVector principalD = new IVector(2);
+      principalD.setElement(0, Math.sin((-1)*alfa));
+      principalD.setElement(1, Math.cos((-1)*alfa));
+
+      cv.put("PrincipalDirection", principalD);
       //
       // if (v > materialResistance) {
       // cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
