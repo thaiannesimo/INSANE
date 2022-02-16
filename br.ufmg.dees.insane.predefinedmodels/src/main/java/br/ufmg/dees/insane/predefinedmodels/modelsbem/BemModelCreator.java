@@ -253,9 +253,14 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_THREE_POINT_BENDING)) {
       modI = new Bem3DThreePointBending();
     }    
-    
-    
-    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_3D_SKEW_CRACK_BEND)) {
+      modI = new BemCsda3DSkewCrack3ptBend();
+    }   
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_3D_PERFORATED_STRIP_4)) {
+      modI = new BemPerfuratedStrip4();
+    }   
+        
+        
     // ----------------------------------------------------------------
 
     if (modI == null) {

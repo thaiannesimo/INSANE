@@ -30,12 +30,14 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.shape.BH1;
 import br.ufmg.dees.insane.model.femmodel.shape.BH20;
 import br.ufmg.dees.insane.model.femmodel.shape.BH8;
+import br.ufmg.dees.insane.model.femmodel.shape.BHQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
+import br.ufmg.dees.insane.model.femmodel.shape.BQQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -49,9 +51,11 @@ import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsG
 public class Shapes {
 
   public static final String CONSTANT = "CONSTANT";
+  public static final String CONSTANT_Q = "CONSTANT_Q";
   public static final String LINEAR = "LINEAR";
   public static final String QUADRATIC = "QUADRATIC";
   public static final String CELL_WITH_EMBEDDED_DISCONT = "CELL_WITH_EMBEDDED_DISCONT";
+  public static final String CELL_WITH_EMBEDDED_DISCONT_Q = "CELL_WITH_EMBEDDED_DISCONT_Q";
 
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
@@ -124,6 +128,16 @@ public class Shapes {
           return shape;
         }
       }
+      if (elemType.equals(Shapes.CONSTANT_Q) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {   //----------------- fev22
+        if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
+          shape = model.getShape(BQ1.class.getSimpleName());
+          if (shape == null) {
+            shape = new BQQ1();
+            model.add(shape);
+          }
+          return shape;
+        }
+      }
       if (elemType.equals(Shapes.LINEAR)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT3.class.getSimpleName());
@@ -163,6 +177,15 @@ public class Shapes {
         }
         return shape;
       }
+      if (elemType.equals(Shapes.CONSTANT_Q) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
+        shape = model.getShape(BHQ1.class.getSimpleName());
+        if (shape == null) {
+          shape = new BHQ1();
+          model.add(shape);
+        }
+        return shape;
+      }
+      
       if (elemType.equals(Shapes.LINEAR)) {
         shape = model.getShape(BH8.class.getSimpleName());
         if (shape == null) {
@@ -224,6 +247,9 @@ public class Shapes {
     if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CONSTANT)) {
       return CONSTANT;
     }
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CONSTANT_Q)) {
+      return CONSTANT_Q;
+    }
     if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.LINEAR)) {
       return LINEAR;
     }
@@ -232,6 +258,9 @@ public class Shapes {
     }
     if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
       return CELL_WITH_EMBEDDED_DISCONT;
+    }
+    if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT_Q)) {
+      return CELL_WITH_EMBEDDED_DISCONT_Q;
     }
     if (SolverPreDefinedModel.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
@@ -252,15 +281,20 @@ public class Shapes {
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CONSTANT)) {
       return CONSTANT;
     }
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CONSTANT_Q)) {
+      return CONSTANT_Q;
+    }
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.LINEAR)) {
       return LINEAR;
     }
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
     }
-
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
       return CELL_WITH_EMBEDDED_DISCONT;
+    }
+    if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT_Q)) {
+      return CELL_WITH_EMBEDDED_DISCONT_Q;
     }
     if (SolverPreDefinedModel.getShapeType3D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;

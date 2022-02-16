@@ -64,31 +64,31 @@ public class BemCsdaSimpleBar extends BemModelInstance {
   private static double dE = 100.0; //25000.0
   private static double dNu = 0.2;  //0.2
 
-  private static double ft = 30.0;  //3.0
+  private static double ft = 1.0;  //3.0
   private static double gf = 0.02;   //0.50  0.25
 
   private static Double l = 1.0;            //300.0 comprimento
   private static Double h = 1.0;             //50.0 altura
-  private static double w = 0.1;              // 5.0 strip width
+  private static double w = 0.2;              // 5.0 strip width
   private static double b = (l - w) / 4.0;    // distancia de pto de divisão até a strip
   private static double t = 1.0;             //1.0 espessura
 
   private static int neL = 1;   //4 1 num elem entre corner e 1a divisao
   private static int neB = 1;   //4 1 num elem entre 1a divisao e strip
   private static int neW = 1;   //1 1 num elem dentro da strip
-  private static int neH = 1;   //4 1 num elem borda vertical
+  private static int neH = 2;   //4 1 num elem borda vertical
   private static int neHim = 2; //6  2 núm células
 
   private static double q = 1.0;
   // ----------------------------------------------
-  private static boolean tensionLoad = false;
+  private static boolean tensionLoad = true;
   private static Double f1 = q / (h * t);
-  private static boolean shearLoad = true;
+  private static boolean shearLoad = false;
   private static Double f2 = q / (h * t);
   // ----------------------------------------------
 
-  private static String nodeControl = "6E6";  // 6 (1 1 1 2)  14(1 1 1 4) 
-  private static int directionControl = 2;  // 1
+  private static String nodeControl = "6";  // 6 (1 1 1 2)  14(1 1 1 4) 
+  private static int directionControl = 1;  // 1
   private static Double dispTotalFactor = +0.1;   // +0.1
 //  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +1.0 };
 
@@ -234,7 +234,7 @@ public class BemCsdaSimpleBar extends BemModelInstance {
             initDiscontEdge.add(elem.getIncidence().get(0));
             initDiscontEdge.add(elem.getIncidence().get(1));
             ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.49);  // 0.50
           }  
           // ******************************************************************* e o trecho abaixo deve ser "descomentado"
           
@@ -293,6 +293,10 @@ public class BemCsdaSimpleBar extends BemModelInstance {
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU) || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       double[] param = new double[] {(ft / Math.sqrt(dE)), 1.0, ((ft / Math.sqrt(dE)) * 0.01 / gf)};
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10.0, 1.0, 3.0 });  //* { 0.0001, 0.95, 10000.0, 1.0, 3000.0 }
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {

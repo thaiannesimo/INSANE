@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainContinuity;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -168,7 +168,7 @@ public abstract class AreaMeshing {
     if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
       numberOfElements = previousRow.getNodesList().size() - 1;
     }
-    if (elementType.equals(Shapes.QUADRATIC)) {
+    if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
       numberOfElements = (b - 1) / 2;
     }
 
@@ -185,13 +185,13 @@ public abstract class AreaMeshing {
         e2 = new BemElement();
         e3 = new BemElement();
       }
-      if (elementType.equals(Shapes.CONSTANT)) {
+      if (elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CONSTANT_Q)) {
         e = new BemConstantElement();
         e1 = new BemConstantElement();
         e2 = new BemConstantElement();
         e3 = new BemConstantElement();
       }
-      if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+      if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
         e = new BemElementWithEmbeddedDiscont();
         e1 = new BemElementWithEmbeddedDiscont();
         e2 = new BemElementWithEmbeddedDiscont();
@@ -252,7 +252,7 @@ public abstract class AreaMeshing {
             e.addNode(row.getNodesList().get(j));
           }
         }
-        if (elementType.equals(Shapes.QUADRATIC)) {
+        if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q)|| elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
           e.addNode(previousRow.getNodesList().get(2 * j));
           e.addNode(previousRow.getNodesList().get(2 * j + 2));
           e.addNode(row.getNodesList().get(2 * j + 2));
@@ -306,7 +306,7 @@ public abstract class AreaMeshing {
             e.addNode(row.getNodesList().get(j));
           }
         }
-        if (elementType.equals(Shapes.QUADRATIC)) {
+        if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
           e.addNode(previousRow.getNodesList().get(2 * j));
           e.addNode(previousRow.getNodesList().get(0));
           e.addNode(row.getNodesList().get(0));
@@ -484,7 +484,7 @@ public abstract class AreaMeshing {
    **/
   public static void setImposedElementDiscontinuities(BemModel model) {
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.isInternal()) {
@@ -497,7 +497,7 @@ public abstract class AreaMeshing {
       return;
     }
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.isInternal()) {
@@ -506,7 +506,7 @@ public abstract class AreaMeshing {
             lb = new double[3];
           }
           for (int i = 0; i < lb.length; i++) {
-            lb[i] = Solver.getDomainLambda();
+            lb[i] = SolverPreDefinedModel.getDomainLambda();
           }
           be.getElementValues().put(Element.LAMBDA, lb);
         }
@@ -514,7 +514,7 @@ public abstract class AreaMeshing {
       return;
     }
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.isInternal()) {
@@ -525,7 +525,7 @@ public abstract class AreaMeshing {
       return;
     }
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.isInternal()) {
@@ -537,7 +537,7 @@ public abstract class AreaMeshing {
       return;
     }
 
-    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining domain elements discontinuities. " + "<< " + SolverPreDefinedModel.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -565,7 +565,7 @@ public abstract class AreaMeshing {
       }
 
       for (int j = 0; j < lb.length; j++) {
-        lb[j] = Solver.getDomainLambda();
+        lb[j] = SolverPreDefinedModel.getDomainLambda();
       }
 
       return lb;
@@ -586,7 +586,7 @@ public abstract class AreaMeshing {
       }
 
       for (int j = 0; j < lb.length; j++) {
-        lb[j] = Solver.getDomainLambda();
+        lb[j] = SolverPreDefinedModel.getDomainLambda();
       }
 
       return lb;
@@ -610,22 +610,22 @@ public abstract class AreaMeshing {
       double[] lb = new double[4];
 
       if (!((BemNode) be.getIncidence().get(3).getNode()).isInternal() && !((BemNode) be.getIncidence().get(0).getNode()).isInternal()) {
-        lb[0] = Solver.getDomainLambda();
+        lb[0] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[0] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(1).getNode()).isInternal() && !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) {
-        lb[1] = Solver.getDomainLambda();
+        lb[1] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[1] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(0).getNode()).isInternal() && !((BemNode) be.getIncidence().get(1).getNode()).isInternal()) {
-        lb[2] = Solver.getDomainLambda();
+        lb[2] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[2] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(2).getNode()).isInternal() && !((BemNode) be.getIncidence().get(3).getNode()).isInternal()) {
-        lb[3] = Solver.getDomainLambda();
+        lb[3] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[3] = 1.0;
       }
@@ -639,22 +639,22 @@ public abstract class AreaMeshing {
       double[] lb = new double[4];
 
       if (!((BemNode) be.getIncidence().get(7).getNode()).isInternal()) {
-        lb[0] = Solver.getDomainLambda();
+        lb[0] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[0] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(5).getNode()).isInternal()) {
-        lb[1] = Solver.getDomainLambda();
+        lb[1] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[1] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(4).getNode()).isInternal()) {
-        lb[2] = Solver.getDomainLambda();
+        lb[2] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[2] = 1.0;
       }
       if (!((BemNode) be.getIncidence().get(6).getNode()).isInternal()) {
-        lb[3] = Solver.getDomainLambda();
+        lb[3] = SolverPreDefinedModel.getDomainLambda();
       } else {
         lb[3] = 1.0;
       }
@@ -671,7 +671,7 @@ public abstract class AreaMeshing {
 
       if (nbi != 0) {
         for (int i = 0; i < lb.length; i++) {
-          lb[i] = Solver.getDomainLambda();
+          lb[i] = SolverPreDefinedModel.getDomainLambda();
         }
       }
 
@@ -679,7 +679,7 @@ public abstract class AreaMeshing {
 
     }
 
-    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining domain elements discontinuities. " + "<< " + SolverPreDefinedModel.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -746,7 +746,7 @@ public abstract class AreaMeshing {
     }   //. each surface edge
     
     for (int k = 0; k < model.getElementsList().size(); k++) {
-      double[] lb = new double[4];
+      double[] lb = new double[model.getElementsList().get(0).getIncidence().size()];
       BemElement elem = (BemElement) model.getElementsList().get(k);
       boolean affected = false;
       if (!elem.isInternal()) {

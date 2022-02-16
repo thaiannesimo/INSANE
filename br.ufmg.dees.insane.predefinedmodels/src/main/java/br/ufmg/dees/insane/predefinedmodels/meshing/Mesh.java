@@ -35,9 +35,11 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 public class Mesh {
 
   public static final String CONSTANT = "ImConstE";
+  public static final String CONSTANT_Q = "ImConstQ";
   public static final String LINEAR = "ImLE";
   public static final String QUADRATIC = "ImQE";
   public static final String CELL_WITH_EMBEDDED_DISCONT = "ImCellwEmbDiscont";
+  public static final String CELL_WITH_EMBEDDED_DISCONT_Q = "ImCellwEmbDiscontQ";
 
   public static final String TRIANGULAR = "TRIANG";
   public static final String QUADRILATERAL = "QUAD";

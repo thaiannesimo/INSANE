@@ -216,10 +216,12 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    */
   private void setGeomIncOfDiscontFinalEdge() {
 
-    for (int i = 0; i < this.getGeometricIncidences().size(); i++) {
+//    for (int i = 0; i < this.getGeometricIncidences().size(); i++) {
+    for (int i = 0; i < 4; i++) {
 
       int jj = i + 1;
-      if (i == (this.getGeometricIncidences().size() - 1)) {
+//      if (i == (this.getGeometricIncidences().size() - 1)) {
+      if (i == 3) {
         jj = 0;
       }
 

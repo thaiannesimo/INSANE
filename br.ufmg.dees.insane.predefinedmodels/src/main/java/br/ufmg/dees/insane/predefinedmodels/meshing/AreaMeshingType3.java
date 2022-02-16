@@ -168,7 +168,7 @@ public class AreaMeshingType3 extends AreaMeshing {
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           index = numberOfRows - rowIndex;
         }
-        if (elementType.equals(Shapes.QUADRATIC)) {
+        if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
           index = (numberOfRows - rowIndex) * 2;
         }
         row.add(leftLayer.getNodesList().get(index));
@@ -177,7 +177,7 @@ public class AreaMeshingType3 extends AreaMeshing {
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           index = rowIndex;
         }
-        if (elementType.equals(Shapes.QUADRATIC)) {
+        if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
           index = rowIndex * 2;
         }
         row.add(rightLayer.getNodesList().get(index));
@@ -228,7 +228,7 @@ public class AreaMeshingType3 extends AreaMeshing {
       aux = -1;
     }
 
-    if (elementType.equals(Shapes.QUADRATIC)) {
+    if (elementType.equals(Shapes.QUADRATIC) || elementType.equals(Shapes.CONSTANT_Q) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {
       for (Integer nodeIndex = 0; nodeIndex < numberOfNodes + aux; nodeIndex++) {
         if (nodeIndex % 2 == 0) {
 
@@ -251,7 +251,16 @@ public class AreaMeshingType3 extends AreaMeshing {
               ((BemNode) n).setActive(active);
               if (!internal) {
                 n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
+              } else {
+                BooleanPointValues aux2 = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+                aux2.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+                aux2.addPointValue(false);                             //@ nós geométricos em elem. constantes (19jan22)
+                if (surfaceGeometry.isSurface3d()) {
+                  aux2.addPointValue(false);
+                }
+                n.setNodeValues(Node.RESTRAINTS, aux2);  
               }
+              
             }
 
             if (model instanceof FemModel) {

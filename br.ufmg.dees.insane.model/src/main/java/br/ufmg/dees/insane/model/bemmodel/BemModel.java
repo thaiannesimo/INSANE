@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.SubElementable;
@@ -386,7 +387,7 @@ public class BemModel extends Model implements java.io.Serializable {
             }
           }
           //------------------------------------------------------------------------------apc
-          if (be.getShape() instanceof BQ4) {
+          if (be.getShape() instanceof BQ4 || be.getShape() instanceof BQ8) {
             setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.coincidesWithWhichIncidence(node)));
           }
           //---------------------------------------------------------------------------------

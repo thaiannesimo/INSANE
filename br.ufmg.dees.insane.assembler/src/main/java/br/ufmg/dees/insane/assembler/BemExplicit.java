@@ -52,7 +52,7 @@ import java.util.ListIterator;
  * |-------|-------| |--| = |--|<br>
  * | --- | --- | |Xp| |--|
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011, last modified December 2020
+ * @since June 2011
  */
 public class BemExplicit extends BemAssembler {
 
@@ -904,6 +904,10 @@ public class BemExplicit extends BemAssembler {
       }
 
     }
+    
+    for (int i = 0; i < model.getActiveElementsList().size(); i++) {
+      model.getActiveElementsList().get(i).setUnitaryLambdaValues();
+    }
 
     ListIterator<Element> elements = getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -989,5 +993,4 @@ public class BemExplicit extends BemAssembler {
     // TODO Auto-generated method stub
     return null;
   }
-
 }

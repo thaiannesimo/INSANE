@@ -302,6 +302,31 @@ public class GeometrySurface extends Geometry {
 
   }         
   
+  public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3,
+      GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4, String internal, String elemType) {
+
+    areaMeshing = new AreaMeshingType3();
+    setLabel(label);
+    setElementType(elemType);
+    surfaceBoundaries = new ArrayList<GeometryEdge>();
+    surfaceBoundaries.add(e1);
+    surfaceBoundaries.add(e2);
+    surfaceBoundaries.add(e3);
+    surfaceBoundaries.add(e4);
+
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
+
+    surfaceBoundariesDirectionSign = new ArrayList<Integer>();
+    surfaceBoundariesDirectionSign.add(s1);
+    surfaceBoundariesDirectionSign.add(s2);
+    surfaceBoundariesDirectionSign.add(s3);
+    surfaceBoundariesDirectionSign.add(s4);
+    
+    setSurface3d(true);
+    setInternal(true);
+
+  }      
   
    
 //   /**.

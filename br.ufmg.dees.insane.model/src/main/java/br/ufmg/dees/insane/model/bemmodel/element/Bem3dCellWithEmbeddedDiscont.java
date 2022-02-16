@@ -95,8 +95,8 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
       if (aux > +1.0e-5) {
         geomIncAffectedByDispJump.add(node);
       } else if (aux < +1.0e-5 && aux > -1.0e-5) {
-        System.out.print("\n Discontinuity surface intercepts the geometric cell node:  " + node.getLabel() + " ! \n\n");
-        throw new UnsupportedOperationException();
+        System.out.print(" Warn.: discontinuity surface intercepts the geometric cell node: " + node.getLabel() + "\n");
+//        throw new UnsupportedOperationException();
       }
 
     }  // end loop GeometricIncidences

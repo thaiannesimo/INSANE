@@ -4,7 +4,6 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -157,45 +156,137 @@ public class VolumeMeshing {
 //    int cellCount = model.getElementsList().size() - numBoundElems;
     int cellCount = model.getNumberOfActiveElements() - numBoundElems;
 
-    // para cada camanda no plano de leftFace (direção de size3)
-    for (int k = 0; k < size3 - 1; k++) {
-      // para cada camanda no plano de bottonFace (direção de size2)
-      for (int j = 0; j < size2 - 1; j++) {
-        // para cada camanda entre init e finalFace (direção de size1)
-        for (int i = 0; i < size1 - 1; i++) {
+//    // para cada camanda no plano de leftFace (direção de size3)
+//    for (int k = 0; k < size3 - 1; k++) {
+//      // para cada camanda no plano de bottonFace (direção de size2)
+//      for (int j = 0; j < size2 - 1; j++) {
+//        // para cada camanda entre init e finalFace (direção de size1)
+//        for (int i = 0; i < size1 - 1; i++) {
+//    
+//          BemElement newCell = new BemElement();
+//          if (elementType.equals(Shapes.CONSTANT)) {
+//            newCell = new BemConstantElement();
+//          }
+//          if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {    
+//            newCell = new Bem3dCellWithEmbeddedDiscont();   //@ --- para quando for implementada célula com descontinuidade
+//          }
+//
+//          newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
+//          newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
+//          newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
+//          newCell.addNode(bemNodesOfVolume[i][j][k + 1]);             // 4th node
+//          newCell.addNode(bemNodesOfVolume[i][j + 1][k]);             // 5th node
+//          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);         // 6th node
+//          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
+//          newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
+//
+//          cellCount++;
+//          newCell.setLabel("C" + cellCount);            // a label for each new cell
+//          newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+//          newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+//          newCell.setProblemDriver(model.getProblemDriver());
+//          newCell.setShape(shape);
+//          newCell.setInternal(true);
+//          
+//          model.add(newCell);
+//                    
+//        } //--  enf for (i) : cada camanda entre init e finalFace (direção de size1)
+//      } //-- end for (j): cada camanda no plano de bottonFace (direção de size2)     
+//    } //-- end for (k): cada camanda no plano de leftFace (direção de size3)      
+
     
-          BemElement newCell = new BemElement();
-          if (elementType.equals(Shapes.CONSTANT)) {
-            newCell = new BemConstantElement();
-          }
-          if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {    //@ --- para quando for implementada célula com descontinuidade
-            newCell = new Bem3dCellWithEmbeddedDiscont();
-          }
+    
+     
+    if (elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.LINEAR)|| elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+      for (int k = 0; k < size3 - 1; k++) {
+        // para cada camanda no plano de bottonFace (direção de size2)
+        for (int j = 0; j < size2 - 1; j++) {
+          // para cada camanda entre init e finalFace (direção de size1)
+          for (int i = 0; i < size1 - 1; i++) {
+      
+            BemElement newCell = new BemElement();
+            if (elementType.equals(Shapes.CONSTANT)) {
+              newCell = new BemConstantElement();
+            }
+            if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {    
+              newCell = new Bem3dCellWithEmbeddedDiscont();   //@ --- para célula com descontinuidade
+            }
+            if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.LINEAR)) {
+              newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
+              newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
+              newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
+              newCell.addNode(bemNodesOfVolume[i][j][k + 1]);             // 4th node
+              newCell.addNode(bemNodesOfVolume[i][j + 1][k]);             // 5th node
+              newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);         // 6th node
+              newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
+              newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
+            }
+            cellCount++;
+            newCell.setLabel("C" + cellCount);            // a label for each new cell
+            newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+            newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+            newCell.setProblemDriver(model.getProblemDriver());
+            newCell.setShape(shape);
+            newCell.setInternal(true);
+            model.add(newCell);
+          } //--  enf for (i) : cada camanda entre init e finalFace (direção de size1)
+        } //-- end for (j): cada camanda no plano de bottonFace (direção de size2)     
+      } //-- end for (k): cada camanda no plano de leftFace (direção de size3) 
+    }
 
-          newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
-          newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 2nd node
-          newCell.addNode(bemNodesOfVolume[i + 1][j][k + 1]);         // 3rd node
-          newCell.addNode(bemNodesOfVolume[i][j][k + 1]);             // 4th node
-          newCell.addNode(bemNodesOfVolume[i][j + 1][k]);             // 5th node
-          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k]);         // 6th node
-          newCell.addNode(bemNodesOfVolume[i + 1][j + 1][k + 1]);     // 7th node
-          newCell.addNode(bemNodesOfVolume[i][j + 1][k + 1]);         // 8th node
-          
-          cellCount++;
-          newCell.setLabel("C" + cellCount);            // a label for each new cell
-          newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-          newCell.setAnalysisModel(model.getGlobalAnalysisModel());
-          newCell.setProblemDriver(model.getProblemDriver());
-          newCell.setShape(shape);
-          newCell.setInternal(true);
-          
-          model.add(newCell);
-          
-          
-        } //--  enf for (i) : cada camanda entre init e finalFace (direção de size1)
-      } //-- end for (j): cada camanda no plano de bottonFace (direção de size2)     
-    } //-- end for (k): cada camanda no plano de leftFace (direção de size3)      
+    
+   if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q) || elementType.equals(Shapes.CONSTANT_Q)) {    
+     for (int k = 0; k <= ((size3 - 1) / 2); k = k + 2) {
+       // para cada camanda no plano de bottonFace (direção de size2)
+       for (int j = 0; j <= ((size2 - 1) / 2); j = j + 2) {
+         // para cada camanda entre init e finalFace (direção de size1)
+         for (int i = 0; i <= ((size1 - 1) / 2); i = i + 2) {
+     
+           BemElement newCell = new BemElement();
+           if (elementType.equals(Shapes.CONSTANT_Q)) {
+             newCell = new BemConstantElement();
+           }
+           if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q)) {    
+             newCell = new Bem3dCellWithEmbeddedDiscont();   //@ --- para célula com descontinuidade
+           }
+           
+           if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q) || elementType.equals(Shapes.CONSTANT_Q)) {
+             newCell.addNode(bemNodesOfVolume[i][j][k]);                 // 1st node
+             newCell.addNode(bemNodesOfVolume[i + 2][j][k]);             // 2nd node
+             newCell.addNode(bemNodesOfVolume[i + 2][j][k + 2]);         // 3rd node
+             newCell.addNode(bemNodesOfVolume[i][j][k + 2]);             // 4th node
+             newCell.addNode(bemNodesOfVolume[i][j + 2][k]);             // 5th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j + 2][k]);         // 6th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j + 2][k + 2]);     // 7th node
+             newCell.addNode(bemNodesOfVolume[i][j + 2][k + 2]);         // 8th node
+             newCell.addNode(bemNodesOfVolume[i + 1][j][k]);             // 9th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j][k + 1]);         // 10th node
+             newCell.addNode(bemNodesOfVolume[i + 1][j][k + 2]);         // 11th node
+             newCell.addNode(bemNodesOfVolume[i][j][k + 1]);             // 12th node
+             newCell.addNode(bemNodesOfVolume[i + 1][j+2][k]);           // 13th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j+2][k + 1]);       // 14th node
+             newCell.addNode(bemNodesOfVolume[i + 1][j+2][k + 2]);       // 15th node
+             newCell.addNode(bemNodesOfVolume[i][j+2][k + 1]);           // 16th node
+             newCell.addNode(bemNodesOfVolume[i][j+1][k]);               // 17th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j+1][k]);           // 18th node
+             newCell.addNode(bemNodesOfVolume[i + 2][j+1][k + 2]);       // 19th node
+             newCell.addNode(bemNodesOfVolume[i][j+1][k + 2]);           // 20th node
+           }
+           cellCount++;
+           newCell.setLabel("C" + cellCount);            // a label for each new cell
+           newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+           newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+           newCell.setProblemDriver(model.getProblemDriver());
+           newCell.setShape(shape);
+           newCell.setInternal(true);
+           model.add(newCell);
+                      
+         } //--  enf for (i) : cada camanda entre init e finalFace (direção de size1)
+       } //-- end for (j): cada camanda no plano de bottonFace (direção de size2)     
+     } //-- end for (k): cada camanda no plano de leftFace (direção de size3)      
 
+   }
+    
   }  // -------------------------------------------------------------------------end of: createVolumeMesh
     
 
@@ -373,6 +464,13 @@ public class VolumeMeshing {
           numNodeBem++;
           nodeBem.setLabel("" + numNodeBem);
           nodeBem.setInternal(true);
+          
+          BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+          aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+          aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (01fev22)
+          aux.addPointValue(false);
+          nodeBem.setNodeValues(Node.RESTRAINTS, aux);  
+          
           model.add(nodeBem);
         }
         bemNodesOfVolume[0][i][j] = (BemNode) nodeBem;        
@@ -469,6 +567,13 @@ public class VolumeMeshing {
           numNodeBem++;
           nodeBem.setLabel("" + numNodeBem);
           nodeBem.setInternal(true);
+          
+          BooleanPointValues aux = new BooleanPointValues();    //@ inserida condição de restrição nula em ponto interno, para
+          aux.addPointValue(false);                             //@ tentar eliminar problema na extrapolação de valores para os
+          aux.addPointValue(false);                             //@ nós geométricos em elem. constantes (01fev22)
+          aux.addPointValue(false);
+          nodeBem.setNodeValues(Node.RESTRAINTS, aux);  
+          
           model.add(nodeBem);
         }
         bemNodesOfVolume[numNodesItoFfaces - 1][i][j] = (BemNode) nodeBem;

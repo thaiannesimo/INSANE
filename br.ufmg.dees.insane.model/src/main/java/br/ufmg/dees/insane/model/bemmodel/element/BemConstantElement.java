@@ -34,11 +34,15 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BH1;
+import br.ufmg.dees.insane.model.femmodel.shape.BH20;
 import br.ufmg.dees.insane.model.femmodel.shape.BH8;
+import br.ufmg.dees.insane.model.femmodel.shape.BHQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
+import br.ufmg.dees.insane.model.femmodel.shape.BQQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -249,11 +253,16 @@ public class BemConstantElement extends BemElement {
     if (getShape() instanceof BQ1) {
       setGeometricShape(new BQ4());
     }
+    if (getShape() instanceof BQQ1) {
+      setGeometricShape(new BQ8());
+    }    
 
     if (getShape() instanceof BH1) {
       setGeometricShape(new BH8());     //@ ----------- included for the contemplation of 3d cells
     }
-
+    if (getShape() instanceof BHQ1) {
+      setGeometricShape(new BH20());     //@ ----------- included for the contemplation of 3d cells
+    }
     
   }
 

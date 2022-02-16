@@ -692,14 +692,29 @@ public class BemElement extends ParametricElement {
         for (int i = 0; i < 3; i++) {
           lb[i] = 0.0;
         }
-      } else if (shape instanceof BQ4 || shape instanceof BQ8) {
+//      } else if (shape instanceof BQ4 || shape instanceof BQ8) {
+//        lb = new double[4];
+//        for (int i = 0; i < 4; i++) {
+//          lb[i] = 1.0;
+//        }
+      } else if (shape instanceof BQ4) {
         lb = new double[4];
         for (int i = 0; i < 4; i++) {
           lb[i] = 1.0;
-        }
-      } else if (shape instanceof BH8 || shape instanceof BH20) {
+        }                           //----------------------------------- apc.jan22
+      } else if (shape instanceof BQ8) {
         lb = new double[8];
         for (int i = 0; i < 8; i++) {
+          lb[i] = 1.0;
+        }
+      } else if (shape instanceof BH8) {
+        lb = new double[8];
+        for (int i = 0; i < 8; i++) {
+          lb[i] = 1.0;
+        }
+      } else if (shape instanceof BH20) {
+        lb = new double[20];
+        for (int i = 0; i < 20; i++) {
           lb[i] = 1.0;
         }
       }
@@ -1829,11 +1844,21 @@ public class BemElement extends ParametricElement {
       for (int i = 0; i < 2; i++) {
         lb[i] = 1.0;
       }
-    } else if (shape instanceof BQ4 || shape instanceof BQ8) {
+//    } else if (shape instanceof BQ4 || shape instanceof BQ8) {
+//      lb = new double[4];
+//      for (int i = 0; i < 4; i++) {
+//        lb[i] = 1.0;
+//      }
+    } else if (shape instanceof BQ4) {
       lb = new double[4];
       for (int i = 0; i < 4; i++) {
         lb[i] = 1.0;
       }
+    } else if (shape instanceof BQ8) {    
+      lb = new double[8];
+      for (int i = 0; i < 8; i++) {
+        lb[i] = 1.0;
+      }                           //----------------------------------- apc.jan22
     } else if (shape instanceof BH8 || shape instanceof BH20) {
       lb = new double[8];
       for (int i = 0; i < 8; i++) {
