@@ -60,7 +60,15 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
   private boolean isTransparent = false;
   private boolean currentStep = true;
   private boolean allSteps = false;
-  private String palette = "BWR32Colors";
+  private String palette = "BWR32Colors"; //original
+  //private String palette = "ColorBlindOrangePurple"; //NEW
+  //private String palette = "ColorBlindPinkGreen"; //NEW
+  //private String palette = "ColorBlindPurpleGreen"; //NEW
+  //private String palette = "ColorBlindRedBlue"; //NEW
+  //private String palette = "ColorBlindOrangeBlue"; //NEW
+  //private String palette = "ColorBlindOrangeGreen"; //NEW
+  //private String palette = "Grey6Colors"; //NEW
+  //private String palette = "Acessible"; //NEW
   private String scalePosition = "Bottom";
   private String infoPosition = "BR4";
   private int scaleLocationX = 1;
@@ -83,8 +91,32 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
    * getColorsPalette.
    * @return The colors palette.
    */
-  public LinkedList<Color> getColorsPalette() {
+  public LinkedList<Color> getColorsPalette() {//instance the color palette //inserir aqui um if
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    if (palette.equals("Acessible")) {
+      colorsPalette = ColorsPalette.colorsPaletteAcessible4OP();
+    }
+    if (palette.equals("ColorBlindRedBlue")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10RB();
+    }
+    if (palette.equals("ColorBlindOrangeBlue")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10OB();
+    }
+    if (palette.equals("ColorBlindOrangeGreen")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10OG();
+    }
+    if (palette.equals("ColorBlindOrangePurple")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10OP();
+    }
+    if (palette.equals("ColorBlindPinkGreen")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10PiG();
+    }
+    if (palette.equals("ColorBlindPurpleGreen")) {
+      colorsPalette = ColorsPalette.colorsPaletteColorBlindSafe10PuG();
+    }
+    if (palette.equals("Grey6Colors")) {
+      colorsPalette = ColorsPalette.colorsPaletteGrey6();
+    }
     if (palette.equals("BWR32Colors")) {
       if (isTransparent) {
         colorsPalette = ColorsPalette.colorsPaletteBwr32Trans();

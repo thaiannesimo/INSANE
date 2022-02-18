@@ -44,7 +44,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteFull32() {
+  public static LinkedList<Color> colorsPaletteFull32() {//32 colors pallete
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -129,7 +129,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteFull32Trans() {
+  public static LinkedList<Color> colorsPaletteFull32Trans() { //translucidy
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -214,7 +214,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteFull8() {
+  public static LinkedList<Color> colorsPaletteFull8() { // 8 colors palette
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -288,7 +288,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteBwr32() {
+  public static LinkedList<Color> colorsPaletteBwr32() { //blue/red
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -725,11 +725,11 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteFullMix12() {
-    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+  public static LinkedList<Color> colorsPaletteFullMix12() { // 12 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>(); //array list
     Color rangeColor;
 
-    rangeColor = new Color(164, 20, 255);
+    rangeColor = new Color(164, 20, 255); //RGB pattern
     colorsPalette.add(rangeColor);
 
     rangeColor = new Color(18, 20, 239);
@@ -763,6 +763,326 @@ public final class ColorsPalette {
     colorsPalette.add(rangeColor);
 
     rangeColor = new Color(226, 8, 22);
+    colorsPalette.add(rangeColor);
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind, print friendly, photocopy safe)
+   * orange to purple (OP)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteAcessible4OP() { // 4 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Orange 1
+    rangeColor = new Color(230, 97, 1);
+    colorsPalette.add(rangeColor);
+    // 2-Orange 2
+    rangeColor = new Color(253, 184, 99);
+    colorsPalette.add(rangeColor);
+    // 6-Purple 1
+    rangeColor = new Color(178, 171, 210);
+    colorsPalette.add(rangeColor);
+    // 7-Purple 2
+    rangeColor = new Color(94, 60, 153);
+    colorsPalette.add(rangeColor);
+    
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * orange to purple (OP)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10OP() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Orange 1
+    rangeColor = new Color(127, 59, 8);
+    colorsPalette.add(rangeColor);
+    // 2-Orange 2
+    rangeColor = new Color(179, 88, 6);
+    colorsPalette.add(rangeColor);
+    // 3-Orange 3
+    rangeColor = new Color(224,130, 20);
+    colorsPalette.add(rangeColor);
+    // 4-Orange 4
+    rangeColor = new Color(253, 184, 99);
+    colorsPalette.add(rangeColor);
+    // 5-Orange 5
+    rangeColor = new Color(254, 224, 182);
+    colorsPalette.add(rangeColor);
+    // 6-Purple 1
+    rangeColor = new Color(216, 218, 235);
+    colorsPalette.add(rangeColor);
+    // 7-Purple 2
+    rangeColor = new Color(178, 171, 210);
+    colorsPalette.add(rangeColor);
+    // 8-Purple 3
+    rangeColor = new Color(128, 115, 172);
+    colorsPalette.add(rangeColor);
+    // 9-Purple 4
+    rangeColor = new Color(84, 39, 136);
+    colorsPalette.add(rangeColor);
+    // 10-Purple 5
+    rangeColor = new Color(45, 0, 75);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * pink to green (PiG)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10PiG() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Pink 1
+    rangeColor = new Color(142, 1, 82);
+    colorsPalette.add(rangeColor);
+    // 2-Pink 2
+    rangeColor = new Color(197, 27, 125);
+    colorsPalette.add(rangeColor);
+    // 3-Pink 3
+    rangeColor = new Color(222,119, 174);
+    colorsPalette.add(rangeColor);
+    // 4-Pink 4
+    rangeColor = new Color(241, 182, 218);
+    colorsPalette.add(rangeColor);
+    // 5-Pink 5
+    rangeColor = new Color(253, 224, 239);
+    colorsPalette.add(rangeColor);
+    // 6-Green 1
+    rangeColor = new Color(230, 245, 208);
+    colorsPalette.add(rangeColor);
+    // 7-Green 2
+    rangeColor = new Color(184, 225, 134);
+    colorsPalette.add(rangeColor);
+    // 8-Green 3
+    rangeColor = new Color(127, 188, 65);
+    colorsPalette.add(rangeColor);
+    // 9-Green 4
+    rangeColor = new Color(77, 146, 33);
+    colorsPalette.add(rangeColor);
+    // 10-Green 5
+    rangeColor = new Color(39, 100, 25);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * orange to green (OG)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10OG() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Orange 1
+    rangeColor = new Color(84, 48, 5);
+    colorsPalette.add(rangeColor);
+    // 2-Orange 2
+    rangeColor = new Color(140, 81, 10);
+    colorsPalette.add(rangeColor);
+    // 3-Orange 3
+    rangeColor = new Color(191, 129, 45);
+    colorsPalette.add(rangeColor);
+    // 4-Orange 4
+    rangeColor = new Color(223, 194, 125);
+    colorsPalette.add(rangeColor);
+    // 5-Orange 5
+    rangeColor = new Color(246, 232, 195);
+    colorsPalette.add(rangeColor);
+    // 6-Green 1
+    rangeColor = new Color(199, 234, 229);
+    colorsPalette.add(rangeColor);
+    // 7-Green 2
+    rangeColor = new Color(128, 205, 193);
+    colorsPalette.add(rangeColor);
+    // 8-Green 3
+    rangeColor = new Color(53, 151, 143);
+    colorsPalette.add(rangeColor);
+    // 9-Green 4
+    rangeColor = new Color(1, 102, 94);
+    colorsPalette.add(rangeColor);
+    // 10-Green 5
+    rangeColor = new Color(0, 60, 48);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * purple to green (PuG)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10PuG() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Purple 1
+    rangeColor = new Color(64, 0, 75);
+    colorsPalette.add(rangeColor);
+    // 2-Purple 2
+    rangeColor = new Color(118, 42, 131);
+    colorsPalette.add(rangeColor);
+    // 3-Purple 3
+    rangeColor = new Color(153, 112, 171);
+    colorsPalette.add(rangeColor);
+    // 4-Purple 4
+    rangeColor = new Color(194, 165, 207);
+    colorsPalette.add(rangeColor);
+    // 5-Purple 5
+    rangeColor = new Color(231, 212, 232);
+    colorsPalette.add(rangeColor);
+    // 6-Green 1
+    rangeColor = new Color(217, 240, 211);
+    colorsPalette.add(rangeColor);
+    // 7-Green 2
+    rangeColor = new Color(166, 219, 160);
+    colorsPalette.add(rangeColor);
+    // 8-Green 3
+    rangeColor = new Color(90, 174, 97);
+    colorsPalette.add(rangeColor);
+    // 9-Green 4
+    rangeColor = new Color(27, 120, 55);
+    colorsPalette.add(rangeColor);
+    // 10-Green 5
+    rangeColor = new Color(0, 68, 27);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * red to blue (RB)
+   * @return the scale color
+   */  
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10RB() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Red 1
+    rangeColor = new Color(103, 0, 31);
+    colorsPalette.add(rangeColor);
+    // 2-Red 2
+    rangeColor = new Color(178, 24, 43);
+    colorsPalette.add(rangeColor);
+    // 3-Red 3
+    rangeColor = new Color(214, 96, 77);
+    colorsPalette.add(rangeColor);
+    // 4-Red 4
+    rangeColor = new Color(244, 165, 130);
+    colorsPalette.add(rangeColor);
+    // 5-Red 5
+    rangeColor = new Color(253, 219, 199);
+    colorsPalette.add(rangeColor);
+    // 6-Blue 1
+    rangeColor = new Color(209, 229, 240);
+    colorsPalette.add(rangeColor);
+    // 7-Blue 2
+    rangeColor = new Color(146, 197, 222);
+    colorsPalette.add(rangeColor);
+    // 8-Blue 3
+    rangeColor = new Color(67, 147, 195);
+    colorsPalette.add(rangeColor);
+    // 9-Blue 4
+    rangeColor = new Color(33, 102, 172);
+    colorsPalette.add(rangeColor);
+    // 10-Blue 5
+    rangeColor = new Color(5, 48, 97);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color (accessible for color blind)
+   * orange to blue (OB)
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteColorBlindSafe10OB() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 1-Orange 1
+    rangeColor = new Color(165, 0, 38);
+    colorsPalette.add(rangeColor);
+    // 2-Orange 2
+    rangeColor = new Color(215, 48, 39);
+    colorsPalette.add(rangeColor);
+    // 3-Orange 3
+    rangeColor = new Color(244, 109, 67);
+    colorsPalette.add(rangeColor);
+    // 4-Orange 4
+    rangeColor = new Color(253, 174, 97);
+    colorsPalette.add(rangeColor);
+    // 5-Orange 5
+    rangeColor = new Color(254, 224, 144);
+    colorsPalette.add(rangeColor);
+    // 6-Blue 1
+    rangeColor = new Color(224, 243, 248);
+    colorsPalette.add(rangeColor);
+    // 7-Blue 2
+    rangeColor = new Color(171, 217, 233);
+    colorsPalette.add(rangeColor);
+    // 8-Blue 3
+    rangeColor = new Color(116, 173, 209);
+    colorsPalette.add(rangeColor);
+    // 9-Blue 4
+    rangeColor = new Color(69, 117, 180);
+    colorsPalette.add(rangeColor);
+    // 10-Blue 5
+    rangeColor = new Color(49, 54, 149);
+    colorsPalette.add(rangeColor);
+
+
+    return colorsPalette;
+  }
+  
+  /**
+   * The method return a scale color.
+   * 
+   * @return the scale color
+   */
+  public static LinkedList<Color> colorsPaletteGrey6() { // 10 colors palette
+    LinkedList<Color> colorsPalette = new LinkedList<Color>();
+    Color rangeColor;
+
+    // 2-Grey11
+    rangeColor = new Color(28, 28, 28);
+    colorsPalette.add(rangeColor);
+    // 3-Grey21
+    rangeColor = new Color(54, 54, 54);
+    colorsPalette.add(rangeColor);
+    // 4-Grey31
+    rangeColor = new Color(79, 79, 79);
+    colorsPalette.add(rangeColor);
+    // 5-Grey
+    rangeColor = new Color(128, 128, 128);
+    colorsPalette.add(rangeColor);
+    // 6-Dark grey
+    rangeColor = new Color(169, 169, 169);
+    colorsPalette.add(rangeColor);
+    // 7-Light grey
+    rangeColor = new Color(211, 211, 211);
     colorsPalette.add(rangeColor);
 
     return colorsPalette;
