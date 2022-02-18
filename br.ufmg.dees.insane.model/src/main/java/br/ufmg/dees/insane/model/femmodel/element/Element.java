@@ -2185,6 +2185,22 @@ public abstract class Element implements Serializable, Comparable<Element> {
       return false;
     }
   }
+  
+  public double elementPfAverage() {
+    double pfSum = 0.0;
+    ListIterator<ElementNode> elementNodes = this.getIncidence().listIterator();
+    int incidenceSize =  this.getIncidence().size();
+    while (elementNodes.hasNext()) {
+      Node currentNode = elementNodes.next().getNode();
+      double currentPf = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      if (currentPf > 0.9) {
+        System.out.println("Current node = " + currentNode.getLabel() + "; current PF = " + currentPf);
+      }
+      pfSum = pfSum + currentPf;
+    }
+    double pfAverage = pfSum / incidenceSize;
+    return pfAverage;
+  }
 
   /**
    * Returns if is Split.

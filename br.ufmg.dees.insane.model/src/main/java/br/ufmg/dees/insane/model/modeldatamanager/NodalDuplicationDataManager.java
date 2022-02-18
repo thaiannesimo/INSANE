@@ -413,16 +413,27 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	public void removingFreeElements() {
 		  ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
 		  while(elementListIterator.hasNext()) {
-			  boolean remove = true;
+			  boolean remove = false;
 			  Element currentElement = elementListIterator.next();
+			  int aux = 0;
+			  if(currentElement.getLabel().equals("1308")) {
+			    System.out.println("Get into here!");
+			  }
 			  ListIterator<ElementNode> nodeListIterator = currentElement.getIncidence().listIterator();
 			  while(nodeListIterator.hasNext()) {
 				  ElementNode currentNode = nodeListIterator.next();
 				  int size = currentNode.getNode().getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size();
-				  if(size != 1) {
+				  /*if(size != 1) {
 					  remove = false;
 					  break;
-				  }
+				  }*/
+				  //test-start
+				  if(size == 1) {
+				    aux = aux + 1;
+				    if(aux >= (currentElement.getIncidence().size() - 1)) {
+				      remove = true;
+				    }
+				  }//test-end
 			  }
 			  if(remove == true) {
 				  this.getRemovingElementList().add(currentElement);
@@ -430,7 +441,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 		  }
 	} 
 	
-	public void removingOverLimitElements() {
+	public void removingOverLimitElementsOK() {
 		//Analyzing each element
 		ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
 		while(elementListIterator.hasNext()) {
@@ -442,7 +453,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 				Node currentNode = nodeListIterator.next().getNode();
 				double phaseField = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
 				//Checking if the current phase-field is bigger than the crack limit
-				if(phaseField < 0.99) {
+				if(phaseField < ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
 					remove = false;
 					break;
 				} 
@@ -477,6 +488,47 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 		//calling the method responsible to update the element list, removing all the element that is over the crack limit
 		this.newElementList();
 		this.removingNodeList();
+	}
+	
+	 /**
+	 * This method removes from the element list the elements whose PF average is bigger that a previously determined limit
+	 */
+	public void removingOverLimitElements() {
+	    //Analyzing each element
+	    ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+	    while(elementListIterator.hasNext()) {
+	      Element currentElement = elementListIterator.next();
+	      double pfAverage = currentElement.elementPfAverage();
+	      if(pfAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
+	      //if the PF Average is bigger than the crack limit, we will remove the element from the element list
+	        this.getRemovingElementList().add(currentElement);
+          ListIterator<ElementNode> removingElementNodeIterator = currentElement.getIncidence().listIterator();
+            while(removingElementNodeIterator.hasNext()) {
+            Node currentNode = removingElementNodeIterator.next().getNode();
+            ArrayList<Element> referenceElementCloud = currentNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
+            //If there is a node that onle belongs to the removed element, we will also remove this node
+            if(referenceElementCloud.size() == 1) {
+              this.getRemovingNodeList().add(currentNode);
+            } else {
+              //if the node belongs to more elements, we need to update the node element cloud, removing the current element
+              ListIterator<Element> referenceElementCloudIterator = referenceElementCloud.listIterator();
+              ArrayList<Element> newElementCloud = new ArrayList<Element>();
+              while(referenceElementCloudIterator.hasNext()) {
+                Element currentReferenceElementCloud = referenceElementCloudIterator.next();
+                if(currentReferenceElementCloud != currentElement){
+                  newElementCloud.add(currentReferenceElementCloud);
+                }
+              }
+              //setting the new element cloud of the node inside the hash map
+              currentNode.setNodeValues(Node.ELEMENTS_CLOUD, newElementCloud);
+            }
+            
+          }
+	      }	      
+	  }
+	     //calling the method responsible to update the element list, removing all the element that is over the crack limit
+      this.newElementList();
+      this.removingNodeList();
 	}
 
 	
@@ -806,9 +858,9 @@ public void connectedNodes(Node node) {
  * @param referenceNode
  * @param nodeIntoNodeCloude
  */
-public void updatingNodeCloud(Node node, Node nodeIntoNodeCloude){
-  if(node.getArrayConnectedNodesList(Node.CONNECTED_NODES).contains(nodeIntoNodeCloude) == false) {
-    node.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloude);
+public void updatingNodeCloud(Node node, Node nodeIntoNodeCloud){
+  if(node.getArrayConnectedNodesList(Node.CONNECTED_NODES).contains(nodeIntoNodeCloud) == false) {
+    node.getArrayConnectedNodesList(Node.CONNECTED_NODES).add(nodeIntoNodeCloud);
   }
 }
 
