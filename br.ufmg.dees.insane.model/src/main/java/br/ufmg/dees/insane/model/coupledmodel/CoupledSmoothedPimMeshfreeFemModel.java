@@ -276,6 +276,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.updateElements();
         this.updateIntegrationDomains();
         
+        
+        this.fillCurrentDegenerationList();
+        
         if (this.substitutionMethod.equals("AcousticTensor")) {
           this.getLocalizationDataManager().getElementList().clear();
           this.getLocalizationDataManager().compute();
@@ -337,50 +340,45 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           this.getLocalizationDataManager().getElementList().clear();
         }
       } 
-      
       // this code is responsible to perform the refinement process. (311)
       else if (!this.getDomainTopologies().isEmpty() && this.numberOfRefinements < maxNumberOfRefinements && this.refineMeshfreeArea) {
 
-//        // scrolls through the list of topological domains.
-//        IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
+        // extrapolate the internal variables to nodes
+        this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
+        
+        // scrolls through the list of topological domains.
+        IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
         Set<String> keyList = this.getDomainTopologies().keySet();
-        Iterator<String> previousKeyListIterator = keyList.iterator();
-        List<Face> previousFaceList = new ArrayList<>();
-        while (previousKeyListIterator.hasNext()) {
-          String key = (String) previousKeyListIterator.next();
+        Iterator<String> keyListIterator = keyList.iterator();
+        while (keyListIterator.hasNext()) {
+          String key = (String) keyListIterator.next();
+          
           // find the faces (background cells) that meet the requirements for refinement
-          previousFaceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), true);
+          List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), false);
+          
+          // remove from the list the faces that was refined
+          this.updateFaceList(faceList);
+          
+          // add the face list to the map
+          if (!faceList.isEmpty()) {
+            faceMap.put(key, faceList);
+          }
         }
         
-        if (!previousFaceList.isEmpty()) {
+        if (!faceMap.isEmpty()) {
           
           //Update elements and integration domains
           this.updateElements();
           this.updateIntegrationDomains();
-
+          
+          
+          this.fillCurrentDegenerationList();
+          
           // update extrapolate nodes list
           this.updateExtrapolateNodesList(this.meshfreeNodesList);        
           
           // extrapolate the internal variables to nodes
           this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
-          
-          // scrolls through the list of topological domains.
-          IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
-          Iterator<String> keyListIterator = keyList.iterator();
-          while (keyListIterator.hasNext()) {
-            String key = (String) keyListIterator.next();
-            
-            // find the faces (background cells) that meet the requirements for refinement
-            List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), false);
-            
-            // remove from the list the faces that was refined
-            this.updateFaceList(faceList);
-            
-            // add the face list to the map
-            if (!faceList.isEmpty()) {
-              faceMap.put(key, faceList);
-            }
-          }
           
           this.getIntegrationDomains().clear();
           this.getIntegrationCellsVertices().clear();
@@ -444,6 +442,120 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       }
     }
   }
+        
+  private void fillCurrentDegenerationList( ) {
+    this.dgList.clear();
+    for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+      this.dgList.add(((SmoothingDomain) intDomain).getDg());
+    }
+  }
+        
+//        // extrapolate the internal variables to nodes
+//        this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
+//        
+////        // scrolls through the list of topological domains.
+////        IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
+//        Set<String> keyList = this.getDomainTopologies().keySet();
+//        Iterator<String> previousKeyListIterator = keyList.iterator();
+//        List<Face> previousFaceList = new ArrayList<>();
+//        while (previousKeyListIterator.hasNext()) {
+//          String key = (String) previousKeyListIterator.next();
+//          // find the faces (background cells) that meet the requirements for refinement
+//          previousFaceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), true);
+//        }
+//        
+//        if (!previousFaceList.isEmpty()) {
+//          
+//          //Update elements and integration domains
+//          this.updateElements();
+//          this.updateIntegrationDomains();
+//
+//          // update extrapolate nodes list
+//          this.updateExtrapolateNodesList(this.meshfreeNodesList);        
+//          
+//          // extrapolate the internal variables to nodes
+//          this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
+//          
+//          // scrolls through the list of topological domains.
+//          IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
+//          Iterator<String> keyListIterator = keyList.iterator();
+//          while (keyListIterator.hasNext()) {
+//            String key = (String) keyListIterator.next();
+//            
+//            // find the faces (background cells) that meet the requirements for refinement
+//            List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), false);
+//            
+//            // remove from the list the faces that was refined
+//            this.updateFaceList(faceList);
+//            
+//            // add the face list to the map
+//            if (!faceList.isEmpty()) {
+//              faceMap.put(key, faceList);
+//            }
+//          }
+//          
+//          this.getIntegrationDomains().clear();
+//          this.getIntegrationCellsVertices().clear();
+//
+//          // scrolls through the face map
+//          Set<String> keyFaceMap = faceMap.keySet();
+//          
+//          // recreates unrefined meshfree domains 
+//          if (faceMap.size() != this.getDomainTopologies().size()) {
+//            Set<String> keyDomainTopologies = this.getDomainTopologies().keySet();
+//            for (String key : keyDomainTopologies) {
+//              for (String keyFaceList : keyFaceMap) {
+//                if (!key.equals(keyFaceList)) {
+//                  this.coupledMeshfreeFemRefinement.createIntegrationDomains(Integer.valueOf(key));
+//                }
+//              }
+//            }
+//          }
+//          
+//          Iterator<String> keyFaceMapIterator = keyFaceMap.iterator();
+//          while (keyFaceMapIterator.hasNext()) {
+//            String key = (String) keyFaceMapIterator.next();
+//            List<Face> faceList = faceMap.get(key);
+//            if (!faceList.isEmpty()) {
+//              // auxiliary to perform the refinement
+//              this.refined = true;
+//  
+//              // number of refinements realized
+//              this.numberOfRefinements++;
+//  
+//              // refine the faces (background cells) of the model
+//              this.coupledMeshfreeFemRefinement.refineModelByListOfFaces(faceList, key);
+//
+//              // set the state and internal variables to new nodes
+//              this.setStateAndInternalVariableToNewNodes(faceList);                        
+//            }
+//          }
+//
+//          // initializes the integration domains
+//          this.initIntegrationDomains();
+//          
+//          // initializes the support domains of the model at each integration point, and find their support nodes
+//          this.initSupportDomains();
+//          
+//          // evaluates the shape functions at each integration points.
+//          this.computeShapeFunctions();
+//            
+//          // set the internal variables to meshfree domain
+//          this.setInternalVariablesToMeshfreeDomains();
+//          
+//          // update the recurrence number of the nodes
+//          this.updateRecurrenceNumber();
+//          
+//          // update outer domain edges boundary list
+//          this.outerDomainEdgeBoundaryList.clear();
+//          this.updateMeshfreeBoundaryRegions(this.coupledMeshfreeFemRefinement.getEdgeBoundary());
+//          
+//          // update the meshfree nodes list
+//          this.updateMeshfreeNodesList();
+//        }
+//      }
+//    }
+//  }
 
 //  @SuppressWarnings("deprecation")
 //  @Override
@@ -1092,7 +1204,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private void extrapolateInternalVariablesToNodes(HashSet<Node> nodesList) {
     // go through the node list
     Iterator<Node> nodesIterator = nodesList.iterator();
-    this.dgList.clear();
+//    this.dgList.clear();
     while (nodesIterator.hasNext()) {
       HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
@@ -1141,7 +1253,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             degenerationHSList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
           }
           
-          this.dgList.addAll(degenerationHSList);
+//          this.dgList.addAll(degenerationHSList);
         }
       }
       
@@ -1150,7 +1262,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       // extrapolate to node
       if (degenerationList.size() > 2) {
         if (this.variableTransferStrategy.equals("SPR")) {
-          this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+//          this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
           this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
         } else if (this.variableTransferStrategy.equals("Average")) {
           boolean isFirst = true;
@@ -1164,7 +1276,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfAdjacentsElements, isFirst);
             isFirst = false;
           }
-          node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
+//          node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
           node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
         }
       } else if (degenerationList.size() == 2) {
@@ -1178,10 +1290,10 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, 2, isFirst);
           isFirst = false;
         }
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
+//        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else {
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
+//        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
     }
@@ -1573,16 +1685,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
            
         if (!isOld) {
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+//          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
           
           double numberOfNodes = face.getVertices().size();
           boolean isFirst = true;
           for (Vertex vertex : face.getVertices()) {
             Node node = this.getNode(vertex.getId());
-            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
             HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
+//            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
             this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfNodes, isFirst);
             isFirst = false;
           }
@@ -1602,19 +1714,19 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
            
         if (!isOld) {
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+//          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
 
           Node nodeStart = this.getNode(edge.getVStart().getId());
-          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
+//          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesStart, 2, true);
           
           Node nodeEnd = this.getNode(edge.getVEnd().getId());
-          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
+//          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesEnd, 2, false);
           
 //*****          ((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
@@ -2057,7 +2169,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         IVector svyVector = new IVector(element.getIncidence().size());
         
         DoublePointValues doublePointValue = new DoublePointValues();
-        HashMap<Object, Object> setPreviousVariables = new HashMap<>();
+//        HashMap<Object, Object> setPreviousVariables = new HashMap<>();
         HashMap<Object, Object> setConstitutiveVariables = new HashMap<>();
         boolean isFirst = true;
         int numVertex = face.getVertices().size();
@@ -2075,16 +2187,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           if (isMid) {
             numVertex = 2;
             if (((List<Vertex>) face.getIValue("VERTEX_END_POINTS")).contains(v)) {
-              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//              HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
               HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-              this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+//              this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
               this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
               isFirst = false;
             }
           } else {
-            HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+//            HashMap<Object, Object> getPreviousVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.PREVIOUS_VARIABLE);
             HashMap<Object, Object> getConstitutiveVariables = (HashMap<Object, Object>) n.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-            this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
+//            this.averageInternalVariables(setPreviousVariables, getPreviousVariables, numVertex, isFirst);
             this.averageInternalVariables(setConstitutiveVariables, getConstitutiveVariables, numVertex, isFirst);
             isFirst = false;
           }
@@ -2094,7 +2206,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         doublePointValue.addDoublePointValue(1, shapeFunctions.dot(svyVector));
         
         node.setNodeValues(Node.STATE_VARIABLE, doublePointValue);
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
+//        node.setNodeValues(Node.PREVIOUS_VARIABLE, setPreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, setConstitutiveVariables);
         newNodesList.add(node);
       }

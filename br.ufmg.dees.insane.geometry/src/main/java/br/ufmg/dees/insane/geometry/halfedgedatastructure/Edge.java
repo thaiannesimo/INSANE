@@ -37,8 +37,8 @@ import java.util.HashMap;
 /**
  * This class represents an edge of a half-edge data structure.
  * 
- * @author Samuel Penna, Roque Pitangueira.
- * @since august 2005
+ * @author Samuel Penna, Roque Pitangueira. Last modification Samir Saliba
+ * @since august 2005, Last modification january 2022
  */
 public class Edge implements Serializable, Comparable<Edge> {
 
@@ -481,4 +481,26 @@ public class Edge implements Serializable, Comparable<Edge> {
   public void setTransitionEdge(boolean isTransitionEdge) {
     this.isTransitionEdge = isTransitionEdge;
   }
+  
+  /**
+   * Checks if edges are adjacent and return a common vertex. 
+   * @param e edge to be checked
+   * @return common vertex
+   */
+  public Vertex isAdjacentEdge(Edge e) {
+    if (this.getVStart().isTheSame(e.getVStart())) {
+      return this.getVStart();
+    } else if (this.getVStart().isTheSame(e.getVEnd())) {
+      return this.getVStart();
+    } else if (this.getVEnd().isTheSame(e.getVStart())) {
+      return this.getVEnd();
+    } else if (this.getVEnd().isTheSame(e.getVEnd())) {
+      return this.getVEnd();
+    } else {
+      return null;
+    }
+  }
+  
+  
+  
 }

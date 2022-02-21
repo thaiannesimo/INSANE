@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.solution.step;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
@@ -350,7 +351,7 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
   @SuppressWarnings("unchecked")
   private void adjustingConstitutiveVariables() {
     // Vector of string with the damage variable label    
-    String[] damageKeys = {IsotropicConstitutiveModelFilter.SDAMAGE, MlfoCmFixedScPlaneStressFilter.W_1};
+    String[] damageKeys = {IsotropicConstitutiveModelFilter.SDAMAGE, MlfoCmFixedScPlaneStressFilter.W_1, MlfiCmVolumetricDamageModelFilter.W_P};
         
     for (IntegrationDomain intDom : ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).getIntegrationDomains()) {
       Representation rep = ((SmoothingDomain) intDom).getDg().getRepresentation();
@@ -368,10 +369,9 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
           aux = true;
           break;
         } 
-        
-        if (!aux){
-          System.out.println("Necessary to include the damage variable for the respective constitutive model!!!");
-        }
+      }
+      if (!aux){
+        System.out.println("Necessary to include the damage variable for the respective constitutive model!!!");
       }
     }
   }
