@@ -316,7 +316,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Integration by Bruna Caroline
 
-    this.subdivisionIntegration = true;
+    this.subdivisionIntegration = false;
 
     if (this.buildNotch) {
       this.buildNotch();

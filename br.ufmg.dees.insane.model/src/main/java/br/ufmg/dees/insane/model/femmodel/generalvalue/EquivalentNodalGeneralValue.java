@@ -128,7 +128,7 @@ public abstract class EquivalentNodalGeneralValue {
 
     return feq;
   }
-  
+
   public IVector getRpmCauchy2() {
 
     IVector feq = new IVector(1);
@@ -157,9 +157,7 @@ public abstract class EquivalentNodalGeneralValue {
     ArrayList<Boolean> boundaryInfo = ((ArrayList<Boolean>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
 
     // Quadrilateral Element:
-      feq = this.getRpmCauchyQuadrilateralElem2(boundaryInfo, integrationPoints, weights);
-
-
+    feq = this.getRpmCauchyQuadrilateralElem2(boundaryInfo, integrationPoints, weights);
 
     return feq;
   }
@@ -287,7 +285,6 @@ public abstract class EquivalentNodalGeneralValue {
     return feq;
   }
 
-  
   public IVector getRpmCauchyQuadrilateralElem2(ArrayList<Boolean> boundaryInfo, IMatrix integrationPoints, IVector weights) {
 
     double feq = 0.0;
@@ -368,10 +365,8 @@ public abstract class EquivalentNodalGeneralValue {
 
           // 2) Calculating the traction vector from the global element
 
-         
-          
-//          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
-//          globalDisplacementOnPoint.add(traction);
+          IVector traction = this.getTractionFromGlobalElement(cartesianCoords, naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+          globalDisplacementOnPoint.add(traction);
           // 3) Computing the equivalent nodal forces:
 
           // Jacobian of the line integral: L/2
@@ -381,37 +376,31 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Aqui: // enrichedShape precisa tirar isStep3
           IMatrix n = this.getStateVariableFunctionMatrix(edgeIntegrationPoint, this.element.getIncidence());
-          
-        
+
           // 8x1
           IVector nodalDisplacements = new IVector(element.getStateVariables());
 
           // The global displacements in the integration point: [u,v]: 2x1
           IVector dualU = n.mul(nodalDisplacements);
 
-
-          double feqi = 0.0;
-
           // F_eq = N(local) * (traction + u (global)*kappa):
 
-          feq = dualU.dot(globalDisplacementOnPoint);
+          double feqi = dualU.dot(traction.add2(globalDisplacementOnPoint));
 
           // feqi = n.mul(traction.add2(globalDisplacementOnPoint));
-          feqi = feqi *weights.getElement(i) * (j);
-          feq+= feqi; // adds the contribution of each Gauss point and
-                         // edge
+          feqi = feqi * weights.getElement(i) * (j);
+          feq += feqi; // adds the contribution of each Gauss point and
+                       // edge
 
         }
       }
 
     }
-    
+
     feqV.addElement(0, feq);
 
     return feqV;
   }
-
-  
 
   /**
    * Returns the Cauchy integral for quadrilateral elements.

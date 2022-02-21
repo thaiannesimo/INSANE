@@ -364,9 +364,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
     this.setDualLocalElementsStage3();
 
-    // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
-    // System.out.println(n.getLabel());
-    // }
     this.getAllDualEnrichedGlobalNodes();
     this.createDualGlDofs();
     this.setDualGlobalLocalEnrichment();

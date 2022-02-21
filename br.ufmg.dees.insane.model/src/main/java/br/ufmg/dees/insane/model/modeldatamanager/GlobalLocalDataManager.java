@@ -958,6 +958,20 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
     return boundaryElements;
   }
+  
+  public Node findNode(Vertex vertex, Model model) {
+    Node node =null;
+    IPoint3d coords = vertex.getCoords();
+    
+    for(Node n: model.getNodesList()) {
+      if(n.getPoint().equals(coords)) {
+        node = n;
+        break;
+      }
+    }
+    
+    return node;
+  }
   // # END DATA MANAGEMENT METHODS #
 
   // # BEGIN GETTERS AND SETTERS #

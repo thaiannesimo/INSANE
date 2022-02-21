@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 
+import errorEstimation.ZZBDErrorEstimator;
+
 /**
  * This class is the manager of a Global-Local solution process.
  * <p>
@@ -177,13 +179,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean imposeAsymptoticSolution;
 
-  protected boolean transferRecovSolution;
+  protected boolean transferRecovSolution = false;
 
-  public boolean transferDiscontinuousStresses;
+  public boolean transferDiscontinuousStresses = false;
 
-  public boolean transferAverageStresses;
+  public boolean transferAverageStresses = false;
 
-  public boolean transferExactStresses;
+  public boolean transferExactStresses = false;
 
   protected boolean geometricalEnrichment;
 
@@ -297,6 +299,92 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean kIErrorEstimation = false;
   protected boolean kIIErrorEstimation = false;
+  
+  
+//  BEGIN GMF: DO CRACKPROPAGATION SM:
+
+  /** The current step of crack propagation. */
+  public int stepNumber;
+
+  /** A list with all the first crack tip points. */
+  public ArrayList<IPoint3d> listOfFirstPoints = new ArrayList<IPoint3d>();
+
+  /** A list with all the last crack tip points. */
+  public ArrayList<IPoint3d> listOfLastPoints = new ArrayList<IPoint3d>();
+
+  public ArrayList<Double> listOfFirstAngles = new ArrayList<Double>();
+
+  /** A list with all the last crack tip angle. */
+  public ArrayList<Double> listOfLastAngles = new ArrayList<Double>();
+
+  /** A list with all the crack segments. */
+  public ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
+
+  /**
+   * The first crack tip of the current propagation step (Only for double crack
+   * tip).
+   */
+  public IPoint3d currentFirstCrackTip;
+
+  /** The second crack tip of the current propagation step. */
+  public IPoint3d currentSecondCrackTip;
+
+  /** The current global-local cycle. */
+  public int cycleNumber;
+
+  /** The SIFs and errors obtained in each Global-Local cycle. */
+  public ArrayList<Double> allkI = new ArrayList<Double>();
+  public ArrayList<Double> allkII = new ArrayList<Double>();
+
+  public ArrayList<Double> allkIGlobalProblem = new ArrayList<Double>();
+  public ArrayList<Double> allkIIGlobalProblem = new ArrayList<Double>();
+  /** Relative errors: */
+  public ArrayList<Double> exactRelativeErrorsEnrGlobalProblem = new ArrayList<Double>();
+  public ArrayList<Double> exactRelativeErrorsLocalProblem = new ArrayList<Double>();
+  public ArrayList<Double> exactRelativeErrorsCrackRegionLocalProblem = new ArrayList<Double>();
+
+  public ArrayList<Double> estimatedRelativeErrorsLocalProblem = new ArrayList<Double>();
+  public ArrayList<Double> estimatedRelativeErrorsEnrGlobalProblem = new ArrayList<Double>();
+  public ArrayList<Double> estimatedErrorCrackedElementsGlobalProblem = new ArrayList<Double>();
+
+  public ArrayList<Double> aproxStrainEnergyLocalProblem = new ArrayList<Double>();
+
+  public ArrayList<Integer> numberfLocalElements = new ArrayList<Integer>();
+  public ArrayList<Integer> numberofEnrichedNodes = new ArrayList<Integer>();
+
+  ArrayList<Double> effectivityIndexesEnrGlobalProblem = new ArrayList<Double>();
+
+  /** The ZZ-BD attribute of each G-L step */
+  public ZZBDErrorEstimator zz_GlobalProblem;
+  public ZZBDErrorEstimator zz_DualGlobalProblem;
+  public ZZBDErrorEstimator zz_LocalProblem;
+  public ZZBDErrorEstimator zz_DualLocalProblem;
+  public ZZBDErrorEstimator zz_EnrichedGlobalProblem;
+  public ZZBDErrorEstimator zz_DualEnrichedGlobalProblem;
+
+  /** The keys for local domain selection */
+  public static final String EnrichmentZone = "EnrichmentZone";
+  public static final String EnrichmentZoneWithBuffer = "EnrichmentZoneWithBuffer";
+
+  /** Adaptivity lists: */
+  public ArrayList<Integer> localModelDofs = new ArrayList<Integer>();
+  public ArrayList<Integer> selectedNodesList = new ArrayList<Integer>();
+  public ArrayList<Double> vList = new ArrayList<Double>();
+  ArrayList<Double> kI_Adap = new ArrayList<Double>();
+  ArrayList<Double> kII_Adap = new ArrayList<Double>();
+  ArrayList<Double> exactError_Adap = new ArrayList<Double>();
+  ArrayList<Double> estError_Adap = new ArrayList<Double>();
+  ArrayList<Double> ratios = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexesLocalProblem = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexesAdapLocalProblem = new ArrayList<Double>();
+  ArrayList<Double> effectivityIndexesLocalProblemAdap = new ArrayList<Double>();
+
+  public int selectedNodes = 0;
+
+   ArrayList<Integer> currentNodesPolyOrder;
+  public ArrayList<Boolean> currentNodesCrackFunctions;
+  
+//  END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
 
@@ -1520,6 +1608,374 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setDualGlobalEnrichedNodes(ArrayList<Node> dualGlobalEnrichedNodes) {
     this.dualGlobalEnrichedNodes = dualGlobalEnrichedNodes;
+  }
+
+  public LocalSetuper getLocalSetuper() {
+    return localSetuper;
+  }
+
+  public void setLocalSetuper(LocalSetuper localSetuper) {
+    this.localSetuper = localSetuper;
+  }
+
+  public GlobalSetuper getGlobalSetuper() {
+    return globalSetuper;
+  }
+
+  public void setGlobalSetuper(GlobalSetuper globalSetuper) {
+    this.globalSetuper = globalSetuper;
+  }
+
+  public int getStepNumber() {
+    return stepNumber;
+  }
+
+  public void setStepNumber(int stepNumber) {
+    this.stepNumber = stepNumber;
+  }
+
+  public ArrayList<IPoint3d> getListOfFirstPoints() {
+    return listOfFirstPoints;
+  }
+
+  public void setListOfFirstPoints(ArrayList<IPoint3d> listOfFirstPoints) {
+    this.listOfFirstPoints = listOfFirstPoints;
+  }
+
+  public ArrayList<IPoint3d> getListOfLastPoints() {
+    return listOfLastPoints;
+  }
+
+  public void setListOfLastPoints(ArrayList<IPoint3d> listOfLastPoints) {
+    this.listOfLastPoints = listOfLastPoints;
+  }
+
+  public ArrayList<Double> getListOfFirstAngles() {
+    return listOfFirstAngles;
+  }
+
+  public void setListOfFirstAngles(ArrayList<Double> listOfFirstAngles) {
+    this.listOfFirstAngles = listOfFirstAngles;
+  }
+
+  public ArrayList<Double> getListOfLastAngles() {
+    return listOfLastAngles;
+  }
+
+  public void setListOfLastAngles(ArrayList<Double> listOfLastAngles) {
+    this.listOfLastAngles = listOfLastAngles;
+  }
+
+  public ArrayList<NewLefmCrackGrowthByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
+
+  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
+  }
+
+  public IPoint3d getCurrentFirstCrackTip() {
+    return currentFirstCrackTip;
+  }
+
+  public void setCurrentFirstCrackTip(IPoint3d currentFirstCrackTip) {
+    this.currentFirstCrackTip = currentFirstCrackTip;
+  }
+
+  public IPoint3d getCurrentSecondCrackTip() {
+    return currentSecondCrackTip;
+  }
+
+  public void setCurrentSecondCrackTip(IPoint3d currentSecondCrackTip) {
+    this.currentSecondCrackTip = currentSecondCrackTip;
+  }
+
+  public int getCycleNumber() {
+    return cycleNumber;
+  }
+
+  public void setCycleNumber(int cycleNumber) {
+    this.cycleNumber = cycleNumber;
+  }
+
+  public ArrayList<Double> getAllkI() {
+    return allkI;
+  }
+
+  public void setAllkI(ArrayList<Double> allkI) {
+    this.allkI = allkI;
+  }
+
+  public ArrayList<Double> getAllkII() {
+    return allkII;
+  }
+
+  public void setAllkII(ArrayList<Double> allkII) {
+    this.allkII = allkII;
+  }
+
+  public ArrayList<Double> getAllkIGlobalProblem() {
+    return allkIGlobalProblem;
+  }
+
+  public void setAllkIGlobalProblem(ArrayList<Double> allkIGlobalProblem) {
+    this.allkIGlobalProblem = allkIGlobalProblem;
+  }
+
+  public ArrayList<Double> getAllkIIGlobalProblem() {
+    return allkIIGlobalProblem;
+  }
+
+  public void setAllkIIGlobalProblem(ArrayList<Double> allkIIGlobalProblem) {
+    this.allkIIGlobalProblem = allkIIGlobalProblem;
+  }
+
+  public ArrayList<Double> getExactRelativeErrorsEnrGlobalProblem() {
+    return exactRelativeErrorsEnrGlobalProblem;
+  }
+
+  public void setExactRelativeErrorsEnrGlobalProblem(ArrayList<Double> exactRelativeErrorsEnrGlobalProblem) {
+    this.exactRelativeErrorsEnrGlobalProblem = exactRelativeErrorsEnrGlobalProblem;
+  }
+
+  public ArrayList<Double> getExactRelativeErrorsLocalProblem() {
+    return exactRelativeErrorsLocalProblem;
+  }
+
+  public void setExactRelativeErrorsLocalProblem(ArrayList<Double> exactRelativeErrorsLocalProblem) {
+    this.exactRelativeErrorsLocalProblem = exactRelativeErrorsLocalProblem;
+  }
+
+  public ArrayList<Double> getExactRelativeErrorsCrackRegionLocalProblem() {
+    return exactRelativeErrorsCrackRegionLocalProblem;
+  }
+
+  public void setExactRelativeErrorsCrackRegionLocalProblem(ArrayList<Double> exactRelativeErrorsCrackRegionLocalProblem) {
+    this.exactRelativeErrorsCrackRegionLocalProblem = exactRelativeErrorsCrackRegionLocalProblem;
+  }
+
+  public ArrayList<Double> getEstimatedRelativeErrorsLocalProblem() {
+    return estimatedRelativeErrorsLocalProblem;
+  }
+
+  public void setEstimatedRelativeErrorsLocalProblem(ArrayList<Double> estimatedRelativeErrorsLocalProblem) {
+    this.estimatedRelativeErrorsLocalProblem = estimatedRelativeErrorsLocalProblem;
+  }
+
+  public ArrayList<Double> getEstimatedRelativeErrorsEnrGlobalProblem() {
+    return estimatedRelativeErrorsEnrGlobalProblem;
+  }
+
+  public void setEstimatedRelativeErrorsEnrGlobalProblem(ArrayList<Double> estimatedRelativeErrorsEnrGlobalProblem) {
+    this.estimatedRelativeErrorsEnrGlobalProblem = estimatedRelativeErrorsEnrGlobalProblem;
+  }
+
+  public ArrayList<Double> getEstimatedErrorCrackedElementsGlobalProblem() {
+    return estimatedErrorCrackedElementsGlobalProblem;
+  }
+
+  public void setEstimatedErrorCrackedElementsGlobalProblem(ArrayList<Double> estimatedErrorCrackedElementsGlobalProblem) {
+    this.estimatedErrorCrackedElementsGlobalProblem = estimatedErrorCrackedElementsGlobalProblem;
+  }
+
+  public ArrayList<Double> getAproxStrainEnergyLocalProblem() {
+    return aproxStrainEnergyLocalProblem;
+  }
+
+  public void setAproxStrainEnergyLocalProblem(ArrayList<Double> aproxStrainEnergyLocalProblem) {
+    this.aproxStrainEnergyLocalProblem = aproxStrainEnergyLocalProblem;
+  }
+
+  public ArrayList<Integer> getNumberfLocalElements() {
+    return numberfLocalElements;
+  }
+
+  public void setNumberfLocalElements(ArrayList<Integer> numberfLocalElements) {
+    this.numberfLocalElements = numberfLocalElements;
+  }
+
+  public ArrayList<Integer> getNumberofEnrichedNodes() {
+    return numberofEnrichedNodes;
+  }
+
+  public void setNumberofEnrichedNodes(ArrayList<Integer> numberofEnrichedNodes) {
+    this.numberofEnrichedNodes = numberofEnrichedNodes;
+  }
+
+  public ArrayList<Double> getEffectivityIndexesEnrGlobalProblem() {
+    return effectivityIndexesEnrGlobalProblem;
+  }
+
+  public void setEffectivityIndexesEnrGlobalProblem(ArrayList<Double> effectivityIndexesEnrGlobalProblem) {
+    this.effectivityIndexesEnrGlobalProblem = effectivityIndexesEnrGlobalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_GlobalProblem() {
+    return zz_GlobalProblem;
+  }
+
+  public void setZz_GlobalProblem(ZZBDErrorEstimator zz_GlobalProblem) {
+    this.zz_GlobalProblem = zz_GlobalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_DualGlobalProblem() {
+    return zz_DualGlobalProblem;
+  }
+
+  public void setZz_DualGlobalProblem(ZZBDErrorEstimator zz_DualGlobalProblem) {
+    this.zz_DualGlobalProblem = zz_DualGlobalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_LocalProblem() {
+    return zz_LocalProblem;
+  }
+
+  public void setZz_LocalProblem(ZZBDErrorEstimator zz_LocalProblem) {
+    this.zz_LocalProblem = zz_LocalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_DualLocalProblem() {
+    return zz_DualLocalProblem;
+  }
+
+  public void setZz_DualLocalProblem(ZZBDErrorEstimator zz_DualLocalProblem) {
+    this.zz_DualLocalProblem = zz_DualLocalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_EnrichedGlobalProblem() {
+    return zz_EnrichedGlobalProblem;
+  }
+
+  public void setZz_EnrichedGlobalProblem(ZZBDErrorEstimator zz_EnrichedGlobalProblem) {
+    this.zz_EnrichedGlobalProblem = zz_EnrichedGlobalProblem;
+  }
+
+  public ZZBDErrorEstimator getZz_DualEnrichedGlobalProblem() {
+    return zz_DualEnrichedGlobalProblem;
+  }
+
+  public void setZz_DualEnrichedGlobalProblem(ZZBDErrorEstimator zz_DualEnrichedGlobalProblem) {
+    this.zz_DualEnrichedGlobalProblem = zz_DualEnrichedGlobalProblem;
+  }
+
+  public ArrayList<Integer> getLocalModelDofs() {
+    return localModelDofs;
+  }
+
+  public void setLocalModelDofs(ArrayList<Integer> localModelDofs) {
+    this.localModelDofs = localModelDofs;
+  }
+
+  public ArrayList<Integer> getSelectedNodesList() {
+    return selectedNodesList;
+  }
+
+  public void setSelectedNodesList(ArrayList<Integer> selectedNodesList) {
+    this.selectedNodesList = selectedNodesList;
+  }
+
+  public ArrayList<Double> getvList() {
+    return vList;
+  }
+
+  public void setvList(ArrayList<Double> vList) {
+    this.vList = vList;
+  }
+
+  public ArrayList<Double> getkI_Adap() {
+    return kI_Adap;
+  }
+
+  public void setkI_Adap(ArrayList<Double> kI_Adap) {
+    this.kI_Adap = kI_Adap;
+  }
+
+  public ArrayList<Double> getkII_Adap() {
+    return kII_Adap;
+  }
+
+  public void setkII_Adap(ArrayList<Double> kII_Adap) {
+    this.kII_Adap = kII_Adap;
+  }
+
+  public ArrayList<Double> getExactError_Adap() {
+    return exactError_Adap;
+  }
+
+  public void setExactError_Adap(ArrayList<Double> exactError_Adap) {
+    this.exactError_Adap = exactError_Adap;
+  }
+
+  public ArrayList<Double> getEstError_Adap() {
+    return estError_Adap;
+  }
+
+  public void setEstError_Adap(ArrayList<Double> estError_Adap) {
+    this.estError_Adap = estError_Adap;
+  }
+
+  public ArrayList<Double> getRatios() {
+    return ratios;
+  }
+
+  public void setRatios(ArrayList<Double> ratios) {
+    this.ratios = ratios;
+  }
+
+  public ArrayList<Double> getEffectivityIndexesLocalProblem() {
+    return effectivityIndexesLocalProblem;
+  }
+
+  public void setEffectivityIndexesLocalProblem(ArrayList<Double> effectivityIndexesLocalProblem) {
+    this.effectivityIndexesLocalProblem = effectivityIndexesLocalProblem;
+  }
+
+  public ArrayList<Double> getEffectivityIndexesAdapLocalProblem() {
+    return effectivityIndexesAdapLocalProblem;
+  }
+
+  public void setEffectivityIndexesAdapLocalProblem(ArrayList<Double> effectivityIndexesAdapLocalProblem) {
+    this.effectivityIndexesAdapLocalProblem = effectivityIndexesAdapLocalProblem;
+  }
+
+  public ArrayList<Double> getEffectivityIndexesLocalProblemAdap() {
+    return effectivityIndexesLocalProblemAdap;
+  }
+
+  public void setEffectivityIndexesLocalProblemAdap(ArrayList<Double> effectivityIndexesLocalProblemAdap) {
+    this.effectivityIndexesLocalProblemAdap = effectivityIndexesLocalProblemAdap;
+  }
+
+  public int getSelectedNodes() {
+    return selectedNodes;
+  }
+
+  public void setSelectedNodes(int selectedNodes) {
+    this.selectedNodes = selectedNodes;
+  }
+
+  public ArrayList<Integer> getCurrentNodesPolyOrder() {
+    return currentNodesPolyOrder;
+  }
+
+  public void setCurrentNodesPolyOrder(ArrayList<Integer> currentNodesPolyOrder) {
+    this.currentNodesPolyOrder = currentNodesPolyOrder;
+  }
+
+  public ArrayList<Boolean> getCurrentNodesCrackFunctions() {
+    return currentNodesCrackFunctions;
+  }
+
+  public void setCurrentNodesCrackFunctions(ArrayList<Boolean> currentNodesCrackFunctions) {
+    this.currentNodesCrackFunctions = currentNodesCrackFunctions;
+  }
+
+  public static String getEnrichmentzone() {
+    return EnrichmentZone;
+  }
+
+  public static String getEnrichmentzonewithbuffer() {
+    return EnrichmentZoneWithBuffer;
   }
 
 } // end class

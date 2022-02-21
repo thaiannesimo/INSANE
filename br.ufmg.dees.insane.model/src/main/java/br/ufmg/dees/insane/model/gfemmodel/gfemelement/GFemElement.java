@@ -203,24 +203,20 @@ public class GFemElement extends ParametricElement {
   public static final String NEIGHBORS = "NEIGHBORS";
 
   public Double estimatedErrorZZBD;
-  
+
   public static final String DUAL_PROBLEM_ELEMENT = "DUAL_PROBLEM_ELEMENT";
   public static final String MATERIAL_E = "MATERIAL_E";
   public static final String MATERIAL_POISSON = "MATERIAL_POISSON";
   public static final String CRACK = "CRACK";
   public static final String RADIUS_SIFS = "RADIUS_SIFS";
   public static final String FRACTURE_MODE = "FRACTURE_MODE";
-  
+
   public static final String GOAL_ORIENTED_ERROR = "GOAL_ORIENTED_ERROR";
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
 
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
 
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
-  
- 
-  
-  
 
   /**
    * Return the Internal Variables in a provided point.
@@ -251,7 +247,7 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getPointInternalVariables(double[] a) {
 
-    // The local element (son) must call this method //GMF
+    // The local element (son) calls this method //GMF
     GFemElement e = null;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
@@ -276,6 +272,35 @@ public class GFemElement extends ParametricElement {
 
     // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
+
+    return (matrixB.mul(t.mul(displ)));
+  }
+
+  /**
+   * Return the Internal Variables in a provided point of a dual element.
+   * Used in goal oriented error estimation.
+   * @author Gabriela Fonseca
+   */
+  public IVector getPointInternalVariablesDualEnriched(double[] naturalCoordsLocalElement, Element dualGlobalElement) {
+
+    // The local element calls this method.
+
+    IMatrix c = dualGlobalElement.getCartesianNodalCoordsMatrix();
+
+    IMatrix t = new IMatrix(dualGlobalElement.getNumberOfDegreesOfFreedom(), dualGlobalElement.getNumberOfDegreesOfFreedom());
+    t.setIdentity();
+
+    // The local element (son) call this methods to calculate the B matrix of
+    // the global (father) element // GMF
+    IMatrix matrixB;
+    IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(naturalCoordsLocalElement, this);
+    IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(naturalCoordsLocalElement, c);
+    IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(naturalCoordsLocalElement, this);
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+    // Displacements of the global element:
+    IVector displ = new IVector(dualGlobalElement.getStateVariables());
 
     return (matrixB.mul(t.mul(displ)));
   }
@@ -442,13 +467,12 @@ public class GFemElement extends ParametricElement {
       }
       j = (j + nDof);
     }
-    
-    
-    if(d==1) {
+
+    if (d == 1) {
       this.setElementValues(NODAL_PARAM_ZZBD_1, new IVector(elmNodeStateVariables));
-    } else if(d==2) {
+    } else if (d == 2) {
       this.setElementValues(NODAL_PARAM_ZZBD_2, new IVector(elmNodeStateVariables));
-    } else if(d==3) {
+    } else if (d == 3) {
       this.setElementValues(NODAL_PARAM_ZZBD_3, new IVector(elmNodeStateVariables));
     }
     return (elmNodeStateVariables);
@@ -505,6 +529,10 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getPointDualInternalVariables(double[] a) throws Exception {
     return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+  }
+
+  public IVector getPointDualInternalVariablesDualEnriched(double[] a, Element dualGlobalElement) throws Exception {
+    return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesDualEnriched(a, dualGlobalElement));
   }
 
   /**
@@ -919,10 +947,10 @@ public class GFemElement extends ParametricElement {
   public IVector getE() {
     return this.getProblemDriver().getE(this);
   }
-  
+
   public IVector getEDualProblem() {
     int fractureMode = (int) this.getElementValues(FRACTURE_MODE);
-    return ((GFemParametric)this.getProblemDriver()).getEDualProblem(this,fractureMode);
+    return ((GFemParametric) this.getProblemDriver()).getEDualProblem(this, fractureMode);
   }
 
   /**
@@ -1617,6 +1645,7 @@ public class GFemElement extends ParametricElement {
   public IVector getRpmCauchy() {
     return this.elm.getProblemDriver().getRpmCauchy(this);
   }
+
   public IVector getRpmCauchy2() {
     return ((GFemParametric) this.elm.getProblemDriver()).getRpmCauchy2(this);
   }
@@ -2205,12 +2234,12 @@ public class GFemElement extends ParametricElement {
     this.estimatedErrorZZBD = estimatedErrorZZBD;
   }
 
-//  public boolean isCycle2() {
-//    return cycle2;
-//  }
-//
-//  public void setCycle2(boolean cycle2) {
-//    this.cycle2 = cycle2;
-//  }
+  // public boolean isCycle2() {
+  // return cycle2;
+  // }
+  //
+  // public void setCycle2(boolean cycle2) {
+  // this.cycle2 = cycle2;
+  // }
 
 }
