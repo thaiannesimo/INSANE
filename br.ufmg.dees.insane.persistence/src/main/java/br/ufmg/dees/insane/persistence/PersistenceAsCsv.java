@@ -869,10 +869,10 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
             }
           //Phase Field
             if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-              fileWriter.append(this.COMMA_DELIMITER);
               double addIntVariable = (double) dg.getRepresentation().
                   getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
               fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+              fileWriter.append(this.COMMA_DELIMITER);
             } 
 
             // Appending the dual internal variables
