@@ -103,7 +103,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     this.solveGlobalProblem();
     if (this.isWriteOutputFile()) {
-      sendMessage();
+      // sendMessage();
     }
 
     // this.solveDualGlobalProblem();
@@ -644,17 +644,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.calculateStressIntensityFactors();
 
     if (this.isWriteOutputFile()) {
-      sendMessage();
+       sendMessage();
     }
 
     // SOLVING THE DUAL LOCAL PROBLEM:
-//    Aqui não há kappa e nem global element:
+    // Aqui não há kappa e nem global element:
     this.solveDualLocalProblem();
     this.calculateDualLocalProblemError();
 
     System.out.println("\nTESTANDO O PROBLEMA DUAL:");
-//    Aqui eu salvo global element e kappa do primal, para fazer o teste (RpmCauchy2)
-    ((LocalSetuperGfem)this.localSetuper).setGlobalElementAndBoundaryInfoDualLocalModelRestraints();
+    // Aqui eu salvo global element e kappa do primal, para fazer o teste
+    // (RpmCauchy2)
+    ((LocalSetuperGfem) this.localSetuper).setGlobalElementAndBoundaryInfoDualLocalModelRestraints();
 
     Model dualLocalModel = this.getGlobalLocalDataManager().getDualLocalModel();
     double kI = 0.0;
@@ -687,18 +688,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // *********************************** ENRICHED GLOBAL PROBLEM
     // ***********************************
 
-    this.solveEnrichedGlobalProblem();
-
-    if (this.isSifsGlobalProblem()) {
-      this.calculateStressIntensityFactorsGlobalModel();
-    }
-
-    if (this.isWriteOutputFile()) {
-      // sendMessage();
-    }
-
-    // Updates the cycle number:
-    this.cycleNumber = this.cycleNumber + 1;
+     this.solveEnrichedGlobalProblem();
+    
+     if (this.isSifsGlobalProblem()) {
+     this.calculateStressIntensityFactorsGlobalModel();
+     }
+    
+     if (this.isWriteOutputFile()) {
+     // sendMessage();
+     }
+    
+     // Updates the cycle number:
+     this.cycleNumber = this.cycleNumber + 1;
 
     if (!this.isOneCycle()) {
       do {
@@ -746,20 +747,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveDualLocalProblem();
         this.calculateDualLocalProblemError();
 
-         System.out.println("\nTESTANDO O PROBLEMA DUAL:");
-         double kI2 = 0.0;
-         for (Element dualElement : dualLocalModel.getElementsList()) {
-         dualElement.setElementValues("Teste", true);
-         IVector k2 = dualElement.getE();
-         double kIElement2 = k2.getElement(0);
-         kI2 += kIElement2;
-        
-         }
-        
-         System.out.println(" K (Gratsh e Bathe) =" + kI2);
-         for (Element dualElement : dualLocalModel.getElementsList()) {
-         dualElement.setElementValues("Teste", false);
-         }
+        System.out.println("\nTESTANDO O PROBLEMA DUAL:");
+        double kI2 = 0.0;
+        for (Element dualElement : dualLocalModel.getElementsList()) {
+          dualElement.setElementValues("Teste", true);
+          IVector k2 = dualElement.getE();
+          double kIElement2 = k2.getElement(0);
+          kI2 += kIElement2;
+
+        }
+
+        System.out.println(" K (Gratsh e Bathe) =" + kI2);
+        for (Element dualElement : dualLocalModel.getElementsList()) {
+          dualElement.setElementValues("Teste", false);
+        }
 
         // CALCULATING THE GOAL ORIENTED ERROR:
         double goalOrientedError2 = 0.0;
@@ -777,9 +778,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // *********************************** ENRICHED GLOBAL PROBLEM
         // ***********************************
 
+//        if(this.cycleNumber ==1) {
+//          ((GlobalSetuperGfem)this.globalSetuper).removeCrackEnrichments();
+//        }
         this.solveEnrichedGlobalProblem();
         if (this.isWriteOutputFile()) {
-          sendMessage();
+//          sendMessage();
         }
 
         if (this.isSifsGlobalProblem()) {
@@ -894,11 +898,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Saving the square root of the element error:
 
-      dualElement.setElementValues(GFemElement.GOAL_ORIENTED_ERROR, Math.sqrt(Math.abs(elementError)));
+      // dualElesment.setElementValues(GFemElement.GOAL_ORIENTED_ERROR,
+      // Math.sqrt(Math.abs(elementError)));
+      dualElement.setElementValues(GFemElement.GOAL_ORIENTED_ERROR, elementError);
 
       DoublePointValues aux = new DoublePointValues();
 
-      aux.addDoublePointValue(0, Math.sqrt(Math.abs(elementError)));
+//       aux.addDoublePointValue(0, Math.sqrt(Math.abs(elementError)));
+      aux.addDoublePointValue(0, elementError);
 
       for (ElementNode n : dualElement.getIncidence()) {
         n.setElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR, aux);
@@ -908,8 +915,161 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     } // End of loop over the elements
 
+    this.testeErro();
+//    this.testeErroNormaEnergia();
+
     return globalError;
 
+  }
+
+  public void testeErro() {
+
+    Model dualLocalModel = this.getGlobalLocalDataManager().getDualLocalModel();
+    double boundaryError = 0.0;
+    double lineError = 0.0;
+    
+    double enrichError = 0.0;
+    for (Element dualLocalElement : dualLocalModel.getElementsList()) {
+
+      ArrayList<Boolean> boundaryInfo = (ArrayList<Boolean>) ((GFemElement) dualLocalElement).getElementValues(GFemElement.BOUNDARY_INFORMATION);
+
+      for (boolean a : boundaryInfo) {
+        if (a == true) {
+          double elementError = (double) dualLocalElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+          boundaryError += elementError;
+          break;
+        }
+      }
+
+    }
+
+    for (Element dualLocalElement : dualLocalModel.getElementsList()) {
+
+      if (((GFemElement) dualLocalElement).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
+        double elementError2 = (double) dualLocalElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+        lineError += elementError2;
+        break;
+      }
+
+    }
+    
+    for (Element dualLocalElement : dualLocalModel.getElementsList()) {
+      
+      for(ElementNode n: dualLocalElement.getIncidence()) {
+        Node node = n.getNode();
+        ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+        
+        if(!enrich.isEmpty()) {
+          for(EnrichmentType e: enrich) {
+            if(e instanceof CrackEnrichmentMode1) {
+              double elementError3 = (double) dualLocalElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+              enrichError += elementError3;
+              break;
+              
+            }
+          }
+        }
+      }
+
+
+    }
+
+    System.out.println("Boundary error = " + boundaryError);
+    System.out.println("Interaction Integral = " + lineError);
+    System.out.println("Enrichment error= " + enrichError);
+  }
+  
+  public void testeErroNormaEnergia() {
+
+    Model dualLocalModel = this.getGlobalLocalDataManager().getDualLocalModel();
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    
+    double boundaryError = 0.0;
+    
+    double enrichError = 0.0;
+    
+double boundaryError2 = 0.0;
+    
+    double enrichError2 = 0.0;
+    for (Element dualLocalElement : dualLocalModel.getElementsList()) {
+
+      ArrayList<Boolean> boundaryInfo = (ArrayList<Boolean>) ((GFemElement) dualLocalElement).getElementValues(GFemElement.BOUNDARY_INFORMATION);
+
+      for (boolean a : boundaryInfo) {
+        if (a == true) {
+          double elementError = (double) dualLocalElement.getElementValues(GFemElement.ERROR_ZZBD);
+          boundaryError += elementError*elementError;
+          break;
+        }
+      }
+
+    }
+
+    
+    for (Element dualLocalElement : dualLocalModel.getElementsList()) {
+      
+      for(ElementNode n: dualLocalElement.getIncidence()) {
+        Node node = n.getNode();
+        ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+        
+        if(!enrich.isEmpty()) {
+          for(EnrichmentType e: enrich) {
+            if(e instanceof CrackEnrichmentMode1) {
+              double elementError3 = (double) dualLocalElement.getElementValues(GFemElement.ERROR_ZZBD);
+              enrichError += elementError3*elementError3;
+              break;
+              
+            }
+          }
+        }
+      }
+
+
+    }
+
+   
+    for (Element localElement : localModel.getElementsList()) {
+
+      ArrayList<Boolean> boundaryInfo = (ArrayList<Boolean>) ((GFemElement) localElement).getElementValues(GFemElement.BOUNDARY_INFORMATION);
+
+      for (boolean a : boundaryInfo) {
+        if (a == true) {
+          double elementError2 = (double) localElement.getElementValues(GFemElement.ERROR_ZZBD);
+          boundaryError2 += elementError2*elementError2;
+          break;
+        }
+      }
+
+    }
+
+    
+    for (Element localElement : localModel.getElementsList()) {
+      
+      for(ElementNode n: localElement.getIncidence()) {
+        Node node = n.getNode();
+        ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+        
+        if(!enrich.isEmpty()) {
+          for(EnrichmentType e: enrich) {
+            if(e instanceof CrackEnrichmentMode1) {
+              double elementError4 = (double) localElement.getElementValues(GFemElement.ERROR_ZZBD);
+              enrichError2 += elementError4*elementError4;
+              break;
+              
+            }
+          }
+        }
+      }
+
+
+    }
+    
+    System.out.println("Boundary error, dual = " + boundaryError);
+    System.out.println("Enrichment error, dual= " + enrichError);
+    
+    System.out.println("Boundary error, primal = " + boundaryError2);
+    System.out.println("Enrichment error, primal = " + enrichError2);
+    
   }
 
   /**
@@ -1942,8 +2102,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     if (this.isLins2019()) {
       this.zz_DualLocalProblem.setAsymptoticProblem(true);
     }
-
-   
 
   }
 
