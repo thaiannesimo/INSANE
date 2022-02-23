@@ -86,8 +86,6 @@ public class PhaseFieldStandardNewtonRaphsonCoupledTest extends PhaseFieldStanda
           this.convResult = false;
           
           if (this.changedModel) {
-            //fFi = ((PhaseFieldAssembler) assembler).getPfFp();
-            // Teste
             this.adjustingConstitutiveVariables();
             this.changedModel = false;
           }
@@ -221,12 +219,8 @@ public class PhaseFieldStandardNewtonRaphsonCoupledTest extends PhaseFieldStanda
       boolean aux = false;
       for (String pF : pFKey) {
         if (rep.constitutiveContainsKey(pF)) {
-          //if ((double) mapped.get(pF) > (double) computed.get(pF)) {
-            rep.setConstitutiveVariables((HashMap<Object, Object>) mapped.clone());
-            mapped.clear();
-          //} else {
-           // mapped.clear();
-         // }
+          rep.setConstitutiveVariables((HashMap<Object, Object>) mapped.clone());
+          mapped.clear();
           aux = true;
           break;
         } 

@@ -271,6 +271,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           sLElementList = this.equivalentStrainCriteria(false);
         } else if (this.substitutionMethod.equals("PhaseFieldCritical")) {
           sLElementList = this.criticalPhaseFieldCriteria(false);
+        } else if (this.substitutionMethod.equals("ShaoCriteria")) {
+          sLElementList = this.shaoCriteria(false);
         }
         
         this.substitutionRealized = true;
@@ -986,6 +988,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
+      
+      double pFnodal = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      
+      HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+      nodeConstitutiveVariables.put("PHI", pFnodal);
+      node.setNodeValues(Node.CONSTITUTIVE_VARIABLE,nodeConstitutiveVariables);
+    
     }
   }
   
