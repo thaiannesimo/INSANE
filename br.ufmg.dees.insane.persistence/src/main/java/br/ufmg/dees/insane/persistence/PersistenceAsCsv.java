@@ -87,6 +87,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   
   /**
   * Write a vtk file.
+   * @throws Exception 
   */
   private void writeVtkFiles() {
     DecimalFormat fmt = new DecimalFormat();
@@ -104,8 +105,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
     }
     ArrayList<Node> nodesList = this.getModel().getNodesList();
+    ArrayList<Element> elementsList = this.getModel().getElementsList();
     AnalysisModel am = this.getModel().getGlobalAnalysisModel();
-    this.vtkWriter.fillFemNodalResults(nodesList, am, step);
+    this.vtkWriter.fillFemNodalResults(nodesList, elementsList, am, step);
+    //this.vtkWriter.fillFemIntegrationPointsResults(elementsList, am, step);
   }
   
   @Override
@@ -143,17 +146,17 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   /**
    * Initializes the VtkWriter
    */
-  private void initVtkWriter() {
+  public void initVtkWriter() {
     this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
     this.vtkWriter.SetNodesList(this.getModel().getNodesList());
     this.vtkWriter.setFiniteElementsList(model.getElementsList());
+    //this.vtkWriter.setIntegrationPointsList(model.getElementsList());
   }
   
   @Override
   public void fillInsaneFromFile(String fileName) throws Exception {
     super.fillInsaneFromFile(fileName);
     this.createCsvDirectories();
-    this.initVtkWriter();
     this.fillFileFromModelInputData();
   }
   
