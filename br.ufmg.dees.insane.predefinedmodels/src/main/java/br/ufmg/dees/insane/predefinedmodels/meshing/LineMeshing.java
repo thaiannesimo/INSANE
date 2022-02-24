@@ -495,8 +495,9 @@ public abstract class LineMeshing {
       }
     } //. each edge node
     for (int k = 0; k < model.getElementsList().size(); k++) {
-      double[] lb = new double[4];
       BemElement elem = (BemElement) model.getElementsList().get(k);
+      double[] lb = new double[elem.getIncidence().size()];
+//      double[] lb = new double[4];
       boolean affected = false;
       if (!elem.isInternal()) {
         for (int l = 0; l < elem.getIncidence().size(); l++) {

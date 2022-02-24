@@ -236,11 +236,11 @@ public class VolumeMeshing {
 
     
    if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_Q) || elementType.equals(Shapes.CONSTANT_Q)) {    
-     for (int k = 0; k <= ((size3 - 1) / 2); k = k + 2) {
+     for (int k = 0; k < (size3 - 1); k = k + 2) {
        // para cada camanda no plano de bottonFace (direção de size2)
-       for (int j = 0; j <= ((size2 - 1) / 2); j = j + 2) {
+       for (int j = 0; j < (size2 - 1); j = j + 2) {
          // para cada camanda entre init e finalFace (direção de size1)
-         for (int i = 0; i <= ((size1 - 1) / 2); i = i + 2) {
+         for (int i = 0; i < (size1 - 1); i = i + 2) {
      
            BemElement newCell = new BemElement();
            if (elementType.equals(Shapes.CONSTANT_Q)) {

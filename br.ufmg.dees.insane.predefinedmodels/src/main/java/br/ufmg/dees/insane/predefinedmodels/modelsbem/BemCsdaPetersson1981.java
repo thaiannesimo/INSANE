@@ -69,30 +69,30 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double ft = 3.33;
   private static double gf = 0.124;
 
-  private static Double l = 2000.0;
-  private static Double h = 200.0;
-  private static double w = 10.0;
-  private static double a = 100.0;
-  private static double b = 500.0;
-  private static double t = 50.0;
-  private static double loadSize = 8.0;   //@  2.0
-  private static double meshSize = 4.0;   //@  1.0
+  private static Double l = 2000.0;   //  total lenght
+  private static Double h = 200.0;    //  total hight
+  private static double w = 10.0;     //  notch width
+  private static double a = 100.0;    //  notch lenght
+  private static double b = 500.0;    //  distance from support to intermediate point
+  private static double t = 50.0;     //  thickness
+  private static double loadSize = 8.0;   //  load line lenght (x2) 
+  private static double meshSize = 4.0;   //  horizontal cell lenght 
 
-  private static int neH = 4;       //@  20    8 
-  private static int neL01 = 8;    //@  50   16
-  private static int neL02 = 8;    //@  98   16
-  private static int neL03 = 8;   //@ 100    16
-  private static int neA = 3;      //@ 30     6
-  private static int neW2 = 1;      //@ 3     1
-  private static int neLoad2 = 1;
-  private static int nCells = 10;   //        18
+  private static int neH = 4;       //@  20   8  20  num. div. along hight
+  private static int neL01 = 8;    //@  50   16  36  num. div. from intermediate point to support
+  private static int neL02 = 8;    //@  98   16  36  num. div. from intermediate point to notch bottom
+  private static int neL03 = 8;   //@ 100    16  36  num. div. from intermediate point to load 
+  private static int neA = 3;      //@ 30     6  16  num. div. along notch hight
+  private static int neW2 = 1;      //@ 3     1       num. div. from notch top corner to cell
+  private static int neLoad2 = 1;   //        1       num. div. in along load lenght (x2)
+  private static int nCells = 18;   //        18  20  num. cells from notch top
 
   private static double q = 1000.0;
   
   //---------------------------------------------
   private static String nodeControl = "14";
   private static int directionControl = 2; 
-  private static Double dispTotalFactor = -2.0;
+  private static Double dispTotalFactor = -2.0;   // -2.0
   //private static Double[] dispCtrlParameters = new Double[] { 14., 2., -2.0};
 
   @Override
@@ -271,7 +271,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal() && !elem.isActive()) {      // if (elem.isInternal()) {
+      if (elem.isInternal()) {     // if (elem.isInternal() && !elem.isActive()) {
 
         int count = 0;
         int lastInc = 0;
@@ -286,7 +286,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
         
         // ***********************************************************************temporário, para entrar em todas células
-//        count = 2;
+        count = 2;
         // ***************************************************************************** apagar !
         
         
@@ -302,26 +302,26 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
           //  é útil para ativação da descontinuidade em várias céluas simultaneamente, sem o mecanismo de propagação. 
           //  Deve ser apagado, quando o tal mecanismo for implementado!
           // *****************************************************************************
-//          if (elem instanceof BemElementWithEmbeddedDiscont) {
-//            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
-//            initDiscontEdge.add(elem.getIncidence().get(0));
-//            initDiscontEdge.add(elem.getIncidence().get(1));
-//            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-//            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
-//          }  
-          // ***************************************************************************** O trecho abaixo deve ser "descomentado"
-          
           if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
-            if (lastInc == 0) {
-              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
-            } else {
-              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
-            }
-            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+            initDiscontEdge.add(elem.getIncidence().get(0));
+            initDiscontEdge.add(elem.getIncidence().get(1));
             ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
-          }
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.49);    // 0.5
+          }  
+          // ***************************************************************************** O trecho abaixo deve ser "descomentado"
+          
+//          if (elem instanceof BemElementWithEmbeddedDiscont) {
+//            ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
+//            if (lastInc == 0) {
+//              initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
+//            } else {
+//              initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
+//            }
+//            initDiscontEdge.add(elem.getIncidence().get(lastInc));
+//            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+//            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+//          }
           
        // *****************************************************************************
           
@@ -368,6 +368,10 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
       double[] param = new double[] { (ft / Math.sqrt(dE)), 0.999, 15.0 };
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+      MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 10000.0, 1.0, 3000.0 });
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {

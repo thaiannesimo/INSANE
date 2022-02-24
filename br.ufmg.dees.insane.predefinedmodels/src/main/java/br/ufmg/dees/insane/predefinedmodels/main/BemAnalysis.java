@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.predefinedmodels.main;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.AssemblerSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.AssemblerSelector;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemModelCreator;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemModelInstance;
 import br.ufmg.dees.insane.predefinedmodels.output.CompactOutput;
@@ -70,9 +70,9 @@ public class BemAnalysis implements Observer {
 
     long overall = System.currentTimeMillis();
 
-    for (int s = Solver.getSizeFactorInitial(); s <= Solver.getSizeFactorFinal(); s += Solver.getSizeFactorStep()) {
-      for (int i = Solver.getDiscretizationFactorInitial(); i <= Solver.getDiscretizationFactorFinal(); i += Solver.getDiscretizationFactorStep()) {
-        for (int j = Solver.getNumberOfStepsInitial(); j <= Solver.getNumberOfStepsFinal(); j += Solver.getNumberOfStepsStep()) {
+    for (int s = SolverPreDefinedModel.getSizeFactorInitial(); s <= SolverPreDefinedModel.getSizeFactorFinal(); s += SolverPreDefinedModel.getSizeFactorStep()) {
+      for (int i = SolverPreDefinedModel.getDiscretizationFactorInitial(); i <= SolverPreDefinedModel.getDiscretizationFactorFinal(); i += SolverPreDefinedModel.getDiscretizationFactorStep()) {
+        for (int j = SolverPreDefinedModel.getNumberOfStepsInitial(); j <= SolverPreDefinedModel.getNumberOfStepsFinal(); j += SolverPreDefinedModel.getNumberOfStepsStep()) {
 
           currentParameterFactor = s;
           currentDiscretizationFactor = i;
@@ -84,11 +84,11 @@ public class BemAnalysis implements Observer {
           solution = AnalysisSelector.create(currentNumberOfSteps);
           model = BemModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
-          if (Solver.solveConsistencyChecks(model)) {
+          if (SolverPreDefinedModel.solveConsistencyChecks(model)) {
 
             setUpPersistence();
 
-            if (Solver.getSolve()) {
+            if (SolverPreDefinedModel.getSolve()) {
 
               setUpAssembler();
               try {
@@ -158,7 +158,7 @@ public class BemAnalysis implements Observer {
     persistence = new PersistenceAsXml();
 
     subPath = model.getLabel();
-    if (!Solver.getSolve()) {
+    if (!SolverPreDefinedModel.getSolve()) {
       subPath += "_ONLY_MESH";
     }
 
@@ -183,7 +183,7 @@ public class BemAnalysis implements Observer {
 
     persistence.setModel(model);
     persistence.setSolution(solution);
-    persistence.setPath(Solver.MAIN_FOLDER);
+    persistence.setPath(SolverPreDefinedModel.MAIN_FOLDER);
     persistence.setFileName(modelId2);
     persistence.setSubPath(path);
 
@@ -197,8 +197,8 @@ public class BemAnalysis implements Observer {
    */
   private void setUpAssembler() {
 
-    assembler.setPrint(Solver.getPrint());
-    assembler.setNumberOfThreads(Solver.getThreadsToAssembly());
+    assembler.setPrint(SolverPreDefinedModel.getPrint());
+    assembler.setNumberOfThreads(SolverPreDefinedModel.getThreadsToAssembly());
     assembler.setModel(model);
 
     solution.setAssembler(assembler);
@@ -232,12 +232,12 @@ public class BemAnalysis implements Observer {
     print("\nPrinting maximum values by number of nodes.\n");
     MaxValuesOutput.printMaxValues(model, subPath, model.getNumberOfActiveBoundaryNodes(), MaxValuesOutput.BY_NUMBER_OF_NODES);
 
-    if (Solver.getSizeFactorInitial() != Solver.getSizeFactorFinal()) {
+    if (SolverPreDefinedModel.getSizeFactorInitial() != SolverPreDefinedModel.getSizeFactorFinal()) {
       print("Printing maximum values by size factor.\n");
       MaxValuesOutput.printMaxValues(model, subPath, currentParameterFactor, MaxValuesOutput.BY_SIZE_FACTOR);
     }
 
-    if (Solver.getNumberOfStepsInitial() != Solver.getNumberOfStepsFinal()) {
+    if (SolverPreDefinedModel.getNumberOfStepsInitial() != SolverPreDefinedModel.getNumberOfStepsFinal()) {
       print("Printing maximum values by number of steps.\n");
       MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps, MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
     }
@@ -257,11 +257,11 @@ public class BemAnalysis implements Observer {
 
     final float seconds = (System.currentTimeMillis() - overall) / 1000F;
 
-    MaxValuesOutput.printFileOperationsInformation(Solver.getPrint());
-    SequenceOutput.printFileOperationsInformation(Solver.getPrint());
-    CompactOutput.printFileOperationsInformation(Solver.getPrint());
+    MaxValuesOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
+    SequenceOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
+    CompactOutput.printFileOperationsInformation(SolverPreDefinedModel.getPrint());
 
-    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, Solver.getPrint()));
+    System.out.print(CompactOutput.printDateAndExectutionTime(seconds, SolverPreDefinedModel.getPrint()));
 
   }
 
@@ -270,7 +270,7 @@ public class BemAnalysis implements Observer {
    * @param s A String
    **/
   private void print(String s) {
-    if (Solver.getPrint()) {
+    if (SolverPreDefinedModel.getPrint()) {
       System.out.print(s);
     }
   }
