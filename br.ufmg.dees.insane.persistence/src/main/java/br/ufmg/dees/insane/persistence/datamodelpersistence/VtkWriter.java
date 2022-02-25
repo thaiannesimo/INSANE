@@ -362,51 +362,36 @@ public class VtkWriter {
 	        ElementNode node = incidence.get(i);
 	        int intPointIndex = this.nodesIndices.get(node.getLabel());
   	      counter[intPointIndex] = counter[intPointIndex] + 1;
-  	      // Adding the value of internal variable
+  	      // Adding the value of internal variable and dual internal variable
   	      for (int j = 0; j < intVarLabels.length; j++) {
   	        intVar.setElement(intPointIndex, j, intVar.getElement(intPointIndex, j) + auxIntVar.getElement(j, i));
-  	      }
-  	      // Adding the value of dual internal variable
-  	      for (int j = 0; j < dualIntVarLabels.length; j++) {
   	        dualIntVar.setElement(intPointIndex, j, dualIntVar.getElement(intPointIndex, j) + auxDualIntVar.getElement(j, i));
   	      }
 	      }
 	  }
 	  
 	  for (int i = 0; i < nodesList.GetNumberOfPoints(); i++) {
-	    // Correcting the value of internal variable
+	    // Correcting the value of internal variable and dual internal variable
       for (int j = 0; j < intVarLabels.length; j++) {
         intVar.setElement(i, j, intVar.getElement(i, j)/counter[i]);
-      }
-      // Correcting the value of dual internal variable
-      for (int j = 0; j < dualIntVarLabels.length; j++) {
         dualIntVar.setElement(i, j, dualIntVar.getElement(i, j)/counter[i]);
       }
     }
 	  
-	  // Setting internal variable in vtk double array
+	  // Setting internal variable and dual internal variable in vtk double array
 	  for (int i = 0; i < intVar.getNumRow(); i++) {
 	    for (int j = 0; j < intVar.getNumCol(); j++) {
 	      intVariables.get(j).SetValue(i, intVar.getElement(i, j));
+	      dualIntVariables.get(j).SetValue(i, dualIntVar.getElement(i, j));
 	    }
 	  }
 	  
-	   // Setting dual internal variable in vtk data array
-    for (int i = 0; i < dualIntVar.getNumRow(); i++) {
-      for (int j = 0; j < dualIntVar.getNumCol(); j++) {
-        dualIntVariables.get(j).SetValue(i, dualIntVar.getElement(i, j));
-      }
-    }
-	  
-    // Setting internal variables in vtk poly data
+    // Setting internal variables and dual internal variables in vtk poly data
 	  for (int i = 0; i < intVariables.size(); i++) {
 	    femPolyData.GetPointData().AddArray(intVariables.get(i));
+	    femPolyData.GetPointData().AddArray(dualIntVariables.get(i));
 	  }
 	  
-	  // Setting dual internal variables in vtk poly data
-	  for (int i = 0; i < dualIntVariables.size(); i++) {
-      femPolyData.GetPointData().AddArray(dualIntVariables.get(i));
-    }
 	  
 	}
 	
