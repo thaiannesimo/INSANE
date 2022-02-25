@@ -636,8 +636,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         }
         
         //Phase Field
-        if (this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver || 
-            this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver) {
+        if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
           header += additionalDofLabel + this.COMMA_DELIMITER;
@@ -712,8 +711,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         
       //Phase Field
-        if ((this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) 
-            || (this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver)) {
+        if ((this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel)) {
           fileWriter.append(this.COMMA_DELIMITER);
           double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
           fileWriter.append(String.valueOf(fmt.format(addStateVariables)));

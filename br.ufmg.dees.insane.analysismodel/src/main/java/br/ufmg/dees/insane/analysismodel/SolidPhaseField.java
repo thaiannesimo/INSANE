@@ -62,7 +62,7 @@ public class SolidPhaseField extends Solid implements PhaseFieldStaggeredAnalysi
     for (int i = 0; i < nNos; i++) {
       b.setElement(0, i, dG.getElement(0, i));
       b.setElement(1, i, dG.getElement(1, i));
-      b.setElement(1, i, dG.getElement(2, i));
+      b.setElement(2, i, dG.getElement(2, i));
     }
     return b;
   }
