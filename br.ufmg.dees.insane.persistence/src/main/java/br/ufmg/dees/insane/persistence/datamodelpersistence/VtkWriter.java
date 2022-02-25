@@ -123,6 +123,10 @@ public class VtkWriter {
 		if (vtkIntVarDirectory.mkdir()) {};
 	}
 
+	/**
+	 * This method fills the vtk writer with the nodes coming from INSANE.
+	 * @param nodesList The nodes list storage in INSANE model.
+	 */
 	public void SetNodesList(ArrayList<Node> nodesList) {
 		int nodeCounter = 0;
 		for (Node node : nodesList) {
@@ -179,6 +183,10 @@ public class VtkWriter {
 		}
 	}
 	
+	/**
+	 * Fills the vtk writer with the elements list coming from INSANE.
+	 * @param elementsList The elements list storage in INSANE model.
+	 */
   public void setFiniteElementsList(ArrayList<Element> elementsList) {
     this.elementsList = new vtkCellArray();
     this.elementsIndices = new HashMap<String, Integer>();
@@ -197,6 +205,13 @@ public class VtkWriter {
     }
   }
   
+  /**
+   * This method gets all integration points of the elements and it makes
+   * a new 2D Delaunay triangulation with this points.
+   * This method is used to generate the vtk output file with the values
+   * stored in the Gauss Point.
+   * @param elementsList The elements list storage in INSANE model.
+   */
   public void setIntegrationPointsList(ArrayList<Element> elementsList) {
     int nodeCounter = 0;
     for (Element element : elementsList) {
@@ -245,8 +260,14 @@ public class VtkWriter {
 		writer.Write();
 	}
 	
+	/**
+	 * This method fills the vtkPolyData of a FEM model with the nodal field results. 
+	 * @param femPolyData The vtkPolyData.
+	 * @param nodesList The list of node, stored in INSANE model.
+	 * @param analysisModel The analysis model.
+	 */
 	private void fillFemNodalFieldResults(vtkPolyData femPolyData, ArrayList<Node> nodesList, AnalysisModel analysisModel) {
-	//Preparing the vtk objects that will store the field variables for each step
+	  //Preparing the vtk objects that will store the field variables for each step
     vtkDoubleArray displacements = new vtkDoubleArray();
     displacements.SetNumberOfComponents(3);
     displacements.SetName("displacements");
@@ -296,6 +317,13 @@ public class VtkWriter {
     }
 	}
 	
+	/**
+	 * This method fills the vtkPolyData of a FEM model with the internal
+	 * variables, extrapolated to the nodes. 
+	 * @param femPolyData The vtkPolyData.
+	 * @param elementList The elements list, stored in INSANE model.
+	 * @param analysisModel The analysis model.
+	 */
 	private void fillFemNodalInternalVariablesResults(vtkPolyData femPolyData, ArrayList<Element> elementList, AnalysisModel analysisModel) {
 	  // Creating internal variable array
 	  ArrayList<vtkDoubleArray> intVariables = new ArrayList<vtkDoubleArray>();
@@ -382,6 +410,13 @@ public class VtkWriter {
 	  
 	}
 	
+	/**
+	 * This method writes the vtk file with the nodal variables.
+	 * @param nodesList The list of nodes, stored in INSANE model.
+	 * @param elementsList The list of elements, stored in INSANE model
+	 * @param analysisModel The analysis model.
+	 * @param step The current step.
+	 */
 	public void fillFemNodalResults(ArrayList<Node> nodesList, ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
 	  vtkPolyData femPolyData = new vtkPolyData();
 	  femPolyData.SetPoints(this.nodesList);
@@ -400,6 +435,12 @@ public class VtkWriter {
 
   }
 	 
+	/**
+	 * Fills the integration points with the internal variables.
+	 * @param elementsList The list of elements, stored in INSANE model.
+	 * @param analysisModel The analysis model.
+	 * @param step The current step.
+	 */
 	 public void fillFemIntegrationPointsResults(ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
 	 //Preparing the vtk objects that will store the field variables for each step
 	 // Creating internal variable array
@@ -646,6 +687,11 @@ public class VtkWriter {
 
 	}
 	
+	/**
+	 * This method returns the state variables values of the nodes.
+	 * @param node The node.
+	 * @return a DoublePointValue with the state variables.
+	 */
 	private ArrayList<Double> getNodeStateVariables(Node node) {
 	  DoublePointValues dpv = new DoublePointValues(
 	      (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE));
@@ -657,6 +703,11 @@ public class VtkWriter {
 	  return dpv.getDoublePointValue();
 	}
 	
+	/**
+	 * This method returns the dof labels.
+	 * @param analysisModel The analysis model.
+	 * @return The StringPointValue with the dof labels refering to that analysis model.
+	 */
 	 private ArrayList<String> getNodeDofLabels(AnalysisModel analysisModel) {
 	    StringPointValues spv = new StringPointValues();
 	    spv = (StringPointValues) analysisModel.getDofLabels();
@@ -667,11 +718,6 @@ public class VtkWriter {
 	    }
 	    return spv.getStringPointValue();
 	  }
-
-
-
-
-
 
 
 }
