@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -856,8 +857,11 @@ public interface Assembler {
           //    default:
           //      return new BemImplicit();
           //  }
+        } else { //rps
+          return new BemImplicit(new BemImplicitAdapterFlame());
         }
-      } else if (m instanceof FemModel) {
+      } 
+      else if (m instanceof FemModel) {
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();
