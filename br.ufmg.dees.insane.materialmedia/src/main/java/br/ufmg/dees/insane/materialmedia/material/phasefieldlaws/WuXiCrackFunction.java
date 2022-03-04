@@ -53,11 +53,18 @@ public class WuXiCrackFunction extends GeometricCrackFunction {
   }
   
   public static double getC0(double xi) {
-    if (xi < 1) {
+    if (xi == 0) {
+      return 2.0;
+    }
+    if (xi == 1) {
+      return 8*Math.pow(3, -1);
+    }
+    if (xi < 1 && xi > 0) {
       return 1.0 / Math.pow((1.0 - xi), 1.5) 
           * (0.5 * Math.pow(xi, 2.0) * Math.log(xi / (2.0 * Math.sqrt(1.0 - xi) + 2.0 - xi)) 
               + (2.0 - xi) * Math.sqrt(1.0 - xi));
-    } else {
+    }
+    else {
       return 1.0 / Math.pow((xi - 1.0), 1.5) 
           * (0.5 * Math.pow(xi, 2.0) * (Math.PI / 2.0 - Math.asin((2.0 - xi) / xi)) 
               - (2.0 - xi) * Math.sqrt(xi - 1.0));
