@@ -261,6 +261,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         this.updateElements();
         this.updateIntegrationDomains();
         
+        this.fillCurrentDegenerationList();
+        
         if (this.substitutionMethod.equals("AcousticTensor")) {
           this.getLocalizationDataManager().getElementList().clear();
           this.getLocalizationDataManager().compute();
@@ -329,65 +331,50 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       
       // this code is responsible to perform the refinement process.
       else if (!this.getDomainTopologies().isEmpty() && this.numberOfRefinements < maxNumberOfRefinements && this.refineMeshfreeArea) {
-       // scrolls through the list of topological domains.
-         // IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
+       
+        // extrapolate the internal variables to nodes
+        this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
+
+        // scrolls through the list of topological domains.
+        IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
         Set<String> keyList = this.getDomainTopologies().keySet();
-        Iterator<String> previousKeyListIterator = keyList.iterator();
-        List<Face> previousFaceList = new ArrayList<>();
-        while (previousKeyListIterator.hasNext()) {
-          String key = (String) previousKeyListIterator.next();
+        Iterator<String> keyListIterator = keyList.iterator();
+
+        while (keyListIterator.hasNext()) {
+          String key = (String) keyListIterator.next();
       
           // find the faces (background cells) that meet the requirements for refinement
                                                        
-          //previousFaceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), true);
-          previousFaceList = new ArrayList<>();
+          List<Face> faceList = new ArrayList<>();
           if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
             //faceList = this.phaseFieldCriteria(this.getDomainTopologies().get(key).getFacesList());
-            previousFaceList = this.averageParameterCriteria(this.getDomainTopologies().get(key).getFacesList());
+            faceList = this.averageParameterCriteria(this.getDomainTopologies().get(key).getFacesList());
           } else {
-            previousFaceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(),true);
+            faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(),false);
           }
           
+          // remove from the list the faces that was refined
+          this.updateFaceList(faceList);
           
+          // add the face list to the map
+          if (!faceList.isEmpty()) {
+            faceMap.put(key, faceList);
+          }       
         }
         
-        if (!previousFaceList.isEmpty()) {
+        if (!faceMap.isEmpty()) {
           
           //Update elements and integration domains
           this.updateElements();
           this.updateIntegrationDomains();
+          
+          this.fillCurrentDegenerationList();
 
           // update extrapolate nodes list
           this.updateExtrapolateNodesList(this.meshfreeNodesList);        
           
           // extrapolate the internal variables to nodes
           this.extrapolateInternalVariablesToNodes(this.extrapolateNodesList);
-          
-          // scrolls through the list of topological domains.
-          IHashMap<String, List<Face>> faceMap = new IHashMap<String, List<Face>>();
-          Iterator<String> keyListIterator = keyList.iterator();
-          while (keyListIterator.hasNext()) {
-            String key = (String) keyListIterator.next();
-            
-            // find the faces (background cells) that meet the requirements for refinement
-            //List<Face> faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(), false);          
-            List<Face> faceList = new ArrayList<>();
-            if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-              //faceList = this.phaseFieldCriteria(this.getDomainTopologies().get(key).getFacesList());
-              faceList = this.averageParameterCriteria(this.getDomainTopologies().get(key).getFacesList());
-            } else {
-              faceList = this.equivalentStrainCriteria(this.getDomainTopologies().get(key).getFacesList(),false);
-            }
-            
-            
-            // remove from the list the faces that was refined
-            this.updateFaceList(faceList);
-            
-            // add the face list to the map
-            if (!faceList.isEmpty()) {
-              faceMap.put(key, faceList);
-            }
-          } 
           
           this.getIntegrationDomains().clear();
           this.getIntegrationCellsVertices().clear();
@@ -457,7 +444,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
   }
   
- 
+  private void fillCurrentDegenerationList( ) {
+    this.dgList.clear();
+    for (IntegrationDomain intDomain : this.getIntegrationDomains()) {
+      this.dgList.add(((SmoothingDomain) intDomain).getDg());
+    }
+  }
+
   
   /**
    * List with new nodes of the model.
@@ -897,7 +890,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private void extrapolateInternalVariablesToNodes(HashSet<Node> nodesList) {
     // go through the node list
     Iterator<Node> nodesIterator = nodesList.iterator();
-    this.dgList.clear();          
+    //this.dgList.clear();          
     while (nodesIterator.hasNext()) {
       HashSet<Degeneration> degenerationHSList = new HashSet<Degeneration>();
       Node node = nodesIterator.next();
@@ -945,7 +938,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
             IntegrationDomain intDomain = this.getIntegrationDomain("SD-" + node.getLabel());
             degenerationHSList.add(((NodeBasedSmoothingDomain) intDomain).getDg());
           }
-          this.dgList.addAll(degenerationHSList);
+          //this.dgList.addAll(degenerationHSList);
         }
       }
       
@@ -1391,16 +1384,16 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
            
         if (!isOld) {
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+          //HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
           
           double numberOfNodes = face.getVertices().size();
           boolean isFirst = true;
           for (Vertex vertex : face.getVertices()) {
             Node node = this.getNode(vertex.getId());
-            HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+            //HashMap<Object, Object> nodePreviousVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.PREVIOUS_VARIABLE);
             HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
+            //this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfNodes, isFirst);
             this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfNodes, isFirst);
             isFirst = false;
           }
@@ -1419,19 +1412,19 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         }
            
         if (!isOld) {
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
+         // HashMap<Object, Object> meshfreePreviousVariables = new HashMap<Object, Object>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<Object, Object>();
           
           Node nodeStart = this.getNode(edge.getVStart().getId());
-          HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+          //HashMap<Object, Object> nodePreviousVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesStart = (HashMap<Object, Object>) nodeStart.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
+          //this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesStart, 2, true);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesStart, 2, true);
           
           Node nodeEnd = this.getNode(edge.getVEnd().getId());
-          HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
+          //HashMap<Object, Object> nodePreviousVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.PREVIOUS_VARIABLE);
           HashMap<Object, Object> nodeConstitutiveVariablesEnd = (HashMap<Object, Object>) nodeEnd.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
+          //this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariablesEnd, 2, false);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariablesEnd, 2, false);
           
           //((EdgeBasedSmoothingDomain) intDomain).getDg().getRepresentation().setConstitutiveVariables(meshfreeConstitutiveVariables);
