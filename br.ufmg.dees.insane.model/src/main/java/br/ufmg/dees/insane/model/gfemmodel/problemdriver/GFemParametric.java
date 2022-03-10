@@ -276,20 +276,23 @@ public class GFemParametric extends SolidMech {
       e = le.next();
 
       if (e.elementValuesContainsKey("Teste")) {
-        e1 = new IVector(1);
 
-        if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-          ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
-          Iterator<ElementLoad> it = dualVariables.iterator();
-          while (it.hasNext()) {
-            ElementLoad el = it.next();
-            EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-            e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+        if ((Boolean) e.getElementValues("Teste") == true) {
+          e1 = new IVector(1);
+
+          if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+            }
           }
-        }
 
-        if (((GFemElement) e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
-          e1.add(((GFemElement) e).getRpmCauchy2());
+          if (((GFemElement) e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+            e1.add(((GFemElement) e).getRpmCauchy2());
+          }
         }
 
       } else {

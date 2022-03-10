@@ -133,8 +133,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualLocalModel()).setDualProblem(true);
 
     // Setting the global element and the boundary information:
-     this.setGlobalElementAndBoundaryInfoDualLocalModel();
-//    this.setDualLocalModelRestraints();
+    this.setBoundaryInfoDualLocalModel();
+    // this.setDualLocalModelRestraints();
 
     // Setting the element itself as the local element:
     this.setDualLocalElementsStage2();
@@ -2025,7 +2025,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
   }
 
-  public void setGlobalElementAndBoundaryInfoDualLocalModel() {
+  public void setBoundaryInfoDualLocalModel() {
 
     Model dualLocalModel = simulationManager.getGlobalLocalDataManager().getDualLocalModel();
     // The HalfEdgeDataStructure of the local model
@@ -2042,38 +2042,13 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       if (!this.simulationManager.isTransferExactStresses()) {
         localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 1.0e10);
-      }else {
+//        double kappa = (double) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList().get(0).getElementValues(GFemElement.KAPPA_PARAMETER);
+//        localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+      } else {
         localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
       }
 
       ArrayList<Boolean> boundaryInformation = new ArrayList<Boolean>(localElement.getIncidence().size());
-
-      // 1) Setting the GLOBAL_ELEMENT:
-
-      for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-        int cont = 0;
-
-        ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
-
-        for (int i = 0; i < localElement.getVertices2().size(); i++) {
-          IPoint3d localVertex = localElement.getVertices2().get(i);
-
-          // localElement is not contained in globalElement if at least one
-          // vertex is outside the polygon defined by the globalElement
-          // vertices.
-          if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
-            cont++;
-          }
-
-        }
-
-        if (cont == 0) {
-          localElement.setElementValues(GFemElement.GLOBAL_ELEMENT, globalElement);
-          break;
-
-        }
-      }
 
       // 2) Setting the BOUNDARY_INFORMATION:
 
@@ -2140,7 +2115,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
   }
 
-  public void setGlobalElementAndBoundaryInfoDualLocalModelRestraints() {
+  public void setGlobalElementAndBoundaryInfoDualLocalModelTest() {
 
     Model dualLocalModel = simulationManager.getGlobalLocalDataManager().getDualLocalModel();
     // The HalfEdgeDataStructure of the local model
@@ -2254,6 +2229,16 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
       dualLocalElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
 
+    }
+  }
+
+  public void removeGlobalElementDualLocalModel() {
+
+    Model dualLocalModel = simulationManager.getGlobalLocalDataManager().getDualLocalModel();
+    for (Element localElement : dualLocalModel.getElementsList()) {
+      if (((GFemElement) localElement).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+        ((GFemElement) localElement).setElementValues(GFemElement.GLOBAL_ELEMENT, null);
+      }
     }
   }
 

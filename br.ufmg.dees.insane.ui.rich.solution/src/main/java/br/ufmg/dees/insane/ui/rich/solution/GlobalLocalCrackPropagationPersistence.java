@@ -74,15 +74,14 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setImposeAsymptoticSolution(true);
       smTest.simulationManager.setMode(3);
-      
+
       smTest.simulationManager.setkIErrorEstimation(true);
 //      smTest.simulationManager.setkIIErrorEstimation(true);
-
 
       // -----------------------------------------------------------------------------
 
       // OUTPUT FILE:
-      smTest.simulationManager.setWriteOutputFile(true);
+//       smTest.simulationManager.setWriteOutputFile(true);
 
       // -----------------------------------------------------------------------------
 
@@ -102,73 +101,46 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // The STOPPING CRITERION for the global-local cycles:
 
-       smTest.simulationManager.setNumberOfCycles(6);
-//      smTest.simulationManager.setOneCycle(true);
+      smTest.simulationManager.setNumberOfCycles(6);
+      // smTest.simulationManager.setOneCycle(true);
 
       // smTest.simulationManager.setSifsGlobalProblem(true);
-
-      // smTest.simulationManager.setStopCyclesCriterion(true);
-      // smTest.simulationManager.setCyclesErrorTolerance(0.01);
-
-      // -----------------------------------------------------------------------------
-
-      // LOCAL PROBLEM ADAPTIVITY:
-
-      // smTest.simulationManager.setLocalProblemAdaptivity(true);
-      // smTest.simulationManager.setCoupledAdaptivity(true);
-      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-      // smTest.simulationManager.setSingleSolve(true);
-
-      // smTest.simulationManager.setLatexFigures(true);
-
-      // smTest.simulationManager.setEnrichmentController(0.8);
-      // smTest.simulationManager.setIterMax(1);
-      // smTest.simulationManager.setGlobalErrorTolerance(0.001);
-      // smTest.simulationManager.setMaxPolyOrder(3);
-
-      // smTest.simulationManager.setOneLayerEnrichment(true);
-      // smTest.simulationManager.setMaxOrder(true);
-      // smTest.simulationManager.setMinOrder(true);
-      // smTest.simulationManager.setInteractionElementsTest(true);
-
-      // smTest.simulationManager.setCompleteShapeFunctions(true);
-      // smTest.simulationManager.setCompletePolynomials(true);
-
-      // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
-
-      // -----------------------------------------------------------------------------
-
-      // CISALHAMENTO OU TRAÇÃO
-
-      // smTest.simulationManager.setlPanel(false);
-      // smTest.simulationManager.setCisalhamento(true);
-      // smTest.simulationManager.setCisalhamentoInclinada(true);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
       //
-//       smTest.simulationManager.setKappaCalculation(true);
+       smTest.simulationManager.setKappaCalculation(true);
 
-      smTest.simulationManager.setKappaCalculation(false);
-      smTest.simulationManager.setKappaParameter(1.0e10);
+//       smTest.simulationManager.setKappaCalculation(false);
+//       smTest.simulationManager.setKappaParameter(1.0e10);
 
-//      smTest.simulationManager.setTransferDiscontinuousStresses(true);
+      // smTest.simulationManager.setTransferDiscontinuousStresses(true);
 //      smTest.simulationManager.setTransferExactStresses(true);
-      smTest.simulationManager.setTransferRecovSolution(true);
+       smTest.simulationManager.setTransferRecovSolution(true);
 
       // -----------------------------------------------------------------------------
 
-      // STABLE GLOBAL LOCAL ENRICHMENT:
-      // smTest.simulationManager.setStableGlobalLocalEnrichment(true);
-      // System.out.println("\nStable GL" + "\n");
-
+      smTest.simulationManager.setDivisionsNumber(2);
       // -----------------------------------------------------------------------------
 
       // CRACK PROPAGATION
 
       System.out.println("\nCRACK INFORMATION:");
 
+      // Lins 2019
+      smTest.simulationManager.setLins2019(true);
+
+      // Lins 2019 with minimal enrichments
+//      smTest.simulationManager.setLinsMinimal1Edge(true);
+
+//       Crack enrichment in the local model:
+       smTest.simulationManager.setSmallGeometricalEnrichment(true);
+
+      double interactIntegRadiusMultiplier = 4.0;
+      smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
+
+      // ----------
       smTest.simulationManager.setEvaluationModel("Local");
 
       String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
@@ -193,9 +165,6 @@ public class GlobalLocalCrackPropagationPersistence {
       int fracModes = 4;
       smTest.simulationManager.setFracModes(fracModes);
 
-      double interactIntegRadiusMultiplier = 6.0;
-      smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
-
       int singleOrDoubleCrackTip = 1;
       smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
@@ -216,26 +185,14 @@ public class GlobalLocalCrackPropagationPersistence {
       // ------------------------------------------- MUDAR AQUI:
 
       // Only OD enrichments
-      // smTest.simulationManager.setOnlyODenrichments(true);
+//       smTest.simulationManager.setOnlyODenrichments(true);
 
       // Enrichment radius
-      // double enrichmentRadius = 0.4;
-      // smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+//       double enrichmentRadius = 0.4;
+//       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
       // Geometrical Enrichment
       // smTest.simulationManager.setGeometricalEnrichment(true);
-
-      // Lins 2019
-      smTest.simulationManager.setLins2019(true);
-
-      // Lins 2019 with minimal enrichments
-//       smTest.simulationManager.setLinsMinimal1Edge(true);
-
-      // Lins 2019 with minimal enrichments
-//       smTest.simulationManager.setLinsMinimal3Edges(true);
-
-      // Crack enrichment in the local model:
-      smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
       // -----------------------------------------------------------------------------
 
@@ -246,7 +203,7 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setGlobalSolverType(201);
 
       // LOCAL MESH
-      smTest.simulationManager.setDivisionsNumber(2);
+
       smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
 
       // TRUE FOR MIXED MODE

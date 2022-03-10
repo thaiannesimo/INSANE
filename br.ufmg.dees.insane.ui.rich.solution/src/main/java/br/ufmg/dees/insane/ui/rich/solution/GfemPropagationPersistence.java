@@ -78,10 +78,10 @@ public class GfemPropagationPersistence {
     // PROBLEMA ASSINTÓTICO:
     simulationManager.setLins2019(true);
     simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(2);
+    simulationManager.setMode(3);
     
-//    simulationManager.setkIErrorEstimation(true);
-    simulationManager.setkIIErrorEstimation(true);
+    simulationManager.setkIErrorEstimation(true);
+//    simulationManager.setkIIErrorEstimation(true);
     
     
     
@@ -110,7 +110,7 @@ public class GfemPropagationPersistence {
     
 //    this.mesh20 = true;
 //    simulationManager.setLatexFigures(true);
-//     simulationManager.setWriteOutputFile(true);
+     simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {

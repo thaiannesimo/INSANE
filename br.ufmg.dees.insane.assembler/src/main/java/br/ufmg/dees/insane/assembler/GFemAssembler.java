@@ -790,16 +790,20 @@ public class GFemAssembler extends FemAssembler {
   public IVector getEu() {
     IVector refv = new IVector(this.getSizeOfXp());
     refv.zero();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      int[] redEquations = this.getElementEquations(element);
-      IVector e = element.getE();
-      // Adding elements' stiffness matrix to model's stiffness matrix
-      for (int i = 0; i < e.getSize(); i++) {
-        int a = redEquations[i];
-        if (a < 0) {
-          refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
+
+    if (!((GFemModel) this.getModel()).isDualProblem()) {
+
+      ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IVector e = element.getE();
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < e.getSize(); i++) {
+          int a = redEquations[i];
+          if (a < 0) {
+            refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
+          }
         }
       }
     }
