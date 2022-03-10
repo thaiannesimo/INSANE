@@ -982,11 +982,13 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
       
-      double pFnodal = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-      
-      HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
-      nodeConstitutiveVariables.put("PHI", pFnodal);
-      node.setNodeValues(Node.CONSTITUTIVE_VARIABLE,nodeConstitutiveVariables);
+      if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        double pFnodal = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+        
+        HashMap<Object, Object> nodeConstitutiveVariables = (HashMap<Object, Object>) node.getNodeValues().get(Node.CONSTITUTIVE_VARIABLE);
+        nodeConstitutiveVariables.put("PHI", pFnodal);
+        node.setNodeValues(Node.CONSTITUTIVE_VARIABLE,nodeConstitutiveVariables);
+      }
     
     }
   }
@@ -2245,9 +2247,9 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
     
     IVector ds12 = s1.sub2(s2);
     IVector ds23 = s2.sub2(s3);
-  IVector ds13 = s1.sub2(s3); 
+    IVector ds13 = s1.sub2(s3); 
   
-  IVector de12 = e1.sub2(e2);
+    IVector de12 = e1.sub2(e2);
     IVector de23 = e2.sub2(e3);
     IVector de13 = e1.sub2(e3);
         
@@ -2322,22 +2324,21 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    * @param nodeList list of nodes
    * @return cell error
    */
-  private double cellIndicatorBoth(List<Node> nodeList) {
+  private double cellIndicatorShao(List<Node> nodeList) {
     
     double yMax1 = (Double) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
-    //double pf1 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-    //double both1 = (1-pf1)*(1-pf1)*yMax1;     
+    double pf1 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+    double both1 = (1-pf1)*(1-pf1)*yMax1;     
     
     double yMax2 = (Double) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
-    //double pf2 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(1);
-    //double both2 = (1-pf2)*(1-pf2)*yMax2; 
+    double pf2 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(1);
+    double both2 = (1-pf2)*(1-pf2)*yMax2; 
     
     double yMax3 = (Double) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("Y_MAX"));
-    //double pf3 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(2);
-    //double both3 = (1-pf3)*(1-pf3)*yMax3; 
+    double pf3 = nodeList.get(0).getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(2);
+    double both3 = (1-pf3)*(1-pf3)*yMax3; 
     
-    double em = (yMax1 + yMax2 + yMax3)/3;
-    //double em = (both1 + both2 + both3)/3;
+    double em = (both1 + both2 + both3)/3;
     
     return em;
   }
@@ -2412,7 +2413,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         Iterator<Element> keyIterator = valueDomainMapKey.iterator();
         while (keyIterator.hasNext() && aux) {
           Element element = (Element) keyIterator.next();
-          if (valueDomainMap.get(element) >= this.getFactorCriteria() * hMax) {
+          double pf = (double) element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+          if (valueDomainMap.get(element) >= this.getFactorCriteria() * hMax || pf>=0.2) {
             elemList.add(element);
             if (onlyOne) {
               aux = false;

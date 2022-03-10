@@ -481,4 +481,24 @@ public class Edge implements Serializable, Comparable<Edge> {
   public void setTransitionEdge(boolean isTransitionEdge) {
     this.isTransitionEdge = isTransitionEdge;
   }
+  
+  /**
+   * Checks if edges are adjacent and return a common vertex. 
+   * @param e edge to be checked
+   * @return common vertex
+   */
+  public Vertex isAdjacentEdge(Edge e) {
+    if (this.getVStart().isTheSame(e.getVStart())) {
+      return this.getVStart();
+    } else if (this.getVStart().isTheSame(e.getVEnd())) {
+      return this.getVStart();
+    } else if (this.getVEnd().isTheSame(e.getVStart())) {
+      return this.getVEnd();
+    } else if (this.getVEnd().isTheSame(e.getVEnd())) {
+      return this.getVEnd();
+    } else {
+      return null;
+    }
+  }
+
 }
