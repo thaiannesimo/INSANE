@@ -122,6 +122,8 @@ public class GFemElement extends ParametricElement {
 
   /** Dirichlet boundary conditions in global-local analysis */
   public static final String PENALTY_PARAMETER = "PENALTY_PARAMETER";
+  
+  public static final String DUAL_GLOBAL_ELEMENT ="DUAL_GLOBAL_ELEMENT";
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -281,13 +283,22 @@ public class GFemElement extends ParametricElement {
    * Used in goal oriented error estimation.
    * @author Gabriela Fonseca
    */
-  public IVector getPointInternalVariablesDualEnriched(double[] naturalCoordsLocalElement, Element dualGlobalElement) {
+  public IVector getPointInternalVariablesDualEnriched(double[] naturalCoordsLocalElement) {
 
     // The local element calls this method.
+    
+ // The local element (son) calls this method //GMF
+    GFemElement e = null;
+    if (((GFemElement) this).isStep3()) {
+      GFemElement elementFather = (GFemElement) this.getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
+      e = elementFather;
+    } else {
+      e = this;
+    }
+    
+    IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix c = dualGlobalElement.getCartesianNodalCoordsMatrix();
-
-    IMatrix t = new IMatrix(dualGlobalElement.getNumberOfDegreesOfFreedom(), dualGlobalElement.getNumberOfDegreesOfFreedom());
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
     // The local element (son) call this methods to calculate the B matrix of
@@ -300,7 +311,8 @@ public class GFemElement extends ParametricElement {
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
     // Displacements of the global element:
-    IVector displ = new IVector(dualGlobalElement.getStateVariables());
+    IVector displ = new IVector(e.getStateVariables());
+
 
     return (matrixB.mul(t.mul(displ)));
   }
@@ -531,8 +543,8 @@ public class GFemElement extends ParametricElement {
     return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
   }
 
-  public IVector getPointDualInternalVariablesDualEnriched(double[] a, Element dualGlobalElement) throws Exception {
-    return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesDualEnriched(a, dualGlobalElement));
+  public IVector getPointDualInternalVariablesDualEnriched(double[] a) throws Exception {
+    return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesDualEnriched(a));
   }
 
   /**

@@ -62,12 +62,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Fill global model
       smTest.fillGlobalModel(i);
-      // smTest.fillDualGlobalModel();
+       smTest.fillDualGlobalModel();
 
       // SimulationManager
       smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
       smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-      // smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+       smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
 
       // -----------------------------------------------------------------------------
       // ASYMPTOTIC PROBLEM
@@ -94,7 +94,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // smTest.simulationManager.setErrorParam(0.4);
 
       smTest.simulationManager.setA2Strategy(true);
-      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
       // smTest.simulationManager.setA2Gupta(true);
 
       // -----------------------------------------------------------------------------
@@ -102,18 +102,18 @@ public class GlobalLocalCrackPropagationPersistence {
       // The STOPPING CRITERION for the global-local cycles:
 
       smTest.simulationManager.setNumberOfCycles(6);
-      // smTest.simulationManager.setOneCycle(true);
+//       smTest.simulationManager.setOneCycle(true);
 
-      // smTest.simulationManager.setSifsGlobalProblem(true);
+       smTest.simulationManager.setSifsGlobalProblem(true);
 
       // -----------------------------------------------------------------------------
 
       // BOUNDARY CONDITIONS:
       //
-       smTest.simulationManager.setKappaCalculation(true);
+//       smTest.simulationManager.setKappaCalculation(true);
 
-//       smTest.simulationManager.setKappaCalculation(false);
-//       smTest.simulationManager.setKappaParameter(1.0e10);
+       smTest.simulationManager.setKappaCalculation(false);
+       smTest.simulationManager.setKappaParameter(1.0e10);
 
       // smTest.simulationManager.setTransferDiscontinuousStresses(true);
 //      smTest.simulationManager.setTransferExactStresses(true);
@@ -137,7 +137,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //       Crack enrichment in the local model:
        smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
-      double interactIntegRadiusMultiplier = 4.0;
+      double interactIntegRadiusMultiplier = 3.0;
       smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
       // ----------
@@ -238,24 +238,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-      // EnrichmentType enrich = new PolynomialEnrichment();
-      // enrich.setLabel("Poly1");
-      // ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-      // ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-      // ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+       EnrichmentType enrich = new PolynomialEnrichment();
+       enrich.setLabel("Poly1");
+       ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+       ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+       ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
 
       // P1:
-      // enrichmentParametersX.add(1);
-      // enrichmentParametersX.add(0);
-      // enrichmentParametersX.add(1);
-      //
-      // enrichmentParametersY.add(0);
-      // enrichmentParametersY.add(1);
-      // enrichmentParametersY.add(1);
-      //
-      // enrichmentParametersZ.add(0);
-      // enrichmentParametersZ.add(0);
-      // enrichmentParametersZ.add(0);
+       enrichmentParametersX.add(1);
+       enrichmentParametersX.add(0);
+       enrichmentParametersX.add(1);
+      
+       enrichmentParametersY.add(0);
+       enrichmentParametersY.add(1);
+       enrichmentParametersY.add(1);
+      
+       enrichmentParametersZ.add(0);
+       enrichmentParametersZ.add(0);
+       enrichmentParametersZ.add(0);
 
       // P2:
       // enrichmentParametersX.add(1);
@@ -276,10 +276,10 @@ public class GlobalLocalCrackPropagationPersistence {
       // enrichmentParametersZ.add(0);
       // enrichmentParametersZ.add(0);
       //
-      // enrich.setEnrichmentParameterX(enrichmentParametersX);
-      // enrich.setEnrichmentParameterY(enrichmentParametersY);
-      // enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-      // enrichList.add(enrich);
+       enrich.setEnrichmentParameterX(enrichmentParametersX);
+       enrich.setEnrichmentParameterY(enrichmentParametersY);
+       enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+       enrichList.add(enrich);
 
       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 

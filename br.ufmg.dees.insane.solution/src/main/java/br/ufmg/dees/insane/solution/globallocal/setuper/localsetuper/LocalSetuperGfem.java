@@ -70,14 +70,14 @@ public class LocalSetuperGfem extends LocalSetuper {
     System.out.println("\nBuilding Local Problem..." + "\n");
 
     HalfEdgeDataStructure localProblemHeds = new HalfEdgeDataStructure();
-    HalfEdgeDataStructure dualLocalProblemHeds = new HalfEdgeDataStructure();
+//    HalfEdgeDataStructure dualLocalProblemHeds = new HalfEdgeDataStructure();
 
     if (simulationManager.getMeshRefinementType().equals("PointBasedMesh")) {
       localProblemHeds = this.getLocalModelPbmHeds();
 
     } else if (simulationManager.getMeshRefinementType().equals(TransfiniteMapping.class.getSimpleName())) {
       localProblemHeds = this.getLocalModelTfmHeds();
-      dualLocalProblemHeds = this.getLocalModelTfmHeds();
+//      dualLocalProblemHeds = this.getLocalModelTfmHeds();
     }
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
@@ -89,15 +89,15 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.setUpNumericalIntegrationDataManager(localModel);
     }
 
-    // Dual Local Model:
-    GFemModel dualLocalModel = LocalProblemParser.translateMeshToModel(dualLocalProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
-        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
-        simulationManager.isLins2019(), simulationManager.isTransferExactStresses());
-
-    if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
-      this.setUpNumericalIntegrationDataManager(dualLocalModel);
-    }
+//    // Dual Local Model:
+//    GFemModel dualLocalModel = LocalProblemParser.translateMeshToModel(dualLocalProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
+//        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
+//        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
+//        simulationManager.isLins2019(), simulationManager.isTransferExactStresses());
+//
+//    if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
+//      this.setUpNumericalIntegrationDataManager(dualLocalModel);
+//    }
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
@@ -106,7 +106,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
     // Dual local Model:
-    simulationManager.getGlobalLocalDataManager().setDualLocalModel(dualLocalModel);
+//    simulationManager.getGlobalLocalDataManager().setDualLocalModel(dualLocalModel);
 
     System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
 

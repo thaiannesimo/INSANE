@@ -248,28 +248,9 @@ public class GFemParametric extends SolidMech {
   @Override
   @SuppressWarnings("unchecked")
   public IVector getE(Element e) {
-
-    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-    // if (e.elementValuesContainsKey("Teste")) {
-    // e1 = new IVector(1);
-    //
-    // if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-    // ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)
-    // e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
-    // Iterator<ElementLoad> it = dualVariables.iterator();
-    // while (it.hasNext()) {
-    // ElementLoad el = it.next();
-    // EquivalentNodalValue equivalenteNodalValues = new
-    // LineEquivalentNodalValue(e, el);
-    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
-    // }
-    // }
-    //
-    // }
-    //
-    // else {
+    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
     while (le.hasNext()) {
 
@@ -286,16 +267,70 @@ public class GFemParametric extends SolidMech {
             while (it.hasNext()) {
               ElementLoad el = it.next();
               EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
+            }
+          }
+          // Apenas no local:
+          // if (((GFemElement)
+          // e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+          // e1.add(((GFemElement) e).getRpmCauchy2());
+          // }
+        }
+
+        // teste = false
+        else {
+          // add Point Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+            ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+            Iterator<PointLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              PointLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getEquivalentNodalValues());
             }
           }
 
-          if (((GFemElement) e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
-            e1.add(((GFemElement) e).getRpmCauchy2());
+          // add Line Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
+          }
+
+          // add Line Equivalent Node Values for Global Elements
+          if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+          }
+
+          // add Area Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
+          }
+
+          // add Volume Equivalent Node Values
+          if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
+            ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+            Iterator<ElementLoad> it = dualVariables.iterator();
+            while (it.hasNext()) {
+              ElementLoad el = it.next();
+              EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+            }
           }
         }
 
       } else {
+
+//     sem a chave teste
 
         // add Point Equivalent Node Values
         if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
@@ -346,7 +381,6 @@ public class GFemParametric extends SolidMech {
         }
       }
     }
-    // }
     return e1;
   }
 

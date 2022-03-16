@@ -72,7 +72,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    */
   public void setUpDualGlobalProblem() {
 
-   
     this.setDualLocalElementsStage1();
     this.setDualStep1();
 
@@ -86,7 +85,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
 
     else {
-      
+
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).setDualProblem(true);
       // Setting the key: GFemElement.DUAL_PROBLEM_ELEMENT:
       this.setInteractionIntegralElements();
@@ -161,7 +160,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * dual problem.
    */
   public void setInteractionIntegralElementsDualEnrichedGlobalModel() {
-    
 
     // Precisa ser chamado após setLocalElementsStep3
 
@@ -217,9 +215,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
 
-        // Armanezar também nos elementos filhos e no elemento global- se houver
+        // Armanezar também nos elementos filhos e no elemento global- mesmo se
+        // for ele mesmo.
+        // Serão usados em GFemParametric getEDualProblem()
 
         ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+
         for (Element localElement : localElements) {
           // ((GFemElement)
           // dualLocalElement).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT,
@@ -229,19 +230,16 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           ((GFemElement) localElement).setElementValues(GFemElement.CRACK, crack);
           ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
           ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
-          
-          if( ((GFemElement) localElement).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+
+          if (((GFemElement) localElement).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
             Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
-            
+
             ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_E, e);
             ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
             ((GFemElement) globalElement).setElementValues(GFemElement.CRACK, crack);
             ((GFemElement) globalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
             ((GFemElement) globalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
           }
-          
-         
-          
 
         }
 
@@ -550,38 +548,56 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   public void setDualLocalElementsStage3() {
 
-    for (Element dualGlobal : simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
+    ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList();
+    ArrayList<Element> dualGlobalElements = simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList();
 
-      if (this.simulationManager.isImposeAsymptoticSolution()) {
+    for (int i = 0; i < globalElements.size(); i++) {
+      Element globalElement = globalElements.get(i);
+      Element dualGlobalElement = dualGlobalElements.get(i);
 
-        ((GFemElement) dualGlobal).setAsymptoticProblemBoundaryConditions(true);
-        ((GFemElement) dualGlobal).setMode(this.simulationManager.getMode());
-      }
+      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
 
-      ArrayList<Element> localElements = new ArrayList<Element>();
-      int cont = 0;
-
-      Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
-
-        for (Element localElement : localModel.getElementsList()) {
-
-          Element globalElement = (Element) localElement.getElementValues(GFemElement.GLOBAL_ELEMENT);
-
-          if (globalElement.getLabel().equals(dualGlobal.getLabel())) {
-            cont++;
-            localElements.add(localElement);
-            dualGlobal.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
-
-          }
-        }
-
-      if (cont == 0) {
-        localElements.add(dualGlobal);
-        dualGlobal.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
-
+      dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
+      
+      for(Element localElement: localElements) {
+        localElement.setElementValues(GFemElement.DUAL_GLOBAL_ELEMENT, dualGlobalElement);
       }
 
     }
+
+    // for (Element dualGlobalElement :
+    // simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getElementsList())
+    // {
+    //
+    // ArrayList<Element> localElements = new ArrayList<Element>();
+    // int cont = 0;
+    //
+    // Model localModel =
+    // simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    //
+    // for (Element localElement : localModel.getElementsList()) {
+    //
+    // Element globalElement = (Element)
+    // localElement.getElementValues(GFemElement.GLOBAL_ELEMENT);
+    //
+    // if (globalElement.getLabel().equals(dualGlobalElement.getLabel())) {
+    // cont++;
+    // localElements.add(localElement);
+    // dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS,
+    // localElements);
+    //
+    // }
+    // }
+    //
+    // if (cont == 0) {
+    //// Local de si mesmo:
+    // localElements.add(dualGlobalElement);
+    // dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS,
+    // localElements);
+    //
+    // }
+    //
+    // }
   }
 
   /**
@@ -853,10 +869,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       // Nodal Loads
 
-      for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().size(); j++) {
-        if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(dualGlobalNode)) {
+      for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getLoadingList().size(); j++) {
+        if (simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(dualGlobalNode)) {
           for (int k = 0; k < dualGlobalNode.getNodeValues(Node.DOF_LABELS).getSize(); k++) {
-            simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().get(dualGlobalNode).addPointValue(0.0);
+            simulationManager.getGlobalLocalDataManager().getDualGlobalModel().getLoadingList().get(j).getNodalValues().get(dualGlobalNode).addPointValue(0.0);
           }
         }
       }
@@ -1529,11 +1545,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    */
   public void removeDegenerationsDualProblem() {
 
-    Model globalModel = simulationManager.getGlobalLocalDataManager().getDualGlobalModel();
+    Model dualGlobalModel = simulationManager.getGlobalLocalDataManager().getDualGlobalModel();
 
-    for (Element globalElement : globalModel.getElementsList()) {
+    for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
 
-      ArrayList<Degeneration> degList = globalElement.getDegenerations();
+      ArrayList<Degeneration> degList = dualGlobalElement.getDegenerations();
       Degeneration deg = degList.get(0);
       degList.clear();
       // The list will contain only one degeneration - to be cloned later in the

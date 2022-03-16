@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.util.numericalintegration.VolumeGaussPoint;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Locale;
 
 /**
  * A class to obtain the equivalent nodal values associated with a dual value
@@ -355,12 +356,14 @@ public abstract class EquivalentNodalValue {
     for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-      double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-                                                                   // coordinates
-                                                                   // in the
-                                                                   // parent
-                                                                   // element
-                                                                   // system
+      double[] rst = getParentElementNaturalCoords(naturalCoords);
+      // natural
+      // coordinates
+      // in the
+      // parent
+      // element
+      // system
+      IVector cartesianCoords = element.getCartesianPointCoords(rst);
 
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
@@ -373,15 +376,15 @@ public abstract class EquivalentNodalValue {
         int mode = ((GFemElement) element).getMode();
 
         if (mode == 1) {
-          load = this.getAsymptoticSolutionMode1(rst);
+          load = this.getAsymptoticSolutionMode1(cartesianCoords);
         }
 
         else if (mode == 2) {
-          load = this.getAsymptoticSolutionMode2(rst);
+          load = this.getAsymptoticSolutionMode2(cartesianCoords);
         }
 
         else if (mode == 3) {
-          load = this.getAsymptoticSolutionMixedMode(rst);
+          load = this.getAsymptoticSolutionMixedMode(cartesianCoords);
         }
 
       }
@@ -422,7 +425,6 @@ public abstract class EquivalentNodalValue {
     int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
     int iO = integrationOrder[0];
 
-
     IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsNaturalCoords(iO);
     IVector integrationPointsWeights = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsWeights(iO);
 
@@ -430,6 +432,8 @@ public abstract class EquivalentNodalValue {
       double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
       double[] rst = getParentElementNaturalCoords(naturalCoords);
+
+      IVector cartesianCoords = element.getCartesianPointCoords(rst);
       // 8x2:
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
@@ -448,15 +452,15 @@ public abstract class EquivalentNodalValue {
         int mode = ((GFemElement) element).getMode();
 
         if (mode == 1) {
-          load = this.getAsymptoticSolutionMode1(rst);
+          load = this.getAsymptoticSolutionMode1(cartesianCoords);
         }
 
         else if (mode == 2) {
-          load = this.getAsymptoticSolutionMode2(rst);
+          load = this.getAsymptoticSolutionMode2(cartesianCoords);
         }
 
         else if (mode == 3) {
-          load = this.getAsymptoticSolutionMixedMode(rst);
+          load = this.getAsymptoticSolutionMixedMode(cartesianCoords);
         }
 
       }
@@ -471,14 +475,87 @@ public abstract class EquivalentNodalValue {
       }
 
       // cHECAR! GMF
-      double j = this.getTransformationFactor(naturalCoords); 
+      double j = this.getTransformationFactor(naturalCoords);
 
-     double feqi = dualU.dot(load);
-//      IVector feqi = n.mul(load);
-      feqi = feqi*integrationPointsWeights.getElement(i) * (j);
-      feq+=feqi ; // adds the contribution of each Gauss point
+      double feqi = dualU.dot(load);
+      // IVector feqi = n.mul(load);
+      feqi = feqi * integrationPointsWeights.getElement(i) * (j);
+      feq += feqi; // adds the contribution of each Gauss point
     }
-    
+
+    feqV.addElement(0, feq);
+    return feqV;
+  }
+
+  public IVector getGFemEquivalentNodalValues2DualEnriched() {
+
+    IVector feqV = new IVector(1);
+    double feq = 0.0;
+
+    // using same integration order from element to integrate elementLoad
+    int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+    int iO = integrationOrder[0];
+
+    IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsNaturalCoords(iO);
+    IVector integrationPointsWeights = ((NaturalCoordsShape) this.elmLoad.getShape()).getIntegrationPointsWeights(iO);
+
+    for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+      double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+      double[] rst = getParentElementNaturalCoords(naturalCoords);
+
+      IVector cartesianCoords = element.getCartesianPointCoords(rst);
+      // 8x2:
+      IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+      
+      Element dualGlobalElement = (Element) ((GFemElement)this.element).getElementValues("DUAL_GLOBAL_ELEMENT");
+
+      // 8x1
+      IVector nodalDisplacementsGlobalElm = new IVector(dualGlobalElement.getStateVariables());
+
+      // The global displacements in the integration point: [u,v]: 2x1
+      IVector dualU = n.mul(nodalDisplacementsGlobalElm);
+
+      // 2x1:
+
+      IVector load = new IVector(n.getNumRow());
+
+      if (((GFemElement) element).isAsymptoticProblemBoundaryConditions()) {
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          load = this.getAsymptoticSolutionMode1(cartesianCoords);
+        }
+
+        else if (mode == 2) {
+          load = this.getAsymptoticSolutionMode2(cartesianCoords);
+        }
+
+        else if (mode == 3) {
+          load = this.getAsymptoticSolutionMixedMode(cartesianCoords);
+        }
+
+      }
+
+      else {
+
+        // GMF END
+
+        load = this.getLoadVector(naturalCoords); // Load vector as an
+                                                  // interpolation of the load
+                                                  // function
+      }
+
+      // cHECAR! GMF
+      double j = this.getTransformationFactor(naturalCoords);
+
+      double feqi = dualU.dot(load);
+      // IVector feqi = n.mul(load);
+      feqi = feqi * integrationPointsWeights.getElement(i) * (j);
+      feq += feqi; // adds the contribution of each Gauss point
+    }
+
     feqV.addElement(0, feq);
     return feqV;
   }
@@ -849,7 +926,45 @@ public abstract class EquivalentNodalValue {
     // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
     // naturalCoordsInGlobalCoords, cN, incidence);
     IMatrix shape = ((EnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element);
+    // Aqui cN não é usada. Posso mandar qualquer uma:
     IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    return n;
+  }
+
+  /**
+   * Mounts the state variable function matrix.
+   * 
+   * @param naturalCoords The natural coordinates of the a point
+   * @param incidence The incidence
+   * @return the state variable function matrix
+   */
+  public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence, Element localElement) {
+    int numberOfNodes = incidence.size();
+    int problemDimension = element.getNode(0).getDofLables().getSize(); // Attention!!
+    // Taking problem dimension from
+    // number of dof lables in the
+    // first node from element!!
+    IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
+    for (int i = 0; i < numberOfNodes; i++) {
+      if (problemDimension == 1) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+      } else if (problemDimension == 2) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+      } else if (problemDimension == 3) {
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+        cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+      }
+    }
+
+    IVector naturalCoordsInGlobalCoords = localElement.getCartesianPointCoords(naturalCoords);
+    IMatrix localDerivates = localElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
+    // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
+    // naturalCoordsInGlobalCoords, cN, incidence);
+    IMatrix shape = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
+    // Aqui cN não é usada. Posso mandar qualquer uma:
+    IMatrix n = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
     return n;
   }
 
@@ -962,6 +1077,37 @@ public abstract class EquivalentNodalValue {
     double z = n.dot(zp);
 
     return this.element.getNaturalCoords(new IPoint3d(x, y, z)).getCoords();
+  }
+
+  /**
+   * Obtains the natural coordinates of a point in the parent element system.
+   * 
+   * @param naturalCoords The natural coordinates of the a point
+   * @return the natural coordinates of a point in the parent element system
+   */
+  public double[] getParentElementNaturalCoords(double[] naturalCoords, Element localElement) {
+    PointLoad pf;
+    IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
+    IVector xp = new IVector(this.elmLoad.getPointLoadsList().size());
+    IVector yp = new IVector(this.elmLoad.getPointLoadsList().size());
+    IVector zp = new IVector(this.elmLoad.getPointLoadsList().size());
+
+    n.zero();
+    n = (this.elmLoad.getShape()).getShapeFunction(naturalCoords, null);
+    ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+    int i = 0;
+    while (pfs.hasNext()) {
+      pf = pfs.next();
+      xp.setElement(i, ((pf.getCoord()).getX()));
+      yp.setElement(i, ((pf.getCoord()).getY()));
+      zp.setElement(i, ((pf.getCoord()).getZ()));
+      i++;
+    }
+    double x = n.dot(xp);
+    double y = n.dot(yp);
+    double z = n.dot(zp);
+
+    return localElement.getNaturalCoords(new IPoint3d(x, y, z)).getCoords();
   }
 
   /**
@@ -1163,14 +1309,11 @@ public abstract class EquivalentNodalValue {
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getAsymptoticSolutionMode1(double[] naturalCoords) {
+  public IVector getAsymptoticSolutionMode1(IVector cartesianCoordinates) {
 
     double theta0 = 0.0;
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
-
-    // Cartesian coordinates:
-    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
 
     // Polar coordinates:
     ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates, theta0, XcrackTip, YcrackTip);
@@ -1213,14 +1356,11 @@ public abstract class EquivalentNodalValue {
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getAsymptoticSolutionMode2(double[] naturalCoords) {
+  public IVector getAsymptoticSolutionMode2(IVector cartesianCoordinates) {
 
     double theta0 = 0.0;
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
-
-    // Cartesian coordinates:
-    IVector cartesianCoordinates = element.getCartesianPointCoords(naturalCoords);
 
     // Polar coordinates:
     ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoordinates, theta0, XcrackTip, YcrackTip);
@@ -1263,10 +1403,10 @@ public abstract class EquivalentNodalValue {
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getAsymptoticSolutionMixedMode(double[] naturalCoords) {
+  public IVector getAsymptoticSolutionMixedMode(IVector cartesianCoordinates) {
 
-    IVector modeI = this.getAsymptoticSolutionMode1(naturalCoords);
-    IVector modeII = this.getAsymptoticSolutionMode2(naturalCoords);
+    IVector modeI = this.getAsymptoticSolutionMode1(cartesianCoordinates);
+    IVector modeII = this.getAsymptoticSolutionMode2(cartesianCoordinates);
 
     IVector mixedMode = new IVector(2);
     mixedMode.add(modeI, modeII);

@@ -13419,6 +13419,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   // nodalLocalEffectivityIndex.addChild(fac.createOMText(String.valueOf(fmt.format(localeff.get(0)))));
                   // elmNode.addChild(nodalLocalEffectivityIndex);
                 }
+                
+                
 
                 // GMF END
 
