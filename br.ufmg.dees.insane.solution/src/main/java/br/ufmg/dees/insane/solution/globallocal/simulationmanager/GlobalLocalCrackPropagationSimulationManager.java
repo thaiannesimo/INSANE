@@ -121,23 +121,27 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     } else {
 
-      // COUPLED ADAPTIVITY:
+      // // COUPLED ADAPTIVITY:
+      //
+      // if (this.isCoupledAdaptivity()) {
+      // if (this.isAdaptiveLocalDomain()) {
+      // this.solveGlobalLocalCyclesCoupledAdaptivityAdapDomainSingleSolve();
+      //
+      // } else {
+      // this.solveGlobalLocalCyclesCoupledAdaptivitySingleSolve();
+      // }
+      // }
+      //
+      // else {
+      // NO ADAPTIVITY:
+      // this.solveGlobalLocalCyclesGoalOriented_Local();
 
-      if (this.isCoupledAdaptivity()) {
-        if (this.isAdaptiveLocalDomain()) {
-          this.solveGlobalLocalCyclesCoupledAdaptivityAdapDomainSingleSolve();
-
-        } else {
-          this.solveGlobalLocalCyclesCoupledAdaptivitySingleSolve();
-        }
+      if (this.isLocalProblemAdaptivity()) {
+        this.solveGlobalLocalCyclesGoalOriented_Global_LocalAdaptivity();
       }
 
-      else {
-        // NO ADAPTIVITY:
-        // this.solveGlobalLocalCyclesGoalOriented_Local();
-        this.solveGlobalLocalCyclesGoalOriented_Global();
-      }
     }
+    // }
 
   }
 
@@ -580,6 +584,242 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isWriteOutputFile()) {
           // sendMessage();
+        }
+
+        // *********************************** ENRICHED GLOBAL PROBLEM
+        // ***********************************
+
+        this.solveEnrichedGlobalProblem();
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        if (this.isSifsGlobalProblem()) {
+          this.calculateStressIntensityFactorsGlobalModel();
+        }
+
+        // SOLVING THE DUAL PROBLEM:
+        try {
+          this.solveDualEnrichedGlobalProblem();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+
+        // CALCULATING THE GOAL ORIENTED ERROR:
+        double goalOrientedError2 = 0.0;
+        try {
+          goalOrientedError2 = this.calculateGoalOrientedEstimatedError_Global();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError2);
+
+        // double kI2 = 0.0;
+        // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+        // ArrayList<Element> localElements = (ArrayList<Element>)
+        // ((GFemElement)
+        // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+        // for (Element localElement : localElements) {
+        // localElement.setElementValues("Teste", true);
+        // IVector k2 = localElement.getE();
+        // double kIElement2 = k2.getElement(0);
+        // kI2 += kIElement2;
+        // }
+        //
+        // }
+        //
+        // System.out.println(" K (Gratsh e Bathe) =" + kI2);
+        //
+        // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+        //
+        // ArrayList<Element> localElements = (ArrayList<Element>)
+        // ((GFemElement)
+        // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+        // for (Element localElement : localElements) {
+        // localElement.setElementValues("Teste", false);
+        // }
+        //
+        // }
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < this.getNumberOfCycles());
+    }
+
+    this.printCyclesGoalOriented_Global();
+  }
+
+  public void solveGlobalLocalCyclesGoalOriented_Global_LocalAdaptivity() {
+
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+
+    this.setUpLocalProblem();
+
+    // Setting the initial polynomial order (in case of p1 in the input
+    // file)
+    this.setInitialPolyOrder();
+
+    // Adds the initial notch for the first crack propagation step:
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    // SOLVING THE LOCAL PROBLEM
+    this.solveLocalProblem();
+    this.calculateLocalProblemError();
+    this.calculateStressIntensityFactors();
+
+    if (this.isWriteOutputFile()) {
+      // sendMessage();
+    }
+
+    if (this.isLatexFigures()) {
+      this.printLatex();
+    }
+
+    if (this.isCrackFunctionsAdaptivity()) {
+      this.localProblemAdaptivityFirstCrackSingleSolve();
+
+    } else {
+      this.localProblemAdaptivitySingleSolve();
+
+    }
+
+    if (this.isLatexFigures()) {
+      this.printLatex();
+    }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    this.solveEnrichedGlobalProblem();
+
+    if (this.isSifsGlobalProblem()) {
+      this.calculateStressIntensityFactorsGlobalModel();
+    }
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // DUAL GLOBAL MODEL:
+
+    // SOLVING THE DUAL PROBLEM:
+    try {
+      this.solveDualEnrichedGlobalProblem();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // CALCULATING THE GOAL ORIENTED ERROR:
+    double goalOrientedError = 0.0;
+    try {
+      goalOrientedError = this.calculateGoalOrientedEstimatedError_Global();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
+
+    // Model dualGlobalModel =
+    // this.getGlobalLocalDataManager().getDualGlobalModel();
+    //
+    // double kI = 0.0;
+    // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+    // ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement)
+    // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+    // for (Element localElement : localElements) {
+    // localElement.setElementValues("Teste", true);
+    // IVector k = localElement.getE();
+    // double kIElement = k.getElement(0);
+    // kI += kIElement;
+    // }
+    //
+    // }
+    //
+    // System.out.println(" K (Gratsh e Bathe) =" + kI);
+    //
+    // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+    //
+    // ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement)
+    // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+    // for (Element localElement : localElements) {
+    // localElement.setElementValues("Teste", false);
+    // }
+    //
+    // }
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    if (!this.isOneCycle()) {
+      do {
+
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+
+          ((GlobalSetuperGfem) globalSetuper).setDualStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseDualGlobalLocalDofs();
+
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+        }
+
+        if (this.isAdaptiveLocalDomain()) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+          this.setUpDualLocalProblem();
+
+          // Adds the initial notch for the first crack propagation step:
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
+          ((LocalSetuperGfem) localSetuper).addInitialNotchDualLocalModel();
+
+        }
+
+        // *********************************** LOCAL PROBLEM
+        // ***********************************
+
+        this.addAdaptiveEnrichmentsFromPreviousCycle();
+
+        // SOLVING THE LOCAL PROBLEM
+        this.solveLocalProblem();
+        this.calculateLocalProblemError();
+        this.calculateStressIntensityFactors();
+
+        if (this.isWriteOutputFile()) {
+          // sendMessage();
+        }
+
+        this.currentNodesPolyOrder.clear();
+        this.currentNodesCrackFunctions.clear();
+
+        if (this.isCrackFunctionsAdaptivity()) {
+          this.localProblemAdaptivityFirstCrackSingleSolve();
+
+        } else {
+          this.localProblemAdaptivitySingleSolve();
+
         }
 
         // *********************************** ENRICHED GLOBAL PROBLEM
