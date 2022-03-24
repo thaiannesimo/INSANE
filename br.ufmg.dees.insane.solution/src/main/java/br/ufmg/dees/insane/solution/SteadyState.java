@@ -596,7 +596,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         
         a.clear();
 
-        double[] a11 = { 7.99944, 0, 0 };
+        double[] a11 = { 7.99944, 10, 0 };
         // double[] a2 = {3.999,0,0};
         // double[] a3 = {3.995,0,0};
         // double[] a4 = {3.99,0,0};
@@ -608,9 +608,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
           GFemElement aux1 = new GFemElement();
 
           if (iteracao == 0) {
-            aux1 = (GFemElement) assembler.getModel().getElementsList().get(21);
+            aux1 = (GFemElement) assembler.getModel().getElementsList().get(34);
           } else {
-            aux1 = (GFemElement) assembler.getModel().getElementsList().get(26);
+            aux1 = (GFemElement) assembler.getModel().getElementsList().get(34);
           }
 
           for (int i = 0; i < a.size(); i++) {

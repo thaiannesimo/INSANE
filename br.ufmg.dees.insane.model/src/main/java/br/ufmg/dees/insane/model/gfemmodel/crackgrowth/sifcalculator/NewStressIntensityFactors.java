@@ -11,7 +11,10 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.RmThinPlateSubstituteShearStrain;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis2D;
 import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
@@ -91,6 +94,8 @@ public class NewStressIntensityFactors {
       // LOOP OVER INTEGRATION ELEMENTS
       for (Element element : integrationElements) {
 
+        // double[] contri = { 0, 0 };
+
         IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
         IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
 
@@ -101,6 +106,12 @@ public class NewStressIntensityFactors {
 
           // Derivatives of weight function q
           IVector dqCrackTipSystem = this.getdQ(element, degeneration);
+
+          if (element.getDegenerations().get(0) == degeneration) {
+
+            System.out.println("dq do Elemento " + element.getLabel() + " :");
+            System.out.println(dqCrackTipSystem);
+          }
 
           // Displacements derivatives from State 1
           IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
@@ -142,8 +153,15 @@ public class NewStressIntensityFactors {
 
             // Final expression of the Interaction Integral
             interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
+
+            // contri[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) *
+            // degeneration.getRepresentation().getWeight() * jac;
+
           }
         }
+
+        // System.out.println("Elemento " + element.getLabel());
+        // System.out.println(contri[0]);
 
       } // end of loop over integration elements
 
@@ -177,6 +195,8 @@ public class NewStressIntensityFactors {
       // LOOP OVER INTEGRATION ELEMENTS
       for (Element element : integrationElements) {
 
+        double[] contri = { 0, 0 };
+
         // LOOP OVER GAUSS POINTS
         for (Degeneration degeneration : element.getDegenerations()) {
 
@@ -184,6 +204,12 @@ public class NewStressIntensityFactors {
 
           // Derivatives of weight function q
           IVector dqCrackTipSystem = this.getdQ(element, degeneration);
+
+          if (element.getDegenerations().get(0) == degeneration) {
+
+            System.out.println("dq do Elemento " + element.getLabel() + " :");
+            System.out.println(dqCrackTipSystem);
+          }
 
           // Displacements derivatives from State 1
           IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
@@ -225,9 +251,14 @@ public class NewStressIntensityFactors {
 
             // Final expression of the Interaction Integral
             interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
+
+            // contri[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) *
+            // degeneration.getRepresentation().getWeight() * jac;
+
           }
         }
-
+        // System.out.println("Elemento " + element.getLabel());
+        // System.out.println(contri[0]);
       } // end of loop over integration elements
 
       // Calculating SIFs
@@ -581,132 +612,121 @@ public class NewStressIntensityFactors {
     ArrayList<Element> integrationElements = new ArrayList<Element>();
 
     if (this.model instanceof XigaModel) {
-      
-     
-      
-        integrationElements.add(this.model.getElementsList().get(34));
-        integrationElements.add(this.model.getElementsList().get(35));
-        integrationElements.add(this.model.getElementsList().get(27));
-        integrationElements.add(this.model.getElementsList().get(28));
-        integrationElements.add(this.model.getElementsList().get(29));
-        integrationElements.add(this.model.getElementsList().get(33));
-        integrationElements.add(this.model.getElementsList().get(39));
-        integrationElements.add(this.model.getElementsList().get(40));
-        integrationElements.add(this.model.getElementsList().get(41));
 
-      
-       
-        
-      
-      
-      
-       /* integrationElements.add(this.model.getElementsList().get(18));
-        integrationElements.add(this.model.getElementsList().get(19));
-        integrationElements.add(this.model.getElementsList().get(22));
-        integrationElements.add(this.model.getElementsList().get(23));
-        integrationElements.add(this.model.getElementsList().get(24));
-        integrationElements.add(this.model.getElementsList().get(27));
-        integrationElements.add(this.model.getElementsList().get(28));
-        integrationElements.add(this.model.getElementsList().get(29));
-        integrationElements.add(this.model.getElementsList().get(33));
-        integrationElements.add(this.model.getElementsList().get(34));*/
-       
-       
-       
-        
-      
-      
-        /*integrationElements.add(this.model.getElementsList().get(13));
-        integrationElements.add(this.model.getElementsList().get(14));
-        integrationElements.add(this.model.getElementsList().get(17));
-        integrationElements.add(this.model.getElementsList().get(18));
-        integrationElements.add(this.model.getElementsList().get(19));
-        integrationElements.add(this.model.getElementsList().get(21));
-        integrationElements.add(this.model.getElementsList().get(22));
-        integrationElements.add(this.model.getElementsList().get(23));
-        integrationElements.add(this.model.getElementsList().get(24));
-        integrationElements.add(this.model.getElementsList().get(26));
-        integrationElements.add(this.model.getElementsList().get(27));
-        integrationElements.add(this.model.getElementsList().get(28));
-        integrationElements.add(this.model.getElementsList().get(29));
-        integrationElements.add(this.model.getElementsList().get(32));
-        integrationElements.add(this.model.getElementsList().get(33));
-        integrationElements.add(this.model.getElementsList().get(34));
-        integrationElements.add(this.model.getElementsList().get(38));
-        integrationElements.add(this.model.getElementsList().get(39));*/
-       
-       
-      
-       /* integrationElements.add(this.model.getElementsList().get(8));
-        integrationElements.add(this.model.getElementsList().get(9));
-        integrationElements.add(this.model.getElementsList().get(12));
-        integrationElements.add(this.model.getElementsList().get(13));
-        integrationElements.add(this.model.getElementsList().get(14));
-        integrationElements.add(this.model.getElementsList().get(16));
-        integrationElements.add(this.model.getElementsList().get(17));
-        integrationElements.add(this.model.getElementsList().get(18));
-        integrationElements.add(this.model.getElementsList().get(19));
-        integrationElements.add(this.model.getElementsList().get(20));
-        integrationElements.add(this.model.getElementsList().get(21));
-        integrationElements.add(this.model.getElementsList().get(22));
-        integrationElements.add(this.model.getElementsList().get(23));
-        integrationElements.add(this.model.getElementsList().get(24));
-        integrationElements.add(this.model.getElementsList().get(25));
-        integrationElements.add(this.model.getElementsList().get(26));
-        integrationElements.add(this.model.getElementsList().get(27));
-        integrationElements.add(this.model.getElementsList().get(28));
-        integrationElements.add(this.model.getElementsList().get(29));
-        integrationElements.add(this.model.getElementsList().get(31));
-        integrationElements.add(this.model.getElementsList().get(32));
-        integrationElements.add(this.model.getElementsList().get(33));
-        integrationElements.add(this.model.getElementsList().get(34));
-        integrationElements.add(this.model.getElementsList().get(37));
-        integrationElements.add(this.model.getElementsList().get(38));
-        integrationElements.add(this.model.getElementsList().get(39));
-        integrationElements.add(this.model.getElementsList().get(43));
-        integrationElements.add(this.model.getElementsList().get(44));*/
-       
-      
-        /*integrationElements.add(this.model.getElementsList().get(3));
-        integrationElements.add(this.model.getElementsList().get(4));
-        integrationElements.add(this.model.getElementsList().get(7));
-        integrationElements.add(this.model.getElementsList().get(8));
-        integrationElements.add(this.model.getElementsList().get(9));
-        integrationElements.add(this.model.getElementsList().get(11));
-        integrationElements.add(this.model.getElementsList().get(12));
-        integrationElements.add(this.model.getElementsList().get(13));
-        integrationElements.add(this.model.getElementsList().get(14));
-        integrationElements.add(this.model.getElementsList().get(15));
-        integrationElements.add(this.model.getElementsList().get(16));
-        integrationElements.add(this.model.getElementsList().get(17));
-        integrationElements.add(this.model.getElementsList().get(18));
-        integrationElements.add(this.model.getElementsList().get(19));
-        integrationElements.add(this.model.getElementsList().get(20));
-        integrationElements.add(this.model.getElementsList().get(21));
-        integrationElements.add(this.model.getElementsList().get(22));
-        integrationElements.add(this.model.getElementsList().get(23));
-        integrationElements.add(this.model.getElementsList().get(24));
-        integrationElements.add(this.model.getElementsList().get(25));
-        integrationElements.add(this.model.getElementsList().get(26));
-        integrationElements.add(this.model.getElementsList().get(27));
-        integrationElements.add(this.model.getElementsList().get(28));
-        integrationElements.add(this.model.getElementsList().get(29));
-        integrationElements.add(this.model.getElementsList().get(30));
-        integrationElements.add(this.model.getElementsList().get(31));
-        integrationElements.add(this.model.getElementsList().get(32));
-        integrationElements.add(this.model.getElementsList().get(33));
-        integrationElements.add(this.model.getElementsList().get(34));
-        integrationElements.add(this.model.getElementsList().get(36));
-        integrationElements.add(this.model.getElementsList().get(37));
-        integrationElements.add(this.model.getElementsList().get(38));
-        integrationElements.add(this.model.getElementsList().get(39));
-        integrationElements.add(this.model.getElementsList().get(42));
-        integrationElements.add(this.model.getElementsList().get(43));
-        integrationElements.add(this.model.getElementsList().get(44));
-        integrationElements.add(this.model.getElementsList().get(48));
-        integrationElements.add(this.model.getElementsList().get(49));*/
-            
-       
+      // integrationElements.add(this.model.getElementsList().get(34));
+      // integrationElements.add(this.model.getElementsList().get(35));
+      // integrationElements.add(this.model.getElementsList().get(27));
+      // integrationElements.add(this.model.getElementsList().get(28));
+      // integrationElements.add(this.model.getElementsList().get(29));
+      // integrationElements.add(this.model.getElementsList().get(33));
+      // integrationElements.add(this.model.getElementsList().get(39));
+      // integrationElements.add(this.model.getElementsList().get(40));
+      // integrationElements.add(this.model.getElementsList().get(41));
+
+      /*
+       * integrationElements.add(this.model.getElementsList().get(18));
+       * integrationElements.add(this.model.getElementsList().get(19));
+       * integrationElements.add(this.model.getElementsList().get(22));
+       * integrationElements.add(this.model.getElementsList().get(23));
+       * integrationElements.add(this.model.getElementsList().get(24));
+       * integrationElements.add(this.model.getElementsList().get(27));
+       * integrationElements.add(this.model.getElementsList().get(28));
+       * integrationElements.add(this.model.getElementsList().get(29));
+       * integrationElements.add(this.model.getElementsList().get(33));
+       * integrationElements.add(this.model.getElementsList().get(34));
+       */
+
+      integrationElements.add(this.model.getElementsList().get(13));
+      integrationElements.add(this.model.getElementsList().get(14));
+      integrationElements.add(this.model.getElementsList().get(17));
+      integrationElements.add(this.model.getElementsList().get(18));
+      integrationElements.add(this.model.getElementsList().get(19));
+      integrationElements.add(this.model.getElementsList().get(21));
+      integrationElements.add(this.model.getElementsList().get(22));
+      integrationElements.add(this.model.getElementsList().get(23));
+      integrationElements.add(this.model.getElementsList().get(24));
+      integrationElements.add(this.model.getElementsList().get(26));
+      integrationElements.add(this.model.getElementsList().get(27));
+      integrationElements.add(this.model.getElementsList().get(28));
+      integrationElements.add(this.model.getElementsList().get(29));
+      integrationElements.add(this.model.getElementsList().get(32));
+      integrationElements.add(this.model.getElementsList().get(33));
+      integrationElements.add(this.model.getElementsList().get(34));
+      integrationElements.add(this.model.getElementsList().get(38));
+      integrationElements.add(this.model.getElementsList().get(39));
+
+      /*
+       * integrationElements.add(this.model.getElementsList().get(8));
+       * integrationElements.add(this.model.getElementsList().get(9));
+       * integrationElements.add(this.model.getElementsList().get(12));
+       * integrationElements.add(this.model.getElementsList().get(13));
+       * integrationElements.add(this.model.getElementsList().get(14));
+       * integrationElements.add(this.model.getElementsList().get(16));
+       * integrationElements.add(this.model.getElementsList().get(17));
+       * integrationElements.add(this.model.getElementsList().get(18));
+       * integrationElements.add(this.model.getElementsList().get(19));
+       * integrationElements.add(this.model.getElementsList().get(20));
+       * integrationElements.add(this.model.getElementsList().get(21));
+       * integrationElements.add(this.model.getElementsList().get(22));
+       * integrationElements.add(this.model.getElementsList().get(23));
+       * integrationElements.add(this.model.getElementsList().get(24));
+       * integrationElements.add(this.model.getElementsList().get(25));
+       * integrationElements.add(this.model.getElementsList().get(26));
+       * integrationElements.add(this.model.getElementsList().get(27));
+       * integrationElements.add(this.model.getElementsList().get(28));
+       * integrationElements.add(this.model.getElementsList().get(29));
+       * integrationElements.add(this.model.getElementsList().get(31));
+       * integrationElements.add(this.model.getElementsList().get(32));
+       * integrationElements.add(this.model.getElementsList().get(33));
+       * integrationElements.add(this.model.getElementsList().get(34));
+       * integrationElements.add(this.model.getElementsList().get(37));
+       * integrationElements.add(this.model.getElementsList().get(38));
+       * integrationElements.add(this.model.getElementsList().get(39));
+       * integrationElements.add(this.model.getElementsList().get(43));
+       * integrationElements.add(this.model.getElementsList().get(44));
+       */
+
+      /*
+       * integrationElements.add(this.model.getElementsList().get(3));
+       * integrationElements.add(this.model.getElementsList().get(4));
+       * integrationElements.add(this.model.getElementsList().get(7));
+       * integrationElements.add(this.model.getElementsList().get(8));
+       * integrationElements.add(this.model.getElementsList().get(9));
+       * integrationElements.add(this.model.getElementsList().get(11));
+       * integrationElements.add(this.model.getElementsList().get(12));
+       * integrationElements.add(this.model.getElementsList().get(13));
+       * integrationElements.add(this.model.getElementsList().get(14));
+       * integrationElements.add(this.model.getElementsList().get(15));
+       * integrationElements.add(this.model.getElementsList().get(16));
+       * integrationElements.add(this.model.getElementsList().get(17));
+       * integrationElements.add(this.model.getElementsList().get(18));
+       * integrationElements.add(this.model.getElementsList().get(19));
+       * integrationElements.add(this.model.getElementsList().get(20));
+       * integrationElements.add(this.model.getElementsList().get(21));
+       * integrationElements.add(this.model.getElementsList().get(22));
+       * integrationElements.add(this.model.getElementsList().get(23));
+       * integrationElements.add(this.model.getElementsList().get(24));
+       * integrationElements.add(this.model.getElementsList().get(25));
+       * integrationElements.add(this.model.getElementsList().get(26));
+       * integrationElements.add(this.model.getElementsList().get(27));
+       * integrationElements.add(this.model.getElementsList().get(28));
+       * integrationElements.add(this.model.getElementsList().get(29));
+       * integrationElements.add(this.model.getElementsList().get(30));
+       * integrationElements.add(this.model.getElementsList().get(31));
+       * integrationElements.add(this.model.getElementsList().get(32));
+       * integrationElements.add(this.model.getElementsList().get(33));
+       * integrationElements.add(this.model.getElementsList().get(34));
+       * integrationElements.add(this.model.getElementsList().get(36));
+       * integrationElements.add(this.model.getElementsList().get(37));
+       * integrationElements.add(this.model.getElementsList().get(38));
+       * integrationElements.add(this.model.getElementsList().get(39));
+       * integrationElements.add(this.model.getElementsList().get(42));
+       * integrationElements.add(this.model.getElementsList().get(43));
+       * integrationElements.add(this.model.getElementsList().get(44));
+       * integrationElements.add(this.model.getElementsList().get(48));
+       * integrationElements.add(this.model.getElementsList().get(49));
+       */
+
     } else {
 
       for (Element element : this.model.getElementsList()) {
@@ -724,8 +744,8 @@ public class NewStressIntensityFactors {
           }
         }
       }
-    }return integrationElements;
-
+    }
+    return integrationElements;
   }
 
   /**
@@ -840,6 +860,59 @@ public class NewStressIntensityFactors {
 
     IVector displ = new IVector(elm.getStateVariables());
 
+    /*
+     * if (this.getModel() instanceof XigaModel) { IVector displAux = new
+     * IVector(elm.getStateVariables()); int poly = ((XigaModel)
+     * this.getModel()).getPoly(); IVector displAuxTotal = new
+     * IVector(displAux.getSize()); // double[] DisplxList = new double[(poly +
+     * 1) * (poly + 1)]; // double[] DisplyList = new double[(poly + 1) * (poly
+     * + 1)]; double[] degAux = new double[2]; for (int count = 0; count < (poly
+     * + 1) * (poly + 1); count++) { if (poly == 1) { switch (count) { case 0:
+     * degAux[0] = -1; degAux[1] = -1; break; case 1: degAux[0] = 1; degAux[1] =
+     * -1; break; case 2: degAux[0] = -1; degAux[1] = 1; break; case 3:
+     * degAux[0] = 1; degAux[1] = 1; break; } } if (poly == 2) { switch (count)
+     * { case 0: degAux[0] = -1; degAux[1] = -1; break; case 1: degAux[0] = 0;
+     * degAux[1] = -1; break; case 2: degAux[0] = 1; degAux[1] = -1; break; case
+     * 3: degAux[0] = -1; degAux[1] = 0; break; case 4: degAux[0] = 0; degAux[1]
+     * = 0; break; case 5: degAux[0] = 1; degAux[1] = 0; break; case 6:
+     * degAux[0] = -1; degAux[1] = 1; break; case 7: degAux[0] = 0; degAux[1] =
+     * 1; break; case 8: degAux[0] = 1; degAux[1] = 1; break; } } if (poly == 3)
+     * { switch (count) { case 0: degAux[0] = -1; degAux[1] = -1; break; case 1:
+     * degAux[0] = -0.3333; degAux[1] = -1; break; case 2: degAux[0] = 0.3333;
+     * degAux[1] = -1; break; case 3: degAux[0] = 1; degAux[1] = -1; break; case
+     * 4: degAux[0] = -1; degAux[1] = -0.3333; break; case 5: degAux[0] =
+     * -0.3333; degAux[1] = -0.3333; break; case 6: degAux[0] = 0.3333;
+     * degAux[1] = -0.3333; break; case 7: degAux[0] = 1; degAux[1] = -0.3333;
+     * break; case 8: degAux[0] = -1; degAux[1] = 0.3333; break; case 9:
+     * degAux[0] = -0.3333; degAux[1] = 0.3333; break; case 10: degAux[0] =
+     * 0.3333; degAux[1] = 0.3333; break; case 11: degAux[0] = 1; degAux[1] =
+     * 0.3333; break; case 12: degAux[0] = -1; degAux[1] = 1; break; case 13:
+     * degAux[0] = -0.3333; degAux[1] = 1; break; case 14: degAux[0] = 0.3333;
+     * degAux[1] = 1; break; case 15: degAux[0] = 1; degAux[1] = 1; break; } }
+     * double[] naturalCoordsAux = degAux; //IMatrix cE = ((QuadrilateralIga)
+     * ((XigaElement) elm).getParametricElm()).getcE(); //IVector wE =
+     * ((QuadrilateralIga) ((XigaElement)
+     * elm).getParametricElm()).getWeightElement(); //EnrichedShapeXiga shape =
+     * (EnrichedShapeXiga) elm.getShape(); IMatrix cN =
+     * elm.getLocalCartesianNodalCoordsMatrix(); IMatrix shapeFunction =
+     * ((EnrichedShapeXiga) elm.getShape()).getShapeFunction(naturalCoordsAux,
+     * elm); //IMatrix nFinal = new IMatrix(3, elm.getNumberOfDegreesOfFreedom()
+     * / 3); int tamanho = displ.getSize() / 2; IMatrix dis2 = new IMatrix(2,
+     * tamanho); for (int k = 0; k < tamanho; k++) { dis2.setElement(0, k,
+     * displ.getElement(2 * k)); dis2.setElement(1, k, displ.getElement(2 * k +
+     * 1)); } IVector nEmX = shapeFunction.getRowInVectorForm(0); IVector
+     * deslocU = dis2.getRowInVectorForm(0); double nXdU = nEmX.dot(deslocU);
+     * IVector nEmY = shapeFunction.getRowInVectorForm(1); IVector deslocV =
+     * dis2.getRowInVectorForm(1); double nYdV = nEmY.dot(deslocV); double
+     * deslocxAux = 0; double deslocyAux = 0; for (int i = 0; i <
+     * elm.getIncidence().size(); i++) { deslocxAux = deslocxAux +
+     * displAux.getElement((i * 2)) * shapeFunction.getElement(i); deslocyAux =
+     * deslocyAux + displAux.getElement((i * 2 + 1)) *
+     * shapeFunction.getElement(i); } displAuxTotal.setElement((count * 2),
+     * nXdU); displAuxTotal.setElement((count * 2 + 1), nYdV); } displ.zero();
+     * displ=displAuxTotal; }
+     */
+
     IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm), elm.getCartesianNodalCoordsMatrix());
 
     // DG matrix (considering enrichment)
@@ -913,14 +986,82 @@ public class NewStressIntensityFactors {
 
     if (this.getModel() instanceof XigaModel) {
 
+      // int poly = ((XigaModel) this.getModel()).getPoly();
+
       ArrayList<Double> q = new ArrayList<Double>();
 
-      for (int i = 0; i < element.getIncidence().size(); i++) {
+      // double[] xList = new double[(poly + 1) * (poly + 1)];
+      double[] xList = new double[4];
+      // double[] yList = new double[(poly + 1) * (poly + 1)];
+      double[] yList = new double[4];
+      double[] degAux = new double[2];
 
+      // for (int count = 0; count < (poly + 1) * (poly + 1); count++) {
+
+      IMatrix cN2 = new IMatrix(4, 2);
+
+      for (int count = 0; count < 4; count++) {
+
+        // if (poly == 1) {
+
+        switch (count) {
+          case 0:
+            degAux[0] = -1;
+            degAux[1] = -1;
+            break;
+
+          case 1:
+            degAux[0] = 1;
+            degAux[1] = -1;
+            break;
+
+          case 2:
+            degAux[0] = -1;
+            degAux[1] = 1;
+            break;
+
+          case 3:
+            degAux[0] = 1;
+            degAux[1] = 1;
+            break;
+        }
+
+        double[] naturalCoords = degAux;
+
+        IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
+        IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
+
+        EnrichedShapeXiga shape = (EnrichedShapeXiga) element.getShape();
+
+        IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+        IVector ShapeFunction = shape.getOriginalShape().getShapeFunction(naturalCoords, cN, cE, wE);
+
+        double xAux = 0;
+        double yAux = 0;
+
+        for (int i = 0; i < element.getIncidence().size(); i++) {
+          xAux = xAux + element.getIncidence().get(i).getX() * ShapeFunction.getElement(i);
+          yAux = yAux + element.getIncidence().get(i).getY() * ShapeFunction.getElement(i);
+        }
+
+        xList[count] = xAux;
+        yList[count] = yAux;
+
+      }
+
+      cN2.setColumn(0, xList);
+      cN2.setColumn(1, yList);
+
+      // for (int i = 0; i < (poly + 1) * (poly + 1); i++) {
+
+      for (int i = 0; i < 4; i++) {
         // Definition of the weight function q:
 
-        double xp = element.getIncidence().get(i).getX();
-        double yp = element.getIncidence().get(i).getY();
+        // double xp = element.getIncidence().get(i).getX();
+        // double yp = element.getIncidence().get(i).getY();
+
+        double xp = xList[i];
+        double yp = yList[i];
 
         double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
 
@@ -942,22 +1083,43 @@ public class NewStressIntensityFactors {
 
       double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
-      IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
-      IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
+      // IMatrix cE = ((QuadrilateralIga) ((XigaElement)
+      // element).getParametricElm()).getcE();
+      // IVector wE = ((QuadrilateralIga) ((XigaElement)
+      // element).getParametricElm()).getWeightElement();
 
-      EnrichedShapeXiga shape = (EnrichedShapeXiga) element.getShape();
+      IMatrix cE = new IMatrix(4, 4);
+      cE.setZero();
+      cE.setElement(0, 0, 1);
+      cE.setElement(1, 1, 1);
+      cE.setElement(2, 2, 1);
+      cE.setElement(3, 3, 1);
 
-      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+      IVector wE = new IVector(4);
+      wE.setElement(0, 1);
+      wE.setElement(1, 1);
+      wE.setElement(2, 1);
+      wE.setElement(3, 1);
+
+      // EnrichedShapeXiga shape = (EnrichedShapeXiga) element.getShape();
+
+      NurbsBasis2D shape = new NurbsBasis2D();
+      shape.setPoly(1);
+
+      // IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
       // Local Derivatives - DL Matrix
-      IMatrix puLocalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN, cE, wE);
+      IMatrix puLocalDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN2, cE, wE);
+
+      // IMatrix puLocalDerivedShapeFunction =
+      // shape.getDerivedShapeFunction(naturalCoords, cN2);
 
       // Jacobian Matrix
-      IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
-      jacobian.mul(puLocalDerivedShapeFunction, cN);
+      IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN2.getNumCol());
+      jacobian.mul(puLocalDerivedShapeFunction, cN2);
 
       // Inverse of Jacobian
-      IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+      IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN2.getNumCol());
       j1.setElement(0, 0, jacobian.getElement(1, 1));
       j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
       j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
@@ -966,7 +1128,7 @@ public class NewStressIntensityFactors {
       j1.setScale(1.0 / jacobian.determinantLu());
 
       // Global Derivatives - DG Matrix
-      IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+      IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN2.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
       puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
 
       // Weight function derivatives

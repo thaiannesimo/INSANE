@@ -141,7 +141,7 @@ public class LocalSetuperGfem extends LocalSetuper {
           // If the element has at least one node inside the polygon, it is
           // added to globalElementsForLocalModel.
 
-          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+          if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
             globalElementsForLocalModel.add(globalElement);
             break;
           }

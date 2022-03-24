@@ -26,8 +26,10 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
+  //static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
+  static final String ROOT_PATH ="C:\\Users\\karli\\Documents\\Doutorado\\Gabriela";
+  
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #

@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.XigaAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -20,9 +21,11 @@ import br.ufmg.dees.insane.solution.SteadyStateSecant;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperXiga;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem2;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperXiga;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -259,6 +262,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       globalSetuper = new GlobalSetuperGfem2();
       globalAssembler = new GFemAssembler();
     }
+    
+    if (globSetuperType.equals(GlobalSetuperXiga.class.getSimpleName())) {
+      globalSetuper = new GlobalSetuperXiga();
+      globalAssembler = new XigaAssembler();
+//      globalAssembler =  new GFemAssemblerSparse();
+      
+    }
     // if() etc...
 
     // The Local Problem Setuper
@@ -270,6 +280,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem2();
       localAssembler = new GFemAssembler();
+    }
+    if (locSetuperType.equals(LocalSetuperXiga.class.getSimpleName())) {
+      localSetuper = new LocalSetuperXiga();
+      localAssembler = new XigaAssembler();
     }
     // if() etc...
 
@@ -375,6 +389,23 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     
     if (glsmType.equals(GfemCrackPropagation.class.getSimpleName())) {
       glSimulationManager = new GfemCrackPropagation();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+    // GlobalLocalLinearSimulationManager
+    // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" - HM
+    if (glsmType.equals(GlobalLocalXigaSimulationManager.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalXigaSimulationManager();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       glSimulationManager.setGlobalProblemSetuper(globalSetuper);
