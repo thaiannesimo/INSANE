@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -847,7 +849,8 @@ public interface Assembler {
           default:
             return new MfreeAssembler();
         }
-      } else if (m instanceof BemModel) {
+      }
+        else if (m instanceof BemModel) {
         if (solutionName.equals("Bem Steady State")) {
           return new BemExplicit();
           //} else {

@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsClassical;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.DiagonalTermsIndirectCpvElasticity;
@@ -37,13 +40,45 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.BabuskaCholesky;
+import br.ufmg.dees.insane.util.linearalgebra.solver.BabuskaCrout;
+import br.ufmg.dees.insane.util.linearalgebra.solver.BabuskaPccgDiag;
+import br.ufmg.dees.insane.util.linearalgebra.solver.BabuskaPccgIncompleteCholesky;
+import br.ufmg.dees.insane.util.linearalgebra.solver.BabuskaSuiteSparse;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Cholesky;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtDenseBiConjugateGradient;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtDenseCholeskyDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtDenseConjugateGradient;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtDenseLuDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtDenseQrDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtSparseBiConjugateGradient;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtSparseCholeskyDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtSparseConjugateGradient;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtSparseLuDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.ColtSparseQrDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Crout;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Flame;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Jeigen;
+import br.ufmg.dees.insane.util.linearalgebra.solver.PreConditionedConjugateGradient;
+import br.ufmg.dees.insane.util.linearalgebra.solver.PreConditionedConjugateGradientIncompleteCholesky;
+import br.ufmg.dees.insane.util.linearalgebra.solver.SkylineLdlt;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.SuiteSparse;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -112,6 +147,8 @@ public abstract class BemAssembler implements Assembler {
 
   /** The vector vXp. */
   private IVector vXp;
+
+  private BemAssemblerType bemAssemblerType;
 
   @Override
   public boolean isSingular() {
@@ -258,8 +295,8 @@ public abstract class BemAssembler implements Assembler {
     startFirstTimer();
 
 //    final String filepath = "/home/ramonpsilva/insane/matrices.obj";  // google cloud
-    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
-//    final String filepath = "C:/Insane/files/matrices.obj";
+//    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
+    final String filepath = "C:/Insane/files/matrices.obj";
     boolean assemble = true;
     File matObj = new File(filepath);
     if (matObj.exists()) {
@@ -1270,6 +1307,93 @@ public abstract class BemAssembler implements Assembler {
       Element elm = iteratorElm.next();
       elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
+    }
+  }
+  
+  
+  public void setBemAssemblerType(BemAssemblerType bemAssemblerType) {
+    this.bemAssemblerType = bemAssemblerType;
+  }
+  
+  public static BemAssemblerType getBemAssemblerType(String label) {
+    BemAssemblerType bemAssemblerType = BemAssemblerType.getBemAssemblerTypeFromId(label);
+    return bemAssemblerType;
+  }
+  public static BemAssemblerType getBemAssemblerType(int index) {
+    return BemAssembler.BemAssemblerType.getBemAssemblerTypeFromNumber(index);
+  }
+  public static String getBemAssemblerTypeLabel(int index) {
+    BemAssemblerType sT = BemAssemblerType.getBemAssemblerTypeFromNumber(index);
+    return sT.label;
+  }
+   
+  public static BemAssembler createInstance(BemAssemblerType bemAssemblerType) {
+    switch (bemAssemblerType) {  
+      case Potential:
+        return new BemAssemblerPotential();
+      case Explicit:
+        return new BemExplicit();
+      case Implicit:
+        return new BemImplicit(new BemImplicitAdapterStandard());
+      case Implicit_Flame:
+        return new BemImplicit(new BemImplicitAdapterFlame());
+      case ImplicitTR:
+        return new BemImplicit(new BemImplicitAdapterMukherjee());
+      case NonLocal_Implicit:
+        return new NonLocalBemImplicit();
+      default:
+        return new BemImplicit(new BemImplicitAdapterStandard());
+    }
+  }
+  /**
+   * Enumeration for the different types of BemAssemblers, containing its number and label.
+   */
+  public enum BemAssemblerType {
+    Potential(1, "Potential"),
+    Explicit(2, "Explicit"),
+    Implicit(4,"Implicit"),
+    Implicit_Flame(5, "Implicit_Flame"),
+    ImplicitTR(6, "ImplicitTR"),
+    NonLocal_Implicit(7, "NonLocal_Implicit");
+    
+    private int index;
+    private String label;
+   
+    
+    private BemAssemblerType(int num, String name) {
+      this.index = num;
+      this.label = name;
+    } 
+    
+    /**Method that returns a BemAssemblerType object represented by a integer value.
+     * @param index integer value that represents a unique AssemblerType
+     * @return BemAssemblerType
+     */
+    public static BemAssemblerType getBemAssemblerTypeFromNumber(int index) {
+      for (int i = 0; i < BemAssemblerType.values().length; i++) {
+        if (BemAssemblerType.values()[i].index == index) {
+          return BemAssemblerType.values()[i];
+        }
+      }
+      return BemAssemblerType.Implicit_Flame;
+    }
+      
+    /**Method that returns a BemAssemblerType object represented by a String.
+     * @param label string that represents a AssemblerType name
+     * @return BemAssemblerType
+     */
+    public static BemAssemblerType getBemAssemblerTypeFromId(String label) {
+      for (int i = 0; i < BemAssemblerType.values().length; i++) {
+        if (BemAssemblerType.values()[i].label.equals(label)) {
+          return BemAssemblerType.values()[i];
+        }
+      }
+      return null;
+    }
+    
+    public int getIndex() {
+      return this.index;
+      
     }
   }
 

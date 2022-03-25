@@ -261,7 +261,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
-        <xs:element ref="ProblemDriver" />
+        <xs:element minOccurs="0" ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
         <xs:element ref="DegenerationList" />
@@ -291,7 +291,10 @@
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
         <xs:element minOccurs="0" ref="MeshFree" />
         <!-- BEM begin -->
+        <xs:element minOccurs="0" ref="BemAnalysis" />
+        <xs:element minOccurs="0" ref="BemProblemDriver" />
         <xs:element minOccurs="0" ref="BemNodeList" />
+        <xs:element ref="CellGenerationCriteria" />
         <!-- BEM end -->
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -2569,6 +2572,7 @@
         use="required" />
     </xs:complexType>
   </xs:element>
+  
 
   <!-- ************************************************************************************************************************** -->
   <!-- Meshfree begin -->
@@ -2605,6 +2609,27 @@
   <xs:element name="InfluenceDomain" type="xs:string" />
   <xs:element name="ActiveNode" type="xs:string" />
   <xs:element name="Cloud" type="xs:string" />
+
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for BEM_ANALYSIS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="BemAnalysis">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="1" ref="BemAssembler" />
+        <xs:element minOccurs="1" ref="NumberOfThreads" />
+        <xs:element minOccurs="1" ref="BoundaryContinuity" />
+        <xs:element ref="CellGenerationCriteria" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+<xs:element name="BemAssembler" type="xs:string" />
+<xs:element name="NumberOfThreads" type="xs:string" />  
+<xs:element name="BoundaryContinuity" type="xs:string" />
+<xs:element name="CellGenerationCriteria" type="xs:string" />
+
 
   <!--<xs:element name="NodeWeightFunction" type="xs:string"/> -->
 
@@ -2674,6 +2699,30 @@
   <xs:element name="Shifted" type="xs:boolean" />
   <!-- Meshfree end -->
 
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- Bem Model begin -->
+  <!-- XML Schema for Bem_Problem_Driver -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="BemProblemDriver">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="1" ref="FirstBie" />
+        <xs:element minOccurs="1" ref="FirstBieBoundaryFormulation" />
+        <xs:element minOccurs="1" ref="FirstBieDomainFormulation" />
+        <xs:element minOccurs="1" ref="SecondBie" />
+        <xs:element minOccurs="1" ref="SecondBieBoundaryFormulation" />
+        <xs:element minOccurs="1" ref="SecondBieDomainFormulation" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="FirstBie" type="xs:string" />
+  <xs:element name="FirstBieBoundaryFormulation" type="xs:string" />
+  <xs:element name="FirstBieDomainFormulation" type="xs:string" />
+  <xs:element name="SecondBie" type="xs:string" />
+  <xs:element name="SecondBieBoundaryFormulation" type="xs:string" />
+  <xs:element name="SecondBieDomainFormulation" type="xs:string" />
+  
   <!-- ************************************************************************************************************************** -->
   <!-- Bem Model begin -->
   <!-- XML Schema for Bem_Model_NODE_LIST -->
@@ -2700,6 +2749,7 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="Internal" />
+        <xs:element minOccurs="0" ref="Active" />
         <xs:element minOccurs="0" ref="Angle" />
         <xs:element minOccurs="0" ref="DOFLabels" />
         <xs:element minOccurs="0" ref="Restraints" />
@@ -2741,6 +2791,7 @@
   <xs:element name="PrStress" type="xs:string" />
 
   <xs:element name="Internal" type="xs:boolean" />
+  <xs:element name="Active" type="xs:boolean" />
   <!-- Bem Model end -->
 
 </xs:schema>

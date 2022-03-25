@@ -53,14 +53,14 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
-  public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
   //public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";  // google cloud
   //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
-  private static boolean solve = false;
+  private static boolean solve = true;
   
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
@@ -69,7 +69,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
@@ -77,7 +77,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_4;
   //private static ModelSelector problem = ModelSelector.BEM_3D_PERFORATED_STRIP_4;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BAR;
@@ -91,7 +91,7 @@ public class SolverPreDefinedModel {
 
   private static int threadsToAssembly = 8;  //@ default = 8;  
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;    // M_OLIVER_WITH_STRONG_DISCONT
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -106,7 +106,7 @@ public class SolverPreDefinedModel {
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL; // UPDATE_ORTHOGONAL_ARC_LENGTH_CONTROL; //GENERALIZED_DISPLACEMENT_CONTROL; //ARC_LENGTH_CYLINDRICAL; // DISPLACEMENT_CONTROL
 
   private static int maxNumberOfIterations = 30000; //30000;
-  private static double convergenceTolerance = 1E-4; // convergenceType = 1 -> 1e-4; convergenceType = 2 -> 1e-6
+  private static double convergenceTolerance = 1E-3; // convergenceType = 1 -> 1e-4; convergenceType = 2 -> 1e-6
   private static int convergenceType = 1; // 1 = force; 2 = displacement; 3 = both
 
   private static boolean toleranceControl = false;
@@ -130,8 +130,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 1;    //  0 linear;  1 quadrat
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 50;   //100
-  private static Integer numberOfStepsFinal = 50;     //100
+  private static Integer numberOfStepsInitial = 100;   //100
+  private static Integer numberOfStepsFinal = 100;     //100
   private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
@@ -159,7 +159,7 @@ public class SolverPreDefinedModel {
   
   private static boolean internalPoints = true;
 
-  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;  //. AS_DEFINED_BY_MODEL 
+  private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.AS_DEFINED_BY_MODEL;  //. AS_DEFINED_BY_MODEL 
   private static Double boundaryLambda = 0.0;     //* valor 0.0 -> elemento convencional, com traction discont. localizadas 
   private static Double boundaryDeltaTheta = Math.PI / 8.0;   //. limite para considerar "corner node" em 2D
 

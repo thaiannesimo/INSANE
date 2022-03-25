@@ -81,7 +81,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static int neH = 4;       //@  20   8  20  num. div. along hight
   private static int neL01 = 8;    //@  50   16  36  num. div. from intermediate point to support
   private static int neL02 = 8;    //@  98   16  36  num. div. from intermediate point to notch bottom
-  private static int neL03 = 8;   //@ 100    16  36  num. div. from intermediate point to load 
+  private static int neL03 = 8;    //@ 100    16  36  num. div. from intermediate point to load 
   private static int neA = 3;      //@ 30     6  16  num. div. along notch hight
   private static int neW2 = 1;      //@ 3     1       num. div. from notch top corner to cell
   private static int neLoad2 = 1;   //        1       num. div. in along load lenght (x2)

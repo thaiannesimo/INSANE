@@ -43,6 +43,9 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.assembler.BemAssembler.BemAssemblerType;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -55,6 +58,7 @@ import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
+import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -195,6 +199,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
@@ -568,6 +573,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillNodesListFromFile(fileName);
     }
 
+    if (model instanceof BemModel) {
+      fillBemProblemDriverFromFile(fileName);
+    }
+    
     if (model instanceof MfreeModel) {
       fillInfluenceDomainListFromFile(fileName);
       fillMfreeNodesListFromFile(fileName);
@@ -606,6 +615,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+
+    if (model instanceof BemModel) {
+      fillCellGenerationCriteriaFromFile(fileName);
+    }
+
   }
 
   /**
@@ -1643,6 +1657,50 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  
+  
+  /**
+   * This method fill the assembler type.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillAssemblerFromFile(String fileName) throws Exception {
+    Assembler assembler;
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<Assembler...>"
+      OMElement assemblerElement = elementRoot.getFirstChildWithName(new QName(ns, "Assembler"));
+      if (!(assemblerElement == null)) {
+
+        // Read "<BemAssembler ...>"
+        OMElement xmlElement = assemblerElement.getFirstChildWithName(new QName(ns, "BemAssembler"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          // BemAssemblerType = 5 default Implicit_Flame
+          if (text.equals("")) {
+            text = "5";
+          }
+          BemAssemblerType bemAssemblerType = BemAssembler.getBemAssemblerType(Integer.parseInt(text));
+          BemAssembler.createInstance(bemAssemblerType);
+        } // end of if (!(xmlElement==null))
+        if (xmlElement == null) {
+          throw new Exception("Invalid BemAsembler");
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Problem Driver!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
+  
+  
+  
+  
   /**
    * This method read the informations about the cyclic loading
    * @param ns string that defines the cycle
@@ -2154,6 +2212,82 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  
+  
+  /**
+   * This method fill the bem problem driver.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillBemProblemDriverFromFile(String fileName) throws Exception {
+    
+    ProblemDriver pd;
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+      String text2;
+      String text3;
+      
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement;
+      OMElement xmlElement2;
+      OMElement xmlElement3;
+      
+      // Read "<BemProblemDriver ...>"
+      OMElement bemProblemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "BemProblemDriver"));
+//      if (bemProblemDriverElement == null) {
+//        throw new Exception("Inexistent BemProblemDriver");
+//      }
+      if (!(bemProblemDriverElement == null)) {
+        text = bemProblemDriverElement.getText().trim();       
+        pd = ProblemDriver.createInstance(text);
+        ((BemProblemDriver) pd).setLabel(text);
+
+        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "FundamentalSolution"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((BemProblemDriver) pd).setFundamentalSolution(FundamentalSolution.createInstance(text));
+          ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text);
+        }
+
+        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "FirstBie"));
+        xmlElement2 = modelElement.getFirstChildWithName(new QName(ns, "FirstBieBoundaryFormulation"));
+        xmlElement3 = modelElement.getFirstChildWithName(new QName(ns, "FirstBieDomainFormulation"));
+        if (!(xmlElement == null) && !(xmlElement2 == null) && !(xmlElement3 == null)) {
+          text = xmlElement.getText().trim();
+          text2 = xmlElement2.getText().trim();
+          text3 = xmlElement3.getText().trim();
+          ((BemProblemDriver) pd).setFirstBie(text, text2, text3);
+          ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text+"."+text2+"."+text3);
+        }
+        
+        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "SecondBie"));
+        xmlElement2 = modelElement.getFirstChildWithName(new QName(ns, "SecondtBieBoundaryFormulation"));
+        xmlElement3 = modelElement.getFirstChildWithName(new QName(ns, "SecondBieDomainFormulation"));
+        if (!(xmlElement == null) && !(xmlElement2 == null) && !(xmlElement3 == null)) {
+          text = xmlElement.getText().trim();
+          text2 = xmlElement2.getText().trim();
+          text3 = xmlElement3.getText().trim();
+          ((BemProblemDriver) pd).setSecondBie(text, text2, text3);
+          if (!text.equals("NONE")) {
+            ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text+"."+text2+"."+text3);
+          }
+          
+        }
+        
+      } // end of if (!(bemProblemDriver==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Bem Problem Driver!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }    
+   
+  }
+
+  
+  
   /**
    * This method fill the global analysis model.
    * 
@@ -2512,6 +2646,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   text = xmlElement.getText().trim();
                   bemNode.setInternal(Boolean.parseBoolean(text));
                 } // end of Read "<Internal ...>"
+
+                // Read "<Active ...>"
+                xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Active"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  bemNode.setActive(Boolean.parseBoolean(text));
+                } // end of Read "<Active ...>"
 
                 // Read "<Angle ...>"
                 xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
@@ -6199,8 +6340,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 model.add(AnalysisModel.createInstance(text));
               }
               elm.setAnalysisModel(model.getAnalysisModel(text));
+              // BEM: element = globalAnalysisModel
+            } else if (modelElement.getText().trim().equals("BemModel")) {
+              elm.setAnalysisModel(model.getGlobalAnalysisModel());
             } // end of Read "<AnalysisModel...>"
 
+            
             // Leitura da orientacao dos elementos de mola end a Read "<angle>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Angle"));
             if (!(xmlElement == null)) {
@@ -8544,6 +8689,50 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  
+
+  /**
+   * This method fill the bem problem driver.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillCellGenerationCriteriaFromFile(String fileName) throws Exception {
+    
+    ProblemDriver pd;
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+      
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement;
+      
+      // Read "<CellGenerationCriteria ...>"
+      xmlElement = modelElement.getFirstChildWithName(new QName(ns, "CellGenerationCriteria"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (text.equals("CellActivationCriteria")) {
+          //...
+        }
+        if (text.equals("CellWithEmbeddedDiscontinuityGenerationCriteria")) {
+          //...
+        }        
+      } else {
+        throw new Exception("Inexistent CellGenerationCriteria");
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Cell Generation Criteria!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }    
+   
+  }
+
+  
+  
+  
+  
   // ***********************************************************************************************************
 
   // END OF FILLMODELFROMFILE
