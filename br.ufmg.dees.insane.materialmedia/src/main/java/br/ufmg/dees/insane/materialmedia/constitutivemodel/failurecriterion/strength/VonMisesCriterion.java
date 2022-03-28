@@ -13,21 +13,19 @@ public class VonMisesCriterion extends StrengthCriteria {
 
   }
 
-
   @Override
   public double computeCriterion() {
     IVector stress = this.getStress();
     AnalysisModel am = this.getAnlModel();
     principais = principalStressCalc(stress, am);
-    double res = (Math.pow((principais.getElement(0) - principais.getElement(0)), 2)) + (Math.pow((principais.getElement(1) - principais.getElement(2)), 2))
-        + (Math.pow((principais.getElement(2) - principais.getElement(1)), 2));
+    double res = Math.pow(principais.getElement(0), 2) - principais.getElement(0) * principais.getElement(1) + Math.pow(principais.getElement(1), 2);
     return res;
 
   }
 
   public double materialResistance_(double ft) {
 
-    double k = ft / (Math.pow(3, 0.5));
+    double k = Math.pow(ft, 2);
     return k;
 
   }
@@ -39,6 +37,4 @@ public class VonMisesCriterion extends StrengthCriteria {
 
   }
 
-
- 
 }
