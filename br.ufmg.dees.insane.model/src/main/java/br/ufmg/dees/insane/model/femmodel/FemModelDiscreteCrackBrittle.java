@@ -169,12 +169,18 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         cy = cy / incidence.size();
         cz = cz / incidence.size();
 
-        IVector principalD = (IVector) node.getNodeValues().get("PrincipalDirection");
+        // IVector propag_Direction = (IVector)
+        // node.getNodeValues().get("PrincipalDirection");
+
         // IVector principalD = new IVector(2);
         // double[] cosines = new double[2];
         // cosines[0] = -0.5;
         // cosines[1] = 0.86602540378;
         // principalD.set(cosines);
+
+        IVector propag_Direction = getPropagationDirection(nodalCloud, aux);
+
+        System.out.println(propag_Direction.getElement(2) * 180 * Math.pow(Math.PI, -1) + ", seno: " + propag_Direction.getElement(0) + ", cosseno: " + propag_Direction.getElement(1));
 
         // translacao
         double coordX_node = node.getPoint().getX() - node.getPoint().getX();
@@ -184,11 +190,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         double cy_rot = cy - node.getPoint().getY();
 
         // rotacao
-        cx_rot = cx_rot * principalD.getElement(1) - cy_rot * principalD.getElement(0);
-        cy_rot = cx_rot * principalD.getElement(0) + cy_rot * principalD.getElement(1);
+        cx_rot = cx_rot * propag_Direction.getElement(1) - cy_rot * propag_Direction.getElement(0);
+        cy_rot = cx_rot * propag_Direction.getElement(0) + cy_rot * propag_Direction.getElement(1);
 
-        coordX_node = coordX_node * principalD.getElement(1) + coordY_node * principalD.getElement(0);
-        coordY_node = -coordX_node * principalD.getElement(0) + coordY_node * principalD.getElement(1);
+        coordX_node = coordX_node * propag_Direction.getElement(1) + coordY_node * propag_Direction.getElement(0);
+        coordY_node = -coordX_node * propag_Direction.getElement(0) + coordY_node * propag_Direction.getElement(1);
 
         if (cx_rot > coordX_node) {
           // if (cx > node.getPoint().getX()) {
@@ -231,6 +237,44 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     }
 
     updateCohesiveForces();
+
+  }
+
+  private IVector getPropagationDirection(ArrayList<Element> nodalCloud, ElementNode aux) {
+
+    Iterator<Element> it2 = nodalCloud.iterator();
+    ElementNode node_direction = null;
+    double d = 0.0;
+
+    // Percorre a nuvem de elementos do nó
+    for (int i = 0; i < nodalCloud.size(); i++) {
+      Element elm = it2.next();
+
+      // Percorre os nós do elemento
+      for (int j = 0; j < elm.getIncidence().size(); j++) {
+        ElementNode node = elm.getIncidence().get(j);
+        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.SDAMAGE);
+
+        String label = node.getNode().getLabel();
+        String lb2 = aux.getNode().getLabel();
+
+        // Definição do nó de maior dano
+        if (d_aux > d && !node.getNode().getLabel().equals(aux.getNode().getLabel())) {
+          d = d_aux;
+          node_direction = node;
+        }
+      }
+
+    }
+
+    double angle = (Math.atan2((node_direction.getPoint().getY() - aux.getPoint().getY()), (node_direction.getPoint().getX() - aux.getPoint().getX())));
+    IVector propagDirection = new IVector(3);
+    propagDirection.setElement(0, Math.sin(angle));
+    propagDirection.setElement(1, Math.cos(angle));
+    propagDirection.setElement(2, angle);
+
+    return propagDirection;
 
   }
 

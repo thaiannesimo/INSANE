@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstMode
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.FailureCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -95,7 +96,9 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     super.updateConstitutivesVariables(e, am, mat, cv, previous);
 
-    criterion = new PrincipalStress();
+    // criterion = new PrincipalStress();
+    criterion = new VonMisesCriterion();
+
     this.setCriterion(criterion);
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
@@ -125,19 +128,20 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       double materialResistance = criterion.materialResistanceCalc();
       //
       double alfa = criterion.principalDirection();
-      IVector principalD = new IVector(2);
-      principalD.setElement(0, Math.sin((-1)*alfa));
-      principalD.setElement(1, Math.cos((-1)*alfa));
+      IVector principalD = new IVector(3);
+      principalD.setElement(0, Math.sin((-1) * alfa));
+      principalD.setElement(1, Math.cos((-1) * alfa));
+      principalD.setElement(2, alfa);
 
       cv.put("PrincipalDirection", principalD);
-      //
-      // if (v > materialResistance) {
-      // cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-      // }
 
-      if (d > 0.95) {
-        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-      }
+//      if (v > materialResistance) {
+//        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+//      }
+
+       if (d > 0.95) {
+       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+       }
 
     }
 

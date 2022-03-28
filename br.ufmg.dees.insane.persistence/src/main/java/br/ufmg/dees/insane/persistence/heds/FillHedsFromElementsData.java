@@ -583,6 +583,7 @@ public class FillHedsFromElementsData {
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.TriangularDiscreteCrack.T3")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.TriangularDiscreteCrack.T6")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularCell.T3")) {
               solid.setValue("Shape", "T3");
