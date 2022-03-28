@@ -38,11 +38,8 @@ public class GmeshFileGenerator {
     double distributionFactor = 0.2;
     String particleType = ParticleGenerator.CIRCULAR;
 
-    double matrixE = 32000.0;
-    double matrixNu = 0.2;
-
-    double particlesE = 100000.0;
-    double particlesNu = 0.2;
+    double matrixMeshSize = 1.0;
+    double particleMeshSize = 3.0;
     
     String distributionType = ParticleGenerator.CONTINUOUS;
     
@@ -60,7 +57,7 @@ public class GmeshFileGenerator {
     
     pg.init();
     
-    generateGmeshFile(pg);
+    generateGmeshFile(pg, matrixMeshSize, particleMeshSize);
       
 
   }
@@ -93,7 +90,7 @@ public class GmeshFileGenerator {
     return boundary;
   }
   
-  public static void generateGmeshFile(ParticleGenerator pg) {
+  public static void generateGmeshFile(ParticleGenerator pg, double matrixMeshSize, double particleMeshSize) {
     try {
       String path =  System.getProperty("user.home") + "\\Desktop\\file.geo";
       File file = new File(path);
@@ -106,8 +103,8 @@ public class GmeshFileGenerator {
       fileWriter.append(text);
       fileWriter.append("SetFactory(\"OpenCASCADE\");\n");
       
-      insertParticles(pg, fileWriter);
-      insertBoundary(pg, fileWriter);
+      insertParticles(pg, fileWriter, particleMeshSize);
+      insertBoundary(pg, fileWriter, matrixMeshSize);
       
       
       
@@ -125,7 +122,7 @@ public class GmeshFileGenerator {
     }
   }
   
-  public static void insertParticles(ParticleGenerator pg, FileWriter fileWriter) {
+  public static void insertParticles(ParticleGenerator pg, FileWriter fileWriter, double particleMeshSize) {
     try {
       ArrayList<Particle> particles = pg.getParticleList();
       for (int i = 0; i<particles.size(); i++) {
@@ -146,13 +143,22 @@ public class GmeshFileGenerator {
           text = "Plane Surface(" + particleLabel + ") = {" + particleLabel + "};\n";
           fileWriter.append(text);
       }
+      fileWriter.append("//+ \n");
+      String text = "Characteristic Length {";
+      for (int i = 0; i<particles.size(); i++) {
+        Particle particle = particles.get(i);
+        text += particle.getLabel() + ",";
+      }
+      text = text.substring(0,text.length()-1);
+      text += "} = " + particleMeshSize + ";\n";
+      fileWriter.append(text);
     } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();
     }
   }
   
-  public static void insertBoundary(ParticleGenerator pg, FileWriter fileWriter) {
+  public static void insertBoundary(ParticleGenerator pg, FileWriter fileWriter, double matrixMeshSize) {
     LinkedList<Vertex> vertexes = pg.getHalfEdgeDataStructure().getVerticesList();
     try {
       fileWriter.append("// Filling the boundary \n");
@@ -164,7 +170,7 @@ public class GmeshFileGenerator {
         vertex.setId(vertexId);
           fileWriter.append("//+ \n");
           String text = "Point(" + vertex.getId() + ") = {" + vertex.getCoords().getX() + 
-              ", " + vertex.getCoords().getY() + ", " + vertex.getCoords().getZ() + ", 1.0};";
+              ", " + vertex.getCoords().getY() + ", " + vertex.getCoords().getZ() + ", " + matrixMeshSize + "};";
           fileWriter.append(text + "\n");
         }
       
