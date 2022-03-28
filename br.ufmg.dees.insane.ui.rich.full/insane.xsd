@@ -612,6 +612,45 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
+<<<<<<< HEAD
+=======
+		<xs:element minOccurs="0" ref="C11" />
+		<xs:element minOccurs="0" ref="C12" />
+		<xs:element minOccurs="0" ref="C13" />
+		<xs:element minOccurs="0" ref="C14" />
+		<xs:element minOccurs="0" ref="C15" />
+		<xs:element minOccurs="0" ref="C16" />
+		<xs:element minOccurs="0" ref="C21" />
+		<xs:element minOccurs="0" ref="C22" />
+		<xs:element minOccurs="0" ref="C23" />
+		<xs:element minOccurs="0" ref="C24" />
+		<xs:element minOccurs="0" ref="C25" />
+		<xs:element minOccurs="0" ref="C26" />
+        <xs:element minOccurs="0" ref="C31" />
+		<xs:element minOccurs="0" ref="C32" />
+		<xs:element minOccurs="0" ref="C33" />
+		<xs:element minOccurs="0" ref="C34" />
+		<xs:element minOccurs="0" ref="C35" />
+		<xs:element minOccurs="0" ref="C36" />
+		<xs:element minOccurs="0" ref="C41" />
+		<xs:element minOccurs="0" ref="C42" />
+		<xs:element minOccurs="0" ref="C43" />
+		<xs:element minOccurs="0" ref="C44" />
+		<xs:element minOccurs="0" ref="C45" />
+		<xs:element minOccurs="0" ref="C46" />
+        <xs:element minOccurs="0" ref="C51" />
+		<xs:element minOccurs="0" ref="C52" />
+		<xs:element minOccurs="0" ref="C53" />
+		<xs:element minOccurs="0" ref="C54" />
+		<xs:element minOccurs="0" ref="C55" />
+		<xs:element minOccurs="0" ref="C56" />
+        <xs:element minOccurs="0" ref="C61" />
+		<xs:element minOccurs="0" ref="C62" />
+		<xs:element minOccurs="0" ref="C63" />
+		<xs:element minOccurs="0" ref="C64" />
+		<xs:element minOccurs="0" ref="C65" />
+	    <xs:element minOccurs="0" ref="C66" />
+>>>>>>> refs/heads/MicropolarHomogenization
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -797,6 +836,7 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
+<<<<<<< HEAD
   
   <xs:element name="EnergeticDegradationFunction">
   	<xs:complexType>
@@ -833,6 +873,46 @@
   <xs:element name="XI" type="xs:double"/>
 
 
+=======
+  <xs:element name="C11" type="xs:double" />
+  <xs:element name="C12" type="xs:double" />
+  <xs:element name="C13" type="xs:double" />
+  <xs:element name="C14" type="xs:double" />
+  <xs:element name="C15" type="xs:double" />
+  <xs:element name="C16" type="xs:double" />
+  <xs:element name="C21" type="xs:double" />
+  <xs:element name="C22" type="xs:double" />
+  <xs:element name="C23" type="xs:double" />
+  <xs:element name="C24" type="xs:double" />
+  <xs:element name="C25" type="xs:double" />
+  <xs:element name="C26" type="xs:double" />
+  <xs:element name="C31" type="xs:double" />
+  <xs:element name="C32" type="xs:double" />
+  <xs:element name="C33" type="xs:double" />
+  <xs:element name="C34" type="xs:double" />
+  <xs:element name="C35" type="xs:double" />
+  <xs:element name="C36" type="xs:double" />
+  <xs:element name="C41" type="xs:double" />
+  <xs:element name="C42" type="xs:double" />
+  <xs:element name="C43" type="xs:double" />
+  <xs:element name="C44" type="xs:double" />
+  <xs:element name="C45" type="xs:double" />
+  <xs:element name="C46" type="xs:double" />
+  <xs:element name="C51" type="xs:double" />
+  <xs:element name="C52" type="xs:double" />
+  <xs:element name="C53" type="xs:double" />
+  <xs:element name="C54" type="xs:double" />
+  <xs:element name="C55" type="xs:double" />
+  <xs:element name="C56" type="xs:double" />
+  <xs:element name="C61" type="xs:double" />
+  <xs:element name="C62" type="xs:double" />
+  <xs:element name="C63" type="xs:double" />
+  <xs:element name="C64" type="xs:double" />
+  <xs:element name="C65" type="xs:double" />
+  <xs:element name="C66" type="xs:double" />
+
+
+>>>>>>> refs/heads/MicropolarHomogenization
   <xs:element name="ShearProperties">
     <xs:complexType>
       <xs:all>

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.util.geometry;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a circle.
@@ -41,6 +42,8 @@ public class Circle extends Curve implements Serializable {
   private IPoint3d pStart;
   private IPoint3d[] auxiliarPoints;
   private int drawPlane = 1;
+  
+  private double radius;
 
   /** The default constructor. */
   public Circle() {
@@ -56,6 +59,22 @@ public class Circle extends Curve implements Serializable {
     this.pStart = pStart;
     this.makeAuxiliarPoints();
   }
+  
+  /**
+   * Alternative to instantiate the Circle, using the center and the radius.
+   *  
+   * @param center The circle center.
+   * @param radius The circle radius.
+   */
+  public Circle(IPoint3d center, double radius) {
+    this.pCenter = center;
+    this.radius = radius;
+    pStart = new IPoint3d();
+    this.pStart.setX(this.pCenter.getX() - this.radius);
+    this.pStart.setY(this.pCenter.getY());
+    this.pStart.setZ(this.pCenter.getZ());
+    this.makeAuxiliarPoints();
+  }
 
   /**
    * Constructor.
@@ -69,6 +88,9 @@ public class Circle extends Curve implements Serializable {
     this.drawPlane = dp;
     this.makeAuxiliarPoints();
   }
+  
+  
+
 
   /**
    * Returns the center.
@@ -94,6 +116,15 @@ public class Circle extends Curve implements Serializable {
     double r = this.pCenter.distance(this.pStart);
     return r;
   }
+  
+  /** Alternative method to get the radius if the Circle was instantiated with
+   * the information of radius and pCenter.
+   * 
+   * @return the radius
+   */
+  public double getRadius2() {
+    return this.radius;
+  }
 
   /**
    * Returns the pStart.
@@ -102,7 +133,7 @@ public class Circle extends Curve implements Serializable {
   public IPoint3d getPStart() {
     return pStart;
   }
-
+  
   /**
    * Sets the pStart.
    * @param start the pStart to set
@@ -110,7 +141,7 @@ public class Circle extends Curve implements Serializable {
   public void setPStart(IPoint3d start) {
     pStart = start;
   }
-
+   
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
@@ -420,5 +451,27 @@ public class Circle extends Curve implements Serializable {
   public void setDrawPlane(int drawPlane) {
     this.drawPlane = drawPlane;
   }
+  
+  /**
+   * Divide this Circle in numberDiv points.
+   * 
+   * @author Marcella Andrade e Humberto Monteiro
+   * 
+   * @param numberDiv number of divisions to discretize the circle perimeter. 
+   * @return An ArrayList filled with IPoint3d points in the circle boundary.
+   */
+  public ArrayList<IPoint3d> divideCircle(int numberDiv) {
+    ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>(numberDiv);
+    double angle = 0.0;
+    for (int i = 0; i < numberDiv; i++) {
+      double coordX = Math.cos(angle) * this.getRadius() + this.pCenter.getX();
+      double coordY = Math.sin(angle) * this.getRadius() + this.pCenter.getY();
+      IPoint3d point = new IPoint3d(coordX, coordY, 0.0);
+      boundaryPoints.add(i, point);
+      angle += 2.0 * Math.PI / numberDiv;
+    }
+    return boundaryPoints;
+  }
 
+ 
 }

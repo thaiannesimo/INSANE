@@ -163,6 +163,8 @@ public abstract class Degeneration implements Serializable {
    */
   public Degeneration() {
   }
+  
+  private String phaseOfThisDgn; // related to RandomDegenerationModel
 
   /**
    * Returns the label of this Degeneration.
@@ -596,4 +598,14 @@ public abstract class Degeneration implements Serializable {
   public void setDiscontinuitySurface(String s, IVector n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  //END_CHANGE
+
+  public String getPhaseOfThisDgn() {
+    return phaseOfThisDgn;
+  }
+  
+  public void setPhaseOfThisDgn(String phaseOfThisDgn) {
+    this.phaseOfThisDgn = phaseOfThisDgn;
+  }
+  
 }

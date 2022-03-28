@@ -1,0 +1,984 @@
+package br.ufmg.dees.insane.geometry.particlegenerator;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
+
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Locale;
+import java.util.Random;
+
+/**
+ * This class represents a data manager for random particle distributions. It
+ * pre-processes the input data and provides the Model with the particle
+ * distribution information needed. The class uses a stochastic heuristic
+ * algorithm (take-and-place algorithm) to create and position particles inside
+ * a domain, one-by-one.
+ * 
+ * <p>References:
+ * 
+ * <p>Wang, Z., Kwan, A. and Chan, H., 1999. ‘Mesoscopic study of concrete i:
+ * generation of random aggregate structure and finite element mesh’. Computers
+ * & Structures, vol. 70(5), pp. 533-544.
+ * 
+ * <p>Wriggers, P. and Moftah, S., 2006. ‘Mesoscale models for concrete:
+ * Homogenization and damage behavior’. Finite Elements in Analysis and Design,
+ * vol. 42(7), pp. 623-636.
+ * 
+ * @author Humberto Monteiro
+ * Modified in March, 24th, 2022 by Hugo MOuro Leão
+ */
+public class ParticleGenerator {
+  
+    // # BEGIN PUBLIC STATIC FINAL VARIABLES
+    // Particle types
+    public static final String CIRCULAR = "CircularParticle";
+    public static final String POLYGONAL = "PolygonalParticle";
+    
+    // Distribution types (grading curve type)
+    public static final String CONTINUOUS = "Continuous";
+    public static final String PRESCRIBED = "Prescribed";
+    // # END PUBLIC STATIC FINAL VARIABLES
+
+    // # BEGIN INPUT DATA ATTRIBUTES #
+    /** Distribution type ('Continuous' or 'Prescribed'). */
+    private String distributionType;
+
+    // Continuous curve parameters
+    /** Superior sieve bound. */
+    private double maxSieveSize;
+
+    /** Inferior sieve bound. */
+    private double minSieveSize;
+
+    /** The exponent of the Fuller's granulometric curve. */
+    private double fullerExp;
+
+    // Prescribed curve parameters
+    /** Particles sizes (ex: sieves from a granulometric test). */
+    private ArrayList<Double> prescribedSizes;
+
+    /** Passing percentage through each size (sieve). */
+    private ArrayList<Double> prescribedPercentage;
+
+    // Common parameters
+    /** The numerical model id. */
+    private String numericalModel;
+
+    /** The numerical treatment type id. */
+    private String numericalTreatType;
+
+    /** Particle's fraction (area or volume fraction of particles). For coarse
+     *  aggregates in concrete: ~0.4-0.5 (see Wang et al. (1999)). */
+    private double particleFraction;
+
+    /** Factor which determines the minimum width of matrix around the particles.*/
+    private double distributionFactor;
+
+    /** The type of particles used. Ex: SphericalParticle. */
+    private String particleType;
+
+    /** List of materials of the particles. */
+    private ArrayList<String> materialLabels;
+
+    /** List of materials of the particles. */
+    private ArrayList<String> degenerationLabels;
+
+    /** List of sides and angular and radial deviation parameters for irregular particles. */
+    private ArrayList<Double> irregularityParameters;
+    // # END INPUT DATA ATTRIBUTES #
+
+    // # BEGIN SPECIFIC DATA MANAGER ATTRIBUTES #
+    /** A list of placed particles. */
+    private ArrayList<Particle> particleList = new ArrayList<>();
+
+    /** The half edge data structure of the model. Used to perform geometric checks. */
+    private HalfEdgeDataStructure heds;
+
+    // Some global variables for the summary
+    private double area;
+    private double leftArea;
+    private long startTime;
+    private long endTime;
+    // # END SPECIFIC DATA MANAGER ATTRIBUTES #
+
+    // # BEGIN CONSTRUCTORS #
+    /** The default constructor. */
+    public ParticleGenerator() {
+
+    }
+    // # END CONSTRUCTORS #
+
+    // # BEGIN CLASS METHODS #
+    public void init() {
+      System.out.println("\nGenerating particles...");
+      startTime = System.currentTimeMillis();
+      takeAndPlace();
+      endTime = System.currentTimeMillis();
+      System.out.println(getPlaceProcessSummary());
+
+    }
+
+    /**
+     * This method generates and places random size and position particles inside
+     * the domain of the model. It uses a heuristic-stochastic algorithm
+     * (take-and-place algorithm) to place the random particles one by one.
+     * 
+     * <p>Three conditions are necessary:
+     * 
+     * <p>(1) The random particle position must lie inside the domain;
+     * 
+     * <p>(2) The distances particle-to-particle and particle-to-boundary must
+     * respect a minimum width;
+     * 
+     * <p>(3) The particles cannot overlap.
+     * 
+     * <p>Condition (1) is verified by a 'point-in-polygon'-like algorithm.
+     * Conditions (2) and (3) are checked by enlarging the size of the current
+     * particle by a factor (1 + distributionFactor) which represents a distance
+     * limiter. Smaller factor values lead to more packed distributions.
+     * 
+     * <p>Attention should be paid to the values of particleFraction and
+     * distributionFactor. Larger particleFraction(s) demand smaller
+     * distributionFactor(s). In general, bad prescribed grading curves, i.e.,
+     * open and gap gradations, cause problems in the placement process.
+     * 
+     * <p>(see Wang, Z., Kwan, A. and Chan, H. (1999); Wriggers, P. and Moftah, S.
+     * (2006))
+     * 
+     */
+    public void takeAndPlace() {
+
+      // Some initial parameters
+      ArrayList<Double> gradingInterval = getGradingInterval();
+
+        // # BEGIN TAKE PROCESS #
+        double remainingArea = 0;
+
+        // Picking the domain
+        ArrayList<Edge> boundaryEdges = this.heds.getBoundaryEdges();
+        ArrayList<Vertex> boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
+
+        // Getting the domain bounding box
+        double[] boundBox = ComputationalGeometry.getAxisAlignedBoundingBox(boundaryVertices);
+        double minX = boundBox[0];
+        double maxX = boundBox[1];
+        double minY = boundBox[2];
+        double maxY = boundBox[3];
+
+        // Getting the domain area
+        ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>();
+        for (Vertex boundVert : boundaryVertices) {
+          // Changing Vertex to IPoint3d
+          IPoint3d boundPoint = boundVert.getCoords();
+          boundaryPoints.add(boundPoint);
+        }
+        double domainArea = ComputationalGeometry.getPolygonArea(boundaryPoints);
+
+        for (int i = 0; i < gradingInterval.size(); i++) {
+
+          // Checking if all the sieves were used
+          if ((i + 1) == gradingInterval.size()) {
+            break;
+          }
+
+          // Picking the grading segment
+          double currentSieveSize = gradingInterval.get(i);
+          double nextSieveSize = gradingInterval.get(i + 1);
+
+          // Computing the area of particles to be generated in the grading
+          // segment
+          double segmentArea = 0.0;
+          switch (distributionType) { 
+            case ParticleGenerator.CONTINUOUS:
+
+              double currentPassingPercentage = getPassingPercentage(currentSieveSize, this.maxSieveSize,
+                  this.minSieveSize, this.fullerExp);
+              double nextPassingPercentage = getPassingPercentage(nextSieveSize, this.maxSieveSize, this.minSieveSize,
+                  this.fullerExp);
+              double maxPassingPercentage = getPassingPercentage(this.maxSieveSize, this.maxSieveSize, this.minSieveSize,
+                  this.fullerExp);
+              double minPassingPercentage = getPassingPercentage(this.minSieveSize, maxPassingPercentage,
+                  this.minSieveSize, this.fullerExp);
+              double segmentPercentage = (currentPassingPercentage - nextPassingPercentage)
+                  / (maxPassingPercentage - minPassingPercentage);
+              segmentArea = segmentPercentage * this.particleFraction * domainArea;
+              break;
+
+            case ParticleGenerator.PRESCRIBED:
+
+              currentPassingPercentage = getPassingPercentage(currentSieveSize, this.prescribedSizes,
+                  this.prescribedPercentage);
+              nextPassingPercentage = getPassingPercentage(nextSieveSize, this.prescribedSizes,
+                  this.prescribedPercentage);
+              segmentPercentage = (currentPassingPercentage - nextPassingPercentage);
+              segmentArea = segmentPercentage * this.particleFraction * domainArea;
+              break;
+
+            default:
+              break;
+          }
+
+          // Adding the remaining area from the previous segment to the current
+          // segment
+          double currentArea = segmentArea + remainingArea;
+          remainingArea = currentArea;
+          double particleArea = 0;
+
+          /*
+           * For simplicity, the inferior bound area is equivalent to the area of
+           * a CircularParticle, regardless the particleType.
+           */
+          Particle inferiorBound = this.createParticle(ParticleGenerator.CIRCULAR, nextSieveSize / 2);
+          double inferiorBoundArea = inferiorBound.getArea();
+
+          /*
+           * While the remaining area is greater than the smaller particle in the
+           * grading segment, create new particles
+           */
+          placeLoop: while (remainingArea >= inferiorBoundArea) {
+
+            // # BEGIN PLACE PROCESS #
+
+            // Generating a random position inside the domain bounding box
+            double randX = Math.random();
+            double randY = Math.random();
+
+            // Random coordinates for the position of the particle
+            double coordX = minX + randX * (maxX - minX);
+            double coordY = minY + randY * (maxY - minY);
+            IPoint3d position = new IPoint3d(coordX, coordY, 0);
+
+            // Checking if the generated coordinates are inside the original
+            // domain
+            boolean isPointInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, position);
+
+            if (isPointInside) {
+
+              // Generating a random size particle
+              double randSize = Math.random();
+              double currentSize = nextSieveSize + randSize * (currentSieveSize - nextSieveSize);
+              Particle particle = createParticle(position, currentSize / 2);
+              particleArea = particle.getArea();
+
+              /*
+               * Checking if the generated particle is completely inside the
+               * domain; verifies a minimum distance between particle and
+               * boundary.
+               */
+              boolean isParticleInside = isParticleInside(particle, boundaryEdges, this.distributionFactor);
+
+              if (isParticleInside) {
+
+                // First particle (just add it to the list and start again)
+                if (this.particleList.size() == 0) {
+                  this.particleList.add(particle);
+                  remainingArea -= particleArea;
+
+                  continue placeLoop;
+                }
+
+                // For the other particles, check the overlapping
+                ListIterator<Particle> particleListIter = this.particleList.listIterator();
+                overlapLoop: while (particleListIter.hasNext()) {
+
+                  // Checking if there is overlapping
+                  Particle particleFromList = particleListIter.next();
+                  boolean overlap = checkOverlap(particle, particleFromList);
+
+                  /*
+                   * If the current particle overlap any already placed particle
+                   * in the list, break this inner loop
+                   */
+                  if (overlap) {
+                    continue placeLoop;
+                    // TODO Verify: resize the particles
+
+                  } // end if overlap check
+
+                } // end while particlListIterator (overlapLoop)
+
+                /*
+                 * Add the particle to the list and subtract the particle area
+                 * from the remaining area
+                 */
+                remainingArea -= particleArea;
+                this.particleList.add(particle);
+
+              } else {
+                continue placeLoop;
+
+              } // end if isParticleInside
+
+            } else {
+              continue placeLoop;
+
+            } // end if isPointInside
+
+          } // end while placeLoop
+
+        } // end for gradingInterval
+
+        // For the summary
+        leftArea = remainingArea;
+        area = domainArea;
+
+    }
+
+    /**
+     * This method checks whether a particle overlaps another already placed
+     * particle.
+     * 
+     * @param particle The current generated particle.
+     * @param particleFromList Another particle.
+     * @return <code>true</code> if there are any overlapping or
+     *         <code>false</code> otherwise.
+     */
+    public boolean checkOverlap(Particle particle, Particle particleFromList) {
+      boolean overlap = false;
+
+      if (particle instanceof CircularParticle) {
+        // Getting a particle from the list
+        IPoint3d center1 = particleFromList.getPosition();
+        double radius1 = particleFromList.getCharacteristicDimension();
+
+        // The current particle
+        IPoint3d center2 = particle.getPosition();
+        double radius2 = particle.getCharacteristicDimension();
+
+        overlap = ComputationalGeometry.checkCircleOverlapCircle(center1, radius1, center2, radius2,
+            this.distributionFactor);
+      }
+
+      if (particle instanceof PolygonalParticle) {
+        // Extracting the shape and the charact. dim. of a particle from the list
+        ArrayList<IPoint3d> poly1 = ((IPolygon) particleFromList.getShape()).getPointsList();
+        double charactDim1 = particleFromList.getCharacteristicDimension();
+
+        // Extracting the shape and the charact. dim. of the current particle
+        ArrayList<IPoint3d> poly2 = ((IPolygon) particle.getShape()).getPointsList();
+        double charactDim2 = particle.getCharacteristicDimension();
+
+        /*
+         * Picking the smaller characteristic dimension to set the tolerance
+         * distance in the next method
+         */
+        double minCharactDim = Math.min(charactDim1, charactDim2);
+
+        // Triggering the computational geometry method to perform the check
+        overlap = ComputationalGeometry.checkPolygonOverlapPolygon(poly1, poly2, this.distributionFactor, minCharactDim);
+      }
+
+      return overlap;
+    }
+
+    /**
+     * Verifies whether a particle is inside a domain or not.
+     * 
+     * @param particle The particle in case.
+     * @param boundaryEdges The boundary of the domain.
+     * @param minDistLimiter A minimum distance limiter.
+     * @return <code>true</code> if it is inside; <code>false</code> otherwise.
+     */
+    public boolean isParticleInside(Particle particle, ArrayList<Edge> boundaryEdges, double minDistLimiter) {
+      boolean isParticleInside = false;
+
+      if (particle instanceof CircularParticle) {
+        // Triggering the computational geometry method to perform the check
+        isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(),
+            particle.getCharacteristicDimension(), boundaryEdges, minDistLimiter);
+      }
+
+      if (particle instanceof PolygonalParticle) {
+        // Extracting the shape of the particle
+        ArrayList<IPoint3d> points = ((IPolygon) particle.getShape()).getPointsList();
+
+        // Triggering the computational geometry method to perform the check
+        isParticleInside = ComputationalGeometry.checkPolygonInsidePolygon(points, boundaryEdges, minDistLimiter,
+            particle.getCharacteristicDimension());
+      }
+
+      return isParticleInside;
+    }
+
+    /**
+     * Returns a list containing the grading interval based on the distribution
+     * type ('Continuous' or 'Prescribed').
+     * 
+     * @return The list containing all the sieves within a given series.
+     */
+    public ArrayList<Double> getGradingInterval() {
+      ArrayList<Double> gradingInterval = new ArrayList<Double>();
+
+      switch (this.distributionType) {
+        case ParticleGenerator.CONTINUOUS:
+          ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
+          int maxSieveIndex = sievesList.indexOf(this.maxSieveSize);
+          int minSieveIndex = sievesList.indexOf(this.minSieveSize);
+          gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, minSieveIndex + 1));
+          break;
+
+        case ParticleGenerator.PRESCRIBED:
+          gradingInterval = this.prescribedSizes;
+          break;
+
+        default:
+          break;
+      }
+
+      return gradingInterval;
+    }
+
+    // TODO alterar getPassingPercentage: passar distributionType e
+    // currentSieveSize
+    // e dentro do método fazer o devido tratamento
+    // !!acho que vou deixar assim mesmo!!
+    /**
+     * Returns the passing percentage of particles through a sieve size.
+     * 'Continuous' granulometric curve.
+     * 
+     * @param currentSieveSize The size of the current sieve.
+     * @param maxSieveSize The maximum sieve size of the particle distribution.
+     * @param minSieveSize The minimum sieve size of the particle distribution.
+     * @param exponent The exponent of the granulometric formula. (0.45 < n < 0.70
+     *        see Wriggers and Moftah (2006)).
+     * @return The passing percentage of particles.
+     */
+    public double getPassingPercentage(double currentSieveSize, double maxSieveSize, double minSieveSize,
+        double exponent) {
+      double percentage;
+      percentage = Math.pow((currentSieveSize - minSieveSize) / (maxSieveSize - minSieveSize), exponent);
+      return percentage;
+    }
+
+    /**
+     * Returns the passing percentage of particles through a sieve size.
+     * 'Prescribed' granulometric curve.
+     * 
+     * @param currentSieveSize The size of the current sieve.
+     * @param sieves List of prescribed sieves.
+     * @param passPerc List of prescribed passing percentages.
+     * @return The passing percentage of particles.
+     */
+    public double getPassingPercentage(double currentSieveSize, ArrayList<Double> sieves, ArrayList<Double> passPerc) {
+      int currentSieveIndex = sieves.indexOf(currentSieveSize);
+      double percentage = passPerc.get(currentSieveIndex);
+      return percentage;
+    }
+    
+    /**
+     * Creates a particle with some prescribed properties.
+     * 
+     * @param type The particle type (geometry).
+     * @param characteristicDimension The characteristic dimension of the
+     *        particle.
+     * @return A particle.
+     */
+    public Particle createParticle(String type, double characteristicDimension) {
+      Particle particle = null;
+
+      if (type.equals(CircularParticle.class.getSimpleName())) {
+        particle = new CircularParticle(characteristicDimension);
+      }
+
+      if (type.equals(PolygonalParticle.class.getSimpleName())) {
+        particle = new PolygonalParticle(characteristicDimension);
+      }
+
+      return particle;
+    }
+
+
+    /**
+     * Creates a particle with some prescribed properties.
+     * 
+     * @param position The particle position.
+     * @param characteristicDimension The characteristic dimension of the
+     *        particle.
+     * @return A particle.
+     */
+    public Particle createParticle(IPoint3d position, double characteristicDimension) {
+      Particle particle = null;
+
+      if (this.particleType.equals(CircularParticle.class.getSimpleName())) {
+        particle = new CircularParticle(position, characteristicDimension);
+      }
+
+      if (this.particleType.equals(PolygonalParticle.class.getSimpleName())) {
+        /*
+         * Crossover between WANG, Z. ET AL. (1999) and MIKE OUNSWORTH's
+         * suggestion to generate random shaped polygons (https://goo.gl/Qu21i9)
+         */
+        // Some variables
+        int numVerts = this.irregularityParameters.get(0).intValue();
+        double angularDelta = this.irregularityParameters.get(1).doubleValue();
+        double radialDelta = this.irregularityParameters.get(2).doubleValue();
+        double[] angleSteps = new double[numVerts];
+        double lowerAng = (2 * Math.PI / numVerts) - angularDelta;
+        double upperAng = (2 * Math.PI / numVerts) + angularDelta;
+        Random random = new Random();
+
+        // Generating n angle steps
+        double sum = 0.0;
+        for (int i = 0; i < numVerts; i++) {
+          double angIncrement = lowerAng + (upperAng - lowerAng) * random.nextDouble();
+          angleSteps[i] = angIncrement;
+          sum += angIncrement;
+        }
+
+        // Normalizing the steps so that point 0 and point n+1 are the 'same'
+        double normFactor = sum / (2 * Math.PI);
+        for (int i = 0; i < numVerts; i++) {
+          angleSteps[i] = angleSteps[i] / normFactor;
+        }
+
+        // Generating the polygon vertices
+        ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+        double angle = 2 * Math.PI * random.nextDouble();
+        for (int i = 0; i < numVerts; i++) {
+          double radius = characteristicDimension + random.nextGaussian() * radialDelta;
+          double coordX = position.getX() + radius * Math.cos(angle);
+          double coordY = position.getY() + radius * Math.sin(angle);
+          IPoint3d point = new IPoint3d(coordX, coordY, 0);
+          points.add(point);
+          angle += angleSteps[i];
+        }
+
+        /*
+         * Creating a IrregularParticle; its 'characteristicDimension' is taken as
+         * the average radius of a circumscribed circle centered in 'position'
+         */
+        particle = new PolygonalParticle(position, points, characteristicDimension);
+      }
+
+      return particle;
+    }
+
+    /**
+     * Prints a summary of the particle placement process. The print format was
+     * constructed to plot the particles in OCTAVE/MATLAB for test.
+     */
+    public String getPlaceProcessSummary() {
+
+      // Number format (0.000)
+      NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+      numberFormat.setMaximumFractionDigits(3);
+      numberFormat.setMinimumFractionDigits(3);
+
+      String summary = "\n% ****** LIST OF PLACED PARTICLES ******\n";
+
+      summary += "\n% Number of particles: " + this.particleList.size() + "\n";
+
+      // Place ratio
+      double particleFraction = this.particleFraction;
+      double placeRatio = (particleFraction * area - leftArea) / (particleFraction * area);
+
+      summary += "\n% Place ratio: " + placeRatio + "\n";
+
+      // Take and place duration
+      long time = endTime - startTime;
+      summary += "\n% Take-and-place duration: " + numberFormat.format(time) + "ms \n";
+
+      // Preparing the string
+      if (this.particleType.equals(ParticleGenerator.CIRCULAR)) {
+        summary += "\n% Particle type: 'CircularParticle' \n";
+        summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
+        summary += "\np=[";
+        for (int i = 0; i < this.particleList.size(); i++) {
+          Particle p = this.particleList.get(i);
+          summary += "\n " + numberFormat.format(p.getPosition().getX()) + " "
+              + numberFormat.format(p.getPosition().getY()) + " " + numberFormat.format(p.getCharacteristicDimension());
+        }
+        summary += "];";
+      }
+
+      if (this.particleType.equals(ParticleGenerator.POLYGONAL)) {
+        /*
+         * The first point of a particle is placed in the end of the particle list
+         * to plot the particles in OCTAVE/MATLAB more easily.
+         */
+        summary += "\n% Particle type: 'PolygonalParticle' \n";
+        summary += "\n% -- PARTICLE VERTICES COORDINATES <X,Y> -- \n";
+
+        String first = "";
+        String name = "";
+        for (int i = 0; i < this.particleList.size(); i++) {
+          Particle p = this.particleList.get(i);
+          ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
+          String point = "";
+          for (int j = 0; j < shape.size(); j++) {
+            IPoint3d pt = shape.get(j);
+            name = "\np" + (i + 1) + "=[";
+            if (j == 0) {
+              first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
+            }
+            point += numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY()) + "\n";
+          }
+          summary += name + point + first + "];\n";
+        }
+
+        summary += "\np=[";
+        for (int i = 0; i < this.particleList.size(); i++) {
+          summary += "p" + (i + 1) + ";";
+        }
+        summary += "];\n";
+
+        summary += "\n% MINIMUM BOUNDING BOX OF EACH PARTICLE";
+        String aux = "\nmmb=[";
+        for (int i = 0; i < this.particleList.size(); i++) {
+          Particle p = this.particleList.get(i);
+          ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
+          ArrayList<IPoint3d> hull = ComputationalGeometry.quickHull(shape);
+          ArrayList<IPoint3d> mmb = ComputationalGeometry.getMinimumBoundingBox(hull);
+          String point = "";
+          for (int j = 0; j < mmb.size(); j++) {
+            IPoint3d pt = mmb.get(j);
+            name = "\nmmb" + (i + 1) + "=[";
+            if (j == 0) {
+              first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
+            }
+            point += numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY()) + "\n";
+          }
+          summary += name + point + first + "];\n";
+
+          aux += "mmb" + (i + 1) + ";";
+        }
+        aux += "];\n";
+
+        summary += aux;
+
+      }
+
+      // System.out.println(summary);
+
+      return summary;
+
+    }
+
+    // # BEGIN GETTERS AND SETTERS #
+    /**
+     * Returns the placed particles.
+     * 
+     * @return A list containing the placed particles.
+     */
+    public ArrayList<Particle> getParticleList() {
+      return particleList;
+    }
+
+    /**
+     * Sets a list of particles.
+     * 
+     * @param particleList A list containing particles.
+     */
+    public void setParticleList(ArrayList<Particle> particleList) {
+      this.particleList = particleList;
+    }
+
+    /**
+     * Returns the inputed maximum sieve size. 'Continuous' grading curve
+     * parameter.
+     * 
+     * @return The largest input sieve size.
+     */
+    public double getMaxSieveSize() {
+      return maxSieveSize;
+    }
+
+    /**
+     * Sets the maximum sieve size. 'Continuous' grading curve parameter.
+     * 
+     * @param maxSieveSize The largest input sieve size.
+     */
+    public void setMaxSieveSize(double maxSieveSize) {
+      this.maxSieveSize = maxSieveSize;
+    }
+
+    /**
+     * Returns the inputed minimum sieve size. 'Continuous' grading curve
+     * parameter.
+     * 
+     * @return The smaller input sieve size.
+     */
+    public double getMinSieveSize() {
+      return minSieveSize;
+    }
+
+    /**
+     * Sets the minimum sieve size. 'Continuous' grading curve parameter.
+     * 
+     * @param minSieveSize The smaller input sieve size.
+     */
+    public void setMinSieveSize(double minSieveSize) {
+      this.minSieveSize = minSieveSize;
+    }
+
+    /**
+     * Returns the numerical model id which would be used to solve the problem.
+     * 
+     * @return The numerical model id.
+     */
+    public String getNumericalModelId() {
+      return numericalModel;
+    }
+
+    /**
+     * Sets the numerical model id which would be used to solve the problem.
+     * 
+     * @param numericalModel A numerical model id.
+     */
+    public void setNumericalModelId(String numericalModel) {
+      this.numericalModel = numericalModel;
+    }
+
+    /**
+     * Returns the numerical treatment type of the particles.
+     * 
+     * @return The numerical treatment type id.
+     */
+    public String getNumericalTreatTypeId() {
+      return numericalTreatType;
+    }
+
+    /**
+     * Sets the numerical treatment type of the particles.
+     * 
+     * @param numericalTreatType The numerical treatment type id.
+     */
+    public void setNumericalTreatTypeId(String numericalTreatType) {
+      this.numericalTreatType = numericalTreatType;
+    }
+
+    /**
+     * Returns the inputed particle fraction.
+     * 
+     * @return The particle fraction.
+     */
+    public double getParticleFraction() {
+      return particleFraction;
+    }
+
+    /**
+     * Sets the particle fraction.
+     * 
+     * @param particleFraction A particle fraction.
+     */
+    public void setParticleFraction(double particleFraction) {
+      this.particleFraction = particleFraction;
+    }
+
+    /**
+     * Returns the inputed distribution factor (rules the distance between
+     * particles).
+     * 
+     * @return The distribution factor.
+     */
+    public double getDistributionFactor() {
+      return distributionFactor;
+    }
+
+    /**
+     * Sets the distribution factor.
+     * 
+     * @param distributionFactor The distribution factor
+     */
+    public void setDistributionFactor(double distributionFactor) {
+      this.distributionFactor = distributionFactor;
+    }
+
+    /**
+     * Returns the Fuller's grading curve exponent. 'Continuous' grading curve
+     * parameter.
+     * 
+     * @return The grading curve exponent.
+     */
+    public double getFullerExp() {
+      return fullerExp;
+    }
+
+    /**
+     * Sets the Fuller's grading curve exponent. 'Continuous' grading curve
+     * parameter.
+     * 
+     * @param fullerExp A exponent for the grading curve (0.45 < n < 0.70) see
+     *        Wriggers and Moftah (2006).
+     */
+    public void setFullerExp(double fullerExp) {
+      this.fullerExp = fullerExp;
+    }
+
+    /**
+     * Returns the type of particle of the random distribution.
+     * 
+     * @return The particle type.
+     */
+    public String getParticleType() {
+      return particleType;
+    }
+
+    /**
+     * Sets the particle type of particle of the random distribution.
+     * 
+     * @param particleType A type of particle.
+     */
+    public void setParticleType(String particleType) {
+      this.particleType = particleType;
+    }
+
+    /**
+     * Returns the list of materials used in the random distribution.
+     * 
+     * @return A list of material names.
+     */
+    public ArrayList<String> getMaterialLabels() {
+      return materialLabels;
+    }
+
+    /**
+     * Sets the list of materials to be used in the random distribution. The first
+     * material label in the list refers to the matrix, the other ones to relate
+     * the particles.
+     * 
+     * @param materials A list of material names.
+     */
+    public void setMaterialLabels(ArrayList<String> materials) {
+      this.materialLabels = materials;
+    }
+
+    /**
+     * Returns the list of degenerations used in the random distribution.
+     * 
+     * @return The list of defenerations.
+     */
+    public ArrayList<String> getDegenerationLabels() {
+      return degenerationLabels;
+    }
+
+    /**
+     * Sets the list of degenerations to be used in the random distribution. The
+     * first degeneration label in the list refers to the matrix, the other ones
+     * relate to the particles.
+     * 
+     * @param degenerations A list of degenerations names.
+     */
+    public void setDegenerationLabels(ArrayList<String> degenerations) {
+      this.degenerationLabels = degenerations;
+    }
+
+    /**
+     * Returns the list of prescribed passing percentages through prescribed
+     * sizes. 'Prescribed' grading curve parameter.
+     * 
+     * @return The list list of prescribed percentages.
+     */
+    public ArrayList<Double> getPrescribedPercentage() {
+      return prescribedPercentage;
+    }
+
+    /**
+     * Sets the list of prescribed passing percentages through prescribed sizes.
+     * 'Prescribed' grading curve parameter.
+     * 
+     * @param passingPercentage A list of prescribed passing percentages.
+     */
+    public void setPrescribedPercentage(ArrayList<Double> passingPercentage) {
+      this.prescribedPercentage = passingPercentage;
+    }
+
+    /**
+     * Returns the list of prescribed sizes. 'Prescribed' grading curve parameter.
+     * 
+     * @return The list of prescribed sizes.
+     */
+    public ArrayList<Double> getSizes() {
+      return prescribedSizes;
+    }
+
+    /**
+     * Sets the list of prescribed sizes. 'Prescribed' grading curve parameter.
+     * 
+     * @param sieves A list of prescribed sizes.
+     */
+    public void setSizes(ArrayList<Double> sieves) {
+      this.prescribedSizes = sieves;
+    }
+
+    /**
+     * Returns the distribution type. 'Continuous' or 'Prescribed'.
+     * 
+     * @return The distribution type.
+     */
+    public String getDistributionType() {
+      return distributionType;
+    }
+
+    /**
+     * Sets the distribution type. 'Continuous' or 'Prescribed'.
+     * 
+     * @param distributionType A distribution type.
+     */
+    public void setDistributionType(String distributionType) {
+      this.distributionType = distributionType;
+    }
+
+    /**
+     * Returns the irregular particle parameters. [Number of Sides; Angular
+     * Deviation; Radial Deviation];
+     * 
+     * @return The irregular particle parameters.
+     */
+    public ArrayList<Double> getIrregularityParameters() {
+      return irregularityParameters;
+    }
+
+    /**
+     * Sets the irregular particle parameters. [Number of Sides; Angular
+     * Deviation; Radial Deviation];
+     * 
+     * @param irregularityParameters Irregular particle parameters.
+     */
+    public void setIrregularityParameters(ArrayList<Double> irregularityParameters) {
+      this.irregularityParameters = irregularityParameters;
+    }
+
+    /**
+     * Returns the internal data manager attribute which represents the Half Edge
+     * Data Structure of the model.
+     * 
+     * @return The Half Edge Data Structure of the model.
+     */
+    public HalfEdgeDataStructure getHalfEdgeDataStructure() {
+      return heds;
+    }
+
+    /**
+     * Sets the internal data manager Half Edge Data Structure which represents
+     * the Model.
+     * 
+     * @param heds A Half Edge Data Structure of the model.
+     */
+    public void setHalfEdgeDataStructure(HalfEdgeDataStructure heds) {
+      this.heds = heds;
+    }
+
+    /**
+     * Returns the place ratio, i.e., how much the placed particles occupy the
+     * particleFraction.
+     * 
+     * <p>Ratios close to 0.99 or greater are obtained in general.
+     * 
+     * @return The place ratio.
+     */
+    public double getPlaceRatio() {
+      double particleFraction = this.particleFraction;
+      double placeRatio = (particleFraction * area - leftArea) / (particleFraction * area);
+
+      return placeRatio;
+    }
+    // # END GETTERS AND SETTERS #
+
+
+}
