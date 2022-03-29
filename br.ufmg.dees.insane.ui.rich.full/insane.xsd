@@ -2620,7 +2620,7 @@
         <xs:element minOccurs="1" ref="BemAssembler" />
         <xs:element minOccurs="1" ref="NumberOfThreads" />
         <xs:element minOccurs="1" ref="BoundaryContinuity" />
-        <xs:element ref="CellGenerationCriteria" />
+        <xs:element minOccurs="1" ref="CellGenerationCriteria" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2707,6 +2707,7 @@
   <xs:element name="BemProblemDriver">
     <xs:complexType>
       <xs:all>
+        <xs:element minOccurs="1" ref="FundamentalSolution" />
         <xs:element minOccurs="1" ref="FirstBie" />
         <xs:element minOccurs="1" ref="FirstBieBoundaryFormulation" />
         <xs:element minOccurs="1" ref="FirstBieDomainFormulation" />
@@ -2716,6 +2717,7 @@
       </xs:all>
     </xs:complexType>
   </xs:element>
+  <xs:element name="FundamentalSolution" type="xs:string" />
   <xs:element name="FirstBie" type="xs:string" />
   <xs:element name="FirstBieBoundaryFormulation" type="xs:string" />
   <xs:element name="FirstBieDomainFormulation" type="xs:string" />

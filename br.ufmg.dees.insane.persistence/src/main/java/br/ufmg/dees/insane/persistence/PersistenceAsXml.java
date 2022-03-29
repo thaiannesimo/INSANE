@@ -563,6 +563,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     fillLocalizationAnalysisFromFile(fileName);
     fillProblemDriverFromFile(fileName);
+    if (model instanceof BemModel) {
+      fillBemProblemDriverFromFile(fileName);
+    }
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
     fillNodalDistributionType(fileName);
@@ -572,11 +575,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } else {
       fillNodesListFromFile(fileName);
     }
-
-    if (model instanceof BemModel) {
-      fillBemProblemDriverFromFile(fileName);
-    }
-    
     if (model instanceof MfreeModel) {
       fillInfluenceDomainListFromFile(fileName);
       fillMfreeNodesListFromFile(fileName);
@@ -2231,30 +2229,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       
       // Read "<Model ...>"
       OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
-      OMElement xmlElement;
-      OMElement xmlElement2;
-      OMElement xmlElement3;
+
       
       // Read "<BemProblemDriver ...>"
       OMElement bemProblemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "BemProblemDriver"));
+      OMElement xmlElement;
+      OMElement xmlElement2;
+      OMElement xmlElement3;
 //      if (bemProblemDriverElement == null) {
 //        throw new Exception("Inexistent BemProblemDriver");
 //      }
       if (!(bemProblemDriverElement == null)) {
-        text = bemProblemDriverElement.getText().trim();       
-        pd = ProblemDriver.createInstance(text);
-        ((BemProblemDriver) pd).setLabel(text);
+        pd = ProblemDriver.createInstance("BemProblemDriver");
+        ((BemProblemDriver) pd).setLabel("BemProblemDriver");
 
-        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "FundamentalSolution"));
+        xmlElement = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "FundamentalSolution"));
         if (!(xmlElement == null)) {
           text = xmlElement.getText().trim();
           ((BemProblemDriver) pd).setFundamentalSolution(FundamentalSolution.createInstance(text));
           ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text);
         }
 
-        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "FirstBie"));
-        xmlElement2 = modelElement.getFirstChildWithName(new QName(ns, "FirstBieBoundaryFormulation"));
-        xmlElement3 = modelElement.getFirstChildWithName(new QName(ns, "FirstBieDomainFormulation"));
+        xmlElement = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "FirstBie"));
+        xmlElement2 = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "FirstBieBoundaryFormulation"));
+        xmlElement3 = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "FirstBieDomainFormulation"));
         if (!(xmlElement == null) && !(xmlElement2 == null) && !(xmlElement3 == null)) {
           text = xmlElement.getText().trim();
           text2 = xmlElement2.getText().trim();
@@ -2263,9 +2261,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text+"."+text2+"."+text3);
         }
         
-        xmlElement = modelElement.getFirstChildWithName(new QName(ns, "SecondBie"));
-        xmlElement2 = modelElement.getFirstChildWithName(new QName(ns, "SecondtBieBoundaryFormulation"));
-        xmlElement3 = modelElement.getFirstChildWithName(new QName(ns, "SecondBieDomainFormulation"));
+        xmlElement = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "SecondBie"));
+        xmlElement2 = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "SecondBieBoundaryFormulation"));
+        xmlElement3 = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "SecondBieDomainFormulation"));
         if (!(xmlElement == null) && !(xmlElement2 == null) && !(xmlElement3 == null)) {
           text = xmlElement.getText().trim();
           text2 = xmlElement2.getText().trim();
@@ -2276,6 +2274,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           
         }
+        
+        model.setProblemDriver(pd);
         
       } // end of if (!(bemProblemDriver==null))
     } catch (Exception e) {

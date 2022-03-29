@@ -53,11 +53,11 @@ public class BemCsda3DAreiasBelytschko2005 extends BemModelInstance {
   private static Double bottonGap = 60.0;               // -- distance from without cells
   private static Double loadW = 20.0;                   // -- load area: length y
   
-  private static int nCellsY = 25;     //-- num. cells dir. y
-  private static int ndivNotchY = 10;   //-- num. divisions along notch length
+  private static int nCellsY = 10;     //25-- num. cells dir. y
+  private static int ndivNotchY = 4;   //10-- num. divisions along notch length
   private static int ndivXcenter = 2;  //-- num. vertical divisions far from notch
-  private static int ndivXout = 3;     //-- num. vertical divisions close from notch
-  private static int neZ = 4;          //-- num. cells dir. z = num. b.elem. dir. z
+  private static int ndivXout = 2;     //3-- num. vertical divisions close from notch
+  private static int neZ = 3;          //-- num. cells dir. z = num. b.elem. dir. z
   
   private static Double[] dispCtrlParameters = new Double[] { 49., 1., +1.0 };
 

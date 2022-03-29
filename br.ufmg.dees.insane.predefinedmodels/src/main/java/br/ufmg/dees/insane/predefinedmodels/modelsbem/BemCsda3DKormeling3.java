@@ -53,8 +53,8 @@ public class BemCsda3DKormeling3 extends BemModelInstance {
   private static Double strip = 3.0;    //-- w2: central strip width (strip < notchW)
   private static Double gapY = 4.0;     //-- w4: distance between discretized domain and top of the beam (> 0.0)
   
-  private static int neY = 15;    //-- num. cells dir. y
-  private static int neX = 8;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
+  private static int neY = 18;    //-- num. cells dir. y
+  private static int neX = 10;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
   private static int ndivX2 = 2;  //-- num. b. elem. dir. x superior (internal subdivision)
   private static int neA = 6;     //-- num. b.elem. dir. y, from notch bottom to notch top
   private static int neZ = 20;    //-- num. cells dir. z = num. b.elem. dir. z
@@ -132,12 +132,12 @@ public class BemCsda3DKormeling3 extends BemModelInstance {
     cornersGeometry.add(vRT1);
     cornersGeometry.add(vLM1);
     cornersGeometry.add(vRM1);
-    GeometryCorner vRB2 = new GeometryCorner("vRB2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), 0.0, 0.5 * +lz));
-    GeometryCorner vLB2 = new GeometryCorner("vLB2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), 0.0, 0.5 * -lz));
-    GeometryCorner vRT2 = new GeometryCorner("vRT2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), ly, 0.5 * +lz));
-    GeometryCorner vLT2 = new GeometryCorner("vLT2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), ly, 0.5 * -lz));
-    GeometryCorner vRM2 = new GeometryCorner("vRM2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), ly - lYdiv, 0.5 * +lz));
-    GeometryCorner vLM2 = new GeometryCorner("vLM2", Mesh.BPV_FFF, new IPoint3d(-(ly-notchA), ly - lYdiv, 0.5 * -lz));
+    GeometryCorner vRB2 = new GeometryCorner("vRB2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), 0.0, 0.5 * +lz));
+    GeometryCorner vLB2 = new GeometryCorner("vLB2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), 0.0, 0.5 * -lz));
+    GeometryCorner vRT2 = new GeometryCorner("vRT2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), ly, 0.5 * +lz));
+    GeometryCorner vLT2 = new GeometryCorner("vLT2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), ly, 0.5 * -lz));
+    GeometryCorner vRM2 = new GeometryCorner("vRM2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), ly - lYdiv, 0.5 * +lz));
+    GeometryCorner vLM2 = new GeometryCorner("vLM2", Mesh.BPV_FFF, new IPoint3d(-(0.8*ly-notchA), ly - lYdiv, 0.5 * -lz));
     cornersGeometry.add(vRB2);
     cornersGeometry.add(vLB2);
     cornersGeometry.add(vLT2);
@@ -184,12 +184,12 @@ public class BemCsda3DKormeling3 extends BemModelInstance {
     cornersGeometry.add(vRT4);
     cornersGeometry.add(vLM4);
     cornersGeometry.add(vRM4);
-    GeometryCorner vRB5 = new GeometryCorner("vRB5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, 0.0, 0.5 * +lz));
-    GeometryCorner vLB5 = new GeometryCorner("vLB5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, 0.0, 0.5 * -lz));
-    GeometryCorner vRT5 = new GeometryCorner("vRT5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, ly, 0.5 * +lz));
-    GeometryCorner vLT5 = new GeometryCorner("vLT5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, ly, 0.5 * -lz));
-    GeometryCorner vRM5 = new GeometryCorner("vRM5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, ly - lYdiv, 0.5 * +lz));
-    GeometryCorner vLM5 = new GeometryCorner("vLM5", Mesh.BPV_FFF, new IPoint3d(ly-notchA, ly - lYdiv, 0.5 * -lz));
+    GeometryCorner vRB5 = new GeometryCorner("vRB5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, 0.0, 0.5 * +lz));
+    GeometryCorner vLB5 = new GeometryCorner("vLB5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, 0.0, 0.5 * -lz));
+    GeometryCorner vRT5 = new GeometryCorner("vRT5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, ly, 0.5 * +lz));
+    GeometryCorner vLT5 = new GeometryCorner("vLT5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, ly, 0.5 * -lz));
+    GeometryCorner vRM5 = new GeometryCorner("vRM5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, ly - lYdiv, 0.5 * +lz));
+    GeometryCorner vLM5 = new GeometryCorner("vLM5", Mesh.BPV_FFF, new IPoint3d(0.8*ly-notchA, ly - lYdiv, 0.5 * -lz));
     cornersGeometry.add(vRB5);
     cornersGeometry.add(vLB5);
     cornersGeometry.add(vLT5);
