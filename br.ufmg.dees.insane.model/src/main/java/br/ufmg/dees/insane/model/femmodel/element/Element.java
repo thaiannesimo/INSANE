@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.femmodel.element;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainTotalLagrangianGreenLagrangeStrain;
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
@@ -76,6 +75,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -2027,46 +2027,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
-  }
-
-  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
-    this.hasChangedDegeneration = hasChangedDegeneration;
-  }
-  
-  /** Tag that indicates whether any dgn of this element had changed or not. */
-  private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
-
-  public boolean hasChangedDegeneration() {
-    return hasChangedDegeneration;
-  }
-
-  /**
-   * Returns the volume of the element.
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @return The volume of the element.
-   */
-  public double getVolume() {
-    ArrayList<IPoint3d> elmPts = new ArrayList<IPoint3d>();
-    double volume = 0.0;
-    // Checking if element is 2D or 3D
-    int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
-    // 2D; intOrder = [x,x]
-    if (integrationOrder.length == 2) {
-      for (ElementNode elmNode : this.getIncidence()) {
-        elmPts.add(elmNode.getPoint());
-      }
-      // Picking thickness and computing the volume
-      double thick = this.getDegenerations().get(0).getDegenerationValues().get(Degeneration.THICKNESS);
-      volume = thick * ComputationalGeometry.getPolygonArea(elmPts);
-
-      // 3D; intOrder = [x,x,x]
-    } else if (integrationOrder.length == 3) {
-      // TODO
-    }
-
-    return volume;
   }
 
 }

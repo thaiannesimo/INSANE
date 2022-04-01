@@ -152,18 +152,6 @@ public class IPoint3d implements Serializable, Cloneable {
     this.y = p1.y;
     this.z = p1.z;
   }
-  
-  /**
-   * Constructs and initializes a IPoint3d from the specified IVector.
-   * 
-   * @param vector
-   *          the IVector containing the initialization x y z data
-   */
-  public IPoint3d(IVector vector) {
-    this.x = vector.getElement(0);
-    this.y = vector.getElement(1);
-    this.z = vector.getElement(2);
-  }
 
   /**
    * Returns the coord x of this point.
@@ -527,6 +515,5 @@ public class IPoint3d implements Serializable, Cloneable {
 
     return isTheSame;
   }
-
 
 }

@@ -112,7 +112,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The values of this Material. */
   private HashMap<String, Double> materialValues;
-
+  
   /** The geometry of the microcontinuum (RVE) of this Material. */
   private String microcontinuumGeometry;
 
@@ -183,6 +183,7 @@ public abstract class Material implements Serializable, Documentable {
   
   /** The bulk modulus of this Material. */
   public static final String BULK_MODULUS = "BULK_MODULUS";
+
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
@@ -449,7 +450,6 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new MazarsMisesDruckerPragerMaterial(20000.0, 0.2, 0.4));
     imats.add(new PhaseFieldMaterial(0, 0, 0, 0, 0));
     //Phase-field materials)
-    imats.add(new HomogenizedMicropolarMaterial(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0));
     return imats;
   }
 
@@ -596,18 +596,18 @@ public abstract class Material implements Serializable, Documentable {
       material = new PopovicsSaenzIngraffea();
     }
     if (FmbmPopovicsIngraffeaElastic.class.getSimpleName().equals(mat)) {
-      material = new FmbmPopovicsIngraffeaElastic();
-    }
+        material = new FmbmPopovicsIngraffeaElastic();
+      }
     if (FmbmPopovicsIngraffeaLinearFocus.class.getSimpleName().equals(mat)) {
-      material = new FmbmPopovicsIngraffeaLinearFocus();
-    }
+        material = new FmbmPopovicsIngraffeaLinearFocus();
+      }
     if (FmbmPopovicsIngraffeaModifiedElastic.class.getSimpleName().equals(mat)) {
-      material = new FmbmPopovicsIngraffeaModifiedElastic();
-    }
+        material = new FmbmPopovicsIngraffeaModifiedElastic();
+      }
     if (FmbmPopovicsIngraffeaModifiedLinearFocus.class.getSimpleName().equals(mat)) {
-      material = new FmbmPopovicsIngraffeaModifiedLinearFocus();
-    }
-    if (PopovicsSaenzIngraffeaPsSecant.class.getSimpleName().equals(mat)) {
+        material = new FmbmPopovicsIngraffeaModifiedLinearFocus();
+      }
+    if ( PopovicsSaenzIngraffeaPsSecant.class.getSimpleName().equals(mat)) {
       material = new  PopovicsSaenzIngraffeaPsSecant();
     }
     if (FmbmCarreiraIngraffeaModified.class.getSimpleName().equals(mat)) {
@@ -756,10 +756,7 @@ public abstract class Material implements Serializable, Documentable {
       material = new MazarsMisesDruckerPragerMaterial();
     }
     if (ExponentialDamage.class.getSimpleName().equals(mat)) {
-      material = new ExponentialDamage();
-    }
-    if (HomogenizedMicropolarMaterial.class.getSimpleName().equals(mat)) {
-      material = new HomogenizedMicropolarMaterial();
+    	material = new ExponentialDamage();
     }
     if (CompressibleIsotropicNeoHookeanMaterial.class.getSimpleName().equals(mat)) {
     	material = new CompressibleIsotropicNeoHookeanMaterial();
@@ -877,17 +874,17 @@ public abstract class Material implements Serializable, Documentable {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
     if (mat instanceof FmbmPopovicsIngraffeaElastic) {
-      return FmbmPopovicsIngraffeaElastic.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaElastic.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaLinearFocus) {
-      return FmbmPopovicsIngraffeaLinearFocus.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaLinearFocus.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedElastic) {
-      return FmbmPopovicsIngraffeaModifiedElastic.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaModifiedElastic.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedLinearFocus) {
-      return FmbmPopovicsIngraffeaModifiedLinearFocus.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaModifiedLinearFocus.class.getSimpleName();
+      }
     if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
       return  PopovicsSaenzIngraffeaPsSecant.class.getSimpleName();
     }
@@ -1018,23 +1015,20 @@ public abstract class Material implements Serializable, Documentable {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
     if (mat instanceof FmbmPopovicsIngraffeaElastic) {
-      return FmbmPopovicsIngraffeaElastic.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaElastic.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaLinearFocus) {
-      return FmbmPopovicsIngraffeaLinearFocus.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaLinearFocus.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedElastic) {
-      return FmbmPopovicsIngraffeaModifiedElastic.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaModifiedElastic.class.getSimpleName();
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedLinearFocus) {
-      return FmbmPopovicsIngraffeaModifiedLinearFocus.class.getSimpleName();
-    }
+        return FmbmPopovicsIngraffeaModifiedLinearFocus.class.getSimpleName();
+      }
     if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
       return  PopovicsSaenzIngraffeaPsSecant.class.getSimpleName();
     }
-    if (mat instanceof  HomogenizedMicropolarMaterial) {
-      return  HomogenizedMicropolarMaterial.class.getSimpleName();
-    }   
     return null;
   }
 
@@ -1153,17 +1147,17 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof FmbmPopovicsIngraffeaElastic) {
-      return false;
-    }
+        return false;
+      }
     if (mat instanceof FmbmPopovicsIngraffeaLinearFocus) {
-      return false;
-    }
+        return false;
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedElastic) {
-      return false;
-    }
+        return false;
+      }
     if (mat instanceof FmbmPopovicsIngraffeaModifiedLinearFocus) {
-      return false;
-    }
+        return false;
+      }
     if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
       return false;
     }
@@ -1306,11 +1300,7 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
       return true;
     }
-    if (mat instanceof HomogenizedMicropolarMaterial) {
-      return false;
-    }
     return false;
-
   }
 
   /**

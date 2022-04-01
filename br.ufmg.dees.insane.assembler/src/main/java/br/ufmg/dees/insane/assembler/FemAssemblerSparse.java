@@ -290,7 +290,7 @@ public class FemAssemblerSparse extends FemAssembler {
 
   @Override
   public void init() {
-//    this.getModel().init();
+    this.getModel().init();
     this.numberEquations();
     this.setSparseDs();
     this.initLoading();
