@@ -30,7 +30,7 @@ import java.util.Random;
  * vol. 42(7), pp. 623-636.
  * 
  * @author Humberto Monteiro
- * Modified in March, 24th, 2022 by Hugo MOuro Leão
+ * Modified in March, 24th, 2022 by Hugo Mouro Leão
  */
 public class ParticleGenerator {
   
