@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1080,6 +1081,493 @@ public final class ComputationalGeometry {
     } else {
       return null;
     }
+  }
+  
+  /**
+   * Returns the AABB (axis aligned bounding box) of a polygon, i.e., the minimum and maximum X and
+   * Y coordinates of the polygon. 2D Only (XY).
+   * 
+   * <p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param polygon List containing the boundary vertices of a polygon.
+   * @return List containing the extremum coords (Xmin, Xmax, Ymin, Ymax) of the boundary.
+   */
+  public static double[] getAxisAlignedBoundingBox(ArrayList<Vertex> polygon) {
+
+    // Creating two auxiliary list because sorting methods modify the original object
+    // TODO 'fix' the sorting methods
+    ArrayList<Vertex> auxX = new ArrayList<Vertex>(polygon);
+    ArrayList<Vertex> auxY = new ArrayList<Vertex>(polygon);
+
+    // Sort by X
+    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(auxX);
+
+    // Sort by Y
+    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(auxY);
+
+    // Min. and max. X coord.
+    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
+    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1).getCoords().toVector().getElement(0);
+
+    // Min. and max. Y coord.
+    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
+    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1).getCoords().toVector().getElement(1);
+
+    // List containing the extreme coordinates
+    double[] extremeVertices = { minX, maxX, minY, maxY };
+
+    return extremeVertices;
+  }
+  
+  /**
+   * Returns the area of a generic polygon. Will find the area of any polygon, given the coordinates
+   * of each vertex. This will work for triangles, regular and irregular polygons, convex or concave
+   * polygons. This method will produce the wrong answer for self-intersecting polygons, where one
+   * side crosses over another.
+   * 
+   * <p>(This method is equivalent to IPolygon.getArea()).
+   * 
+   * <p>ADAPTED FROM: http://www.mathopenref.com/coordpolygonarea.html
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param polygon An ordered list containing the vertices of a polygon.
+   * @return The area of this polygon.
+   * @see IPolygon
+   */
+  public static double getPolygonArea(ArrayList<IPoint3d> polygon) {
+    int numPoints = polygon.size();
+    double cumulativeArea = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      int nextIndex = i + 1;
+      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY()
+          - polygon.get(nextIndex % numPoints).getX() * polygon.get(i).getY();
+    }
+
+    double area = Math.abs(cumulativeArea) / 2.0;
+
+    return area;
+  }
+  
+  /**
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
+   * 
+   * <p>ADAPTED FROM: Achin Kumar
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android
+   * 
+   * @author Humberto Monteiro
+   *
+   * @param polygon List with the polygon edges.
+   * @param point The point which one would like to check
+   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
+   */
+  public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+
+    // Shooting a horizontal ray from the given point to +infinity
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+
+    // Picking an edge and checking the intersection between the ray and the edge.
+    for (Edge edge : polygon) {
+      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+
+      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+        intersectionCount++;
+      }
+    }
+
+    // System.out.println("Intersections: " + intersectionCount);
+
+    /*
+     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+     * inside the polygon.
+     */
+    return (intersectionCount % 2 != 0);
+  }
+  
+  /**
+   * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects the line segment
+   * from (initialPoint2) to (finalPoint2). 2D Only (XY).
+   * 
+   * <p>ADAPTED FROM: Achin Kumar
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param initialPoint1 the coordinates of the beginning of the first specified line segment
+   * @param finalPoint1 the coordinates of the end of the first specified line segment
+   * @param initialPoint2 the coordinates of the beginning of the second specified line segment
+   * @param finalPoint2 the coordinates of the end of the second specified line segment
+   * @return <code>true</code> if the first specified line segment and the second specified line
+   *         segment intersect each other; <code>false</code> otherwise.
+   */
+  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, IPoint3d initialPoint2,
+      IPoint3d finalPoint2) {
+
+    // Checking where each colinear point lies with respect to the other line
+    int checkLine1AndInitPoint2 = getRelativePosition(initialPoint1, finalPoint1, initialPoint2);
+    int checkLine1AndFinalPoint2 = getRelativePosition(initialPoint1, finalPoint1, finalPoint2);
+    int checkLine2AndInitPoint1 = getRelativePosition(initialPoint2, finalPoint2, initialPoint1);
+    int checkLine2AndFinalPoint1 = getRelativePosition(initialPoint2, finalPoint2, finalPoint1);
+
+    /*
+     * If the relative position indicators of two colinear points have different signs (i.e. the
+     * initial point and the final point are on different sides of the other line); then its line
+     * crosses the other one
+     */
+    boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0)
+        && ((checkLine2AndInitPoint1 * checkLine2AndFinalPoint1 <= 0));
+
+    return intersect;
+  }
+  
+  /**
+   * Returns an indicator of where the specified point (PX,PY) lies with respect to the line segment
+   * from (X1,Y1) to (X2,Y2). The return value can be either 1, -1, or 0 and indicates in which
+   * direction the specified line must pivot around its first endpoint, (X1,Y1), in order to point
+   * at the specified point (PX,PY). 2D Only.
+   * 
+   * <p>A return value of 1 indicates that the line segment must turn in the direction that takes
+   * the positive X axis towards the negative Y axis. In the default coordinate system used by Java
+   * 2D, this direction is counterclockwise.
+   * 
+   * <p>A return value of -1 indicates that the line segment must turn in the direction that takes
+   * the positive X axis towards the positive Y axis. In the default coordinate system, this
+   * direction is clockwise.
+   *
+   * <p>A return value of 0 indicates that the point lies exactly on the line segment. Note that an
+   * indicator value of 0 is rare and not useful for determining colinearity because of floating
+   * point rounding issues.
+   *
+   * <p>If the point is colinear with the line segment, but not between the endpoints, then the
+   * value will be -1 if the point lies "beyond (X1,Y1)" or 1 if the point lies "beyond (X2,Y2)".
+   * 
+   * <p>ADAPTED FROM: Achin Kumar
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param linePoint1 the coordinates of the beginning of the specified line segment
+   * @param linePoint2 the coordinates of the end of the specified line segment
+   * @param point the coordinates of the specified point to be compared with the specified line
+   *        segment
+   * @return an integer that indicates the position of the third specified coordinates with respect
+   *         to the line segment formed by the first two specified coordinates.
+   */
+  public static int getRelativePosition(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
+    double x1 = linePoint1.getX();
+    double y1 = linePoint1.getY();
+    double x2 = linePoint2.getX() - x1;
+    double y2 = linePoint2.getY() - y1;
+    double px = point.getX() - x1;
+    double py = point.getY() - y1;
+
+    double check = px * y2 - py * x2;
+
+    if (check == 0.0) {
+      /*
+       * The point is colinear, classify based on which side of the segment the point falls on. We
+       * can calculate a relative value using the projection of PX,PY onto the segment - a negative
+       * value indicates the point projects outside of the segment in the direction of the
+       * particular endpoint used as the origin for the projection.
+       */
+      check = px * x2 + py * y2;
+      if (check > 0.0) {
+        /*
+         * Reverse the projection to be relative to the original X2,Y2 X2 and Y2 are simply negated.
+         * PX and PY need to have (X2 - X1) or (Y2 - Y1) subtracted from them (based on the original
+         * values) Since we really want to get a positive answer when the point is "beyond (X2,Y2)",
+         * then we want to calculate the inverse anyway - thus we leave X2 & Y2 negated.
+         */
+        px -= x2;
+        py -= y2;
+        check = px * x2 + py * y2;
+        if (check < 0.0) {
+          check = 0.0;
+        }
+      }
+    }
+    return (check < 0) ? -1 : ((check > 0) ? 1 : 0);
+  }
+  
+  /**
+   * Checks whether a circle (2) (represented by its center and radius) overlaps another circle (1).
+   * The distance between the two circles is limited by a factor which sets some minimal distance
+   * within them.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param center1 The first circle center.
+   * @param radius1 The first circle radius.
+   * @param center2 The second circle center.
+   * @param radius2 The second circle radius.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        circles.
+   * @return <code>true</code> if they overlap or <code>false</code> otherwise.
+   */
+  public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, IPoint3d center2, double radius2,
+      double minDistLimiter) {
+    boolean overlap = false;
+    double distance = center1.distance(center2);
+    // double minRadius = Math.min(radius1, radius2);
+    // double maxRadius = Math.max(radius1, radius2);
+    // if (distance <= maxRadius + (1 + minDistLimiter) * minRadius) {
+    // overlap = true;
+    // }
+    if (distance <= radius1 + (1 + minDistLimiter) * radius2) {
+      overlap = true;
+    }
+    return overlap;
+  }
+  
+  /**
+   * Checks whether two polygons overlap or not. The distance between them is limited by a factor
+   * which sets some minimal distance.
+   * 
+   * <p>The method computes the distance from each vertex of 'polygon2' to each side of 'polygon1',
+   * and checks if the smaller distance is greater than a minimum distance. Before this, verifies
+   * whether there are no points of one polygon inside the other one. The minimum distance value is
+   * equal to (1 + minDistLimiter)*characteristicDimension, where minDistLimiter is a input
+   * parameter, and characteristicDimension is taken as a average radius of a circumscribed circle
+   * used to generate the polygon.
+   * 
+   * <p>*NOTE*: TODO TO BE IMPROVED - as stated above, the method do not check the intersection
+   * between two edges, but the distance from a vertex to an edge. It would be better to check the
+   * intersection, but for the original application of the method, this was not a problem. *
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param poly1 The list of vertices of the first polygon.
+   * @param poly2 The list of vertices of the second polygon.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        polygons.
+   * @param minCharactDim The minimum characteristic dimensions within the two polygons.
+   * @return <code>true</code> if they overlap or <code>false</code> otherwise.
+   */
+  public static boolean checkPolygonOverlapPolygon(ArrayList<IPoint3d> poly1, ArrayList<IPoint3d> poly2,
+      double minDistLimiter, double minCharactDim) {
+
+    double tolerance = (1 + minDistLimiter) * minCharactDim / 2;
+
+    // Transforming 'poly1' to ArrayList<Edge> to use in the check
+    ArrayList<Vertex> polyVert1 = new ArrayList<Vertex>();
+    ArrayList<Edge> polyEdges1 = new ArrayList<Edge>();
+
+    // IPoint3d to Vertex
+    for (int i = 0; i < poly1.size(); i++) {
+      Vertex v = new Vertex(("" + i), poly1.get(i));
+      polyVert1.add(i, v);
+    }
+
+    // Creating edges
+    for (int i = 0; i < polyVert1.size(); i++) {
+      int nextIndex = i + 1;
+      Vertex current = polyVert1.get(i);
+      Vertex next = polyVert1.get((nextIndex % polyVert1.size()));
+      Edge e = new Edge(current, next);
+      polyEdges1.add(e);
+    }
+
+    // Transforming 'poly2' to ArrayList<Edge> to use in the check
+    ArrayList<Vertex> polyVert2 = new ArrayList<Vertex>();
+    ArrayList<Edge> polyEdges2 = new ArrayList<Edge>();
+
+    // IPoint3d to Vertex
+    for (int i = 0; i < poly2.size(); i++) {
+      Vertex v = new Vertex(("" + i), poly2.get(i));
+      polyVert2.add(i, v);
+    }
+
+    // Creating edges
+    for (int i = 0; i < polyVert2.size(); i++) {
+      int nextIndex = i + 1;
+      Vertex current = polyVert2.get(i);
+      Vertex next = polyVert2.get((nextIndex % polyVert2.size()));
+      Edge e = new Edge(current, next);
+      polyEdges2.add(e);
+    }
+
+    boolean overlap = true;
+    boolean pt1Inside2 = false;
+
+    // Checking if any point of 'poly1' is inside 'poly2'
+    // (this was enough for me, as long as the polygons weren't too distorted - HM)
+    for (IPoint3d pt1 : poly1) {
+      pt1Inside2 = isPointInPolygonByRayCast(polyEdges2, pt1);
+      if (pt1Inside2) {
+        return pt1Inside2;
+      }
+    }
+
+    /*
+     * If 'poly1' points aren't inside 'poly2', check whether 'poly2' points are inside 'poly1'. If
+     * 'poly2' points aren't inside 'poly1', then check the minimum distance criterion.
+     */
+    if (!pt1Inside2) {
+
+      p2Loop: for (IPoint3d pt2 : poly2) {
+        overlap = true;
+
+        /*
+         * First, check if any point of 'poly2' is inside 'poly1'; if so, break and return true
+         */
+        boolean pt2Inside1 = isPointInPolygonByRayCast(polyEdges1, pt2);
+
+        /*
+         * Then, if not, check the distance between each point of 'poly2' and 'poly1' edges
+         */
+        double minDistance = Integer.MAX_VALUE;
+        if (!pt2Inside1) {
+          for (Edge edge : polyEdges1) {
+            IPoint3d edgeStart = edge.getVStart().getCoords();
+            IPoint3d edgeEnd = edge.getVEnd().getCoords();
+            IPoint3d closestPoint = getClosestPointOnSegment(edgeStart, edgeEnd, pt2);
+            double distance = pt2.distance(closestPoint);
+
+            if (distance < minDistance) {
+              minDistance = distance;
+              overlap = false;
+
+              if (minDistance <= tolerance) {
+                overlap = true;
+                break p2Loop;
+
+              } // end if minDistance
+
+            } // end if distance
+
+          } // end for each edge
+
+        } else {
+          break;
+
+        } // end if ptInside
+
+      } // end for each pt
+
+    } // end if pt1Inside2
+
+    return overlap;
+  }
+  
+  /**
+   * Returns the closest point to 'inputPoint' on the segment 'linePoint1-to-linePoint2'. 2D only
+   * (XY).
+   * 
+   * <p>ADAPTED FROM:
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param linePoint1 Initial point of the line.
+   * @param linePoint2 Final point of the line.
+   * @param inputPoint A generic point.
+   * @return The closest point to inputPoint which lies on the segment linePoint1-to-linePoint2.
+   */
+  public static IPoint3d getClosestPointOnSegment(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d inputPoint) {
+
+    double sx1 = linePoint1.getX();
+    double sy1 = linePoint1.getY();
+    double sx2 = linePoint2.getX();
+    double sy2 = linePoint2.getY();
+    double px = inputPoint.getX();
+    double py = inputPoint.getY();
+
+    double deltaX = sx2 - sx1;
+    double deltaY = sy2 - sy1;
+
+    if ((deltaX == 0) && (deltaY == 0)) {
+      throw new IllegalArgumentException("Segment start equals segment end");
+    }
+
+    double u = ((px - sx1) * deltaX + (py - sy1) * deltaY) / (deltaX * deltaX + deltaY * deltaY);
+
+    final IPoint3d closestPoint;
+    if (u < 0) {
+      closestPoint = new IPoint3d(sx1, sy1);
+    } else if (u > 1) {
+      closestPoint = new IPoint3d(sx2, sy2);
+    } else {
+      closestPoint = new IPoint3d((sx1 + u * deltaX), (sy1 + u * deltaY));
+    }
+
+    return closestPoint;
+  }
+  
+  /**
+   * Checks whether a circle (represented by its center and radius) is completely inside a polygon.
+   * The distances between the circle and the polygon edges are limited by a factor which sets some
+   * minimal distance within those geometric entities.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param center The circle center.
+   * @param radius The circle radio.
+   * @param polygon List of boundary edges of the polygon.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance.
+   * @return <code>true</code> if the circle is completely inside or <code>false</code> otherwise.
+   */
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon,
+      double minDistLimiter) {
+    boolean isInside = false;
+    // If the center is inside the polygon, perform other checks
+    if (isPointInPolygonByRayCast(polygon, center)) {
+      for (int i = 0; i < polygon.size(); i++) {
+        Edge boundaryEdge = polygon.get(i);
+        IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
+        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
+        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+        double distance = center.distance(projectionPoint);
+        if (distance > (1 + minDistLimiter) * radius) {
+          isInside = true;
+        } else {
+          isInside = false;
+          break;
+        }
+      }
+    }
+    return isInside;
+  }
+  
+  /**
+   * Returns the orthogonal projection of a point on a line.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param linePoint1 First point of the line.
+   * @param linePoint2 Second point of the line.
+   * @param externalPoint The external point which one would project on the line.
+   * @return The projection of the external point on the line.
+   */
+  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
+    IVector p1 = new IVector(linePoint1);
+    IVector p2 = new IVector(linePoint2);
+    IVector p3 = new IVector(externalPoint);
+
+    IVector p1p2 = p2.sub2(p1);
+    IVector p1p3 = p3.sub2(p1);
+
+    double dot1 = p1p2.dot(p1p3);
+    double dot2 = p1p2.dot(p1p2);
+    IVector proj = p1p2.scale2(dot1 / dot2);
+
+    IVector p4 = p1.add2(proj);
+
+    IPoint3d pp = new IPoint3d(p4);
+
+    return pp;
   }
 
 } // end of this class
