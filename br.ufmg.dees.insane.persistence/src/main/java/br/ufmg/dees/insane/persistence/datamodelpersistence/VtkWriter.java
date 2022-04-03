@@ -6,10 +6,10 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
@@ -35,10 +35,14 @@ import vtk.vtkCellArray;
 import vtk.vtkDataSetSurfaceFilter;
 import vtk.vtkDelaunay2D;
 import vtk.vtkDoubleArray;
+import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
+import vtk.vtkPointSet;
 import vtk.vtkPoints;
 import vtk.vtkPolyData;
 import vtk.vtkPolygon;
+import vtk.vtkUnstructuredGrid;
+import vtk.vtkUnstructuredGridWriter;
 import vtk.vtkXMLPolyDataWriter;
 
 /**
@@ -188,6 +192,18 @@ public class VtkWriter {
 	 * @param elementsList The elements list storage in INSANE model.
 	 */
   public void setFiniteElementsList(ArrayList<Element> elementsList) {
+    if (elementsList.get(0).getAnalysisModel() instanceof Solid) {
+      this.set3DFiniteElementsList(elementsList);
+    } else {
+      this.set2DFiniteElementsList(elementsList);
+    }
+  }
+  
+  /**
+   * A private method to set the vtk elements list in a 2D analysis.
+   * @param elementsList The INSANE list of elements
+   */
+  private void set2DFiniteElementsList(ArrayList<Element> elementsList) {
     this.elementsList = new vtkCellArray();
     this.elementsIndices = new HashMap<String, Integer>();
     int finiteElementsCounter = 0;
@@ -200,6 +216,25 @@ public class VtkWriter {
         nodeCounter++;
       }
       this.elementsList.InsertNextCell(polygon);
+      this.elementsIndices.put(element.getLabel(), finiteElementsCounter);
+      finiteElementsCounter++;
+    }
+  }
+
+  /**
+   * A private method to set the vtk elements list in a 3D analysis.
+   * @param elementsList The INSANE list of elements
+   */
+  private void set3DFiniteElementsList(ArrayList<Element> elementsList) {
+    this.elementsList = new vtkCellArray();
+    int finiteElementsCounter = 0;
+    for (Element element : elementsList){
+      vtkIdList currentCell = new vtkIdList();
+      for (Node node : element.getIncidence()) {
+        int nodeIndex = this.nodesIndices.get(node.getLabel());
+        currentCell.InsertNextId(nodeIndex);
+      }
+      this.elementsList.InsertNextCell(currentCell);
       this.elementsIndices.put(element.getLabel(), finiteElementsCounter);
       finiteElementsCounter++;
     }
@@ -266,7 +301,7 @@ public class VtkWriter {
 	 * @param nodesList The list of node, stored in INSANE model.
 	 * @param analysisModel The analysis model.
 	 */
-	private void fillFemNodalFieldResults(vtkPolyData femPolyData, ArrayList<Node> nodesList, AnalysisModel analysisModel) {
+	private void fillFemNodalFieldResults(vtkPointSet femPolyData, ArrayList<Node> nodesList, AnalysisModel analysisModel) {
 	  //Preparing the vtk objects that will store the field variables for each step
     vtkDoubleArray displacements = new vtkDoubleArray();
     displacements.SetNumberOfComponents(3);
@@ -324,7 +359,7 @@ public class VtkWriter {
 	 * @param elementList The elements list, stored in INSANE model.
 	 * @param analysisModel The analysis model.
 	 */
-	private void fillFemNodalInternalVariablesResults(vtkPolyData femPolyData, ArrayList<Element> elementList, AnalysisModel analysisModel) {
+	private void fillFemNodalInternalVariablesResults(vtkPointSet femPolyData, ArrayList<Element> elementList, AnalysisModel analysisModel) {
 	  // Creating internal variable array
 	  ArrayList<vtkDoubleArray> intVariables = new ArrayList<vtkDoubleArray>();
 	  String [] intVarLabels = analysisModel.getInternalVariablesLabels();
@@ -403,21 +438,40 @@ public class VtkWriter {
 	 * @param step The current step.
 	 */
 	public void fillFemNodalResults(ArrayList<Node> nodesList, ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
-	  vtkPolyData femPolyData = new vtkPolyData();
-	  femPolyData.SetPoints(this.nodesList);
-    femPolyData.SetPolys(this.elementsList);
-	  this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
-	  this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+	  // Write vtk files in case of 3D analysis
+	  if (analysisModel instanceof Solid) {
+      // all elements
+      vtkUnstructuredGrid vtkData = new vtkUnstructuredGrid();
+      vtkData.SetPoints(this.nodesList);
+      vtkData.SetCells(41, this.elementsList);
+      this.fillFemNodalFieldResults(vtkData, nodesList, analysisModel);
+      this.fillFemNodalInternalVariablesResults(vtkData, elementsList, analysisModel);
+      
+      vtkUnstructuredGridWriter writerTopoDebug = new vtkUnstructuredGridWriter();
+      writerTopoDebug.SetInputData(vtkData);
+      String fileName = this.vtkPath + File.separator + "field-variables" 
+          + File.separator + this.rootName 
+          + "-step-" + step + ".vtk";
+      writerTopoDebug.SetFileName(fileName);
+      writerTopoDebug.Update();
+      writerTopoDebug.Write();
+      writerTopoDebug.Delete();
+      
+   // Write vtk files in case of 2D analysis
+    } else if (analysisModel instanceof Plane) {
+      vtkPolyData femPolyData = new vtkPolyData();
+      femPolyData.SetPoints(this.nodesList);
+      femPolyData.SetPolys(this.elementsList);
+      this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
+      this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+      vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
-    vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-
-    writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
-        + File.separator + this.rootName 
-        + "-step-" + step + ".vtp");
-    writer.AddInputDataObject(femPolyData);
-    writer.Write();
-
-
+      writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
+          + File.separator + this.rootName 
+          + "-step-" + step + ".vtp");
+      writer.AddInputDataObject(femPolyData);
+      writer.Write();
+    }
   }
 	 
 	/**
