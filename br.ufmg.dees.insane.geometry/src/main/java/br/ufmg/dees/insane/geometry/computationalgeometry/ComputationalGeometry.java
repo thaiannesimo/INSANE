@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.awt.Point;
 import java.awt.Polygon;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -1568,6 +1569,340 @@ public final class ComputationalGeometry {
     IPoint3d pp = new IPoint3d(p4);
 
     return pp;
+  }
+  
+  /**
+   * Checks whether a polygon is inside another one or not. The distance between the two polygons is
+   * limited by a tolerance which sets some minimal distance within them.
+   * 
+   * <p>The method computes the distance from each vertex of a polygon to each side of the enclosing
+   * one, and checks if the smaller distance is greater than a minimum distance. This value is equal
+   * to (1 + minDistLimiter)*characteristicDimension, where minDistLimiter is a input parameter, and
+   * characteristicDimension is taken as a average radius of a circumscribed circle used to generate
+   * the polygon.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param polygon A list of points representing the polygon.
+   * @param boundary A set of edges representing the boundary of the other (enclosing) polygon.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        polygons.
+   * @param characteristicDimension The characteristic dimensions of the polygon.
+   * @return <code>true</code> if 'polygon' is inside 'boundary' or <code>false</code> otherwise.
+   */
+  public static boolean checkPolygonInsidePolygon(ArrayList<IPoint3d> polygon, ArrayList<Edge> boundary,
+      double minDistLimiter, double characteristicDimension) {
+
+    double tolerance = (1 + minDistLimiter) * characteristicDimension / 2;
+
+    boolean isInside = false;
+
+    pLoop: for (IPoint3d pt : polygon) {
+      isInside = false;
+
+      /*
+       * First, check if any point of 'polygon' is outside the 'boundary'; if it is, break and
+       * return false
+       */
+      boolean ptInside = isPointInPolygonByRayCast(boundary, pt);
+
+      /*
+       * If the point is inside, check the distance between each 'polygon' point and the boundary
+       * edges
+       */
+      double minDistance = Integer.MAX_VALUE;
+      if (ptInside) {
+        for (Edge edge : boundary) {
+          IPoint3d edgePt1 = edge.getVStart().getCoords();
+          IPoint3d edgePt2 = edge.getVEnd().getCoords();
+          IPoint3d closestPoint = getProjectionPoint(edgePt1, edgePt2, pt);
+          double distance = pt.distance(closestPoint);
+
+          if (distance < minDistance) {
+            minDistance = distance;
+            isInside = true;
+
+            if (minDistance <= tolerance) {
+              isInside = false;
+              break pLoop;
+
+            } // end if minDistance
+
+          } // end if distance
+
+        } // end for each edge
+
+      } else {
+        break;
+
+      } // end if ptInside
+
+    } // end for each pt
+
+    return isInside;
+  }
+  
+  /**
+   * Computes the convex hull of a set of points by the Quick Hull method. It finds the smallest
+   * convex set containing the input points, or more informally, it finds those 'border' points
+   * that, when united, form a convex polygon that includes all other points, with a reasonable
+   * expected running time of O(n log n).
+   * 
+   * <p>ADPATED FROM: Alexander Hrishov
+   * 
+   * <p>http://www.ahristov.com/tutorial/geometry-games/convex-hull.html
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param inputPoints A set of points.
+   * @return A list with the convex hull points in cw order.
+   */
+  @SuppressWarnings("all")
+  public static ArrayList<IPoint3d> quickHull(ArrayList<IPoint3d> inputPoints) {
+
+    /*
+     * Anonymous Method-Inner Class Accessory class with some auxiliary methods used to compute the
+     * convex hull.
+     */
+    class QuickHullAccessories {
+
+      private double distance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointC) {
+        double deltaX = pointB.getX() - pointA.getX();
+        double deltaY = pointB.getY() - pointA.getY();
+        double num = deltaX * (pointA.getY() - pointC.getY()) - deltaY * (pointA.getX() - pointC.getX());
+        if (num < 0) {
+          num = -num;
+        }
+        return num;
+      }
+
+      private void hullSet(IPoint3d pointA, IPoint3d pointB, ArrayList<IPoint3d> set, ArrayList<IPoint3d> hull) {
+        int insertPosition = hull.indexOf(pointB);
+        if (set.size() == 0) {
+          return;
+        }
+        if (set.size() == 1) {
+          IPoint3d pt = set.get(0);
+          set.remove(pt);
+          hull.add(insertPosition, pt);
+          return;
+        }
+        double dist = Double.MIN_VALUE;
+        int furthestPoint = -1;
+        for (int i = 0; i < set.size(); i++) {
+          IPoint3d pt = set.get(i);
+          double distance = distance(pointA, pointB, pt);
+          if (distance > dist) {
+            dist = distance;
+            furthestPoint = i;
+          }
+        }
+        IPoint3d pt = set.get(furthestPoint);
+        set.remove(furthestPoint);
+        hull.add(insertPosition, pt);
+
+        // Determine who's to the left of AP
+        ArrayList<IPoint3d> leftSetAtoP = new ArrayList<IPoint3d>();
+        for (int i = 0; i < set.size(); i++) {
+          IPoint3d pointM = set.get(i);
+          if (pointLocation(pointA, pt, pointM) == 1) {
+            leftSetAtoP.add(pointM);
+          }
+        }
+
+        // Determine who's to the left of PB
+        ArrayList<IPoint3d> leftSetPtoB = new ArrayList<IPoint3d>();
+        for (int i = 0; i < set.size(); i++) {
+          IPoint3d pointM = set.get(i);
+          if (pointLocation(pt, pointB, pointM) == 1) {
+            leftSetPtoB.add(pointM);
+          }
+        }
+        hullSet(pointA, pt, leftSetAtoP, hull);
+        hullSet(pt, pointB, leftSetPtoB, hull);
+
+      }
+
+      private int pointLocation(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+        double cp1 = (pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY())
+            - (pointB.getY() - pointA.getY()) * (pointP.getX() - pointA.getX());
+        return (cp1 > 0) ? 1 : -1;
+      }
+
+    } // end QuichHullAccessories
+
+    /*
+     * Core of this quickHull method
+     */
+
+    ArrayList<IPoint3d> convexHull = new ArrayList<IPoint3d>();
+    QuickHullAccessories qha = new QuickHullAccessories();
+    // Cloning the inputPoints so the remove() method does not affect the inputed object
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(inputPoints);
+
+    if (points.size() < 3) {
+      return (ArrayList) points.clone();
+    }
+
+    // Finding the extreme points
+    int minPoint = -1;
+    int maxPoint = -1;
+    double minX = Integer.MAX_VALUE;
+    double maxX = Integer.MIN_VALUE;
+    for (int i = 0; i < points.size(); i++) {
+      if (points.get(i).getX() < minX) {
+        minX = points.get(i).getX();
+        minPoint = i;
+      }
+      if (points.get(i).getX() > maxX) {
+        maxX = points.get(i).getX();
+        maxPoint = i;
+      }
+    }
+
+    IPoint3d pointA = points.get(minPoint);
+    IPoint3d pointB = points.get(maxPoint);
+    convexHull.add(pointA);
+    convexHull.add(pointB);
+    points.remove(pointA);
+    points.remove(pointB);
+
+    ArrayList<IPoint3d> leftSet = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> rightSet = new ArrayList<IPoint3d>();
+
+    for (int i = 0; i < points.size(); i++) {
+      IPoint3d pt = points.get(i);
+      if (qha.pointLocation(pointA, pointB, pt) == -1) {
+        leftSet.add(pt);
+      } else {
+        rightSet.add(pt);
+      }
+    }
+
+    qha.hullSet(pointA, pointB, rightSet, convexHull);
+    qha.hullSet(pointB, pointA, leftSet, convexHull);
+
+    return convexHull;
+  } // End of Quick Hull
+  
+  /**
+   * This method computes the minimum bounding box (MBB), also known as oriented bounding box (OBB),
+   * surrounding a convex hull. This type of box has one of its sides aligned with one of the sides
+   * of the hull, at least. 2D only (XY).
+   * 
+   * <p>ADAPTED FROM: Florian Bruggisser
+   * 
+   * <p>https://github.com/cansik/LongLiveTheSquare
+   * 
+   * <p>------------------------------------------------
+   * 
+   * <p>MIT License
+   * 
+   * <p>Copyright (c) 2016 Florian Bruggisser
+   * 
+   * <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this
+   * software and associated documentation files (the "Software"), to deal in the Software without
+   * restriction, including without limitation the rights to use, copy, modify, merge, publish,
+   * distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+   * Software is furnished to do so, subject to the following conditions: The above copyright notice
+   * and this permission notice shall be included in all copies or substantial portions of the
+   * Software.
+   * 
+   * <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   * PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+   * ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   * SOFTWARE.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param hullPoints A list containing the points of a convex hull.
+   * @return A list containing the corner points of the minimum box (ccw order).
+   */
+  public static ArrayList<IPoint3d> getMinimumBoundingBox(ArrayList<IPoint3d> hullPoints) {
+
+    /*
+     * Anonymous Method-Inner Class Accessory class with some auxiliary methods used to compute the
+     * minimum bounding box.
+     */
+    class MinimunBoundingBoxAccessories {
+
+      public double angleToAxisX(IPoint3d pt1, IPoint3d pt2) {
+        double deltaX = pt1.getX() - pt2.getX();
+        double deltaY = pt1.getY() - pt2.getY();
+        double atan = Math.atan2(deltaY, deltaX);
+
+        return (Math.PI - atan);
+      }
+
+      public IPoint3d rotateToAxisX(IPoint3d vec, double angle) {
+        double newX = vec.getX() * Math.cos(angle) - vec.getY() * Math.sin(angle);
+        double newY = vec.getX() * Math.sin(angle) + vec.getY() * Math.cos(angle);
+
+        return new IPoint3d(newX, newY);
+      }
+    }
+
+    /*
+     * Core of getMinimumBoundingBox method
+     */
+
+    ArrayList<IPoint3d> minBoxList = new ArrayList<IPoint3d>();
+    Rectangle2D minBox = null;
+    double minAngle = 0.0;
+    MinimunBoundingBoxAccessories mbba = new MinimunBoundingBoxAccessories();
+
+    // For each edge of the convex hull
+    for (int i = 0; i < hullPoints.size(); i++) {
+      int nextIndex = i + 1;
+
+      IPoint3d current = hullPoints.get(i);
+      IPoint3d next = hullPoints.get(nextIndex % hullPoints.size());
+
+      // min, max points
+      double top = Double.MIN_VALUE;
+      double bottom = Double.MAX_VALUE;
+      double left = Double.MAX_VALUE;
+      double right = Double.MIN_VALUE;
+
+      // Get angle of segment to x axis
+      double angle = mbba.angleToAxisX(current, next);
+
+      // Rotate every point and get min and max values for each direction
+      for (IPoint3d pt : hullPoints) {
+        IPoint3d rotatedPoint = mbba.rotateToAxisX(pt, angle);
+
+        top = Math.max(top, rotatedPoint.getY());
+        bottom = Math.min(bottom, rotatedPoint.getY());
+        left = Math.min(left, rotatedPoint.getX());
+        right = Math.max(right, rotatedPoint.getX());
+      }
+
+      // Create axis aligned bounding box
+      ArrayList<IPoint3d> boxList = new ArrayList<IPoint3d>();
+      boxList.add(new IPoint3d(left, bottom));
+      boxList.add(new IPoint3d(right, bottom));
+      boxList.add(new IPoint3d(right, top));
+      boxList.add(new IPoint3d(left, top));
+      // to compute, store and compare the area information more easily, using the Rectangle2D
+      Rectangle2D box = new Rectangle2D.Double(left, top, top - bottom, right - left);
+
+      if (minBox == null || (minBox.getWidth() * minBox.getHeight()) > (box.getWidth() * box.getHeight())) {
+        minBox = box;
+        minBoxList = boxList;
+        minAngle = angle;
+      }
+    }
+
+    // Rotate axis aligned box back
+    ArrayList<IPoint3d> minimumBoundBox = new ArrayList<IPoint3d>();
+    for (IPoint3d pt : minBoxList) {
+      IPoint3d newPt = mbba.rotateToAxisX(pt, -minAngle);
+      minimumBoundBox.add(newPt);
+    }
+
+    return minimumBoundBox;
   }
 
 } // end of this class

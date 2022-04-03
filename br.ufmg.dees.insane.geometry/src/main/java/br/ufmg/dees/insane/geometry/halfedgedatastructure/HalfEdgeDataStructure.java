@@ -2884,4 +2884,85 @@ public class HalfEdgeDataStructure implements Serializable {
 
   }
   
+  /**
+   * This method fills the data structure os a HEDS, based on a list of vertices.
+   * 
+   * @param vertices List of vertices of this face.
+   * @param id Label
+   */
+  public void fillHalfEdgeDataStructureFromFace(LinkedList<Vertex> vertices, String id) {
+    // Declaring and instatianting some variables
+    LinkedList<Edge> edges = this.getEdgesList();
+    LinkedList<Face> faces = this.getFacesList();
+    int i;
+    Edge edge;
+    HalfEdge he;
+    Loop loop = new Loop(id); // the face loop
+
+    // This for creates the edges and half edges and add them to the model.
+    for (i = 0; i < vertices.size(); i++) {
+
+      // Creating the data structure.
+      if ((i + 1) == vertices.size()) { // last vertex
+
+        // Creating an edge.
+        edge = new Edge(vertices.get(i), vertices.getFirst());
+
+        /*
+         * Checking if the current edge is already inside the edgeList. If the edge already exists,
+         * its rightHalfEdge (which is the internal HE or the HE associated to the face loop), has
+         * already been set.
+         */
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
+
+          /*
+           * Getting the already created edge which is inside the edgeList and setting its
+           * leftHalfEdge.
+           */
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setLeftHalfEdge(he);
+
+          // Adding the halfEdge to the loop.
+          loop.getHalfEdgeList().add(he);
+
+        } else { // completely new edge
+
+          /*
+           * If the edge is a new one, create the edge and set it in the edgeList. As we are
+           * creating the current face, the internal half edge (rightHalfEdge) is the HE associated
+           * to the face loop.
+           */
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setRightHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+          edges.add(edge);
+        }
+
+      } else { // other vertices
+
+        // Same processes from above.
+        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+
+        if (checkEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList())) {
+          edge = searchEdge(edge.getVStart(), edge.getVEnd(), this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setLeftHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          edge.setRightHalfEdge(he);
+          loop.getHalfEdgeList().add(he);
+          edges.add(edge);
+        }
+      }
+    }
+    // Creating a face
+    Face face = new Face(id, loop);
+    loop.setFace(face);
+    faces.add(face);
+
+  }
+
+  
 }
