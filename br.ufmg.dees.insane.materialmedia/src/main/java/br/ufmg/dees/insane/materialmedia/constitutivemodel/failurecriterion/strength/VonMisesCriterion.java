@@ -32,7 +32,7 @@ public class VonMisesCriterion extends StrengthCriteria {
 
   @Override
   public double materialResistanceCalc() {
-    double materialResistance = (this.getMaterialResistance()) / (Math.pow(3, 0.5));
+    double materialResistance =  Math.pow((this.getMaterialResistance()), 2);
     return materialResistance;
 
   }

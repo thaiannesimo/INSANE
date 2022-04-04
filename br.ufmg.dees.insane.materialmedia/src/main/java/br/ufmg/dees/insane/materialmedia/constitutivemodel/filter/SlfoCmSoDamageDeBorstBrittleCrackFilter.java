@@ -115,7 +115,7 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       double d = (double) cv.get(SlfoCmSoDamageDeBorstBrittleCrackFilter.SDAMAGE);
 
       // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      double ft = 33800;
+      double ft = 3.5;
 
       FailureCriterion criterion = this.getCriterion();
       criterion.setStress(stress);
