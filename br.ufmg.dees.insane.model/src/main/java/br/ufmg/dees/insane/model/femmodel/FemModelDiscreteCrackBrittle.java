@@ -172,11 +172,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         // IVector propag_Direction = (IVector)
         // node.getNodeValues().get("PrincipalDirection");
 
-        // IVector principalD = new IVector(2);
+        // IVector propag_Direction = new IVector(2);
         // double[] cosines = new double[2];
         // cosines[0] = -0.5;
         // cosines[1] = 0.86602540378;
-        // principalD.set(cosines);
+        // propag_Direction.set(cosines);
 
         IVector propag_Direction = getPropagationDirection(nodalCloud, aux);
 
@@ -268,11 +268,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     }
 
-    double angle = (Math.atan2((node_direction.getPoint().getY() - aux.getPoint().getY()), (node_direction.getPoint().getX() - aux.getPoint().getX())));
+    double angle = (Math.atan2((aux.getPoint().getY() - node_direction.getPoint().getY()), (aux.getPoint().getX() - node_direction.getPoint().getX())));
     IVector propagDirection = new IVector(3);
-    propagDirection.setElement(0, Math.sin(angle));
-    propagDirection.setElement(1, Math.cos(angle));
-    propagDirection.setElement(2, angle);
+
+    propagDirection.setElement(0, Math.sin(0.5*Math.PI-angle));
+    propagDirection.setElement(1, Math.cos(0.5*Math.PI-angle));
+    propagDirection.setElement(2, 0.5*Math.PI-angle);
 
     return propagDirection;
 
