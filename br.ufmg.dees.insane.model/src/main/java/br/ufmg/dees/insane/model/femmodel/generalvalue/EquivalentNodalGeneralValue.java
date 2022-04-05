@@ -244,7 +244,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Calculating the global displacement to be imposed:
 
-          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
 
           // Multiplying the global displacements by the spring stiffness
 
@@ -357,7 +357,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Calculating the global displacement to be imposed:
 
-          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
 
           // Multiplying the global displacements by the spring stiffness
 
@@ -979,7 +979,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           // Calculating the global displacement to be imposed:
 
-          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement, edgeIntegrationPoint);
+          IVector globalDisplacementOnPoint = this.getGlobalDisplacement(naturalCoordsInGlobalElement, globalElement);
 
           // 2) Calculating the traction vector from the global element
 
@@ -1704,7 +1704,7 @@ public abstract class EquivalentNodalGeneralValue {
    * @param globalElement the global (father) element
    * @return
    */
-  public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement, double[] naturalCoordsInLocalElement) {
+  public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement) {
 
     // The shape functions of the global element
     // Aqui: this.element no ciclo 2, globalElement no ciclo 1

@@ -22,6 +22,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
@@ -31,8 +32,10 @@ import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetu
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -70,14 +73,11 @@ public class LocalSetuperGfem extends LocalSetuper {
     System.out.println("\nBuilding Local Problem..." + "\n");
 
     HalfEdgeDataStructure localProblemHeds = new HalfEdgeDataStructure();
-//    HalfEdgeDataStructure dualLocalProblemHeds = new HalfEdgeDataStructure();
+    HalfEdgeDataStructure dualLocalProblemHeds = new HalfEdgeDataStructure();
 
-    if (simulationManager.getMeshRefinementType().equals("PointBasedMesh")) {
-      localProblemHeds = this.getLocalModelPbmHeds();
-
-    } else if (simulationManager.getMeshRefinementType().equals(TransfiniteMapping.class.getSimpleName())) {
-      localProblemHeds = this.getLocalModelTfmHeds();
-//      dualLocalProblemHeds = this.getLocalModelTfmHeds();
+    localProblemHeds = this.getLocalModelTfmHeds();
+    if (simulationManager.isGoalOrientedLocal()) {
+      dualLocalProblemHeds = this.getLocalModelTfmHeds();
     }
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
@@ -89,15 +89,20 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.setUpNumericalIntegrationDataManager(localModel);
     }
 
-//    // Dual Local Model:
-//    GFemModel dualLocalModel = LocalProblemParser.translateMeshToModel(dualLocalProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
-//        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-//        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
-//        simulationManager.isLins2019(), simulationManager.isTransferExactStresses());
-//
-//    if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
-//      this.setUpNumericalIntegrationDataManager(dualLocalModel);
-//    }
+    Model dualLocalModel = null;
+
+    if (simulationManager.isGoalOrientedLocal()) {
+      // Dual Local Model:
+      dualLocalModel = LocalProblemParser.translateMeshToModel(dualLocalProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
+          simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
+          simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
+          simulationManager.isLins2019(), simulationManager.isTransferExactStresses());
+
+      if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
+        this.setUpNumericalIntegrationDataManager((GFemModel) dualLocalModel);
+
+      }
+    }
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
@@ -106,7 +111,9 @@ public class LocalSetuperGfem extends LocalSetuper {
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
     // Dual local Model:
-//    simulationManager.getGlobalLocalDataManager().setDualLocalModel(dualLocalModel);
+    if (simulationManager.isGoalOrientedLocal()) {
+      simulationManager.getGlobalLocalDataManager().setDualLocalModel(dualLocalModel);
+    }
 
     System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
 
@@ -122,7 +129,10 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void setUpLocalProblem() {
 
     // Setting the global element and the boundary information:
-    this.setGlobalElementAndBoundaryInfo();
+     this.setGlobalElementAndBoundaryInfo();
+
+//    this.setGlobalElement();
+//    this.setLocalModelRestraintsDispl();
 
     // Setting the element itself as the local element:
     this.setLocalElementsStage2();
@@ -133,8 +143,14 @@ public class LocalSetuperGfem extends LocalSetuper {
     ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualLocalModel()).setDualProblem(true);
 
     // Setting the global element and the boundary information:
-    this.setBoundaryInfoDualLocalModel();
-    // this.setDualLocalModelRestraints();
+
+    // this.setBoundaryInfoDualLocalModel();
+     this.setGlobalElementAndBoundaryInfoDualLocalModel();
+
+//     this.setGlobalElement_DualLocalModel();
+//     this.setDualLocalModelRestraintsDispl();
+
+//    this.setDualLocalModelRestraints();
 
     // Setting the element itself as the local element:
     this.setDualLocalElementsStage2();
@@ -212,6 +228,238 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
+  }
+
+  public void setLocalModelRestraintsDispl() {
+
+    Model localModel = this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    // The HalfEdgeDataStructure of the local model
+    HalfEdgeDataStructure localHeds = simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(localModel);
+
+    // The boundary edges of the global model
+    ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
+    for (int a = 0; a < localModel.getElementsList().size(); a++) {
+
+      LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(a));
+
+      for (Edge localEdge : localElementEdges) {
+
+        // Selecting the local edges outside the global boundary:
+
+        Boolean isLocalBoundaryEdge = false;
+        for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
+          HalfEdge halfEdge = localEdge.getHalfEdgesList().get(j);
+          Loop loop = halfEdge.getLoop();
+          if (loop == null) {
+            isLocalBoundaryEdge = true;
+            break;
+          }
+        }
+
+        if (isLocalBoundaryEdge) {
+
+          // The current edge is a boundary edge in the local model.
+          // Check if it also belongs to the global boundary
+
+          IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+          IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+          boolean isOuterEdge = false;
+          for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+            IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+            IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+            if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+              isOuterEdge = true;
+              break;
+            }
+          }
+
+          if (!isOuterEdge) {
+
+            // Impor o deslocamento global:
+
+            Element localElement = localModel.getElementsList().get(a);
+            Element globalElement = ((GFemElement) localElement.getElementValues(GFemElement.GLOBAL_ELEMENT));
+
+            Vertex v1 = localEdge.getVStart();
+            Vertex v2 = localEdge.getVEnd();
+
+            Node n1 = this.simulationManager.getGlobalLocalDataManager().findNode(v1, localModel);
+            Node n2 = this.simulationManager.getGlobalLocalDataManager().findNode(v2, localModel);
+
+            // The coordinates of the integration point in the global element's
+            // parametric system:
+
+            double[] naturalCoordsInGlobalElementN1 = globalElement.getNaturalCoords(n1.getPoint()).getCoords();
+            double[] naturalCoordsInGlobalElementN2 = globalElement.getNaturalCoords(n2.getPoint()).getCoords();
+
+            // Calculating the global displacement to be imposed:
+
+            IVector globalDisplacementOnPointN1 = this.getGlobalDisplacement(naturalCoordsInGlobalElementN1, globalElement);
+            IVector globalDisplacementOnPointN2 = this.getGlobalDisplacement(naturalCoordsInGlobalElementN2, globalElement);
+
+            DoublePointValues preStateN1 = new DoublePointValues();
+            DoublePointValues preStateN2 = new DoublePointValues();
+            for (int i = 0; i < globalDisplacementOnPointN1.getSize(); i++) {
+              preStateN1.addPointValue(globalDisplacementOnPointN1.getElement(i));
+              preStateN2.addPointValue(globalDisplacementOnPointN2.getElement(i));
+            }
+            n1.setNodeValues(Node.PRE_STATE_VARIABLE, preStateN1);
+            n2.setNodeValues(Node.PRE_STATE_VARIABLE, preStateN2);
+
+            BooleanPointValues restraints1 = (BooleanPointValues) n1.getNodeValues().get(Node.RESTRAINTS);
+            for (int i = 0; i < restraints1.getSize(); i++) {
+              restraints1.setPointValueAsBoolean(i, true);
+            }
+
+            BooleanPointValues restraints2 = (BooleanPointValues) n2.getNodeValues().get(Node.RESTRAINTS);
+            for (int i = 0; i < restraints2.getSize(); i++) {
+              restraints2.setPointValueAsBoolean(i, true);
+            }
+
+          }
+
+        }
+      }
+
+    }
+  }
+
+  public void setDualLocalModelRestraintsDispl() {
+
+    Model dualLocalModel = this.simulationManager.getGlobalLocalDataManager().getDualLocalModel();
+
+    // The HalfEdgeDataStructure of the local model
+    HalfEdgeDataStructure localHeds = simulationManager.getGlobalLocalDataManager().getModelHalfEdgeDataStructure(dualLocalModel);
+
+    // The boundary edges of the global model
+    ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
+    for (int a = 0; a < dualLocalModel.getElementsList().size(); a++) {
+
+      LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(a));
+
+      for (Edge localEdge : localElementEdges) {
+
+        // Selecting the local edges outside the global boundary:
+
+        Boolean isLocalBoundaryEdge = false;
+        for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
+          HalfEdge halfEdge = localEdge.getHalfEdgesList().get(j);
+          Loop loop = halfEdge.getLoop();
+          if (loop == null) {
+            isLocalBoundaryEdge = true;
+            break;
+          }
+        }
+
+        if (isLocalBoundaryEdge) {
+
+          // The current edge is a boundary edge in the local model.
+          // Check if it also belongs to the global boundary
+
+          IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+          IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+          boolean isOuterEdge = false;
+          for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+            IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+            IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+            if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+              isOuterEdge = true;
+              break;
+            }
+          }
+
+          if (!isOuterEdge) {
+
+            // Impor o deslocamento global:
+
+            Element localElement = dualLocalModel.getElementsList().get(a);
+            Element globalElement = ((GFemElement) localElement.getElementValues(GFemElement.GLOBAL_ELEMENT));
+
+            Vertex v1 = localEdge.getVStart();
+            Vertex v2 = localEdge.getVEnd();
+
+            Node n1 = this.simulationManager.getGlobalLocalDataManager().findNode(v1, dualLocalModel);
+            Node n2 = this.simulationManager.getGlobalLocalDataManager().findNode(v2, dualLocalModel);
+
+            // The coordinates of the integration point in the global element's
+            // parametric system:
+
+            double[] naturalCoordsInGlobalElementN1 = globalElement.getNaturalCoords(n1.getPoint()).getCoords();
+            double[] naturalCoordsInGlobalElementN2 = globalElement.getNaturalCoords(n2.getPoint()).getCoords();
+
+            // Calculating the global displacement to be imposed:
+
+            IVector globalDisplacementOnPointN1 = this.getGlobalDisplacement(naturalCoordsInGlobalElementN1, globalElement);
+            IVector globalDisplacementOnPointN2 = this.getGlobalDisplacement(naturalCoordsInGlobalElementN2, globalElement);
+
+            DoublePointValues preStateN1 = new DoublePointValues();
+            DoublePointValues preStateN2 = new DoublePointValues();
+            for (int i = 0; i < globalDisplacementOnPointN1.getSize(); i++) {
+              preStateN1.addPointValue(globalDisplacementOnPointN1.getElement(i));
+              preStateN2.addPointValue(globalDisplacementOnPointN2.getElement(i));
+            }
+            n1.setNodeValues(Node.PRE_STATE_VARIABLE, preStateN1);
+            n2.setNodeValues(Node.PRE_STATE_VARIABLE, preStateN2);
+
+            BooleanPointValues restraints1 = (BooleanPointValues) n1.getNodeValues().get(Node.RESTRAINTS);
+            for (int i = 0; i < restraints1.getSize(); i++) {
+              restraints1.setPointValueAsBoolean(i, true);
+            }
+
+            BooleanPointValues restraints2 = (BooleanPointValues) n2.getNodeValues().get(Node.RESTRAINTS);
+            for (int i = 0; i < restraints2.getSize(); i++) {
+              restraints2.setPointValueAsBoolean(i, true);
+            }
+
+          }
+
+        }
+      }
+
+    }
+  }
+
+  /**
+   * Returns global element displacements in the desired point.
+   * 
+   * @author Gabriela Fonseca
+   * @param naturalCoordsInGlobalElement the natural coordinates of the point
+   * @param globalElement the global (father) element
+   * @return
+   */
+  public IVector getGlobalDisplacement(double[] naturalCoordsInGlobalElement, Element globalElement) {
+
+    IMatrix globalElmShapeFunction = null;
+
+    globalElmShapeFunction = ((EnrichedShape) globalElement.getShape()).getShapeFunction(naturalCoordsInGlobalElement, globalElement);
+
+    // An auxiliary matrix:
+    IMatrix identity_Aux = new IMatrix(IMatrix.identity(3));
+
+    // Nodal coordinates matrix of the global element:
+    IMatrix cN = globalElement.getCartesianNodalCoordsMatrix();
+
+    // Rearranging the shape functions:
+
+    IMatrix shapeFunc = globalElement.getAnalysisModel().getStateVariablesOperator(identity_Aux, globalElmShapeFunction, cN);
+
+    // The nodal displacements of the global element:
+    IVector nodalDisplacementsGlobalElm = new IVector(globalElement.getStateVariables());
+
+    // The global displacements in the integration point:
+    IVector globalDisplacementOnPoint = shapeFunc.mul(nodalDisplacementsGlobalElm);
+
+    return globalDisplacementOnPoint;
+
   }
 
   /**
@@ -1800,6 +2048,47 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
+   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local
+   * model, stating the corresponding global (or "father") element.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setGlobalElement_DualLocalModel() {
+
+    Model dualLocalModel = simulationManager.getGlobalLocalDataManager().getDualLocalModel();
+    for (Element localElement : dualLocalModel.getElementsList()) {
+
+      // GMF Global Elements
+      // for (Element globalElement : this.getGlobalElementsForLocalModel()) {
+      for (Element globalElement : simulationManager.getGlobalLocalDataManager().getLocalDomain()) {
+        int cont = 0;
+
+        ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
+
+        for (int i = 0; i < localElement.getVertices2().size(); i++) {
+          IPoint3d localVertex = localElement.getVertices2().get(i);
+
+          // localElement is not contained in globalElement if at least one
+          // vertex is outside the polygon defined by the globalElement
+          // vertices.
+          if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
+            cont++;
+          }
+
+        }
+
+        if (cont == 0) {
+          localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
+          break;
+
+        }
+      }
+
+    }
+
+  }
+
+  /**
    * Sets the field which determines the type of boundary conditions to be
    * transferred to the edges of a local element. The numbering follows the
    * order of the element's incidence.
@@ -2042,8 +2331,9 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       if (!this.simulationManager.isTransferExactStresses()) {
         localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 1.0e10);
-//        double kappa = (double) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList().get(0).getElementValues(GFemElement.KAPPA_PARAMETER);
-//        localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
+        // double kappa = (double)
+        // this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList().get(0).getElementValues(GFemElement.KAPPA_PARAMETER);
+        // localElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
       } else {
         localElement.setElementValues(GFemElement.KAPPA_PARAMETER, 0.0);
       }
@@ -2115,7 +2405,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
   }
 
-  public void setGlobalElementAndBoundaryInfoDualLocalModelTest() {
+  public void setGlobalElementAndBoundaryInfoDualLocalModel() {
 
     Model dualLocalModel = simulationManager.getGlobalLocalDataManager().getDualLocalModel();
     // The HalfEdgeDataStructure of the local model
@@ -2134,7 +2424,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // Pegando kappa do primal (calculado ou pré definido) para jogar do
         // lado direito da equação do teste:
-        double kappa = (double) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList().get(0).getElementValues(GFemElement.KAPPA_PARAMETER);
+        double kappa = this.simulationManager.getKappaParameter();
         dualLocalElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
       }
 

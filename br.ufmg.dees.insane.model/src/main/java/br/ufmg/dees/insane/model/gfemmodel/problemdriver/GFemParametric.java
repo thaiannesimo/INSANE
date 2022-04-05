@@ -267,14 +267,17 @@ public class GFemParametric extends SolidMech {
             while (it.hasNext()) {
               ElementLoad el = it.next();
               EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
+//              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
+              
+           // No local:
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
             }
           }
-          // Apenas no local:
-          // if (((GFemElement)
-          // e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
-          // e1.add(((GFemElement) e).getRpmCauchy2());
-          // }
+          // No local:
+           if (((GFemElement)
+           e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
+           e1.add(((GFemElement) e).getRpmCauchy2());
+           }
         }
 
         // teste = false

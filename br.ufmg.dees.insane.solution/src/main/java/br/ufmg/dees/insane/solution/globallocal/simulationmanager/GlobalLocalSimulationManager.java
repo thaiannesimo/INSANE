@@ -301,6 +301,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean kIIErrorEstimation = false;
   
   
+  protected boolean goalOrientedGlobal = false;
+  
+  protected boolean goalOrientedLocal = false;
+
+  
 //  BEGIN GMF: DO CRACKPROPAGATION SM:
 
   /** The current step of crack propagation. */
@@ -383,6 +388,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
    ArrayList<Integer> currentNodesPolyOrder;
   public ArrayList<Boolean> currentNodesCrackFunctions;
+  
+  
+  
   
 //  END GMF DO CRACKPROPAGATION SM:
 
@@ -1976,6 +1984,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public static String getEnrichmentzonewithbuffer() {
     return EnrichmentZoneWithBuffer;
+  }
+
+  public boolean isGoalOrientedGlobal() {
+    return goalOrientedGlobal;
+  }
+
+  public void setGoalOrientedGlobal(boolean goalOrientedGlobal) {
+    this.goalOrientedGlobal = goalOrientedGlobal;
+  }
+
+  public boolean isGoalOrientedLocal() {
+    return goalOrientedLocal;
+  }
+
+  public void setGoalOrientedLocal(boolean goalOrientedLocal) {
+    this.goalOrientedLocal = goalOrientedLocal;
   }
 
 } // end class
