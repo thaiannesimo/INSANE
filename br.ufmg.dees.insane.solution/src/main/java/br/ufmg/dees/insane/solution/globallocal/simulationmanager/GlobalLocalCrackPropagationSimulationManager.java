@@ -964,18 +964,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       sendMessage();
     }
 
-//    Model dualLocalModel = this.getGlobalLocalDataManager().getDualLocalModel();
-//    double kI = 0.0;
-//    for (Element duallocalElement : dualLocalModel.getElementsList()) {
-//      duallocalElement.setElementValues("Teste", true);
-//      IVector k = duallocalElement.getE();
-//      double kIElement = k.getElement(0);
-//      kI += kIElement;
-//      duallocalElement.setElementValues("Teste", false);
-//    }
-//    System.out.println(" K (Gratsh e Bathe) =" + kI);
+    // Model dualLocalModel =
+    // this.getGlobalLocalDataManager().getDualLocalModel();
+    // double kI = 0.0;
+    // for (Element duallocalElement : dualLocalModel.getElementsList()) {
+    // duallocalElement.setElementValues("Teste", true);
+    // IVector k = duallocalElement.getE();
+    // double kIElement = k.getElement(0);
+    // kI += kIElement;
+    // duallocalElement.setElementValues("Teste", false);
+    // }
+    // System.out.println(" K (Gratsh e Bathe) =" + kI);
 
-    
     // *********************************** ENRICHED GLOBAL PROBLEM
     // ***********************************
 
@@ -1026,7 +1026,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // ***********************************
 
         // SOLVING THE LOCAL PROBLEM
-//        ((LocalSetuperGfem)this.localSetuper).setLocalModelRestraintsDispl();
+        // ((LocalSetuperGfem)this.localSetuper).setLocalModelRestraintsDispl();
         this.solveLocalProblem();
         this.calculateLocalProblemError();
         this.calculateStressIntensityFactors();
@@ -1034,13 +1034,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
-        
-     // SOLVING THE DUAL LOCAL PROBLEM:
+
+        // SOLVING THE DUAL LOCAL PROBLEM:
         // Aqui não há kappa e nem global element:
-//        ((LocalSetuperGfem)this.localSetuper).setDualLocalModelRestraintsDispl();
+        // ((LocalSetuperGfem)this.localSetuper).setDualLocalModelRestraintsDispl();
         this.solveDualLocalProblem();
         this.calculateDualLocalProblemError();
-
 
         // CALCULATING THE GOAL ORIENTED ERROR:
         double goalOrientedError2 = 0.0;
@@ -1050,20 +1049,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           e.printStackTrace();
         }
         System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError2);
-        
+
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
-        
-//        double kI2 = 0.0;
-//        for (Element duallocalElement : dualLocalModel.getElementsList()) {
-//          duallocalElement.setElementValues("Teste", true);
-//          IVector k = duallocalElement.getE();
-//          double kIElement = k.getElement(0);
-//          kI2 += kIElement;
-//          duallocalElement.setElementValues("Teste", false);
-//        }
-//        System.out.println(" K (Gratsh e Bathe) =" + kI2);
+
+        // double kI2 = 0.0;
+        // for (Element duallocalElement : dualLocalModel.getElementsList()) {
+        // duallocalElement.setElementValues("Teste", true);
+        // IVector k = duallocalElement.getE();
+        // double kIElement = k.getElement(0);
+        // kI2 += kIElement;
+        // duallocalElement.setElementValues("Teste", false);
+        // }
+        // System.out.println(" K (Gratsh e Bathe) =" + kI2);
 
         // this.testeErro();
 
@@ -1438,13 +1437,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     for (int k = 0; k < this.cycleNumber; k++) {
       double kI = this.allkIGlobalProblem.get(k);
+      
+      
       double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
       double qEKI = (Math.sqrt(2.0 * Math.PI) - kI);
 
       double kII = this.allkIIGlobalProblem.get(k);
       double kIIerror = (Math.sqrt(2.0 * Math.PI) - kII) / Math.sqrt(2.0 * Math.PI);
       double qEKII = (Math.sqrt(2.0 * Math.PI) - kII);
-      
+
       int numberLocalElem = this.numberfLocalElements.get(k);
 
       // double kIGlobal = 0.0;
@@ -1464,26 +1465,25 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         thetaGlobal = this.effectivityIndexesEnrGlobalProblem.get(k);
       }
 
+      double relativeEstimatedError = this.getEstimatedRelativeErrorsEnrGlobalProblem().get(k);
+
       if (this.getMode() == 3) {
 
         if (this.iskIErrorEstimation()) {
           double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
-          
-          if(this.adaptiveLocalDomain) {
-            System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " +numberLocalElem + " " + thetaGlobal + " " + goalOrientedKI);
-          }
-          else {
+
+          if (this.adaptiveLocalDomain) {
+            System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + numberLocalElem + " " + thetaGlobal + " " + goalOrientedKI);
+          } else {
             System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
           }
-          
+
         } else {
           double goalOrientedKII = this.goalOrientedGlobalKII.get(k);
-          
-          
-          if(this.adaptiveLocalDomain) {
-            System.out.println(kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " +numberLocalElem + " " + thetaGlobal + " " + goalOrientedKII);
-          }
-          else {
+
+          if (this.adaptiveLocalDomain) {
+            System.out.println(kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + numberLocalElem + " " + thetaGlobal + " " + goalOrientedKII);
+          } else {
             System.out.println(kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
           }
         }
@@ -1496,9 +1496,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
       } else {
         // Tração:
-        // double goalOrientedKI = this.goalOrientedLocalKI.get(k);
-        // System.out.println(kI + " " + kIerror + " " + relativeEstimatedError
-        // + " " + goalOrientedKI);
+        double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
+        
+        qEKI = 425.11121240722100 - kI;
+        kIerror = qEKI/425.11121240722100;
+
+        System.out.println(kI + " " + qEKI+ " " + kIerror+ " " + relativeEstimatedError + " " + goalOrientedKI);
 
       }
 
