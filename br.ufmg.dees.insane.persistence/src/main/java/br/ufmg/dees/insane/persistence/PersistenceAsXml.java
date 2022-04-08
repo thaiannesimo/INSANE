@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.Assembler.AssemblerFactory;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemAssembler.BemAssemblerType;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
@@ -163,6 +164,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuu
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomialLinearFocus;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialElastic;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialGeers;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialJirasek;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialLinearFocus;
@@ -198,6 +200,8 @@ import br.ufmg.dees.insane.model.automaticnodaldistribution.AutomaticNodalDistri
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
+import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -489,6 +493,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   protected static OMElement docOutput;
 
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
+  
+  protected Assembler assembler;
 
   /**
    * Variable used to determine whether the data to be written in the XML document relate to the input data.
@@ -565,6 +571,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillProblemDriverFromFile(fileName);
     if (model instanceof BemModel) {
       fillBemProblemDriverFromFile(fileName);
+      fillBemAnalysis(fileName);
     }
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -612,10 +619,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
-    }
-
-    if (model instanceof BemModel) {
-      fillCellGenerationCriteriaFromFile(fileName);
     }
 
   }
@@ -1240,7 +1243,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         step = null;
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
+//        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonBem")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
           step = new ModifiedNewtonRaphson();
@@ -2272,7 +2276,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           if (!text.equals("NONE")) {
             ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text+"."+text2+"."+text3);
           }
-          
+        }
+
+        xmlElement = bemProblemDriverElement.getFirstChildWithName(new QName(ns, "NonLinearInitialField"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((BemProblemDriver) pd).setInitialFieldLabel(text);
+          ((BemProblemDriver) pd).setLabel(pd.getLabel()+"."+text);
         }
         
         model.setProblemDriver(pd);
@@ -2286,6 +2296,75 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    
   }
 
+  
+  /**
+   * This method fill the specific data for bem analysis.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillBemAnalysis(String fileName) throws Exception {
+
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+      
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+      
+      // Read "<BemAnalysis ...>"
+      OMElement bemDefinitions = modelElement.getFirstChildWithName(new QName(ns, "BemDefinitions"));
+      OMElement xmlElement;
+      
+      if (!(bemDefinitions == null)) {
+
+        // Read "<BemAssembler ...>"
+        xmlElement = bemDefinitions.getFirstChildWithName(new QName(ns, "BemAssembler"));
+        text = xmlElement.getText().trim();
+        // BemAssemblerType = 5 default Implicit_Flame
+        if (text.equals("")) {
+//          text = "5";
+          text = "Implicit_Flame";
+        }
+//        BemAssemblerType bemAssemblerType = BemAssembler.getBemAssemblerType(Integer.parseInt(text));
+        BemAssemblerType bemAssemblerType = BemAssembler.getBemAssemblerType(text);
+        assembler = BemAssembler.createInstance(bemAssemblerType);
+
+//        Assembler assembler = AssemblerFactory.createInstance(model, this.getSolution().getSolverType() , "name");
+//        this.getSolution().setAssembler(assembler);
+          
+        // Read "<Number of threads ...>"        
+        OMElement xmlElement2 = bemDefinitions.getFirstChildWithName(new QName(ns, "NumberOfThreads"));
+        text = xmlElement2.getText().trim();
+        ((BemAssembler) assembler).setNumberOfThreads(Integer.parseInt(text));
+
+        // Read "<Print ...>"        
+        OMElement printElement = bemDefinitions.getFirstChildWithName(new QName(ns, "Print"));
+        text = printElement.getText().trim();
+        ((BemAssembler) assembler).setPrint(Boolean.parseBoolean(text));
+        
+        // Read "<CellGenerationCriteria ...>"
+        xmlElement = bemDefinitions.getFirstChildWithName(new QName(ns, "CellGenerationCriteria"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          if (text.equals("CellActivatorCriteria")) {
+            BemModel model = (BemModel) this.getModel();
+            model.setCellGenCrit(new CellActivatorCriteria());
+          }
+          if (text.equals("CellWithEmbeddedDiscontinuityGenerationCriteria")) {
+            BemModel model = (BemModel) this.getModel();
+            model.setCellGenCrit(new CellWithEmbeddedDiscontinuityGenerationCriteria());
+          }        
+        } else {
+          throw new Exception("Inexistent CellGenerationCriteria");
+        }
+        
+      } // end of if (!(bemDefinitions==null))
+    } catch (Exception e) {
+      System.out.println("Error fill bemDefinition data!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }    
+  }
   
   
   /**
@@ -4879,6 +4958,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       inelasticLaw = new DamageLawExponentialJirasek();
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearJirasek")) {
       inelasticLaw = new DamageLawLinearJirasek();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponenialForCsda")) {
+      inelasticLaw = new DamageLawExponentialForCsda();
     }
 
     return inelasticLaw;
@@ -6299,6 +6380,43 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elm.setMyProblemDriver(pr);
             } // end of Read "<ProblemDriver>"
 
+            if (model instanceof BemModel) {
+           // Read "<ElementLambdaValues ...>"
+              xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementLambdaValues"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                int num = 0;
+                while (stk.hasMoreTokens()) {
+                  stk.nextToken();
+                  num++;
+                }
+                double[] lambda = new double[num];
+                stk = new StringTokenizer(text, " \t\n\r");
+                num = 0;
+                while (stk.hasMoreTokens()) {
+                  double value = Double.parseDouble(stk.nextToken());
+                  lambda[num] = value;
+                  num++;
+                }
+                elm.getElementValues().put(Element.LAMBDA,  lambda);
+              } // end a Read "<ElementLambdaValues ...>"
+              
+              // Read "<InternalElem>"
+              xmlElement = elementNode.getFirstChildWithName(new QName(ns, "InternalElem"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((BemElement) elm).setInternal (Boolean.parseBoolean(text));
+              } // end a Read "<InternalElem>"
+              
+              // Read "<ActiveElem>"
+              xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ActiveElem"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((BemElement) elm).setActive (Boolean.parseBoolean(text));
+              } // end a Read "<ActiveElem>"
+            }
+                       
             // Read "<ConstitutiveModel>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
             if (!(xmlElement == null)) {
@@ -6341,8 +6459,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
               elm.setAnalysisModel(model.getAnalysisModel(text));
               // BEM: element = globalAnalysisModel
-            } else if (modelElement.getText().trim().equals("BemModel")) {
-              elm.setAnalysisModel(model.getGlobalAnalysisModel());
+            } else if (model instanceof BemModel) {
+ //             elm.setAnalysisModel(model.getGlobalAnalysisModel());
             } // end of Read "<AnalysisModel...>"
 
             
@@ -15169,6 +15287,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Fill file from Loadings");
     }
   }
+  
+  
+  
 
   // END OF FILLFILEFROMMODEL
 
@@ -15620,6 +15741,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setId(String id) {
     this.id = id;
   }
+  
+  
+  public Assembler getAssembler() {
+    return (assembler);
+  }
+
+  public void setAssembler(Assembler a) {
+    assembler = a;
+  }
+
 
   /**
    * Fill the csv file with the nodes output data.

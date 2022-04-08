@@ -394,7 +394,7 @@ public abstract class BemAssembler implements Assembler {
         ObjectOutputStream oo = new ObjectOutputStream(fo);
         oo.writeObject(matrices);
         oo.close();
-        System.out.println("\nThe Object (matrices) was succesfully written to a file");
+        System.out.println("\nThe Object (matrices) was succesfully written to file: matrices.obj");
 
       } catch (Exception ex) {
         ex.printStackTrace();

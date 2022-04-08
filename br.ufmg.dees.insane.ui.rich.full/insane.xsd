@@ -291,10 +291,9 @@
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
         <xs:element minOccurs="0" ref="MeshFree" />
         <!-- BEM begin -->
-        <xs:element minOccurs="0" ref="BemAnalysis" />
+        <xs:element minOccurs="0" ref="BemDefinitions" />
         <xs:element minOccurs="0" ref="BemProblemDriver" />
         <xs:element minOccurs="0" ref="BemNodeList" />
-        <xs:element ref="CellGenerationCriteria" />
         <!-- BEM end -->
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -1174,6 +1173,7 @@
         <xs:element minOccurs="0" ref="n2" />
         <xs:element minOccurs="0" ref="cg" />
         <xs:element minOccurs="0" ref="DamageThreshold" />
+        <xs:element minOccurs="0" ref="DirectStrgDiscont" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -1201,6 +1201,7 @@
   <xs:element name="k0" type="xs:double" />
   <xs:element name="kf" type="xs:double" />
   <xs:element name="fy" type="xs:double" />
+  <xs:element name="DirectStrgDiscont" type="xs:boolean" />
 
   <xs:element name="BondLawX">
     <xs:complexType>
@@ -1742,6 +1743,9 @@
         <xs:element minOccurs="0" ref="VoronoiVertices" />
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="TractionPrescribed" />
+        <xs:element minOccurs="0" ref="ElementLambdaValues" />
+        <xs:element minOccurs="0" ref="InternalElem" />
+        <xs:element minOccurs="0" ref="ActiveElem" />
         <!-- BEM end -->
         <xs:element minOccurs="0" ref="ElementCrackPropagation" />
       </xs:all>
@@ -1752,7 +1756,10 @@
   </xs:element>
 
   <xs:element name="Incidence" type="xs:string" />
-
+  <xs:element name="ElementLambdaValues" type="xs:string" />
+  <xs:element name="InternalElem" type="xs:boolean" />
+  <xs:element name="ActiveElem" type="xs:boolean" />
+  
   <xs:element name="VoronoiVertices">
     <xs:complexType>
       <xs:sequence>
@@ -2612,23 +2619,23 @@
 
 
   <!-- ************************************************************************************************************************** -->
-  <!-- XML Schema for BEM_ANALYSIS -->
+  <!-- XML Schema for BEM_DEFINITIONS -->
   <!-- ************************************************************************************************************************** -->
-  <xs:element name="BemAnalysis">
+  <xs:element name="BemDefinitions">
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="1" ref="BemAssembler" />
         <xs:element minOccurs="1" ref="NumberOfThreads" />
-        <xs:element minOccurs="1" ref="BoundaryContinuity" />
         <xs:element minOccurs="1" ref="CellGenerationCriteria" />
+        <xs:element minOccurs="0" ref="Print" />
       </xs:all>
     </xs:complexType>
   </xs:element>
 
 <xs:element name="BemAssembler" type="xs:string" />
 <xs:element name="NumberOfThreads" type="xs:string" />  
-<xs:element name="BoundaryContinuity" type="xs:string" />
 <xs:element name="CellGenerationCriteria" type="xs:string" />
+<xs:element name="Print" type="xs:boolean" />
 
 
   <!--<xs:element name="NodeWeightFunction" type="xs:string"/> -->
@@ -2707,13 +2714,14 @@
   <xs:element name="BemProblemDriver">
     <xs:complexType>
       <xs:all>
-        <xs:element minOccurs="1" ref="FundamentalSolution" />
-        <xs:element minOccurs="1" ref="FirstBie" />
-        <xs:element minOccurs="1" ref="FirstBieBoundaryFormulation" />
-        <xs:element minOccurs="1" ref="FirstBieDomainFormulation" />
-        <xs:element minOccurs="1" ref="SecondBie" />
-        <xs:element minOccurs="1" ref="SecondBieBoundaryFormulation" />
-        <xs:element minOccurs="1" ref="SecondBieDomainFormulation" />
+        <xs:element minOccurs="0" ref="FundamentalSolution" />
+        <xs:element minOccurs="0" ref="FirstBie" />
+        <xs:element minOccurs="0" ref="FirstBieBoundaryFormulation" />
+        <xs:element minOccurs="0" ref="FirstBieDomainFormulation" />
+        <xs:element minOccurs="0" ref="SecondBie" />
+        <xs:element minOccurs="0" ref="SecondBieBoundaryFormulation" />
+        <xs:element minOccurs="0" ref="SecondBieDomainFormulation" />
+        <xs:element minOccurs="0" ref="NonLinearInitialField" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2724,6 +2732,7 @@
   <xs:element name="SecondBie" type="xs:string" />
   <xs:element name="SecondBieBoundaryFormulation" type="xs:string" />
   <xs:element name="SecondBieDomainFormulation" type="xs:string" />
+  <xs:element name="NonLinearInitialField" type="xs:string" />
   
   <!-- ************************************************************************************************************************** -->
   <!-- Bem Model begin -->

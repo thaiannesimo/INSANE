@@ -1596,8 +1596,17 @@ public class BemModel extends Model implements java.io.Serializable {
   public boolean nodeActiveInitialField(BemNode bn) {
 
     BemProblemDriver pd = ((BemProblemDriver) this.getProblemDriver());
-    return (bn.isActive()
-        && (bn.isInternal() && pd.getSecondBieDomainFormulationKey() != BemProblemDriver.NONE || !bn.isInternal() && pd.getSecondBieBoundaryFormulationKey() != BemProblemDriver.NONE));
+    
+    boolean check1 = bn.isActive();
+    boolean check2 = bn.isInternal();
+    boolean check3 = !pd.getSecondBieDomainFormulationKey().equals(BemProblemDriver.NONE);
+    boolean check4 = !pd.getSecondBieBoundaryFormulationKey().equals(BemProblemDriver.NONE);
+   
+    return (check1 && (check2 && check3 || !check2 && check4));
+    
+    
+//    return (bn.isActive()
+//        && (bn.isInternal() && pd.getSecondBieDomainFormulationKey() != BemProblemDriver.NONE || !bn.isInternal() && pd.getSecondBieBoundaryFormulationKey() != BemProblemDriver.NONE));
 
   }
 

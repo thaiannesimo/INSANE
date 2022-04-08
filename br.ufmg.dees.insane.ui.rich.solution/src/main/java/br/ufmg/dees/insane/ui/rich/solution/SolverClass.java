@@ -27,13 +27,16 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.assembler.BemAssembler.BemAssemblerType;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
@@ -82,7 +85,13 @@ public class SolverClass implements Runnable {
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+//      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+      Assembler a;
+      if (p.getModel() instanceof BemModel) {
+        a = p.getAssembler();
+      } else {
+        a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+      }
       
       ArrayList<Assembler> al = new ArrayList<Assembler>();
 
@@ -181,6 +190,10 @@ public class SolverClass implements Runnable {
           p.getSolution().setRestraintCombination(restraintCombination);
         }
 
+        if ((p.getModel() instanceof BemModel)) {
+          p.getAssembler().setLoading(p.getModel().getLoadCombinationsList().get(0).getLoadCasesList().get(0));
+        }
+        
         try {
           p.getSolution().execute();
         } catch (Exception e) {

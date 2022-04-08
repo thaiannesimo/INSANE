@@ -79,6 +79,8 @@ public class CompactOutput {
    */
   public static void writeTestSolution(Model model, Solution solution, String subPath, float seconds) {
 
+    SolverPreDefinedModel.setPrintAndWriteParameters(true, true, false, false);
+    
     if (SolverPreDefinedModel.getWrite()) {
 
       String name = model.getLabel();

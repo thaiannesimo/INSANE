@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.assembler.BemAssembler.BemAssemblerType;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterFlame;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
@@ -850,19 +851,21 @@ public interface Assembler {
             return new MfreeAssembler();
         }
       }
-        else if (m instanceof BemModel) {
-        if (solutionName.equals("Bem Steady State")) {
-          return new BemExplicit();
-          //} else {
-          //  switch (solverType) {
-          //    case Flame:
-          //      return new BemImplicitFlameMatrix();
-          //    default:
-          //      return new BemImplicit();
-          //  }
-        } else { //rps
-          return new BemImplicit(new BemImplicitAdapterFlame());
-        }
+      else if (m instanceof BemModel) {
+//        if (solutionName.equals("BemSteadyState")) {
+////          return new BemExplicit();
+////          //} else {
+////          //  switch (solverType) {
+////          //    case Flame:
+////          //      return new BemImplicitFlameMatrix();
+////          //    default:
+////          //      return new BemImplicit();
+////          //  }
+//        } else { //rps
+//          return new BemImplicit(new BemImplicitAdapterFlame());
+//        }
+        BemAssemblerType bemAssemblerType = BemAssembler.getBemAssemblerType(solutionName);
+        BemAssembler.createInstance(bemAssemblerType);
       } 
       else if (m instanceof FemModel) {
         switch (solverType) {
