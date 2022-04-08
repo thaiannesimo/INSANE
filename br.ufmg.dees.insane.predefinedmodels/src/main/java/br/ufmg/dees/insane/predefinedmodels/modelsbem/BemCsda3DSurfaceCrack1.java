@@ -65,7 +65,7 @@ public class BemCsda3DSurfaceCrack1 extends BemModelInstance {
   private static double dE = 100.0;
   private static double dNu = 0.2;
   private static double ft = 1.0;         
-  private static double gf = 0.02;
+  private static double gf = 0.01;  //0.02
   private static double chLength = 400.0;
   private static double[] matVonParams0 = new double[] { 2.0, +0.05 * dE};
   // ----------------------------------------------
@@ -75,8 +75,8 @@ public class BemCsda3DSurfaceCrack1 extends BemModelInstance {
   private static double notchW = 0.50;      // -- between notches faces
   private static double notchA = 2.5;       // -- notch dimension
   // ----------------------------------------------
-  private static int nunDivRadial = 4;      // -- num divisions of notch A (numDivRadial x 2)
-  private static int nunDivNotchToCorner = 16; 
+  private static int nunDivRadial = 3;      // -- num divisions of notch A (numDivRadial x 2)
+  private static int nunDivNotchToCorner = 8; 
   private static int nunDivHigth = 3;       // -- num divisions from botton (top) to notch strip
   // ----------------------------------------------
   private static Double[] dispCtrlParameters = new Double[] { 31., 3., +0.4 };  // +0.5

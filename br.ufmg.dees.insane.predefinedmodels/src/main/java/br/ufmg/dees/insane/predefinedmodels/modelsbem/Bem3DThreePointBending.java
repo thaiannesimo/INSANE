@@ -53,12 +53,12 @@ public class Bem3DThreePointBending extends BemModelInstance {
   private static double notchA = 100.0;    // -- notch hight
   private static double notchToDiv = 20.0;    // -- horizontal distance from notch to divisions
   
-  private static int nunFactlessElemXborder = 16;  // -- num cells from board to 1st division
+  private static int nunFactlessElemXborder = 12;  //16 -- num cells from board to 1st division
   private static int nunFactlessElemXcenter = 2;  // -- num cells from 1st division to notch
-  private static int nunFactorlessElementsY = 12;  // -> num CELLS direction Y
-  private static int nunFactorlessElementsZ = 2;  // -- num bound elem dir Z
+  private static int nunFactorlessElementsY = 9;  //12 -> num CELLS direction Y
+  private static int nunFactorlessElementsZ = 2;  //2 -- num bound elem dir Z
   private static int nunFactorlessElemAlongW = 2;  // == num cells dir X = 1
-  private static int nunFactorlessElementsA = 8;  // -- num bound elem from botton to notch top
+  private static int nunFactorlessElementsA = 4;  //8 -- num bound elem from botton to notch top
   private static double lengthYdiv = lengthy * nunFactorlessElementsA / (nunFactorlessElementsA + nunFactorlessElementsY);
   
 //  private static Double[] dispCtrlParameters = new Double[] { 22., 2., -1.0 };
