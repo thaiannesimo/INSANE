@@ -23,16 +23,14 @@ import java.util.Iterator;
  * @author Larissa Novelli
  * @since November 2021
  */
-public class PhaseFieldStandardNewtonRaphsonCoupledTest extends PhaseFieldStandardNewtonRaphsonStaggeredSolver {
+public class PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled extends PhaseFieldStandardNewtonRaphsonStaggeredSolver {
   
   private static final long serialVersionUID = 1L;
-  
-  private boolean changedModel = false;
     
   /**
      * Constructor method.
      */
-  public PhaseFieldStandardNewtonRaphsonCoupledTest() {
+  public PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled() {
     this.globalTolerance = -1;
     PhaseFieldStaggeredConstitutiveModel.historicSolver = true;
   }

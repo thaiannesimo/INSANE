@@ -947,38 +947,38 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       // extrapolate to node
       if (degenerationList.size() > 2) {
         if (this.variableTransferStrategy.equals("SPR")) {
-          this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
+          //this.leastSquaresInternalVariables(node, degenerationList, Node.PREVIOUS_VARIABLE);
           this.leastSquaresInternalVariables(node, degenerationList, Node.CONSTITUTIVE_VARIABLE);
         } else if (this.variableTransferStrategy.equals("Average")) {
           boolean isFirst = true;
-          HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
+          //HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
           HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
           int numberOfAdjacentsElements = degenerationList.size();
           for (Degeneration dg : degenerationList) {
-            HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+            //HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
             HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
-            this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfAdjacentsElements, isFirst);
+            //this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, numberOfAdjacentsElements, isFirst);
             this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, numberOfAdjacentsElements, isFirst);
             isFirst = false;
           }
-          node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);                                  
+          //node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);                                  
           node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
         }       
       } else if (degenerationList.size() == 2) {
-        HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
+        //HashMap<Object, Object> meshfreePreviousVariables = new HashMap<>();
         HashMap<Object, Object> meshfreeConstitutiveVariables = new HashMap<>();
         boolean isFirst = true;
         for (Degeneration dg : degenerationList) {
-          HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
+          //HashMap<Object, Object> nodePreviousVariables = dg.getRepresentation().getPreviousVariables();
           HashMap<Object, Object> nodeConstitutiveVariables = dg.getRepresentation().getConstitutiveVariables();
-          this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
+          //this.averageInternalVariables(meshfreePreviousVariables, nodePreviousVariables, 2, isFirst);
           this.averageInternalVariables(meshfreeConstitutiveVariables, nodeConstitutiveVariables, 2, isFirst);
           isFirst = false;
         }
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
+        //node.setNodeValues(Node.PREVIOUS_VARIABLE, meshfreePreviousVariables);
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, meshfreeConstitutiveVariables);
       } else {
-        node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
+        //node.setNodeValues(Node.PREVIOUS_VARIABLE, degenerationList.get(0).getRepresentation().getPreviousVariables());
         node.setNodeValues(Node.CONSTITUTIVE_VARIABLE, degenerationList.get(0).getRepresentation().getConstitutiveVariables());
       }
       
@@ -2414,7 +2414,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         while (keyIterator.hasNext() && aux) {
           Element element = (Element) keyIterator.next();
           double pf = (double) element.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
-          if (valueDomainMap.get(element) >= this.getFactorCriteria() * hMax || pf>=0.2) {
+          if (valueDomainMap.get(element) >= this.getFactorCriteria() * hMax || pf >= this.getThresholdValue()) {
             elemList.add(element);
             if (onlyOne) {
               aux = false;

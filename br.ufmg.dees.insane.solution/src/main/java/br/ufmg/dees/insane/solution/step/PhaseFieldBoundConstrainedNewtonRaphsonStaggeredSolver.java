@@ -27,7 +27,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   private IMatrix inactiveCuuFi;
   private IVector inactiveDxFi;
   private IVector restrictedFFi;
-  private IVector stageXFi;
+  protected IVector stageXFi;
   
   private static final double ZERO = 1E-15;
     

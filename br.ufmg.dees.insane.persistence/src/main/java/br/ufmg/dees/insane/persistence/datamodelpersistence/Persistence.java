@@ -171,8 +171,8 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
-import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonCoupled;
-import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonCoupledTest;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
@@ -620,12 +620,12 @@ public abstract class Persistence extends Observable implements Observer {
           step = new StandardNewtonRaphsonCoupled();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonCoupled")) {
-          step = new PhaseFieldStandardNewtonRaphsonCoupled();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonCoupledTest")) {
-          step = new PhaseFieldStandardNewtonRaphsonCoupledTest();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled")) {
+          step = new PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled")) {
+          step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled();
         } else {
           throw new Exception("Invalid Step Class");
         }
