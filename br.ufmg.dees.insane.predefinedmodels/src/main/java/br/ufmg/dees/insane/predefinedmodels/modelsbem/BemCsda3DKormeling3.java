@@ -49,14 +49,14 @@ public class BemCsda3DKormeling3 extends BemModelInstance {
   private static Double lz = 100.0;    // -- thickness
   private static Double notchA = 50.0;      // -- a: notch hight (> 0.0)
   private static Double notchW = 5.0;       // -- w1: central notch width (notchW > strip)
-  private static Double loadW = 8.0;       // -- w3: central load width
-  private static Double strip = 3.0;    //-- w2: central strip width (strip < notchW)
-  private static Double gapY = 4.0;     //-- w4: distance between discretized domain and top of the beam (> 0.0)
+  private static Double loadW = 5.0;//8     // -- w3: central load width
+  private static Double strip = 2.5;//3    //-- w2: central strip width (strip < notchW)
+  private static Double gapY = 3.0;//4     //-- w4: distance between discretized domain and top of the beam (> 0.0)
   
-  private static int neY = 18;    //-- num. cells dir. y
-  private static int neX = 10;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
+  private static int neY = 19;    //-- num. cells dir. y
+  private static int neX = 13;     //-- num. b. elem. dir. x (from extremity to internal subdivision)
   private static int ndivX2 = 2;  //-- num. b. elem. dir. x superior (internal subdivision)
-  private static int neA = 6;     //-- num. b.elem. dir. y, from notch bottom to notch top
+  private static int neA = 9;     //-- num. b.elem. dir. y, from notch bottom to notch top
   private static int neZ = 20;    //-- num. cells dir. z = num. b.elem. dir. z
   private static double lYdiv = ly / (neA+1);
   

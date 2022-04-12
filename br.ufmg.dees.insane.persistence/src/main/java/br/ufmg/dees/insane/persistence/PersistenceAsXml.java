@@ -198,8 +198,10 @@ import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.automaticnodaldistribution.AutomaticNodalDistribution;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -343,6 +345,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.SphericalArcLengthControlW
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapterFlame;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
@@ -1269,10 +1272,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // setting the solver adapter
         if (this.model instanceof GFemModel) {
           step.setSolverAdapter(new GfemSolverAdapter());
-        } else if (this.model instanceof BemModel) {
-          step.setSolverAdapter(new BemSolverAdapter());
         } else if (this.model instanceof FemModel) {
           step.setSolverAdapter(new FemSolverAdapter());
+        } else if (this.model instanceof BemModel) {
+          if (this.getSolution().getSolverType().getIndex() == 100) {
+            step.setSolverAdapter(new BemSolverAdapterFlame());
+          } else {
+            step.setSolverAdapter(new BemSolverAdapter());
+          }
         }
 
         // Read "<NumMaxIterations ...>"
@@ -4958,7 +4965,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       inelasticLaw = new DamageLawExponentialJirasek();
     } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearJirasek")) {
       inelasticLaw = new DamageLawLinearJirasek();
-    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponenialForCsda")) {
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialForCsda")) {
       inelasticLaw = new DamageLawExponentialForCsda();
     }
 
@@ -5024,6 +5031,39 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         inl.setKappa0(kappa0);
       }
     }
+    
+    
+    // Continuum Strong Discontinuous Approach
+    if (inl instanceof DamageLawExponentialForCsda) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "DirectStrgDiscont"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialForCsda) inl).setDirectStrongDiscontRegime(Boolean.parseBoolean(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "gf"));      
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialForCsda) inl).setGf(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ro"));      
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialForCsda) inl).setRo(Double.parseDouble(text));     
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialForCsda) inl).setBeta(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialForCsda) inl).setK(Double.parseDouble(text));
+      }
+    }
+    
+    
+    
     //LIVIA NEW START
     if (inl instanceof DamageLawExponentialLinearFocus) {
         internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
@@ -6415,8 +6455,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 ((BemElement) elm).setActive (Boolean.parseBoolean(text));
               } // end a Read "<ActiveElem>"
-            }
+              
+              // Read "<Incidence of Discontinuity Initial Face (or edge for 2D)>"
+              xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IncidenceOfDiscontInitialFace"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                stk = new StringTokenizer(text, " \t\n\r");
+                ElementNode eNode = new ElementNode();
+                while (stk.hasMoreTokens()) {
+                  String nLabel = stk.nextToken();
+                  for (int i = 0; i < elm.getIncidence().size(); i++) {
+                    if (elm.getIncidence().get(i).getLabel().equals(nLabel)) {
+                      eNode = elm.getIncidence().get(i);
+                      i = elm.getIncidence().size();
+                    }
+                  }
+                  if (elm instanceof Bem3dCellWithEmbeddedDiscont) {
+                    ((Bem3dCellWithEmbeddedDiscont) elm).getGeomIncOfDiscontInitialFace().add(eNode);
+                  } else if (elm instanceof BemElementWithEmbeddedDiscont) {
+                    ((BemElementWithEmbeddedDiscont) elm).getGeomIncOfDiscontInitialEdge().add(eNode);
+                    ((BemElementWithEmbeddedDiscont) elm).setInitDiscontPos(0.49);
+                  }
+                }
+              } // end a Read "<IncidenceOfDiscontInitialFace>"
+              
+            } // end <model instanceof BemModel>
                        
+            
             // Read "<ConstitutiveModel>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
             if (!(xmlElement == null)) {
@@ -6458,9 +6524,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 model.add(AnalysisModel.createInstance(text));
               }
               elm.setAnalysisModel(model.getAnalysisModel(text));
-              // BEM: element = globalAnalysisModel
-            } else if (model instanceof BemModel) {
- //             elm.setAnalysisModel(model.getGlobalAnalysisModel());
             } // end of Read "<AnalysisModel...>"
 
             

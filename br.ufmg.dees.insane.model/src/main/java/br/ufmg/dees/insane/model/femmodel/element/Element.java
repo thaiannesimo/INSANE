@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
@@ -1662,7 +1663,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
       e.setInternal(true);
       return e;
     }
-    if (s.equals("ParametricElement.BemElement")) {
+    if (s.equals("BemElement.Bem3DCellWithEmbeddedDiscont")) {
+      BemElement e = new Bem3dCellWithEmbeddedDiscont();
+      e.setInternal(true);
+      return e;
+    }    if (s.equals("ParametricElement.BemElement")) {
       return new BemElement();
     }
 

@@ -421,7 +421,9 @@ public abstract class Shape {
     if (s.equals(BH20.class.getSimpleName())) {
       return new BH20();
     }
-    if (s.equals(BH8.class.getSimpleName())) {
+    if (s.equals(BH1.class.getSimpleName())) {
+      return new BH1();
+    }    if (s.equals(BH8.class.getSimpleName())) {
       return new BH8();
     }
     if (s.equals(BL2.class.getSimpleName())) {

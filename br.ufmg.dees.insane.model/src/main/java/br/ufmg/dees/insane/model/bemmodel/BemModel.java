@@ -344,6 +344,8 @@ public class BemModel extends Model implements java.io.Serializable {
     addBoundaryElementsIncidencesAsModelNodes();
 
     removeNodesWithoutElementsAndUpdateAllBoundaryConditions();
+    
+    setInternalElementsAsCells();
 
   }
 
@@ -1080,6 +1082,27 @@ public class BemModel extends Model implements java.io.Serializable {
     }   //. end while (nodes.hasNext())
   }
 
+  
+  
+  /**
+   * Set internal elements in a list of cells in BemModel
+   * @param model a BemModel
+   */
+  private void setInternalElementsAsCells() {
+    if (!this.getCellsList().isEmpty()) {
+      return;
+    }
+    ArrayList<BemElement> cells = new ArrayList<BemElement>();
+    for (int i = 0; i < this.getElementsList().size(); i++) {
+      BemElement e = (BemElement) this.getElementsList().get(i);
+      if (e.isInternal()) {
+        cells.add(e);
+      }
+    }    
+    this.setCellsList(cells);
+  }
+    
+  
   // ------------------------------------------------------------------------------------
   // ------------------------------------------------------------------------------------
   // ------------------------------------------------------------------------------------
