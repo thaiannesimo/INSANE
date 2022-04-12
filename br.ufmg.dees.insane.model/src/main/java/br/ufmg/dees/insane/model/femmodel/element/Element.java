@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.NonLinearAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -2186,6 +2187,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
   }
   
+  /** This method calculates the average phase-field of an element
+   * considering a simple average of its node PF values
+   * @return pfAverage
+   */
   public double elementPfAverage() {
     double pfSum = 0.0;
     ListIterator<ElementNode> elementNodes = this.getIncidence().listIterator();
@@ -2193,13 +2198,33 @@ public abstract class Element implements Serializable, Comparable<Element> {
     while (elementNodes.hasNext()) {
       Node currentNode = elementNodes.next().getNode();
       double currentPf = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-      if (currentPf > 0.9) {
+      /*if (currentPf > 0.9) {
         System.out.println("Current node = " + currentNode.getLabel() + "; current PF = " + currentPf);
-      }
+      }*/
       pfSum = pfSum + currentPf;
     }
     double pfAverage = pfSum / incidenceSize;
     return pfAverage;
+  }
+  
+  /** This method calculates the average damage of an element
+   * considering a simple average of its values in the Gaussian points
+   * @return DamageAverage
+   */
+  public double elementDamageAverage() {
+    double damageSum = 0.0;
+    ListIterator<Degeneration> dgList = this.getDegenerations().listIterator();
+    int dgSize = this.getDegenerations().size();
+    while (dgList.hasNext()) {
+      Degeneration currentDg = dgList.next();
+      double currentDamage = ((Double) currentDg.getRepresentation().getConstitutiveVariables(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE));
+      /*if (currentDamage > 0.9) {
+        System.out.println("Current node = " + currentDg.getLabel() + "; current PF = " + currentDamage);
+      }*/
+      damageSum = damageSum + currentDamage;
+    }
+    double damageAverage = damageSum / dgSize;
+    return damageAverage;
   }
 
   /**

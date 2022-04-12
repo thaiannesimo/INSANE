@@ -27,12 +27,10 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -498,8 +496,13 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	    ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
 	    while(elementListIterator.hasNext()) {
 	      Element currentElement = elementListIterator.next();
-	      double pfAverage = currentElement.elementPfAverage();
-	      if(pfAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
+	      double variableAverage = 0.0;
+	      if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
+	        variableAverage = currentElement.elementPfAverage();
+	      } else {
+	        variableAverage = currentElement.elementDamageAverage();
+	      }
+	      if(variableAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
 	      //if the PF Average is bigger than the crack limit, we will remove the element from the element list
 	        this.getRemovingElementList().add(currentElement);
           ListIterator<ElementNode> removingElementNodeIterator = currentElement.getIncidence().listIterator();
@@ -551,8 +554,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	      double totalDamage = 0.0;
 	      while (referenceElementListIterator.hasNext()) {
 	          // elements that contain the reference node
-	      	Triangular currentElm = (Triangular) referenceElementListIterator.next();
-	          double damage = ((Double) currentElm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(SlfoCmSoDamageDeBorstFilter.SDAMAGE));
+	      	Element currentElm = referenceElementListIterator.next();
+	          double damage = currentElm.elementDamageAverage();
 	          totalDamage = totalDamage + damage;
 	        }
 	      totalDamage = totalDamage / elementListSize;
@@ -880,6 +883,8 @@ public Node getNodeMaxPf(ArrayList<Node> nodeCloud) {
 }
 
 public IMatrix rotationMatrix(Node referenceNode) {
+  IMatrix matrixRotZ = new IMatrix(3,3);
+  if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
   ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
   Node nodeMaxPf = this.getNodeMaxPf(nodeCloud);
   double deltaY = nodeMaxPf.getY() - referenceNode.getY();
@@ -893,12 +898,15 @@ public IMatrix rotationMatrix(Node referenceNode) {
     sen = 0;
     cos = 1;
   }  
-  IMatrix matrixRotZ = new IMatrix(3,3);
+  
   matrixRotZ.setElement(0, 0, cos);
   matrixRotZ.setElement(0, 1, sen);
   matrixRotZ.setElement(1, 0, -sen);
   matrixRotZ.setElement(1, 1, cos);
   matrixRotZ.setElement(2, 2, 1.0);
+  } else {
+    matrixRotZ.setIdentity();
+  }
   return matrixRotZ;
 }
 
