@@ -53,17 +53,17 @@ public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
-  //public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
   //public static final String MAIN_FOLDER = "/home/ramon/Documents/peixoto/insane/";
   //public static final String MAIN_FOLDER = "/home/ramonpsilva/insane/";  // google cloud
-  public static final String MAIN_FOLDER = "/home/ramon/insane/";  // google cloud
+  //public static final String MAIN_FOLDER = "/home/ramon/insane/";  // google cloud
   //public static final String MAIN_FOLDER = "H:\\Insane\\files\\";  
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
   
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -72,7 +72,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING4;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING5;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_KORMELING5;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_CORNER_CRACK_2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
@@ -94,9 +94,9 @@ public class SolverPreDefinedModel {
   private static MethodSelector method = MethodSelector.AUTO;
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT_FLAME;    // IMPLICIT_FLAME
 
-  private static int threadsToAssembly = 32;  //@ default = 8;  
+  private static int threadsToAssembly = 8;  //@ default = 8;  
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;    // M_OLIVER_WITH_STRONG_DISCONT
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;    // M_OLIVER_WITH_STRONG_DISCONT
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -131,12 +131,12 @@ public class SolverPreDefinedModel {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 0;  //  0 linear;  1 quadrat
-  private static Integer discretizationFactorFinal = 0;    //  0 linear;  1 quadrat
+  private static Integer discretizationFactorInitial = 1;  //  0 linear;  1 quadrat
+  private static Integer discretizationFactorFinal = 1;    //  0 linear;  1 quadrat
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;   //100
-  private static Integer numberOfStepsFinal = 100;     //100
+  private static Integer numberOfStepsInitial = 50;   //100
+  private static Integer numberOfStepsFinal = 50;     //100
   private static Integer numberOfStepsStep = 10;      //40
 
   private static Integer sizeFactorInitial = 1;
@@ -148,9 +148,9 @@ public class SolverPreDefinedModel {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.LINEAR;  // LINEAR, QUADRATIC
-  private static String shapeType2D = ShapeTypeSelector.CONSTANT;  // 2d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
-  private static String shapeType3D = ShapeTypeSelector.NONE;  //  2d: NONE; 3d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
+  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;  // LINEAR, QUADRATIC
+  private static String shapeType2D = ShapeTypeSelector.QUADRATIC;  // 2d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT_Q;  //  2d: NONE; 3d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 

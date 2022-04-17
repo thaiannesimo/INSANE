@@ -53,10 +53,10 @@ public class BemCsda3DPetersson3 extends BemModelInstance {
   private static Double strip = 3.0;    //-- w2: central strip width (strip < notchW)
   private static Double gapY = 4.0;     //-- w4: distance between discretized domain and top of the beam (> 0.0)
   
-  private static int neY = 16;   //14; 34;   //15-- num. cells dir. y
-  private static int neX = 8;    //12; 60;    //7-- num. b. elem. dir. x (from extremity to internal subdivision)
-  private static int ndivX2 = 2; //2; 5;      //2-- num. b. elem. dir. x superior (internal subdivision)
-  private static int neA = 4;    //6; 20;     //4-- num. b.elem. dir. y, from notch bottom to notch top
+  private static int neY = 8;   //14; 34;   //15-- num. cells dir. y
+  private static int neX = 4;    //12; 60;    //7-- num. b. elem. dir. x (from extremity to internal subdivision)
+  private static int ndivX2 = 1; //2; 5;      //2-- num. b. elem. dir. x superior (internal subdivision)
+  private static int neA = 3;    //6; 20;     //4-- num. b.elem. dir. y, from notch bottom to notch top
   private static int neZ = 4;    //4; 10;     //3-- num. cells dir. z = num. b.elem. dir. z
   private static double lYdiv = ly / (neA+1);
   

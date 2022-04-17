@@ -13,7 +13,7 @@ public class BHQ1 extends BH20 implements SubElementable, Serializable {
 
   @Override
   public String getType() {
-    return "BH1";
+    return "BHQ1";
   }
   
 

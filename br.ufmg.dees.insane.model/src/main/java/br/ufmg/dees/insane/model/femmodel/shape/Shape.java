@@ -423,7 +423,11 @@ public abstract class Shape {
     }
     if (s.equals(BH1.class.getSimpleName())) {
       return new BH1();
-    }    if (s.equals(BH8.class.getSimpleName())) {
+    }
+    if (s.equals(BHQ1.class.getSimpleName())) {
+      return new BHQ1();
+    }
+    if (s.equals(BH8.class.getSimpleName())) {
       return new BH8();
     }
     if (s.equals(BL2.class.getSimpleName())) {

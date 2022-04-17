@@ -15494,11 +15494,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
       }
-
       this.setChanged();
       this.notifyObservers();
     } // end of else
-
+    
   } // end of update
 
   /**
