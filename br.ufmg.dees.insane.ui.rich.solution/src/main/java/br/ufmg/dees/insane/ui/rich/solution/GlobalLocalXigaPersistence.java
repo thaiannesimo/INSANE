@@ -81,7 +81,7 @@ public class GlobalLocalXigaPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+   // simulationManager.setDivisionsNumber(5);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
@@ -93,9 +93,9 @@ public class GlobalLocalXigaPersistence {
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(false);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(8, 10, 0.0));
-    simulationManager.setLocalProblemHeight(4);
-    simulationManager.setLocalProblemWidth(4);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7, 10, 0.0));
+    simulationManager.setLocalProblemHeight(8);
+    simulationManager.setLocalProblemWidth(6);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);

@@ -138,11 +138,11 @@ public class XigaElement extends ParametricElement {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShapeXiga) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
-    IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-        ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    IMatrix dG = ((EnrichedShapeXiga) this.getShape()).getDerivedShapeFunction(a, this);
+    matrixB = ((XigaAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+        ((EnrichedShapeXiga) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
   }

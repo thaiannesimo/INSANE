@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
 import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis1D;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -75,10 +76,10 @@ public class XigaAssembler extends IgaAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
-      
-     // System.out.println("Matriz C: "+element.getLabel());
-     // System.out.println(c);
-      
+
+      // System.out.println("Matriz C: "+element.getLabel());
+      // System.out.println(c);
+
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
@@ -121,10 +122,10 @@ public class XigaAssembler extends IgaAssembler {
         IMatrix cpm = element.getCpm();
         cpm.scale(penaltyFactor);
         // Adding elements' stiffness matrix to model's stiffness matrix
-        
-        //System.out.println("Matriz Cpm: "+element.getLabel());
-        //System.out.println(cpm);
-        
+
+        // System.out.println("Matriz Cpm: "+element.getLabel());
+        // System.out.println(cpm);
+
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
             int a = redEquations[i];
@@ -136,9 +137,9 @@ public class XigaAssembler extends IgaAssembler {
         }
       }
     }
-    
-   // System.out.println("Matriz kr: ");
-   // System.out.println(kr);
+
+    // System.out.println("Matriz kr: ");
+    // System.out.println(kr);
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
 
@@ -161,7 +162,8 @@ public class XigaAssembler extends IgaAssembler {
         }
       }
 
-      // System.out.println("kr (Nitsche) condition number = " + kr.cond2norm());
+      // System.out.println("kr (Nitsche) condition number = " +
+      // kr.cond2norm());
     }
 
     return (kr);
@@ -310,9 +312,9 @@ public class XigaAssembler extends IgaAssembler {
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
-      System.out.println("Matriz e: "+element.getLabel());
+      System.out.println("Matriz e: " + element.getLabel());
       System.out.println(e);
-      
+
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
         if (a > 0) {
@@ -321,35 +323,55 @@ public class XigaAssembler extends IgaAssembler {
       }
     }
     // Adding forces related with penalty method
-    /*
-     * double penaltyFactor = ((GFemModel)
-     * this.getModel()).getPenaltyParameter(); // taking penalty factor from
-     * model if (penaltyFactor != 0) { elements =
-     * this.getModel().getElementsList().listIterator(); while
-     * (elements.hasNext()) { Element element = elements.next(); int[]
-     * redEquations = this.getElementEquations(element); IVector rpm =
-     * ((GFemElement) element).getRpm(); rpm.scale(penaltyFactor); // Adding
-     * elements' equivalent DualVariable vector to model's // equivalent
-     * DualVariable vector for (int i = 0; i <
-     * element.getNumberOfDegreesOfFreedom(); i++) { int a = redEquations[i]; if
-     * (a > 0) { efv.setElement(a - 1, efv.getElement(a - 1) +
-     * rpm.getElement(i)); } } } }
-     */
+
+    // taking penalty factor from model
+
+    double penaltyFactor = ((XigaModel) this.getModel()).getPenaltyParameter();
+    if (penaltyFactor != 0) {
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+
+        // Integer step =
+        // ((XigaElement)element).getElementValues(((XigaElement)element).STEP_GL);
+
+        if (!(element.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+          break;
+        } else {
+          int[] redEquations = this.getElementEquations(element);
+          IVector rpm = ((XigaElement) element).getRpm();
+          rpm.scale(penaltyFactor);
+
+          // Adding elements' equivalent DualVariable vector to model's
+          // equivalent DualVariable vector
+          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+            int a = redEquations[i];
+            if (a > 0) {
+              efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+            }
+          }
+        }
+      }
+    }
+
     // Adding forces related with cauchy
+
     /*
-     * double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter();
+     * double kappaFactor = ((XigaModel) this.getModel()).getKappaParameter();
      * // taking // penalty // factor // from // model if (kappaFactor != 0) {
-     * elements = this.getModel().getElementsList().listIterator(); while
-     * (elements.hasNext()) { Element element = elements.next(); int[]
+     * elements = this.getModel().getElementsList().listIterator();
+     * while(elements.hasNext()) { Element element = elements.next(); int[]
      * redEquations = this.getElementEquations(element); IVector rpm =
-     * ((GFemElement) element).getRpmCauchy(); //rpm.scale(kappaFactor); //
-     * Adding elements' equivalent DualVariable vector to model's // equivalent
-     * DualVariable vector for (int i = 0; i <
+     * ((XigaElement) element).getRpmCauchy(); //rpm.scale(kappaFactor);
+     * //Adding elements' equivalent DualVariable vector to model's //
+     * equivalent DualVariable vector for (int i = 0; i <
      * element.getNumberOfDegreesOfFreedom(); i++) { int a = redEquations[i]; if
      * (a > 0) { efv.setElement(a - 1, efv.getElement(a - 1) +
      * rpm.getElement(i)); } } } }
      */
+
     return (efv);
+
   }
 
   @Override
@@ -662,11 +684,10 @@ public class XigaAssembler extends IgaAssembler {
         rpm.scale(penaltyFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
-        
-        System.out.println("Matriz Rpm: "+element.getLabel());
+
+        System.out.println("Matriz Rpm: " + element.getLabel());
         System.out.println(rpm);
-        
-        
+
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
           if (a > 0) {

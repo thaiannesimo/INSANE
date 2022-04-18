@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
@@ -26,7 +27,7 @@ public class GlobalLocalLinearTestePersistenceOriginal {
   static String globalSetUpType = "GlobalSetuperGfem";
 
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosLinearOriginal";
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalGFEM";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -41,11 +42,11 @@ public class GlobalLocalLinearTestePersistenceOriginal {
   // # MAIN TO CALL THE TESTS #
   /**
    * Main method to run the tests.
-   * 
-   * <p>ATTENTION! Take a look at each method to see what they're doing.
-   * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
-   * checking what needs to be checked.
+   * <p>
+   * ATTENTION! Take a look at each method to see what they're doing.
+   * <p>
+   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * if they are checking what needs to be checked.
    * 
    * @param args string
    */
@@ -82,13 +83,14 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 100.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(120);
-    simulationManager.setLocalProblemWidth(200);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7.0, 10.0, 0.0)); // enrich
+                                                                                // n2
+    simulationManager.setLocalProblemHeight(8);
+    simulationManager.setLocalProblemWidth(6);
     simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setKappaParameter(1E4);
-    simulationManager.setPenaltyParameter(3E10);
+    // simulationManager.setKappaParameter(1E4);
+    simulationManager.setPenaltyParameter(1E10);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -115,26 +117,60 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
 
-//    // Enrichment
-//    PolynomialEnrichment enrich = new PolynomialEnrichment();
-//    enrich.setLabel("poly");
-//    ArrayList<Integer> parX = new ArrayList<Integer>();
-//    parX.add(1);
-//    parX.add(0);
-//    ArrayList<Integer> parY = new ArrayList<Integer>();
-//    parY.add(0);
-//    parY.add(1);
-//    ArrayList<Integer> parZ = new ArrayList<Integer>();
-//    parZ.add(0);
-//    parZ.add(0);
-//    enrich.setEnrichmentParameters(parX, parY, parZ);
-//    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//    enrichList.add(enrich);
-//    simulationManager.setLocalEnrichmentsList(enrichList);
-    
-//  // Enrichment
-  ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-  simulationManager.setLocalEnrichmentsList(enrichList);
+    // // Enrichment
+    // PolynomialEnrichment enrich = new PolynomialEnrichment();
+    // enrich.setLabel("poly");
+    // ArrayList<Integer> parX = new ArrayList<Integer>();
+    // parX.add(1);
+    // parX.add(0);
+    // ArrayList<Integer> parY = new ArrayList<Integer>();
+    // parY.add(0);
+    // parY.add(1);
+    // ArrayList<Integer> parZ = new ArrayList<Integer>();
+    // parZ.add(0);
+    // parZ.add(0);
+    // enrich.setEnrichmentParameters(parX, parY, parZ);
+    // ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    // enrichList.add(enrich);
+    // simulationManager.setLocalEnrichmentsList(enrichList);
+
+    // // Enrichment
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    simulationManager.setLocalEnrichmentsList(enrichList);
+
+    /*
+     * PolynomialEnrichment enrich = new PolynomialEnrichment();
+     * enrich.setLabel("poly"); ArrayList<Integer> parX = new
+     * ArrayList<Integer>(); parX.add(1); parX.add(0); ArrayList<Integer> parY =
+     * new ArrayList<Integer>(); parY.add(0); parY.add(1); ArrayList<Integer>
+     * parZ = new ArrayList<Integer>(); parZ.add(0); parZ.add(0);
+     * enrich.setEnrichmentParameters(parX, parY, parZ); enrichList.add(enrich);
+     */
+
+    CrackEnrichmentMode1 enrichC1 = new CrackEnrichmentMode1();
+    enrichC1.setLabel("crackI");
+    enrichC1.setLambda(0.5);
+
+    ArrayList<Double> initialPoint = new ArrayList<Double>();
+    initialPoint.add(8.0);
+    initialPoint.add(0.0);
+    initialPoint.add(0.0);
+
+    enrichC1.setInitialPoint(initialPoint);
+    enrichC1.setQ(0.333333333);
+    enrichC1.setTheta0(3.14159265358);
+    enrichList.add(enrichC1);
+
+    CrackEnrichmentMode1 enrichC2 = new CrackEnrichmentMode1();
+    enrichC2.setLabel("crackI");
+    enrichC2.setLambda(0.5);
+
+    enrichC2.setInitialPoint(initialPoint);
+    enrichC2.setQ(-1.000000);
+    enrichC2.setTheta0(3.14159265358);
+    enrichList.add(enrichC2);
+
+    simulationManager.setLocalEnrichmentsList(enrichList);
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     simulationManager.setGlobalSolverType(1);

@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.model.xigamodel.problemdriver.XigaParametric;
 import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -125,15 +126,26 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    IVector knotsToBeInsertedX = new IVector(3);
-    knotsToBeInsertedX.setElement(0, 0.25);
-    knotsToBeInsertedX.setElement(1, 0.5);
-    knotsToBeInsertedX.setElement(2, 0.75);
+    IVector knotsToBeInsertedX = new IVector(5);
+    knotsToBeInsertedX.setElement(0, 0.166);
+    knotsToBeInsertedX.setElement(1, 0.332);
+    knotsToBeInsertedX.setElement(2, 0.5);
+    knotsToBeInsertedX.setElement(3, 0.664);
+    knotsToBeInsertedX.setElement(4, 0.830);
+
+    IVector knotsToBeInsertedY = new IVector(7);
+    knotsToBeInsertedY.setElement(0, 0.125);
+    knotsToBeInsertedY.setElement(1, 0.25);
+    knotsToBeInsertedY.setElement(2, 0.375);
+    knotsToBeInsertedY.setElement(3, 0.5);
+    knotsToBeInsertedY.setElement(4, 0.625);
+    knotsToBeInsertedY.setElement(5, 0.75);
+    knotsToBeInsertedY.setElement(6, 0.875);
 
     localModel.setpRefinament(2);
     localModel.setPoly(1);
     localModel.setKnotsToBeInsertedX(knotsToBeInsertedX);
-    localModel.setKnotsToBeInsertedY(knotsToBeInsertedX);
+    localModel.setKnotsToBeInsertedY(knotsToBeInsertedY);
 
     IVector knotVector = new IVector(4);
     knotVector.setElement(0, 0);
@@ -171,6 +183,8 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     this.fillRefinedModel();
     this.fillIgaElementsList();
+
+    this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getLocalModelsList().get(0).setPenaltyParameter(simulationManager.getPenaltyParameter());
 
     System.out.println("\nNumber of local elements:  " + simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getNumberOfElements());
 
@@ -407,10 +421,40 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     ArrayList<String> nodesToBeEnriched = new ArrayList<String>();
 
-    nodesToBeEnriched.add("25");
-    nodesToBeEnriched.add("26");
-    nodesToBeEnriched.add("27");
-    nodesToBeEnriched.add("28");
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+
+    IPoint3d x1 = new IPoint3d(5.9, 8, 0);
+    IPoint3d x2 = new IPoint3d(10, 8, 0);
+    IPoint3d y1 = new IPoint3d(5.9, 12, 0);
+    IPoint3d y2 = new IPoint3d(10, 12, 0);
+    
+    polygonVertices.add(x1);
+    polygonVertices.add(x2);
+    polygonVertices.add(y2);
+    polygonVertices.add(y1);
+
+    int numberOfLocalNodes = model.getNumberOfNodes();
+
+    for (int k = 0; k < numberOfLocalNodes; k++) {
+
+      Node aux = model.getNodesList().get(k);
+
+      if (ComputationalGeometry.isPointInOrOnPolygon(aux.getPoint(), polygonVertices)) {
+        if (!nodesToBeEnriched.contains(aux.getLabel())) {
+          nodesToBeEnriched.add(aux.getLabel());
+
+        }
+
+      }
+
+    }
+    
+    System.out.println("Number of local Nodes Enriched: "+ nodesToBeEnriched.size());
+
+    // nodesToBeEnriched.add("25");
+    // nodesToBeEnriched.add("26");
+    // nodesToBeEnriched.add("27");
+    // nodesToBeEnriched.add("28");
 
     for (int i = 0; i < model.getNumberOfNodes(); i++) {
       ArrayList<EnrichmentType> enrichmentNodeList = new ArrayList<EnrichmentType>();
@@ -587,7 +631,7 @@ public class LocalSetuperXiga extends LocalSetuper {
      * newShape.setOriginalShape(oldShape); shape = newShape; }
      */
 
-    int[] integrationOrder = { 12, 12, 0 };
+    int[] integrationOrder = { 1, 1, 0 };
     ConstitutiveModel constitutiveModel = simulationManager.getLocalConstitutiveModel();
     Degeneration degeneration = simulationManager.getLocalDegeneration();
     AnalysisModel analysisModel = simulationManager.getLocalAnalysisModel();
@@ -767,8 +811,8 @@ public class LocalSetuperXiga extends LocalSetuper {
         for (int k = 0; k < 4; k++) {
 
           IPoint3d aux = new IPoint3d();
-          aux.setX(cN2.getElement(k, 0));
-          aux.setY(cN2.getElement(k, 1));
+          aux.setX(Math.round(cN2.getElement(k, 0)));
+          aux.setY(Math.round(cN2.getElement(k, 1)));
           edgesList.add(aux);
 
         }
@@ -799,7 +843,7 @@ public class LocalSetuperXiga extends LocalSetuper {
               break;
 
           }
-          if (nodeAux1.getX() == 6 && nodeAux2.getX() == 6 || nodeAux1.getY() == 8 && nodeAux2.getY() == 8 || nodeAux1.getY() == 12 && nodeAux2.getY() == 12) {
+          if (nodeAux1.getX() == 4 && nodeAux2.getX() == 4 || nodeAux1.getY() == 6 && nodeAux2.getY() == 6 || nodeAux1.getY() == 14 && nodeAux2.getY() == 14) {
 
             boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
 
@@ -846,15 +890,18 @@ public class LocalSetuperXiga extends LocalSetuper {
         for (Element globalElement : this.getGlobalElementsForLocalModel()) {
           int cont = 0;
 
-          ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
+          ArrayList<IPoint3d> globalElementVertices = globalElement.getVerticesXiga1();
 
-          for (int i = 0; i < localElement.getVertices2().size(); i++) {
-            IPoint3d localVertex = localElement.getVertices2().get(i);
+          for (int i = 0; i < localElement.getVerticesXiga2().size(); i++) {
+            IPoint3d localVertex = localElement.getVerticesXiga2().get(i);
 
             // localElement is not contained in globalElement if at least one
             // vertex is outside the polygon defined by the globalElement
             // vertices.
-            if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
+            // if
+            // (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices,
+            // localVertex)) {
+            if (!ComputationalGeometry.isPointInOrOnPolygon(localVertex, globalElementVertices)) {
               cont++;
             }
 
