@@ -13,8 +13,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.TreeSet;
 
-public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
+public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   
   /**
    * Stores the equations related to non-master unknow degrees of freedom.
@@ -175,52 +176,116 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
     return t;
   }
   
-  public IMatrix getTransformationMatrix() {
-    int lines = this.uEq.size() + this.mEq.size() + this.sEq.size();
-    int columns = this.uEq.size() + this.mEq.size();
-    IMatrix t = new IMatrix(lines, columns);
-    
-    // Setting the identity referring to unknow degrees of freedom
-    IMatrix identity = IMatrix.identity(uEq.size());
-    t.set(identity, 0, 0);
-    
-    // Setting the identity referring to master degrees of freedom
-    identity = IMatrix.identity(mEq.size());
-    t.set(identity, uEq.size(), uEq.size());
-    
-    // Setting the master slave transformation matrix
-    IMatrix masterSlaveTrans = this.masterSlaveTransformationMatrix();
-    t.set(masterSlaveTrans, uEq.size() + mEq.size(), uEq.size());
-    return t;
-  }
-  
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    int matrixSize = this.uEq.size() + this.mEq.size();
-    IMatrix kr = new IMatrix(matrixSize, matrixSize);
+    SparseMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      IMatrix c = element.getIncrementalC();
+      // Adding elements' stiffness matrix to model's stiffness matrix
+      for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+        int b = this.getAssemblerEquationsOrder().indexOf(redEquations[j]);
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          int a = this.getAssemblerEquationsOrder().indexOf(redEquations[i]);
+          if (a >= 0 && b >= 0) {
+            kr.setElement(a, b, kr.getElement(a, b) + c.getElement(i, j));
+          }
+        }
+      }
+    }
+    SparseMatrix aux = this.getTransposedTransformationMatrix();
+    aux.mul(kr);
+    aux.mul(this.getTransposedTransformationMatrix().transposeSM());
     
+    return aux;
+  }
+  
+//  @Override
+//  public IMatrix getIncrementalCuu() throws Exception {
+//    int matrixSize = this.uEq.size() + this.mEq.size();
+//    IMatrix kr = new IMatrix(matrixSize, matrixSize);
+//    
+//    IMatrix t = this.masterSlaveTransformationMatrix();
+//    
+//    // Seting K11
+//    kr.set(this.getKuu(), 0, 0);
+//    
+//    // Setting K12
+//    IMatrix aux = this.getKum();
+//    aux.add(this.getKus().mul2(t));
+//    kr.set(aux, 0, this.uEq.size());
+//    
+//    // Seting K21
+//    kr.set(aux.transpose3(), this.uEq.size(), 0);
+//    
+//    // Seting K22
+//    aux = this.getKmm();
+//    aux.add(t.transpose3().mul2(this.getKms().transpose3()));
+//    aux.add(this.getKms().mul2(t));
+//    aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
+//    kr.set(aux, this.uEq.size(), this.uEq.size());
+//    
+//    SparseMatrix sm = new SparseMatrix(kr);
+//    return (sm);
+//  }
+  
+  private SparseMatrix getTransposedTransformationMatrix() {
     IMatrix t = this.masterSlaveTransformationMatrix();
+    SparseMatrix aux = new SparseMatrix();
+    int auxInteger = this.uEq.size() + this.mEq.size();
+    aux.setNumCol(this.getCompleteEquationsSize());
+    aux.setNumRow(auxInteger);
+    aux.setNumOfNonZeros(this.getCompleteEquationsSize());
     
-    // Seting K11
-    kr.set(this.getKuu(), 0, 0);
+    int [] ap = new int[this.getCompleteEquationsSize() + 1];
+    double [] ax = new double[this.getCompleteEquationsSize()];
+    int [] ai = new int[this.getCompleteEquationsSize()];
+    aux.setAp(ap);
+    aux.setAx(ax);
+    aux.setAi(ai);
     
-    // Setting K12
-    IMatrix aux = this.getKum();
-    aux.add(this.getKus().mul2(t));
-    kr.set(aux, 0, this.uEq.size());
+    int count = 0;
+    for (int i = 0; i < auxInteger; i++) {
+      aux.setAx(count, 1.0);
+      aux.setAp(count, i);
+      aux.setAi(count, i);
+      count++;
+    }
     
-    // Seting K21
-    kr.set(aux.transpose3(), this.uEq.size(), 0);
+    int rowCounter = count;
+    for (int i = 0; i < t.getNumRow(); i++) {
+      for (int j = 0; j < t.getNumCol(); j++) {
+        double value = t.getElement(i, j);
+        if (value != 0) {
+          aux.setAx(count, value);
+          aux.setAi(count, uEq.size() + j);
+          count++;
+        }
+      }
+      aux.setAp(rowCounter, rowCounter);
+      rowCounter++;
+    }
+    aux.setAp(rowCounter, rowCounter);
     
-    // Seting K22
-    aux = this.getKmm();
-    aux.add(t.transpose3().mul2(this.getKms().transpose3()));
-    aux.add(this.getKms().mul2(t));
-    aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
-    kr.set(aux, this.uEq.size(), this.uEq.size());
     
-    SparseMatrix sm = new SparseMatrix(kr);
-    return (sm);
+//    for (int i = 0; i < auxInteger; i++) {
+//      aux.setElement(i, i, 1.0);
+//    }
+//    for (int i=0; i < t.getNumRow(); i++) {
+//      for (int j=0; j< t.getNumCol(); j++) {
+//        aux.setElement(auxInteger + i, this.uEq.size() + j, t.getElement(i, j));
+//      }
+//    }
+    
+//    for (int i = 0; i < aux.getNumRow(); i++) {
+//      for (int j = 0; j < aux.getNumCol(); j++) {
+//        String str = "Element(" + i + ", " + j + ") = " + aux.getElement(i, j) + "\n";
+//        System.out.println(str);
+//      }
+//    }
+    return aux;
   }
   
   
@@ -387,9 +452,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
   @Override
   public void setXu(IVector xu) {
     Node node;
-    IMatrix t = this.getTransformationMatrix();
-    IVector x = new IVector(this.getCompleteEquationsSize());
-    x.mul(t, xu);
+    IVector x = this.getCompleteDisplacementVector(xu);
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       node = nodes.next();
@@ -401,17 +464,6 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
         }
       }
     }
-  }
-  
-  private ArrayList<Integer> getEquationsOfXu() {
-    ArrayList<Integer> equations = new ArrayList<>();
-    for (int i = 0; i < this.uEq.size(); i++) {
-      equations.add(uEq.get(i));
-    }
-    for (int i = 0; i < this.mEq.size(); i++) {
-      equations.add(uEq.get(i));
-    }
-    return equations;
   }
   
   @Override
@@ -474,11 +526,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
       }
     }
     
-    IMatrix t = this.getTransformationMatrix();
-    t.transpose();
-    IVector resp = new IVector(this.uEq.size() + this.mEq.size());
-    resp.mul(t, efv);
-    
+    IVector resp = this.getReducedForcesVector(efv);
     
     return resp;
   }
@@ -501,11 +549,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
         }
       }
     }
-    IMatrix t = this.getTransformationMatrix();
-    t.transpose();
-    IVector resp = new IVector(this.uEq.size() + this.mEq.size());
-    resp.mul(t, efv);
-    
+    IVector resp = this.getReducedForcesVector(efv);
     
     return resp;
   }
@@ -526,42 +570,120 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssembler {
     return assemblerEquationsOrder;
   }
   
-//  public IVector transposedTransformationMulVector(IVector vector) {
-//    IVector uu = new IVector(this.uEq.size());
-//    uu.set(vector.getVector(0, uu.getSize()));
-//    
-//    IVector um = new IVector(this.mEq.size());
-//    um.set(vector.getVector(this.uEq.size() - 1, this.mEq.size()));
-//    
-//    IVector us = new IVector(this.sEq.size());
-//    us.set(vector.getVector(this.uEq.size() + this.mEq.size() - 1, this.sEq.size()));
-//    IMatrix t = this.masterSlaveTransformationMatrix();
-//    
-//    um.add(t.transpose3().mul(us));
-//    uu.expands(um);
-//
-//    return uu;
-//  }
-//  
-//  public IVector transformationMulVector(IVector vector) {
-//    IVector uu = new IVector(this.uEq.size());
-//    uu.set(vector.getVector(0, uu.getSize()));
-//    
-//    IVector um = new IVector(this.mEq.size());
-//    um.set(vector.getVector(this.uEq.size(), this.mEq.size()));
-//    
-//    IVector us = new IVector(this.sEq.size());
-//    IMatrix t = this.masterSlaveTransformationMatrix();
-//    us.set(t.mul(um));
-//    
-//    uu.expands(um);
-//    uu.expands(us);
-//    
-//    return uu;
-//  }
-  
-  
-
+  public IVector getCompleteDisplacementVector(IVector uuum) {
+    // Getting the vetor uu
+    IVector uu = new IVector(this.uEq.size());
+    uu.set(uuum.getVector(0, this.uEq.size()));
     
+    // Getting the vector um
+    IVector um = new IVector(this.mEq.size());
+    um.set(uuum.getVector(this.uEq.size(), this.mEq.size()));
+    
+    // Calculating the vector us
+    IVector us = new IVector(this.sEq.size());
+    IMatrix t = this.masterSlaveTransformationMatrix();
+    us.mul(t, um);
+    
+    // Mounting the complete displacement vector
+    uu.expands(um);
+    uu.expands(us);
+    
+    return uu;
+  }
+  
+  public IVector getReducedForcesVector(IVector f) {
+    // Getting the vector fu
+    IVector fu = new IVector(this.uEq.size());
+    fu.set(f.getVector(0, this.uEq.size()));
+    
+    // Getting the vector fm
+    IVector fm = new IVector(this.mEq.size());
+    fm.set(f.getVector(this.uEq.size(), this.mEq.size()));
+    
+    // Transformation matrix
+    IMatrix t = this.masterSlaveTransformationMatrix();
+    t.transpose();
+    
+    // Getting the vector fs
+    IVector fs = new IVector(this.sEq.size());
+    fs.set(f.getVector(this.uEq.size() + this.mEq.size(), this.sEq.size()));
+    
+    // Mounting the final vector
+    IVector aux = new IVector(t.getNumRow());
+    aux.mul(t, fs);
+    aux.add(fm);
+    
+    fu.expands(aux);
+    
+    return fu;
+  }
+  
+  private void setSparseDs() {
+
+    // Auxiliary variables
+    Iterator<Element> elements = this.getModel().getElementsList().iterator();
+    int n = this.getCompleteEquationsSize(); // number of equations
+    Element e; // auxiliary
+    int[] elmEqs; // Element's equation numbers
+    int nd; // Number of equations
+    int a;
+    int b; // auxiliary variables holding equations numbers
+    int nnz = 0; // Number of non zeros
+
+    // An entry in this array list refers to a column, which stores the number
+    // all equations related to it.
+    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+    // Init each row with a new Tree Set. A tree is a dynamic data structure
+    // which avoids inserting repeated elements.
+    for (int i = 0; i < n; i++) {
+      graph.add(i, new TreeSet<Integer>());
+    }
+
+    // Loop over elements' DOF's
+    while (elements.hasNext()) {
+      e = elements.next();
+      elmEqs = this.getElementEquations(e);
+      nd = elmEqs.length;
+      // Loop over element's equations
+      for (int i = 0; i < nd; i++) {
+        a = this.getAssemblerEquationsOrder().indexOf(elmEqs[i]);
+        for (int j = 0; j < nd; j++) {
+          b = this.getAssemblerEquationsOrder().indexOf(elmEqs[j]);
+          if (a >= 0 && b >= 0) {
+            if (graph.get(a).add(b)) { // equation a couples to unknown b (or vice-versa)
+              nnz++; // counts only if it's a new coupling
+            }
+          } // end if
+        } // end for j
+      } // end for i
+    } // end while
+
+    this.setAi(new int[nnz]); // Row pointers of the sparse data structure
+    this.setAp(new int[n + 1]); // Column pointers of the sparse data structure
+
+    int count = 0; // counter
+    // Loop over equations to build vectors Ap and Ai of the SDS
+    for (int i = 0; i < n; i++) {
+      // Copy the list of unknowns coupled to equation i
+      while (!graph.get(i).isEmpty()) {
+        this.setAi(count, graph.get(i).pollFirst());
+        count++;
+      }
+      this.setAp(i + 1, count);
+    }
+
+  }
+  
+  @Override
+  public void init() {
+    this.initAditionalKeys();
+    this.getModel().init();
+    this.numberEquations();
+    this.setSparseDs();
+    this.setSparseDsPf();
+    this.initLoading();
+  }
+
 
 }
