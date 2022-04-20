@@ -45,6 +45,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import errorEstimation.SPRErrorEstimator;
 import errorEstimation.ZZBDErrorEstimator;
 
 /**
@@ -139,25 +140,25 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       sendMessage();
     }
 
-    // SOLVING THE DUAL PROBLEM:
-    try {
-      this.solveDualProblem();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    // CALCULATING THE GOAL ORIENTED ERROR:
-    double goalOrientedError = 0.0;
-    try {
-      goalOrientedError = this.calculateGoalOrientedEstimatedError();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
-
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
+//    // SOLVING THE DUAL PROBLEM:
+//    try {
+//      this.solveDualProblem();
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
+//
+//    // CALCULATING THE GOAL ORIENTED ERROR:
+//    double goalOrientedError = 0.0;
+//    try {
+//      goalOrientedError = this.calculateGoalOrientedEstimatedError();
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
+//    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
+//
+//    if (this.isWriteOutputFile()) {
+//      sendMessage();
+//    }
 
     long endTime = System.currentTimeMillis();
 
@@ -286,7 +287,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       globalSolution.execute();
 
       // TRIGGERS THE ERROR CALCULATION:
+//      this.calculateGlobalProblemError();
+      
+      System.out.println("ZZ-BD:                   ");
       this.calculateGlobalProblemError();
+
+      
+      this.calculateGlobalProblemErrorSPR();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -416,6 +423,37 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
   }
+  
+  public void calculateGlobalProblemErrorSPR() {
+
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+    globalModel.setEnergyNormErrorEstimation(true);
+
+   SPRErrorEstimator spr = new SPRErrorEstimator((GFemModel) globalModel, 1);
+
+    if (this.isLins2019()) {
+      spr.setAsymptoticProblem(true);
+    }
+
+
+
+    try {
+
+     spr.calculateError();
+
+//      this.estimatedRelativeErrors.add(this.zz_GlobalProblem.getRelativeEstimatedError());
+
+//      if (this.isLins2019()) {
+//
+//        this.exactRelativeErrors.add(this.zz_GlobalProblem.getRelativeExactError());
+//        this.effectivityIndexes.add(this.zz_GlobalProblem.getEffectivityIndex());
+//      }
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
 
   /**
    * This method calculates the error in the dual global problem using the ZZ-BD
@@ -430,6 +468,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     if (this.isGeometricalBranchFunctionsEnrichment()) {
       zz_DualGlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
+    }
+    
+    if(this.isLins2019()) {
+      zz_DualGlobalProblem.setAsymptoticProblem(true);
     }
 
     try {

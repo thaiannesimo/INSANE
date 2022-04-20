@@ -105,12 +105,10 @@ public class GFemModel extends FemModel {
   /**
    * The kappa parameter in global-local analysis
    */
- private double kappaParameter; 
- 
- private boolean dualProblem = false;
- 
+  private double kappaParameter;
 
- 
+  private boolean dualProblem = false;
+
   /**
    * getEnrichList.
    * 
@@ -119,9 +117,6 @@ public class GFemModel extends FemModel {
   public ArrayList<EnrichmentType> getEnrichList() {
     return enrich;
   }
-  
-  
-
 
   /**
    * add.
@@ -215,6 +210,21 @@ public class GFemModel extends FemModel {
     // if(this.getNumericalIntegrationDataManager() != null){
     // this.getNumericalIntegrationDataManager().init();
     // }
+  }
+
+  /**
+   * Initializes the model for the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initErrorSPR() {
+
+    ListIterator<Element> j = this.getElementsList().listIterator();
+    while (j.hasNext()) {
+      GFemElement elem = (GFemElement) j.next();
+      elem.initErrorSPR();
+    }
+
   }
 
   /**
@@ -569,15 +579,9 @@ public class GFemModel extends FemModel {
     this.kappaParameter = kappaParameter;
   }
 
-
-
-
   public boolean isDualProblem() {
     return dualProblem;
   }
-
-
-
 
   public void setDualProblem(boolean dualProblem) {
     this.dualProblem = dualProblem;

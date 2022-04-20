@@ -184,8 +184,12 @@ public class Node extends IPoint3d {
    */
   public static final String EQUATIONS_ERROR = "EQUATIONS_ERROR";
 
+  public static final String EQUATIONS_ERROR_SPR = "EQUATIONS_ERROR_SPR";
+
   /** The possible DOF Labels of this Node, for error calculation. //GMF */
   public static final String DOF_LABELS_ERROR = "DOF_LABELS_ERROR";
+
+  public static final String DOF_LABELS_ERROR_SPR = "DOF_LABELS_ERROR_SPR";
 
   /**
    * The nodal parameters of the ZZ-BD error estimador (stress component
@@ -193,17 +197,21 @@ public class Node extends IPoint3d {
    */
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
 
+  public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
+
   /**
    * The nodal parameters of the ZZ-BD error estimador (stress component
    * sigma_yy//GMF
    */
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
+  public static final String NODAL_PARAM_SPR_2 = "NODAL_PARAM_SPR_2";
 
   /**
    * The nodal parameters of the ZZ-BD error estimador (stress component
    * sigma_xy)//GMF
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
+  public static final String NODAL_PARAM_SPR_3 = "NODAL_PARAM_SPR_3";
 
   public static final String DUAL_PROBLEM_PARAM = "DUAL_PROBLEM_PARAM";
 
@@ -218,8 +226,6 @@ public class Node extends IPoint3d {
   private boolean enrichedCurrentIteration = false;
 
   private int polyOrderCurrentIteration = 0;
-  
-
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -529,6 +535,11 @@ public class Node extends IPoint3d {
     return pv.getSize();
   }
 
+  public int getNumberOfDegreesOfFreedomErrorSPR() {
+    PointValues pv = this.getNodeValues(DOF_LABELS_ERROR_SPR);
+    return pv.getSize();
+  }
+
   /**
    * Return the number of enriched degrees of freedom of this Node.
    * 
@@ -615,6 +626,36 @@ public class Node extends IPoint3d {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
   }
 
+  public void initErrorSPR() {
+
+    StringPointValues dofLabelsError = new StringPointValues();
+    dofLabelsError.addPointValue("D0");
+    dofLabelsError.addPointValue("D1");
+    dofLabelsError.addPointValue("D2");
+    dofLabelsError.addPointValue("D3");
+
+    this.setNodeValues(DOF_LABELS_ERROR_SPR, dofLabelsError);
+    // System.out.println("Nó: " + this.getLabel());
+    // for(int i=0; i <dofLabelsError.getSize(); i++) {
+    // System.out.println(dofLabelsError.getStringPointValue(i));
+    // }
+
+    DoublePointValues nodalParam1 = new DoublePointValues();
+    DoublePointValues nodalParam2 = new DoublePointValues();
+    DoublePointValues nodalParam3 = new DoublePointValues();
+
+    IntPointValues equations = new IntPointValues();
+    for (int i = 0; i < dofLabelsError.getSize(); i++) {
+      equations.addPointValue(i+1);
+      nodalParam1.addPointValue(0.0);
+      nodalParam2.addPointValue(0.0);
+      nodalParam3.addPointValue(0.0);
+    }
+    this.setNodeValues(Node.EQUATIONS_ERROR_SPR, equations);
+    this.setNodeValues(Node.NODAL_PARAM_SPR_1, nodalParam1);
+    this.setNodeValues(Node.NODAL_PARAM_SPR_2, nodalParam2);
+    this.setNodeValues(Node.NODAL_PARAM_SPR_3, nodalParam3);
+  }
 
   /**
    * Assigns initial state.
@@ -635,6 +676,36 @@ public class Node extends IPoint3d {
     this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
   }
+
+//  public double[] getNodalParametersErrorSPR(int d) {
+//
+//    double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedomErrorSPR())];
+//
+//    PointValues dofLabels = this.getNodeValues(Node.DOF_LABELS_ERROR_SPR);
+//
+//    int nDof = dofLabels.getSize();
+//
+//    for (int i = 0; i < nDof; i++) {
+//
+//      if (d == 1) {
+//        elmNodeStateVariables[i] = this.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue(i);
+//      } else if (d == 2) {
+//        elmNodeStateVariables[i] = this.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue(i);
+//      } else if (d == 3) {
+//        elmNodeStateVariables[i] = this.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue(i);
+//      }
+//
+//    }
+//
+//    if (d == 1) {
+//      this.setNodeValues(NODAL_PARAM_SPR_1, new IVector(elmNodeStateVariables));
+//    } else if (d == 2) {
+//      this.setNodeValues(NODAL_PARAM_SPR_2, new IVector(elmNodeStateVariables));
+//    } else if (d == 3) {
+//      this.setNodeValues(NODAL_PARAM_SPR_3, new IVector(elmNodeStateVariables));
+//    }
+//    return (elmNodeStateVariables);
+//  }
 
   // /**
   // * Writes Object.

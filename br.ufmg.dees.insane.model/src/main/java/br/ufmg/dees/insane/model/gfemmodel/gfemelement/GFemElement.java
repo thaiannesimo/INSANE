@@ -219,6 +219,12 @@ public class GFemElement extends ParametricElement {
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
 
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
+  
+  public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
+
+  public static final String NODAL_PARAM_SPR_2 = "NODAL_PARAM_SPR_2";
+  public static final String NODAL_PARAM_SPR_3 = "NODAL_PARAM_SPR_3";
+
 
   /**
    * Return the Internal Variables in a provided point.
@@ -486,6 +492,60 @@ public class GFemElement extends ParametricElement {
       this.setElementValues(NODAL_PARAM_ZZBD_2, new IVector(elmNodeStateVariables));
     } else if (d == 3) {
       this.setElementValues(NODAL_PARAM_ZZBD_3, new IVector(elmNodeStateVariables));
+    }
+    return (elmNodeStateVariables);
+  }
+  
+  /**
+   * Returns the nodal parameters of the recovered stresses computed by the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   * @return state variables array
+   */
+  public double[] getNodalParametersErrorSPR(int d) {
+
+    double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedomErrorSPR())];
+
+    // Reorganizing the incidence:
+    ArrayList<ElementNode> incidence = this.getIncidence();
+
+    ListIterator<ElementNode> nodes = incidence.listIterator();
+    int j = 0;
+
+    while (nodes.hasNext()) {
+
+      int k = 0;
+
+      ElementNode node = nodes.next();
+
+      PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS_ERROR_SPR);
+
+      int nDof = dofLabels.getSize();
+
+      for (int i = 0; i < nDof; i++) {
+
+        if (d == 1) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue(i);
+          k++;
+        } else if (d == 2) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue(i);
+          k++;
+        } else if (d == 3) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue(i);
+          k++;
+        }
+
+      }
+      j = (j + nDof);
+    }
+
+    if (d == 1) {
+      this.setElementValues(NODAL_PARAM_SPR_1, new IVector(elmNodeStateVariables));
+    } else if (d == 2) {
+      this.setElementValues(NODAL_PARAM_SPR_2, new IVector(elmNodeStateVariables));
+    } else if (d == 3) {
+      this.setElementValues(NODAL_PARAM_SPR_3, new IVector(elmNodeStateVariables));
     }
     return (elmNodeStateVariables);
   }
@@ -883,6 +943,11 @@ public class GFemElement extends ParametricElement {
       this.setDofLabelsErrorZZBD();
     }
   }
+  
+  public void initErrorSPR() {
+
+      this.setDofLabelsErrorSPR();
+  }
 
   /**
    * Erases the degrees of freedom associated to the error calculation.
@@ -1067,6 +1132,16 @@ public class GFemElement extends ParametricElement {
     }
     return ndf;
   }
+  
+  public int getNumberOfDegreesOfFreedomErrorSPR() {
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int ndf = 0;
+    while (nds.hasNext()) {
+      Node node = (Node) nds.next();
+      ndf += node.getNumberOfDegreesOfFreedomErrorSPR();
+    }
+    return ndf;
+  }
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
@@ -1228,6 +1303,18 @@ public class GFemElement extends ParametricElement {
     }
 
   }
+  
+  public void setDofLabelsErrorSPR() {
+
+
+    for(ElementNode elmN: this.getIncidence()) {
+      
+      Node node = elmN.getNode();
+      node.initErrorSPR();
+    }
+
+  }
+
 
   /**
    * Sets the DOF labels for the ZZ-BD error estimator.
