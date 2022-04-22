@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -15,133 +16,188 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
+/**
+ * This assembler representes a Multifreedom Constraint sparse assembler for Phase-Field analysis.
+ * 
+ * See Felippa, Carlos A. Introduction to Finite Elements Methods.
+ * University of Colorado, 2004, USA.
+ * 
+ * @author Hugo Mouro Leão
+ * @date 22/04/2022
+ *
+ */
 public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
-  
+
   /**
-   * Stores the equations related to non-master unknow degrees of freedom.
+   * Stores the number of degrees of freedom non-associated to master or slaves.
    */
-  private ArrayList<Integer> uEq = new ArrayList<Integer>();
-  
+  private int numberOfUDofs;
+
   /**
-   * Stores the masters equations.
+   * Stores the number of masters degrees of freedom.
    */
-  private ArrayList<Integer> mEq = new ArrayList<Integer>();
-  
+  private int numberOfMDofs;
+
   /**
-   * Stores the slaves equations.
+   * Stores the number of slaves degrees of freedom.
    */
-  private ArrayList<Integer> sEq = new ArrayList<Integer>();
-  
+  private int numberOfSDofs;
+
   /**
-   * Stores the relation between the nodes label and its position in nodesList of INSANE model.
+   * Stores the relation between the nodes label and its position in nodesList
+   * of INSANE model.
    */
   private HashMap<String, Integer> nodesListIndex = new HashMap<String, Integer>();
-  
+
   /**
-   * Stores the relation between slaves and masters equations. 
+   * Stores the relation between slaves and masters equations.
    */
   private HashMap<Integer, Integer> slavesRelation = new HashMap<Integer, Integer>();
-  
-  /**
-   * Stores the order of the system of equations
-   */
-  private ArrayList<Integer> assemblerEquationsOrder = new ArrayList<Integer>();
 
-  private int restrictedEquations;
-  private int nonRestrictedEquations;
-  
   @Override
   public void numberEquations() {
-     initEquations();
-     
-     restrictedEquations = 0;
-     nonRestrictedEquations = 0;
-    
-     Node node;
-     ArrayList<Node> listNodes = this.getModel().getNodesList();
-     for (int k = 0; k < listNodes.size(); k++) {
-       node = listNodes.get(k);
-       nodesListIndex.put(node.getLabel(), k);
-       
-       // Numbering displacement equations
-       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-         if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-           nonRestrictedEquations++;
-           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nonRestrictedEquations);
-         } else {
-           restrictedEquations++;
-           node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -restrictedEquations);
-         }
-         this.setSizeOfX(this.getSizeOfX() + 1);
-       }
-       
-       // Numbering phase-field equations
-       int i = 0;
-       if (!node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS) || !node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(i)) {
-         this.setSizeOfXufi(this.getSizeOfXufi() + 1);
-         node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, this.getSizeOfXufi());
-         this.setSizeOfX(this.getSizeOfX() + 1);
-       } else {
-         this.setSizeOfXpfi(this.getSizeOfXpfi() + 1);
-         node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, -this.getSizeOfXpfi());
-         this.setSizeOfX(this.getSizeOfX() + 1);
-       }
-     }
-        
-     this.mountMfcArrays();
-     this.mountAssemblerEquationOrder();
-     this.setSizeOfXu();
-   }
-  
-  /**
-   * This method separates the equations related to unknow, master and slaves degrees of freedom.
-   */
-   private void mountMfcArrays() {
-     ArrayList<Node> listNodes = this.getModel().getNodesList();
-     for (int k = 0; k < listNodes.size(); k++) {
-       Node node = listNodes.get(k);
-       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-         int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-         if (eq > 0) {
-           if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
-             this.uEq.add(eq);
-           } else {
-             StringPointValues masterSlaves = (StringPointValues) node.getNodeValues(Node.MASTER_SLAVE_DOF);
-             String aux = masterSlaves.getStringPointValue(i);
-             if (aux.equals("false")) {
-               this.uEq.add(eq);
-             } else {
-               int slaveEq = eq;
-               int masterEq = this.searchMasterEquation(aux);
-               this.slavesRelation.put(slaveEq, masterEq);
-               
-               // Setting slave equation
-               this.sEq.add(slaveEq);
-               // Setting master equation
-               if (!this.mEq.contains(masterEq)) {
-                 this.mEq.add(masterEq);
-               }
-             }
-           }
-         }
-       }
-     }
-     
-     // Removing master equations from unknown equations
-     for (int i = 0; i < mEq.size(); i++) {
-       int masterEq = mEq.get(i);
-       if (uEq.contains(masterEq)) {
-         int index = uEq.indexOf(masterEq);
-         uEq.remove(index);
-       }
-     }
+    initEquations();
 
-   }
-  
+    int negativeEq = 0;
+    int positiveEq = 0;
+
+    Node node;
+    ArrayList<Node> listNodes = this.getModel().getNodesList();
+    for (int k = 0; k < listNodes.size(); k++) {
+      node = listNodes.get(k);
+      nodesListIndex.put(node.getLabel(), k);
+
+      // Numbering displacement equations
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+          positiveEq++;
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, positiveEq);
+        } else {
+          negativeEq++;
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -negativeEq);
+        }
+        this.setSizeOfX(this.getSizeOfX() + 1);
+      }
+
+      // Numbering phase-field equations
+      int i = 0;
+      if (!node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS) || !node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(i)) {
+        this.setSizeOfXufi(this.getSizeOfXufi() + 1);
+        node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, this.getSizeOfXufi());
+        this.setSizeOfX(this.getSizeOfX() + 1);
+      } else {
+        this.setSizeOfXpfi(this.getSizeOfXpfi() + 1);
+        node.getNodeValues(Node.ADDITIONAL_EQUATIONS).setPointValueAsInt(0, -this.getSizeOfXpfi());
+        this.setSizeOfX(this.getSizeOfX() + 1);
+      }
+    }
+
+    this.renumberEquations();
+    this.mountSlaveMasterRelation();
+    this.setSizeOfXu();
+  }
+
+  /**
+   * This method renumber the equations in order to number the U dofs, then the
+   * M dofs and the S dofs.
+   */
+  private void renumberEquations() {
+    ArrayList<Integer> uEq = new ArrayList<Integer>();
+    ArrayList<Integer> mEq = new ArrayList<Integer>();
+    ArrayList<Integer> sEq = new ArrayList<Integer>();
+
+    // Storing the U, M and S dofs
+    ArrayList<Node> listNodes = this.getModel().getNodesList();
+    for (int k = 0; k < listNodes.size(); k++) {
+      Node node = listNodes.get(k);
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (eq > 0) {
+          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+            uEq.add(eq);
+          } else {
+            StringPointValues masterSlaves = (StringPointValues) node.getNodeValues(Node.MASTER_SLAVE_DOF);
+            String aux = masterSlaves.getStringPointValue(i);
+            if (aux.equals("false")) {
+              uEq.add(eq);
+            } else {
+              int slaveEq = eq;
+              int masterEq = this.searchMasterEquation(aux);
+
+              // Setting slave equation
+              sEq.add(slaveEq);
+              // Setting master equation
+              if (!mEq.contains(masterEq)) {
+                mEq.add(masterEq);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Removing master equations from unknown equations
+    for (int i = 0; i < mEq.size(); i++) {
+      int masterEq = mEq.get(i);
+      if (uEq.contains(masterEq)) {
+        int index = uEq.indexOf(masterEq);
+        uEq.remove(index);
+      }
+    }
+
+    // Renumbering the dofs
+    this.numberOfUDofs = uEq.size();
+    this.numberOfMDofs = mEq.size();
+    this.numberOfSDofs = sEq.size();
+
+    for (int k = 0; k < listNodes.size(); k++) {
+      Node node = listNodes.get(k);
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        int newEqNumber;
+        int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (eq > 0) {
+          if (mEq.contains(eq)) {
+            newEqNumber = this.numberOfUDofs + mEq.indexOf(eq) + 1;
+          } else if (sEq.contains(eq)) {
+            newEqNumber = this.numberOfUDofs + this.numberOfMDofs + sEq.indexOf(eq) + 1;
+          } else { // U dofs
+            newEqNumber = uEq.indexOf(eq) + 1;
+          }
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, newEqNumber);
+        }
+      }
+    }
+
+  }
+
+  /**
+   * This method mounts the relation between slaves and masters degrees of
+   * freedom.
+   */
+  private void mountSlaveMasterRelation() {
+    ArrayList<Node> listNodes = this.getModel().getNodesList();
+    for (int k = 0; k < listNodes.size(); k++) {
+      Node node = listNodes.get(k);
+      if (node.getNodeValues().containsKey(Node.MASTER_SLAVE_DOF)) {
+        StringPointValues masterSlaves = (StringPointValues) node.getNodeValues(Node.MASTER_SLAVE_DOF);
+        IntPointValues eq = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          String aux = masterSlaves.getStringPointValue(i);
+          if (!(aux.equals("false"))) {
+            int slaveEq = eq.getIntPointValue(i);
+            int masterEq = this.searchMasterEquation(aux);
+            this.slavesRelation.put(slaveEq, masterEq);
+          }
+        }
+      }
+    }
+  }
+
   /**
    * This method is responsible to search for a master equation.
-   * @param masterSlaveLabel A string in the form "a-b" where "a" 
-   * is the label of the master node, and "b" the master direction.
+   * 
+   * @param masterSlaveLabel A string in the form "a-b" where "a" is the label
+   *          of the master node, and "b" the master direction.
    * @return The master equation.
    */
   private int searchMasterEquation(String masterSlaveLabel) {
@@ -152,33 +208,29 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     int masterEq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(position);
     return masterEq;
   }
-  
-  private void mountAssemblerEquationOrder() {
-    for (int i = 0; i < uEq.size(); i++) {
-      assemblerEquationsOrder.add(uEq.get(i));
-    }
-    for (int i = 0; i < mEq.size(); i++) {
-      assemblerEquationsOrder.add(mEq.get(i));
-    }
-    for (int i = 0; i < sEq.size(); i++) {
-      assemblerEquationsOrder.add(sEq.get(i));
-    }
-  }
-  
+
+  /**
+   * This method returns a transformation matrix that relates the slave and masters degrees of freedom:
+   * us = T * um
+   * us: The slaves dofs
+   * um: The master dofs
+   * T: The transformation matrix
+   * @return The transformation matrix
+   */
   private IMatrix masterSlaveTransformationMatrix() {
-    IMatrix t = new IMatrix(sEq.size(), mEq.size());
+    IMatrix t = new IMatrix(this.numberOfSDofs, this.numberOfMDofs);
     for (int i = 0; i < t.getNumRow(); i++) {
-      int slaveEq = this.sEq.get(i);
+      int slaveEq = this.numberOfUDofs + this.numberOfMDofs + 1 + i;
       int masterEq = this.slavesRelation.get(slaveEq);
-      int position = this.mEq.indexOf(masterEq);
+      int position = masterEq - this.numberOfUDofs - 1;
       t.setElement(i, position, 1.0);
     }
     return t;
   }
-  
+
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    SparseMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
+    SparseMatrix kuu = new SparseMatrix(this.getAp(), this.getAi());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -186,111 +238,145 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-        int b = this.getAssemblerEquationsOrder().indexOf(redEquations[j]);
+        int b = redEquations[j];
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-          int a = this.getAssemblerEquationsOrder().indexOf(redEquations[i]);
-          if (a >= 0 && b >= 0) {
-            kr.setElement(a, b, kr.getElement(a, b) + c.getElement(i, j));
+          int a = redEquations[i];
+          if (a > 0 && b > 0 && a <= this.numberOfUDofs && b <= this.numberOfUDofs) {
+            kuu.setElement(a - 1, b - 1, kuu.getElement(a - 1, b - 1) + c.getElement(i, j));
           }
         }
       }
     }
-    SparseMatrix aux = this.getTransposedTransformationMatrix();
-    aux.mul(kr);
-    aux.mul(this.getTransposedTransformationMatrix().transposeSM());
-    
-    return aux;
-  }
-  
-//  @Override
-//  public IMatrix getIncrementalCuu() throws Exception {
-//    int matrixSize = this.uEq.size() + this.mEq.size();
-//    IMatrix kr = new IMatrix(matrixSize, matrixSize);
-//    
-//    IMatrix t = this.masterSlaveTransformationMatrix();
-//    
-//    // Seting K11
-//    kr.set(this.getKuu(), 0, 0);
-//    
-//    // Setting K12
-//    IMatrix aux = this.getKum();
-//    aux.add(this.getKus().mul2(t));
-//    kr.set(aux, 0, this.uEq.size());
-//    
-//    // Seting K21
-//    kr.set(aux.transpose3(), this.uEq.size(), 0);
-//    
-//    // Seting K22
-//    aux = this.getKmm();
-//    aux.add(t.transpose3().mul2(this.getKms().transpose3()));
-//    aux.add(this.getKms().mul2(t));
-//    aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
-//    kr.set(aux, this.uEq.size(), this.uEq.size());
-//    
-//    SparseMatrix sm = new SparseMatrix(kr);
-//    return (sm);
-//  }
-  
-  private SparseMatrix getTransposedTransformationMatrix() {
+
+    // Initializing the Arrays to represent the vectors of the sparse matrix
+    int arraySize = kuu.getAx().length + 2 * this.numberOfUDofs * this.numberOfMDofs;
+    arraySize += this.numberOfMDofs * this.numberOfMDofs;
+    ArrayList<Double> ax = new ArrayList<Double>(arraySize);
+    int[] ap = new int[this.numberOfUDofs + this.numberOfMDofs + 1];
+    ArrayList<Integer> ai = new ArrayList<Integer>(arraySize);
+
+    // Getting the master slave transformation matrix
     IMatrix t = this.masterSlaveTransformationMatrix();
-    SparseMatrix aux = new SparseMatrix();
-    int auxInteger = this.uEq.size() + this.mEq.size();
-    aux.setNumCol(this.getCompleteEquationsSize());
-    aux.setNumRow(auxInteger);
-    aux.setNumOfNonZeros(this.getCompleteEquationsSize());
-    
-    int [] ap = new int[this.getCompleteEquationsSize() + 1];
-    double [] ax = new double[this.getCompleteEquationsSize()];
-    int [] ai = new int[this.getCompleteEquationsSize()];
-    aux.setAp(ap);
-    aux.setAx(ax);
-    aux.setAi(ai);
-    
-    int count = 0;
-    for (int i = 0; i < auxInteger; i++) {
-      aux.setAx(count, 1.0);
-      aux.setAp(count, i);
-      aux.setAi(count, i);
-      count++;
-    }
-    
-    int rowCounter = count;
-    for (int i = 0; i < t.getNumRow(); i++) {
-      for (int j = 0; j < t.getNumCol(); j++) {
-        double value = t.getElement(i, j);
-        if (value != 0) {
-          aux.setAx(count, value);
-          aux.setAi(count, uEq.size() + j);
-          count++;
+
+    // Getting the matrix K12
+    IMatrix k12 = this.getKum();
+    k12.add(this.getKus().mul2(t));
+
+    // Getting the matrix k22
+    IMatrix k22 = this.getKmm();
+    k22.add(t.transpose3().mul2(this.getKms().transpose3()));
+    k22.add(this.getKms().mul2(t));
+    k22.add(t.transpose3().mul2(this.getKss()).mul2(t));
+
+    int counter = 0;
+
+    // Filling the columns from 0 to numberOfUDofs
+    for (int i = 0; i < this.numberOfUDofs; i++) {
+      // Filling the part of Kuu
+      int firstElmIndex = kuu.getAp()[i];
+      int lastElmIndex = kuu.getAp()[i + 1];
+      int nElm = lastElmIndex - firstElmIndex;
+      ap[i] = counter;
+      for (int j = 0; j < nElm; j++) {
+        int elmIndex = firstElmIndex + j;
+        ai.add(kuu.getAi()[elmIndex]);
+        ax.add(kuu.getAx()[elmIndex]);
+        counter++;
+      }
+
+      // Filling the part of K21
+      for (int j = 0; j < k12.getNumCol(); j++) {
+        double nextElm = k12.getElement(i, j);
+        if (nextElm != 0) {
+          ai.add(this.numberOfUDofs + j);
+          ax.add(nextElm);
+          counter++;
         }
       }
-      aux.setAp(rowCounter, rowCounter);
-      rowCounter++;
     }
-    aux.setAp(rowCounter, rowCounter);
     
+    // Filling the columns from numberOfUDofs until last column
+    for (int i = 0; i < this.numberOfMDofs; i++) {
+      ap[i + this.numberOfUDofs] = counter;
+      // Filling the part of K12
+      for (int j = 0; j < k12.getNumRow(); j++) {
+        double nextElm = k12.getElement(j, i);
+        if (nextElm != 0) {
+          ai.add(j);
+          ax.add(nextElm);
+          counter++;
+        }
+      }
+      
+      // Filling the part of K22
+      for (int j = 0; j < k22.getNumRow(); j++) {
+        double nextElm = k22.getElement(j, i);
+        if (nextElm !=0) {
+          ai.add(this.numberOfUDofs + j);
+          ax.add(nextElm);
+          counter++;
+        }
+      }
+    }
+    ap[this.numberOfUDofs + this.numberOfMDofs] = counter;
     
-//    for (int i = 0; i < auxInteger; i++) {
-//      aux.setElement(i, i, 1.0);
-//    }
-//    for (int i=0; i < t.getNumRow(); i++) {
-//      for (int j=0; j< t.getNumCol(); j++) {
-//        aux.setElement(auxInteger + i, this.uEq.size() + j, t.getElement(i, j));
-//      }
-//    }
+    double [] axAux = new double[ax.size()];
+    int [] aiAux = new int[ax.size()];
+    for (int i = 0; i < ax.size(); i++) {
+      axAux[i] = ax.get(i);
+      aiAux[i] = ai.get(i);
+    }
     
-//    for (int i = 0; i < aux.getNumRow(); i++) {
-//      for (int j = 0; j < aux.getNumCol(); j++) {
-//        String str = "Element(" + i + ", " + j + ") = " + aux.getElement(i, j) + "\n";
-//        System.out.println(str);
-//      }
-//    }
-    return aux;
+    kuu.setSysOrder(this.numberOfUDofs + this.numberOfMDofs);
+    kuu.setNumCol(kuu.getSysOrder());
+    kuu.setNumRow(kuu.getSysOrder());
+    kuu.setAx(axAux);
+    kuu.setAi(aiAux);
+    kuu.setAp(ap);
+
+    return kuu;
   }
+
+  /**
+   * This method returns the incremental stiffness matrix in a IMatrix
+   * @return The incremental stiffness IMatrix
+   * @throws Exception
+   */
+   public IMatrix getIncrementalCuu2() throws Exception {
+   int matrixSize = this.numberOfUDofs + this.numberOfMDofs;
+   IMatrix kr = new IMatrix(matrixSize, matrixSize);
   
+   IMatrix t = this.masterSlaveTransformationMatrix();
   
+   // Seting K11
+   kr.set(this.getKuu(), 0, 0);
+  
+   // Setting K12
+   IMatrix aux = this.getKum();
+   aux.add(this.getKus().mul2(t));
+   kr.set(aux, 0, this.numberOfUDofs);
+  
+   // Seting K21
+   kr.set(aux.transpose3(), this.numberOfUDofs, 0);
+  
+   // Seting K22
+   aux = this.getKmm();
+   aux.add(t.transpose3().mul2(this.getKms().transpose3()));
+   aux.add(this.getKms().mul2(t));
+   aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
+   kr.set(aux, this.numberOfUDofs, this.numberOfUDofs);
+  
+   SparseMatrix sm = new SparseMatrix(kr);
+   return (sm);
+   }
+
+   /**
+    * This method returns the stiffness matrix related to unknowns (u-u) dofs.
+    * @return The IMatrix kuu.
+    * @throws Exception
+    */
   private IMatrix getKuu() throws Exception {
-    IMatrix kuu = new IMatrix(this.uEq.size(), this.uEq.size());
+    IMatrix kuu = new IMatrix(this.numberOfUDofs, this.numberOfUDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -298,20 +384,31 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.uEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.uEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kuu.setElement(a, b, kuu.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = 1; // First line
+          int ll = this.numberOfUDofs; // Last line
+          int fc = 1; // First column
+          int lc = this.numberOfUDofs; // First column
+          int lp = a - 1; // Line position
+          int cp = b - 1; // Column position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kuu.setElement(lp, cp, kuu.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kuu;
   }
-  
+
+  /**
+   * This method returns the stiffness matrix related to unknowns and masters (u-m) dofs.
+   * @return The IMatrix kum
+   * @throws Exception
+   */
   private IMatrix getKum() throws Exception {
-    IMatrix kum = new IMatrix(this.uEq.size(), this.mEq.size());
+    IMatrix kum = new IMatrix(this.numberOfUDofs, this.numberOfMDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -319,20 +416,31 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.uEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.mEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kum.setElement(a, b, kum.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = 1; // First line
+          int ll = this.numberOfUDofs; // Last line
+          int fc = this.numberOfUDofs + 1; // First column
+          int lc = this.numberOfUDofs + this.numberOfMDofs; // First column
+          int lp = a - 1; // Line position
+          int cp = b - this.numberOfUDofs - 1; // Column position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kum.setElement(lp, cp, kum.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kum;
   }
-  
+
+  /**
+   * This method returns the stiffness matrix related to unknowns and slaves (u-s) dofs.
+   * @return The IMatrix kus
+   * @throws Exception
+   */
   private IMatrix getKus() throws Exception {
-    IMatrix kus = new IMatrix(this.uEq.size(), this.sEq.size());
+    IMatrix kus = new IMatrix(this.numberOfUDofs, this.numberOfSDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -340,20 +448,32 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.uEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.sEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kus.setElement(a, b, kus.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = 1; // First line
+          int ll = this.numberOfUDofs; // Last line
+          int fc = this.numberOfUDofs + this.numberOfMDofs + 1; // First column
+          int lc = this.getNumberOfDofs(); // First column
+          int lp = a - 1; // Line position
+          int cp = b - this.numberOfUDofs - this.numberOfMDofs - 1; // Column
+                                                                    // position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kus.setElement(lp, cp, kus.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kus;
   }
-  
+
+  /**
+   * This method returns the stiffness matrix related to masters (m-m) dofs.
+   * @return The IMatrix kum
+   * @throws Exception
+   */
   private IMatrix getKmm() throws Exception {
-    IMatrix kmm = new IMatrix(this.mEq.size(), this.mEq.size());
+    IMatrix kmm = new IMatrix(this.numberOfMDofs, this.numberOfMDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -361,20 +481,31 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.mEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.mEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kmm.setElement(a, b, kmm.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = this.numberOfUDofs + 1; // First line
+          int ll = this.numberOfUDofs + this.numberOfMDofs; // Last line
+          int fc = this.numberOfUDofs + 1; // First column
+          int lc = this.numberOfUDofs + this.numberOfMDofs; // First column
+          int lp = a - this.numberOfUDofs - 1; // Line position
+          int cp = b - this.numberOfUDofs - 1; // Column position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kmm.setElement(lp, cp, kmm.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kmm;
   }
-  
+
+  /**
+   * This method returns the stiffness matrix related to masters and slaves (m-s) dofs.
+   * @return The IMatrix kms
+   * @throws Exception
+   */
   private IMatrix getKms() throws Exception {
-    IMatrix kms = new IMatrix(this.mEq.size(), this.sEq.size());
+    IMatrix kms = new IMatrix(this.numberOfMDofs, this.numberOfSDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -382,20 +513,32 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.mEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.sEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kms.setElement(a, b, kms.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = this.numberOfUDofs + 1; // First line
+          int ll = this.numberOfUDofs + this.numberOfMDofs; // Last line
+          int fc = this.numberOfUDofs + this.numberOfMDofs + 1; // First column
+          int lc = this.getNumberOfDofs(); // First column
+          int lp = a - this.numberOfUDofs - 1; // Line position
+          int cp = b - this.numberOfUDofs - this.numberOfMDofs - 1; // Column
+                                                                    // position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kms.setElement(lp, cp, kms.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kms;
   }
-  
+
+  /**
+   * This method returns the stiffness matrix related to slaves (s-s) dofs.
+   * @return The IMatrix kss
+   * @throws Exception
+   */
   private IMatrix getKss() throws Exception {
-    IMatrix kss = new IMatrix(this.sEq.size(), this.sEq.size());
+    IMatrix kss = new IMatrix(this.numberOfSDofs, this.numberOfSDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -403,52 +546,55 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       IMatrix c = element.getIncrementalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.sEq.indexOf(redEquations[i]);
+        int a = redEquations[i];
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = this.sEq.indexOf(redEquations[j]);
-          if (a >= 0 && b >= 0) {
-            kss.setElement(a, b, kss.getElement(a, b) + c.getElement(i, j));
+          int b = redEquations[j];
+          int fl = this.numberOfUDofs + this.numberOfMDofs + 1; // First line
+          int ll = this.getNumberOfDofs(); // Last line
+          int fc = this.numberOfUDofs + this.numberOfMDofs + 1; // First column
+          int lc = this.getNumberOfDofs(); // First column
+          int lp = a - this.numberOfUDofs - this.numberOfMDofs - 1; // Line
+                                                                    // position
+          int cp = b - this.numberOfUDofs - this.numberOfMDofs - 1; // Column
+                                                                    // position
+          if (a >= fl && b >= fc && a <= ll && b <= lc) {
+            kss.setElement(lp, cp, kss.getElement(lp, cp) + c.getElement(i, j));
           }
         }
       }
     }
     return kss;
   }
-  
-  public int getCompleteEquationsSize() {
-    return this.uEq.size() + this.mEq.size() + this.sEq.size();
+
+  /**
+   * 
+   * @return Returns the number of total dofs: unknowns, masters and slaves.
+   */
+  public int getNumberOfDofs() {
+    return this.numberOfUDofs + this.numberOfMDofs + this.numberOfSDofs;
   }
-  
-  
+
   @Override
   public IVector getXu() {
     IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    // int j = 0;
+    int k;
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (uEq.contains(eq)) {
-            int index = uEq.indexOf(eq);
-            aux.setElement(index, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-          } else if (mEq.contains(eq)) {
-            int index = uEq.size() + mEq.indexOf(eq);
-            aux.setElement(index, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+          k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0 && k <= (this.numberOfUDofs + this.numberOfMDofs)) {
+            aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
           }
         }
       }
     }
     return (aux);
   }
-  
-  public IMatrix getPfIncrementalCuu() throws Exception {
-    IMatrix m = super.getPfIncrementalCuu();
-    SparseMatrix k = new SparseMatrix(m);
-    return k;
-  }
-  
+
   @Override
   public void setXu(IVector xu) {
     Node node;
@@ -457,27 +603,23 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     while (nodes.hasNext()) {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-        if (assemblerEquationsOrder.contains(eq)) {
-          int index = assemblerEquationsOrder.indexOf(eq);
-          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, x.getElement(index));
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, x.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
   }
-  
+
   @Override
   public IVector getNp() {
-    IVector pr = new IVector(this.getCompleteEquationsSize());
+    IVector pr = new IVector(this.getNumberOfDofs());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (assemblerEquationsOrder.contains(eq)) {
-            int index = assemblerEquationsOrder.indexOf(eq);
-            pr.setElement(index,
+          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
@@ -485,10 +627,10 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     }
     return (pr);
   }
-  
+
   @Override
   public IVector getEp() {
-    IVector efv = new IVector(this.getCompleteEquationsSize());
+    IVector efv = new IVector(this.getNumberOfDofs());
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -498,18 +640,18 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable vector
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = assemblerEquationsOrder.indexOf(redEquations[i]);
-        if (a >= 0) {
-          efv.setElement(a, efv.getElement(a) + e.getElement(i));
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
         }
       }
     }
     return (efv);
   }
-  
+
   @Override
   public IVector setProportionalLoad() throws Exception {
-    int vectorSize = this.getCompleteEquationsSize();
+    int vectorSize = this.getNumberOfDofs();
     IVector efv = new IVector(vectorSize);
     efv.zero();
     LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
@@ -520,20 +662,21 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
         this.setLoading(lcase, 0.0);
         efv = this.getEp();
         IVector aux = new IVector(vectorSize);
-        //aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be fixed to perform non linear analysis with prescribed displacements
-        aux.sub(this.getNp(), new IVector(vectorSize)); 
+        // aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be
+        // fixed to perform non linear analysis with prescribed displacements
+        aux.sub(this.getNp(), new IVector(vectorSize));
         efv.add(aux);
       }
     }
-    
+
     IVector resp = this.getReducedForcesVector(efv);
-    
+
     return resp;
   }
-  
+
   @Override
   public IVector getFp() throws Exception {
-    IVector efv = new IVector(this.getCompleteEquationsSize());
+    IVector efv = new IVector(this.getNumberOfDofs());
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -543,86 +686,93 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       // DualVariable vector
       IVector efvLocal = element.getF();
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = this.assemblerEquationsOrder.indexOf(redEquations[i]);
+        int a = redEquations[i];
         if (a > 0) {
-          efv.setElement(a, efv.getElement(a) + efvLocal.getElement(i));
+          efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i));
         }
       }
     }
     IVector resp = this.getReducedForcesVector(efv);
-    
+
     return resp;
   }
-  
+
+  /**
+   * Sets the size of Xu, specific for this assembler (unknown + masters dofs).
+   */
   private void setSizeOfXu() {
-    super.setSizeOfXu(this.uEq.size() + this.mEq.size());
-  }
-  
-  public int getNumberOfNonRestrictedEquations() {
-    return restrictedEquations;
+    super.setSizeOfXu(this.numberOfUDofs + this.numberOfMDofs);
   }
 
-  public int getNumberOfRestrictedEquations() {
-    return nonRestrictedEquations;
-  }
-  
-  public ArrayList<Integer> getAssemblerEquationsOrder() {
-    return assemblerEquationsOrder;
-  }
-  
+  /**
+   * Returns the complete displacement vector through the reduced vector.
+   * Complete displacement vector: u = [uu um us]
+   * Reduced vector: uuum = [uu um]
+   * This method performs: u = [(uu) (um) (T * um) ]
+   * @param uuum The reduced vector
+   * @return
+   */
   public IVector getCompleteDisplacementVector(IVector uuum) {
     // Getting the vetor uu
-    IVector uu = new IVector(this.uEq.size());
-    uu.set(uuum.getVector(0, this.uEq.size()));
-    
+    IVector uu = new IVector(this.numberOfUDofs);
+    uu.set(uuum.getVector(0, this.numberOfUDofs));
+
     // Getting the vector um
-    IVector um = new IVector(this.mEq.size());
-    um.set(uuum.getVector(this.uEq.size(), this.mEq.size()));
-    
+    IVector um = new IVector(this.numberOfMDofs);
+    um.set(uuum.getVector(this.numberOfUDofs, this.numberOfMDofs));
+
     // Calculating the vector us
-    IVector us = new IVector(this.sEq.size());
+    IVector us = new IVector(this.numberOfSDofs);
     IMatrix t = this.masterSlaveTransformationMatrix();
     us.mul(t, um);
-    
+
     // Mounting the complete displacement vector
     uu.expands(um);
     uu.expands(us);
-    
+
     return uu;
   }
-  
+
+  /**
+   * This method returns the reduced forces vector through the complete vector.
+   * Complete displacement vector: f = [fu fm fs]
+   * Reduced vector: fum = [(fu) (fm + T^T * fs)]
+   * @param f
+   * @return
+   */
   public IVector getReducedForcesVector(IVector f) {
     // Getting the vector fu
-    IVector fu = new IVector(this.uEq.size());
-    fu.set(f.getVector(0, this.uEq.size()));
-    
+    IVector fu = new IVector(this.numberOfUDofs);
+    fu.set(f.getVector(0, this.numberOfUDofs));
+
     // Getting the vector fm
-    IVector fm = new IVector(this.mEq.size());
-    fm.set(f.getVector(this.uEq.size(), this.mEq.size()));
-    
+    IVector fm = new IVector(this.numberOfMDofs);
+    fm.set(f.getVector(this.numberOfUDofs, this.numberOfMDofs));
+
     // Transformation matrix
     IMatrix t = this.masterSlaveTransformationMatrix();
     t.transpose();
-    
+
     // Getting the vector fs
-    IVector fs = new IVector(this.sEq.size());
-    fs.set(f.getVector(this.uEq.size() + this.mEq.size(), this.sEq.size()));
-    
+    IVector fs = new IVector(this.numberOfSDofs);
+    fs.set(f.getVector(this.numberOfUDofs + this.numberOfMDofs, this.numberOfSDofs));
+
     // Mounting the final vector
     IVector aux = new IVector(t.getNumRow());
     aux.mul(t, fs);
     aux.add(fm);
-    
+
     fu.expands(aux);
-    
+
     return fu;
   }
-  
-  private void setSparseDs() {
+
+  @Override
+  protected void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();
-    int n = this.getCompleteEquationsSize(); // number of equations
+    int n = this.numberOfUDofs; // number of equations
     Element e; // auxiliary
     int[] elmEqs; // Element's equation numbers
     int nd; // Number of equations
@@ -647,11 +797,12 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       nd = elmEqs.length;
       // Loop over element's equations
       for (int i = 0; i < nd; i++) {
-        a = this.getAssemblerEquationsOrder().indexOf(elmEqs[i]);
+        a = elmEqs[i];
         for (int j = 0; j < nd; j++) {
-          b = this.getAssemblerEquationsOrder().indexOf(elmEqs[j]);
-          if (a >= 0 && b >= 0) {
-            if (graph.get(a).add(b)) { // equation a couples to unknown b (or vice-versa)
+          b = elmEqs[j];
+          if (a > 0 && b > 0 && a <= this.numberOfUDofs && b <= this.numberOfUDofs) {
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown
+                                               // b (or vice-versa)
               nnz++; // counts only if it's a new coupling
             }
           } // end if
@@ -671,10 +822,11 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
         count++;
       }
       this.setAp(i + 1, count);
+      ;
     }
 
   }
-  
+
   @Override
   public void init() {
     this.initAditionalKeys();
@@ -684,6 +836,5 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     this.setSparseDsPf();
     this.initLoading();
   }
-
 
 }
