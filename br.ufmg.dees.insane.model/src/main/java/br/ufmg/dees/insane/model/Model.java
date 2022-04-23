@@ -133,6 +133,11 @@ public abstract class Model extends Observable {
 
   /** Variable that warns if elements and nodes are indexed in its lists for faster search. */
   private boolean indexed;
+  
+  /**
+   * Variable that stores if the model is a multifreedom constraint model.
+   */
+  private boolean multifreedomConstraint = false;
 
   /**
    * Returns the integration scheme.
@@ -997,6 +1002,22 @@ public abstract class Model extends Observable {
    */
   public double getPenaltyParameter() {
     return penaltyParameter;
+  }
+  
+  /**
+   * Verify if this model is a multifreedom constraint model.
+   * @return A boolean value.
+   */
+  public boolean isMultifreedomConstraint() {
+    return multifreedomConstraint;
+  }
+
+  /**
+   * Sets if this model is a multifreedom constraint model.
+   * @param multifreedomConstraint A boolean value.
+   */
+  public void setMultifreedomConstraint(boolean multifreedomConstraint) {
+    this.multifreedomConstraint = multifreedomConstraint;
   }
   
   /**
