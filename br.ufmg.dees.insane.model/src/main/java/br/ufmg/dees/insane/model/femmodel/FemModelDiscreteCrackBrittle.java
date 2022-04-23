@@ -151,7 +151,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
           nlabelCohesiveElm += 1;
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
+          // insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
         }
 
@@ -172,13 +172,21 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         // IVector propag_Direction = (IVector)
         // node.getNodeValues().get("PrincipalDirection");
 
+        // Direção -30º
         // IVector propag_Direction = new IVector(2);
         // double[] cosines = new double[2];
         // cosines[0] = -0.5;
         // cosines[1] = 0.86602540378;
         // propag_Direction.set(cosines);
 
-        IVector propag_Direction = getPropagationDirection(nodalCloud, aux);
+        // Direção 0º
+        // IVector propag_Direction = new IVector(2);
+        // double[] cosines = new double[2];
+        // cosines[0] = 0;
+        // cosines[1] = 1.0;
+        // propag_Direction.set(cosines);
+
+        IVector propag_Direction = getPropagationDirection2(nodalCloud, aux);
 
         System.out.println(propag_Direction.getElement(2) * 180 * Math.pow(Math.PI, -1) + ", seno: " + propag_Direction.getElement(0) + ", cosseno: " + propag_Direction.getElement(1));
 
@@ -186,15 +194,15 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         double coordX_node = node.getPoint().getX() - node.getPoint().getX();
         double coordY_node = node.getPoint().getY() - node.getPoint().getY();
 
-        double cx_rot = cx - node.getPoint().getX();
-        double cy_rot = cy - node.getPoint().getY();
+        double cx_rotaux = cx - node.getPoint().getX();
+        double cy_rotaux = cy - node.getPoint().getY();
 
         // rotacao
-        cx_rot = cx_rot * propag_Direction.getElement(1) - cy_rot * propag_Direction.getElement(0);
-        cy_rot = cx_rot * propag_Direction.getElement(0) + cy_rot * propag_Direction.getElement(1);
+        double cx_rot = cx_rotaux * propag_Direction.getElement(1) - cy_rotaux * propag_Direction.getElement(0);
+        double cy_rot = cx_rotaux * propag_Direction.getElement(0) + cy_rotaux * propag_Direction.getElement(1);
 
-        coordX_node = coordX_node * propag_Direction.getElement(1) + coordY_node * propag_Direction.getElement(0);
-        coordY_node = -coordX_node * propag_Direction.getElement(0) + coordY_node * propag_Direction.getElement(1);
+        coordX_node = coordX_node * propag_Direction.getElement(1) - coordY_node * propag_Direction.getElement(0);
+        coordY_node = coordX_node * propag_Direction.getElement(0) + coordY_node * propag_Direction.getElement(1);
 
         if (cx_rot > coordX_node) {
           // if (cx > node.getPoint().getX()) {
@@ -236,19 +244,89 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       this.getNodesList().add(newNodelsList.get(i));
     }
 
-    updateCohesiveForces();
+    // updateCohesiveForces();
+
+  }
+
+  private IVector getPropagationDirection2(ArrayList<Element> nodalCloud, ElementNode aux) {
+
+    System.out.println("\nNó duplicado: " + aux.getNode().getLabel());
+
+    Iterator<Element> it2 = nodalCloud.iterator();
+    ElementNode node_direction = null;
+    double s = 0.0;
+
+    System.out.println("Elementos da nuvem do nó");
+
+    // Percorre a nuvem de elementos do nó
+    for (int i = 0; i < nodalCloud.size(); i++) {
+      Element elm = it2.next();
+
+      System.out.println("Elemento: " + elm.getLabel());
+
+      // Percorre os nós do elemento
+      for (int j = 0; j < elm.getIncidence().size(); j++) {
+        ElementNode node = elm.getIncidence().get(j);
+        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get("PRINCIPAL_STRESS");
+        
+
+        String label = node.getNode().getLabel();
+        String lb2 = aux.getNode().getLabel();
+
+        System.out.println("Nó: " + node.getNode().getLabel() + " Tensão principal: " + d_aux);
+
+        // Definição do nó de maior dano
+        if (d_aux > s && !node.getNode().getLabel().equals(aux.getNode().getLabel())) {
+          s = d_aux;
+          node_direction = node;
+        }
+      }
+
+    }
+
+    System.out.println("\nNó de maior dano: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
+
+    System.out.println("Delta y: " + (node_direction.getPoint().getY() - aux.getPoint().getY()));
+    System.out.println("Delta x: " + (node_direction.getPoint().getX() - aux.getPoint().getX()));
+    System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - aux.getPoint().getY()) / (node_direction.getPoint().getX() - aux.getPoint().getX()));
+
+    double angle = (Math.atan2((node_direction.getPoint().getY() - aux.getPoint().getY()), (node_direction.getPoint().getX() - aux.getPoint().getX())));
+
+    double new_angle = 0;
+
+    if (angle >= 0) {
+      new_angle = 0.5 * Math.PI - angle;
+    } else if (angle < 0) {
+      new_angle = 0.5 * Math.PI - (2.0 * Math.PI - Math.abs(angle));
+    }
+
+    IVector propagDirection = new IVector(3);
+    System.out.println("ângulo: " + angle * 180 * Math.pow(Math.PI, -1));
+    System.out.println("Novo ângulo: " + new_angle * 180 * Math.pow(Math.PI, -1));
+    propagDirection.setElement(0, Math.sin(new_angle));
+    propagDirection.setElement(1, Math.cos(new_angle));
+    propagDirection.setElement(2, new_angle);
+
+    return propagDirection;
 
   }
 
   private IVector getPropagationDirection(ArrayList<Element> nodalCloud, ElementNode aux) {
 
+    System.out.println("Nó duplicado: " + aux.getNode().getLabel());
+
     Iterator<Element> it2 = nodalCloud.iterator();
     ElementNode node_direction = null;
     double d = 0.0;
 
+    System.out.println("Elementos da nuvem do nó");
+
     // Percorre a nuvem de elementos do nó
     for (int i = 0; i < nodalCloud.size(); i++) {
       Element elm = it2.next();
+
+      System.out.println("Elemento: " + elm.getLabel());
 
       // Percorre os nós do elemento
       for (int j = 0; j < elm.getIncidence().size(); j++) {
@@ -259,6 +337,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         String label = node.getNode().getLabel();
         String lb2 = aux.getNode().getLabel();
 
+        System.out.println("Nó: " + node.getNode().getLabel() + " Dano: " + d_aux);
+
         // Definição do nó de maior dano
         if (d_aux > d && !node.getNode().getLabel().equals(aux.getNode().getLabel())) {
           d = d_aux;
@@ -268,12 +348,28 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     }
 
-    double angle = (Math.atan2((aux.getPoint().getY() - node_direction.getPoint().getY()), (aux.getPoint().getX() - node_direction.getPoint().getX())));
-    IVector propagDirection = new IVector(3);
+    System.out.println("\nNó de maior dano: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
 
-    propagDirection.setElement(0, Math.sin(0.5*Math.PI-angle));
-    propagDirection.setElement(1, Math.cos(0.5*Math.PI-angle));
-    propagDirection.setElement(2, 0.5*Math.PI-angle);
+    System.out.println("Delta y: " + (node_direction.getPoint().getY() - aux.getPoint().getY()));
+    System.out.println("Delta x: " + (node_direction.getPoint().getX() - aux.getPoint().getX()));
+    System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - aux.getPoint().getY()) / (node_direction.getPoint().getX() - aux.getPoint().getX()));
+
+    double angle = (Math.atan2((node_direction.getPoint().getY() - aux.getPoint().getY()), (node_direction.getPoint().getX() - aux.getPoint().getX())));
+
+    double new_angle = 0;
+
+    if (angle >= 0) {
+      new_angle = 0.5 * Math.PI - angle;
+    } else if (angle < 0) {
+      new_angle = 0.5 * Math.PI - (2.0 * Math.PI - Math.abs(angle));
+    }
+
+    IVector propagDirection = new IVector(3);
+    System.out.println("ângulo: " + angle * 180 * Math.pow(Math.PI, -1));
+    System.out.println("Novo ângulo: " + new_angle * 180 * Math.pow(Math.PI, -1));
+    propagDirection.setElement(0, Math.sin(new_angle));
+    propagDirection.setElement(1, Math.cos(new_angle));
+    propagDirection.setElement(2, new_angle);
 
     return propagDirection;
 
