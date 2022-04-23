@@ -96,8 +96,7 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     super.updateConstitutivesVariables(e, am, mat, cv, previous);
 
-    // criterion = new PrincipalStress();
-    criterion = new VonMisesCriterion();
+    criterion = new PrincipalStress();
 
     this.setCriterion(criterion);
 
@@ -134,14 +133,17 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       principalD.setElement(2, alfa);
 
       cv.put("PrincipalDirection", principalD);
+      cv.put("PRINCIPAL_STRESS", v);
+     // System.out.println(v);
+      
+       if (v > materialResistance) {
+       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+      
+       }
 
-//      if (v > materialResistance) {
+//      if (d > 0.95) {
 //        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
 //      }
-
-       if (d > 0.95) {
-       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-       }
 
     }
 
