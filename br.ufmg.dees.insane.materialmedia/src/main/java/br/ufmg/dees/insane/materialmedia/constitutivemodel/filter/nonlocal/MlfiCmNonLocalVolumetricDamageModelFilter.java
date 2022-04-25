@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetr
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -41,6 +42,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
+ * OBS:
+ * THIS MODEL WORKS ONLY FOR SECANT EQUILIBRIUM
+ * 
  * This class represents a constitutive model with multiples loading functions.
  * @author Samuel Silva Penna
  * @since 23/01/2011
@@ -48,7 +52,16 @@ import java.util.HashMap;
 public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricDamageModelFilter implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
-
+  
+  public static final String DAMAGE = "DAMAGE"; //sobrescrever o init e update, chamar o da classe mae pelo super e acrecentar essa tag
+//testar com tração simples
+  @Override
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    double w = (Double) cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE);
+    Tensor secantTensor = this.getElasticTensor(am, mat, cv).scale(1.0-w);
+    return secantTensor;
+  }
+  
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
@@ -85,8 +98,14 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
     this.unLoadLaw(e, am, mat, cv, previous);
 
-    Tensor stress = this.computeStressTensor(am, mat, cv, previous);
-    cv.put(MlfiCmVolumetricDamageModelFilter.STRESS_TENSOR, stress);
+    if(trp>0) {
+      cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+    } else if(Math.abs(trn)>0) {
+        cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
+    } else {
+      cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
+    }
+
   }
 
   @SuppressWarnings("unchecked")
@@ -94,6 +113,7 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> matrix = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
     ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
     for (int i = 0; i < degenerations.size(); i++) {
@@ -102,13 +122,22 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
       double trp = (Double) dg.getRepresentation().getConstitutiveVariables(MlfiCmVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
       double trn = (Double) dg.getRepresentation().getConstitutiveVariables(MlfiCmVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
+      
+      Tensor strain = new Tensor(2);
+      strain.setTensor(am.getActiveInternalVariablesTensor(e));
+      cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
+      double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+      cv.put(MlfiCmVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, tre);
 
-      double[] vec = new double[2];
+      double[] vec = new double[3];
       vec[0] = trp;
       vec[1] = trn;
+      vec[2] = tre;
 
       IVector localValues = new IVector(vec);
       values.add(i, localValues);
+      
+      matrix.add(strain.getTensor());
 
       double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
       double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
@@ -123,6 +152,32 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
     cv.put(MlfiCmVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(0));
     cv.put(MlfiCmVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, nonLocalValues.getElement(1));
+    cv.put(MlfiCmVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, nonLocalValues.getElement(2));
+    
+    nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(matrix);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+    IMatrix nonLocalMatrix = nlocal.getSpatialAverageMatrix();
+    Tensor nlStrain = new Tensor(2);
+    nlStrain.setTensor(nonLocalMatrix);
+    cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR,nlStrain);
+  }
+  
+  @Override
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+    super.init(previous, cv, am, mat);
+    cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
+    previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
+    
+  }
+  
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    super.update(previous, cv);
+    previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE));
   }
 
 }
