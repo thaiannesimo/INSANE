@@ -136,14 +136,14 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       cv.put("PRINCIPAL_STRESS", v);
      // System.out.println(v);
       
-       if (v > materialResistance) {
-       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-      
-       }
+//     if (v > materialResistance) {
+//       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+//
+//     }
 
-//      if (d > 0.95) {
-//        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-//      }
+      if (d > 0.95) {
+        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+      }
 
     }
 
