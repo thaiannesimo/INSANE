@@ -86,9 +86,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected double loadFactorMultiplier;
 
   protected int stepCount = 0;
-  
+
   protected double conditionNumber;
-  
+
   /**
    * Constructor method.
    */
@@ -143,11 +143,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
-      
+
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
-      
+
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -157,13 +157,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-      
-      IMatrix originalC = this.cuu;
-//      SparseMatrix originalC = (SparseMatrix) this.cuu;
-		
+
+      IMatrix originalC = new IMatrix(this.cuu);
+      // SparseMatrix originalC = (SparseMatrix) this.cuu;
+
       // this.getXPXQ();
       this.getXpAndXq();
-      
+
       is.setIterationCounter(currentIteration);
       double lf;
       if (currentIteration == 1) {
@@ -175,34 +175,35 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         lf = is.getCorrector();
       }
-      
+
       this.assignStepState(lf);
 
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
-      
+
       setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-//      this.getAssembler().getModel().update();
-//      this.getAssembler().update();
+      // this.getAssembler().getModel().update();
+      // this.getAssembler().update();
       if (!convResult) {
         currentIteration++;
       } else {
-        
+
         // For SparseMatrix:
-        
-//      double scn = ((SparseMatrix) originalC).getScaledConditionNumber();
-//      this.setConditionNumber(scn);
-        
+
+        // double scn = ((SparseMatrix) originalC).getScaledConditionNumber();
+        // this.setConditionNumber(scn);
+
         // Computing condition number in G/XFEM Analysis
 
         double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
         this.setConditionNumber(scn);
-        
-//    	IConsole.println("Step converged after " + currentIteration + " iterations.");  
+
+        // IConsole.println("Step converged after " + currentIteration + "
+        // iterations.");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;
@@ -508,7 +509,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
    * @param is the is to set
    */
   public void setIs(IterativeStrategy is) {
-    this.is = (IterativeStrategyAdapter)is;
+    this.is = (IterativeStrategyAdapter) is;
   }
 
   /**
@@ -570,7 +571,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void setIterativeStrategy(IterativeStrategy itestr) {
-    is = (IterativeStrategyAdapter)itestr;
+    is = (IterativeStrategyAdapter) itestr;
   }
 
   @Override
@@ -700,16 +701,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public SolverType getSolverType() {
     return this.solverType;
   }
-  
-	@Override
-	public double getConditionNumber() {
-		return this.conditionNumber;
-	}
 
-	@Override
-	public void setConditionNumber(double cN) {
-		this.conditionNumber = cN;
+  @Override
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
 
-	}
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+
+  }
 
 }
