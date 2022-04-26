@@ -18,7 +18,7 @@ public class CircularParticle extends Particle {
    * @param center The center of the circular particle.
    * @param radius The radius of the circular particle.
    */
-  CircularParticle(IPoint3d center, double radius){
+  public CircularParticle(IPoint3d center, double radius){
     this.setPosition(center);
     this.setCharacteristicDimension(radius);
   }
@@ -27,7 +27,7 @@ public class CircularParticle extends Particle {
    * Creates a circular particle.
    * @param characteristicDimension The radius of the circular particle.
    */
-  CircularParticle(double radius){
+  public CircularParticle(double radius){
     this.setCharacteristicDimension(radius);
   }
 
