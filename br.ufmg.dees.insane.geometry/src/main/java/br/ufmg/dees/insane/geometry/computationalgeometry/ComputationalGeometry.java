@@ -1531,9 +1531,6 @@ public final class ComputationalGeometry {
         Edge boundaryEdge = polygon.get(i);
         IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
         IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
-        //IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
-        //double distance = center.distance(projectionPoint);
-        //if (distance > (1 + minDistLimiter) * radius) {
         double distance = (1 + minDistLimiter) * radius;
         if (!ComputationalGeometry.checkLineSegmentIntersectsCircle(linePoint1, linePoint2, center, distance)) {
           isInside = true;
