@@ -48,7 +48,7 @@ import java.util.List;
  * @since 17/10/2006
  */
 public final class ComputationalGeometry {
-
+  
   /**
    * The method sort by coordinate x the set of vertices passed as parameters.
    * 
@@ -1162,7 +1162,7 @@ public final class ComputationalGeometry {
    * 
    * <p>https://github.com/Infernus666/RayCast-android
    * 
-   * @author Humberto Monteiro
+   * @author Humberto Monteiro, modified in April, 2022 by Hugo Mouro Leão
    *
    * @param polygon List with the polygon edges.
    * @param point The point which one would like to check
@@ -1179,8 +1179,10 @@ public final class ComputationalGeometry {
       IPoint3d initialPoint1 = edge.getVStart().getCoords();
       IPoint3d finalPoint1 = edge.getVEnd().getCoords();
 
-      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
-        intersectionCount++;
+      if (!(point.getY() == finalPoint1.getY())) {
+        if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+          intersectionCount++;
+        }
       }
     }
 
@@ -1259,7 +1261,7 @@ public final class ComputationalGeometry {
    * 
    * <p>https://github.com/Infernus666/RayCast-android
    * 
-   * @author Humberto Monteiro
+   * @author Humberto Monteiro, modified by Hugo Mouro Leão
    * 
    * @param linePoint1 the coordinates of the beginning of the specified line segment
    * @param linePoint2 the coordinates of the end of the specified line segment
@@ -1529,9 +1531,11 @@ public final class ComputationalGeometry {
         Edge boundaryEdge = polygon.get(i);
         IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
         IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
-        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
-        double distance = center.distance(projectionPoint);
-        if (distance > (1 + minDistLimiter) * radius) {
+        //IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+        //double distance = center.distance(projectionPoint);
+        //if (distance > (1 + minDistLimiter) * radius) {
+        double distance = (1 + minDistLimiter) * radius;
+        if (!ComputationalGeometry.checkLineSegmentIntersectsCircle(linePoint1, linePoint2, center, distance)) {
           isInside = true;
         } else {
           isInside = false;
@@ -1903,6 +1907,146 @@ public final class ComputationalGeometry {
     }
 
     return minimumBoundBox;
+  }
+  
+  /**
+   * This method check if a point is inside of a line segment. Works just for a 2D case.
+   * @param linePoint1 The initial point of the line segment.
+   * @param linePoint2 The final point of the line segment.
+   * @param point The point to verify if it is inside the line segment.
+   * @author Hugo Mouro Leão
+   * @return <code>true</code> if point is inside 'line segment' or <code>false</code> otherwise.
+   */
+  public static boolean checkPointOnLineSegment(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
+    if (!checkColinearPoints(linePoint1, linePoint2, point)) {
+      return false;
+    } else {
+      double minimumY = Math.min(linePoint1.getY(), linePoint2.getY());
+      double maximumY = Math.max(linePoint1.getY(), linePoint2.getY());
+      if ((point.getY() >= minimumY) && (point.getY() <= maximumY)) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+  
+  /**
+   * This method returns the intersection points of a circle and a line.
+   * Works just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param linePoint1 The initial point of the line.
+   * @param linePoint2 The final point of the line.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>null</code> if there is no intersection and, if there is,
+   * returns a an array of IPoint3d with the nodes intersection.
+   */
+  public static IPoint3d[] getLineCircleIntersection(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
+    IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+    double distance = projectionPoint.distance(center);
+    IPoint3d[] resp;
+    if (distance > radius) {
+      resp = null;
+      ;
+    } else if (distance == radius) {
+      resp = new IPoint3d[1];
+      resp[0] = projectionPoint;
+    } else {
+      resp = new IPoint3d[2];
+      
+      // Getting the center of the circle
+      double x0 = center.getX();
+      double y0 = center.getY();
+      
+      /*
+       *  If we are in a vertical line, the intersections have the coordinates
+       *  xi of that line and to find the coordinates y the following equation
+       *  has to be solved (xi - x0)^2 + (y - y0)^2 = r^2.
+       */
+      if (linePoint1.getX() == linePoint2.getX()) {
+        double xl = linePoint1.getX();
+        // Getting the coeficients of the Bháskara Equation: 
+        double A = 1;
+        double B = -2*y0;
+        double C = (xl-x0)*(xl-x0) + y0*y0 - radius*radius;
+        // Solving the Bháskara Equation and getting the intersection points
+        double delta = B * B - 4 * A * C;
+        double y1 = (-B + Math.sqrt(delta)) / (2 * A);
+        double y2 = (-B - Math.sqrt(delta)) / (2 * A);
+        resp[0] = new IPoint3d(xl, y1);
+        resp[1] = new IPoint3d(xl, y2);
+        
+      /*
+       * Now it will be calculated the coordinates x and y for the intersections
+       * points for a non-vertical line
+       */
+      } else {
+        // Getting the line equation: y = ax + b
+        double a = (linePoint2.getY() - linePoint1.getY()) / (linePoint2.getX() - linePoint1.getX());
+        double b = linePoint1.getY() - a * linePoint1.getX();
+
+        // Getting the coeficients of the Bháskara Equation: Ax^2 + Bx + C = 0
+        double A = 1 + a * a;
+        double B = 2 * a * b - 2 * a * y0 - 2 * x0;
+        double C = x0 * x0 + b * b + y0 * y0 - 2 * b * y0 - radius * radius;
+
+        // Solving the Bháskara Equation and getting the intersection points
+        double delta = B * B - 4 * A * C;
+        double x1 = (-B + Math.sqrt(delta)) / (2 * A);
+        double x2 = (-B - Math.sqrt(delta)) / (2 * A);
+        resp[0] = new IPoint3d(x1, a * x1 + b);
+        resp[1] = new IPoint3d(x2, a * x2 + b);
+      }
+
+    }
+    return resp;
+  }
+  
+  /**
+   * This method verifies if a line segment intersects a circle. That works
+   * just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param linePoint1 The initial point of the line segment.
+   * @param linePoint2 The final point of the line segment.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle
+   * @return <code>true</code> if the line segment intersects the circle and
+   * <code>false</code> otherwise. 
+   */
+  public static boolean checkLineSegmentIntersectsCircle(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
+    IPoint3d [] points = ComputationalGeometry.getLineCircleIntersection(linePoint1, linePoint2, center, radius);
+    if (points == null) {
+      return false;
+    }
+    for (int i = 0; i < points.length; i++) {
+      IPoint3d point = points[i];
+      if (ComputationalGeometry.checkPointOnLineSegment(linePoint1, linePoint2, point)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  
+  /**
+   * This method verifies if 3 points are colinear. 
+   * Works just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param point1 The first point.
+   * @param point2 The second point.
+   * @param point3 The third point.
+   * @return <code>true</code> if the points are colinear or <code>false<\code> otherwise. 
+   */
+  public static boolean checkColinearPoints(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
+    double ZERO = 0.0000000001;
+    // Calculating the area of the triangle formed by points.
+    double x = point1.getX()*point2.getY() + point1.getY()*point3.getX() + point2.getX()*point3.getY();
+    x = x -(point3.getX()*point2.getY() + point1.getX()*point3.getY() + point2.getX()*point1.getY());
+    if (Math.abs(x) < ZERO) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
 } // end of this class
