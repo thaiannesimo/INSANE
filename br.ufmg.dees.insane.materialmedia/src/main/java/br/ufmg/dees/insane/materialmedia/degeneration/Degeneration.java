@@ -141,6 +141,11 @@ public abstract class Degeneration implements Serializable {
   public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
   //END_CHANGE
   
+  /**
+   * The key is used to identify if a degeneration is a conventional degeneration or a node degeneration
+   */
+  public static final String NODAL_DEGENERATION = "IS_NODAL_DEGENERATION"; //new Livia
+  
   /** The label of this Degeneration. */
   private String label;
 
