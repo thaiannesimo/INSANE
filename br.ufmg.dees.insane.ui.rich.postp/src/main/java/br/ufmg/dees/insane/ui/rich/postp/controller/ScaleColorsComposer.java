@@ -304,30 +304,31 @@ public class ScaleColorsComposer implements Composable {
       double t4x = positionX + oy;
       double t4y = positionY + lx;
 
-      gl.glBegin(GL2.GL_POLYGON);
-      gl.glVertex3d(t1x, t1y, positionZ);
+      gl.glBegin(GL2.GL_POLYGON); //draw the outline of the color scale
+      gl.glVertex3d(t1x, t1y, positionZ);                                                                                                                       
       gl.glVertex3d(t2x, t2y, positionZ);
       gl.glVertex3d(t3x, t3y, positionZ);
       gl.glVertex3d(t4x, t4y, positionZ);
       gl.glEnd();
 
-      if (palette.size() == 32 && (i % 4 == 0 || i == (palette.size() - 1))) {
-        if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
+    //scale numbers
+      if (palette.size() == 32 && (i % 4 == 0 || i == (palette.size() - 1))) { //só escreve para múltiplos de 4
+        if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {//desenha contorno
           gl.glColor3f(0.0f, 0.0f, 0.0f);
         } else {
-          gl.glColor3f(1.0f, 1.0f, 1.0f);
-        }
+          gl.glColor3f(1.0f, 1.0f, 1.0f);//rgb from 0 to 1 --> 0 white/ 1 back (based on the background)
+        }                                                 
 
-        gl.glBegin(GL2.GL_LINES);
+        gl.glBegin(GL2.GL_LINES); //color scale divisions
         gl.glVertex3d(t1x, t3y, positionZ);
-        gl.glVertex3d(t1x, t3y + 0.25 * lx, positionZ);
+        gl.glVertex3d(t1x, t3y + 0.25 * lx, positionZ); //lx number of pixels
         gl.glEnd();
         String value = "";
         if (pos) {
           pos = false;
-          gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);
+          gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);//takes the cursor to that position
 
-          if (resLimits.get(i) > 0) {
+          if (resLimits.get(i) > 0) {//list of max and min values
             value = "+" + f.format(resLimits.get(i));
           } else {
             value = f.format(resLimits.get(i));
@@ -341,8 +342,8 @@ public class ScaleColorsComposer implements Composable {
             value = f.format(resLimits.get(i));
           }
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
-      }
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));//fonts for writing scale values
+      }// remove the thousands separator
       if (palette.size() == 8) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
           gl.glColor3f(0.0f, 0.0f, 0.0f);
