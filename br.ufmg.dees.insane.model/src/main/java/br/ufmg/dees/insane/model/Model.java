@@ -672,8 +672,12 @@ public abstract class Model extends Observable {
         Node currentNode = currentElementNode.getNode();
         if (currentNode == node) {
           elementNode = currentElementNode;
+          break;
         }
       }
+     if(elementNode != null) {
+       break;
+     }
     }
     return elementNode;
   }
