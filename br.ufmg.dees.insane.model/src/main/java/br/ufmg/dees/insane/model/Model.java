@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -654,6 +655,27 @@ public abstract class Model extends Observable {
       }
     }
     return (null);
+  }
+  
+  /** This method returns the element node related to a node (Livia new)
+   * @param node
+   * @return elementNode
+   */
+  public ElementNode getElementNode(Node node) {
+    ElementNode elementNode = null;
+    ListIterator<Element> elementList = this.getElementsList().listIterator();
+    while (elementList.hasNext()) {
+      Element currentElement = elementList.next();
+      ListIterator<ElementNode> elementNodeList = currentElement.getIncidence().listIterator();
+      while (elementNodeList.hasNext()) {
+        ElementNode currentElementNode = elementNodeList.next();
+        Node currentNode = currentElementNode.getNode();
+        if (currentNode == node) {
+          elementNode = currentElementNode;
+        }
+      }
+    }
+    return elementNode;
   }
 
   /**
