@@ -206,6 +206,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key is used to set if a node has already been cloned or not (or is product of a cloning process)
    */
   public static final String IS_CLONED = "IS_CLONED"; //new Livia
+  
+  /**
+   * The key is used to set a degeneration into a node
+   */
+  public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
 
   /**
    * The angle between the local X axis and the global X axis.
