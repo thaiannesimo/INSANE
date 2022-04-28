@@ -70,6 +70,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
 	  this.nodeCloud( );
+	  //this.nodalDegeneration();
     }
   
   public void getNodeLabel() {
@@ -195,6 +196,39 @@ public class NodalElementsCloud extends ModelDataManager {
     }
   }
   
+  /*public void nodalDegeneration() {
+    ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
+    while (elementList.hasNext()) {
+      Element currentElement = elementList.next();
+      ListIterator<ElementNode> elementNode = currentElement.getIncidence().listIterator();
+      while (elementNode.hasNext()) {
+        ElementNode elmNode = elementNode.next();
+        //Degeneration dgn = (Degeneration)elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        //dgn.init();
+        //dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
+        if(elmNode.getElementNodeValues(Node.NODAL_DEGENERATION) == null) {
+          IPoint3d naturalCoordsC = currentElement.getNaturalCoords(elmNode.getPoint()); 
+          double [] coords = naturalCoordsC.getCoords();
+          PrescribedDegeneration degeneration = new PrescribedDegeneration();
+          Representation representation = new Representation();
+          INaturalCoords nc = new INaturalCoords();
+          nc.setCsi1(coords[0]);
+          nc.setCsi2(coords[1]);
+          representation.setNaturalcoords(nc);
+          representation.setCartesianCoords(new IPoint3d (elmNode.getPoint().getCoords()));
+          representation.setAnalysisModel(currentElement.getAnalysisModel());
+          representation.setCm(currentElement.getConstitutiveModel());
+          degeneration.setRepresentation(representation);
+          degeneration.setMaterial(currentElement.getDegenerations().get(0).getMaterial());
+          degeneration.setLabel("ND-" + elmNode.getLabel());
+          degeneration.init(); //testar se cv vai ser preenchida//
+          //verificar se está sendo atualizada tbm passo a passo;
+          elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration); //como colocar as constitutive variables aqui?
+        }
+        
+      }
+    }
+  }*/
   
   public void nodeCloud2( ) { //this method seems to work properly only for triangular elements
 	  ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
