@@ -59,6 +59,9 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   
   /** The stress tensor. */
   public static final String STRESS_TENSOR = "STRESS_TENSOR";
+  
+  /** The stress tensor. */
+  public static final String DAMAGE_CRACK = "DAMAGE_CRACK";
 
   public static final double ZERO = 0.000000001;
   

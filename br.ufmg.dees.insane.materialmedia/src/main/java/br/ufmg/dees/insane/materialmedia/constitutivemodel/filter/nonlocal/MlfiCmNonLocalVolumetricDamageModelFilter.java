@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -100,12 +101,13 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
     if(trp>0) {
       cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+      cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
     } else if(Math.abs(trn)>0) {
-      if(trp>0) {
         cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
-      }
+        cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
     } else {
       cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
+      cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     }
 
   }
@@ -173,13 +175,15 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
     super.init(previous, cv, am, mat);
     cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
     previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
-    
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
   }
   
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     super.update(previous, cv);
     previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE));
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 
 }
