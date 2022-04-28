@@ -369,14 +369,16 @@
         <xs:element minOccurs="1" ref="CrackLimit" />
         <xs:element minOccurs="1" ref="PropagationCriterion" />
         <xs:element minOccurs="0" ref="ElementsErosion" />
+        <xs:element minOccurs="0" ref="ErosionLimit" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   
   <xs:element name="CrackCriterion" type="xs:int" />
   <xs:element name="CrackLimit" type="xs:double" />
-  <xs:element name="PropagationCriterion" type="xs:int" />
+    <xs:element name="PropagationCriterion" type="xs:int" />
   <xs:element name="ElementsErosion" type="xs:boolean" />
+  <xs:element name="ErosionLimit" type="xs:double" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for LOCALIZATION_ANALYSIS -->

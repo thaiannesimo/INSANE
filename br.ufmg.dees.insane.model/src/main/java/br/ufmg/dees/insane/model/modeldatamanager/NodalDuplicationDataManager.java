@@ -231,7 +231,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        } else {
          variableAverage = currentElement.elementDamageAverage();
        }
-       if(variableAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit()) {
+       if(variableAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getErosionLimit()) {
        //if the PF Average is bigger than the crack limit, we will remove the element from the element list
          this.getRemovingElementList().add(currentElement);
          ListIterator<ElementNode> removingElementNodeIterator = currentElement.getIncidence().listIterator();

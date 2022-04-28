@@ -63,6 +63,11 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   private double crackLimit;
   
   /**
+   * Limit that defines if there is element erosion or not.
+   */
+  private double erosionLimit = 0.0;
+  
+  /**
  * This integer represents the crack criterion adopted
  * 1 - phase-field criterion;
  * 2 - damage criterion;
@@ -128,7 +133,18 @@ private int propagationCriterion;
 	
 	public void setCrackLimit(double crackLimit) {
 	  this.crackLimit = crackLimit;
+	  if(this.erosionLimit == 0.0) {
+	    this.setErosionLimit(crackLimit);
+	  }
 	}
+	
+	 public double getErosionLimit() {
+	    return erosionLimit;
+	  }
+	  
+	  public void setErosionLimit(double erosionLimit) {
+	    this.erosionLimit = erosionLimit;
+	  }
 	
 	public int getCrackCriterion() {
 		return crackCriterion;
