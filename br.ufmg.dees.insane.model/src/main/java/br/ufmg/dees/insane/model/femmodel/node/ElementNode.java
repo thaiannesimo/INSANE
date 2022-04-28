@@ -201,6 +201,15 @@ public class ElementNode extends Node implements java.io.Serializable {
   public PointValues getElementNodeValues(String key) {
     return (PointValues) elementNodeValues.get(key);
   }
+  
+  /**
+   * Returns the ElementNode Objects.
+   * @param key The key of the Object.
+   * @return The node point values.
+   */
+  public Object getElementNodeValuesObject(String key) {
+    return (Object) elementNodeValues.get(key);
+  }
 
   /**
    * The method set the field elementNodeValues from the parameter elementNodeValues.
