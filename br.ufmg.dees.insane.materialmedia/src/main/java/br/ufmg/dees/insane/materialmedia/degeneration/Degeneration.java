@@ -143,9 +143,7 @@ public abstract class Degeneration implements Serializable {
   /** The form Factor in Y direction. */
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
   
-  //BEGIN_CHANGE
   public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
-  //END_CHANGE
   
   /** The label of this Degeneration. */
   private String label;
@@ -485,6 +483,7 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new PrescribedDegeneration());
     idgs.add(new Solid());
     idgs.add(new Thickness());
+    idgs.add(new PhaseFieldPrescribedDegeneration());
     return idgs;
   }
 
@@ -592,7 +591,6 @@ public abstract class Degeneration implements Serializable {
     return null;
   }
   
-  //BEGIN_CHANGE
   public IVector getDiscontinuitySurface(String s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
@@ -600,5 +598,4 @@ public abstract class Degeneration implements Serializable {
   public void setDiscontinuitySurface(String s, IVector n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-  //END_CHANGE
 }

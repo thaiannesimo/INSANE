@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -90,7 +90,7 @@ public class BemReissnerPseudoMushroomPlate2 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues("THICKNESS", thickness);
@@ -206,7 +206,7 @@ public class BemReissnerPseudoMushroomPlate2 extends BemModelInstance {
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, SolverPreDefinedModel.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(edgesGeometryI, Solver.getBoundaryLambda());
 
   }
 

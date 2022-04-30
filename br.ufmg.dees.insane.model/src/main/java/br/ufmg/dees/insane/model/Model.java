@@ -395,7 +395,7 @@ public abstract class Model extends Observable {
    * @param sf a list of scalar functions
    */
   public void addScalarFunctions(ArrayList<ScalarFunction> sf) {
-	  this.scalarFunctions.addAll(sf);
+    this.scalarFunctions.addAll(sf);
   }
   
   /**
@@ -403,7 +403,7 @@ public abstract class Model extends Observable {
    * @param lc a list of load combinations
    */
   public void addLoadCombinations(ArrayList<LoadCombination> lc) {
-	  this.loadCombinations.addAll(lc);
+    this.loadCombinations.addAll(lc);
   }
 
   /**

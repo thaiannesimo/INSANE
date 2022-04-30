@@ -28,18 +28,19 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.MonPFPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.SolidMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -1160,12 +1161,21 @@ public abstract class AnalysisModel implements Serializable {
    * @return a instance of an specified analysis model.
    */
   public static AnalysisModel createInstance(String s) {
-    if (s.equals(StgPFPlaneStress.class.getSimpleName())) {
-      return new StgPFPlaneStress();
+    if (s.equals(SolidPhaseField.class.getSimpleName())) {
+      return new SolidPhaseField();
     }
-    if (s.equals(MonPFPlaneStress.class.getSimpleName())) {
-      return new MonPFPlaneStress();
+    if (s.equals(PlaneStressPhaseFieldStaggeredSolver.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldStaggeredSolver();
     }
+    if (s.equals(PlaneStrainPhaseFieldStaggeredSolver.class.getSimpleName())) {
+      return new PlaneStrainPhaseFieldStaggeredSolver();
+    }
+    if (s.equals(PlaneStressPhaseFieldMonolithicSolver.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldMonolithicSolver();
+    }
+    if (s.equals(PlaneStrainPhaseFieldMonolithicSolver.class.getSimpleName())) {
+        return new PlaneStrainPhaseFieldMonolithicSolver();
+      }
     if (s.equals(Axisymmetric.class.getSimpleName())) {
       return new Axisymmetric();
     }
@@ -1319,8 +1329,14 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(MicroPolarPlaneStrainMeshfree.class.getSimpleName())) {
       return new MicroPolarPlaneStrainMeshfree();
     }
-    if (s.equals(MonPFPlaneStressMeshfree.class.getSimpleName())) {
-      return new MonPFPlaneStressMeshfree();
+    if (s.equals(PlaneStressPhaseFieldMonolithicSolverMeshfree.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldMonolithicSolverMeshfree();
+    }
+    if (s.equals(PlaneStressPhaseFieldStaggeredSolverMeshfree.class.getSimpleName())) {
+      return new PlaneStressPhaseFieldStaggeredSolverMeshfree();
+    }
+    if (s.equals(PlaneStrainPhaseFieldStaggeredSolverMeshfree.class.getSimpleName())) {
+      return new PlaneStrainPhaseFieldStaggeredSolverMeshfree();
     }
     if (s.equals(PlaneFrame.class.getSimpleName())) {
       return new PlaneFrame();

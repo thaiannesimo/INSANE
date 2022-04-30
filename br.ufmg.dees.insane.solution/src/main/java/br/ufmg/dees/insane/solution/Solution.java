@@ -277,7 +277,9 @@ public abstract class Solution extends Observable {
         return new GlobalLocal();
       } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
         return new BemSteadyState();
-      } else {
+      } else if (solutionName.equals(PhaseFieldStaticEquilibriumPath.class.getSimpleName())) {
+        return new PhaseFieldStaticEquilibriumPath();
+      }else {
         throw new Exception("Invalid Solution Class");
       }
     }

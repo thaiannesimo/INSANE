@@ -109,13 +109,13 @@ public class ModalAnalysisComposer implements Composable {
       Vertex vertex = this.vertices.get(i);
 
       if ((Double) vertex.getValue(keyX) == null) {
-        vertex.setValue(keyX, 0.0);
+        vertex.setValue(keyX, new Double(0));
       }
       if ((Double) vertex.getValue(keyY) == null) {
-        vertex.setValue(keyY, 0.0);
+        vertex.setValue(keyY, new Double(0));
       }
       if ((Double) vertex.getValue(keyZ) == null) {
-        vertex.setValue(keyZ, 0.0);
+        vertex.setValue(keyZ, new Double(0));
       }
 
       double x = vertex.getCoords().getX()
@@ -155,24 +155,24 @@ public class ModalAnalysisComposer implements Composable {
       
       Vertex v1 = edge.getVStart();
       if (v1.getValue(keyX) == null) {
-        v1.setValue(keyX, 0.0);
+        v1.setValue(keyX, new Double(0));
       }
       if (v1.getValue(keyY) == null) {
-        v1.setValue(keyY, 0.0);
+        v1.setValue(keyY, new Double(0));
       }
       if (v1.getValue(keyZ) == null) {
-        v1.setValue(keyZ, 0.0);
+        v1.setValue(keyZ, new Double(0));
       }
 
       Vertex v2 = edge.getVEnd();
       if (v2.getValue(keyX) == null) {
-        v2.setValue(keyX, 0.0);
+        v2.setValue(keyX, new Double(0));
       }
       if (v2.getValue(keyY) == null) {
-        v2.setValue(keyY, 0.0);
+        v2.setValue(keyY, new Double(0));
       }
       if (v2.getValue(keyZ) == null) {
-        v2.setValue(keyZ, 0.0);
+        v2.setValue(keyZ, new Double(0));
       }
 
       // double x1 = v1.getCoords().getX() + ((Double)

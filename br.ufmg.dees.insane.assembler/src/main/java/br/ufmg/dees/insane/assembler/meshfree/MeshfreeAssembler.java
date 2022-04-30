@@ -49,6 +49,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
@@ -67,7 +68,7 @@ import java.util.Set;
  * .
  *
  * @author Lapo Gori
- * @since february 2017
+ * @since february 2017, last modified Dedember 2020
  *
  */
 public class MeshfreeAssembler implements Assembler, Serializable {
@@ -1959,9 +1960,10 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         this.setLoading(lcase, time);
         efv = this.getEp();
         IVector aux = new IVector(this.getSizeOfXu());
+        //aux.sub(this.getNp(), this.getCupXp());//need to be fixed to perform non linear analysis with prescribed displacements
+        aux.sub(this.getNp(), new IVector(this.getSizeOfXu()));
 //        aux.sub(this.getNp(), this.getIncrementalCupXp());//TODO need to be fixed for nonlinear analyses
         aux.sub(this.getNp(), new IVector(this.getSizeOfXu()));
-        /////////////////////////////////////////////////////////
         efv.add(aux);
       }
     }
@@ -2040,6 +2042,24 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       i += nDofs;
     }
     return equations;
+  }
+
+  @Override
+  public List<IVector> getS() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getCohesiveFp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getCohesiveIncrementalCuu() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

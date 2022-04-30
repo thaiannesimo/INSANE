@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -194,7 +197,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * The discrete model.
    */
-  private MeshfreeModel discreteModel;
+  protected MeshfreeModel discreteModel;
 
   /**
    * A list of loadings.
@@ -5712,6 +5715,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         while (dofsLabelsList.hasNext()) {
           header += dofsLabelsList.next() + this.COMMA_DELIMITER;
         }
+        //Phase Field
+        if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModelMeshfree) this.getDiscreteModel().getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
         header = header.substring(0, header.length() - 1);
         header += this.NEW_LINE_SEPARATOR;
 
@@ -5780,12 +5789,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-        for (int i = 0; i < stateVariables.size() - 1; i++) {
+        for (int i = 0; i < stateVariables.size(); i++) {
           fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
+        
+        //Phase Field
+        if ((this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree) || (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree)) {
+          double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
+        }
         //Appending the last value
-        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
+        //fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } //End loop over the nodes

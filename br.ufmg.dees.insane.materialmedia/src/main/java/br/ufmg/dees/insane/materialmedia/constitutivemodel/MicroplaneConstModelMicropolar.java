@@ -42,7 +42,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a MicroplaneConstModel.
- * 
  * @author Jamile Fuina 28/08/2008
  */
 public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
@@ -56,8 +55,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String EQUIVALENT_CURVATURE = "EQUIVALENT_CURVATURE";
 
   /**
-   * The damage multiplier related with the deriving strain of the translatory
-   * motions.
+   * The damage multiplier related with the deriving strain of the translatory motions.
    */
   public static final String KMIC_STRAIN = "KMIC_STRAIN";
 
@@ -65,8 +63,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String KMIC_CURVATURE = "KMIC_CURVATURE";
 
   /**
-   * The damage multiplier increment related with the deriving strain of the
-   * translatory motions.
+   * The damage multiplier increment related with the deriving strain of the translatory motions.
    */
   public static final String D_KMIC_STRAIN = "D_KMIC_STRAIN";
 
@@ -74,8 +71,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String D_KMIC_CURVATURE = "D_KMIC_CURVATURE";
 
   /**
-   * The damage variable related with the deriving strain of the translatory
-   * motions.
+   * The damage variable related with the deriving strain of the translatory motions.
    */
   public static final String DMIC_STRAIN = "DMIC_STRAIN";
 
@@ -116,14 +112,11 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 
   /**
    * Mounts the secant constitutive modulus for the informed internal variable.
-   * 
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public void mountModulusSecant(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor csU = new Tensor(4);
@@ -163,21 +156,21 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
       e.printStackTrace();
     }
     previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
-    previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN));
-    previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE));
-    previous.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, 0.0);
-    previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, 0.0);
+    previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
+    previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
+    previous.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
+    previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
     cv.put(MicroplaneConstModelMicropolar.STRESS, new IVector(14));
     cv.put(MicroplaneConstModelMicropolar.NORMAL, new IVector(3));
-    cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, 0.0);
-    cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE, 0.0);
-    cv.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN));
-    cv.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE));
-    cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, 0.0);
-    cv.put(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE, 0.0);
-    cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, 0.0);
-    cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, 0.0);
+    cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE, new Double(0.0));
+    cv.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
+    cv.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
+    cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, new Double(0.0));
+    cv.put(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE, new Double(0.0));
+    cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
+    cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.EU_SECANT, new Tensor(4));
     cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, new Tensor(4));
     cv.put(Degeneration.IVAR, cv.get(MicroplaneConstModelMicropolar.STRESS));
@@ -204,17 +197,12 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the partial derivative of the damage loading function w.r.t. their
-   * history parameters (equivalent strain).
-   * 
+   * Returns the partial derivative of the damage loading function w.r.t. their history parameters (equivalent strain).
    * @param k0 Material's parameter that represents the damage threshold.
    * @param kmic The damage multiplier.
-   * @param alfa Material's parameter that represents the maximum possible
-   *          degradation.
-   * @param beta Material's parameter that governs the shape of the softening
-   *          branch.
-   * @return the partial derivative of the damage loading function w.r.t. their
-   *         history parameters.
+   * @param alfa Material's parameter that represents the maximum possible degradation.
+   * @param beta Material's parameter that governs the shape of the softening branch.
+   * @return the partial derivative of the damage loading function w.r.t. their history parameters.
    */
   public double derivedDamageFunction(double k0, double kmic, double beta, double alfa) {
     double aux1 = ((1.0 / kmic) + beta) * alfa * Math.exp(beta * (k0 - kmic));
@@ -222,10 +210,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the damage variable that bounds between the value zero, which
-   * corresponds to the undamaged state and the value one, which defines the
-   * complete rupture of the material.
-   * 
+   * Returns the damage variable that bounds between the value zero, which corresponds to the undamaged state and the
+   * value one, which defines the complete rupture of the material.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -236,7 +222,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
       cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, 0.0);
     } else if ((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_STRAIN) > 0.0) {
       double aux1 = mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN) / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN);
-      double aux2 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN) * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
+      double aux2 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN)
+          * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
       double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN) + aux2);
       cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, aux3);
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_STRAIN)) <= this.zero) {
@@ -247,7 +234,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
       cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, 0.0);
     } else if ((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE) > 0.0) {
       double aux4 = mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE) / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE);
-      double aux5 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE) * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
+      double aux5 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE) * Math.exp(
+          mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
       double aux6 = 1.0 - aux4 * (1.0 - mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE) + aux5);
       cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, aux6);
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE)) <= this.zero) {
@@ -257,9 +245,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the skew-symmetric tangential, symmetric tangential and normal
-   * stress in the microplanes.
-   * 
+   * Returns the skew-symmetric tangential, symmetric tangential and normal stress in the microplanes.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -289,9 +275,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the skew-symmetric tangential, symmetric tangential and normal
-   * couple stress in the microplanes.
-   * 
+   * Returns the skew-symmetric tangential, symmetric tangential and normal couple stress in the microplanes.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
@@ -332,34 +316,24 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public abstract String getLabel();
 
   /**
-   * Mounts the second term of the tangent constitutive modulus related with the
-   * translatory motions (stress x strain).
-   * 
+   * Mounts the second term of the tangent constitutive modulus related with the translatory motions (stress x strain).
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @return The second term of the tangent constitutive modulus related with
-   *         the translatory motions.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @return The second term of the tangent constitutive modulus related with the translatory motions.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
   /**
-   * Mounts the tangent constitutive modulus related with the micropolar
-   * rotations (couplestress x microcurvature).
-   * 
+   * Mounts the tangent constitutive modulus related with the micropolar rotations (couplestress x microcurvature).
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @return The tangent constitutive modulus related with the micropolar
-   *         rotations.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @return The tangent constitutive modulus related with the micropolar rotations.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public abstract Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 

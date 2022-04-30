@@ -156,13 +156,13 @@ public class VerticesStateComposer implements Composable {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
 
         if ((Double) vertex.getValue(keyX) == null) {
-          vertex.setValue(keyX, 0.0);
+          vertex.setValue(keyX, new Double(0));
         }
         if ((Double) vertex.getValue(keyY) == null) {
-          vertex.setValue(keyY, 0.0);
+          vertex.setValue(keyY, new Double(0));
         }
         if ((Double) vertex.getValue(keyZ) == null) {
-          vertex.setValue(keyZ, 0.0);
+          vertex.setValue(keyZ, new Double(0));
         }
 
         double x = vertex.getCoords().getX()

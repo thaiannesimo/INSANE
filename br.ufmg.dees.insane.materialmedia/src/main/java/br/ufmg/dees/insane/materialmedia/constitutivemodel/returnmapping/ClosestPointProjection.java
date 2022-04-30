@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesPhaseField;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMisesStaggeredPhaseField;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -76,10 +78,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       // 2. - Checking the yielding condition and evaluating the residuals flow
       // rule and the
       // hardening law
-      // computing the elastic stresses
-      Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-      Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
+      // computing the elastic stresses    
+      Tensor sigma = filter.getSigma(plasticStrain, am, e, mat, cv, previous);      
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       //
       filter.getApex(am, mat, cv);

@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
@@ -413,6 +415,10 @@ public abstract class Combinable implements Serializable {
    */
   public void setAnalysisModel(String s) {
     this.analysisModel = this.getAnalysisModel(s);
+  }
+  
+  public void setAnalysisModel(AnalysisModel an) {
+    this.analysisModel = an;
   }
 
   /**
@@ -1202,6 +1208,30 @@ public abstract class Combinable implements Serializable {
    */
   public ArrayList<String> getValidMicrocontinuumTypes() {
     return Microcontinuum.getAvailableGeometries();
+  }
+  
+  public ArrayList<String> getValidEnergeticDegradationFunctionTypes() {
+    return EnergeticDegradationFunction.getInstanciables();
+  }
+  
+  public HashMap<String, Double> getEnergeticDegradationFunctionParametersDefault(String description) {
+    return EnergeticDegradationFunction.getParameters(description);
+  }
+  
+  public EnergeticDegradationFunction createEnergeticDegradationFunction(String description, HashMap<String, Double> parameters) {
+    return EnergeticDegradationFunction.createInstance(description, parameters);
+  }
+  
+  public ArrayList<String> getValidGeometricCrackFunctionTypes() {
+    return GeometricCrackFunction.getInstanciables();
+  }
+  
+  public HashMap<String, Double> getGeometricCrackFunctionParametersDefault(String description) {
+    return GeometricCrackFunction.getParameters(description);
+  }
+  
+  public GeometricCrackFunction createGeometricCrackFunction(String description, HashMap<String, Double> parameters) {
+    return GeometricCrackFunction.createInstance(description, parameters);
   }
 
 }
