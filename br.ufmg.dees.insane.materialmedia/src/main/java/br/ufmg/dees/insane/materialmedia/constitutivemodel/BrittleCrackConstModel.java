@@ -115,6 +115,7 @@ public class BrittleCrackConstModel extends ConstitutiveModel implements Seriali
       principalD.setElement(1, Math.cos(alfa));
       
       cv.put("PrincipalDirection", principalD);
+      cv.put("PRINCIPAL_STRESS", v);
 
       if (v > materialResistance) {
         cv.put(BrittleCrackConstModel.IS_CRACK, true);

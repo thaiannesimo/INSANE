@@ -5,7 +5,7 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ * S
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
  * 
@@ -78,6 +78,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       boolean isCrack = false;
 
+      if (nodalCloud == null) {
+        int a = 0;
+      }
+
       for (int i = 0; i < nodalCloud.size(); i++) {
         Element e = nodalCloud.get(i);
         ArrayList<ElementNode> elmNodesList = e.getIncidence();
@@ -85,7 +89,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           ElementNode elmNode = elmNodesList.get(j);
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
+            // isCrack = (Boolean)
+            // dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
+            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
 
             boolean isRestricted = false;
             for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
@@ -152,7 +158,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
           nlabelCohesiveElm += 1;
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-          insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
+          // insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
         }
 
@@ -268,7 +274,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   }
 
-
   private IVector getPropagationDirection(ArrayList<Element> nodalCloud, ElementNode aux) {
 
     System.out.println("Nó duplicado: " + aux.getNode().getLabel());
@@ -336,8 +341,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     IMatrix rotationMatrix = new IMatrix(3, 3);
 
-    ElementNode maxDmgElmNode = getMaxDamageElmNode(nodalCloud, elmNode);
-    //ElementNode maxDmgElmNode = getMaxStressElmNode(nodalCloud, elmNode);
+    // ElementNode maxDmgElmNode = getMaxDamageElmNode(nodalCloud, elmNode);
+    ElementNode maxDmgElmNode = getMaxStressElmNode(nodalCloud, elmNode);
 
     double deltaX = maxDmgElmNode.getNode().getX() - elmNode.getNode().getX();
     double deltaY = maxDmgElmNode.getNode().getY() - elmNode.getNode().getY();
@@ -346,8 +351,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     double senAux = deltaY / h;
     double cosAux = deltaX / h;
 
-//    senAux = 0.866025403;
-//    cosAux = -0.5;
+    // senAux = 0.866025403;
+    // cosAux = -0.5;
 
     double sen = -cosAux;
     double cos = senAux;
@@ -418,51 +423,50 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return node_direction;
 
   }
-  
+
   private ElementNode getMaxStressElmNode(ArrayList<Element> nodalCloud, ElementNode aux) {
     System.out.println("\nNó duplicado: " + aux.getNode().getLabel());
 
-  System.out.println("Nó duplicado: " + aux.getNode().getLabel());
-  Iterator<Element> it2 = nodalCloud.iterator();
-  ElementNode node_direction = null;
-  double s = 0.0;
+    System.out.println("Nó duplicado: " + aux.getNode().getLabel());
+    Iterator<Element> it2 = nodalCloud.iterator();
+    ElementNode node_direction = null;
+    double s = 0.0;
 
-  System.out.println("Elementos da nuvem do nó");
+    System.out.println("Elementos da nuvem do nó");
 
-  // Percorre a nuvem de elementos do nó
-  for (int i = 0; i < nodalCloud.size(); i++) {
-    Element elm = it2.next();
+    // Percorre a nuvem de elementos do nó
+    for (int i = 0; i < nodalCloud.size(); i++) {
+      Element elm = it2.next();
 
-    System.out.println("Elemento: " + elm.getLabel());
+      System.out.println("Elemento: " + elm.getLabel());
 
-    // Percorre os nós do elemento
-    for (int j = 0; j < elm.getIncidence().size(); j++) {
-      ElementNode node = elm.getIncidence().get(j);
-      PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-      double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get("PRINCIPAL_STRESS");
+      // Percorre os nós do elemento
+      for (int j = 0; j < elm.getIncidence().size(); j++) {
+        ElementNode node = elm.getIncidence().get(j);
+        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get("PRINCIPAL_STRESS");
 
-      String label = node.getNode().getLabel();
-      String lb2 = aux.getNode().getLabel();
+        String label = node.getNode().getLabel();
+        String lb2 = aux.getNode().getLabel();
 
-      System.out.println("Nó: " + node.getNode().getLabel() + " Tensão principal: " + d_aux);
+        System.out.println("Nó: " + node.getNode().getLabel() + " Tensão principal: " + d_aux);
 
-      // Definição do nó de maior dano
-      if (d_aux > s && !node.getNode().getLabel().equals(aux.getNode().getLabel())) {
-        s = d_aux;
-        node_direction = node;
+        // Definição do nó de maior dano
+        if (d_aux > s && !node.getNode().getLabel().equals(aux.getNode().getLabel())) {
+          s = d_aux;
+          node_direction = node;
+        }
       }
+
     }
 
+    System.out.println("\nNó de maior tensão: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
+
+    System.out.println("Delta y: " + (node_direction.getPoint().getY() - aux.getPoint().getY()));
+    System.out.println("Delta x: " + (node_direction.getPoint().getX() - aux.getPoint().getX()));
+    System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - aux.getPoint().getY()) / (node_direction.getPoint().getX() - aux.getPoint().getX()));
+    return node_direction;
   }
-
-  System.out.println("\nNó de maior tensão: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
-
-  System.out.println("Delta y: " + (node_direction.getPoint().getY() - aux.getPoint().getY()));
-  System.out.println("Delta x: " + (node_direction.getPoint().getX() - aux.getPoint().getX()));
-  System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - aux.getPoint().getY()) / (node_direction.getPoint().getX() - aux.getPoint().getX()));
-  return node_direction;
-}
-
 
   private boolean contains(ArrayList<Node> list, ElementNode elmNode) {
     boolean contains = false;
