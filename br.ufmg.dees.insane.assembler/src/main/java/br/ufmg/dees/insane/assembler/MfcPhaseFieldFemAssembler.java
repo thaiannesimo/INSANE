@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 /**
@@ -52,7 +53,12 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   /**
    * Stores the relation between slaves and masters equations.
    */
-  private HashMap<Integer, Integer> slavesRelation = new HashMap<Integer, Integer>();
+  private HashMap<Integer, ArrayList<Integer>> slavesRelation = new HashMap<Integer, ArrayList<Integer>>();
+  
+  /**
+   * Stores the multiplier of each slave.
+   */
+  private HashMap<Integer, ArrayList<Double>> slavesMultipliers = new HashMap<Integer, ArrayList<Double>>();
 
   @Override
   public void numberEquations() {
@@ -122,14 +128,20 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
               uEq.add(eq);
             } else {
               int slaveEq = eq;
-              int masterEq = this.searchMasterEquation(aux);
-
+              int masterEq = 0;
+              
+              StringTokenizer stk = new StringTokenizer(aux, ",");
+              while (stk.hasMoreTokens()) {
+                String nt = stk.nextToken();
+                masterEq = this.searchMasterEquation(nt);
+                // Setting master equation
+                if (!mEq.contains(masterEq)) {
+                  mEq.add(masterEq);
+                }
+              }
+              
               // Setting slave equation
               sEq.add(slaveEq);
-              // Setting master equation
-              if (!mEq.contains(masterEq)) {
-                mEq.add(masterEq);
-              }
             }
           }
         }
@@ -185,8 +197,22 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
           String aux = masterSlaves.getStringPointValue(i);
           if (!(aux.equals("false"))) {
             int slaveEq = eq.getIntPointValue(i);
-            int masterEq = this.searchMasterEquation(aux);
-            this.slavesRelation.put(slaveEq, masterEq);
+            int masterEq = 0;
+            double multiplier = 0;
+            
+            StringTokenizer stk = new StringTokenizer(aux, ",");
+            ArrayList<Integer> ali = new ArrayList<Integer>();
+            ArrayList<Double> ald = new ArrayList<Double>();
+            while (stk.hasMoreTokens()) {
+              String nt = stk.nextToken();
+              masterEq = this.searchMasterEquation(nt);
+              multiplier = this.searchMultiplier(nt);
+              ali.add(masterEq);
+              ald.add(multiplier);
+            }
+
+            this.slavesRelation.put(slaveEq, ali);
+            this.slavesMultipliers.put(slaveEq, ald);
           }
         }
       }
@@ -201,12 +227,50 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
    * @return The master equation.
    */
   private int searchMasterEquation(String masterSlaveLabel) {
-    String masterNodeLabel = masterSlaveLabel.substring(0, masterSlaveLabel.indexOf("-"));
+    /*
+     *  In this part it will be verified if MasterDOFS tags has a multiplier.
+     *  Then, the node index is also caught.
+     */
+    int auxIndex = masterSlaveLabel.indexOf("*");
+    int nodeIndex;
+    if (auxIndex == -1) {
+      nodeIndex = 0;
+    } else {
+      nodeIndex = auxIndex + 1;
+    }
+    // Getting the label of the master node
+    String masterNodeLabel = masterSlaveLabel.substring(nodeIndex, masterSlaveLabel.indexOf("-"));
+    // Getting the master degree of freedom
     String dof = masterSlaveLabel.substring(masterSlaveLabel.indexOf("-") + 1, masterSlaveLabel.length());
     int position = Integer.parseInt(dof) - 1;
+    // Getting the master node in Insane nodes list
     Node node = this.getModel().getNodesList().get(nodesListIndex.get(masterNodeLabel));
+    // Getting the master equation
     int masterEq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(position);
     return masterEq;
+  }
+  
+  /**
+   * This method is responsible to search for a master equation.
+   * 
+   * @param masterSlaveLabel A string in the form "a-b" where "a" is the label
+   *          of the master node, and "b" the master direction.
+   * @return The master equation.
+   */
+  private double searchMultiplier(String masterSlaveLabel) {
+    /*
+     *  In this part it will be verified if MasterDOFS tags has a multiplier.
+     *  If doesn't have, the multiplier is 1.0.
+     */
+    double multiplier;
+    int auxIndex = masterSlaveLabel.indexOf("*");
+    if (auxIndex == -1) {
+      multiplier = 1.0;
+    } else {
+      String aux = masterSlaveLabel.substring(0, auxIndex);
+      multiplier = Double.parseDouble(aux);
+    }
+    return multiplier;
   }
 
   /**
@@ -221,9 +285,14 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     IMatrix t = new IMatrix(this.numberOfSDofs, this.numberOfMDofs);
     for (int i = 0; i < t.getNumRow(); i++) {
       int slaveEq = this.numberOfUDofs + this.numberOfMDofs + 1 + i;
-      int masterEq = this.slavesRelation.get(slaveEq);
-      int position = masterEq - this.numberOfUDofs - 1;
-      t.setElement(i, position, 1.0);
+      ArrayList<Integer> masters = this.slavesRelation.get(slaveEq);
+      ArrayList<Double> multipliers = this.slavesMultipliers.get(slaveEq);
+      for (int j = 0; j < masters.size(); j++) {
+        int masterEq = masters.get(j);
+        double multiplier = multipliers.get(j);
+        int columnOfTMatrix = masterEq - this.numberOfUDofs - 1;
+        t.setElement(i, columnOfTMatrix, multiplier);
+      }
     }
     return t;
   }
