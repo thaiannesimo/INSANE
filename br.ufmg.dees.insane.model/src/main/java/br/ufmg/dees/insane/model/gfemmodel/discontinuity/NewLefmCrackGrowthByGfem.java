@@ -190,7 +190,7 @@ public class NewLefmCrackGrowthByGfem {
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
   ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
 
-  private boolean subdivisionIntegration = true;
+  private boolean subdivisionIntegration = false;
 
   private boolean lins2019;
 
@@ -263,7 +263,7 @@ public class NewLefmCrackGrowthByGfem {
     this.linsMinimal3Edges = linsMinimal3Edges;
     this.linsMinimal1Edge = linsMinimal1Edge;
 
-    this.stableEnrichmentStrategy = stableEnrichmentStrategy;
+    this.stableEnrichmentStrategy = false;
 
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -316,7 +316,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Integration by Bruna Caroline
 
-    this.subdivisionIntegration = false;
+    this.subdivisionIntegration = true;
 
     if (this.buildNotch) {
       this.buildNotch();
@@ -3673,7 +3673,7 @@ public class NewLefmCrackGrowthByGfem {
     double kI = 0.0;
     double kII = 0.0;
 
-    Model evaluationModel = new GFemModel();
+    Model evaluationModel = null;
     if (this.evaluationModel.equals("Global")) {
       evaluationModel = this.globalModel;
 

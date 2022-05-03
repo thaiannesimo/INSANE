@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 
+import errorEstimation.SPRErrorEstimator;
 import errorEstimation.ZZBDErrorEstimator;
 
 /**
@@ -366,6 +367,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public ZZBDErrorEstimator zz_DualLocalProblem;
   public ZZBDErrorEstimator zz_EnrichedGlobalProblem;
   public ZZBDErrorEstimator zz_DualEnrichedGlobalProblem;
+  
+  public SPRErrorEstimator spr_GlobalProblem;
+  public SPRErrorEstimator spr_DualGlobalProblem;
+  public SPRErrorEstimator spr_EnrichedGlobalProblem;
+  public SPRErrorEstimator spr_DualEnrichedGlobalProblem;
 
   /** The keys for local domain selection */
   public static final String EnrichmentZone = "EnrichmentZone";

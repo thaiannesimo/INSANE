@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Locale;
 
+import errorEstimation.SPRErrorEstimator;
 import errorEstimation.ZZBDErrorEstimator;
 
 /**
@@ -132,7 +133,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         }
 
         else {
-          this.solveGlobalLocalCyclesGoalOriented_Global();
+          this.solveGlobalLocalCyclesGoalOriented_GlobalSPR();
 
         }
 
@@ -337,7 +338,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Builds a new local model at the beginning of each global-local cycle:
     localSetuper.buildLocalProblem();
     this.setUpLocalProblem();
-    this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0), 201);
+    // this.zz_LocalProblem = new ZZBDErrorEstimator((GFemModel)
+    // this.getGlobalLocalDataManager().getLocalModelsList().get(0), 201);
 
     if (this.isLocalProblemAdaptivity()) {
       // Setting the initial polynomial order (in case of p1 in the input file)
@@ -358,7 +360,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     localModelDofs.add(((SteadyState) localSolution).getNgl());
 
-    this.calculateLocalProblemError();
+    // this.calculateLocalProblemError();
 
     this.calculateStressIntensityFactors();
 
@@ -438,7 +440,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveLocalProblem();
         localModelDofs.add(((SteadyState) localSolution).getNgl());
 
-        this.calculateLocalProblemError();
+        // this.calculateLocalProblemError();
 
         this.calculateStressIntensityFactors();
 
@@ -532,34 +534,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
     System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
-
-    // Model dualGlobalModel =
-    // this.getGlobalLocalDataManager().getDualGlobalModel();
-    //
-    // double kI = 0.0;
-    // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-    // ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement)
-    // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-    // for (Element localElement : localElements) {
-    // localElement.setElementValues("Teste", true);
-    // IVector k = localElement.getE();
-    // double kIElement = k.getElement(0);
-    // kI += kIElement;
-    // }
-    //
-    // }
-    //
-    // System.out.println(" K (Gratsh e Bathe) =" + kI);
-    //
-    // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-    //
-    // ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement)
-    // dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-    // for (Element localElement : localElements) {
-    // localElement.setElementValues("Teste", false);
-    // }
-    //
-    // }
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -665,6 +639,170 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // }
         //
         // }
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < this.getNumberOfCycles());
+    }
+
+    this.printCyclesGoalOriented_Global();
+  }
+
+  public void solveGlobalLocalCyclesGoalOriented_GlobalSPR() {
+
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+
+    this.setUpLocalProblem();
+
+    // Adds the initial notch for the first crack propagation step:
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    // SOLVING THE LOCAL PROBLEM
+    this.solveLocalProblem();
+    // this.calculateLocalProblemError();
+    // this.calculateStressIntensityFactors();
+
+    if (this.isWriteOutputFile()) {
+      // sendMessage();
+    }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    this.solveEnrichedGlobalProblem();
+
+    if (this.isSifsGlobalProblem()) {
+      this.calculateStressIntensityFactorsGlobalModel();
+    }
+
+    this.calculateEnrichedGlobalProblemErrorSPR();
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // DUAL GLOBAL MODEL:
+
+    // SOLVING THE DUAL PROBLEM:
+    try {
+      this.solveDualEnrichedGlobalProblem();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    if (this.isSifsGlobalProblem()) {
+      this.calculateStressIntensityFactorsDualGlobalModel();
+    }
+
+    this.calculateDualEnrichedGlobalProblemErrorSPR();
+
+    // CALCULATING THE GOAL ORIENTED ERROR:
+    double goalOrientedError = 0.0;
+    try {
+      goalOrientedError = this.calculateGoalOrientedEstimatedError_GlobalSPR();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    if (!this.isOneCycle()) {
+      do {
+
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+
+          ((GlobalSetuperGfem) globalSetuper).setDualStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseDualGlobalLocalDofs();
+
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+        }
+
+        if (this.isAdaptiveLocalDomain()) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+          this.setUpDualLocalProblem();
+
+          // Adds the initial notch for the first crack propagation step:
+          ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+        }
+
+        // *********************************** LOCAL PROBLEM
+        // ***********************************
+
+        // SOLVING THE LOCAL PROBLEM
+        this.solveLocalProblem();
+        this.calculateLocalProblemError();
+        // this.calculateStressIntensityFactors();
+
+        if (this.isWriteOutputFile()) {
+          // sendMessage();
+        }
+
+        // *********************************** ENRICHED GLOBAL PROBLEM
+        // ***********************************
+
+        this.solveEnrichedGlobalProblem();
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        if (this.isSifsGlobalProblem()) {
+          this.calculateStressIntensityFactorsGlobalModel();
+        }
+
+        this.calculateEnrichedGlobalProblemErrorSPR();
+
+        // SOLVING THE DUAL PROBLEM:
+        try {
+          this.solveDualEnrichedGlobalProblem();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+
+        if (this.isSifsGlobalProblem()) {
+          this.calculateStressIntensityFactorsDualGlobalModel();
+        }
+
+        this.calculateDualEnrichedGlobalProblemErrorSPR();
+
+        // CALCULATING THE GOAL ORIENTED ERROR:
+        double goalOrientedError2 = 0.0;
+        try {
+          goalOrientedError2 = this.calculateGoalOrientedEstimatedError_GlobalSPR();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError2);
+
         if (this.isWriteOutputFile()) {
           sendMessage();
         }
@@ -1437,8 +1575,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     for (int k = 0; k < this.cycleNumber; k++) {
       double kI = this.allkIGlobalProblem.get(k);
-      
-      
+
       double kIerror = (Math.sqrt(2.0 * Math.PI) - kI) / Math.sqrt(2.0 * Math.PI);
       double qEKI = (Math.sqrt(2.0 * Math.PI) - kI);
 
@@ -1497,11 +1634,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       } else {
         // Tração:
         double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
-        
-        qEKI = 425.11121240722100 - kI;
-        kIerror = qEKI/425.11121240722100;
 
-        System.out.println(kI + " " + qEKI+ " " + kIerror+ " " + relativeEstimatedError + " " + goalOrientedKI);
+        qEKI = 425.11121240722100 - kI;
+        kIerror = qEKI / 425.11121240722100;
+
+        System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError + " " + goalOrientedKI);
 
       }
 
@@ -1580,6 +1717,142 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
           IVector recoveredStresses = this.zz_EnrichedGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) globalElement, naturalCoordsFather, cartesianCoords);
           IVector dualRecoveredStresses = this.zz_DualEnrichedGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) dualGlobalElement, naturalCoordsFather, cartesianCoords);
+
+          // 3) Subtracting Sigma* - Sigma
+
+          IVector diff = recoveredStresses.sub2(stresses);
+          IVector dualDiff = dualRecoveredStresses.sub2(dualStresses);
+
+          // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
+          // {Stresses})
+          IMatrix C = null;
+
+          if (analysisModel instanceof GFemPlaneStress) {
+            PlaneStress auxAnalysisModel = new PlaneStress();
+
+            C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+          } else if (analysisModel instanceof GFemPlaneStrain) {
+
+            PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+            C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+          }
+
+          // 4) Multiplying by C:
+
+          IVector cxDualDiff = C.mul(dualDiff);
+
+          // Computing the error in energy norm:
+
+          double tempError = IVector.mul(diff, cxDualDiff);
+
+          // Getting the integration factors
+
+          double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+          double weight = degeneration.getRepresentation().getWeight();
+          double jac = analysisModel.getJacobianTransformation(localElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, localElement.getLocalCartesianNodalCoordsMatrix()),
+              localElement.getLocalCartesianNodalCoordsMatrix());
+          if (localElement.isRedefined()) {
+            jac = 1.0;
+          }
+          double coeff = localElement.getElmCoefficient();
+
+          tempError = tempError * weight * jac * integrationFactor * coeff;
+
+          elementError += tempError;
+
+        }// End of loop over the integration points
+
+      } // End of loop over the local elements
+
+      // Saving the square root of the element error:
+
+      dualGlobalElement.setElementValues(GFemElement.GOAL_ORIENTED_ERROR, Math.sqrt(Math.abs(elementError)));
+
+      DoublePointValues aux = new DoublePointValues();
+
+      aux.addDoublePointValue(0, Math.sqrt(Math.abs(elementError)));
+
+      for (ElementNode n : dualGlobalElement.getIncidence()) {
+        n.setElementNodeValues(ElementNode.GOAL_ORIENTED_ERROR, aux);
+      }
+
+      globalError += elementError;
+
+    } // End of loop over the elements
+
+    if (this.iskIErrorEstimation()) {
+      this.goalOrientedGlobalKI.add(globalError);
+    } else {
+      this.goalOrientedGlobalKII.add(globalError);
+    }
+
+    return globalError;
+
+  }
+
+  /**
+   * This method calculates the goal oriented (stress intensity factors)error in
+   * the global problem using the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double calculateGoalOrientedEstimatedError_GlobalSPR() throws Exception {
+
+    double globalError = 0.0;
+
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    Model dualGlobalModel = this.getGlobalLocalDataManager().getDualGlobalModel();
+
+    int numberOfElements = globalModel.getElementsList().size();
+
+    // Loop over the elements:
+    for (int i = 0; i < numberOfElements; i++) {
+      double elementError = 0.0;
+      Element globalElement = globalModel.getElementsList().get(i);
+      Element dualGlobalElement = dualGlobalModel.getElementsList().get(i);
+
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) globalElement.getAnalysisModel();
+      IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
+
+      ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) globalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+
+      for (int j = 0; j < localElements.size(); j++) {
+
+        Element localElement = localElements.get(j);
+
+        ListIterator<Degeneration> gns = localElement.getDegenerations().listIterator();
+
+        while (gns.hasNext()) { // Loop over the integration points
+
+          Degeneration degeneration = gns.next();
+
+          // Natural coordinates in localCloudElement:
+          double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+          // Cartesian coordinates:
+          IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoordsSon);
+
+          // Natural coordinates in global element:
+          double[] naturalCoordsFather = globalElement.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+          // 1) Getting the GFEM stresses:
+          // The local element must call this method, with its natural
+          // coordinates.
+
+          IVector stresses = localElement.getPointDualInternalVariables(naturalCoordsSon);
+
+          // Passo o dual global como parâmetro, para conseguir acessar os
+          // deslocamentos nodais do dual:
+          IVector dualStresses = ((GFemElement) localElement).getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+
+          // 2) Getting the recovered stresses:
+
+          IVector recoveredStresses = this.spr_EnrichedGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) globalElement, naturalCoordsFather, cartesianCoords);
+          IVector dualRecoveredStresses = this.spr_DualEnrichedGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) dualGlobalElement, naturalCoordsFather, cartesianCoords);
 
           // 3) Subtracting Sigma* - Sigma
 
@@ -2099,12 +2372,67 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     this.allkIGlobalProblem.add(sifs.get(0));
     this.allkIIGlobalProblem.add(sifs.get(1));
+
+    ((GFemModel) globalModel).setkI(sifs.get(0));
+    ((GFemModel) globalModel).setkII(sifs.get(1));
+
     System.out.println("\nSIFs calculated in the enriched global problem:");
     System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0) + "\nkII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
 
     // Voltando para o local:
     lastCrack.setEvaluationModel("Local");
     // lastCrack.setIntegralRadiusMultiplier(this.getInteractIntegRadiusMultiplier());
+  }
+
+  /**
+   * Returns the SIFs of the last crack segment of the local model.
+   * 
+   * @author Gabriela Fonseca
+   * @return ArrayList(Double)The first term is kI and the second is kII
+   */
+  public void calculateStressIntensityFactorsDualGlobalModel() {
+
+    Model dualGlobalModel = this.getGlobalLocalDataManager().getDualGlobalModel();
+
+    // double kI = ((GFemModel)
+    // this.getGlobalLocalDataManager().getGlobalModel()).getkI();
+    // double kII = ((GFemModel)
+    // this.getGlobalLocalDataManager().getGlobalModel()).getkII();
+    //
+    //
+    // ((GFemModel) dualGlobalModel).setkI(kI);
+    // ((GFemModel) dualGlobalModel).setkII(kII);
+
+    // ((GFemModel) dualGlobalModel).setkI(0.0);
+    // ((GFemModel) dualGlobalModel).setkII(0.0);
+
+    ArrayList<Double> sifs = new ArrayList<Double>();
+
+    GFemModel localModel = (GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = localModel.getDiscontinuitiesNewLefmCrack();
+
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+    lastCrack.setGlobalModel(dualGlobalModel);
+    lastCrack.setEvaluationModel("Global");
+
+    lastCrack.setIntegralRadiusMultiplier(2.0);
+    lastCrack.calculateStressIntensityFactors();
+
+    // For simplicity, the sifs of the second crack tip will be used for the
+    // convergence analysis
+    // (even for double crack tip):
+    sifs = lastCrack.getSifsSecondCrackTip();
+
+    ((GFemModel) dualGlobalModel).setkI(sifs.get(0));
+    ((GFemModel) dualGlobalModel).setkII(sifs.get(1));
+
+    System.out.println("\nSIFs calculated in the DUAL enriched global problem:");
+    System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(0) + "\nkII (Cycle Number " + (this.cycleNumber + 1) + ") = " + sifs.get(1));
+
+    // Voltando para o local:
+    lastCrack.setEvaluationModel("Local");
+    lastCrack.setIntegralRadiusMultiplier(this.getInteractIntegRadiusMultiplier());
   }
 
   /**
@@ -2146,7 +2474,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       globalSolution.execute();
 
-      this.calculateGlobalProblemError();
+      this.calculateGlobalProblemErrorSPR();
 
       if (this.isWriteOutputFile()) {
         globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
@@ -2307,7 +2635,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
     }
 
-    this.calculateEnrichedGlobalProblemError();
+    // this.calculateEnrichedGlobalProblemError();
 
   }
 
@@ -2343,7 +2671,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       dualGlobalSolution.update(dualGlobalSolution, OutputEvent.CURRENT_SOLUTION);
     }
 
-    this.calculateDualEnrichedGlobalProblemError();
+    // this.calculateDualEnrichedGlobalProblemError();
 
   }
 
@@ -2361,6 +2689,21 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
     double estError = zz_GlobalProblem.getGlobalEstError();
+    this.globalLocalDataManager.setGlobalProblemEstError(estError);
+
+  }
+
+  public void calculateGlobalProblemErrorSPR() {
+
+    this.setUpGlobalErrorCalculationSPR();
+
+    try {
+      this.spr_GlobalProblem.calculateError();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    double estError = spr_GlobalProblem.getGlobalEstError();
     this.globalLocalDataManager.setGlobalProblemEstError(estError);
 
   }
@@ -2435,12 +2778,58 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
+  public void calculateEnrichedGlobalProblemErrorSPR() {
+
+    this.setUpEnrichedGlobalErrorCalculationSPR();
+    try {
+
+      this.spr_EnrichedGlobalProblem.calculateError();
+
+      this.globalLocalDataManager.setGlobalProblemEstError(this.spr_EnrichedGlobalProblem.getGlobalEstError());
+
+      // this.estimatedRelativeErrorsEnrGlobalProblem.add(this.spr_EnrichedGlobalProblem.getRelativeEstimatedError());
+
+      // if (this.isLins2019()) {
+      //
+      // this.exactRelativeErrorsEnrGlobalProblem.add(this.zz_EnrichedGlobalProblem.getRelativeExactError());
+      // this.effectivityIndexesEnrGlobalProblem.add(zz_EnrichedGlobalProblem.getEffectivityIndex());
+      // }
+
+      // ArrayList<Element> crackElements = ((LocalSetuperGfem)
+      // this.localSetuper).getCrackedElements();
+      //
+      // double estErrorCrackedElements =
+      // this.zz_EnrichedGlobalProblem.getEstimatedRelativeError(crackElements);
+      //
+      // this.estimatedErrorCrackedElementsGlobalProblem.add(estErrorCrackedElements);
+      // System.out.println("\n Estimated relative error in the cracked elements
+      // = " + estErrorCrackedElements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
   public void calculateDualEnrichedGlobalProblemError() {
 
     this.setUpDualEnrichedGlobalErrorCalculation();
     try {
 
       this.zz_DualEnrichedGlobalProblem.calculateError();
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  public void calculateDualEnrichedGlobalProblemErrorSPR() {
+
+    this.setUpDualEnrichedGlobalErrorCalculationSPR();
+    try {
+
+      this.spr_DualEnrichedGlobalProblem.calculateError();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -2534,6 +2923,19 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
+  public void setUpGlobalErrorCalculationSPR() {
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+    globalModel.setEnergyNormErrorEstimation(true);
+
+    this.spr_GlobalProblem = new SPRErrorEstimator((GFemModel) globalModel, 201);
+
+    if (this.isLins2019()) {
+      this.spr_GlobalProblem.setAsymptoticProblem(true);
+      globalModel.setAsymptoticProblem(true);
+    }
+
+  }
+
   public void setUpLocalErrorCalculation() {
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
     localModel.setEnergyNormErrorEstimation(true);
@@ -2597,6 +2999,34 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
+  public void setUpEnrichedGlobalErrorCalculationSPR() {
+    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
+    globalModel.setEnergyNormErrorEstimation(true);
+
+    this.spr_EnrichedGlobalProblem = new SPRErrorEstimator(globalModel, 201);
+
+    this.spr_EnrichedGlobalProblem.setEnrichedGlobalProblem(true);
+
+    if (this.isLins2019()) {
+      this.spr_EnrichedGlobalProblem.setAsymptoticProblem(true);
+    }
+
+    // Busco a trinca existente no problema local:
+    // Por enquanto, apenas 1 segmento
+
+    if (!((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+      CrackErrorEstimation crackEnrGlobalProblem = new CrackErrorEstimation(((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
+          globalModel);
+
+      // Adiciono no modelo global enriquecido
+      ArrayList<CrackErrorEstimation> crackslist = new ArrayList<CrackErrorEstimation>();
+      crackslist.add(crackEnrGlobalProblem);
+      ((GFemModel) globalModel).setCrackErrorEstimation(crackslist);
+
+    }
+
+  }
+
   public void setUpDualEnrichedGlobalErrorCalculation() {
     GFemModel dualGlobalModel = (GFemModel) globalLocalDataManager.getDualGlobalModel();
     dualGlobalModel.setEnergyNormErrorEstimation(true);
@@ -2608,6 +3038,33 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     if (this.isLins2019()) {
       this.zz_DualEnrichedGlobalProblem.setAsymptoticProblem(true);
+    }
+
+    // Busco a trinca existente no problema local:
+    // Por enquanto, apenas 1 segmento
+
+    if (!((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().isEmpty()) {
+      CrackErrorEstimation crackEnrGlobalProblem = new CrackErrorEstimation(((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0),
+          dualGlobalModel);
+
+      // Adiciono no modelo global enriquecido
+      ArrayList<CrackErrorEstimation> crackslist = new ArrayList<CrackErrorEstimation>();
+      crackslist.add(crackEnrGlobalProblem);
+      ((GFemModel) dualGlobalModel).setCrackErrorEstimation(crackslist);
+
+    }
+
+  }
+
+  public void setUpDualEnrichedGlobalErrorCalculationSPR() {
+    GFemModel dualGlobalModel = (GFemModel) globalLocalDataManager.getDualGlobalModel();
+    dualGlobalModel.setEnergyNormErrorEstimation(true);
+
+    this.spr_DualEnrichedGlobalProblem = new SPRErrorEstimator((GFemModel) dualGlobalModel, 201);
+    this.spr_DualEnrichedGlobalProblem.setEnrichedGlobalProblem(true);
+
+    if (this.isLins2019()) {
+      this.spr_DualEnrichedGlobalProblem.setAsymptoticProblem(true);
     }
 
     // Busco a trinca existente no problema local:

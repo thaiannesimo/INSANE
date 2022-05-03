@@ -63,6 +63,9 @@ public class GFemModel extends FemModel {
    * Used in the enriched global problem with the ZZ-BD error estimator / GMF
    */
   private ArrayList<CrackErrorEstimation> crackErrorEstimation = new ArrayList<CrackErrorEstimation>();
+  
+  private double kI;
+  private double kII;
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -108,6 +111,8 @@ public class GFemModel extends FemModel {
   private double kappaParameter;
 
   private boolean dualProblem = false;
+  
+  private double radiusSifs = 0.0;
 
   /**
    * getEnrichList.
@@ -585,6 +590,30 @@ public class GFemModel extends FemModel {
 
   public void setDualProblem(boolean dualProblem) {
     this.dualProblem = dualProblem;
+  }
+
+  public double getkI() {
+    return kI;
+  }
+
+  public void setkI(double kI) {
+    this.kI = kI;
+  }
+
+  public double getkII() {
+    return kII;
+  }
+
+  public void setkII(double kII) {
+    this.kII = kII;
+  }
+
+  public double getRadiusSifs() {
+    return radiusSifs;
+  }
+
+  public void setRadiusSifs(double radiusSifs) {
+    this.radiusSifs = radiusSifs;
   }
 
 }

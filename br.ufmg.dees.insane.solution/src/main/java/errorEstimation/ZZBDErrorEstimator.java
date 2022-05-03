@@ -226,7 +226,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Measuring the time:
     long startTime = System.currentTimeMillis();
-    System.out.println("\n\n *** Starting the error calculation... *** \n");
+    System.out.println("\n\n*********** ZZ-BD ERROR ESTIMATOR ***********");
+    System.out.println("*** Starting the error calculation... *** \n");
 
     // Initializing the equations:
 
@@ -260,7 +261,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       // Exact global error:
       double globalExactNorms[] = this.getGlobalExactEnergyNormErrorAndSolutionNorm();
-      System.out.println("\nEXACT GLOBAL ERROR = " + globalExactNorms[0]);
+      System.out.println("EXACT GLOBAL ERROR = " + globalExactNorms[0]);
       this.setGlobalExactError(globalExactNorms[0]);
       this.setGlobalExactSolutionNorm(globalExactNorms[1]);
 
@@ -271,7 +272,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.setEffectivityIndex(theta);
 
       // Local effectivity index:
-      this.calculateDIndex();
+//      this.calculateDIndex();
 
     }
 

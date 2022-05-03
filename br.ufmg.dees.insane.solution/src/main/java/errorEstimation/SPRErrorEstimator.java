@@ -6,19 +6,23 @@ import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -128,18 +132,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       try {
         elementError = this.getElementEstimatedEnergyNormError((GFemElement) element);
       } catch (Exception e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
       }
-
       double e2 = Math.pow(elementError, 2.0);
 
-      // Adding the contribution of each element
       globalError += e2;
 
     }
-
-    // Maximum error:
 
     // Error norm:
     double globalErrorNorm = Math.sqrt(globalError);
@@ -243,26 +242,25 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     // Estimated error:
     energyError = Math.sqrt(energyError);
 
-    element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+     element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
 
-    element.setEstimatedErrorZZBD(energyError);
+     element.setEstimatedErrorZZBD(energyError);
 
     // Used in the post processor:
 
-    DoublePointValues aux = new DoublePointValues();
-
-    aux.addDoublePointValue(0, energyError);
-
-    for (ElementNode n : element.getIncidence()) {
-      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
-    }
+     DoublePointValues aux = new DoublePointValues();
+    
+     aux.addDoublePointValue(0, energyError);
+    
+     for (ElementNode n : element.getIncidence()) {
+     n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+     }
 
     return energyError;
   }
 
-  public IVector getNodalValuesRecoveredStresses(GFemElement element,  int d) {
+  public IVector getNodalValuesRecoveredStresses(GFemElement element, int d) {
     IVector nodalValues = new IVector(4);
-
 
     int i = 0;
 
@@ -281,7 +279,6 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         nodalParameter = (double) node.getNodeValues(Node.NODAL_PARAM_SPR_3).getPointValue(0);
       }
 
-
       // storing the nodal values:
       nodalValues.setElement(i - 1, nodalParameter);
 
@@ -290,94 +287,174 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     return nodalValues;
   }
 
-  public IVector getRecoveredStressesAtGaussPoint(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
+  public IVector getRecoveredSmoothStressesAtGaussPoint(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
 
     IVector recoveredStresses = new IVector(3);
 
-    IVector nodalValuesXX = this.getNodalValuesRecoveredStresses(element, 1);
-    IVector nodalValuesYY = this.getNodalValuesRecoveredStresses(element, 2);
-    IVector nodalValuesXY = this.getNodalValuesRecoveredStresses(element, 3);
-
     // The shape functions of the recovered stress field:
-    IVector n = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, element.getCartesianNodalCoordsMatrix());
+    IVector shapeFunction = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, element.getCartesianNodalCoordsMatrix());
 
-    double recoveredStress_xx = n.dot(nodalValuesXX);
-    double recoveredStress_yy = n.dot(nodalValuesYY);
-    double recoveredStress_xy = n.dot(nodalValuesXY);
+    // IVector nodalValuesXX = this.getNodalValuesRecoveredStresses(element, 1);
+    // IVector nodalValuesYY = this.getNodalValuesRecoveredStresses(element, 2);
+    // IVector nodalValuesXY = this.getNodalValuesRecoveredStresses(element, 3);
 
-    // The nodal parameters of the recovered solution:
-    // IVector nodalParameters_xx = new
-    // IVector(element.getNodalParametersErrorSPR(1));
-    // IVector nodalParameters_yy = new
-    // IVector(element.getNodalParametersErrorSPR(2));
-    // IVector nodalParameters_xy = new
-    // IVector(element.getNodalParametersErrorSPR(3));
+    for (int i = 0; i < element.getIncidence().size(); i++) {
 
-    // Shape functions x nodal parameters for each stress component:
-    // double recoveredStress_xx = IVector.mul(n, nodalParameters_xx);
-    // double recoveredStress_yy = IVector.mul(n, nodalParameters_yy);
-    // double recoveredStress_xy = IVector.mul(n, nodalParameters_xy);
+      Node node = element.getIncidence().get(i).getNode();
 
-    // double recoveredStress_xx = 0.0;
-    // double recoveredStress_yy = 0.0;
-    // double recoveredStress_xy = 0.0;
-    //
-    // double x = cartesianCoords.getElement(0);
-    // double y = cartesianCoords.getElement(1);
-    // double xy = x * y;
-    //
-    // IVector p = new IVector(4);
-    // p.setElement(0, 1);
-    // p.setElement(1, x);
-    // p.setElement(2, y);
-    // p.setElement(3, xy);
+      IVector p = new IVector(4);
+      p.setElement(0, 1.0);
+      p.setElement(1, cartesianCoords.getElement(0));
+      p.setElement(2, cartesianCoords.getElement(1));
+      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
 
-    // for (int i = 0; i < element.getIncidence().size(); i++) {
-    // Node node = element.getIncidence().get(i).getNode();
-    //
-    // IVector nodalParameters_xx = new IVector(4);
-    // DoublePointValues tempxx = (DoublePointValues)
-    // node.getNodeValues(Node.NODAL_PARAM_SPR_1);
-    // for(int a =0; a <tempxx.getSize(); a++) {
-    // double k = tempxx.getDoublePointValue(a);
-    // nodalParameters_xx.setElement(a, k);
-    //
-    // }
-    // IVector nodalParameters_yy = new IVector(4);
-    // DoublePointValues tempyy = (DoublePointValues)
-    // node.getNodeValues(Node.NODAL_PARAM_SPR_2);
-    // for(int a =0; a <tempyy.getSize(); a++) {
-    // double k = tempyy.getDoublePointValue(a);
-    // nodalParameters_yy.setElement(a, k);
-    //
-    // }
-    // IVector nodalParameters_xy = new IVector(4);
-    // DoublePointValues tempxy = (DoublePointValues)
-    // node.getNodeValues(Node.NODAL_PARAM_SPR_3);
-    // for(int a =0; a <tempxy.getSize(); a++) {
-    // double k = tempxy.getDoublePointValue(a);
-    // nodalParameters_xy.setElement(a, k);
-    //
-    // }
-    //
-    //
-    // recoveredStress_xx = n.getElement(i) * p.dot(nodalParameters_xx);
-    // recoveredStress_xx += recoveredStress_xx;
-    //
-    // recoveredStress_yy = n.getElement(i) * p.dot(nodalParameters_yy);
-    // recoveredStress_yy += recoveredStress_yy;
-    //
-    // recoveredStress_xy = n.getElement(i) * p.dot(nodalParameters_xy);
-    // recoveredStress_xy += recoveredStress_xy;
-    //
-    // }
+      ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
+      IVector a_xxVector = new IVector(a_xx.size());
 
-    // Assembling the vector of the recovered stresses:
-    recoveredStresses.setElement(0, recoveredStress_xx);
-    recoveredStresses.setElement(1, recoveredStress_yy);
-    recoveredStresses.setElement(2, recoveredStress_xy);
+      for (int j = 0; j < a_xx.size(); j++) {
+        a_xxVector.addElement(j, a_xx.get(j));
+      }
+
+      ArrayList<Double> a_yy = node.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue();
+      IVector a_yyVector = new IVector(a_yy.size());
+
+      for (int j = 0; j < a_yy.size(); j++) {
+        a_yyVector.addElement(j, a_yy.get(j));
+      }
+
+      ArrayList<Double> a_xy = node.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue();
+      IVector a_xyVector = new IVector(a_xy.size());
+
+      for (int j = 0; j < a_xy.size(); j++) {
+        a_xyVector.addElement(j, a_xy.get(j));
+      }
+
+      double sigmaP_xx = p.dot(a_xxVector);
+      double sigmaP_yy = p.dot(a_yyVector);
+      double sigmaP_xy = p.dot(a_xyVector);
+
+      double singularValueXX = 0.0;
+      double singularValueYY = 0.0;
+      double singularValueXY = 0.0;
+
+      double nodeShapeFunction = shapeFunction.getElement(i);
+
+      // Checking if the node is enriched with crack functions:
+      if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        if (!node.getArrayNodeValues(Node.ENRICHMENT_TYPE).isEmpty()) {
+          for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
+            if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment ||  enrich instanceof StableEnrichmentType) {
+
+              // Getting the singular stress field:
+              IVector singularStresses = this.getSingularStressField(cartesianCoords);
+
+              singularValueXX = singularStresses.getElement(0);
+              singularValueYY = singularStresses.getElement(1);
+              singularValueXY = singularStresses.getElement(2);
+              break;
+            }
+          }
+        }
+      }
+
+      double recoveredStressXX = nodeShapeFunction * (sigmaP_xx + singularValueXX);
+      double recoveredStressYY = nodeShapeFunction * (sigmaP_yy + singularValueYY);
+      double recoveredStressXY = nodeShapeFunction * (sigmaP_xy + singularValueXY);
+
+      IVector auxRecoveredStresses = new IVector(3);
+      auxRecoveredStresses.setElement(0, recoveredStressXX);
+      auxRecoveredStresses.setElement(1, recoveredStressYY);
+      auxRecoveredStresses.setElement(2, recoveredStressXY);
+
+      recoveredStresses.add(auxRecoveredStresses);
+
+    }
 
     return recoveredStresses;
+  }
+
+  public IVector getRecoveredSmoothStressesAtGaussPointNodes(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
+
+    IVector recoveredStresses = new IVector(3);
+
+    // The shape functions of the recovered stress field:
+    IVector shapeFunction = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, element.getCartesianNodalCoordsMatrix());
+
+    // IVector nodalValuesXX = this.getNodalValuesRecoveredStresses(element, 1);
+    // IVector nodalValuesYY = this.getNodalValuesRecoveredStresses(element, 2);
+    // IVector nodalValuesXY = this.getNodalValuesRecoveredStresses(element, 3);
+
+    for (int i = 0; i < element.getIncidence().size(); i++) {
+
+      Node node = element.getIncidence().get(i).getNode();
+      double xNode = node.getPoint().getX();
+      double yNode = node.getPoint().getY();
+
+      IVector pNode = new IVector(4);
+      pNode.setElement(0, 1.0);
+      pNode.setElement(1, xNode);
+      pNode.setElement(2, yNode);
+      pNode.setElement(3, xNode * yNode);
+
+      ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
+      IVector a_xxVector = new IVector(a_xx.size());
+
+      for (int j = 0; j < a_xx.size(); j++) {
+        a_xxVector.addElement(j, a_xx.get(j));
+      }
+
+      ArrayList<Double> a_yy = node.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue();
+      IVector a_yyVector = new IVector(a_yy.size());
+
+      for (int j = 0; j < a_yy.size(); j++) {
+        a_yyVector.addElement(j, a_yy.get(j));
+      }
+
+      ArrayList<Double> a_xy = node.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue();
+      IVector a_xyVector = new IVector(a_xy.size());
+
+      for (int j = 0; j < a_xy.size(); j++) {
+        a_xyVector.addElement(j, a_xy.get(j));
+      }
+
+      double sigma_xxNode = pNode.dot(a_xxVector);
+      double sigma_yyNode = pNode.dot(a_yyVector);
+      double sigma_xyNode = pNode.dot(a_xyVector);
+
+      double nodeShapeFunction = shapeFunction.getElement(i);
+
+      double recoveredStressXX = nodeShapeFunction * (sigma_xxNode);
+      double recoveredStressYY = nodeShapeFunction * (sigma_yyNode);
+      double recoveredStressXY = nodeShapeFunction * (sigma_xyNode);
+
+      IVector auxRecoveredStresses = new IVector(3);
+      auxRecoveredStresses.setElement(0, recoveredStressXX);
+      auxRecoveredStresses.setElement(1, recoveredStressYY);
+      auxRecoveredStresses.setElement(2, recoveredStressXY);
+
+      recoveredStresses.add(auxRecoveredStresses);
+
+    }
+
+    return recoveredStresses;
+  }
+
+  public IVector getRecoveredStressesAtGaussPoint(GFemElement element, double[] naturalCoordsFather, IVector cartesianCoords) {
+
+    // IVector recoveredStresses = new IVector(3);
+    //
+    // IVector singularStresses =
+    // this.getRecoveredSingularStressesAtGaussPoint(element,
+    // naturalCoordsFather, cartesianCoords);
+    // IVector smoothStresses =
+    // this.getRecoveredSmoothStressesAtGaussPoint(element, naturalCoordsFather,
+    // cartesianCoords);
+    //
+    // recoveredStresses.add(singularStresses, smoothStresses);
+
+     return this.getRecoveredSmoothStressesAtGaussPoint(element,
+     naturalCoordsFather, cartesianCoords);
+//    return this.getRecoveredSmoothStressesAtGaussPointNodes(element, naturalCoordsFather, cartesianCoords);
   }
 
   /**
@@ -390,8 +467,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Measuring the time:
     long startTime = System.currentTimeMillis();
-    System.out.println("\n\n *** Starting the error calculation... *** \n");
-
+    System.out.println("\n\n*********** SPR-X ERROR ESTIMATOR ***********");
+    System.out.println("*** Starting the error calculation... *** \n");
     // Initializing the equations:
 
     this.initError();
@@ -404,7 +481,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
       // Exact global error:
       double globalExactNorm = this.getGlobalExactEnergyNormError();
-      System.out.println("\nEXACT GLOBAL ERROR = " + globalExactNorm);
+      System.out.println("EXACT GLOBAL ERROR = " + globalExactNorm);
 
       // Effectivity index:
 
@@ -447,13 +524,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           double xy = x * y;
 
           IMatrix pTransp = new IMatrix(4, 1);
-          pTransp.setElement(0, 0, 1);
+          pTransp.setElement(0, 0, 1.0);
           pTransp.setElement(1, 0, x);
           pTransp.setElement(2, 0, y);
           pTransp.setElement(3, 0, xy);
 
           IMatrix p = new IMatrix(1, 4);
-          p.setElement(0, 0, 1);
+          p.setElement(0, 0, 1.0);
           p.setElement(0, 1, x);
           p.setElement(0, 2, y);
           p.setElement(0, 3, xy);
@@ -506,16 +583,16 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           double xy = x * y;
 
           IVector p = new IVector(4);
-          p.setElement(0, 1);
+          p.setElement(0, 1.0);
           p.setElement(1, x);
           p.setElement(2, y);
           p.setElement(3, xy);
 
-          IVector stresses = null;
+          IVector aproxStresses = null;
           if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
             // Aqui eu passo o global dual para ter acesso às tensões:
             try {
-              stresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+              aproxStresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
             } catch (Exception e) {
               // TODO Auto-generated catch block
               e.printStackTrace();
@@ -523,10 +600,29 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           } else {
 
             try {
-              stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+              aproxStresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
             } catch (Exception e) {
               // TODO Auto-generated catch block
               e.printStackTrace();
+            }
+          }
+
+          IVector smoothStresses = aproxStresses;
+
+          // Checking if the node is enriched with crack functions:
+          if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+            if (!node.getArrayNodeValues(Node.ENRICHMENT_TYPE).isEmpty()) {
+              for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
+                if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
+
+                  // Getting the singular stress field:
+                  IVector singularStresses = this.getSingularStressField(cartesianCoords);
+
+                  // Calculatin the smooth stress field:
+                  smoothStresses = aproxStresses.sub2(singularStresses);
+                  break;
+                }
+              }
             }
           }
 
@@ -534,9 +630,9 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           IVector b_aux_xy = new IVector(4);
           IVector b_aux_yy = new IVector(4);
 
-          b_aux_xx = p.scale2(stresses.getElement(0));
-          b_aux_yy = p.scale2(stresses.getElement(1));
-          b_aux_xy = p.scale2(stresses.getElement(2));
+          b_aux_xx = p.scale2(smoothStresses.getElement(0));
+          b_aux_yy = p.scale2(smoothStresses.getElement(1));
+          b_aux_xy = p.scale2(smoothStresses.getElement(2));
 
           b_xx.add(b_aux_xx);
           b_yy.add(b_aux_yy);
@@ -556,6 +652,47 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
   }
 
+  public IVector getSingularStressField(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kI = this.getModel().getkI();
+
+    double kII = this.getModel().getkII();
+
+    double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
+    double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode I:
+
+    double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta)) - constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta)) + constant2 * (sin * cos * Math.cos(1.5 * theta));
+    double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta)) + constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
   public void calculateNodalParameters() {
 
     for (Node node : this.getModel().getNodesList()) {
@@ -566,8 +703,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
       try {
         this.calculateNodalParameters(node, a, bVectors.get(0), 1);
-        this.calculateNodalParameters(node,a, bVectors.get(1), 2);
-        this.calculateNodalParameters(node,a, bVectors.get(2), 3);
+        this.calculateNodalParameters(node, a, bVectors.get(1), 2);
+        this.calculateNodalParameters(node, a, bVectors.get(2), 3);
 
       } catch (Exception e) {
         e.printStackTrace();
@@ -592,9 +729,26 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     sel.choleskySolver(a, b);
 
-    // Storing the nodal parameters of the recovered solution:
-    this.setXErrorSPR(node,sel.getXVector(), d);
+    // Storing the nodal parameters of the polynomial expansion:
+    this.setNodalA(node, sel.getXVector(), d);
 
+  }
+
+  public void setNodalA(Node node, IVector x, int d) {
+
+    ArrayList<Double> a = new ArrayList<Double>();
+    for (int i = 0; i < x.getSize(); i++) {
+      double auxX = x.getElement(i);
+      a.add(auxX);
+    }
+
+    if (d == 1) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_1).setPointValueAsDouble(a);
+    } else if (d == 2) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_2).setPointValueAsDouble(a);
+    } else if (d == 3) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_3).setPointValueAsDouble(a);
+    }
   }
 
   /**
@@ -605,43 +759,39 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public void setXErrorSPR(Node node, IVector x, int d) {
 
+    IVector a = new IVector(4);
+    for (int i = 0; i < x.getSize(); i++) {
+      double auxX = x.getElement(i);
+      a.setElement(i, auxX);
+    }
 
-      
-      IVector a = new  IVector(4);
-      for (int i = 0; i < x.getSize(); i++) {
-        double auxX = x.getElement(i);
-        a.setElement(i, auxX);
-      }
-      
-      IVector pNodal = new IVector(4);
-      
-      double xNode = node.getPoint().getX();
-      double yNode = node.getPoint().getY();
-      
-      pNodal.setElement(0, 1);
-      pNodal.setElement(1, xNode);
-      pNodal.setElement(2, yNode);
-      pNodal.setElement(3, xNode * yNode);
-      
-      double nodalRecovStress = pNodal.dot(a);
-      
-//      Storing in a dual point values:
-      ArrayList<Double> nodalRecovStressArray = new ArrayList<Double>();
-      nodalRecovStressArray.add(nodalRecovStress);
-      
-      
+    IVector pNodal = new IVector(4);
 
-      if (d == 1) {
-        node.getNodeValues(Node.NODAL_PARAM_SPR_1).setPointValueAsDouble(nodalRecovStressArray);
+    double xNode = node.getPoint().getX();
+    double yNode = node.getPoint().getY();
 
-        // node.setNodeValues(Node.NODAL_PARAM_SPR_1, x);
-      } else if (d == 2) {
-        node.getNodeValues(Node.NODAL_PARAM_SPR_2).setPointValueAsDouble(nodalRecovStressArray);
-        // node.setNodeValues(Node.NODAL_PARAM_SPR_2, x);
-      } else if (d == 3) {
-        node.getNodeValues(Node.NODAL_PARAM_SPR_3).setPointValueAsDouble(nodalRecovStressArray);
-        // node.setNodeValues(Node.NODAL_PARAM_SPR_3, x);
-      }
+    pNodal.setElement(0, 1);
+    pNodal.setElement(1, xNode);
+    pNodal.setElement(2, yNode);
+    pNodal.setElement(3, xNode * yNode);
+
+    double nodalRecovStress = pNodal.dot(a);
+
+    // Storing in a dual point values:
+    ArrayList<Double> nodalRecovStressArray = new ArrayList<Double>();
+    nodalRecovStressArray.add(nodalRecovStress);
+
+    if (d == 1) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_1).setPointValueAsDouble(nodalRecovStressArray);
+
+      // node.setNodeValues(Node.NODAL_PARAM_SPR_1, x);
+    } else if (d == 2) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_2).setPointValueAsDouble(nodalRecovStressArray);
+      // node.setNodeValues(Node.NODAL_PARAM_SPR_2, x);
+    } else if (d == 3) {
+      node.getNodeValues(Node.NODAL_PARAM_SPR_3).setPointValueAsDouble(nodalRecovStressArray);
+      // node.setNodeValues(Node.NODAL_PARAM_SPR_3, x);
+    }
 
   }
 

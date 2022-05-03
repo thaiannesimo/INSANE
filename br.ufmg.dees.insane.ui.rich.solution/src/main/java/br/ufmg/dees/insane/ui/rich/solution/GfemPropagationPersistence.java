@@ -2,13 +2,14 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
 import java.io.FilenameFilter;
+import java.util.ArrayList;
 
 public class GfemPropagationPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
@@ -42,18 +43,154 @@ public class GfemPropagationPersistence {
    * @param args string
    * @throws Exception
    */
+  // public static void main(String[] args) throws Exception {
+  //
+  // GfemPropagationPersistence smTest = new GfemPropagationPersistence();
+  //
+  // int numberOfGlobalModels = smTest.getNumberOfGlobalModelFiles();
+  //
+  // for (int i = 0; i < numberOfGlobalModels; i++) {
+  // // Fill global model
+  // smTest.fillGlobalModel(i);
+  //// smTest.fillDualGlobalModel(i);
+  //
+  //
+  //
+  //
+  //
+  // // SimulationManager
+  // smTest.simulationManager =
+  // GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType,
+  // localSetUpType);
+  // smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+  // smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+  //
+  //
+  //
+  //
+  // // SimulationManager
+  // smTest.simulationManager =
+  // GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType,
+  // localSetUpType);
+  // smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+  // smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+  // smTest.simulationManager.setGlobalSolverType(201);
+  //
+  // // PROBLEMA ASSINTÓTICO:
+  //// smTest. simulationManager.setLins2019(true);
+  //// smTest.simulationManager.setImposeAsymptoticSolution(true);
+  //// smTest.simulationManager.setMode(3);
+  ////
+  //// smTest.simulationManager.setkIErrorEstimation(true);
+  //// smTest.simulationManager.setkIIErrorEstimation(true);
+  //
+  //
+  //
+  //
+  //// simulationManager.setEnrichmentController(0.5);
+  //// simulationManager.setIterMax(10);
+  //// simulationManager.setGlobalErrorTolerance(0.02);
+  //// simulationManager.setMaxPolyOrder(3);
+  ////
+  //// simulationManager.setOneLayerEnrichment(true);
+  //// simulationManager.setTwoLayersEnrichment(true);
+  //
+  //// simulationManager.setMaxOrder(true);
+  //// simulationManager.setMinOrder(true);
+  //// simulationManager.setMixedOrder(true);
+  //
+  //// simulationManager.setStableCrackEnrichmentsStrategy(true);
+  //
+  //// simulationManager.setCrackFunctionsAdaptivity(true);
+  //
+  //// simulationManager.setCompleteShapeFunctions(true);
+  //// simulationManager.setCompletePolynomials(true);
+  // //
+  // // simulationManager.setStablePoly(true);
+  //
+  //
+  //// this.mesh20 = true;
+  //// simulationManager.setLatexFigures(true);
+  // smTest.simulationManager.setWriteOutputFile(true);
+  //
+  // // Printing informations:
+  // // if (simulationManager.isImposeAsymptoticSolution()) {
+  // // System.out.println("Asymptotic problem, Mode: " +
+  // // simulationManager.getMode());
+  // //
+  // //
+  // // }
+  //
+  // smTest.simulationManager.addObserver(p);
+  //
+  // // // Configuring persistence
+  // p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+  // p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+  //
+  // // Running tests
+  // smTest.testGlobalLocal();
+  //
+  //
+  //
+  // }
+  //
+  // }
+
   public static void main(String[] args) throws Exception {
-    // The class test
+
     GfemPropagationPersistence smTest = new GfemPropagationPersistence();
-    smTest.prepareTest();
-    smTest.simulationManager.addObserver(p);
 
-    // // Configuring persistence
-    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
-    p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+   
 
-    // Running tests
-    smTest.testGlobalLocal();
+    ArrayList<Double> kIList = new ArrayList<Double>();
+    ArrayList<Double> kIIList = new ArrayList<Double>();
+
+    for (int i = 0; i < 50; i++) {
+      System.out.println("\n\n\n\n MODEL NUMBER " + (i+1) + "\n\n\n\n");
+      smTest.fillGlobalModel();
+
+      // SimulationManager
+      smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+      smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+
+      // SimulationManager
+      smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+      smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+      smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+      smTest.simulationManager.setGlobalSolverType(201);
+
+      smTest.simulationManager.addObserver(p);
+      smTest.simulationManager.setWriteOutputFile(true);
+
+      // // Configuring persistence
+      p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+      p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+//      double radius = 0.175 + 0.028 * i;
+      double radius = 1.547;
+//
+      ((GFemModel) smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel()).setRadiusSifs(radius);
+
+      // Running tests
+      smTest.testGlobalLocal();
+
+      double kI = ((GFemModel) smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getkI();
+      double kII = ((GFemModel) smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getkII();
+
+      kIList.add(kI);
+
+      kIIList.add(kII);
+    }
+
+    for (int j = 0; j < kIList.size(); j++) {
+
+      double kIerror = 34.0 - kIList.get(j);
+      double kIerrorRel = kIerror/34.0 ;
+      double kIIerror = 4.55 - kIIList.get(j);
+      double kIIerrorRel = kIIerror/4.55 ;
+
+      System.out.println(kIList.get(j) + " " + kIerror + " " + kIerrorRel + " " + kIIList.get(j) + " " + kIIerror + " " + kIIerrorRel);
+    }
 
   }
 
@@ -66,8 +203,6 @@ public class GfemPropagationPersistence {
     // Fill global model
     this.fillGlobalModel();
     this.fillDualGlobalModel();
-    
- 
 
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
@@ -76,41 +211,37 @@ public class GfemPropagationPersistence {
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINTÓTICO:
-//    simulationManager.setLins2019(true);
-//    simulationManager.setImposeAsymptoticSolution(true);
-//    simulationManager.setMode(3);
-    
-//    simulationManager.setkIErrorEstimation(true);
-//    simulationManager.setkIIErrorEstimation(true);
-    
-    
-    
+    simulationManager.setLins2019(true);
+    simulationManager.setImposeAsymptoticSolution(true);
+    simulationManager.setMode(3);
 
-//    simulationManager.setEnrichmentController(0.5);
-//    simulationManager.setIterMax(10);
-//    simulationManager.setGlobalErrorTolerance(0.02);
-//    simulationManager.setMaxPolyOrder(3);
-//    
-//    simulationManager.setOneLayerEnrichment(true);
-//    simulationManager.setTwoLayersEnrichment(true);
+    simulationManager.setkIErrorEstimation(true);
+    // simulationManager.setkIIErrorEstimation(true);
 
-//     simulationManager.setMaxOrder(true);
-//    simulationManager.setMinOrder(true);
-//    simulationManager.setMixedOrder(true);
-    
-//    simulationManager.setStableCrackEnrichmentsStrategy(true);
+    // simulationManager.setEnrichmentController(0.5);
+    // simulationManager.setIterMax(10);
+    // simulationManager.setGlobalErrorTolerance(0.02);
+    // simulationManager.setMaxPolyOrder(3);
+    //
+    // simulationManager.setOneLayerEnrichment(true);
+    // simulationManager.setTwoLayersEnrichment(true);
 
-//     simulationManager.setCrackFunctionsAdaptivity(true);
+    // simulationManager.setMaxOrder(true);
+    // simulationManager.setMinOrder(true);
+    // simulationManager.setMixedOrder(true);
 
-//    simulationManager.setCompleteShapeFunctions(true);
-//     simulationManager.setCompletePolynomials(true);
+    // simulationManager.setStableCrackEnrichmentsStrategy(true);
+
+    // simulationManager.setCrackFunctionsAdaptivity(true);
+
+    // simulationManager.setCompleteShapeFunctions(true);
+    // simulationManager.setCompletePolynomials(true);
     //
     // simulationManager.setStablePoly(true);
 
-    
-//    this.mesh20 = true;
-//    simulationManager.setLatexFigures(true);
-     simulationManager.setWriteOutputFile(true);
+    // this.mesh20 = true;
+    // simulationManager.setLatexFigures(true);
+    // simulationManager.setWriteOutputFile(true);
 
     // Printing informations:
     // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -120,12 +251,11 @@ public class GfemPropagationPersistence {
     //
     // }
 
-    
-    if(this.mesh10) {
+    if (this.mesh10) {
       simulationManager.setMesh10(true);
     }
-    
-    if(this.mesh20) {
+
+    if (this.mesh20) {
       simulationManager.setMesh20(true);
     }
   }
@@ -159,13 +289,13 @@ public class GfemPropagationPersistence {
         if (file.isFile()) {
           System.out.println("\n--------------------------------------------------");
           System.out.println("\nStart MODEL No_" + (i + 1) + ": " + file.getName());
-          
-          if(file.getName().startsWith("Lins2019_10x10")) {
+
+          if (file.getName().startsWith("Lins2019_10x10")) {
             this.mesh10 = true;
-          }  else {
-            if(file.getName().startsWith("Lins2019_20x20")) {
+          } else {
+            if (file.getName().startsWith("Lins2019_20x20")) {
               this.mesh20 = true;
-              
+
             }
           }
 
@@ -187,12 +317,11 @@ public class GfemPropagationPersistence {
     }
 
   } // end fillGlobalModel
-  
+
   /**
    * fillGlobalModel.
    */
   public void fillDualGlobalModel() {
-
 
     // Getting input file
     File dir = new File(ROOT_PATH + SUB_PATH);
@@ -204,8 +333,8 @@ public class GfemPropagationPersistence {
         File file = files[i];
 
         if (file.isFile()) {
-          
-       // Setting file to persistence
+
+          // Setting file to persistence
           p.setPath(dir.getAbsolutePath());
           p.setSubPath(file.getName().replace(".xml", ""));
           p.setFileName(file.getName().replace(".xml", ""));
@@ -224,6 +353,83 @@ public class GfemPropagationPersistence {
   } // end fillGlobalModel
 
   /**
+   * fillGlobalModel.
+   */
+  public void fillGlobalModel(int fileNumber) {
+
+    System.out.println("\nSTART!");
+    long startTime = System.currentTimeMillis();
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      File file = files[fileNumber];
+
+      if (file.isFile()) {
+        System.out.println("\n--------------------------------------------------");
+        System.out.println("\nStart MODEL No_" + (fileNumber + 1) + ": " + file.getName());
+        long startTimeRun = System.currentTimeMillis();
+
+        // Setting file to persistence
+        p.setPath(dir.getAbsolutePath());
+        p.setSubPath(file.getName().replace(".xml", ""));
+        p.setFileName(file.getName().replace(".xml", ""));
+
+        // Filling Insane from file
+        System.out.println("\nFilling INSANE from file...");
+        try {
+          p.fillInsaneFromFile(file.getPath());
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        this.global = p.getModel();
+      }
+    }
+
+  }
+
+  /**
+   * fillGlobalModel.
+   */
+  public void fillDualGlobalModel(int fileNumber) {
+
+    long startTime = System.currentTimeMillis();
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      File file = files[fileNumber];
+
+      if (file.isFile()) {
+        System.out.println("\n--------------------------------------------------");
+        System.out.println("\nStart MODEL No_" + (fileNumber + 1) + ": " + file.getName());
+        long startTimeRun = System.currentTimeMillis();
+
+        // Setting file to persistence
+        p.setPath(dir.getAbsolutePath());
+        p.setSubPath(file.getName().replace(".xml", ""));
+        p.setFileName(file.getName().replace(".xml", ""));
+
+        // Filling Insane from file
+        System.out.println("\nFilling INSANE from file...");
+        try {
+          p.fillInsaneFromFile(file.getPath());
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        this.dualGlobal = p.getModel();
+      }
+    }
+
+  }
+
+  /**
    * Gets all the .xml files inside a given directory.
    * 
    * @param dir A directory.
@@ -238,4 +444,17 @@ public class GfemPropagationPersistence {
     });
   }
 
+  public int getNumberOfGlobalModelFiles() {
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+    File[] files = null;
+
+    if (dir.isDirectory()) {
+      files = getInputFiles(dir);
+
+    }
+
+    return files.length;
+  }
 }

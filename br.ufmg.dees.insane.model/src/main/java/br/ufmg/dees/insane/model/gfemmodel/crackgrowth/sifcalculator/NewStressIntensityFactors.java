@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichm
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -60,7 +61,7 @@ public class NewStressIntensityFactors {
    */
   private int[] fractureModes;
 
-  private boolean recoveredStressesSifs = false;
+  private boolean recoveredStressesSifs = true;
 
   // ## END ATTRIBUTES #
 
@@ -89,13 +90,14 @@ public class NewStressIntensityFactors {
     double[] interactionIntegralAux = { 0, 0 };
 
     double radius = this.getRadius();
-//    double kI = 0.0;
+
+    System.out.println("\n\n ******* RADIUS = " + radius);
 
     ArrayList<Element> integrationElements = this.getIntegrationElements(radius);
 
     // LOOP OVER INTEGRATION ELEMENTS
     for (Element element : integrationElements) {
-//      double kElement = 0.0;
+      // double kElement = 0.0;
 
       ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
@@ -160,9 +162,9 @@ public class NewStressIntensityFactors {
             interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
           }
         }
-//        kElement = this.getKi(element, 1);
-//        kElement = kElement * 2.0 / this.getElasticModule();
-//        kI += kElement;
+        // kElement = this.getKi(element, 1);
+        // kElement = kElement * 2.0 / this.getElasticModule();
+        // kI += kElement;
       }
 
       // end of loop over integration elements
@@ -275,10 +277,10 @@ public class NewStressIntensityFactors {
     } else if (n == 2) {
       // Mode II
       du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0* sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1.0);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1.0);
 
       du2dr = -constant * 0.5 * (1.0 / sqr) * cosT2 * (k - 2.0 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 + 1.0);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1.0);
 
       // Compute strain vector of auxiliary field - state 2
       auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
@@ -350,7 +352,7 @@ public class NewStressIntensityFactors {
     if (element.getAnalysisModel() instanceof PlaneStress) {
       k = (3.0 - nu) / (1.0 + nu);
     } else if (element.getAnalysisModel() instanceof PlaneStrain) {
-      k = 3.0 - 4.0* nu;
+      k = 3.0 - 4.0 * nu;
     }
     double mu = e / (2.0 * (1 + nu));
 
@@ -364,10 +366,10 @@ public class NewStressIntensityFactors {
     if (n == 1) {
       // Mode I
       du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 - 1.0);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 - 1.0);
 
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0* sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1.0);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0 * sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1.0);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
@@ -377,10 +379,10 @@ public class NewStressIntensityFactors {
     } else if (n == 2) {
       // Mode II
       du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0* sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1.0);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1.0);
 
       du2dr = -constant * 0.5 * (1.0 / sqr) * cosT2 * (k - 2.0 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 + 1.0);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1.0);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
@@ -430,7 +432,7 @@ public class NewStressIntensityFactors {
     double cos3T2 = Math.cos(3 * theta / 2.0);
     double sin3T2 = Math.sin(3 * theta / 2.0);
 
-    double constant =1.0/ (Math.sqrt(2.0 * (Math.PI) * r));
+    double constant = 1.0 / (Math.sqrt(2.0 * (Math.PI) * r));
 
     if (n == 1) {
       // Mode I
@@ -495,7 +497,7 @@ public class NewStressIntensityFactors {
       } else if (lx < 0.0) {
         if (ly * lx > 0.0) {
           theta = 2.0 * Math.PI - theta; // third quadrant pi +theta? GMF
-                                       // 15/10/2020
+          // 15/10/2020
         }
       } else if (lx == 0.0) {
         if (ly < 0.0) {
@@ -523,7 +525,7 @@ public class NewStressIntensityFactors {
    */
   public ArrayList<Element> getIntegrationElements(double radius) {
 
-//     System.out.println("\nIntegration elements - NEWSIFS");
+    // System.out.println("\nIntegration elements - NEWSIFS");
 
     // ArrayList<Element> integrationElements = new ArrayList<Element>();
     ArrayList<Element> integrationElements2 = new ArrayList<Element>();
@@ -554,7 +556,7 @@ public class NewStressIntensityFactors {
         if (!integrationElements2.contains(element)) {
           integrationElements2.add(element);
         }
-//         System.out.println(element.getLabel());
+        // System.out.println(element.getLabel());
       }
     }
     return integrationElements2;
@@ -595,36 +597,45 @@ public class NewStressIntensityFactors {
    */
   public double getRadius() {
 
-    // Element e = this.getCrackTipElement();
-    Element e = this.getModel().getElementsList().get(0);
+    // // Element e = this.getCrackTipElement();
+    // Element e = this.getModel().getElementsList().get(0);
+    //
+    // ArrayList<ElementLine> elemEdges =
+    // e.getShape().getLines(e.getIncidence());
+    //
+    // IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+    //
+    // for (int i = 0; i < elemEdges.size(); i++) {
+    // coordsVertices.addElement(i, 0,
+    // elemEdges.get(i).getNodes().get(0).getX());
+    // coordsVertices.addElement(i, 1,
+    // elemEdges.get(i).getNodes().get(0).getY());
+    // }
+    //
+    // coordsVertices.addElement(elemEdges.size(), 0,
+    // elemEdges.get(0).getNodes().get(0).getX());
+    //
+    // coordsVertices.addElement(elemEdges.size(), 1,
+    // elemEdges.get(0).getNodes().get(0).getY());
+    //
+    // double principalDiagonal = 0.0;
+    //
+    // double secondaryDiagonal = 0.0;
+    //
+    // for (int i = 0; i < elemEdges.size(); i++) {
+    // principalDiagonal += coordsVertices.getElement(i, 0) *
+    // coordsVertices.getElement(i + 1, 1);
+    // secondaryDiagonal += coordsVertices.getElement(i, 1) *
+    // coordsVertices.getElement(i + 1, 0);
+    // }
+    //
+    // double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2.0;
+    //
+    // double diameter = Math.sqrt(area);
+    //
+    // double radius = diameter * this.getIntegRadius();
 
-    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-
-    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-    }
-
-    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
-
-    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
-
-    double principalDiagonal = 0.0;
-
-    double secondaryDiagonal = 0.0;
-
-    for (int i = 0; i < elemEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-
-    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2.0;
-
-    double diameter = Math.sqrt(area);
-
-    double radius = diameter * this.getIntegRadius();
+    double radius = ((GFemModel) this.model).getRadiusSifs();
 
     return radius;
   }
@@ -668,12 +679,23 @@ public class NewStressIntensityFactors {
     IVector displ = null;
 
     // Deslocamentos nodais do elemento global:
-    if (((GFemElement) elm).isStep3()) {
-      Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.GLOBAL_ELEMENT);
-      displ = new IVector(globalElement.getStateVariables());
 
+    if (((GFemModel) this.getModel()).isDualProblem()) {
+      if (((GFemElement) elm).isStep3()) {
+        Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
+        displ = new IVector(globalElement.getStateVariables());
+      } else {
+        displ = new IVector(elm.getStateVariables());
+      }
     } else {
-      displ = new IVector(elm.getStateVariables());
+
+      if (((GFemElement) elm).isStep3()) {
+        Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.GLOBAL_ELEMENT);
+        displ = new IVector(globalElement.getStateVariables());
+
+      } else {
+        displ = new IVector(elm.getStateVariables());
+      }
     }
 
     // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
@@ -846,7 +868,6 @@ public class NewStressIntensityFactors {
     IVector cartesianCoords = element.getCartesianPointCoords(naturalCoords);
 
     IVector sigma = null;
-    ;
 
     if (this.isRecoveredStressesSifs()) {
 
@@ -866,7 +887,15 @@ public class NewStressIntensityFactors {
       try {
         // Cálculo de tensões no problema global enriquecido: chamar usando o
         // elemento filho, com o ponto de gauss do filho:
-        sigma = element.getPointDualInternalVariables(naturalCoords);
+
+        if (((GFemModel) this.getModel()).isDualProblem()) {
+          sigma = ((GFemElement) element).getPointDualInternalVariablesDualEnriched(naturalCoords);
+        }
+
+        else {
+          sigma = element.getPointDualInternalVariables(naturalCoords);
+        }
+
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -1271,7 +1300,7 @@ public class NewStressIntensityFactors {
     if (element.getAnalysisModel() instanceof PlaneStress) {
       k = (3.0 - poisson) / (1.0 + poisson);
     } else if (element.getAnalysisModel() instanceof PlaneStrain) {
-      k = 3.0 - 4.0* poisson;
+      k = 3.0 - 4.0 * poisson;
     }
     double mu = e / (2.0 * (1.0 + poisson));
 
@@ -1285,10 +1314,10 @@ public class NewStressIntensityFactors {
     if (n == 1) {
       // Mode I
       du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 - 1);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 - 1);
 
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0* sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0 * sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1);
 
       // Compute strain vector of auxiliary field - state 2
       auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
@@ -1298,10 +1327,10 @@ public class NewStressIntensityFactors {
     } else if (n == 2) {
       // Mode II
       du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0* sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1);
 
       du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2.0 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 + 1);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1);
 
       // Compute strain vector of auxiliary field - state 2
       auxEpslon.setElement(0, du1dr * drdx + du1dt * dtdx); // epslon_xx
@@ -1376,7 +1405,7 @@ public class NewStressIntensityFactors {
     if (element.getAnalysisModel() instanceof PlaneStress) {
       k = (3.0 - poisson) / (1.0 + poisson);
     } else if (element.getAnalysisModel() instanceof PlaneStrain) {
-      k = 3.0 - 4.0* poisson;
+      k = 3.0 - 4.0 * poisson;
     }
     double mu = e / (2.0 * (1.0 + poisson));
 
@@ -1390,10 +1419,10 @@ public class NewStressIntensityFactors {
     if (n == 1) {
       // Mode I
       du1dr = constant * 0.5 / sqr * cosT2 * (k - cosT);
-      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 - 1);
+      du1dt = constant * sqr * -0.5 * sinT2 * (k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 - 1);
 
       du2dr = constant * 0.5 / sqr * sinT2 * (k - cosT);
-      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0* sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1);
+      du2dt = constant * sqr * 0.5 * cosT2 * (k + 4.0 * sinT2 * sinT2 - 2.0 * cosT2 * cosT2 + 1);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);// du_dx
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
@@ -1403,10 +1432,10 @@ public class NewStressIntensityFactors {
     } else if (n == 2) {
       // Mode II
       du1dr = constant * 0.5 / sqr * sinT2 * (k + 2.0 + cosT);
-      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0* sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1);
+      du1dt = constant * sqr * 0.5 * cosT2 * (k - 4.0 * sinT2 * sinT2 + 2.0 * cosT2 * cosT2 + 1);
 
       du2dr = -constant * 0.5 * (1 / sqr) * cosT2 * (k - 2.0 + cosT);
-      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0* cosT2 * cosT2 + 1);
+      du2dt = -constant * sqr * 0.5 * sinT2 * (-k + 2.0 * sinT2 * sinT2 - 4.0 * cosT2 * cosT2 + 1);
 
       auxGradDisplacements.setElement(0, 0, du1dr * drdx + du1dt * dtdx);  // du_dx
       auxGradDisplacements.setElement(0, 1, du1dr * drdy + du1dt * dtdy);// du_dy
@@ -1460,7 +1489,7 @@ public class NewStressIntensityFactors {
     double cos3T2 = Math.cos(3 * theta / 2.0);
     double sin3T2 = Math.sin(3 * theta / 2.0);
 
-    double constant =1.0/ (Math.sqrt(2.0 * (Math.PI) * r));
+    double constant = 1.0 / (Math.sqrt(2.0 * (Math.PI) * r));
 
     if (n == 1) {
       // Mode I
@@ -1525,7 +1554,7 @@ public class NewStressIntensityFactors {
       } else if (lx < 0.0) {
         if (ly * lx > 0.0) {
           theta = 2.0 * Math.PI - theta; // third quadrant pi +theta? GMF
-                                       // 15/10/2020
+          // 15/10/2020
         }
       } else if (lx == 0.0) {
         if (ly < 0.0) {
