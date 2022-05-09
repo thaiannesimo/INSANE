@@ -50,7 +50,8 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBorstFilter {
 
   public static final String IS_CRACK = "IS_CRACK";
-
+  public static final String IS_EROSION = "IS_EROSION";
+  
   private FailureCriterion criterion;
 
   /**
@@ -68,6 +69,7 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
     super.init(previous, cv, am, mat);
 
     cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, false);
+    cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_EROSION, false);
   }
 
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -144,7 +146,9 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       if (d > 0.95) {
         cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
       }
-
+      if (d > 0.95) {
+        cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_EROSION, true);
+      }
     }
 
   }
