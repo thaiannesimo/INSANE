@@ -337,6 +337,7 @@ import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfcPhaseFieldStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.MfcStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -1229,6 +1230,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         step = null;
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfcStandardNewtonRaphson")) {
+          step = new MfcStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {

@@ -857,6 +857,9 @@ public interface Assembler {
           return new BemImplicit();
         }
       } else if (m instanceof FemModel) {
+        if (m.isMultifreedomConstraint()) {
+          return new MfcFemAssemblerSparse();
+        }
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();
