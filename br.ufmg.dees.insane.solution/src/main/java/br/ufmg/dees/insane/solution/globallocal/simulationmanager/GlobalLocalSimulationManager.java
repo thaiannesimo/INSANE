@@ -395,6 +395,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    ArrayList<Integer> currentNodesPolyOrder;
   public ArrayList<Boolean> currentNodesCrackFunctions;
   
+  public boolean sprEstimator  =false;
+  
   
   
   
@@ -2006,6 +2008,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setGoalOrientedLocal(boolean goalOrientedLocal) {
     this.goalOrientedLocal = goalOrientedLocal;
+  }
+
+  public boolean isSprEstimator() {
+    return sprEstimator;
+  }
+
+  public void setSprEstimator(boolean sprEstimator) {
+    this.sprEstimator = sprEstimator;
   }
 
 } // end class

@@ -138,7 +138,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     if (this.isWriteOutputFile()) {
       sendMessage();
     }
-
+//
 //    // SOLVING THE DUAL PROBLEM:
 //    try {
 //      this.solveDualProblem();
@@ -147,18 +147,18 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 //    }
 //
 //    // CALCULATING THE GOAL ORIENTED ERROR:
-//    double goalOrientedError = 0.0;
+//     double goalOrientedError = 0.0;
 //    double goalOrientedErrorSPR = 0.0;
 //    try {
 //
-//      // goalOrientedError = this.calculateGoalOrientedEstimatedError();
-//      // System.out.println("\n ZZ-BD:");
-//      // System.out.println("GOAL ORIENTED = " + goalOrientedError);
-//
+//       goalOrientedError = this.calculateGoalOrientedEstimatedError();
+//       System.out.println("\n ZZ-BD:");
+//       System.out.println("GOAL ORIENTED = " + goalOrientedError);
+
 //      goalOrientedErrorSPR = this.calculateGoalOrientedEstimatedErrorSPR();
 //      System.out.println("\n SPR:");
 //      System.out.println("GOAL ORIENTED = " + goalOrientedErrorSPR);
-//
+
 //    } catch (Exception e) {
 //      e.printStackTrace();
 //    }
@@ -300,7 +300,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("KI= " + sifs.get(0));
       System.out.println("KII= " + sifs.get(1));
 
-
 //      this.calculateGlobalProblemErrorSPR();
 
     } catch (Exception e) {
@@ -345,20 +344,21 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       dualGlobalSolution.execute();
 
-//      Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
-//      ((GFemModel) dualGlobalModel).setkI(((GFemModel) globalModel).getkI());
-//      ((GFemModel) dualGlobalModel).setkII(((GFemModel) globalModel).getkII());
+      // Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+      // ((GFemModel) dualGlobalModel).setkI(((GFemModel) globalModel).getkI());
+      // ((GFemModel) dualGlobalModel).setkII(((GFemModel)
+      // globalModel).getkII());
 
-//      ((GFemModel) dualGlobalModel).setkI(0.0);
-//      ((GFemModel) dualGlobalModel).setkII(0.0);
+      // ((GFemModel) dualGlobalModel).setkI(0.0);
+      // ((GFemModel) dualGlobalModel).setkII(0.0);
 
-       ArrayList<Double> sifs = this.getStressIntensityFactorsDualProblem();
-       System.out.println("KI= " + sifs.get(0));
-       System.out.println("KII= " + sifs.get(1));
+      ArrayList<Double> sifs = this.getStressIntensityFactorsDualProblem();
+      System.out.println("KI= " + sifs.get(0));
+      System.out.println("KII= " + sifs.get(1));
 
-      // this.calculateDualGlobalProblemError();
+       this.calculateDualGlobalProblemError();
 
-      this.calculateDualGlobalProblemErrorSPR();
+//      this.calculateDualGlobalProblemErrorSPR();
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -1280,8 +1280,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
 
-    
-//    lastCrack.setIntegralRadiusMultiplier(45.0);
+    // lastCrack.setIntegralRadiusMultiplier(45.0);
     lastCrack.calculateStressIntensityFactors();
 
     // For simplicity, the sifs of the second crack tip will be used for the
@@ -1304,25 +1303,39 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    */
   public ArrayList<Double> getStressIntensityFactorsDualProblem() {
 
-    ArrayList<Double> sifs = new ArrayList<Double>();
-
-    GFemModel dualGlobalModel = (GFemModel) this.getGlobalLocalDataManager().getDualGlobalModel();
-    ArrayList<NewLefmCrackGrowthByGfem> allCracks = dualGlobalModel.getDiscontinuitiesNewLefmCrack();
-
-    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+     ArrayList<Double> sifs = new ArrayList<Double>();
     
+     GFemModel dualGlobalModel = (GFemModel)
+     this.getGlobalLocalDataManager().getDualGlobalModel();
+     ArrayList<NewLefmCrackGrowthByGfem> allCracks =
+     dualGlobalModel.getDiscontinuitiesNewLefmCrack();
     
-    lastCrack.setIntegralRadiusMultiplier(2.0);
-    lastCrack.calculateStressIntensityFactors();
-
-    // For simplicity, the sifs of the second crack tip will be used for the
-    // convergence analysis
-    // (even for double crack tip):
-    sifs = lastCrack.getSifsSecondCrackTip();
+     NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+    
+     lastCrack.setIntegralRadiusMultiplier(2.0);
+     lastCrack.calculateStressIntensityFactors();
+    
+     // For simplicity, the sifs of the second crack tip will be used for the
+     // convergence analysis
+     // (even for double crack tip):
+     sifs = lastCrack.getSifsSecondCrackTip();
 
     // Used in the SPR error estimator:
     dualGlobalModel.setkI(sifs.get(0));
     dualGlobalModel.setkII(sifs.get(1));
+
+//    ArrayList<Double> sifs = new ArrayList<Double>();
+//
+//    GFemModel dualGlobalModel = (GFemModel) this.getGlobalLocalDataManager().getDualGlobalModel();
+//
+//    if (this.iskIErrorEstimation()) {
+//      dualGlobalModel.setkI(((GFemModel) this.getGlobalLocalDataManager().getGlobalModel()).getkI());
+//      dualGlobalModel.setkII(0.0);
+//    } else {
+//      dualGlobalModel.setkII(1.0);
+//      dualGlobalModel.setkI(0.0);
+//
+//    }
 
     return sifs;
   }

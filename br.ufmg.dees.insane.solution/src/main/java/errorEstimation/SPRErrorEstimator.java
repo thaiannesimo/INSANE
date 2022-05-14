@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -27,6 +28,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.ListIterator;
 
 public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
@@ -72,6 +74,15 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
   private double effectivityIndex;
 
   private boolean dualProblem = false;
+
+  /** A list with the estimated errors of each element */
+  private ArrayList<Double> errorList;
+
+  /** The maximum element error */
+  private double maxElementEstError;
+
+  private double maxCloudEstError;
+
   // END ATTRIBUTES
 
   // BEGIN CONSTRUCTORS
@@ -121,35 +132,132 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
   }
 
-  public double getEstimatedErrorEnergyNorm() {
+  /**
+   * This method triggers the error calculation and prints the local and global
+   * errors.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void calculateError() throws Exception {
+
+    // Measuring the time:
+    long startTime = System.currentTimeMillis();
+    System.out.println("\n\n*********** SPR-X ERROR ESTIMATOR ***********");
+    System.out.println("*** Starting the error calculation... *** \n");
+    // Initializing the equations:
+
+    this.initError();
+
+    this.calculateNodalParameters();
+
+    double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
+    System.out.println("\nGLOBAL ESTIMATED ERROR (SPR)= " + globalNorms[0]);
+    this.setGlobalEstError(globalNorms[0]);
+    this.setGlobalSolutionNorm(globalNorms[1]);
+
+    if (this.asymptoticProblem) {
+
+      // Exact global error:
+      double globalExactNorms[] = this.getGlobalExactEnergyNormErrorAndSolutionNorm();
+      System.out.println("EXACT GLOBAL ERROR = " + globalExactNorms[0]);
+      this.setGlobalExactError(globalExactNorms[0]);
+      this.setGlobalExactSolutionNorm(globalExactNorms[1]);
+
+      // Effectivity index:
+
+      double theta = globalNorms[0] / globalExactNorms[0];
+      System.out.println("EFFECTIVITY INDEX (SPR) = " + theta);
+      this.setEffectivityIndex(theta);
+
+    }
+
+    // Relative error:
+
+    double relativeError = this.getGlobalEstimatedRelativeError();
+    System.out.println("\nRelative global error (estimated) = " + relativeError);
+    this.setRelativeEstimatedError(relativeError);
+
+    // Relative exact error:
+    if (this.asymptoticProblem) {
+
+      // Exact relative error:
+      double exactRelativeError = this.getGlobalExactRelativeError();
+      this.setRelativeExactError(exactRelativeError);
+      System.out.println("Relative global error (exact) = " + exactRelativeError);
+
+    }
+
+    // Cloud error (used in the adaptive procedure):
+    this.setCloudError();
+
+  }
+
+  /**
+   * Returns the estimated global error in energy norm.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double[] getGlobalEstimatedEnergyNormErrorAndSolutionNorm() throws Exception {
+
+    double globalNorms[] = new double[2];
 
     double globalError = 0.0;
+    double globalSolution = 0.0;
+
+    int numberOfElements = this.getModel().getElementsList().size();
+
+    // A list with the element's errors:
+    ArrayList<Double> errorList = new ArrayList<Double>(numberOfElements);
 
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
 
-      double elementError = 0.0;
-      try {
-        elementError = this.getElementEstimatedEnergyNormError((GFemElement) element);
-      } catch (Exception e) {
-        e.printStackTrace();
-      }
+      double[] norms = this.getElementEstimatedEnergyNormErrorAndSolutionNorm((GFemElement) element);
+
+      double elementError = norms[0];
+
+      double elementSolutionNorm = norms[1];
+
+      errorList.add(elementError);
+
       double e2 = Math.pow(elementError, 2.0);
 
+      double s2 = Math.pow(elementSolutionNorm, 2.0);
+
+      // Adding the contribution of each element
       globalError += e2;
+      globalSolution += s2;
 
     }
+
+    // Maximum error:
+
+    ArrayList<Double> sortedErrorList = this.getSortedErrorList(errorList);
+    double maximumError = sortedErrorList.get(numberOfElements - 1);
+    this.setMaxElementEstError(maximumError);
+
+    // Setting the error list:
+    this.setErrorList(errorList);
 
     // Error norm:
     double globalErrorNorm = Math.sqrt(globalError);
 
-    System.out.println("GLOBAL ESTIMATED ERROR = " + globalErrorNorm);
-    return globalErrorNorm;
+    // Solution Norm:
+    double globalSolutionNorm = Math.sqrt(globalSolution);
+
+    globalNorms[0] = globalErrorNorm;
+    globalNorms[1] = globalSolutionNorm;
+
+    return globalNorms;
   }
 
-  public double getElementEstimatedEnergyNormError(GFemElement element) throws Exception {
+  public double[] getElementEstimatedEnergyNormErrorAndSolutionNorm(GFemElement element) throws Exception {
+
+    double[] norms = new double[2];
 
     double energyError = 0.0;
+    double solutionNorm = 0.0;
 
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
@@ -216,9 +324,19 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
         IVector cxDiff = C.mul(diff);
 
+        // 4) Multiplying by C: aprox. solution norm
+
+        IVector cxSigma = C.mul(stresses);
+
         // Computing the error in energy norm:
 
         double tempEnergyNormError = IVector.mul(diff, cxDiff);
+
+        // Computing the aprox. solution norm:
+
+        double tempSolutionNorm = IVector.mul(stresses, cxSigma);
+
+        // Computing the error in energy norm:
 
         // Getting the integration factors
 
@@ -232,8 +350,11 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         double coeff = element.getElmCoefficient();
 
         tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+        tempSolutionNorm = tempSolutionNorm * weight * jac * integrationFactor * coeff;
 
         energyError += tempEnergyNormError;
+
+        solutionNorm += tempSolutionNorm;
 
       }
 
@@ -242,21 +363,29 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     // Estimated error:
     energyError = Math.sqrt(energyError);
 
-     element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+    element.setElementValues(GFemElement.ERROR_SPR, energyError);
 
-     element.setEstimatedErrorZZBD(energyError);
+    element.setEstimatedErrorSPR(energyError);
 
     // Used in the post processor:
 
-     DoublePointValues aux = new DoublePointValues();
-    
-     aux.addDoublePointValue(0, energyError);
-    
-     for (ElementNode n : element.getIncidence()) {
-     n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
-     }
+    DoublePointValues aux = new DoublePointValues();
 
-    return energyError;
+    aux.addDoublePointValue(0, energyError);
+
+    for (ElementNode n : element.getIncidence()) {
+      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+    }
+
+    norms[0] = energyError;
+
+    // Solution norm:
+
+    solutionNorm = Math.sqrt(solutionNorm);
+    element.setElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM, solutionNorm);
+    norms[1] = solutionNorm;
+
+    return norms;
   }
 
   public IVector getNodalValuesRecoveredStresses(GFemElement element, int d) {
@@ -292,7 +421,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     IVector recoveredStresses = new IVector(3);
 
     // The shape functions of the recovered stress field:
-    IVector shapeFunction = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, element.getCartesianNodalCoordsMatrix());
+    IVector pU = element.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, element.getCartesianNodalCoordsMatrix());
 
     // IVector nodalValuesXX = this.getNodalValuesRecoveredStresses(element, 1);
     // IVector nodalValuesYY = this.getNodalValuesRecoveredStresses(element, 2);
@@ -337,13 +466,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       double singularValueYY = 0.0;
       double singularValueXY = 0.0;
 
-      double nodeShapeFunction = shapeFunction.getElement(i);
+      double nodePU = pU.getElement(i);
 
       // Checking if the node is enriched with crack functions:
       if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
         if (!node.getArrayNodeValues(Node.ENRICHMENT_TYPE).isEmpty()) {
           for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
-            if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment ||  enrich instanceof StableEnrichmentType) {
+            if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
 
               // Getting the singular stress field:
               IVector singularStresses = this.getSingularStressField(cartesianCoords);
@@ -357,9 +486,9 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
 
-      double recoveredStressXX = nodeShapeFunction * (sigmaP_xx + singularValueXX);
-      double recoveredStressYY = nodeShapeFunction * (sigmaP_yy + singularValueYY);
-      double recoveredStressXY = nodeShapeFunction * (sigmaP_xy + singularValueXY);
+      double recoveredStressXX = nodePU * (sigmaP_xx + singularValueXX);
+      double recoveredStressYY = nodePU * (sigmaP_yy + singularValueYY);
+      double recoveredStressXY = nodePU * (sigmaP_xy + singularValueXY);
 
       IVector auxRecoveredStresses = new IVector(3);
       auxRecoveredStresses.setElement(0, recoveredStressXX);
@@ -390,11 +519,24 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       double xNode = node.getPoint().getX();
       double yNode = node.getPoint().getY();
 
-      IVector pNode = new IVector(4);
-      pNode.setElement(0, 1.0);
-      pNode.setElement(1, xNode);
-      pNode.setElement(2, yNode);
-      pNode.setElement(3, xNode * yNode);
+      IVector nodeCartesianCoords = new IVector(3);
+      nodeCartesianCoords.setElement(0, xNode);
+      nodeCartesianCoords.setElement(1, yNode);
+      nodeCartesianCoords.setElement(2, 0.0);
+
+      IMatrix pNode = this.getP(node, nodeCartesianCoords);
+
+      IVector pNodeVector = new IVector(pNode.getNumCol());
+
+      for (int j = 0; j < pNode.getNumCol(); j++) {
+        pNodeVector.setElement(i, pNode.getElement(0, i));
+      }
+
+      // IVector pNode = new IVector(4);
+      // pNode.setElement(0, 1.0);
+      // pNode.setElement(1, xNode);
+      // pNode.setElement(2, yNode);
+      // pNode.setElement(3, xNode * yNode);
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
       IVector a_xxVector = new IVector(a_xx.size());
@@ -417,9 +559,9 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         a_xyVector.addElement(j, a_xy.get(j));
       }
 
-      double sigma_xxNode = pNode.dot(a_xxVector);
-      double sigma_yyNode = pNode.dot(a_yyVector);
-      double sigma_xyNode = pNode.dot(a_xyVector);
+      double sigma_xxNode = pNodeVector.dot(a_xxVector);
+      double sigma_yyNode = pNodeVector.dot(a_yyVector);
+      double sigma_xyNode = pNodeVector.dot(a_xyVector);
 
       double nodeShapeFunction = shapeFunction.getElement(i);
 
@@ -452,54 +594,24 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     //
     // recoveredStresses.add(singularStresses, smoothStresses);
 
-     return this.getRecoveredSmoothStressesAtGaussPoint(element,
-     naturalCoordsFather, cartesianCoords);
-//    return this.getRecoveredSmoothStressesAtGaussPointNodes(element, naturalCoordsFather, cartesianCoords);
-  }
-
-  /**
-   * This method triggers the error calculation and prints the local and global
-   * errors.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void calculateError() throws Exception {
-
-    // Measuring the time:
-    long startTime = System.currentTimeMillis();
-    System.out.println("\n\n*********** SPR-X ERROR ESTIMATOR ***********");
-    System.out.println("*** Starting the error calculation... *** \n");
-    // Initializing the equations:
-
-    this.initError();
-
-    this.calculateNodalParameters();
-
-    double estError = this.getEstimatedErrorEnergyNorm();
-
-    if (this.asymptoticProblem) {
-
-      // Exact global error:
-      double globalExactNorm = this.getGlobalExactEnergyNormError();
-      System.out.println("EXACT GLOBAL ERROR = " + globalExactNorm);
-
-      // Effectivity index:
-
-      double theta = estError / globalExactNorm;
-      System.out.println("EFFECTIVITY INDEX = " + theta);
-      this.setEffectivityIndex(theta);
-
-      // // Local effectivity index:
-      // this.calculateDIndex();
-
-    }
-
+    return this.getRecoveredSmoothStressesAtGaussPoint(element, naturalCoordsFather, cartesianCoords);
+    // return this.getRecoveredSmoothStressesAtGaussPointNodes(element,
+    // naturalCoordsFather, cartesianCoords);
   }
 
   public IMatrix assembleA(Node node) {
 
     ArrayList<Element> cloudElements = this.getNodeCloud(node);
-    IMatrix a = new IMatrix(4, 4);
+
+    // Cálculo temporário apenas para saber mais facilmente o tamanho de a e
+    // inicializar a matriz:
+    double[] aux = new double[3];
+    aux[0] = 0.0;
+    aux[1] = 0.0;
+    aux[2] = 0.0;
+
+    IMatrix pAux = this.getP(node, new IVector(aux));
+    IMatrix a = new IMatrix(pAux.getNumCol(), pAux.getNumCol());
 
     for (Element cloudElement : cloudElements) {
 
@@ -519,23 +631,23 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           // Cartesian coordinates:
           IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
 
-          double x = cartesianCoords.getElement(0);
-          double y = cartesianCoords.getElement(1);
-          double xy = x * y;
 
-          IMatrix pTransp = new IMatrix(4, 1);
-          pTransp.setElement(0, 0, 1.0);
-          pTransp.setElement(1, 0, x);
-          pTransp.setElement(2, 0, y);
-          pTransp.setElement(3, 0, xy);
+          // IMatrix pTransp = new IMatrix(4, 1);
+          // pTransp.setElement(0, 0, 1.0);
+          // pTransp.setElement(1, 0, x);
+          // pTransp.setElement(2, 0, y);
+          // pTransp.setElement(3, 0, xy);
 
-          IMatrix p = new IMatrix(1, 4);
-          p.setElement(0, 0, 1.0);
-          p.setElement(0, 1, x);
-          p.setElement(0, 2, y);
-          p.setElement(0, 3, xy);
+          IMatrix p = this.getP(node, cartesianCoords);
+          IMatrix pTransp = p.transpose3();
 
-          IMatrix a_aux = new IMatrix(4, 4);
+          // IMatrix p = new IMatrix(1, 4);
+          // p.setElement(0, 0, 1.0);
+          // p.setElement(0, 1, x);
+          // p.setElement(0, 2, y);
+          // p.setElement(0, 3, xy);
+
+          IMatrix a_aux = new IMatrix(p.getNumCol(), p.getNumCol());
 
           a_aux.mul(pTransp, p);
 
@@ -556,9 +668,18 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Element> cloudElements = this.getNodeCloud(node);
 
-    IVector b_xx = new IVector(4);
-    IVector b_yy = new IVector(4);
-    IVector b_xy = new IVector(4);
+    // Cálculo temporário apenas para saber mais facilmente o tamanho de p e
+    // inicializar os vetores:
+    double[] aux = new double[3];
+    aux[0] = 0.0;
+    aux[1] = 0.0;
+    aux[2] = 0.0;
+
+    IMatrix pAux = this.getP(node, new IVector(aux));
+
+    IVector b_xx = new IVector(pAux.getNumCol());
+    IVector b_yy = new IVector(pAux.getNumCol());
+    IVector b_xy = new IVector(pAux.getNumCol());
 
     for (Element cloudElement : cloudElements) {
 
@@ -578,15 +699,14 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           // Cartesian coordinates:
           IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
 
-          double x = cartesianCoords.getElement(0);
-          double y = cartesianCoords.getElement(1);
-          double xy = x * y;
 
-          IVector p = new IVector(4);
-          p.setElement(0, 1.0);
-          p.setElement(1, x);
-          p.setElement(2, y);
-          p.setElement(3, xy);
+          IMatrix p = this.getP(node, cartesianCoords);
+
+          IVector pVector = new IVector(p.getNumCol());
+
+          for (int i = 0; i < p.getNumCol(); i++) {
+            pVector.setElement(i, p.getElement(0, i));
+          }
 
           IVector aproxStresses = null;
           if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
@@ -626,13 +746,9 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
             }
           }
 
-          IVector b_aux_xx = new IVector(4);
-          IVector b_aux_xy = new IVector(4);
-          IVector b_aux_yy = new IVector(4);
-
-          b_aux_xx = p.scale2(smoothStresses.getElement(0));
-          b_aux_yy = p.scale2(smoothStresses.getElement(1));
-          b_aux_xy = p.scale2(smoothStresses.getElement(2));
+          IVector b_aux_xx = pVector.scale2(smoothStresses.getElement(0));
+          IVector b_aux_yy = pVector.scale2(smoothStresses.getElement(1));
+          IVector b_aux_xy = pVector.scale2(smoothStresses.getElement(2));
 
           b_xx.add(b_aux_xx);
           b_yy.add(b_aux_yy);
@@ -650,6 +766,62 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return bVectors;
 
+  }
+
+  public IMatrix getP(Node vertexNode, IVector cartesianCoords) {
+    IMatrix p = null;
+    double x = cartesianCoords.getElement(0);
+    double y = cartesianCoords.getElement(1);
+
+    ArrayList<EnrichmentType> enrichList = vertexNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+    if (!enrichList.isEmpty()) {
+      int cont = 0;
+      for (EnrichmentType enrich : enrichList) {
+        if (enrich instanceof PolynomialEnrichment) {
+          cont++;
+          int numberOfParam = ((PolynomialEnrichment) enrich).getNumberOfParameters();
+          if (numberOfParam == 3) {
+            // P1 = x, y, xy
+            // Complete quadratic polynomial:
+
+            p = new IMatrix(1, 4);
+            
+            p.setElement(0, 0, 1.0);
+            p.setElement(0, 1, x);
+            p.setElement(0, 2, y);
+            p.setElement(0, 3, x * y);
+//            p.setElement(0, 4, x * x);
+//            p.setElement(0, 5, y * y);
+//            p.setElement(0, 6, x * x * y);
+//            p.setElement(0, 7, x * y * y);
+//            p.setElement(0, 8, x * x * y * y);
+
+          }
+          break;
+        }
+      }
+
+      if (cont == 0) {
+
+        // Linear polynomial
+        p = new IMatrix(1, 4);
+        p.setElement(0, 0, 1.0);
+        p.setElement(0, 1, x);
+        p.setElement(0, 2, y);
+        p.setElement(0, 3, x * y);
+      }
+    }
+
+    else {
+      // Linear polynomial
+      p = new IMatrix(1, 4);
+      p.setElement(0, 0, 1.0);
+      p.setElement(0, 1, x);
+      p.setElement(0, 2, y);
+      p.setElement(0, 3, x * y);
+    }
+    return p;
   }
 
   public IVector getSingularStressField(IVector cartesianCoords) {
@@ -819,29 +991,40 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public double getGlobalExactEnergyNormError() throws Exception {
+  public double[] getGlobalExactEnergyNormErrorAndSolutionNorm() throws Exception {
 
+    double[] globalNorms = new double[2];
     double globalError = 0.0;
+    double globalSolution = 0.0;
 
     // Calculating the error in each element:
     for (Element element : this.getModel().getElementsList()) {
 
-      double elementNorm = this.getElementExactEnergyNormError((GFemElement) element);
+      double elementNorms[] = this.getElementExactEnergyNormErrorAndSolutionNorm((GFemElement) element);
+
+      double e = elementNorms[0];
+      double s = elementNorms[1];
 
       // Printing the error in each element:
       // System.out.println(" Exact Error in element " + element.getLabel() +
       // " = " + e);
 
-      double e2 = Math.pow(elementNorm, 2.0);
+      double e2 = Math.pow(e, 2.0);
+      double s2 = Math.pow(s, 2.0);
 
       // Adding the contribution of each element
       globalError += e2;
+      globalSolution += s2;
 
     }
 
     double globalErrorNorm = Math.sqrt(globalError);
+    double globalSolutionNorm = Math.sqrt(globalSolution);
 
-    return globalErrorNorm;
+    globalNorms[0] = globalErrorNorm;
+    globalNorms[1] = globalSolutionNorm;
+
+    return globalNorms;
   }
 
   /**
@@ -849,9 +1032,12 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public double getElementExactEnergyNormError(GFemElement element) throws Exception {
+  public double[] getElementExactEnergyNormErrorAndSolutionNorm(GFemElement element) throws Exception {
+
+    double[] norms = new double[2];
 
     double energyError = 0.0;
+    double solutionNorm = 0.0;
 
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
 
@@ -934,6 +1120,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // Computing the exact solution norm:
 
+        double tempSolutionNorm = IVector.mul(exactStresses, cxExactStresses);
+
         // Getting the integration factors
 
         double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
@@ -947,7 +1135,11 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
         tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
 
+        tempSolutionNorm = tempSolutionNorm * weight * jac * integrationFactor * coeff;
+
         energyError += tempEnergyNormError;
+
+        solutionNorm += tempSolutionNorm;
 
       }
 
@@ -965,8 +1157,19 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     element.setElementValues(GFemElement.EXACT_ERROR, energyNormError);
 
-    return energyNormError;
+    double elementSolutionNorm = Math.sqrt(solutionNorm);
+
+    norms[0] = energyNormError;
+    norms[1] = elementSolutionNorm;
+
+    return norms;
   }
+
+  /**
+   * Returns the exact error in energy norm of the element. Lins et al. 2019
+   * 
+   * @author Gabriela Fonseca
+   */
 
   /**
    * Returns the Asymptotic Solution in the gauss point. See Section 6.2 of
@@ -1079,8 +1282,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
   public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
 
     double theta0 = 0.0;
-    double XcrackTip = 0.5;
-    double YcrackTip = 0.5;
+    double XcrackTip = 0.0;
+    double YcrackTip = 0.0;
 
     if (this.enrichedGlobalProblem) {
 
@@ -1145,6 +1348,263 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     polarCoords.add(theta);
 
     return polarCoords;
+  }
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getExactRelativeError(ArrayList<Element> elemList) {
+
+    double errorSum2 = 0.0;
+    double solutionSum2 = 0.0;
+
+    for (Element element : elemList) {
+
+      double errorNorm = 0.0;
+      try {
+        errorNorm = (double) ((GFemElement) element).getElementValues(GFemElement.EXACT_ERROR);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+      double e2 = errorNorm * errorNorm;
+
+      errorSum2 += e2;
+
+      double solutionEnergyNorm = 0.0;
+
+      try {
+        solutionEnergyNorm = this.getElementExactSolutionEnergyNorm((GFemElement) element);
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double u2 = solutionEnergyNorm * solutionEnergyNorm;
+
+      solutionSum2 += u2;
+
+    }
+
+    double relativeError = Math.sqrt(errorSum2) / Math.sqrt(solutionSum2);
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getEstimatedRelativeError(ArrayList<Element> elemList) {
+
+    double errorSum2 = 0.0;
+    double solutionSum2 = 0.0;
+
+    for (Element element : elemList) {
+
+      double errorNorm = 0.0;
+      try {
+        errorNorm = (double) ((GFemElement) element).getElementValues(GFemElement.ERROR_SPR);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+      double e2 = errorNorm * errorNorm;
+
+      errorSum2 += e2;
+
+      double solutionEnergyNorm = 0.0;
+
+      try {
+        solutionEnergyNorm = (double) ((GFemElement) element).getElementValues(GFemElement.APROX_SOLUTION_ENERGY_NORM);
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+
+      double u2 = solutionEnergyNorm * solutionEnergyNorm;
+
+      solutionSum2 += u2;
+
+    }
+
+    double estimatedSolutionNorm = solutionSum2 + errorSum2;
+    double relativeError = Math.sqrt(errorSum2) / Math.sqrt(estimatedSolutionNorm);
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the energy norm of the approximated solution of the desired
+   * element.
+   * 
+   * @author Gabriela Fonseca
+   */
+
+  public double getElementExactSolutionEnergyNorm(GFemElement element) {
+
+    double energyError = 0.0;
+
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) element.getAnalysisModel();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    ListIterator<GFemElement> le = ((ArrayList<GFemElement>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    while (le.hasNext()) {
+
+      GFemElement sonElement = le.next();
+
+      ListIterator<Degeneration> gns = sonElement.getDegenerations().listIterator();
+
+      while (gns.hasNext()) { // Loop over the integration points
+
+        Degeneration degeneration = gns.next();
+
+        // Natural coordinates in localCloudElement (son):
+        double[] naturalCoordsSon = degeneration.getRepresentation().getNaturalcoords().toDouble();
+
+        // Cartesian coordinates:
+        IVector cartesianCoords = sonElement.getCartesianPointCoords(naturalCoordsSon);
+
+        // Natural coordinates in cloudElement (father):
+        double[] naturalCoordsFather = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+
+        // 2) Getting the exact stresses:
+
+        IVector exactStresses = new IVector(3);
+
+        int mode = ((GFemElement) element).getMode();
+
+        if (mode == 1) {
+          exactStresses = this.getAsymptoticSolutionMode1(naturalCoordsFather, element);
+        } else if (mode == 2) {
+          exactStresses = this.getAsymptoticSolutionMode2(naturalCoordsFather, element);
+        } else if (mode == 3) {
+          exactStresses = this.getAsymptoticSolutionMixedMode(naturalCoordsFather, element);
+        }
+
+        // 3) Getting the C matrix (Compliance matrix: {strain} = [C] {Stress})
+        IMatrix C = null;
+
+        if (analysisModel instanceof GFemPlaneStress) {
+          PlaneStress auxAnalysisModel = new PlaneStress();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        } else if (analysisModel instanceof GFemPlaneStrain) {
+
+          PlaneStrain auxAnalysisModel = new PlaneStrain();
+
+          C = auxAnalysisModel.getCompliance(degeneration.getMaterial().getPs());
+
+        }
+
+        // 4) Multiplying by C
+
+        IVector cxStresses = C.mul(exactStresses);
+
+        // Computing the error in energy norm:
+
+        double tempEnergyNormError = IVector.mul(exactStresses, cxStresses);
+
+        // Getting the integration factors
+
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cN, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(sonElement.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoordsSon, sonElement.getLocalCartesianNodalCoordsMatrix()),
+            sonElement.getLocalCartesianNodalCoordsMatrix());
+        // if (element.isRedefined()) {
+        // jac = 1.0;
+        // }
+        double coeff = element.getElmCoefficient();
+
+        tempEnergyNormError = tempEnergyNormError * weight * jac * integrationFactor * coeff;
+
+        energyError += tempEnergyNormError;
+
+      }
+
+    }
+
+    double energyNormError = Math.sqrt(energyError);
+
+    return energyNormError;
+  }
+
+  /**
+   * Returns the sorted error list (ascending order)
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Double> getSortedErrorList(ArrayList<Double> errorList) {
+    ArrayList<Double> sortedErrorList = new ArrayList<Double>();
+
+    for (double aux : errorList) {
+      sortedErrorList.add(aux);
+    }
+    Collections.sort(sortedErrorList);
+
+    return sortedErrorList;
+  }
+
+  /**
+   * Returns the global estimated relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalEstimatedRelativeError() {
+
+    double solutionEnergyNorm = this.getGlobalSolutionNorm();
+    double errorEnergyNorm = this.getGlobalEstError();
+
+    double aux = Math.pow(solutionEnergyNorm, 2.0) + Math.pow(errorEnergyNorm, 2.0);
+    aux = Math.sqrt(aux);
+
+    double relativeError = errorEnergyNorm / aux;
+
+    return relativeError;
+  }
+
+  /**
+   * Returns the global relative error.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public double getGlobalExactRelativeError() {
+
+    double exactSolutionEnergyNorm = this.getGlobalExactSolutionNorm();
+    double exactErrorEnergyNorm = this.getGlobalExactError();
+
+    double relativeError = exactErrorEnergyNorm / exactSolutionEnergyNorm;
+
+    return relativeError;
+  }
+
+  /**
+   * This method stores the cloud error in each node of the model.
+   */
+  public void setCloudError() {
+
+    double maxCloudError = 0.0;
+
+    for (Node node : this.getModel().getNodesList()) {
+      double cloudError = 0.0;
+      ArrayList<Element> nodalCloud = this.getNodeCloud(node);
+
+      for (Element cloudElement : nodalCloud) {
+        double estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.ERROR_SPR);
+        cloudError += estError;
+      }
+      cloudError = cloudError / nodalCloud.size();
+
+      node.setCloudError(cloudError);
+
+      if (cloudError > maxCloudError) {
+        maxCloudError = cloudError;
+      }
+
+    }
+
+    this.setMaxCloudEstError(maxCloudError);
   }
 
   public GFemModel getModel() {
@@ -1271,6 +1731,30 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setSolverType(int solverType) {
     this.solverType = solverType;
+  }
+
+  public ArrayList<Double> getErrorList() {
+    return errorList;
+  }
+
+  public void setErrorList(ArrayList<Double> errorList) {
+    this.errorList = errorList;
+  }
+
+  public double getMaxElementEstError() {
+    return maxElementEstError;
+  }
+
+  public void setMaxElementEstError(double maxElementEstError) {
+    this.maxElementEstError = maxElementEstError;
+  }
+
+  public double getMaxCloudEstError() {
+    return maxCloudEstError;
+  }
+
+  public void setMaxCloudEstError(double maxCloudEstError) {
+    this.maxCloudEstError = maxCloudEstError;
   }
 
   // END CONSTRUCTORS

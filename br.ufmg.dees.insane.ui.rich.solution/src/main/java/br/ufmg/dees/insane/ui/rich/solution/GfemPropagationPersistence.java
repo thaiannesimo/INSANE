@@ -52,11 +52,7 @@ public class GfemPropagationPersistence {
   // for (int i = 0; i < numberOfGlobalModels; i++) {
   // // Fill global model
   // smTest.fillGlobalModel(i);
-  //// smTest.fillDualGlobalModel(i);
-  //
-  //
-  //
-  //
+  // smTest.fillDualGlobalModel(i);
   //
   // // SimulationManager
   // smTest.simulationManager =
@@ -64,9 +60,6 @@ public class GfemPropagationPersistence {
   // localSetUpType);
   // smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
   // smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
-  //
-  //
-  //
   //
   // // SimulationManager
   // smTest.simulationManager =
@@ -77,41 +70,37 @@ public class GfemPropagationPersistence {
   // smTest.simulationManager.setGlobalSolverType(201);
   //
   // // PROBLEMA ASSINTÓTICO:
-  //// smTest. simulationManager.setLins2019(true);
-  //// smTest.simulationManager.setImposeAsymptoticSolution(true);
-  //// smTest.simulationManager.setMode(3);
-  ////
+  // smTest. simulationManager.setLins2019(true);
+  // smTest.simulationManager.setImposeAsymptoticSolution(true);
+  // smTest.simulationManager.setMode(3);
+  // //
   //// smTest.simulationManager.setkIErrorEstimation(true);
-  //// smTest.simulationManager.setkIIErrorEstimation(true);
+  // smTest.simulationManager.setkIIErrorEstimation(true);
   //
+  // // simulationManager.setEnrichmentController(0.5);
+  // // simulationManager.setIterMax(10);
+  // // simulationManager.setGlobalErrorTolerance(0.02);
+  // // simulationManager.setMaxPolyOrder(3);
+  // //
+  // // simulationManager.setOneLayerEnrichment(true);
+  // // simulationManager.setTwoLayersEnrichment(true);
   //
+  // // simulationManager.setMaxOrder(true);
+  // // simulationManager.setMinOrder(true);
+  // // simulationManager.setMixedOrder(true);
   //
+  // // simulationManager.setStableCrackEnrichmentsStrategy(true);
   //
-  //// simulationManager.setEnrichmentController(0.5);
-  //// simulationManager.setIterMax(10);
-  //// simulationManager.setGlobalErrorTolerance(0.02);
-  //// simulationManager.setMaxPolyOrder(3);
-  ////
-  //// simulationManager.setOneLayerEnrichment(true);
-  //// simulationManager.setTwoLayersEnrichment(true);
+  // // simulationManager.setCrackFunctionsAdaptivity(true);
   //
-  //// simulationManager.setMaxOrder(true);
-  //// simulationManager.setMinOrder(true);
-  //// simulationManager.setMixedOrder(true);
-  //
-  //// simulationManager.setStableCrackEnrichmentsStrategy(true);
-  //
-  //// simulationManager.setCrackFunctionsAdaptivity(true);
-  //
-  //// simulationManager.setCompleteShapeFunctions(true);
-  //// simulationManager.setCompletePolynomials(true);
+  // // simulationManager.setCompleteShapeFunctions(true);
+  // // simulationManager.setCompletePolynomials(true);
   // //
   // // simulationManager.setStablePoly(true);
   //
-  //
-  //// this.mesh20 = true;
-  //// simulationManager.setLatexFigures(true);
-  // smTest.simulationManager.setWriteOutputFile(true);
+  // // this.mesh20 = true;
+  // // simulationManager.setLatexFigures(true);
+  //// smTest.simulationManager.setWriteOutputFile(true);
   //
   // // Printing informations:
   // // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -130,23 +119,21 @@ public class GfemPropagationPersistence {
   // // Running tests
   // smTest.testGlobalLocal();
   //
-  //
-  //
   // }
   //
   // }
+
+  // MAIN RAFAEL:
 
   public static void main(String[] args) throws Exception {
 
     GfemPropagationPersistence smTest = new GfemPropagationPersistence();
 
-   
-
     ArrayList<Double> kIList = new ArrayList<Double>();
     ArrayList<Double> kIIList = new ArrayList<Double>();
 
     for (int i = 0; i < 50; i++) {
-      System.out.println("\n\n\n\n MODEL NUMBER " + (i+1) + "\n\n\n\n");
+      System.out.println("\n\n\n\n MODEL NUMBER " + (i + 1) + "\n\n\n\n");
       smTest.fillGlobalModel();
 
       // SimulationManager
@@ -160,15 +147,15 @@ public class GfemPropagationPersistence {
       smTest.simulationManager.setGlobalSolverType(201);
 
       smTest.simulationManager.addObserver(p);
-      smTest.simulationManager.setWriteOutputFile(true);
+//      smTest.simulationManager.setWriteOutputFile(true);
 
       // // Configuring persistence
       p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
       p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
-//      double radius = 0.175 + 0.028 * i;
-      double radius = 1.547;
-//
+      double radius = 0.175 + 0.028 * i;
+      // double radius = 1.547;
+      //
       ((GFemModel) smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel()).setRadiusSifs(radius);
 
       // Running tests
@@ -185,9 +172,9 @@ public class GfemPropagationPersistence {
     for (int j = 0; j < kIList.size(); j++) {
 
       double kIerror = 34.0 - kIList.get(j);
-      double kIerrorRel = kIerror/34.0 ;
+      double kIerrorRel = kIerror / 34.0;
       double kIIerror = 4.55 - kIIList.get(j);
-      double kIIerrorRel = kIIerror/4.55 ;
+      double kIIerrorRel = kIIerror / 4.55;
 
       System.out.println(kIList.get(j) + " " + kIerror + " " + kIerrorRel + " " + kIIList.get(j) + " " + kIIerror + " " + kIIerrorRel);
     }

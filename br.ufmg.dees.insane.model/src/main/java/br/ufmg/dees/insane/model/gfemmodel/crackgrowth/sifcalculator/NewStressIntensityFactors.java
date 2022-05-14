@@ -61,7 +61,7 @@ public class NewStressIntensityFactors {
    */
   private int[] fractureModes;
 
-  private boolean recoveredStressesSifs = true;
+  private boolean recoveredStressesSifs = false;
 
   // ## END ATTRIBUTES #
 
@@ -597,45 +597,39 @@ public class NewStressIntensityFactors {
    */
   public double getRadius() {
 
-    // // Element e = this.getCrackTipElement();
-    // Element e = this.getModel().getElementsList().get(0);
-    //
-    // ArrayList<ElementLine> elemEdges =
-    // e.getShape().getLines(e.getIncidence());
-    //
-    // IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-    //
-    // for (int i = 0; i < elemEdges.size(); i++) {
-    // coordsVertices.addElement(i, 0,
-    // elemEdges.get(i).getNodes().get(0).getX());
-    // coordsVertices.addElement(i, 1,
-    // elemEdges.get(i).getNodes().get(0).getY());
-    // }
-    //
-    // coordsVertices.addElement(elemEdges.size(), 0,
-    // elemEdges.get(0).getNodes().get(0).getX());
-    //
-    // coordsVertices.addElement(elemEdges.size(), 1,
-    // elemEdges.get(0).getNodes().get(0).getY());
-    //
-    // double principalDiagonal = 0.0;
-    //
-    // double secondaryDiagonal = 0.0;
-    //
-    // for (int i = 0; i < elemEdges.size(); i++) {
-    // principalDiagonal += coordsVertices.getElement(i, 0) *
-    // coordsVertices.getElement(i + 1, 1);
-    // secondaryDiagonal += coordsVertices.getElement(i, 1) *
-    // coordsVertices.getElement(i + 1, 0);
-    // }
-    //
-    // double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2.0;
-    //
-    // double diameter = Math.sqrt(area);
-    //
-    // double radius = diameter * this.getIntegRadius();
+//     Element e = this.getCrackTipElement();
+    Element e = this.getModel().getElementsList().get(0);
 
-    double radius = ((GFemModel) this.model).getRadiusSifs();
+    ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
+
+    IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
+      coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
+    }
+
+    coordsVertices.addElement(elemEdges.size(), 0, elemEdges.get(0).getNodes().get(0).getX());
+
+    coordsVertices.addElement(elemEdges.size(), 1, elemEdges.get(0).getNodes().get(0).getY());
+
+    double principalDiagonal = 0.0;
+
+    double secondaryDiagonal = 0.0;
+
+    for (int i = 0; i < elemEdges.size(); i++) {
+      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+      secondaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+    }
+
+    double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2.0;
+
+    double diameter = Math.sqrt(area);
+
+    double radius = diameter * this.getIntegRadius();
+
+//    Teste Rafael:
+//    double radius = ((GFemModel) this.model).getRadiusSifs();
 
     return radius;
   }

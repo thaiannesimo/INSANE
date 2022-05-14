@@ -33,8 +33,11 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
@@ -122,8 +125,8 @@ public class GFemElement extends ParametricElement {
 
   /** Dirichlet boundary conditions in global-local analysis */
   public static final String PENALTY_PARAMETER = "PENALTY_PARAMETER";
-  
-  public static final String DUAL_GLOBAL_ELEMENT ="DUAL_GLOBAL_ELEMENT";
+
+  public static final String DUAL_GLOBAL_ELEMENT = "DUAL_GLOBAL_ELEMENT";
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -160,6 +163,8 @@ public class GFemElement extends ParametricElement {
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
+  
+  public static final String ERROR_SPR = "ERROR_SPR";
 
   /**
    * The key informing the estimated error by the ZZ-BD /GMF.
@@ -180,31 +185,34 @@ public class GFemElement extends ParametricElement {
    * The key informing the recovered solution transferring in global-local
    * analysis /GMF.
    */
-  public boolean transferRecovSolution;
+  private boolean transferRecovSolution;
 
+  private boolean transferRecovSPR;
   /**
    * The key informing the discontinuous stresses transferring in global-local
    * analysis /GMF.
    */
-  public boolean transferDiscontinuousStresses;
+  private boolean transferDiscontinuousStresses;
 
   /**
    * The key informing the average stresses transferring in global-local
    * analysis /GMF.
    */
-  public boolean transferAverageStresses;
+  private boolean transferAverageStresses;
 
   /**
    * The key informing the exact stresses transferring in global-local analysis
    * /GMF.
    */
-  public boolean transferExactStresses;
+  private boolean transferExactStresses;
   /**
    * The key informing the neighbors of this element.
    */
   public static final String NEIGHBORS = "NEIGHBORS";
 
-  public Double estimatedErrorZZBD;
+  private Double estimatedErrorZZBD;
+  
+  private Double estimatedErrorSPR;
 
   public static final String DUAL_PROBLEM_ELEMENT = "DUAL_PROBLEM_ELEMENT";
   public static final String MATERIAL_E = "MATERIAL_E";
@@ -219,12 +227,17 @@ public class GFemElement extends ParametricElement {
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
 
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
-  
+
   public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
 
   public static final String NODAL_PARAM_SPR_2 = "NODAL_PARAM_SPR_2";
   public static final String NODAL_PARAM_SPR_3 = "NODAL_PARAM_SPR_3";
 
+  private double kI = 0.0;
+  private double kII = 0.0;
+
+  private IPoint3d currentModelCrackTip = new IPoint3d();
+  private double currentModelCrackTheta = 0.0;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -285,15 +298,16 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Return the Internal Variables in a provided point of a dual element.
-   * Used in goal oriented error estimation.
+   * Return the Internal Variables in a provided point of a dual element. Used
+   * in goal oriented error estimation.
+   * 
    * @author Gabriela Fonseca
    */
   public IVector getPointInternalVariablesDualEnriched(double[] naturalCoordsLocalElement) {
 
     // The local element calls this method.
-    
- // The local element (son) calls this method //GMF
+
+    // The local element (son) calls this method //GMF
     GFemElement e = null;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = (GFemElement) this.getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
@@ -301,7 +315,7 @@ public class GFemElement extends ParametricElement {
     } else {
       e = this;
     }
-    
+
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
     IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
@@ -318,7 +332,6 @@ public class GFemElement extends ParametricElement {
 
     // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
-
 
     return (matrixB.mul(t.mul(displ)));
   }
@@ -495,7 +508,7 @@ public class GFemElement extends ParametricElement {
     }
     return (elmNodeStateVariables);
   }
-  
+
   /**
    * Returns the nodal parameters of the recovered stresses computed by the
    * ZZ-BD error estimator.
@@ -943,10 +956,10 @@ public class GFemElement extends ParametricElement {
       this.setDofLabelsErrorZZBD();
     }
   }
-  
+
   public void initErrorSPR() {
 
-      this.setDofLabelsErrorSPR();
+    this.setDofLabelsErrorSPR();
   }
 
   /**
@@ -1132,7 +1145,7 @@ public class GFemElement extends ParametricElement {
     }
     return ndf;
   }
-  
+
   public int getNumberOfDegreesOfFreedomErrorSPR() {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int ndf = 0;
@@ -1303,18 +1316,16 @@ public class GFemElement extends ParametricElement {
     }
 
   }
-  
+
   public void setDofLabelsErrorSPR() {
 
+    for (ElementNode elmN : this.getIncidence()) {
 
-    for(ElementNode elmN: this.getIncidence()) {
-      
       Node node = elmN.getNode();
       node.initErrorSPR();
     }
 
   }
-
 
   /**
    * Sets the DOF labels for the ZZ-BD error estimator.
@@ -2062,27 +2073,225 @@ public class GFemElement extends ParametricElement {
 
     IVector recoveredStresses = new IVector(3);
 
-    // The shape functions of the recovered stress field:
-    IVector shapeRecov_xx = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(0);
-    IVector shapeRecov_yy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(1);
-    IVector shapeRecov_xy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(2);
+    if (this.isTransferRecovSPR()) {
+      recoveredStresses = this.getRecoveredStressesAtGaussPointSPR(naturalCoordsFather, cartesianCoords);
+    } else {
 
-    // The nodal parameters of the recovered solution:
-    IVector nodalParameters_xx = new IVector(this.getNodalParametersErrorZZBD(1));
-    IVector nodalParameters_yy = new IVector(this.getNodalParametersErrorZZBD(2));
-    IVector nodalParameters_xy = new IVector(this.getNodalParametersErrorZZBD(3));
+      // The shape functions of the recovered stress field:
+      IVector shapeRecov_xx = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(0);
+      IVector shapeRecov_yy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(1);
+      IVector shapeRecov_xy = this.getShapeFunctionRecoveredStresses(naturalCoordsFather, cartesianCoords).get(2);
 
-    // Shape functions x nodal parameters for each stress component:
-    double recoveredStress_xx = IVector.mul(shapeRecov_xx, nodalParameters_xx);
-    double recoveredStress_yy = IVector.mul(shapeRecov_yy, nodalParameters_yy);
-    double recoveredStress_xy = IVector.mul(shapeRecov_xy, nodalParameters_xy);
+      // The nodal parameters of the recovered solution:
+      IVector nodalParameters_xx = new IVector(this.getNodalParametersErrorZZBD(1));
+      IVector nodalParameters_yy = new IVector(this.getNodalParametersErrorZZBD(2));
+      IVector nodalParameters_xy = new IVector(this.getNodalParametersErrorZZBD(3));
 
-    // Assembling the vector of the recovered stresses:
-    recoveredStresses.setElement(0, recoveredStress_xx);
-    recoveredStresses.setElement(1, recoveredStress_yy);
-    recoveredStresses.setElement(2, recoveredStress_xy);
+      // Shape functions x nodal parameters for each stress component:
+      double recoveredStress_xx = IVector.mul(shapeRecov_xx, nodalParameters_xx);
+      double recoveredStress_yy = IVector.mul(shapeRecov_yy, nodalParameters_yy);
+      double recoveredStress_xy = IVector.mul(shapeRecov_xy, nodalParameters_xy);
+
+      // Assembling the vector of the recovered stresses:
+      recoveredStresses.setElement(0, recoveredStress_xx);
+      recoveredStresses.setElement(1, recoveredStress_yy);
+      recoveredStresses.setElement(2, recoveredStress_xy);
+    }
 
     return recoveredStresses;
+
+  }
+
+  public IVector getRecoveredStressesAtGaussPointSPR(double[] naturalCoordsFather, IVector cartesianCoords) {
+
+    IVector recoveredStresses = new IVector(3);
+
+    // The shape functions of the recovered stress field:
+    IVector pU = this.getShape().getOriginalShape().getShapeFunction(naturalCoordsFather, this.getCartesianNodalCoordsMatrix());
+
+    // IVector nodalValuesXX = this.getNodalValuesRecoveredStresses(element, 1);
+    // IVector nodalValuesYY = this.getNodalValuesRecoveredStresses(element, 2);
+    // IVector nodalValuesXY = this.getNodalValuesRecoveredStresses(element, 3);
+
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+
+      Node node = this.getIncidence().get(i).getNode();
+
+      IVector p = new IVector(4);
+      p.setElement(0, 1.0);
+      p.setElement(1, cartesianCoords.getElement(0));
+      p.setElement(2, cartesianCoords.getElement(1));
+      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
+
+      ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
+      IVector a_xxVector = new IVector(a_xx.size());
+
+      for (int j = 0; j < a_xx.size(); j++) {
+        a_xxVector.addElement(j, a_xx.get(j));
+      }
+
+      ArrayList<Double> a_yy = node.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue();
+      IVector a_yyVector = new IVector(a_yy.size());
+
+      for (int j = 0; j < a_yy.size(); j++) {
+        a_yyVector.addElement(j, a_yy.get(j));
+      }
+
+      ArrayList<Double> a_xy = node.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue();
+      IVector a_xyVector = new IVector(a_xy.size());
+
+      for (int j = 0; j < a_xy.size(); j++) {
+        a_xyVector.addElement(j, a_xy.get(j));
+      }
+
+      double sigmaP_xx = p.dot(a_xxVector);
+      double sigmaP_yy = p.dot(a_yyVector);
+      double sigmaP_xy = p.dot(a_xyVector);
+
+      double singularValueXX = 0.0;
+      double singularValueYY = 0.0;
+      double singularValueXY = 0.0;
+
+      double nodePU = pU.getElement(i);
+
+      // Checking if the node is enriched with crack functions:
+      if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        if (!node.getArrayNodeValues(Node.ENRICHMENT_TYPE).isEmpty()) {
+          for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
+            if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
+
+              // Getting the singular stress field:
+              IVector singularStresses = this.getSingularStressField(cartesianCoords);
+
+              singularValueXX = singularStresses.getElement(0);
+              singularValueYY = singularStresses.getElement(1);
+              singularValueXY = singularStresses.getElement(2);
+              break;
+            }
+          }
+        }
+      }
+
+      double recoveredStressXX = nodePU * (sigmaP_xx + singularValueXX);
+      double recoveredStressYY = nodePU * (sigmaP_yy + singularValueYY);
+      double recoveredStressXY = nodePU * (sigmaP_xy + singularValueXY);
+
+      IVector auxRecoveredStresses = new IVector(3);
+      auxRecoveredStresses.setElement(0, recoveredStressXX);
+      auxRecoveredStresses.setElement(1, recoveredStressYY);
+      auxRecoveredStresses.setElement(2, recoveredStressXY);
+
+      recoveredStresses.add(auxRecoveredStresses);
+
+    }
+
+    return recoveredStresses;
+  }
+
+  public IVector getSingularStressField(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kI = this.getkI();
+
+    double kII = this.getkII();
+
+    double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
+    double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode I:
+
+    double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta)) - constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta)) + constant2 * (sin * cos * Math.cos(1.5 * theta));
+    double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta)) + constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
+  /**
+   * Returns the polar coordinates of the point. See Appendix A of the phd
+   * thesis of Rafael Marques Lins.
+   * 
+   * @author Gabriela Fonseca
+   * @param cartesianCoordinates vector in global cartesian coordinates
+   */
+  public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
+
+    double theta0 = 0.0;
+
+    theta0 = this.getCurrentModelCrackTheta();
+    IPoint3d crackTip = this.getCurrentModelCrackTip();
+
+   double XcrackTip = crackTip.getX();
+   double YcrackTip = crackTip.getY();
+
+    double Xp = cartesianCoordinates.getElement(0);
+    double Yp = cartesianCoordinates.getElement(1);
+
+    double cosTheta0 = Math.cos(theta0);
+    double sinTheta0 = Math.sin(theta0);
+
+    // 1) Local coordinates x and y from global coordinates X and Y:
+
+    double xp = (Xp - XcrackTip) * cosTheta0 + (Yp - YcrackTip) * sinTheta0;
+    double yp = -(Xp - XcrackTip) * sinTheta0 + (Yp - YcrackTip) * cosTheta0;
+
+    // 2) Polar coordinates r and theta from local coordinates x and y:
+
+    double r = Math.sqrt(Math.pow(xp, 2.0) + Math.pow(yp, 2.0));
+
+    double theta;
+
+    if (Math.abs(xp) < 1E-6) {
+      theta = 0.0;
+    } else {
+
+      theta = Math.acos(xp / r);
+
+    }
+
+    // Correcting theta in the 3rd and 4th quadrants:
+
+    if (xp < 0 & yp < 0) { // 3rd quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (xp > 0 & yp < 0) { // 4th quadrant
+
+      theta = 2.0 * Math.PI - theta;
+
+    } else if (Math.abs(xp) < 1E-9 & yp < 0) {
+
+      theta = 3.0 * Math.PI / 2.0;
+    }
+
+    // Storing r and theta
+    ArrayList<Double> polarCoords = new ArrayList<Double>();
+    polarCoords.add(r);
+    polarCoords.add(theta);
+
+    return polarCoords;
   }
 
   /**
@@ -2331,6 +2540,54 @@ public class GFemElement extends ParametricElement {
 
   public void setEstimatedErrorZZBD(double estimatedErrorZZBD) {
     this.estimatedErrorZZBD = estimatedErrorZZBD;
+  }
+
+  public boolean isTransferRecovSPR() {
+    return transferRecovSPR;
+  }
+
+  public void setTransferRecovSPR(boolean transferRecovSPR) {
+    this.transferRecovSPR = transferRecovSPR;
+  }
+
+  public double getkI() {
+    return kI;
+  }
+
+  public void setkI(double kI) {
+    this.kI = kI;
+  }
+
+  public double getkII() {
+    return kII;
+  }
+
+  public void setkII(double kII) {
+    this.kII = kII;
+  }
+
+  public IPoint3d getCurrentModelCrackTip() {
+    return currentModelCrackTip;
+  }
+
+  public void setCurrentModelCrackTip(IPoint3d currentModelCrackTip) {
+    this.currentModelCrackTip = currentModelCrackTip;
+  }
+
+  public double getCurrentModelCrackTheta() {
+    return currentModelCrackTheta;
+  }
+
+  public void setCurrentModelCrackTheta(double currentModelCrackTheta) {
+    this.currentModelCrackTheta = currentModelCrackTheta;
+  }
+
+  public Double getEstimatedErrorSPR() {
+    return estimatedErrorSPR;
+  }
+
+  public void setEstimatedErrorSPR(Double estimatedErrorSPR) {
+    this.estimatedErrorSPR = estimatedErrorSPR;
   }
 
   // public boolean isCycle2() {

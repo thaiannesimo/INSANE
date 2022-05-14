@@ -417,6 +417,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       // Cauchy b.c.:
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
+        if (simulationManager.isSprEstimator()) {
+          ((GFemElement) globalElement).setTransferRecovSPR(true);
+        }
+
       }
 
       if (simulationManager.isTransferDiscontinuousStresses()) {
@@ -558,8 +562,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
 
       dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
-      
-      for(Element localElement: localElements) {
+
+      for (Element localElement : localElements) {
         localElement.setElementValues(GFemElement.DUAL_GLOBAL_ELEMENT, dualGlobalElement);
       }
 

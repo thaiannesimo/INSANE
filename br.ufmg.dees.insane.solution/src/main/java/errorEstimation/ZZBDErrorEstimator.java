@@ -207,14 +207,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.setSparseDsError();
   }
 
-  /**
-   * Erases the degrees of freedom associated to the error calculation.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void clearErrorDOFSEnrichedGlobalProblem() {
-    ((GFemModel) this.getModel()).clearErrorDofsZZBD();
-  }
+  
 
   /**
    * This method triggers the error calculation and prints the local and global
@@ -253,7 +246,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Calculating the global error in energy norm:
 
     double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
-    System.out.println("\nGLOBAL ESTIMATED ERROR = " + globalNorms[0]);
+    System.out.println("\nGLOBAL ESTIMATED ERROR (ZZ-BD)= " + globalNorms[0]);
     this.setGlobalEstError(globalNorms[0]);
     this.setGlobalSolutionNorm(globalNorms[1]);
 
@@ -268,7 +261,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // Effectivity index:
 
       double theta = globalNorms[0] / globalExactNorms[0];
-      System.out.println("EFFECTIVITY INDEX = " + theta);
+      System.out.println("EFFECTIVITY INDEX (ZZ-BD) = " + theta);
       this.setEffectivityIndex(theta);
 
       // Local effectivity index:
@@ -302,6 +295,15 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // System.out.printf("\nTime spent in error calculation: " + (endTime -
     // startTime) + " ms \n");
 
+  }
+  
+  /**
+   * Erases the degrees of freedom associated to the error calculation.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorDOFSEnrichedGlobalProblem() {
+    ((GFemModel) this.getModel()).clearErrorDofsZZBD();
   }
 
   /**
@@ -3405,8 +3407,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
 
     double theta0 = 0.0;
-    double XcrackTip = 0.5;
-    double YcrackTip = 0.5;
+    double XcrackTip = 0.0;
+    double YcrackTip = 0.0;
 
     if (this.enrichedGlobalProblem) {
 
