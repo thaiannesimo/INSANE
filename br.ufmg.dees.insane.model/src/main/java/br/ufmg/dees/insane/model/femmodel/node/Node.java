@@ -68,6 +68,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);
 
   /* The possible keys for the Map. */
+  
+  /** The damage of this Node. */
+  public static final String NODAL_DAMAGE_CRACK = "NODAL_DAMAGE_CRACK";
+  
+  /** The damage of this Node. */
+  public static final String DAMAGE_AVERAGE = "DAMAGE_AVERAGE";
 
   /** The stateVariables of this Node. */
   public static final String STATE_VARIABLE = "STATE_VARIABLE";
@@ -296,6 +302,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public PointValues getNodeValues(String key) {
     return (PointValues) nodeValues.get(key);
+  }
+  
+  /**
+   * Returns the node point values.
+   * @param key The key of the point values.
+   * @return The node point values.
+   */
+  public Object getNodeValuesObject(String key) {
+    return nodeValues.get(key);
   }
 
   /**
@@ -530,6 +545,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
     BooleanPointValues isCloned = new BooleanPointValues();
     isCloned.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
+    DoublePointValues nodalDamageCrack = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
     DoublePointValues secondDerivedStateVar = new DoublePointValues();
     DoublePointValues dualVar = new DoublePointValues();
@@ -545,6 +561,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
     }
     this.setNodeValues(Node.IS_CLONED, isCloned);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+    this.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
+    this.setNodeValues(Node.DAMAGE_AVERAGE, 0.0);
     this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
     this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
@@ -559,6 +577,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	BooleanPointValues isCloned = new BooleanPointValues();
 	isCloned.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
+    DoublePointValues nodalDamageCrack = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
     DoublePointValues secondDerivedStateVar = new DoublePointValues();
     DoublePointValues unknowDualVar = new DoublePointValues();
@@ -570,6 +589,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
     }
     this.setNodeValues(Node.IS_CLONED, isCloned);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+    this.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
+    this.setNodeValues(Node.DAMAGE_AVERAGE, 0.0);
     this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
     this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
