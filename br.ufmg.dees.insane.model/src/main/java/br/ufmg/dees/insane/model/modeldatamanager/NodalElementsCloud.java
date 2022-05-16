@@ -26,16 +26,20 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.ListIterator;
-
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.ListIterator;
 
 /**
  * A class representing the elements of a node.
@@ -70,7 +74,9 @@ public class NodalElementsCloud extends ModelDataManager {
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
 	  this.nodeCloud( );
-	  //this.nodalDegeneration();
+	  if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2) {
+	    this.nodalDegeneration();
+	  }
     }
   
   public void getNodeLabel() {
@@ -196,7 +202,7 @@ public class NodalElementsCloud extends ModelDataManager {
     }
   }
   
-  /*public void nodalDegeneration() {
+ public void nodalDegeneration() {
     ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
     while (elementList.hasNext()) {
       Element currentElement = elementList.next();
@@ -206,7 +212,7 @@ public class NodalElementsCloud extends ModelDataManager {
         //Degeneration dgn = (Degeneration)elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
         //dgn.init();
         //dgn.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
-        if(elmNode.getElementNodeValues(Node.NODAL_DEGENERATION) == null) {
+        //if(elmNode.getElementNodeValues(Node.NODAL_DEGENERATION) == null) {
           IPoint3d naturalCoordsC = currentElement.getNaturalCoords(elmNode.getPoint()); 
           double [] coords = naturalCoordsC.getCoords();
           PrescribedDegeneration degeneration = new PrescribedDegeneration();
@@ -220,15 +226,16 @@ public class NodalElementsCloud extends ModelDataManager {
           representation.setCm(currentElement.getConstitutiveModel());
           degeneration.setRepresentation(representation);
           degeneration.setMaterial(currentElement.getDegenerations().get(0).getMaterial());
-          degeneration.setLabel("ND-" + elmNode.getLabel());
+          degeneration.setLabel("ND-" + elmNode.getLabel() + "E" + currentElement.getLabel());
           degeneration.init(); //testar se cv vai ser preenchida//
+          degeneration.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
           //verificar se está sendo atualizada tbm passo a passo;
-          elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration); //como colocar as constitutive variables aqui?
-        }
+          elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);; //como colocar as constitutive variables aqui?
+        //}
         
       }
     }
-  }*/
+  }
   
   public void nodeCloud2( ) { //this method seems to work properly only for triangular elements
 	  ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
