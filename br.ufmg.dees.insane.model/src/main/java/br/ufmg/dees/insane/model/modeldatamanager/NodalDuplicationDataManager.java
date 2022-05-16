@@ -28,11 +28,16 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -60,6 +65,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * List of extra nodes originated of the nodal duplication.
    */
   ArrayList<Node> extraNodeList = new ArrayList<Node>();
+  
+  /**
+   * List of the original nodes that have been duplicated.
+   */
+  ArrayList<Node> originalDuplicatedNodeList = new ArrayList<Node>();
   
   /**
    * List of nodes that are not part of the model anymore.
@@ -94,6 +104,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   @Override
   public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
     if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
+      //this.removingExcessiveStrainElements();
       this.removingFreeElements();
       this.removingOverLimitElements();
     }
@@ -139,11 +150,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                IPoint3d localBarycenter = this.localPoint(referenceNode, barycenter);
                if(localBarycenter.getX() > localReferencePoint.getX()) { 
                 int i = this.getIncidencePosition(currentElm, referenceNode);
-                 if (nodeDuplicated == false) {
+                 if (nodeDuplicated == false) { 
+                 //if (nodeDuplicated == false || (nodeDuplicated == true && referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2)) { //test
                    //it informs that this node has already been duplicated
                    nodeDuplicated = true;
                    ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
-                   newElementNode = this.duplicator(currentNode);
+                   newElementNode = this.duplicator(currentNode, currentElm);
                    System.out.println("Reference node - Label: " + currentNode.getLabel());
                    System.out.println("New node - Label: " +  newElementNode.getLabel());
                    //updating incidence
@@ -151,6 +163,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                    //setting global indexes
                    currentElm.setElementGlobalIndexes();
                    this.getExtraNodeList().add(newElementNode.getNode());
+                   this.getOriginalDuplicatedNodeList().add(referenceNode);
                  } else if (nodeDuplicated == true) {
                    /*if another element contains the reference node and its barycenter is on the right, 
                     * this element must use the same duplicated node as the the other element in same situation*/
@@ -180,9 +193,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
            
         }
     }
-  }
+      DoublePointValues nodalDamageCrack = new DoublePointValues();
+      referenceNode.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
+      }
   this.removingNodeList();
   this.newNodeList();
+  }
+  
+  public void removingExcessiveStrainElements() {
+    ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+    while(elementListIterator.hasNext()) {
+      boolean remove = false;
+      Element currentElement = elementListIterator.next();
+      if(currentElement.elementStrainAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
+        remove = true;
+      }
+      if(remove == true) {
+        this.getRemovingElementList().add(currentElement);
+      }
+    }
   }
   
   public void removingFreeElements() {
@@ -191,9 +220,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       boolean remove = false;
       Element currentElement = elementListIterator.next();
       int aux = 0;
-      if(currentElement.getLabel().equals("1308")) {
+      /*if(currentElement.getLabel().equals("1308")) {
         System.out.println("Get into here!");
-      }
+      }*/
       ListIterator<ElementNode> nodeListIterator = currentElement.getIncidence().listIterator();
       while(nodeListIterator.hasNext()) {
         ElementNode currentNode = nodeListIterator.next();
@@ -292,7 +321,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      this.setRemovingNodeList(new ArrayList<Node>());
    }
    
-   /*public boolean isCracked2(Node referenceNode) {
+   public boolean isCracked(Node referenceNode) { //inserir o teste de def excessiva
      ElementNode referenceElementNode = this.getModel().getElementNode(referenceNode);
      boolean isCracked = false;
      double limit = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit();
@@ -306,9 +335,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
          System.out.println("Phase-field is not an availabe crack criterion!");
        }
      } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
-       if(referenceElementNode.getElementNodeValues(Node.NODAL_DEGENERATION) != null) {
-         PrescribedDegeneration dg = (PrescribedDegeneration) referenceElementNode.getElementNodeValues(Node.NODAL_DEGENERATION).getPointValue(0);
-         double damage = (Double) dg.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);  
+       if(referenceElementNode.getElementNodeValuesObject(Node.NODAL_DEGENERATION) != null) {
+         PrescribedDegeneration degeneration = (PrescribedDegeneration) referenceElementNode.getElementNodeValuesObject(Node.NODAL_DEGENERATION);//está certo isso?
+         degeneration.update();
+         double damage = (Double) degeneration.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);  
          //preciso preencher em cada modelo constitutivo? com o que preencher quando ouver mais de uma variável de dano
          //EX.: DANO VOLUMETRICO SEM SER NAO LOCAL (W_P?)
          if(damage >= limit) {
@@ -319,9 +349,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        }
      }
      return isCracked;
-   }*/
+   }
    
-   public boolean isCracked(Node referenceNode) {
+   public boolean isCracked2(Node referenceNode) {
      boolean isCracked = false;
      double limit = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit();
      if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
@@ -382,8 +412,27 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      matrixRotZ.setElement(1, 0, -sen);
      matrixRotZ.setElement(1, 1, cos);
      matrixRotZ.setElement(2, 2, 1.0);
-     } else {
-       matrixRotZ.setIdentity();
+     } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+       ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+       Node nodeMaxDamage = this.getNodeMaxDamage(nodeCloud);
+       double deltaY = nodeMaxDamage.getY() - referenceNode.getY();
+       double deltaX = nodeMaxDamage.getX() - referenceNode.getX();
+       double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
+       double senTotal = deltaY / h;
+       double cosTotal = deltaX / h;
+       double sen = - cosTotal;
+       double cos = senTotal;
+       if(Math.abs(senTotal) < tolerance) {
+         sen = 0;
+         cos = 1;
+       }  
+       
+       matrixRotZ.setElement(0, 0, cos);
+       matrixRotZ.setElement(0, 1, sen);
+       matrixRotZ.setElement(1, 0, -sen);
+       matrixRotZ.setElement(1, 1, cos);
+       matrixRotZ.setElement(2, 2, 1.0);
+       //matrixRotZ.setIdentity();
      }
      return matrixRotZ;
    }
@@ -401,6 +450,20 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      }
      }
      return nodeMaxPf;
+ }
+   public Node getNodeMaxDamage(ArrayList<Node> nodeCloud) {
+     ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+     Node nodeMaxDamage = nodeCloud.get(0);
+     double damage = 0.0;
+     while(nodeCloudIterator.hasNext()) {
+     Node currentNode = nodeCloudIterator.next();
+     double currentDamage = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
+     if (currentDamage > damage) {
+       damage = currentDamage;
+       nodeMaxDamage = currentNode;
+     }
+     }
+     return nodeMaxDamage;
  }
    
 	  /** This method is responsible to obtain the rotation matrix of an element degeneration
@@ -639,7 +702,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * This method is responsible to duplicate an ElementNode
    */
   @SuppressWarnings("unchecked")
-  public ElementNode duplicator(ElementNode elementNode) throws CloneNotSupportedException{
+  public ElementNode duplicator(ElementNode elementNode, Element currentElement) throws CloneNotSupportedException{
     Node newNode = new Node();
     ElementNode newElementNode = new ElementNode();
     IPoint3d newIPoint3d = new IPoint3d(elementNode.getNode().getPoint().getX(), elementNode.getNode().getPoint().getY(), elementNode.getNode().getPoint().getZ());
@@ -658,6 +721,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     isCloned.addPointValue(true);
     newElementNode.getNode().setNodeValues(Node.IS_CLONED, isCloned);
     //Cloning the traditional hash maps of a node
+    if((Double) elementNode.getNode().getNodeValuesObject(Node.DAMAGE_AVERAGE) != null) {
+      double damage = (Double) elementNode.getNode().getNodeValuesObject(Node.DAMAGE_AVERAGE);
+      newElementNode.getNode().setNodeValues(Node.DAMAGE_AVERAGE, damage);
+    }
+    if((DoublePointValues) elementNode.getNode().getNodeValues(Node.NODAL_DAMAGE_CRACK) != null) {
+      DoublePointValues nodalDamage = new DoublePointValues((DoublePointValues) elementNode.getNode().getNodeValues(Node.NODAL_DAMAGE_CRACK));
+      newElementNode.getNode().setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamage);
+    }
     if((PointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS) != null) {
       PointValues dofLabels = new StringPointValues((StringPointValues) elementNode.getNode().getNodeValues(Node.DOF_LABELS));
       newElementNode.getNode().setNodeValues(Node.DOF_LABELS, dofLabels);
@@ -750,6 +821,27 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       IntPointValues additionalEquations = new IntPointValues((IntPointValues) elementNode.getNode().getNodeValues(Node.ADDITIONAL_EQUATIONS));
       newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS,  additionalEquations);
     }
+    //nodal degeneration
+    if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2){
+      IPoint3d naturalCoordsC = elementNode.getPoint(); 
+      double [] coords = naturalCoordsC.getCoords();
+      PrescribedDegeneration degeneration = new PrescribedDegeneration();
+      Representation representation = new Representation();
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(coords[0]);
+      nc.setCsi2(coords[1]);
+      representation.setNaturalcoords(nc);
+      representation.setCartesianCoords(new IPoint3d (elementNode.getPoint().getCoords()));
+      representation.setAnalysisModel(currentElement.getAnalysisModel());
+      representation.setCm(currentElement.getConstitutiveModel());
+      degeneration.setRepresentation(representation);
+      degeneration.setMaterial(currentElement.getDegenerations().get(0).getMaterial());
+      degeneration.setLabel("ND-" + elementNode.getLabel() + "E" + currentElement.getLabel());
+      degeneration.init(); //testar se cv vai ser preenchida//
+      degeneration.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
+      //verificar se está sendo atualizada tbm passo a passo;
+      elementNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);; //como colocar as constitutive variables aqui?
+    }
     return newElementNode;
   }
 
@@ -774,7 +866,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.extraNodeList = nodeList;
   }
     
-  
+  public ArrayList<Node> getOriginalDuplicatedNodeList() {
+    return originalDuplicatedNodeList;
+  }
+
+  public void setOriginalDuplicatedNodeList(ArrayList<Node> originalDuplicatedNodeList) {
+    this.originalDuplicatedNodeList = originalDuplicatedNodeList;
+  }
+
   public ArrayList<Node> getRemovingNodeList() {
     return removingNodeList;
   }
