@@ -62,7 +62,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
-  private int cont = 0;
+
 
   public void update() throws Exception {
     super.update();
