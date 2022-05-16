@@ -590,6 +590,7 @@
         <xs:element minOccurs="0" ref="BondLawZ" />
         <xs:element minOccurs="0" ref="MomentCurvatureList" />
         <xs:element minOccurs="0" ref="Conductivity" />
+        <xs:element minOccurs="0" ref="CRITICAL_STRAIN" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
         <xs:element minOccurs="0" ref="BETHA_REF" />
@@ -774,6 +775,7 @@
   <xs:element name="CONSTANT_R" type="xs:double" />
   <xs:element name="CONSTANT_S" type="xs:double" />
   <xs:element name="Conductivity" type="xs:double" />
+  <xs:element name="CRITICAL_STRAIN" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
   <xs:element name="BETHA_REF" type="xs:double" />

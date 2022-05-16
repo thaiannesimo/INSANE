@@ -4176,6 +4176,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.CONDUCTIVITY, Double.parseDouble(text));
             }
+         // Read "<Critical strain ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CRITICAL_STRAIN"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Material.CRITICAL_STRAIN, Double.parseDouble(text));
+            }
             // Read "<SpecificHeat ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
             if (!(xmlElement == null)) {

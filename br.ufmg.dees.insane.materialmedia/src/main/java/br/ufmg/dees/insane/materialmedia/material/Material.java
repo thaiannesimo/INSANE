@@ -177,6 +177,9 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
+  
+  /** The maximum strain the material can be submitted. */
+  public static final String CRITICAL_STRAIN = "CRITICAL_STRAIN";
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
