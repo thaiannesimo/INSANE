@@ -195,6 +195,7 @@ public class ScaleColorsComposer implements Composable {
       gl.glVertex3d(t3x, t3y, positionZ);
       gl.glVertex3d(t4x, t4y, positionZ);
       gl.glEnd();
+      
 
       if (palette.size() == 32 || i == (palette.size() - 1)) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
@@ -208,6 +209,13 @@ public class ScaleColorsComposer implements Composable {
         gl.glVertex3d(t3x + 0.25 * lx, t1y, positionZ);
         gl.glEnd();
 
+        if(i==palette.size()-1) {
+        	gl.glBegin(GL2.GL_LINES);
+            gl.glVertex3d(t3x, t1y+ly, positionZ);
+            gl.glVertex3d(t3x + 0.25 * lx, t1y+ly, positionZ);
+            gl.glEnd();
+        }
+        
         gl.glRasterPos3d(t3x + 0.4 * lx, t1y, positionZ);
 
         String value = "";
@@ -216,7 +224,12 @@ public class ScaleColorsComposer implements Composable {
         } else {
           value = f.format(resLimits.get(i));
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+        if(i%2==0) {
+        	glut.glutBitmapString(GLUT.BITMAP_9_BY_15, value);
+        }else if(i==palette.size()-1) {
+        	gl.glRasterPos3d(t3x + 0.4 * lx, t1y+ly, positionZ);
+        	glut.glutBitmapString(GLUT.BITMAP_9_BY_15, resLimits.get(i)+"");
+        }
       }
       if (palette.size() == 8) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
@@ -230,6 +243,13 @@ public class ScaleColorsComposer implements Composable {
         gl.glVertex3d(t3x + 0.25 * lx, t1y, positionZ);
         gl.glEnd();
 
+        if(i==palette.size()-1) {
+        	gl.glBegin(GL2.GL_LINES);
+            gl.glVertex3d(t3x, t1y+ly, positionZ);
+            gl.glVertex3d(t3x + 0.25 * lx, t1y+ly, positionZ);
+            gl.glEnd();
+        }
+        
         gl.glRasterPos3d(t3x + 0.4 * lx, t1y, positionZ);
 
         String value = "";
@@ -238,7 +258,12 @@ public class ScaleColorsComposer implements Composable {
         } else {
           value = f.format(resLimits.get(i));
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+        
+        	glut.glutBitmapString(GLUT.BITMAP_9_BY_15, value);
+       if(i==palette.size()-1) {
+        	gl.glRasterPos3d(t3x + 0.4 * lx, t1y+ly, positionZ);
+        	glut.glutBitmapString(GLUT.BITMAP_9_BY_15, resLimits.get(i)+"");
+        }
       }
 
     }
@@ -341,7 +366,7 @@ public class ScaleColorsComposer implements Composable {
             value = f.format(resLimits.get(i));
           }
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
+        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_18, value.replace(",", ""));
       }
       if (palette.size() == 8) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
