@@ -115,6 +115,7 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    if( (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> matrix = new ArrayList<Object>();
@@ -168,6 +169,7 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
     Tensor nlStrain = new Tensor(2);
     nlStrain.setTensor(nonLocalMatrix);
     cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR,nlStrain);
+    }
   }
   
   @Override
