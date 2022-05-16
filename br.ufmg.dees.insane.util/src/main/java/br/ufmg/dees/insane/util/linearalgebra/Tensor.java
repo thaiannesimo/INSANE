@@ -3188,5 +3188,21 @@ public class Tensor implements Serializable {
     
     return 0;
   }
+  
+  /** This method returns the first invariant of strain/stress
+   * @return double first invariant = a00 + a11 + a22
+   */
+  public double firstInvariant() {
+    int order = this.order;
+    int aux = 0;
+    double sum = 0;
+    while(aux < order) {
+      double currentTerm = this.getElement(aux, aux);
+      sum = sum + currentTerm;
+      aux = aux + 1;
+    }
+    double firstInvariant = sum / order;
+    return firstInvariant;
+  }
 
 }
