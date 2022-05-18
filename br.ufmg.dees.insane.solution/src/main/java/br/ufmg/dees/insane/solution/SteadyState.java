@@ -644,10 +644,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       if (assembler instanceof XigaAssembler) {
 
-        XigaElement aux;
+        XigaElement aux = new XigaElement();
+        XigaElement father = new XigaElement();
         if (i == 0) {
-          aux = (XigaElement) assembler.getModel().getElementsList().get(36);
-          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          father = (XigaElement) assembler.getModel().getElementsList().get(36);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
           while (novoLe.hasNext()) {
 
@@ -658,8 +659,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
             }
           }
         } else {
-          aux = (XigaElement) assembler.getModel().getElementsList().get(36);
-          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          father = (XigaElement) assembler.getModel().getElementsList().get(36);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           while (novoLe.hasNext()) {
             Element aux3 = novoLe.next();
 
