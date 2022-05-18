@@ -312,8 +312,8 @@ public class XigaAssembler extends IgaAssembler {
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
-      System.out.println("Matriz e: " + element.getLabel());
-      System.out.println(e);
+      //System.out.println("Matriz e: " + element.getLabel());
+      //System.out.println(e);
 
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
@@ -422,11 +422,20 @@ public class XigaAssembler extends IgaAssembler {
     ListIterator<Node> nodes = ((IgaModel) this.getModel()).getNodesList().listIterator();
     while (nodes.hasNext()) {
       node = ((IgaControlPoint) nodes.next());
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+      /*for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
           node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
+      }*/
+      ArrayList<Double> tempStateVariable = new ArrayList<Double>();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          tempStateVariable.add(xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        } else if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+          tempStateVariable.add(0.0);
+        }
       }
+      node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(tempStateVariable);
     }
   }
 
@@ -685,8 +694,8 @@ public class XigaAssembler extends IgaAssembler {
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
 
-        System.out.println("Matriz Rpm: " + element.getLabel());
-        System.out.println(rpm);
+        //System.out.println("Matriz Rpm: " + element.getLabel());
+        //System.out.println(rpm);
 
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
@@ -710,8 +719,6 @@ public class XigaAssembler extends IgaAssembler {
       HashMap<Element, ArrayList<ElementValue>> elmap = ((IgaModel) this.getModel()).getRestraints(rCase.getLabel()).getElmLineValues();
 
       // getLoading(lcase.getLabel()).getElmLineLoads();
-
-      System.out.println("Deu ruim");
 
       Set<Element> elmLineKeys = elmap.keySet();
       Iterator<Element> elmLineIter = elmLineKeys.iterator();

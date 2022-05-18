@@ -159,7 +159,7 @@ public class XigaElement extends ParametricElement {
   public IVector getPointInternalVariables(double[] a) {
 
     // Quem chama aqui é o filho! this = filho
-    
+
     XigaElement e;
     if (((XigaElement) this).isStep3()) {
       XigaElement elementFather = ((XigaElement) this.getElementValues("GLOBAL_ELEMENT"));
@@ -170,7 +170,14 @@ public class XigaElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do pai, para a multiplicação bxdispl ser correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
+                                                                                               // pai,
+                                                                                               // para
+                                                                                               // a
+                                                                                               // multiplicação
+                                                                                               // bxdispl
+                                                                                               // ser
+                                                                                               // correta.
     t.setIdentity();
 
     // Aqui o filho tem que chamar os métodos, para calcular B do pai
@@ -651,10 +658,11 @@ public class XigaElement extends ParametricElement {
     this.setProblemDriver();
 
     // setting local elements - //GMF
-    // ArrayList<Element> localElements = new ArrayList<Element>();
-    // localElements.add(this);
-    // this.setElementValues("LOCAL_ELEMENTS", localElements);
-
+    if (this.getElementValues("LOCAL_ELEMENTS") == null) {
+      ArrayList<Element> localElements = new ArrayList<Element>();
+      localElements.add(this);
+      this.setElementValues("LOCAL_ELEMENTS", localElements);
+    }
   }
 
   /**

@@ -280,8 +280,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + ngl);
 
         double strainEnergy2 = 0.0;
-        IMatrix originalDerivedShapeFunction = new IMatrix();
-        for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
+        //IMatrix originalDerivedShapeFunction = new IMatrix();
+        /*for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
           Element aux = this.getAssembler().getModel().getElementsList().get(i);
           ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
           PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
@@ -304,7 +304,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
             strainEnergyElement += u;
           }
           // System.out.println( strainEnergyElement);
-        }
+        }*/
         System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
@@ -462,6 +462,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
         }
         System.out.println("Strain Energy new = " + strainEnergy2);
       }
+      
+
+
+
+
 
       // Fim Karla doutorado
 
@@ -604,4 +609,127 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return despilacement;
   }
 
+  public void calculateDisplacement() {
+    System.out.println("Deslocamentos");
+
+    for (int i = 0; i < 2; i++) {
+      double[] b = { 0, 0, 0 };
+
+      if (i == 0) {
+        b[0] = 10;
+        b[1] = 10.001;
+        b[2] = 0;
+      } else {
+        b[0] = 10;
+        b[1] = 9.999;
+        b[2] = 0;
+      }
+
+      if (assembler instanceof XigaAssembler) {
+
+        XigaElement aux;
+        if (i == 0) {
+          aux = (XigaElement) assembler.getModel().getElementsList().get(36);
+        } else {
+          aux = (XigaElement) assembler.getModel().getElementsList().get(24);
+
+        }
+        IMatrix nFinal = new IMatrix(3, aux.getNumberOfDegreesOfFreedom() / 3);
+
+        double[] natCoordInGlobalElement = aux.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
+
+        nFinal = ((EnrichedShapeXiga) aux.getShape()).getShapeFunction(natCoordInGlobalElement, aux);
+
+        IVector dis = new IVector(aux.getStateVariables());
+
+        int tamanho = dis.getSize() / 2;
+
+        IMatrix dis2 = new IMatrix(2, tamanho);
+        for (int k = 0; k < tamanho; k++) {
+
+          dis2.setElement(0, k, dis.getElement(2 * k));
+          dis2.setElement(1, k, dis.getElement(2 * k + 1));
+          // dis2.setElement(2, k, dis.getElement(3*k+2));
+
+        }
+
+        IVector nEmX = nFinal.getRowInVectorForm(0);
+        IVector deslocU = dis2.getRowInVectorForm(0);
+        double nXdU = nEmX.dot(deslocU);
+
+        IVector nEmY = nFinal.getRowInVectorForm(1);
+        IVector deslocV = dis2.getRowInVectorForm(1);
+        double nYdV = nEmY.dot(deslocV);
+
+        // IVector nEmZ = nFinal.getRowInVectorForm(2);
+        // IVector deslocW = dis2.getRowInVectorForm(2);
+        // double nZdW = nEmZ.dot(deslocW);
+
+        IVector result = new IVector(2);
+
+        result.setElement(0, nXdU);
+        result.setElement(1, nYdV);
+        // result.setElement(2, nZdW);
+
+        System.out.println((i + 1) + ": " + result);
+      } else if (assembler instanceof GFemAssembler) {
+        if (i == 0) {
+          b[0] = 10;
+          b[1] = 0.001;
+          b[2] = 0;
+        } else {
+          b[0] = 10;
+          b[1] = -0.001;
+          b[2] = 0;
+        }
+        GFemElement aux;
+        if (i == 0) {
+          aux = (GFemElement) assembler.getModel().getElementsList().get(20);
+        } else {
+          aux = (GFemElement) assembler.getModel().getElementsList().get(25);
+
+        }
+        IMatrix nFinal = new IMatrix(3, aux.getNumberOfDegreesOfFreedom() / 3);
+
+        double[] natCoordInGlobalElement = aux.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
+
+        nFinal = ((EnrichedShape) aux.getShape()).getShapeFunction(natCoordInGlobalElement, aux);
+
+        IVector dis = new IVector(aux.getStateVariables());
+
+        int tamanho = dis.getSize() / 2;
+
+        IMatrix dis2 = new IMatrix(2, tamanho);
+        for (int k = 0; k < tamanho; k++) {
+
+          dis2.setElement(0, k, dis.getElement(2 * k));
+          dis2.setElement(1, k, dis.getElement(2 * k + 1));
+          // dis2.setElement(2, k, dis.getElement(3*k+2));
+
+        }
+
+        IVector nEmX = nFinal.getRowInVectorForm(0);
+        IVector deslocU = dis2.getRowInVectorForm(0);
+        double nXdU = nEmX.dot(deslocU);
+
+        IVector nEmY = nFinal.getRowInVectorForm(1);
+        IVector deslocV = dis2.getRowInVectorForm(1);
+        double nYdV = nEmY.dot(deslocV);
+
+        // IVector nEmZ = nFinal.getRowInVectorForm(2);
+        // IVector deslocW = dis2.getRowInVectorForm(2);
+        // double nZdW = nEmZ.dot(deslocW);
+
+        IVector result = new IVector(2);
+
+        result.setElement(0, nXdU);
+        result.setElement(1, nYdV);
+        // result.setElement(2, nZdW);
+
+        System.out.println((i + 1) + ": " + result);
+      }
+
+    }
+
+  }
 }

@@ -138,7 +138,7 @@ public class GlobalSetuperXiga extends GlobalSetuper {
     // LocalSetuperGfem class.
     if (!simulationManager.isAdaptiveLocalModel()) {
 
-      ArrayList<IPoint3d> polygonVertices = ((LocalSetuperXiga) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+      /*ArrayList<IPoint3d> polygonVertices = ((LocalSetuperXiga) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
 
       int numberOfGlobalNodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumberOfNodes();
 
@@ -154,11 +154,18 @@ public class GlobalSetuperXiga extends GlobalSetuper {
 
         }
 
-      }
-      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("30"));
-      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("36"));
-      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("42"));
-      
+      }*/
+      /*globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("30"));*/ //Modelo real
+    
+    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("40"));
+    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("41"));
+    
+    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("42"));
+    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("47"));
+    
+    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("48"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("49"));
+           
       /*
        * ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperXiga)
        * simulationManager.getLocalProblemSetuper()).

@@ -309,8 +309,8 @@ public class IgaAssembler extends FemAssembler {
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's
       // equivalent DualVariable vector
-      System.out.println("Matriz e: "+element.getLabel());
-      System.out.println(e);
+      //System.out.println("Matriz e: "+element.getLabel());
+      //System.out.println(e);
       
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
@@ -662,8 +662,8 @@ public class IgaAssembler extends FemAssembler {
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         
-        System.out.println("Matriz Rpm: "+element.getLabel());
-        System.out.println(rpm);
+        //System.out.println("Matriz Rpm: "+element.getLabel());
+        //System.out.println(rpm);
         
         
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
@@ -688,8 +688,6 @@ public class IgaAssembler extends FemAssembler {
       HashMap<Element, ArrayList<ElementValue>> elmap = ((IgaModel) this.getModel()).getRestraints(rCase.getLabel()).getElmLineValues();
 
       // getLoading(lcase.getLabel()).getElmLineLoads();
-
-      System.out.println("Deu ruim");
 
       Set<Element> elmLineKeys = elmap.keySet();
       Iterator<Element> elmLineIter = elmLineKeys.iterator();

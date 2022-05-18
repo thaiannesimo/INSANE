@@ -87,9 +87,9 @@ public class GlobalLocalLinearTestePersistenceOriginal {
                                                                                 // n2
     simulationManager.setLocalProblemHeight(8);
     simulationManager.setLocalProblemWidth(6);
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    // simulationManager.setKappaParameter(1E4);
+    simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
 
     // Label
@@ -175,6 +175,8 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     simulationManager.setGlobalSolverType(1);
     simulationManager.setLocalSolverType(1);
+    simulationManager.setMeshRefinementType("PointBasedMesh");
+    simulationManager.setAdaptiveLocalModel(false);
 
   } // end setUp
 

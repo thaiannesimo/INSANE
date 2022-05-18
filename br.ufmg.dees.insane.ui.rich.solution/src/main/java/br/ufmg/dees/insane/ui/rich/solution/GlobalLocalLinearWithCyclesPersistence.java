@@ -8,6 +8,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
@@ -25,7 +27,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\Arquivo";
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalGFEM";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -86,7 +88,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setLocalSolverType(1); // manter = 1
     simulationManager.setGlobalSolverType(1); // manter = 1
 
-//    simulationManager.setKappaParameter(1e5);
+    // simulationManager.setKappaParameter(1e5);
     simulationManager.setPenaltyParameter(1E10); // via Dirichlet
 
     simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
@@ -96,9 +98,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Polígono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 4.0, 0.0));
-    simulationManager.setLocalProblemHeight(1.0);
-    simulationManager.setLocalProblemWidth(1.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7.0, 0.0, 0.0));
+    simulationManager.setLocalProblemHeight(8.0);
+    simulationManager.setLocalProblemWidth(6.0);
 
     // Número de ciclos:
 
@@ -128,7 +130,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
+    deg.setThickness(0.10);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
@@ -137,6 +139,30 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Enrichment
 
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+
+    /*CrackEnrichmentMode1 enrichC1 = new CrackEnrichmentMode1();
+    enrichC1.setLabel("crackI");
+    enrichC1.setLambda(0.5);
+
+    ArrayList<Double> initialPoint = new ArrayList<Double>();
+    initialPoint.add(8.01);
+    initialPoint.add(0.01);
+    initialPoint.add(0.0);
+
+    enrichC1.setInitialPoint(initialPoint);
+    enrichC1.setQ(0.333333333);
+    enrichC1.setTheta0(3.14159265358);
+    enrichList.add(enrichC1);
+
+    CrackEnrichmentMode2 enrichC2 = new CrackEnrichmentMode2();
+    enrichC2.setLabel("crackII");
+    enrichC2.setLambda(0.5);
+
+    enrichC2.setInitialPoint(initialPoint);
+    enrichC2.setQ(-1.000000);
+    enrichC2.setTheta0(3.14159265358);
+    enrichList.add(enrichC2);*/
+
     simulationManager.setLocalEnrichmentsList(enrichList);
 
   } // end setUp

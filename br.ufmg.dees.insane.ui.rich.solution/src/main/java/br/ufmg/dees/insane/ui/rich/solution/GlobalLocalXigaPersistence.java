@@ -30,7 +30,7 @@ public class GlobalLocalXigaPersistence {
   // static final String ROOT_PATH =
   // "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
-  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocal";
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalXIGA\\GlobalMaisRefinado";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -93,9 +93,11 @@ public class GlobalLocalXigaPersistence {
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(false);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7, 10, 0.0));
-    simulationManager.setLocalProblemHeight(8);
-    simulationManager.setLocalProblemWidth(6);
+    //simulationManager.setLocalProblemCenterPoint(new IPoint3d(7, 10, 0.0)); Modelo real
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7.5, 10, 0.0));
+    //simulationManager.setLocalProblemHeight(8); Modelo real
+    simulationManager.setLocalProblemHeight(5.45454545);
+    simulationManager.setLocalProblemWidth(5);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -125,7 +127,7 @@ public class GlobalLocalXigaPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
+    deg.setThickness(0.10);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");

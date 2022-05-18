@@ -84,8 +84,8 @@ public class HRefinament2D {
         count1 = count1 + numberOfControlPointX + 1;
         count2 = count2 + numberOfControlPointX;
       }
-      System.out.println(controlPointsNew);
-      System.out.println(weightsNew);
+      //System.out.println(controlPointsNew);
+      //System.out.println(weightsNew);
       this.setControlPointsNew(controlPointsNew);
       this.setWeightsNew(weightsNew);
     }
@@ -159,8 +159,8 @@ public class HRefinament2D {
 
       // count1 = count1 + numberOfControlPointY + 1;
       // count2 = count2 + numberOfControlPointY;
-      System.out.println(controlPointsNew);
-      System.out.println(weightsNew);
+      //System.out.println(controlPointsNew);
+      //System.out.println(weightsNew);
       this.setControlPointsNew(controlPointsNew);
       this.setWeightsNew(weightsNew);
     }

@@ -138,8 +138,11 @@ public class SetuperTest {
     glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
     this.glsm.setKappaParameter(0);
-    this.glsm.setPenaltyParameter(1E10);
+    //Karla doutorado
+    //this.glsm.setPenaltyParameter(1E10);
+    this.glsm.setPenaltyParameter(1E5);
 
+    //Karla doutorado
     glsm.setMeshRefinementType("PointBasedMesh");
 
     // Label

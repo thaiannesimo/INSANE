@@ -141,11 +141,22 @@ public class LocalSetuperGfem extends LocalSetuper {
           // If the element has at least one node inside the polygon, it is
           // added to globalElementsForLocalModel.
 
+          //Karla doutorado (Não funciona para em cima da aresta)
+          
+         /* if (ComputationalGeometry.isPointInPolygon(globalElement.getNode(i),polygonVertices)) {
+            globalElementsForLocalModel.add(globalElement);
+            break;
+          }*/
+          
           if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
             globalElementsForLocalModel.add(globalElement);
             break;
           }
+          
+          //Karla doutorado (Não funciona para em cima da aresta)
 
+          
+          
         }
       }
     }

@@ -2526,8 +2526,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
       IPoint3d aux = new IPoint3d();
 
-      aux.setX(Math.round(cN2.getElement(i, 0)));
-      aux.setY(Math.round(cN2.getElement(i, 1)));
+      //aux.setX(Math.round(cN2.getElement(i, 0)));
+      //aux.setY(Math.round(cN2.getElement(i, 1)));
+      
+      aux.setX(cN2.getElement(i, 0));
+      aux.setY(cN2.getElement(i, 1));
 
       verticesIPoint.add(aux);
     }

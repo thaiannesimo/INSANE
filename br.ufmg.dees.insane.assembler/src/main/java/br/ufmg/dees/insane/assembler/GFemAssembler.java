@@ -460,6 +460,11 @@ public class GFemAssembler extends FemAssembler {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
+        
+        if(element.getLabel().equals("29")) {
+          System.out.println("Aqui");
+        }
+        
         int[] redEquations = this.getElementEquations(element);
         IVector rpm = ((GFemElement) element).getRpm();
         rpm.scale(penaltyFactor);

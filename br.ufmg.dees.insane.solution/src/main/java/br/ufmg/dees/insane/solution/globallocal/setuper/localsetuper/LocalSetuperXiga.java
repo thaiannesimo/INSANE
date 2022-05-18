@@ -126,23 +126,29 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    IVector knotsToBeInsertedX = new IVector(5);
-    knotsToBeInsertedX.setElement(0, 0.166);
-    knotsToBeInsertedX.setElement(1, 0.332);
-    knotsToBeInsertedX.setElement(2, 0.5);
-    knotsToBeInsertedX.setElement(3, 0.664);
-    knotsToBeInsertedX.setElement(4, 0.830);
+    IVector knotsToBeInsertedX = new IVector(8);
+    knotsToBeInsertedX.setElement(0, 0.1111);
+    knotsToBeInsertedX.setElement(1, 0.2222);
+    knotsToBeInsertedX.setElement(2, 0.3333);
+    knotsToBeInsertedX.setElement(3, 0.4444);
+    knotsToBeInsertedX.setElement(4, 0.5555);
+    knotsToBeInsertedX.setElement(5, 0.6666);
+    knotsToBeInsertedX.setElement(6, 0.7777);
+    knotsToBeInsertedX.setElement(7, 0.8888);
 
-    IVector knotsToBeInsertedY = new IVector(7);
-    knotsToBeInsertedY.setElement(0, 0.125);
-    knotsToBeInsertedY.setElement(1, 0.25);
-    knotsToBeInsertedY.setElement(2, 0.375);
-    knotsToBeInsertedY.setElement(3, 0.5);
-    knotsToBeInsertedY.setElement(4, 0.625);
-    knotsToBeInsertedY.setElement(5, 0.75);
-    knotsToBeInsertedY.setElement(6, 0.875);
+    /*
+     * IVector knotsToBeInsertedY = new IVector(7);
+     * knotsToBeInsertedY.setElement(0, 0.125); knotsToBeInsertedY.setElement(1,
+     * 0.25); knotsToBeInsertedY.setElement(2, 0.375);
+     * knotsToBeInsertedY.setElement(3, 0.5); knotsToBeInsertedY.setElement(4,
+     * 0.625); knotsToBeInsertedY.setElement(5, 0.75);
+     * knotsToBeInsertedY.setElement(6, 0.875);
+     */ // Modelo real
 
-    localModel.setpRefinament(2);
+    IVector knotsToBeInsertedY = knotsToBeInsertedX;
+
+    // localModel.setpRefinament(2); Modelo real
+    localModel.setpRefinament(0);
     localModel.setPoly(1);
     localModel.setKnotsToBeInsertedX(knotsToBeInsertedX);
     localModel.setKnotsToBeInsertedY(knotsToBeInsertedY);
@@ -419,57 +425,62 @@ public class LocalSetuperXiga extends LocalSetuper {
       }
     }
 
-    ArrayList<String> nodesToBeEnriched = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
 
-    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+    /*
+     * ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>(); IPoint3d
+     * x1 = new IPoint3d(5.9, 8, 0); IPoint3d x2 = new IPoint3d(10, 8, 0);
+     * IPoint3d y1 = new IPoint3d(5.9, 12, 0); IPoint3d y2 = new IPoint3d(10,
+     * 12, 0); polygonVertices.add(x1); polygonVertices.add(x2);
+     * polygonVertices.add(y2); polygonVertices.add(y1); int numberOfLocalNodes
+     * = model.getNumberOfNodes(); for (int k = 0; k < numberOfLocalNodes; k++)
+     * { Node aux = model.getNodesList().get(k); if
+     * (ComputationalGeometry.isPointInOrOnPolygon(aux.getPoint(),
+     * polygonVertices)) { if (!nodesToBeEnriched.contains(aux.getLabel())) {
+     * nodesToBeEnriched.add(aux.getLabel()); } } }
+     * System.out.println("Number of local Nodes Enriched: "+
+     * nodesToBeEnriched.size());
+     */ // Modelo real
 
-    IPoint3d x1 = new IPoint3d(5.9, 8, 0);
-    IPoint3d x2 = new IPoint3d(10, 8, 0);
-    IPoint3d y1 = new IPoint3d(5.9, 12, 0);
-    IPoint3d y2 = new IPoint3d(10, 12, 0);
-    
-    polygonVertices.add(x1);
-    polygonVertices.add(x2);
-    polygonVertices.add(y2);
-    polygonVertices.add(y1);
+    nodesToBeEnrichedHeaviside.add("48");
+    nodesToBeEnrichedHeaviside.add("49");
+    nodesToBeEnrichedHeaviside.add("50");
+    nodesToBeEnrichedHeaviside.add("58");
+    nodesToBeEnrichedHeaviside.add("59");
+    nodesToBeEnrichedHeaviside.add("60");
+    nodesToBeEnrichedCrack.add("46");
+    nodesToBeEnrichedCrack.add("47");
+    nodesToBeEnrichedCrack.add("56");
+    nodesToBeEnrichedCrack.add("57");
 
-    int numberOfLocalNodes = model.getNumberOfNodes();
-
-    for (int k = 0; k < numberOfLocalNodes; k++) {
-
-      Node aux = model.getNodesList().get(k);
-
-      if (ComputationalGeometry.isPointInOrOnPolygon(aux.getPoint(), polygonVertices)) {
-        if (!nodesToBeEnriched.contains(aux.getLabel())) {
-          nodesToBeEnriched.add(aux.getLabel());
-
-        }
-
-      }
-
-    }
-    
-    System.out.println("Number of local Nodes Enriched: "+ nodesToBeEnriched.size());
-
-    // nodesToBeEnriched.add("25");
-    // nodesToBeEnriched.add("26");
-    // nodesToBeEnriched.add("27");
-    // nodesToBeEnriched.add("28");
+    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
+    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
 
     for (int i = 0; i < model.getNumberOfNodes(); i++) {
       ArrayList<EnrichmentType> enrichmentNodeList = new ArrayList<EnrichmentType>();
       Node aux = model.getNodesList().get(i);
 
-      int numberOfEnrichment = ((XigaModel) model).getEnrichList().size();
-      for (int k = 0; k < numberOfEnrichment; k++) {
-        EnrichmentType enrich = ((XigaModel) model).getEnrichList().get(k);
+      EnrichmentType enrichHeaviside = ((XigaModel) model).getEnrichmentType("Sign");
+      EnrichmentType enrichCrackI = ((XigaModel) model).getEnrichmentType("crackI");
+      EnrichmentType enrichCrackII = ((XigaModel) model).getEnrichmentType("crackII");
 
-        int numberOfNodesenrich = nodesToBeEnriched.size();
-        for (int l = 0; l < numberOfNodesenrich; l++) {
+      int numberOfNodesenrichHeaviside = nodesToBeEnrichedHeaviside.size();
+      for (int l = 0; l < numberOfNodesenrichHeaviside; l++) {
 
-          if (nodesToBeEnriched.get(l).equals(aux.getLabel())) {
-            enrichmentNodeList.add(enrich);
-          }
+        if (nodesToBeEnrichedHeaviside.get(l).equals(aux.getLabel())) {
+          enrichmentNodeList.add(enrichHeaviside);
+
+        }
+
+      }
+
+      int numberOfNodesenrichCrack = nodesToBeEnrichedCrack.size();
+      for (int l = 0; l < numberOfNodesenrichCrack; l++) {
+
+        if (nodesToBeEnrichedCrack.get(l).equals(aux.getLabel())) {
+          enrichmentNodeList.add(enrichCrackI);
+          enrichmentNodeList.add(enrichCrackII);
 
         }
 
@@ -631,7 +642,7 @@ public class LocalSetuperXiga extends LocalSetuper {
      * newShape.setOriginalShape(oldShape); shape = newShape; }
      */
 
-    int[] integrationOrder = { 1, 1, 0 };
+    int[] integrationOrder = { 2, 2, 0 };
     ConstitutiveModel constitutiveModel = simulationManager.getLocalConstitutiveModel();
     Degeneration degeneration = simulationManager.getLocalDegeneration();
     AnalysisModel analysisModel = simulationManager.getLocalAnalysisModel();
@@ -680,6 +691,15 @@ public class LocalSetuperXiga extends LocalSetuper {
         String node = Integer.toString(value);
 
         elm.addNode(model.getNode(node));
+      }
+
+      for (int num = 0; num < elm.getIncidence().size(); num++) {
+
+        if (((XigaElement) elm).getIncidence().get(num).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size() != 0) {
+          int[] integrationOrderEnrich = { 4, 4, 0 };
+          ((ParametricElement) elm).setIntegrationOrder(integrationOrderEnrich);
+          break;
+        }
       }
 
       if (model instanceof IgaModel) {
@@ -811,8 +831,10 @@ public class LocalSetuperXiga extends LocalSetuper {
         for (int k = 0; k < 4; k++) {
 
           IPoint3d aux = new IPoint3d();
-          aux.setX(Math.round(cN2.getElement(k, 0)));
-          aux.setY(Math.round(cN2.getElement(k, 1)));
+          // aux.setX(Math.round(cN2.getElement(k, 0)));
+          // aux.setY(Math.round(cN2.getElement(k, 1)));
+          aux.setX(cN2.getElement(k, 0));
+          aux.setY(cN2.getElement(k, 1));
           edgesList.add(aux);
 
         }
@@ -843,8 +865,12 @@ public class LocalSetuperXiga extends LocalSetuper {
               break;
 
           }
-          if (nodeAux1.getX() == 4 && nodeAux2.getX() == 4 || nodeAux1.getY() == 6 && nodeAux2.getY() == 6 || nodeAux1.getY() == 14 && nodeAux2.getY() == 14) {
+          // if (nodeAux1.getX() == 5 && nodeAux2.getX() == 5 || nodeAux1.getY()
+          // == 7.2727 && nodeAux2.getY() == 7.4242 || nodeAux1.getY() ==
+          // 12.7272 && nodeAux2.getY() == 12.7272) {
 
+          if (Math.abs(nodeAux1.getX() - 5) < 1e-5 && Math.abs(nodeAux2.getX() - 5) < 1e-5 || Math.abs(nodeAux1.getY() - 7.272727) < 1e-5 && Math.abs(nodeAux2.getY() - 7.272727) < 1e-5
+              || Math.abs(nodeAux1.getY() - 12.727272) < 1e-5 && Math.abs(nodeAux2.getY() - 12.727272) < 1e-5) {
             boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
 
           } else {
@@ -891,27 +917,35 @@ public class LocalSetuperXiga extends LocalSetuper {
           int cont = 0;
 
           ArrayList<IPoint3d> globalElementVertices = globalElement.getVerticesXiga1();
+          ArrayList<IPoint3d> localElementVertices = localElement.getVerticesXiga2();
 
-          for (int i = 0; i < localElement.getVerticesXiga2().size(); i++) {
-            IPoint3d localVertex = localElement.getVerticesXiga2().get(i);
+          IPoint3d centroid = new IPoint3d();
 
-            // localElement is not contained in globalElement if at least one
-            // vertex is outside the polygon defined by the globalElement
-            // vertices.
-            // if
-            // (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices,
-            // localVertex)) {
-            if (!ComputationalGeometry.isPointInOrOnPolygon(localVertex, globalElementVertices)) {
-              cont++;
-            }
+          double x = ((localElementVertices.get(1).getX() - localElementVertices.get(0).getX()) / 2) + localElementVertices.get(0).getX();
+          double y = ((localElementVertices.get(2).getY() - localElementVertices.get(0).getY()) / 2) + localElementVertices.get(0).getY();
 
-          }
+          centroid.setX(x);
+          centroid.setY(y);
 
-          if (cont == 0) {
+          if (ComputationalGeometry.isPointInOrOnPolygon(centroid, globalElementVertices)) {
             localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
             break;
 
           }
+
+          /*
+           * for (int i = 0; i < localElement.getVerticesXiga2().size(); i++) {
+           * IPoint3d localVertex = localElement.getVerticesXiga2().get(i); //
+           * localElement is not contained in globalElement if at least one //
+           * vertex is outside the polygon defined by the globalElement //
+           * vertices. // if //
+           * (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(
+           * globalElementVertices, // localVertex)) { if
+           * (!ComputationalGeometry.isPointInOrOnPolygon(localVertex,
+           * globalElementVertices)) { cont++; } } if (cont == 0) {
+           * localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
+           * break; }
+           */
         }
 
       }
@@ -1034,33 +1068,41 @@ public class LocalSetuperXiga extends LocalSetuper {
       cN2.setColumn(0, xList);
       cN2.setColumn(1, yList);
 
-      for (int i = 0; i < cN2.getNumRow(); i++) {
+      // for (int i = 0; i < cN2.getNumRow(); i++) {
 
-        // If the element has at least one node inside the polygon, it is
-        // added to globalElementsForLocalModel.
+      // If the element has at least one node inside the polygon, it is
+      // added to globalElementsForLocalModel.
 
-        // transformar
+      // transformar
 
-        IPoint3d pointAux = new IPoint3d();
-        pointAux.setX(cN2.getElement(i, 0));
-        pointAux.setY(cN2.getElement(i, 1));
-        pointAux.setZ(0);
+      IPoint3d centroid = new IPoint3d();
 
-        // Node nodeAux = new Node();
-        // nodeAux.setPoint(pointAux);
+      double x = ((cN2.getElement(1, 0) - cN2.getElement(0, 0)) / 2) + cN2.getElement(0, 0);
+      double y = ((cN2.getElement(2, 1) - cN2.getElement(0, 1)) / 2) + cN2.getElement(0, 1);
 
-        // nodeAux.setX(cN2.getElement(i, 0));
-        // nodeAux.setY(cN2.getElement(i, 1));
+      centroid.setX(x);
+      centroid.setY(y);
 
-        // Mudei o método do Humberto (RayCasting) para o basico do Leandro
+      /*
+       * IPoint3d pointAux = new IPoint3d(); pointAux.setX(cN2.getElement(i,
+       * 0)); pointAux.setY(cN2.getElement(i, 1)); pointAux.setZ(0);
+       */
 
-        if (ComputationalGeometry.isPointInPolygon(pointAux, polygonVertices)) {
-          globalElementsForLocalModel.add(globalElement);
-          break;
-        }
+      // Node nodeAux = new Node();
+      // nodeAux.setPoint(pointAux);
+
+      // nodeAux.setX(cN2.getElement(i, 0));
+      // nodeAux.setY(cN2.getElement(i, 1));
+
+      // Mudei o método do Humberto (RayCasting) para o basico do Leandro
+
+      if (ComputationalGeometry.isPointInPolygon(centroid, polygonVertices)) {
+        globalElementsForLocalModel.add(globalElement);
 
       }
+
     }
+    // }
     // }
     return globalElementsForLocalModel;
 

@@ -17468,9 +17468,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         ref.makePRefinamentB2D();
 
-        System.out.println(ref.getqW());
-        System.out.println(ref.getuH());
-        System.out.println(ref.getWeightsNew());
+        //System.out.println(ref.getqW());
+        //System.out.println(ref.getuH());
+        //System.out.println(ref.getWeightsNew());
 
       }
       if (round == 2) {
@@ -17599,6 +17599,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
         }
 
+        System.out.println(refY.getControlPointsNew());
+        System.out.println(refY.getWeightsNew());
+        System.out.println(refY.getKnotVectorNewXi());
+        System.out.println(refY.getKnotVectorNewEta());
       }
 
     }
@@ -18467,7 +18471,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
       }
 
-      System.out.println("ok ok ok");
     }
 
     /*

@@ -157,7 +157,7 @@ public class GFemElement extends ParametricElement {
   public IVector getPointInternalVariables(double[] a) {
 
     // Quem chama aqui é o filho! this = filho
-    
+
     GFemElement e;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
@@ -168,7 +168,14 @@ public class GFemElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do pai, para a multiplicação bxdispl ser correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
+                                                                                               // pai,
+                                                                                               // para
+                                                                                               // a
+                                                                                               // multiplicação
+                                                                                               // bxdispl
+                                                                                               // ser
+                                                                                               // correta.
     t.setIdentity();
 
     // Aqui o filho tem que chamar os métodos, para calcular B do pai
@@ -649,13 +656,16 @@ public class GFemElement extends ParametricElement {
     this.setProblemDriver();
 
     // setting local elements - //GMF
-    
-    //karla doutorado
-     ArrayList<Element> localElements = new ArrayList<Element>();
-     localElements.add(this);
-     this.setElementValues("LOCAL_ELEMENTS", localElements);
-     
-     //karla doutorado
+
+    // karla doutorado
+
+    if (this.getElementValues("LOCAL_ELEMENTS") == null) {
+
+      ArrayList<Element> localElements = new ArrayList<Element>();
+      localElements.add(this);
+      this.setElementValues("LOCAL_ELEMENTS", localElements);
+    }
+    // karla doutorado
 
   }
 

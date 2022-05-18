@@ -58,9 +58,7 @@ public class XigaParametric extends SolidMech {
 
   @Override
   public IMatrix getC(Element e) throws Exception {
-    
-    System.out.println("Mudei aqui para funcionar GL");
-    
+       
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     // ArrayList<Element> localElements = ((ArrayList<Element>)
     // e.getElementValues("LOCAL_ELEMENTS"));
