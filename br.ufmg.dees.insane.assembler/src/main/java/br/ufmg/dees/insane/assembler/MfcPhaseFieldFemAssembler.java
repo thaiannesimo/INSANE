@@ -18,7 +18,7 @@ import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 /**
- * This assembler representes a Multifreedom Constraint sparse assembler for Phase-Field analysis.
+ * This assembler representes a Multifreedom Constraint sparse assembler for a FEM analysis.
  * 
  * See Felippa, Carlos A. Introduction to Finite Elements Methods.
  * University of Colorado, 2004, USA.
