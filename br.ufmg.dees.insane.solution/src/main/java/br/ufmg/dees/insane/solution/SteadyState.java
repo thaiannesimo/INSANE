@@ -280,31 +280,37 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + ngl);
 
         double strainEnergy2 = 0.0;
-        //IMatrix originalDerivedShapeFunction = new IMatrix();
-        /*for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
-          Element aux = this.getAssembler().getModel().getElementsList().get(i);
-          ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-          PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
-          IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-          Shape shape = (Shape) aux.getShape();
-          double strainEnergyElement = 0;
-          while (gns.hasNext()) {
-            Degeneration degeneration = gns.next();
-            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-            originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-            double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-            double weight = degeneration.getRepresentation().getWeight();
-            double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-            double coeff = aux.getElmCoefficient();
-            IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
-            IVector strains = aux.getPointInternalVariables(naturalCoords);
-            double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
-            u = u * 0.5 * jac * weight * coeff * integrationFactor;
-            strainEnergy2 += u;
-            strainEnergyElement += u;
-          }
-          // System.out.println( strainEnergyElement);
-        }*/
+        // IMatrix originalDerivedShapeFunction = new IMatrix();
+        /*
+         * for (int i = 0; i <
+         * this.getAssembler().getModel().getElementsList().size(); i++) {
+         * Element aux =
+         * this.getAssembler().getModel().getElementsList().get(i);
+         * ListIterator<Degeneration> gns =
+         * aux.getDegenerations().listIterator(); PlaneStress analysisModel =
+         * (PlaneStress) aux.getAnalysisModel(); IMatrix
+         * cartesianNodalCoordsMatrix =
+         * aux.getLocalCartesianNodalCoordsMatrix(); Shape shape = (Shape)
+         * aux.getShape(); double strainEnergyElement = 0; while (gns.hasNext())
+         * { Degeneration degeneration = gns.next(); double[] naturalCoords =
+         * degeneration.getRepresentation().getNaturalcoords().toDouble();
+         * originalDerivedShapeFunction =
+         * shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+         * cartesianNodalCoordsMatrix); double integrationFactor =
+         * analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
+         * degeneration.getGeometricProperties()); double weight =
+         * degeneration.getRepresentation().getWeight(); double jac =
+         * analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
+         * cartesianNodalCoordsMatrix); double coeff = aux.getElmCoefficient();
+         * IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+         * IVector strains = aux.getPointInternalVariables(naturalCoords);
+         * double u = stresses.getElement(0) * strains.getElement(0) +
+         * stresses.getElement(1) * strains.getElement(1) +
+         * stresses.getElement(2) * strains.getElement(2); u = u * 0.5 * jac *
+         * weight * coeff * integrationFactor; strainEnergy2 += u;
+         * strainEnergyElement += u; } // System.out.println(
+         * strainEnergyElement); }
+         */
         System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
@@ -371,9 +377,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
                   strainEnergyElement += u;
 
                 }
-                // }
+
+                
 
               }
+              
+              
 
             } else {
 
@@ -463,10 +472,18 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Strain Energy new = " + strainEnergy2);
       }
       
-
-
-
-
+      XigaElement aux = (XigaElement) this.getAssembler().getModel().getElementsList().get(0);
+      
+      if (((XigaElement) aux).elementValuesContainsKey(XigaElement.STEP_GL)) {
+        
+        int step = ((Integer) ((XigaElement) aux).getElementValues("STEP_GL"));
+        
+        if (step==3) {
+          
+          this.calculateDisplacementGL();
+          this.calculateSIF();
+        }
+      }
 
       // Fim Karla doutorado
 
@@ -609,7 +626,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return despilacement;
   }
 
-  public void calculateDisplacement() {
+  public void calculateDisplacementGL() {
     System.out.println("Deslocamentos");
 
     for (int i = 0; i < 2; i++) {
@@ -630,9 +647,28 @@ public class SteadyState extends Solution implements Observer, Serializable {
         XigaElement aux;
         if (i == 0) {
           aux = (XigaElement) assembler.getModel().getElementsList().get(36);
-        } else {
-          aux = (XigaElement) assembler.getModel().getElementsList().get(24);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
+          while (novoLe.hasNext()) {
+
+            Element aux3 = novoLe.next();
+
+            if (aux3.getLabel().equals("45")) {
+              aux = (XigaElement) aux3;
+            }
+          }
+        } else {
+          aux = (XigaElement) assembler.getModel().getElementsList().get(36);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          while (novoLe.hasNext()) {
+            Element aux3 = novoLe.next();
+
+            if (aux3.getLabel().equals("45")) {
+
+              aux = (XigaElement) aux3;
+
+            }
+          }
         }
         IMatrix nFinal = new IMatrix(3, aux.getNumberOfDegreesOfFreedom() / 3);
 
@@ -675,18 +711,38 @@ public class SteadyState extends Solution implements Observer, Serializable {
       } else if (assembler instanceof GFemAssembler) {
         if (i == 0) {
           b[0] = 10;
-          b[1] = 0.001;
+          b[1] = 10.001;
           b[2] = 0;
         } else {
           b[0] = 10;
-          b[1] = -0.001;
+          b[1] = 9.999;
           b[2] = 0;
         }
         GFemElement aux;
         if (i == 0) {
-          aux = (GFemElement) assembler.getModel().getElementsList().get(20);
+          aux = (GFemElement) assembler.getModel().getElementsList().get(36);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
+
+          while (novoLe.hasNext()) {
+
+            Element aux3 = novoLe.next();
+
+            if (aux3.getLabel().equals("45")) {
+              aux = (GFemElement) aux3;
+            }
+          }
         } else {
-          aux = (GFemElement) assembler.getModel().getElementsList().get(25);
+          aux = (GFemElement) assembler.getModel().getElementsList().get(36);
+          ListIterator<Element> novoLe = ((ArrayList<Element>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
+
+          while (novoLe.hasNext()) {
+
+            Element aux3 = novoLe.next();
+
+            if (aux3.getLabel().equals("45")) {
+              aux = (GFemElement) aux3;
+            }
+          }
 
         }
         IMatrix nFinal = new IMatrix(3, aux.getNumberOfDegreesOfFreedom() / 3);
@@ -732,4 +788,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
     }
 
   }
+
+  public void calculateSIF() {
+    System.out.println("KI");
+
+    // SIF by JIntegral
+    IPoint3d crackTipPoint = new IPoint3d();
+    crackTipPoint.setX(8.0);
+    crackTipPoint.setY(10.0);
+    crackTipPoint.setZ(0);
+    double integRadius = 1.0;
+    NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
+    sif.setFractureMode(4);
+    sif.setIntegralRadiusMultiplier(integRadius);
+    sif.setModel(this.assembler.getModel());
+    sif.getCrackPropagationStatus(crackTipPoint, 3.141592, 2);
+    // endTime = System.currentTimeMillis();
+    // System.out.println("Computation of SIFs took " + (endTime - startTime) +
+    // "ms");
+  }
+
 }
