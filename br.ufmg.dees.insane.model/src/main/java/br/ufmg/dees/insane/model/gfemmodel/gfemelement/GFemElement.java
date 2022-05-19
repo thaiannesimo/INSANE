@@ -2117,11 +2117,20 @@ public class GFemElement extends ParametricElement {
 
       Node node = this.getIncidence().get(i).getNode();
 
-      IVector p = new IVector(4);
-      p.setElement(0, 1.0);
-      p.setElement(1, cartesianCoords.getElement(0));
-      p.setElement(2, cartesianCoords.getElement(1));
-      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
+//      IVector p = new IVector(4);
+//      p.setElement(0, 1.0);
+//      p.setElement(1, cartesianCoords.getElement(0));
+//      p.setElement(2, cartesianCoords.getElement(1));
+//      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
+      
+      IMatrix p = this.getP(node, cartesianCoords);
+
+      IVector pVector = new IVector(p.getNumCol());
+
+      for (int a = 0; a < p.getNumCol(); a++) {
+        pVector.setElement(a, p.getElement(0, a));
+      }
+
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
       IVector a_xxVector = new IVector(a_xx.size());
@@ -2144,9 +2153,9 @@ public class GFemElement extends ParametricElement {
         a_xyVector.addElement(j, a_xy.get(j));
       }
 
-      double sigmaP_xx = p.dot(a_xxVector);
-      double sigmaP_yy = p.dot(a_yyVector);
-      double sigmaP_xy = p.dot(a_xyVector);
+      double sigmaP_xx = pVector.dot(a_xxVector);
+      double sigmaP_yy = pVector.dot(a_yyVector);
+      double sigmaP_xy = pVector.dot(a_xyVector);
 
       double singularValueXX = 0.0;
       double singularValueYY = 0.0;
@@ -2186,6 +2195,79 @@ public class GFemElement extends ParametricElement {
     }
 
     return recoveredStresses;
+  }
+  
+  public IMatrix getP(Node vertexNode, IVector cartesianCoords) {
+    IMatrix p = null;
+    double x = cartesianCoords.getElement(0);
+    double y = cartesianCoords.getElement(1);
+
+    ArrayList<EnrichmentType> enrichList = vertexNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+    if (!enrichList.isEmpty()) {
+      int cont = 0;
+      for (EnrichmentType enrich : enrichList) {
+        if (enrich instanceof PolynomialEnrichment) {
+          cont++;
+          int numberOfParam = ((PolynomialEnrichment) enrich).getNumberOfParameters();
+          if (numberOfParam == 3 || numberOfParam == 2) {
+            // P1 = x, y, xy
+            // Complete quadratic polynomial:
+
+            p = new IMatrix(1, 6);
+
+            p.setElement(0, 0, 1.0);
+            p.setElement(0, 1, x);
+            p.setElement(0, 2, y);
+            p.setElement(0, 3, Math.pow(x, 2.0));
+            p.setElement(0, 4, x * y);
+
+            p.setElement(0, 5, Math.pow(y, 2.0));
+
+//            p.setElement(0, 6, Math.pow(x, 2.0) * y);
+//            p.setElement(0, 7, x * Math.pow(y, 2.0));
+//            p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
+            
+//            p = new IMatrix(1, 4);
+//
+//            p.setElement(0, 0, 1.0);
+//            p.setElement(0, 1, x);
+//            p.setElement(0, 2, y);
+//            p.setElement(0, 3, x * y);
+
+//            p.setElement(0, 4, Math.pow(x, 2.0) );
+//            p.setElement(0, 5, Math.pow(y, 2.0));
+
+            
+           
+
+          }
+          break;
+        }
+      }
+
+      if (cont == 0) {
+
+        // Linear polynomial
+        p = new IMatrix(1, 4);
+
+        p.setElement(0, 0, 1.0);
+        p.setElement(0, 1, x);
+        p.setElement(0, 2, y);
+        p.setElement(0, 3, x * y);
+      }
+    }
+
+    else {
+      // Linear polynomial
+      p = new IMatrix(1, 4);
+
+      p.setElement(0, 0, 1.0);
+      p.setElement(0, 1, x);
+      p.setElement(0, 2, y);
+      p.setElement(0, 3, x * y);
+    }
+    return p;
   }
 
   public IVector getSingularStressField(IVector cartesianCoords) {

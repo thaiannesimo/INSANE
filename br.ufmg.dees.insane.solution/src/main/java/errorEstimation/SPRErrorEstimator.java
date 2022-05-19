@@ -431,11 +431,19 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
       Node node = element.getIncidence().get(i).getNode();
 
-      IVector p = new IVector(4);
-      p.setElement(0, 1.0);
-      p.setElement(1, cartesianCoords.getElement(0));
-      p.setElement(2, cartesianCoords.getElement(1));
-      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
+//      IVector p = new IVector(4);
+//      p.setElement(0, 1.0);
+//      p.setElement(1, cartesianCoords.getElement(0));
+//      p.setElement(2, cartesianCoords.getElement(1));
+//      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
+      
+      IMatrix p = this.getP(node, cartesianCoords);
+
+      IVector pVector = new IVector(p.getNumCol());
+
+      for (int k = 0; k < p.getNumCol(); k++) {
+        pVector.setElement(k, p.getElement(0, k));
+      }
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
       IVector a_xxVector = new IVector(a_xx.size());
@@ -458,9 +466,9 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         a_xyVector.addElement(j, a_xy.get(j));
       }
 
-      double sigmaP_xx = p.dot(a_xxVector);
-      double sigmaP_yy = p.dot(a_yyVector);
-      double sigmaP_xy = p.dot(a_xyVector);
+      double sigmaP_xx = pVector.dot(a_xxVector);
+      double sigmaP_yy = pVector.dot(a_yyVector);
+      double sigmaP_xy = pVector.dot(a_xyVector);
 
       double singularValueXX = 0.0;
       double singularValueYY = 0.0;
@@ -611,6 +619,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     aux[2] = 0.0;
 
     IMatrix pAux = this.getP(node, new IVector(aux));
+
     IMatrix a = new IMatrix(pAux.getNumCol(), pAux.getNumCol());
 
     for (Element cloudElement : cloudElements) {
@@ -630,7 +639,6 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
           // Cartesian coordinates:
           IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
-
 
           // IMatrix pTransp = new IMatrix(4, 1);
           // pTransp.setElement(0, 0, 1.0);
@@ -698,7 +706,6 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
           // Cartesian coordinates:
           IVector cartesianCoords = localCloudElement.getCartesianPointCoords(naturalCoordsSon);
-
 
           IMatrix p = this.getP(node, cartesianCoords);
 
@@ -781,21 +788,36 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         if (enrich instanceof PolynomialEnrichment) {
           cont++;
           int numberOfParam = ((PolynomialEnrichment) enrich).getNumberOfParameters();
-          if (numberOfParam == 3) {
+          if (numberOfParam == 3 || numberOfParam == 2) {
             // P1 = x, y, xy
             // Complete quadratic polynomial:
 
-            p = new IMatrix(1, 4);
-            
+            p = new IMatrix(1, 6);
+
             p.setElement(0, 0, 1.0);
             p.setElement(0, 1, x);
             p.setElement(0, 2, y);
-            p.setElement(0, 3, x * y);
-//            p.setElement(0, 4, x * x);
-//            p.setElement(0, 5, y * y);
-//            p.setElement(0, 6, x * x * y);
-//            p.setElement(0, 7, x * y * y);
-//            p.setElement(0, 8, x * x * y * y);
+            p.setElement(0, 3, Math.pow(x, 2.0));
+            p.setElement(0, 4, x * y);
+
+            p.setElement(0, 5, Math.pow(y, 2.0));
+
+//            p.setElement(0, 6, Math.pow(x, 2.0) * y);
+//            p.setElement(0, 7, x * Math.pow(y, 2.0));
+//            p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
+            
+//            p = new IMatrix(1, 4);
+//
+//            p.setElement(0, 0, 1.0);
+//            p.setElement(0, 1, x);
+//            p.setElement(0, 2, y);
+//            p.setElement(0, 3, x * y);
+
+//            p.setElement(0, 4, Math.pow(x, 2.0) );
+//            p.setElement(0, 5, Math.pow(y, 2.0));
+
+            
+           
 
           }
           break;
@@ -806,6 +828,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // Linear polynomial
         p = new IMatrix(1, 4);
+
         p.setElement(0, 0, 1.0);
         p.setElement(0, 1, x);
         p.setElement(0, 2, y);
@@ -816,6 +839,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     else {
       // Linear polynomial
       p = new IMatrix(1, 4);
+
       p.setElement(0, 0, 1.0);
       p.setElement(0, 1, x);
       p.setElement(0, 2, y);
@@ -875,6 +899,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
       try {
         this.calculateNodalParameters(node, a, bVectors.get(0), 1);
+
         this.calculateNodalParameters(node, a, bVectors.get(1), 2);
         this.calculateNodalParameters(node, a, bVectors.get(2), 3);
 
