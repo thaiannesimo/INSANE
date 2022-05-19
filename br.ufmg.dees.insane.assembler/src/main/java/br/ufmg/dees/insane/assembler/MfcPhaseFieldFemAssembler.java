@@ -239,9 +239,9 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       nodeIndex = auxIndex + 1;
     }
     // Getting the label of the master node
-    String masterNodeLabel = masterSlaveLabel.substring(nodeIndex, masterSlaveLabel.indexOf("-"));
+    String masterNodeLabel = masterSlaveLabel.substring(nodeIndex, masterSlaveLabel.indexOf("_"));
     // Getting the master degree of freedom
-    String dof = masterSlaveLabel.substring(masterSlaveLabel.indexOf("-") + 1, masterSlaveLabel.length());
+    String dof = masterSlaveLabel.substring(masterSlaveLabel.indexOf("_") + 1, masterSlaveLabel.length());
     int position = Integer.parseInt(dof) - 1;
     // Getting the master node in Insane nodes list
     Node node = this.getModel().getNodesList().get(nodesListIndex.get(masterNodeLabel));
