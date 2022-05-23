@@ -73,7 +73,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
     this.nodalDuplication2(crackNodes2);
 
-     this.computeElementErosion();
+    this.computeElementErosion();
 
   }
 
@@ -140,7 +140,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // crackNodes
     Iterator<Node> iterator = crackNodes.iterator();
     ArrayList<Node> crackNodes2 = new ArrayList<Node>();
-    ;
+   
     while (iterator.hasNext()) {
 
       Node node = iterator.next();
@@ -297,6 +297,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         if (cloud.contains(aux)) {
           cloud.remove(aux);
         }
+        
+        if(((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+          this.getNodesList().remove(node);
+        }
+        
       }
 
       if (newElmnode != null) {
@@ -446,14 +451,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           }
           cloudRedefinition.add(element);
 
-          elementErosionVerificationList.add(element);
+          //elementErosionVerificationList.add(element);
 
         } else if (cx_rot < coordX_node) {
           // } else if (cx < node.getPoint().getX()) {
           newCloudRedefinition.add(element);
-          elementErosionVerificationList.add(element);
+          //elementErosionVerificationList.add(element);
         }
-
+        elementErosionVerificationList.add(element);
       }
       // fim: percorre os elementos da nuvem do nó
 
@@ -463,6 +468,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         Element aux = cloudRedefinition.get(i);
         if (cloud.contains(aux)) {
           cloud.remove(aux);
+        }
+        
+        if(((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+          this.getNodesList().remove(node);
         }
       }
 
@@ -480,9 +489,24 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     // adicionando os novos nós no modelo
     for (int i = 0; i < newNodelsList.size(); i++) {
-      this.getNodesList().add(newNodelsList.get(i));
+      Node n = newNodelsList.get(i);
+      ArrayList<Element> nCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+      if(!nCloud.isEmpty()) {
+        this.getNodesList().add(n);
+      }
       crackNodes.add(newNodelsList.get(i));
     }
+    
+     //verificação se os nós duplicados possuem nenhum elemento na nuvem
+    //em caso positivo este nó é removido do modelo.
+    for (int i = 0; i < crackNodes.size(); i++) {
+      Node n = crackNodes.get(i);
+      ArrayList<Element> nCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+      if(nCloud.isEmpty()) {
+        this.getNodesList().remove(n);
+      } crackNodes.add(newNodelsList.get(i));
+    }
+
   }
 
   public void computeElementErosion() {
