@@ -180,6 +180,9 @@ public abstract class Material implements Serializable, Documentable {
   
   /** The maximum strain the material can be submitted. */
   public static final String CRITICAL_STRAIN = "CRITICAL_STRAIN";
+  
+  /** Tensile strenght. */
+  public static final String F_T = "F_T";
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
