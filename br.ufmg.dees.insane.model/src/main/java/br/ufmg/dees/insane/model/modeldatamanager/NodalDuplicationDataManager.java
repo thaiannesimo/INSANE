@@ -104,8 +104,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   @Override
   public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
     if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
-      //this.removingExcessiveStrainElements();
+      this.removingExcessiveStrainElements();
       this.removingFreeElements();
+      //this.removingElmPendurados();//se todos os nós do elemento exceto 1 tiverem apenas esse proprio elemento na nuvem remover!
       this.removingOverLimitElements();
     }
     /*if(this.getModel().getFlagStep() == this.PENSAR) {// to start the erosion after a step defined previously
@@ -150,8 +151,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                IPoint3d localBarycenter = this.localPoint(referenceNode, barycenter);
                if(localBarycenter.getX() > localReferencePoint.getX()) { 
                 int i = this.getIncidencePosition(currentElm, referenceNode);
-                 if (nodeDuplicated == false) { 
-                 //if (nodeDuplicated == false || (nodeDuplicated == true && referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2)) { //test
+                 //if (nodeDuplicated == false) { 
+                 if (nodeDuplicated == false || (nodeDuplicated == true && referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2)) { //test
                    //it informs that this node has already been duplicated
                    nodeDuplicated = true;
                    ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
@@ -196,16 +197,18 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       DoublePointValues nodalDamageCrack = new DoublePointValues();
       referenceNode.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
       }
-  this.removingNodeList();
+  this.removingNodeList();//tentar fazer algo similar a erosao
   this.newNodeList();
   }
   
-  public void removingExcessiveStrainElements() {
+  public void removingExcessiveStrainElements() { // percorrer uma lista de elementos auxiliares
+    // esses elementos devem ser aqueles cujo um dos nós já sofreu duplicação
     ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
     while(elementListIterator.hasNext()) {
       boolean remove = false;
       Element currentElement = elementListIterator.next();
-      if(currentElement.elementStrainAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
+      if(currentElement.elementEquivalentStrainAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
+      //if(currentElement.elementFirstInvariantAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
         remove = true;
       }
       if(remove == true) {
