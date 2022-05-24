@@ -99,7 +99,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled extends Phase
           this.adjustingConstitutiveVariables();
         } else {
           convResult = true;
-          currentGlobalIteration = 1;
+          //currentGlobalIteration = 1;
           return;
         }
       }

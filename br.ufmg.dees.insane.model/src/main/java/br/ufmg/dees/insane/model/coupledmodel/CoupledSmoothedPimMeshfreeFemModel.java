@@ -2303,15 +2303,15 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private double cellIndicatorSe(List<Node> nodeList) {
     
     IVector stress1 = (IVector) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
-    IVector strain1 = (IVector) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain1 = (IVector) (((HashMap<?, ?>) nodeList.get(0).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("IVAR"));
     double strainEnergy1 = 0.5 * stress1.dot(strain1);
     
     IVector stress2 = (IVector) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
-    IVector strain2 = (IVector) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain2 = (IVector) (((HashMap<?, ?>) nodeList.get(1).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("IVAR"));
     double strainEnergy2 = 0.5 * stress2.dot(strain2);
     
     IVector stress3 = (IVector) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
-    IVector strain3 = (IVector) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("DIVAR"));
+    IVector strain3 = (IVector) (((HashMap<?, ?>) nodeList.get(2).getNodeValues().get(Node.CONSTITUTIVE_VARIABLE)).get("IVAR"));
     double strainEnergy3 = 0.5 * stress3.dot(strain3);    
     
     double em = (strainEnergy1 + strainEnergy2 + strainEnergy3) / 3;

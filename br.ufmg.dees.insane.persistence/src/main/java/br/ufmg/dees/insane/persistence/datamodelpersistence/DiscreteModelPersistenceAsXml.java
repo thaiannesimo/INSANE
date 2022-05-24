@@ -148,6 +148,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStr
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -5801,8 +5802,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         fileWriter = new FileWriter(this.csvStepsInfoFile, true);
 
         int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
-        int iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().
-            getCurrentIteration();
+        
+        int iteration = 1;
+        if (this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getDiscreteModel().getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+          iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).
+              getCurrentGlobalIteration();
+        } else {
+          iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
+        }
+        
         double loadFactor = ((StaticEquilibriumPath) this.getSolution()).getStep().
             getLoadFactorTotal();
         double error = ((StaticEquilibriumPath) this.getSolution()).getStep().
