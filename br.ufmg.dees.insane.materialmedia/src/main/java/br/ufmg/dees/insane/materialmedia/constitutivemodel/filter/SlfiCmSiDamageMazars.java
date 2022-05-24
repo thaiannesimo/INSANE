@@ -214,6 +214,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
     cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, f);
     cv.put(SlfiCmSiDamageMazars.SDAMAGE, curSDamage);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);//test
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, curTDamage);
 
     double[] consVar = new double[3];
@@ -250,6 +251,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfiCmSiDamageMazars.SDAMAGE, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     previous.put(SlfiCmSiDamageMazars.TDAMAGE, 0.0);
 
     previous.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
@@ -258,6 +260,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
     cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfiCmSiDamageMazars.SDAMAGE, 0.0);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmSiDamageMazars.STRAIN_TENSOR, strcv);
@@ -278,6 +281,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, cv.get(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN));
     previous.put(SlfiCmSiDamageMazars.SDAMAGE, cv.get(SlfiCmSiDamageMazars.SDAMAGE));
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));//test
     previous.put(SlfiCmSiDamageMazars.TDAMAGE, cv.get(SlfiCmSiDamageMazars.TDAMAGE));
     previous.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, cv.get(SlfiCmSiDamageMazars.LOADING_FUNCTION));
     previous.put(SlfiCmSiDamageMazars.KAPPA, cv.get(SlfiCmSiDamageMazars.KAPPA));

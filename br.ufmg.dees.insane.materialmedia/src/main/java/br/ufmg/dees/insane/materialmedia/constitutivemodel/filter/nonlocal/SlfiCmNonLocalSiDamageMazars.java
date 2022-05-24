@@ -97,6 +97,7 @@ public class SlfiCmNonLocalSiDamageMazars extends SlfiCmSiDamageMazars implement
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
     ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+    if( degenerations != null) {
     for (int i = 0; i < degenerations.size(); i++) {
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
@@ -131,6 +132,7 @@ public class SlfiCmNonLocalSiDamageMazars extends SlfiCmSiDamageMazars implement
     // nonLocalValues.getElement(0));
     // cv.put(SLFICM_NonLocal_SIDamageMazars.TDAMAGE,
     // nonLocalValues.getElement(1));
+    }
   }
 
 }

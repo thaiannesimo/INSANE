@@ -423,6 +423,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
 
     cv.put(SlfiCmMazars.LOADING_FUNCTION, f);
     cv.put(SlfiCmMazars.SDAMAGE, curSDamage);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);//test //avaliar 
     cv.put(SlfiCmMazars.TDAMAGE, curTDamage);
 
     double[] consVar = new double[3];
@@ -528,6 +529,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfiCmMazars.SDAMAGE, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     previous.put(SlfiCmMazars.TDAMAGE, 0.0);
 
     previous.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
@@ -538,6 +540,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
 
     cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfiCmMazars.SDAMAGE, 0.0);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     cv.put(SlfiCmMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazars.STRAIN_TENSOR, strcv);
@@ -565,6 +568,8 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, cv.get(SlfiCmMazars.EQUIVALENT_STRAIN));
     previous.put(SlfiCmMazars.SDAMAGE, cv.get(SlfiCmMazars.SDAMAGE));
+    //previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(SlfiCmMazars.SDAMAGE)); //avaliar a melhor opção
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));//test
     previous.put(SlfiCmMazars.TDAMAGE, cv.get(SlfiCmMazars.TDAMAGE));
     previous.put(SlfiCmMazars.LOADING_FUNCTION, cv.get(SlfiCmMazars.LOADING_FUNCTION));
     previous.put(SlfiCmMazars.KAPPA, cv.get(SlfiCmMazars.KAPPA));
