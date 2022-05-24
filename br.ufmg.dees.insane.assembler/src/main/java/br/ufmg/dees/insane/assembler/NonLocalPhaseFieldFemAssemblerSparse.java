@@ -53,10 +53,11 @@ public class NonLocalPhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler
             dgn.getRepresentation().getPreviousVariables());
       }
     }
-    if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2) {
-      this.updateLocalVariablesNodalDegenerations();
-    }
-    
+    if(this.getModel() instanceof ContinuousDiscontinuousApproach) {
+      if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+        this.updateLocalVariablesNodalDegenerations();
+      }
+    }    
   }
   
   public void updateLocalVariablesNodalDegenerations() throws Exception {
