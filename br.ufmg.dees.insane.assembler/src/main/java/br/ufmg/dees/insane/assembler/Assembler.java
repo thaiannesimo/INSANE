@@ -797,7 +797,11 @@ public interface Assembler {
       if ((m instanceof FemModel) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
         switch (solverType) {
           case SuiteSparse:
-            return new PhaseFieldFemAssemblerSparse();
+            if (m.isMultifreedomConstraint()) {
+              return new MfcPhaseFieldFemAssembler();
+            } else {
+              return new PhaseFieldFemAssemblerSparse();
+            }
           default:
             return new PhaseFieldFemAssembler();
         }
@@ -853,6 +857,9 @@ public interface Assembler {
           return new BemImplicit();
         }
       } else if (m instanceof FemModel) {
+        if (m.isMultifreedomConstraint()) {
+          return new MfcFemAssemblerSparse();
+        }
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();

@@ -45,6 +45,15 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
   public void setAi(int[] ai) {
     this.ai = ai;
   }
+  
+  /**
+   * The row pointers of the sparse data structure.
+   * @param position The position in Ai vector.
+   * @param value The value.
+   */
+  public void setAi(int position, int value) {
+    this.ai[position] = value;
+  }
 
   /**
    * The column pointers of the sparse data structure.
@@ -60,6 +69,15 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
    */
   public void setAp(int[] ap) {
     this.ap = ap;
+  }
+  
+  /**
+   *  Sets the column pointer of the sparse data structure.
+   * @param position The position in Ai vector.
+   * @param value The value.
+   */
+  public void setAp(int position, int value) {
+    this.ap[position] = value;
   }
   
   /**
@@ -238,7 +256,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  private void setSparseDs() {
+  protected void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();
@@ -312,7 +330,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  private void setSparseDsPf() {
+  protected void setSparseDsPf() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();

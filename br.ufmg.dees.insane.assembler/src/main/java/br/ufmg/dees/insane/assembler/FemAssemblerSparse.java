@@ -91,6 +91,24 @@ public class FemAssemblerSparse extends FemAssembler {
   public void setAp(int[] ap) {
     this.ap = ap;
   }
+  
+  /**
+   *  Sets the column pointer of the sparse data structure.
+   * @param position The position in Ai vector.
+   * @param value The value.
+   */
+  public void setAp(int position, int value) {
+    this.ap[position] = value;
+  }
+  
+  /**
+   * The row pointers of the sparse data structure.
+   * @param position The position in Ai vector.
+   * @param value The value.
+   */
+  public void setAi(int position, int value) {
+    this.ai[position] = value;
+  }
 
   @Override
   public IMatrix getCuu() throws Exception {

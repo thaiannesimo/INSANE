@@ -261,6 +261,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
+		<xs:element minOccurs="0" ref="MultifreedomConstraintModel" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
@@ -362,6 +363,11 @@
   <!-- XML Schema for PROBLEM_DRIVER -->
   <!-- ************************************************************************************************************************** -->
   <xs:element name="ProblemDriver" type="xs:string" />
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIFREEDOM_CONSTRAINT_MODEL -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="MultifreedomConstraintModel" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PENALTY_PARAMETER -->

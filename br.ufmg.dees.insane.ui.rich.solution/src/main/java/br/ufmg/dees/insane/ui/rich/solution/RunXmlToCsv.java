@@ -66,7 +66,7 @@ public class RunXmlToCsv {
         }
       }
 
-    
+    System.exit(0);
   }
     
   

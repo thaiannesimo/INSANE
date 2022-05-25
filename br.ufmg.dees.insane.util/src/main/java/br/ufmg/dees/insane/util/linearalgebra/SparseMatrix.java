@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -89,8 +90,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.ap = new int[n + 1];
     int count = 0;
 
-    for (int j = 0; j < n; j++) {
-      for (int i = 0; i < n; i++) {
+    for (int j = 0; j < this.getNumCol(); j++) {
+      for (int i = 0; i < this.getNumRow(); i++) {
         if (a.getElement(i, j) != 0.0) {
           count++;
         }
@@ -103,8 +104,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     double x;
 
     count = 0;
-    for (int j = 0; j < n; j++) {
-      for (int i = 0; i < n; i++) {
+    for (int j = 0; j < this.getNumCol(); j++) {
+      for (int i = 0; i < this.getNumRow(); i++) {
         x = a.getElement(i, j);
         if (x != 0) {
           this.ai[count] = i;
@@ -173,6 +174,87 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     this.jCache = -1;
     this.kCache = -1;
   }
+  
+  /**
+   * This method multiplies this matrix by the sm matrix and stores the result in this.
+   * @param sm SparseMatrix sm
+   */
+  public void mul(SparseMatrix sm) {
+    if (this.getNumCol() != sm.getNumRow()) {
+      throw (new MismatchedSizeException());
+    } else {
+      int auxN = sm.getNumCol();
+      int[] auxAp = new int[auxN + 1];
+      ArrayList<Integer> ai = new ArrayList<Integer>();
+      ArrayList<Double> ax = new ArrayList<Double>();
+      int count = 0;
+      for (int j = 0; j < sm.getNumCol(); j++) {
+        for (int i = 0; i < this.getNumRow(); i++) {
+          double value = 0.0;
+          
+          for (int k = 0; k < sm.getNumRow(); k++) {
+            double value1 = this.getElement(i, k);
+            double value2 = sm.getElement(k, j);
+            if (!(value1 == 0.0 || value2 == 0.0)) {
+              value = value + value1*value2;
+            }
+          }
+          if (value != 0) {
+            ax.add(value);
+            ai.add(i);
+            count++;
+          }
+        }
+        auxAp[j + 1] = count;
+      }
+      this.nnz = count;
+      this.ai = new int[ai.size()];
+      this.ax = new double[ax.size()];
+      for (int i = 0; i< ai.size(); i++) {
+        this.ai[i] = ai.get(i);
+        this.ax[i] = ax.get(i);
+      }
+      this.setNumCol(sm.getNumCol());
+      this.setNumRow(this.getNumRow());
+      this.n = auxN;
+      this.ap = auxAp;
+    }     
+  }
+  
+  /**
+   * This method transposes the SparseMatrix
+   */
+  public SparseMatrix transposeSM() {
+    SparseMatrix transposed = new SparseMatrix();
+    int auxN = this.getNumRow();
+    int[] auxAp = new int[auxN + 1];
+    ArrayList<Integer> ai = new ArrayList<Integer>();
+    ArrayList<Double> ax = new ArrayList<Double>();
+    int count = 0;
+    for (int j = 0; j < this.getNumRow(); j++) {
+      for (int i = 0; i < this.getNumCol(); i++) {
+        double value = this.getElement(j, i);
+        if (value != 0) {
+          ax.add(value);
+          ai.add(i);
+          count++;
+        }
+      }
+      auxAp[j + 1] = count;
+    }
+    transposed.setNumOfNonZeros(count);
+    transposed.setAi(new int[ai.size()]);
+    transposed.setAx(new double[ax.size()]);
+    for (int i = 0; i< ai.size(); i++) {
+      transposed.setAi(i, ai.get(i));
+      transposed.setAx(i, ax.get(i));
+    }
+    transposed.setNumRow(this.getNumCol());
+    transposed.setNumCol(auxN);
+    transposed.setSysOrder(auxN);
+    transposed.setAp(auxAp);
+    return transposed;
+  }
 
   
   /**
@@ -215,6 +297,15 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   public void setAi(int[] ai) {
     this.ai = ai;
   }
+  
+  /**
+   * Sets the row pointer.
+   * @param position The position to be set
+   * @param value The pointer value.
+   */
+  public void setAi(int position, int value) {
+    this.ai[position] = value;
+  }
 
   /**
    * getAi.
@@ -248,6 +339,15 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   public void setAp(int[] ap) {
     this.ap = ap;
   }
+  
+  /**
+   * setAp.
+   * @param position The position of pointer in ap vector.
+   * @param value The value of the pointer
+   */
+  public void setAp(int position, int value) {
+    this.ap[position] = value;
+  }
 
   /**
    * setAx.
@@ -256,6 +356,15 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    */
   public void setAx(double[] ax) {
     this.ax = ax;
+  }
+  
+  /**
+   * setAx.
+   * @param position The position to be set.
+   * @param value The value to be set.
+   */
+  public void setAx(int position, double value) {
+    this.ax[position] = value;
   }
   
   public double[] getControl() {
@@ -736,6 +845,22 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     SparseMatrix slicedMatrix = new SparseMatrix(newAp,newAi,newAx);
 
     return slicedMatrix;
+  }
+  
+  @Override
+  public String toString() {
+    DecimalFormat exp = new DecimalFormat("0.000000E00");
+    // DecimalFormat exp = new DecimalFormat("0");
+    String result = "";
+    result += "\n";
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int j = 0; j < this.getNumCol(); j++) {
+        double value = this.getElement(i, j);
+        result += "  " + exp.format(value);
+      }
+      result += "\n";
+    }
+    return result;
   }
   
   
