@@ -87,6 +87,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   
   /**
   * Write a vtk file.
+   * @throws Exception 
   */
   private void writeVtkFiles() {
     DecimalFormat fmt = new DecimalFormat();
@@ -104,8 +105,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
     }
     ArrayList<Node> nodesList = this.getModel().getNodesList();
+    ArrayList<Element> elementsList = this.getModel().getElementsList();
     AnalysisModel am = this.getModel().getGlobalAnalysisModel();
-    this.vtkWriter.fillFemNodalResults(nodesList, am, step);
+    this.vtkWriter.fillFemNodalResults(nodesList, elementsList, am, step);
+    //this.vtkWriter.fillFemIntegrationPointsResults(elementsList, am, step);
   }
   
   @Override
@@ -143,17 +146,17 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   /**
    * Initializes the VtkWriter
    */
-  private void initVtkWriter() {
+  public void initVtkWriter() {
     this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
     this.vtkWriter.SetNodesList(this.getModel().getNodesList());
     this.vtkWriter.setFiniteElementsList(model.getElementsList());
+    //this.vtkWriter.setIntegrationPointsList(model.getElementsList());
   }
   
   @Override
   public void fillInsaneFromFile(String fileName) throws Exception {
     super.fillInsaneFromFile(fileName);
     this.createCsvDirectories();
-    this.initVtkWriter();
     this.fillFileFromModelInputData();
   }
   
@@ -633,8 +636,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         }
         
         //Phase Field
-        if (this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver || 
-            this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver) {
+        if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
           StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
           String additionalDofLabel = spv1.getStringPointValue(0);
           header += additionalDofLabel + this.COMMA_DELIMITER;
@@ -709,8 +711,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         
       //Phase Field
-        if ((this.model.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolver) 
-            || (this.model.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolver)) {
+        if ((this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel)) {
           fileWriter.append(this.COMMA_DELIMITER);
           double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
           fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
@@ -869,10 +870,10 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
             }
           //Phase Field
             if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
-              fileWriter.append(this.COMMA_DELIMITER);
               double addIntVariable = (double) dg.getRepresentation().
                   getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
               fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+              fileWriter.append(this.COMMA_DELIMITER);
             } 
 
             // Appending the dual internal variables

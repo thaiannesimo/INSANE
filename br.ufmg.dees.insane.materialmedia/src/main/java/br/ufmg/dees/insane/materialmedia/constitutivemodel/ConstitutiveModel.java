@@ -531,6 +531,9 @@ public abstract class ConstitutiveModel {
     if (StgPfWu2013ConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2013")) {
       cm = new StgPfWu2013ConstModel();
     }
+    if (StgPfWu2018ConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Stg_Pf_Wu2018")) {
+      cm = new StgPfWu2018ConstModel();
+    }
     if (SolidStgPfIsotropicConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Isotropic")) {
       cm = new SolidStgPfIsotropicConstModel();
     }

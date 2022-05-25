@@ -10,6 +10,8 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
+import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
@@ -20,6 +22,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredCo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
@@ -27,6 +30,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -37,18 +41,26 @@ import br.ufmg.dees.insane.util.map.IHashMap;
              
 
 import vtk.vtkCellArray;
+import vtk.vtkDataSetSurfaceFilter;
+import vtk.vtkDelaunay2D;
 import vtk.vtkDoubleArray;
 import vtk.vtkMultiBlockDataSet;
+import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
+import vtk.vtkPointSet;
 import vtk.vtkPoints;
 import vtk.vtkPolyData;
 import vtk.vtkPolygon;
 import vtk.vtkStringArray;              
 import vtk.vtkXMLMultiBlockDataWriter;
+import vtk.vtkUnstructuredGrid;
+import vtk.vtkUnstructuredGridWriter;
 import vtk.vtkXMLPolyDataWriter;
 
 /**
+ * This class countains the vtk writer, used to write a vtk file, to be read in Paraview.
  * @author lapo
+ * Modified by Hugo Mouro Leão in february, 23th, 2022
  *
  */
 public class VtkWriter {
@@ -70,6 +82,11 @@ public class VtkWriter {
 
   private vtkCellArray elementsList;
   private HashMap<String, Integer> elementsIndices;
+	
+	private vtkPoints integrationPointsList;
+	private HashMap<String, Integer> integrationPointsIndices;
+	
+	private vtkPolyData internalPointsSurface;
 
   static {
     if (!vtkNativeLibrary.LoadAllNativeLibraries()) {
@@ -81,9 +98,8 @@ public class VtkWriter {
     }
     vtkNativeLibrary.DisableOutputWindow(null);
   }
-  /**
-   * 
-   */
+  
+  
   public VtkWriter() {
     this.nodesList = new vtkPoints();
     this.nodesIndices = new HashMap<String, Integer>();
@@ -95,6 +111,8 @@ public class VtkWriter {
     this.backgroundCellsIndices = new HashMap<String, Integer>();
     this.elementsList = new vtkCellArray();
     this.elementsIndices = new HashMap<String, Integer>();
+    this.integrationPointsList = new vtkPoints();
+    this.integrationPointsIndices = new HashMap<String, Integer>();
   }
 
   public VtkWriter(String path, String rootName) {
@@ -108,6 +126,8 @@ public class VtkWriter {
     this.backgroundCellsIndices = new HashMap<String, Integer>();
     this.elementsList = new vtkCellArray();
     this.elementsIndices = new HashMap<String, Integer>();
+    this.integrationPointsList = new vtkPoints();
+    this.integrationPointsIndices = new HashMap<String, Integer>();
 
     this.vtkPath = path + File.separator + "vtk-files";
     File vtkDirectory = new File(vtkPath);
@@ -119,6 +139,10 @@ public class VtkWriter {
     if (vtkIntVarDirectory.mkdir()) {};
   }
 
+  /**
+   * This method fills the vtk writer with the nodes coming from INSANE.
+   * @param nodesList The nodes list storage in INSANE model.
+   */
   public void SetNodesList(ArrayList<Node> nodesList) {
     this.nodesList = new vtkPoints();
     this.nodesIndices = new HashMap<String, Integer>();
@@ -217,7 +241,23 @@ public class VtkWriter {
     }
   }
 
+	/**
+	 * Fills the vtk writer with the elements list coming from INSANE.
+	 * @param elementsList The elements list storage in INSANE model.
+	 */
   public void setFiniteElementsList(ArrayList<Element> elementsList) {
+    if (elementsList.get(0).getAnalysisModel() instanceof Solid) {
+      this.set3DFiniteElementsList(elementsList);
+    } else {
+      this.set2DFiniteElementsList(elementsList);
+    }
+  }
+  
+  /**
+   * A private method to set the vtk elements list in a 2D analysis.
+   * @param elementsList The INSANE list of elements
+   */
+  private void set2DFiniteElementsList(ArrayList<Element> elementsList) {
     this.elementsList = new vtkCellArray();
     this.elementsIndices = new HashMap<String, Integer>();
     int finiteElementsCounter = 0;
@@ -235,30 +275,88 @@ public class VtkWriter {
     }
   }
 
-
-  public void fillVtkIntegrationDomainsListFromInputData() {
-
-    vtkPolyData polydata = new vtkPolyData();
-    polydata.SetPoints(this.verticesList);
-    polydata.SetPolys(this.integrationDomainsList);
-    vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-    writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-mesh.vtp");
-    writer.AddInputDataObject(polydata);
-    writer.Write();
-
+  /**
+   * A private method to set the vtk elements list in a 3D analysis.
+   * @param elementsList The INSANE list of elements
+   */
+  private void set3DFiniteElementsList(ArrayList<Element> elementsList) {
+    this.elementsList = new vtkCellArray();
+    int finiteElementsCounter = 0;
+    for (Element element : elementsList){
+      vtkIdList currentCell = new vtkIdList();
+      for (Node node : element.getIncidence()) {
+        int nodeIndex = this.nodesIndices.get(node.getLabel());
+        currentCell.InsertNextId(nodeIndex);
+      }
+      this.elementsList.InsertNextCell(currentCell);
+      this.elementsIndices.put(element.getLabel(), finiteElementsCounter);
+      finiteElementsCounter++;
+    }
+  }
+  
+  /**
+   * This method gets all integration points of the elements and it makes
+   * a new 2D Delaunay triangulation with this points.
+   * This method is used to generate the vtk output file with the values
+   * stored in the Gauss Point.
+   * @param elementsList The elements list storage in INSANE model.
+   */
+  public void setIntegrationPointsList(ArrayList<Element> elementsList) {
+    int nodeCounter = 0;
+    for (Element element : elementsList) {
+      int ipNumber = element.getDegenerations().size();
+        for (int i=0; i<ipNumber; i++) {
+          Degeneration dgn = element.getDegenerations().get(i);
+          double x = dgn.getRepresentation().getCartesianCoords().getX();
+          double y = dgn.getRepresentation().getCartesianCoords().getY();
+          double z = dgn.getRepresentation().getCartesianCoords().getZ();
+          String intPointName = "E" + element.getLabel() + "-IP" + i;
+          this.integrationPointsIndices.put(intPointName, nodeCounter);
+          this.integrationPointsList.InsertNextPoint(x,y,z);
+          nodeCounter++;
+        }
+    }
+    vtkPolyData intPointsPolyData = new vtkPolyData();
+    intPointsPolyData.SetPoints(integrationPointsList);
+    vtkDelaunay2D triangulation = new vtkDelaunay2D();
+    triangulation.SetInputData(intPointsPolyData);
+    triangulation.Update();
+    vtkDataSetSurfaceFilter convexHull = new vtkDataSetSurfaceFilter();
+    convexHull.SetInputConnection(triangulation.GetOutputPort());
+    convexHull.Update();
+    internalPointsSurface = convexHull.GetOutput();
   }
 
-  public void fillVtkBackgroundCellsListFromInputData() {
-    vtkPolyData polydata = new vtkPolyData();
-    polydata.SetPoints(this.nodesList);
-    polydata.SetPolys(this.backgroundCellsList);
-    vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-    writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-background-cells.vtp");
-    writer.AddInputDataObject(polydata);
-    writer.Write();
-  }
+	public void fillVtkIntegrationDomainsListFromInputData() {
 
-  public void fillFemNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
+		vtkPolyData polydata = new vtkPolyData();
+		polydata.SetPoints(this.verticesList);
+		polydata.SetPolys(this.integrationDomainsList);
+		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-mesh.vtp");
+		writer.AddInputDataObject(polydata);
+		writer.Write();
+
+	}
+
+  
+	public void fillVtkBackgroundCellsListFromInputData() {
+		vtkPolyData polydata = new vtkPolyData();
+		polydata.SetPoints(this.nodesList);
+		polydata.SetPolys(this.backgroundCellsList);
+		vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+		writer.SetFileName(this.vtkPath + File.separator + this.rootName + "-spim-background-cells.vtp");
+		writer.AddInputDataObject(polydata);
+		writer.Write();
+	}
+	
+	/**
+   * This method fills the vtkPolyData of a FEM model with the nodal field results. 
+   * @param femPolyData The vtkPolyData.
+   * @param nodesList The list of node, stored in INSANE model.
+   * @param analysisModel The analysis model.
+   */
+  private void fillFemNodalFieldResults(vtkPointSet femPolyData, ArrayList<Node> nodesList, AnalysisModel analysisModel) {
     //Preparing the vtk objects that will store the field variables for each step
     vtkDoubleArray displacements = new vtkDoubleArray();
     displacements.SetNumberOfComponents(3);
@@ -302,25 +400,201 @@ public class VtkWriter {
       displacements.SetTuple3(nodeIndex, dx, dy, dz);
       nodeCounter++;
     }
-
-    vtkPolyData femPolyData = new vtkPolyData();
-    femPolyData.SetPoints(this.nodesList);
-    femPolyData.SetPolys(this.elementsList);
+    
     femPolyData.GetPointData().AddArray(displacements);
     for (vtkDoubleArray value : otherFieldVariables) {
       femPolyData.GetPointData().AddArray(value);
     }
-
-    vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-
-    writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
-        + File.separator + this.rootName 
-        + "-step-" + step + ".vtp");
-    writer.AddInputDataObject(femPolyData);
-    writer.Write();
-
-
   }
+
+  /**
+   * This method fills the vtkPolyData of a FEM model with the internal
+   * variables, extrapolated to the nodes. 
+   * @param femPolyData The vtkPolyData.
+   * @param elementList The elements list, stored in INSANE model.
+   * @param analysisModel The analysis model.
+   */
+  private void fillFemNodalInternalVariablesResults(vtkPointSet femPolyData, ArrayList<Element> elementList, AnalysisModel analysisModel) {
+    // Creating internal variable array
+    ArrayList<vtkDoubleArray> intVariables = new ArrayList<vtkDoubleArray>();
+    String [] intVarLabels = analysisModel.getInternalVariablesLabels();
+    for (int i = 0; i < intVarLabels.length; i++) {
+    vtkDoubleArray aux = new vtkDoubleArray();
+    aux.SetName(intVarLabels[i]);
+    aux.SetNumberOfTuples(nodesIndices.size());
+    intVariables.add(aux);
+    }
+    //Creating dual internal variable array
+    ArrayList<vtkDoubleArray> dualIntVariables = new ArrayList<vtkDoubleArray>();
+    String [] dualIntVarLabels = analysisModel.getDualInternalVariablesLabels();
+    for (int i = 0; i < dualIntVarLabels.length; i++) {
+      vtkDoubleArray aux = new vtkDoubleArray();
+      aux.SetName(dualIntVarLabels[i]);
+      aux.SetNumberOfTuples(nodesIndices.size());
+      dualIntVariables.add(aux);
+    }
+    
+    // Counter to make nodal average
+    int [] counter = new int[nodesIndices.size()];
+    
+    IMatrix intVar = new IMatrix(nodesIndices.size(), intVariables.size());
+    IMatrix dualIntVar = new IMatrix(nodesIndices.size(), dualIntVariables.size());
+    
+    // Calculating the extrapolated values
+    for (Element element : elementList) {
+      // Getting internal variables for the element
+      int nRows = element.getAnalysisModel().getNumberOfInternalVariables(); // Associated to Internal Variable
+      int nCols = element.getDegenerations().size(); // Associated to Incidence
+      IMatrix auxIntVar = element.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+      IMatrix auxDualIntVar = element.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+      ArrayList<ElementNode> incidence =  element.getIncidence();
+        for (int i = 0; i < incidence.size(); i++) {
+          ElementNode node = incidence.get(i);
+          int intPointIndex = this.nodesIndices.get(node.getLabel());
+          counter[intPointIndex] = counter[intPointIndex] + 1;
+          // Adding the value of internal variable and dual internal variable
+          for (int j = 0; j < intVarLabels.length; j++) {
+            intVar.setElement(intPointIndex, j, intVar.getElement(intPointIndex, j) + auxIntVar.getElement(j, i));
+            dualIntVar.setElement(intPointIndex, j, dualIntVar.getElement(intPointIndex, j) + auxDualIntVar.getElement(j, i));
+          }
+        }
+    }
+    
+    for (int i = 0; i < nodesList.GetNumberOfPoints(); i++) {
+      // Correcting the value of internal variable and dual internal variable
+      for (int j = 0; j < intVarLabels.length; j++) {
+        intVar.setElement(i, j, intVar.getElement(i, j)/counter[i]);
+        dualIntVar.setElement(i, j, dualIntVar.getElement(i, j)/counter[i]);
+      }
+    }
+    
+    // Setting internal variable and dual internal variable in vtk double array
+    for (int i = 0; i < intVar.getNumRow(); i++) {
+      for (int j = 0; j < intVar.getNumCol(); j++) {
+        intVariables.get(j).SetValue(i, intVar.getElement(i, j));
+        dualIntVariables.get(j).SetValue(i, dualIntVar.getElement(i, j));
+      }
+    }
+    
+    // Setting internal variables and dual internal variables in vtk poly data
+    for (int i = 0; i < intVariables.size(); i++) {
+      femPolyData.GetPointData().AddArray(intVariables.get(i));
+      femPolyData.GetPointData().AddArray(dualIntVariables.get(i));
+    }
+    
+    
+  }
+
+  /**
+   * This method writes the vtk file with the nodal variables.
+   * @param nodesList The list of nodes, stored in INSANE model.
+   * @param elementsList The list of elements, stored in INSANE model
+   * @param analysisModel The analysis model.
+   * @param step The current step.
+   */
+  public void fillFemNodalResults(ArrayList<Node> nodesList, ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
+    // Write vtk files in case of 3D analysis
+    if (analysisModel instanceof Solid) {
+      // all elements
+      vtkUnstructuredGrid vtkData = new vtkUnstructuredGrid();
+      vtkData.SetPoints(this.nodesList);
+      vtkData.SetCells(41, this.elementsList);
+      this.fillFemNodalFieldResults(vtkData, nodesList, analysisModel);
+      this.fillFemNodalInternalVariablesResults(vtkData, elementsList, analysisModel);
+      
+      vtkUnstructuredGridWriter writerTopoDebug = new vtkUnstructuredGridWriter();
+      writerTopoDebug.SetInputData(vtkData);
+      String fileName = this.vtkPath + File.separator + "field-variables" 
+          + File.separator + this.rootName 
+          + "-step-" + step + ".vtk";
+      writerTopoDebug.SetFileName(fileName);
+      writerTopoDebug.Update();
+      writerTopoDebug.Write();
+      writerTopoDebug.Delete();
+      
+   // Write vtk files in case of 2D analysis
+    } else if (analysisModel instanceof Plane) {
+      vtkPolyData femPolyData = new vtkPolyData();
+      femPolyData.SetPoints(this.nodesList);
+      femPolyData.SetPolys(this.elementsList);
+      this.fillFemNodalFieldResults(femPolyData, nodesList, analysisModel);
+      this.fillFemNodalInternalVariablesResults(femPolyData, elementsList, analysisModel);
+      vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+      writer.SetFileName(this.vtkPath + File.separator + "field-variables" 
+          + File.separator + this.rootName 
+          + "-step-" + step + ".vtp");
+      writer.AddInputDataObject(femPolyData);
+      writer.Write();
+    }
+  }
+
+  /**
+   * Fills the integration points with the internal variables.
+   * @param elementsList The list of elements, stored in INSANE model.
+   * @param analysisModel The analysis model.
+   * @param step The current step.
+   */
+   public void fillFemIntegrationPointsResults(ArrayList<Element> elementsList, AnalysisModel analysisModel, String step) {
+   //Preparing the vtk objects that will store the field variables for each step
+   // Creating internal variable array
+   ArrayList<vtkDoubleArray> intVariables = new ArrayList<vtkDoubleArray>();   
+   String [] intVarLabels = analysisModel.getInternalVariablesLabels();
+   for (int i = 0; i < intVarLabels.length; i++) {
+     vtkDoubleArray aux = new vtkDoubleArray();
+     aux.SetName(intVarLabels[i]);
+     aux.SetNumberOfTuples(integrationPointsIndices.size());
+     intVariables.add(aux);
+   }
+   //Creating dual internal variable array
+   ArrayList<vtkDoubleArray> dualIntVariable = new ArrayList<vtkDoubleArray>();
+   String [] dualIntVarLabels = analysisModel.getDualInternalVariablesLabels();
+   for (int i = 0; i < dualIntVarLabels.length; i++) {
+     vtkDoubleArray aux = new vtkDoubleArray();
+     aux.SetName(dualIntVarLabels[i]);
+     aux.SetNumberOfTuples(integrationPointsIndices.size());
+     dualIntVariable.add(aux);
+   }
+   
+     try {
+       for (Element element : elementsList) {
+         int ipNumber = element.getDegenerations().size();
+         for (int i = 0; i < ipNumber; i++) {
+           String intPointName = "E" + element.getLabel() + "-IP" + i;
+           int intPointIndex = this.integrationPointsIndices.get(intPointName);
+           //Filling internal variable and dual internal variable arrays
+           Degeneration dgn = element.getDegenerations().get(i);
+           IVector intVar = element.getPointInternalVariables(dgn);
+           IVector dualIntVar = dgn.mountDualInternalVariableVector(intVar);
+           int variableArrayCounter = 0;
+           for (int j = 0; j < intVarLabels.length; j++) {
+             intVariables.get(variableArrayCounter).SetValue(intPointIndex, intVar.getElement(j));
+             dualIntVariable.get(variableArrayCounter).SetValue(intPointIndex, dualIntVar.getElement(j));
+             variableArrayCounter++;
+           }
+         }
+       }
+     } catch (Exception e) {
+       e.printStackTrace();
+     }
+     
+     for (int i = 0; i < intVariables.size(); i++) {
+       internalPointsSurface.GetPointData().AddArray(intVariables.get(i));
+     }
+     for (int i = 0; i < dualIntVariable.size(); i++) {
+       internalPointsSurface.GetPointData().AddArray(dualIntVariable.get(i));
+     }
+     
+     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
+
+     writer.SetFileName(this.vtkPath + File.separator + "internal-variables" 
+         + File.separator + this.rootName 
+         + "-step-" + step + ".vtp");
+     writer.AddInputDataObject(internalPointsSurface);
+     writer.Write();
+
+   }
+	
 
   public void fillNodalResults(ArrayList<Node> nodesList, AnalysisModel analysisModel, String step) {
     //Preparing the vtk objects that will store the field variables for each step

@@ -33,7 +33,7 @@ public class Wu2017HyperbolicEnergeticFunction extends Wu2017EnergeticFunction {
     double k0 = this.getK0();
     double a1 = 2 * e0 * gf * xi / (ft * ft * c0 * l0);
     double p = this.getP();
-    double a2 = 1.0 / xi * ((Math.pow(-4 * Math.PI * xi * xi * gf * k0 / (c0 * ft * ft), 2 / 3) + 1) - p - 1);
+    double a2 = Math.pow(xi, -1) * (Math.pow(4 * Math.PI * xi * xi * 2 * Math.pow(c0, -1), 2*Math.pow(3, -1)) + 1) - p - 1;;
     this.setA1(a1);
     this.setA2(a2);
     this.setA3(0.0);

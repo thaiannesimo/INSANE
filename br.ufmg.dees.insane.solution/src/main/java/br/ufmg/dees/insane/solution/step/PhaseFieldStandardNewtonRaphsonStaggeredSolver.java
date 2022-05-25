@@ -10,6 +10,8 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 
 
 /**
@@ -242,6 +244,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       convResultDisp = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
     }
     this.currentError = conv.getError();
+    
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.0000E00");
+    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
+        ", Disp. Ite. = " + currentIteration + ", Disp. Error = " + fmt.format(conv.getError()));
   }
 
   /**
@@ -250,6 +260,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   public void setFiConvergence() {
     Convergence conv = new Convergence(tolerance);
     convResultFi = conv.checkConvergence(dxFi, xFi);
+    
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.0000E00");
+    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
+        ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(conv.getError()));
   }
   
   /**
@@ -266,7 +284,13 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     } else {
       bothConvergence = false;
     }
-    System.out.println("Current Global Iteration = " + currentGlobalIteration + ", GlobalError = " + conv.getError());
+    
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.0000E00");
+    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", G. Error = " + fmt.format(conv.getError()));
   }
 
   /**

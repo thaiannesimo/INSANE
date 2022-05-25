@@ -51,6 +51,7 @@ public class RunXmlToCsv {
       persistance.getModel().addObserver(persistance);
       persistance.getSolution().setAssembler(a);
       Iterator<LoadCombination> it = persistance.getModel().getLoadCombinationsList().iterator();
+      ((PersistenceAsCsv) persistance).initVtkWriter();
       while (it.hasNext()) {
         LoadCombination loadCombination = it.next();
         persistance.getSolution().setLoadCombination(loadCombination);
