@@ -2270,10 +2270,10 @@ public class BemImplicit extends BemAssembler {
     BemModel model = ((BemModel) getModel());
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
-    if (pd.getSecondBieKey() != BemProblemDriver.NONE
-        && pd.getSecondBieBoundaryFormulationKey() == BemProblemDriver.NONE) {
+//    if (pd.getSecondBieKey() != BemProblemDriver.NONE
+//        && pd.getSecondBieBoundaryFormulationKey() == BemProblemDriver.NONE) {
       model.extrapolateToBoundaryNodesSecondAndThirdBie();
-    }
+//    }
 
     if (model.getGeometricNodesList().size() != 0) {
       model.extrapolateToGeometricNodesSecondAndThirdBie();

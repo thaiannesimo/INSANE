@@ -63,7 +63,7 @@ public class SolverPreDefinedModel {
 
   private static boolean solve = true;
   
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
+  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_BAR2;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_SIMPLE_BEAM_1;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_BEAM_1;
@@ -77,7 +77,7 @@ public class SolverPreDefinedModel {
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_2;
-  //private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_3D_PETERSSON_3;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_AREIAS_BELYTSCHKO2005;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_ECHAVES2003;
   //private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
@@ -131,8 +131,8 @@ public class SolverPreDefinedModel {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 1;  //  0 linear;  1 quadrat
-  private static Integer discretizationFactorFinal = 1;    //  0 linear;  1 quadrat
+  private static Integer discretizationFactorInitial = 0;  //  0 linear;  1 quadrat
+  private static Integer discretizationFactorFinal = 0;    //  0 linear;  1 quadrat
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 50;   //100
@@ -148,9 +148,9 @@ public class SolverPreDefinedModel {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;  // LINEAR, QUADRATIC
-  private static String shapeType2D = ShapeTypeSelector.QUADRATIC;  // 2d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
-  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT_Q;  //  2d: NONE; 3d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
+  private static String shapeType1D = ShapeTypeSelector.LINEAR;  // LINEAR, QUADRATIC
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;  // 2d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
+  private static String shapeType3D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;  //  2d: NONE; 3d: CONSTANT, CONSTANT_Q, CELL_WITH_EMBEDDED_DISCONT,CELL_WITH_EMBEDDED_DISCONT_Q
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 

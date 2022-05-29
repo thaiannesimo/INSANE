@@ -6437,6 +6437,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 while (stk.hasMoreTokens()) {
                   double value = Double.parseDouble(stk.nextToken());
                   lambda[num] = value;
+                  if (value != 1.0) {
+                    ((BemElement) elm).setTractionDiscontinBE(true);
+                  }
                   num++;
                 }
                 elm.getElementValues().put(Element.LAMBDA,  lambda);
@@ -15496,6 +15499,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       this.setChanged();
       this.notifyObservers();
+      
     } // end of else
     
   } // end of update
