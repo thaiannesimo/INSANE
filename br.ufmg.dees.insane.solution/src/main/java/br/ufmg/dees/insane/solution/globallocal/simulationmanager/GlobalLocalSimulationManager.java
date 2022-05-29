@@ -182,6 +182,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int mode;
 
   protected boolean writeOutputFile;
+  
+  protected String globalPath;
 
   // END GMF - Crack Propagation
 
@@ -879,6 +881,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setWriteOutputFile(boolean writeOutputFile) {
     this.writeOutputFile = writeOutputFile;
+  }
+  
+  /**
+   * Returns global path.
+   * @return the global path
+   */
+  public String getGlobalPath() {
+    return globalPath;
+  }
+
+  /**
+   * Sets the global path.
+   * @param globalPath path
+   */
+  public void setGlobalPath(String globalPath) {
+    this.globalPath = globalPath;
   }
 
 } // end class

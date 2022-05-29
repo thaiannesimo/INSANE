@@ -1,11 +1,9 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -28,34 +26,23 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.SteadyStateCouple;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalProblemParser;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * This class runs a Linear Global-Local analysis, considering multiple
@@ -72,7 +59,8 @@ import java.util.ListIterator;
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  */
-public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyclesSimulationManager {
+//public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyclesSimulationManager {
+public class CoupleGlobalLocalSimulationManager extends  GlobalLocalCrackPropagationSimulationManager {
 
   // # BEGIN METHODS #
   
@@ -88,14 +76,13 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
   public void solveGlobalProblem() {
 
     System.out.println("\nSolving Global Problem");
+    
+    globalSolution = new SteadyStateCouple();
+    this.setGlobalSolution(globalSolution);
 
     this.setUpGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
-    
-    globalSolution = new SteadyStateCouple();
-    this.setGlobalSolution(globalSolution);
-    
 
     globalAssembler.setModel(globalModel);
 
@@ -105,12 +92,12 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
     
     //globalSolution.setIsGlobalAnalysis(true);
     
-    Model newMFN = this.buildMFN();
+//    Model newMFN = this.buildMFN();
     
-    nodalForceAssembler = new FemAssembler();
+//    nodalForceAssembler = new FemAssembler();
     
-    nodalForceAssembler.setModel(newMFN);
-    
+//    nodalForceAssembler.setModel(newMFN);
+  
     globalSolution.setNodalForceAssembler(nodalForceAssembler);
 
     try {
@@ -139,6 +126,9 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
     this.setUpEnrichedGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
+    
+ //   globalSolution = new SteadyStateCouple();
+ //   this.setGlobalSolution(globalSolution);
 
     globalAssembler.setModel(globalModel);
 
@@ -146,7 +136,9 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
     
-    globalSolution.setIsGlobalAnalysis(true);
+    globalSolution.setIsEnrichedAnalysis(true);
+    
+ //   globalSolution.setNodalForceAssembler(nodalForceAssembler);
 
     try {
       globalSolution.execute();
@@ -160,6 +152,25 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
     IVector displacements = globalAssembler.getXu();
     System.out.println("\nDisplacements: \n" + displacements);
 
+  }
+  
+  
+  public void readMFN() {
+    
+    String s = globalPath.replace(".xml", "");
+    String currentLocalPath = s + "-1" + ".xml";
+    
+    File file = new File(currentLocalPath);
+    
+   // PersistenceAsXml pl = new PersistenceAsXml();
+   // pl.setId("local");
+   // pl.setPath(p.getPath());
+   // pl.setSubPath(p.getSubPath());
+   // String aux2 = file.getName().replace(".xml", "");
+   // pl.setFileName(aux2);
+   // pl.fillInsaneFromFile(currentLocalPath);
+    
+    
   }
   
   
@@ -365,28 +376,28 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
    * 
    * @author Gabriela Fonseca and Humberto Monteiro
    */
-  public void solveGlobalLocalCycles() {
-
-    for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
-
-      System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
-
-      if (i > 0) {
-
-        ((GlobalSetuperGfem) globalSetuper).setStep2();
-        ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-
-      }
-
-      this.solveLocalProblem();
-      sendMessage();
-
-      this.solveEnrichedGlobalProblem();
-      sendMessage();
-
-    }
-
-  }
+//  public void solveGlobalLocalCycles() {
+//
+//    for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
+//
+//      System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
+//
+//      if (i > 0) {
+//
+//        ((GlobalSetuperGfem) globalSetuper).setStep2();
+//        ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+//
+//      }
+//
+//      this.solveLocalProblem();
+//      sendMessage();
+//
+//      this.solveEnrichedGlobalProblem();
+//      sendMessage();
+//
+//    }
+//
+//  }
   
   
   
@@ -527,22 +538,32 @@ public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyc
     return mfnModel;
   }
 
-  @Override
-  public void setUpGlobalProblem() {
-    globalSetuper.setUpGlobalProblem();
-    manageGlobalListening();
+//  @Override
+//  public void setUpGlobalProblem() {
+//    globalSetuper.setUpGlobalProblem();
+//    manageGlobalListening();
+//  }
+
+//  @Override
+//  public void setUpLocalProblem() {
+//    localSetuper.buildLocalProblem();
+//    localSetuper.setUpLocalProblem();
+//    manageLocalListening();
+//  }
+//
+//  @Override
+//  public void setUpEnrichedGlobalProblem() {
+//    globalSetuper.setUpEnrichedGlobalProblem();
+//  }
+
+
+  public Assembler getNodalForceAssembler() {
+    return nodalForceAssembler;
   }
 
-  @Override
-  public void setUpLocalProblem() {
-    localSetuper.buildLocalProblem();
-    localSetuper.setUpLocalProblem();
-    manageLocalListening();
-  }
 
-  @Override
-  public void setUpEnrichedGlobalProblem() {
-    globalSetuper.setUpEnrichedGlobalProblem();
+  public void setNodalForceAssembler(Assembler nodalForceAssembler) {
+    this.nodalForceAssembler = nodalForceAssembler;
   }
 
   // # END METHODS #

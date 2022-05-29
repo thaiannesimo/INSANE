@@ -153,35 +153,41 @@ public class SteadyState extends Solution implements Observer, Serializable {
           (endTime - startTime));
       sel.setAMatrix(cuu);
       
-    //  PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaCuuQ8.txt"));
-    //  for (int r=0; r<cuu.getNumRow(); r++) {
-    //    for (int c=0; c<cuu.getNumCol(); c++) {
-    //      out.printf("%15.1f", cuu.getElement(r, c));
-    //    } out.println();
-    //  } out.close();
-           
+//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\MFN\\Displacement\\saidaCuuMFNQ4.txt"));
+//      for (int r=0; r<cuu.getNumRow(); r++) {
+//        for (int c=0; c<cuu.getNumCol(); c++) {
+//          out.printf("%15.1f", cuu.getElement(r, c));
+//        } out.println();
+//      } out.close();
+//      
+//      double[] tchapeu1 = {0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,1.20717E-01,-2.36026E-09,2.50924E-01,8.13892E-09,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,2.56717E-01,1.12310E-08,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,2.50924E-01,8.50137E-09,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,0.00000E+00,1.20717E-01,6.77157E-09};
+//      IVector tchapeu2 = new IVector (assembler.getSizeOfXu());
+//      tchapeu2.set(tchapeu1);
+//      
+//      sel.setBVector(tchapeu2);
+     
     //fazendo o cálculo MPC com a matriz de transformaçao
       
-      if (getIsGlobalAnalysis() == true) {
-        int dofsEliminate = this.getDofsEliminate();
-        IMatrix transform = this.getMfcMatrix();
-       // IMatrix transform = this.getTMpc();       
-        IVector tchapeu = new IVector (assembler.getSizeOfXu()-dofsEliminate);
-        //IVector tchapeu = new IVector (assembler.getSizeOfXu()); sem retirar nada
-       // IVector tchapeu = new IVector (assembler.getSizeOfXu()-25); para usar o T manualmente
-        
-        //double[] tchapeu1 = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00624201105546,-0.00001730348476,0.00624700664555,-0.00002676611911,0,0,0,0,0,0,0,0,0,0,-0.00000001065841,0.00000027494084,0,0,0,0,0,0,0,0,0,0,-0.00624702768983,-0.00002676631938,0,0,0,0,0,0,0,0,0,0,-0.00624202131324,-0.00001730353948,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01873873771088,0.00002228022002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00626598408556,0.00001970897806,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.00626602658377,0.00001970885304,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.01873877925956,0.00002228007998,0,0};
-        //tchapeu.set(tchapeu1);
-        
-        tchapeu.mul(transform.transpose3(), sel.getBVector());
-        sel.setBVector(tchapeu);
-        IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu());
-        IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu()-dofsEliminate);
-        //IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu());para usar o T manualmente
-        //IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu()-25);para usar o T manualmente
-        cuuChapeu1.mulTransposeLeft(transform, cuu);
-        cuuChapeu.mul(cuuChapeu1, transform);
-        sel.setAMatrix(cuuChapeu);
+//      if (getIsGlobalAnalysis() == true) {
+//        int dofsEliminate = this.getDofsEliminate();
+//        IMatrix transform = this.getMfcMatrix();
+//       // IMatrix transform = this.getTMpc();       
+//        IVector tchapeu = new IVector (assembler.getSizeOfXu()-dofsEliminate);
+//        //IVector tchapeu = new IVector (assembler.getSizeOfXu()); sem retirar nada
+//       // IVector tchapeu = new IVector (assembler.getSizeOfXu()-25); para usar o T manualmente
+//        
+//        //double[] tchapeu1 = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00624201105546,-0.00001730348476,0.00624700664555,-0.00002676611911,0,0,0,0,0,0,0,0,0,0,-0.00000001065841,0.00000027494084,0,0,0,0,0,0,0,0,0,0,-0.00624702768983,-0.00002676631938,0,0,0,0,0,0,0,0,0,0,-0.00624202131324,-0.00001730353948,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01873873771088,0.00002228022002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00626598408556,0.00001970897806,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.00626602658377,0.00001970885304,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.01873877925956,0.00002228007998,0,0};
+//        //tchapeu.set(tchapeu1);
+//        
+//        tchapeu.mul(transform.transpose3(), sel.getBVector());
+//        sel.setBVector(tchapeu);
+//        IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu());
+//        IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu()-dofsEliminate);
+//        //IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu());para usar o T manualmente
+//        //IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu()-25);para usar o T manualmente
+//        cuuChapeu1.mulTransposeLeft(transform, cuu);
+//        cuuChapeu.mul(cuuChapeu1, transform);
+//        sel.setAMatrix(cuuChapeu);
         
         //Print matriz Cuu 
         
@@ -199,7 +205,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
    //       } out2.println();
    //     } out2.close();
 
-      }
+ //     }
       
        
 
@@ -267,27 +273,38 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       IVector xuEn = sel.getXVector();
       
-      if (getIsGlobalAnalysis() == true) {
-        
-        //IMatrix transform = this.getTMpc();para usar o T manualmente
-        IMatrix transform = this.getMfcMatrix();
-        IVector xuEn1 = new IVector(assembler.getSizeOfXu());
-        xuEn1.mul(transform, xuEn);
-        assembler.setXu(xuEn1);
-        
-      }
-      else {
+//      if (getIsGlobalAnalysis() == true) {
+//        
+//        //IMatrix transform = this.getTMpc();para usar o T manualmente
+//        IMatrix transform = this.getMfcMatrix();
+//        IVector xuEn1 = new IVector(assembler.getSizeOfXu());
+//        xuEn1.mul(transform, xuEn);
+//        assembler.setXu(xuEn1);
+//        
+//      }
+//      else {
         
         assembler.setXu(sel.getXVector());
         
-      }
+//      }
       
     //Print Vector displacement 
-      PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\MFNcomTrelica\\Displacement\\saidaMFNRigTrelicaDzNada.txt"));
-      for (int r=0; r < assembler.getXu().getSize(); r++) {
-         out1.printf("%30.20f", assembler.getXu().getElement(r));
-      } out1.println();
-      out1.close();
+//      PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\MFN\\Displacement\\saidaMFNDxLapo.txt"));
+//      for (int r=0; r < assembler.getXu().getSize(); r++) {
+//         out1.printf("%30.20f", assembler.getXu().getElement(r));
+//      } out1.println();
+//      out1.close();
+      
+//      PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\MFN\\Displacement\\saidaDisplaMFNDx.txt"));
+//      for (int r=0; r < assembler.getModel().getNodesList().size(); r++) {
+//        Node node = assembler.getModel().getNodesList().get(r);
+//        if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+//          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//            out1.printf("%30.20f", node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+//          }
+//        }
+//      } out1.println();
+//      out1.close();
 
 
 

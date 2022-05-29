@@ -2,23 +2,36 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.CoupleGlobalLocalSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class GlobalLocalLinearWithCyclesPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
@@ -26,9 +39,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ4\\ProblemaCompletoQ4EnrNovo";
+  //static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMistoQ4EnrNovo";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMistoQ4EnrNovo";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMisto2Arquivos";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -70,8 +83,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
   /**
    * Sets up the Insane models for tests.
+   * @throws Exception 
    */
-  public void prepareTest() {
+  public void prepareTest() throws Exception {
 
     // Fill global model
     this.fillGlobalModel();
@@ -79,13 +93,17 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // SimulationManager
     simulationManager = (GlobalLocalLinearWithCyclesSimulationManager) GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    
+    if (glsmType == "CoupleGlobalLocalSimulationManager") {
+      this.fillMFNModel();
+    }
 
     // Alterar aqui:
 
     // Local Model properties
     simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3); // manter=3
-    simulationManager.setLocalSolverType(1); // manter = 201
+    simulationManager.setLocalSolverType(201); // manter = 201
     simulationManager.setGlobalSolverType(1); // manter = 201
 
     simulationManager.setPenaltyParameter(1E10); //  Dirichlet
@@ -155,14 +173,16 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
   /**
    * fillGlobalModel.
+   * @throws Exception 
    */
-  public void fillGlobalModel() {
+  public void fillGlobalModel() throws Exception {
 
     System.out.println("START!");
     long startTime = System.currentTimeMillis();
 
     // Getting input file
     File dir = new File(ROOT_PATH + SUB_PATH);
+ //   simulationManager.setGlobalPath(ROOT_PATH + SUB_PATH);
 
     if (dir.isDirectory()) {
       File[] files = getInputFiles(dir);
@@ -191,8 +211,55 @@ public class GlobalLocalLinearWithCyclesPersistence {
         }
       }
     }
+    
 
   } // end fillGlobalModel
+  
+  
+  public void fillMFNModel() throws Exception {
+    
+    String globalPath = ROOT_PATH + SUB_PATH;
+    String s = globalPath.replace(".xml", "");
+    
+    String currentLocalPath = s + p.getSubPath() + "-1" + ".xml";
+    
+    File file = new File(currentLocalPath);
+
+    PersistenceAsXml pl = new PersistenceAsXml();
+    
+    pl.setId("local");
+    pl.setPath(p.getPath());
+    pl.setSubPath(p.getSubPath());
+    String aux2 = file.getName().replace(".xml", "");
+    pl.setFileName(aux2);
+    
+    try {
+      pl.fillInsaneFromFile(currentLocalPath);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    
+
+    Assembler currentLocalAssembler= new FemAssembler();
+
+    pl.init();
+    currentLocalAssembler.setModel(pl.getModel());
+    pl.getModel().addObserver(pl);
+    
+    pl.getModel().setLabel("-1");
+    
+   // Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+    
+   // while (itl.hasNext()) {
+   //   LoadCombination loadCombination = itl.next();
+   //   pl.getSolution().setLoadCombination(loadCombination);
+   // }  
+    
+    ((CoupleGlobalLocalSimulationManager) simulationManager).setNodalForceAssembler(currentLocalAssembler);
+    
+    
+  }
+  
 
   /**
    * Gets all the .xml files inside a given directory.

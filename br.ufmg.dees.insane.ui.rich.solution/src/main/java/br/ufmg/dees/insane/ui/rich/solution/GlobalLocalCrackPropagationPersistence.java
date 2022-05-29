@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -14,6 +16,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.CoupleGlobalLocalSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -23,11 +26,13 @@ import java.util.ArrayList;
 
 public class GlobalLocalCrackPropagationPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
+//  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
+  static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
-  static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\ModeloCompletoPlacaQ4GFEMGL";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1\\ModeloRefinadoPlacaQ4TrincaPoliBranchGabi";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps5Incremento4\\ModeloMultidimensionalQ4GFEMGL2Arquivos";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -70,20 +75,26 @@ public class GlobalLocalCrackPropagationPersistence {
 
   /**
    * Sets up the Insane models for tests.
+   * @throws Exception 
    */
-  public void prepareTest() {
+  public void prepareTest() throws Exception {
     // Fill global model
     this.fillGlobalModel();
 
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    
+    //lorena
+    if (glsmType == "CoupleGlobalLocalSimulationManager") {
+      this.fillMFNModel();
+    }
 
     // Local Model properties
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E15);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -174,7 +185,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
     //IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
-    IPoint3d secondPoint = new IPoint3d(155.0, 25.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(155.0, 35.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     //double secondTheta = 0.0;
@@ -190,10 +201,10 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.0;
+    double crackIncrement = 4.0;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 5;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
     // Integration by Bruna Caroline
@@ -279,5 +290,53 @@ public class GlobalLocalCrackPropagationPersistence {
       }
     });
   }
+  
+  
+  //lorena
+  
+  public void fillMFNModel() throws Exception {
+    
+    String globalPath = ROOT_PATH + SUB_PATH;
+    String s = globalPath.replace(".xml", "");
+    
+    String currentLocalPath = s + p.getSubPath() + "-1" + ".xml";
+    
+    File file = new File(currentLocalPath);
+
+    PersistenceAsXml pl = new PersistenceAsXml();
+    
+    pl.setId("local");
+    pl.setPath(p.getPath());
+    pl.setSubPath(p.getSubPath());
+    String aux2 = file.getName().replace(".xml", "");
+    pl.setFileName(aux2);
+    
+    try {
+      pl.fillInsaneFromFile(currentLocalPath);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    
+
+    Assembler currentLocalAssembler= new FemAssembler();
+
+    pl.init();
+    currentLocalAssembler.setModel(pl.getModel());
+    pl.getModel().addObserver(pl);
+    
+    pl.getModel().setLabel("-1");
+    
+   // Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+    
+   // while (itl.hasNext()) {
+   //   LoadCombination loadCombination = itl.next();
+   //   pl.getSolution().setLoadCombination(loadCombination);
+   // }  
+    
+    ((CoupleGlobalLocalSimulationManager) simulationManager).setNodalForceAssembler(currentLocalAssembler);
+    
+    
+  }
+  
 
 }

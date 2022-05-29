@@ -52,7 +52,7 @@ public abstract class Solution extends Observable implements Observer {
   private int GlobalLocalIterations;
  
   //LORENA BEGIN
-  private boolean isGlobalAnalysis= false;
+  private boolean isEnrichedAnalysis= false;
   //LORENA END
   
   /** Instance who mail events to the classes who listen to this one. */
@@ -257,11 +257,11 @@ public abstract class Solution extends Observable implements Observer {
   }
   
   //Lorena BEGIN
-  public void setIsGlobalAnalysis(boolean isGlobalAnalysis) {
-    this.isGlobalAnalysis = isGlobalAnalysis;
+  public void setIsEnrichedAnalysis(boolean isEnrichedAnalysis) {
+    this.isEnrichedAnalysis = isEnrichedAnalysis;
   }
-  public boolean getIsGlobalAnalysis() {
-    return this.isGlobalAnalysis;
+  public boolean getIsEnrichedAnalysis() {
+    return this.isEnrichedAnalysis;
   }
   //Lorena END
   

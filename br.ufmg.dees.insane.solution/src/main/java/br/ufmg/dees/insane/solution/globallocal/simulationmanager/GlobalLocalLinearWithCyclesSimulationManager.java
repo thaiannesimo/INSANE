@@ -67,7 +67,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
     
-    globalSolution.setIsGlobalAnalysis(true);
+    //globalSolution.setIsGlobalAnalysis(true);
 
     try {
 
@@ -103,7 +103,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
     
-    globalSolution.setIsGlobalAnalysis(false);
+//    globalSolution.setIsGlobalAnalysis(false);
 
     try {
 
@@ -142,7 +142,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
     
-    globalSolution.setIsGlobalAnalysis(true);
+//    globalSolution.setIsGlobalAnalysis(true);
 
     try {
       globalSolution.execute();

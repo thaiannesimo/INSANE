@@ -255,8 +255,8 @@ public class IPoint3d implements Serializable, Cloneable {
     if ((obj == null) || (obj.getClass() != this.getClass())) {
       return false;
     }
-    IPoint3d p = (IPoint3d) obj;
-    return (this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
+    //IPoint3d p = (IPoint3d) obj;
+    return false; //(this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
   }
 
   @Override

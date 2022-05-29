@@ -627,9 +627,18 @@ public class GFemElement extends ParametricElement {
     this.setProblemDriver();
 
     // setting local elements - //GMF
-    // ArrayList<Element> localElements = new ArrayList<Element>();
-    // localElements.add(this);
-    // this.setElementValues("LOCAL_ELEMENTS", localElements);
+    
+    // Lorena Doutorado (copiado Karla)
+    
+    if (this.getElementValues("LOCAL_ELEMENTS") == null) {
+      
+       ArrayList<Element> localElements = new ArrayList<Element>();
+       localElements.add(this);
+       this.setElementValues("LOCAL_ELEMENTS", localElements);     
+    }
+
+    
+    // Lorena Doutorado (copiado Karla)
 
   }
 

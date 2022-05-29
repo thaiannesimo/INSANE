@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -80,6 +81,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Observer;
@@ -95,6 +97,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
   private static final long serialVersionUID = 1L;
 
   private final LinearEquationSystems sel = new LinearEquationSystems();
+  private final LinearEquationSystems selMFN = new LinearEquationSystems();
   private Assembler assembler;
   private Assembler nodalForceAssembler;
   private LoadCombination loadCombination;
@@ -102,6 +105,12 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
   //BRUNA BEGIN
   private double strainEnergy;
   //BRUNA END
+  
+  // lista para armazenar os nós lidos do meio
+  LinkedList<Node> middleNodes = new LinkedList<Node>();
+  
+  //Matriz com os coeficientes da interface
+  IMatrix reducedCoef;
   
   @Override
   public Assembler getAssembler() {
@@ -165,64 +174,30 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           (endTime - startTime));
       sel.setAMatrix(cuu);
       
-      IMatrix reducedCuu = this.reducedCuu(cuu);
+      if (getIsEnrichedAnalysis() == false) {
       
-      
-      
-
-      
-      
-      
-      
-    //  PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaCuuQ8.txt"));
-    //  for (int r=0; r<cuu.getNumRow(); r++) {
-    //    for (int c=0; c<cuu.getNumCol(); c++) {
-    //      out.printf("%15.1f", cuu.getElement(r, c));
-    //    } out.println();
-    //  } out.close();
-           
-    //fazendo o cálculo MPC com a matriz de transformaçao
-      
-      if (getIsGlobalAnalysis() == true) {
-        int dofsEliminate = this.getDofsEliminate();
-        IMatrix transform = this.getMfcMatrix();
-       // IMatrix transform = this.getTMpc();       
-        IVector tchapeu = new IVector (assembler.getSizeOfXu()-dofsEliminate);
-        //IVector tchapeu = new IVector (assembler.getSizeOfXu()); sem retirar nada
-       // IVector tchapeu = new IVector (assembler.getSizeOfXu()-25); para usar o T manualmente
-        
-        //double[] tchapeu1 = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00624201105546,-0.00001730348476,0.00624700664555,-0.00002676611911,0,0,0,0,0,0,0,0,0,0,-0.00000001065841,0.00000027494084,0,0,0,0,0,0,0,0,0,0,-0.00624702768983,-0.00002676631938,0,0,0,0,0,0,0,0,0,0,-0.00624202131324,-0.00001730353948,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01873873771088,0.00002228022002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00626598408556,0.00001970897806,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.00626602658377,0.00001970885304,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.01873877925956,0.00002228007998,0,0};
-        //tchapeu.set(tchapeu1);
-        
-        tchapeu.mul(transform.transpose3(), sel.getBVector());
-        sel.setBVector(tchapeu);
-        IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu());
-        IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-dofsEliminate,assembler.getSizeOfXu()-dofsEliminate);
-        //IMatrix cuuChapeu1 = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu());para usar o T manualmente
-        //IMatrix cuuChapeu = new IMatrix (assembler.getSizeOfXu()-25,assembler.getSizeOfXu()-25);para usar o T manualmente
-        cuuChapeu1.mulTransposeLeft(transform, cuu);
-        cuuChapeu.mul(cuuChapeu1, transform);
-        sel.setAMatrix(cuuChapeu);
-        
-        //Print matriz Cuu 
-        
-    //    PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaCuuQ8Transfor.txt"));
-    //    for (int r=0; r<cuuChapeu.getNumRow(); r++) {
-    //      for (int c=0; c<cuuChapeu.getNumCol(); c++) {
-    //        out1.printf("%15.1f", cuuChapeu.getElement(r, c));
-    //      } out1.println();
-   //     } out1.close();
-        
-   //     PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ExemploModeloQ8\\MatrizRigidez\\saidaTransformacao.txt"));
-   //     for (int r=0; r<transform.getNumRow(); r++) {
-   //       for (int c=0; c<transform.getNumCol(); c++) {
-   //         out2.printf("%20.15f", transform.getElement(r, c));
-   //       } out2.println();
-   //     } out2.close();
-
+        //inicio do processo de criação do Modelo de forças nodais 
+        IMatrix reducedCuu = this.reducedCuu(cuu);   
+        // processo iterativo para o modelo de forças nodais
+        reducedCoef = this.iterationMfn(reducedCuu);          
       }
       
-       
+      this.setcoefDofs(reducedCoef);
+
+           
+      //fazendo o cálculo MPC com a matriz de transformaçao      
+      int dofsEliminate = this.getDofsEliminate();
+      IMatrix transform = this.getMfcMatrix();
+      // IMatrix transform = this.getTMpc();
+      IVector tchapeu = new IVector(assembler.getSizeOfXu() - dofsEliminate);
+  
+      tchapeu.mul(transform.transpose3(), sel.getBVector());
+      sel.setBVector(tchapeu);
+      IMatrix cuuChapeu1 = new IMatrix(assembler.getSizeOfXu() - dofsEliminate, assembler.getSizeOfXu());
+      IMatrix cuuChapeu = new IMatrix(assembler.getSizeOfXu() - dofsEliminate, assembler.getSizeOfXu() - dofsEliminate);
+      cuuChapeu1.mulTransposeLeft(transform, cuu);
+      cuuChapeu.mul(cuuChapeu1, transform);
+      sel.setAMatrix(cuuChapeu);
 
       // Choice of the solver:
       String solverName = new String();
@@ -233,7 +208,6 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
         sel.babuskaSolverWithCrout(cuu, sel.getBVector());
         solverName = "babuskaSolverWithCrout";
-
       } else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
         sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
         solverName = "babuskaSolverWithCholesky";
@@ -284,34 +258,13 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         solverName = "Default (Crout)";
       }
       System.out.println("\nSolver type: " + solverName);
-      //sel.setAMatrix(cuu);
 
-      IVector xuEn = sel.getXVector();
+      //aplicando a matriz de coeficientes também no vetor de forças
+      IVector xuEn = sel.getXVector();   
+      IVector xuEn1 = new IVector(assembler.getSizeOfXu());
+      xuEn1.mul(transform, xuEn);
       
-      if (getIsGlobalAnalysis() == true) {
-        
-        //IMatrix transform = this.getTMpc();para usar o T manualmente
-        IMatrix transform = this.getMfcMatrix();
-        IVector xuEn1 = new IVector(assembler.getSizeOfXu());
-        xuEn1.mul(transform, xuEn);
-        assembler.setXu(xuEn1);
-        
-      }
-      else {
-        
-        assembler.setXu(sel.getXVector());
-        
-      }
-      
-    //Print Vector displacement 
-      PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\MFNcomTrelica\\Displacement\\saidaMFNRigTrelicaDzNada.txt"));
-      for (int r=0; r < assembler.getXu().getSize(); r++) {
-         out1.printf("%30.20f", assembler.getXu().getElement(r));
-      } out1.println();
-      out1.close();
-
-
-
+      assembler.setXu(xuEn1);
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
       sel.solverB();
@@ -362,6 +315,355 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       assembler.update();
     }
   }
+  
+  // criação do método iterativo para solução do modelo de forças nodais
+  //tem que retornar uma matriz de coeficientes para o modelo global
+  public IMatrix iterationMfn(IMatrix reducedCuu) throws Exception {
+    IMatrix firstCoef = this.firstIteration(reducedCuu);
+    IMatrix reduCoef = this.othersIteration(firstCoef, reducedCuu);
+    return reduCoef;
+  }
+  
+  
+  public IMatrix firstIteration(IMatrix reducedCuu) throws Exception {
+    selMFN.setBVector(new IVector(nodalForceAssembler.getSizeOfXu()));
+
+    IMatrix cuuMfn = nodalForceAssembler.getCuu();
+    selMFN.setAMatrix(cuuMfn);
+
+    // aplicando forças unitarias para cada grau de liberdade do nó
+    IVector force = new IVector(nodalForceAssembler.getSizeOfXu());
+
+    // pego o nó que a força está aplicada (nó da extremidade)
+    HashMap<Node, PointValues> nodeForce = nodalForceAssembler.getModel().getLoadingList().get(0).getNodalValues();
+    String nodeForceLabel = "";
+    for (Node node1 : nodeForce.keySet()) {
+      nodeForceLabel = node1.getLabel();
+    }
+
+    // matriz onde será armazenado o deslocamento
+    IMatrix displ = new IMatrix(reducedCuu.getNumRow(), 3);
+
+    // lista para armazenar os nós lidos do meio
+    //LinkedList<Node> middleNodes = new LinkedList<Node>();
+    //ArrayList<Node> nodesCoefMatrix = new ArrayList<Node>(reducedCuu.getNumRow());
+    LinkedList<Node> nodesCoefMatrix = new LinkedList<Node>();
+
+    //
+    Node nodeTest;
+    ListIterator<Node> nodesList = nodalForceAssembler.getModel().getNodesList().listIterator();
+    while (nodesList.hasNext()) {
+      nodeTest = nodesList.next();
+
+      // identifico o nó que tem a força aplicada
+      if (nodeTest.getLabel() == nodeForceLabel) {
+        int countCol = 0;
+        // para cada grau de liberdade com restraints falso é aplicada a força
+        // unitária
+        for (int i = 0; i < nodeTest.getNumberOfDegreesOfFreedom(); i++) {
+          if (!nodeTest.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+            // zero o vetor de força
+            force.zero();
+            int eq = nodeTest.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+            // aplicação da força unitaria
+            force.setElement(eq - 1, 1.0);
+
+            // aplicar as forças e resolver o problema
+            selMFN.setBVector(force);
+
+            selMFN.croutSolver(selMFN.getAMatrix(), selMFN.getBVector());
+            nodalForceAssembler.setXu(selMFN.getXVector());
+
+            // aplicar os deslocamentos encontrados para a força i na matrix
+            // displ (coluna i)
+            ArrayList<Node> nodeList2 = nodalForceAssembler.getModel().getNodesList();
+            int countRow = 0;
+
+            for (int j = 0; j < nodeList2.size(); j++) {
+              Node nodeTest2 = nodeList2.get(j);
+              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+                // se o nó tem coord 30 ele está no meio
+                if (nodeTest2.getX() == 30.0) {
+                  if (!middleNodes.contains(nodeTest2) && countCol == 0) {
+                    middleNodes.add(nodeTest2);
+                  }
+                }
+                for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
+                  displ.setElement(countRow, countCol, nodeTest2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                  countRow++;  
+                }
+                if (!nodesCoefMatrix.contains(nodeTest2)) {
+                  nodesCoefMatrix.add(nodeTest2);
+                }
+              }
+            }
+            countCol++;
+          }
+        }
+      }
+    }
+
+    // encontrar a matriz de coeficientes
+    IMatrix coef = new IMatrix(reducedCuu.getNumRow(), displ.getNumCol());
+    coef.mul(reducedCuu, displ);
+    
+    //Reduzir a matriz de coeficientes para apenas os nós do meio    
+    IMatrix coefReduced = new IMatrix(coef.getNumRow()/2, coef.getNumCol());    
+    coefReduced = this.coefReduced(coef, nodesCoefMatrix);
+        
+    //zerando os coeficientes y de Fx e M 
+    //Zerando os coeficientes x de Fy
+    this.zeroCoef(coefReduced);
+
+    return coefReduced;
+
+  }
+  
+  
+  public IMatrix othersIteration (IMatrix firstCoef, IMatrix reducedCuu) throws Exception {
+    
+    this.modifiedModel(); //metodo para modificar modelo
+    
+    //setando os valores de B e A da solução
+    selMFN.setBVector(new IVector(nodalForceAssembler.getSizeOfXu()));
+    IMatrix cuuMfn = nodalForceAssembler.getCuu();
+    selMFN.setAMatrix(cuuMfn);
+
+    //criando vetor de forças
+    // aplicando forças para cada grau de liberdade do nó
+    IVector force = new IVector(nodalForceAssembler.getSizeOfXu());
+
+    // matriz onde será armazenado o deslocamento
+    IMatrix displ = new IMatrix(reducedCuu.getNumRow(), 3);
+    
+    //matriz para armazenar as forças para os nós dos elementos centrais
+    IMatrix coef = new IMatrix (reducedCuu.getNumRow(), displ.getNumCol());
+
+    // lista para armazenar os nós lidos dos elementos centrais
+    LinkedList<Node> nodesCoefMatrix = new LinkedList<Node>();  
+    
+    //tolerancia
+    double e = 0.001;
+    int countIteration = 0;
+    //começar o processo iterativo modificando os esforços
+    //enquanto não atingir a tolerancia eu continuo no processo iterativo    
+    while (e >= 0.001) {
+      
+      countIteration ++;
+      coef.setZero();
+      displ.setZero();
+      
+      //fazer um loop nas colunas da matriz de coeficientes (para cada força)
+      for (int i = 0; i < firstCoef.getNumCol(); i++) {
+        
+        // zero o vetor de força
+        force.zero();
+        
+        //jogar as forças para a interface        
+        int count = 0;
+        for (int j = 0; j < middleNodes.size(); j++) {
+          Node nodeMiddle = middleNodes.get(j);
+          ArrayList<Node> nodeList1 = nodalForceAssembler.getModel().getNodesList();
+          for (int k = 0; k < nodeList1.size(); k++) {
+            Node nodeInterface = nodeList1.get(k);
+            if (nodeInterface.getX() == 60.0 && nodeInterface.getY() == nodeMiddle.getY()) {
+              for (int n = 0; n < nodeInterface.getNumberOfDegreesOfFreedom(); n++) {
+                double coefi = firstCoef.getElement(count, i);
+                int eq = nodeInterface.getNodeValues(Node.EQUATIONS).getIntPointValue(n);
+                // aplicação da força unitaria
+                force.setElement(eq - 1, coefi);
+                count++;
+              }              
+            } 
+          }
+        }
+        
+        // aplicar as forças e resolver o problema
+        selMFN.setBVector(force);
+        selMFN.croutSolver(selMFN.getAMatrix(), selMFN.getBVector());
+        nodalForceAssembler.setXu(selMFN.getXVector());
+        
+        // aplicar os deslocamentos encontrados para a força i na matrix
+        // displ (coluna i)
+        ArrayList<Node> nodeList2 = nodalForceAssembler.getModel().getNodesList();
+        int countRow = 0;
+
+        for (int j = 0; j < nodeList2.size(); j++) {
+          Node nodeTest2 = nodeList2.get(j);
+          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+            for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
+              displ.setElement(countRow, i, nodeTest2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              countRow++;  
+            }
+            if (!nodesCoefMatrix.contains(nodeTest2) && i == 0) {
+              nodesCoefMatrix.add(nodeTest2);
+            }
+          }
+        }
+      }
+      
+      // encontrar a matriz de coeficientes
+      coef.mul(reducedCuu, displ);
+      
+      //Reduzir a matriz de coeficientes para apenas os nós do meio   
+      IMatrix coefReduced = new IMatrix(coef.getNumRow()/2, coef.getNumCol());
+      coefReduced = this.coefReduced(coef, nodesCoefMatrix);
+      
+      //zerando os coeficientes y de Fx e M 
+      //Zerando os coeficientes x de Fy
+      this.zeroCoef(coefReduced);
+      
+      //calcular o erro entre a matriz firstCoef com a matrix coef
+      IMatrix sub = new IMatrix(coef.getNumRow()/2, coef.getNumCol());     
+      sub.sub(coefReduced, firstCoef);
+      double norma1 = sub.normF();     
+      double norma2 = firstCoef.normF();
+      
+      e = 0.0;     
+      e = norma1/norma2;
+      
+      //pegar o valor encontrado, armazenar em matriz firstCoef e o novo será calculado em coef
+      firstCoef = coefReduced;
+      countIteration++;   
+    }
+      
+    return firstCoef;  
+    
+    //IVector xuMfn = selMFN.getXVector();
+  }
+  
+  
+  
+  // setar os coeficientes encontrados nos nós do modelo multidimensional
+  //key dos nós MasterDOFsConst
+  public void setcoefDofs (IMatrix reduCoef) {
+    int count = 0;
+    for (int i = 0; i < middleNodes.size(); i++) {
+      Node middle = middleNodes.get(i);
+      ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
+      for (int j = 0; j < nodeList.size(); j++) {
+        Node nodei = nodeList.get(j);
+        if (nodei.getY() == middle.getY() && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {
+          
+          //zerando
+         // nodei.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue().clear();
+          
+          
+          int count1 = 0;         
+          for (int k = 0; k < reduCoef.getNumCol(); k++) {
+            for (int a = 0; a < nodei.getNumberOfDegreesOfFreedom(); a ++) {
+              nodei.getNodeValues(Node.MASTER_DOF_CONST).setPointValueAsDouble(count1, reduCoef.getElement(count + a, k));
+              count1++;
+            }
+          }
+        }
+      }
+      count += 2;
+    }
+  }
+  
+  
+  //Método para modificar o modelo de forças nodais
+  //retirar os elementos e nós de viga
+  public void modifiedModel () {
+    
+    //modificar o modelo (retirar os nós de viga e restraint os nós de uma das interfaces)
+    
+    //clonar o modelo para um novo
+    //Model newModel = new FemModel();
+    //newModel = nodalForceAssembler.getModel();
+    
+    //retirando os nós e elementos de viga
+    ArrayList<Element> elementList = nodalForceAssembler.getModel().getElementsList();  
+    for (int i = 0; i < elementList.size(); i++) {
+      Element elementi = elementList.get(i);
+      if (elementi.getAnalysisModel().getLabel() != nodalForceAssembler.getModel().getGlobalAnalysisModel().getLabel()) {
+        //remover nós do modelo
+        for (int k = 0; k < elementi.getIncidence().size(); k++) {
+          Node nodeRemove = elementi.getIncidence().get(k).getNode();
+          nodalForceAssembler.getModel().getNodesList().remove(nodeRemove);
+        }
+        //remover elementos do modelo
+        nodalForceAssembler.getModel().getElementsList().remove(elementi);
+        i = i - 1;
+      }
+    }
+    
+    //restringir os nós da extremidade
+    ArrayList<Node> nodeList = nodalForceAssembler.getModel().getNodesList();
+    for (int i = 0; i < nodeList.size(); i++) {
+      Node nodei = nodeList.get(i);
+      if (nodei.getX() == 0.0) {
+        for (int j = 0; j < nodei.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); j++) {
+          nodei.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().set(j, true);
+        }
+      }
+      if (nodei.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+        nodei.getNodeValues().remove(Node.MASTER_SLAVE_DOF);
+      }
+    }   
+    //nodalForceAssembler.setModel(newModel);
+    //this.setNodalForceAssembler(nodalForceAssembler);
+    //this.nodalForceAssembler.init();
+    
+    //recontar xu, xp do assembler
+    this.nodalForceAssembler.numberEquations();
+    
+  }
+  
+  //zerando os coeficientes y de Fx e M 
+  //Zerando os coeficientes x de Fy
+ public void zeroCoef (IMatrix coefReduced) {
+
+   for (int i = 0; i < coefReduced.getNumCol(); i++) {
+     if (i == 0 || i == 2) {
+       for (int j = 0; j < coefReduced.getNumRow(); j++) {
+         if ( (j % 2) != 0) {
+           coefReduced.setElement(j, i, 0.0);
+         }
+       }
+     } else {
+       for (int j = 0; j < coefReduced.getNumRow(); j++) {
+         if ( (j % 2) == 0) {
+           coefReduced.setElement(j, i, 0.0);
+         }
+       }
+     }
+   }
+   
+   
+ }
+ 
+ 
+//Reduzir a matriz de coeficientes para apenas os nós do meio
+ public IMatrix coefReduced (IMatrix coef, LinkedList<Node> nodesCoefMatrix) {
+      
+   IMatrix coefReduced = new IMatrix(coef.getNumRow()/2, coef.getNumCol());
+   
+   int count1 = 0;
+   int count2 = 0;
+   
+   for (int i = 0; i < nodesCoefMatrix.size(); i++) {
+     Node nodeTest2 = nodesCoefMatrix.get(i);
+     if (nodeTest2.getX() == 30.0) {
+       for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
+         for (int j = 0; j < coef.getNumCol(); j++) {
+           coefReduced.setElement(count2, j, coef.getElement(count1, j));
+         }
+         count1++;
+         count2++;
+       }
+     } else {
+       count1 = count1 + nodeTest2.getNumberOfDegreesOfFreedom();
+     }
+     
+   }
+   
+   return coefReduced;
+ }
+ 
+
+  
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
@@ -377,6 +679,15 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     IMatrix cup = assembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, assembler.getXp());
+    fed.negate();
+    return (fed);
+  }
+  
+  
+  private IVector getCupXp2() throws Exception {
+    IMatrix cup = nodalForceAssembler.getCup();
+    IVector fed = new IVector(cup.getNumRow());
+    fed.mul(cup, nodalForceAssembler.getXp());
     fed.negate();
     return (fed);
   }
@@ -566,44 +877,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     
   }
   
-  //criação do modelo rígido (1ª iteração)
-  
-  public void rigidModel() {
-    
-    //pegar o modelo base
-    // Model baseModel = this.nodalForceAssembler.getModel();
-    Model rigidModel = this.nodalForceAssembler.getModel();
-    
-    //adicionar nós de viga
-    
-    
-    
-    
-    //restringir nós
-    
    
-    
-    //
-    
-    
-   
-    
-  }
-  
-  
-  
-  // criação do método iterativo para solução do modelo de forças nodais
-  //tem que retornar uma matriz de coeficientes para o modelo global
-  
-  public void iterationProcess(IMatrix reducedCuu) {
-    
-
-    
-    
-  }
-  
-  
-  
+ 
   //transform matrix
   
   public int getDofsEliminate() {
