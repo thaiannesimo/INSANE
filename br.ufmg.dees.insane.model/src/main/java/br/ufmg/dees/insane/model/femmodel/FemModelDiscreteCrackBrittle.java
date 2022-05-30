@@ -67,6 +67,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   public void update() throws Exception {
     super.update();
 
+    
+//    Node n = nucleation();
+    
+    
     ArrayList<Node> crackNodes = this.nodalCrackDefinition();
     this.nodalDuplication(crackNodes);
 
@@ -74,9 +78,45 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // this.nodalDuplication3(crackNodes2);
 
     this.computeElementErosion();
+    this.computeElementErosion2();
+
+    elementErosionVerificationList = new ArrayList<Element>(); 
 
   }
 
+//   public Node nucleation() {
+//    
+//     Iterator<Node> iterator = this.getNodesList().iterator();
+//     while (iterator.hasNext()) {
+//       Node node = iterator.next();
+//       if(node.getLabel()==no vigiado) {
+//         
+//
+//           PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+//           isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
+//         
+//         
+//       }
+//       
+//       if(isCrack) {
+//         
+//         //duplica o nó 
+//         
+//         // procura qual será o no vigiado
+//         propagation();
+//         
+//       }
+//       
+//    
+//    return null;
+//  }
+//
+//     public Node propagation() {
+//       
+//       return null;
+//       
+//     }
+  
   public ArrayList<Node> nodalCrackDefinition() {
 
     ArrayList<Node> crackNodes = new ArrayList<Node>();
@@ -573,38 +613,80 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
 
       ArrayList<Node> removeNodeList = new ArrayList<Node>();
-
       if (erosion) {
-
+        
+        //remove o elmento por erosao
+        //----------------------------------------
+        System.out.println("Removendo o elemento:" + elm.getLabel());
+        this.getElementsList().remove(elm);
+        //----------------------------------------
+        
+        // redefine a nuvem dos nós que ficaram
+        // --------------------------------------------------------------
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
           ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
-          if (nodalCloud.size() == 1) {
-            if (nodalCloud.get(0).getLabel().equals(elm.getLabel())) {
-              removeNodeList.add(n);
-            }
-          }
           nodalCloud.remove(elm);
+          nodalCloud.trimToSize();
         }
-        // nodalCloudUpdateList.add(elm.getLabel());
-        System.out.println("Removendo o elemento:" + elm.getLabel());
-        this.getElementsList().remove(elm);
-
+        // --------------------------------------------------------------
+        
+        // verifica se os nós associados ao elemento que foi erodido
+        // permaneceram ou deve ser removido também
+        // --------------------------------------------------------------
+        for (int k = 0; k < incidence.size(); k++) {
+          Node n = incidence.get(k).getNode();
+          ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+          if (nodalCloud.size() <= 1) {
+            removeNodeList.add(n);
+          }
+        }
+        // --------------------------------------------------------------
       }
-
+      
+      // remove os nós "soltos" (nós sem elemento)
       for (int k = 0; k < removeNodeList.size(); k++) {
         System.out.println("Removendo o nó:" + removeNodeList.get(k).getLabel());
         this.getNodesList().remove(removeNodeList.get(k));
       }
 
+      
       for (int i1 = 0; i1 < this.getNodesList().size(); i1++) {
         Node node = this.getNodesList().get(i1);
+        
+        if(node.getLabel()=="1979") {
+          System.out.println(((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).size()+"");
+        }
+        
         ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
         if (cloud.isEmpty()) {
           System.out.println("Removendo o nó:" + node.getLabel());
           this.getNodesList().remove(node);
 
         }
+      }
+
+    }
+
+  }
+  
+  public void computeElementErosion2() {
+    for(int i=0;i<elementErosionVerificationList.size();i++) {
+      Element elm = elementErosionVerificationList.get(i);
+      ArrayList<ElementNode> incidence = elm.getIncidence();
+      
+      int cont = 0;
+      for (int k = 0; k < incidence.size(); k++) {
+        Node n = incidence.get(k).getNode();
+        ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+        if (nodalCloud.size() == 1 ) {
+          cont+=1;
+        }
+       
+      }
+      
+      if(cont >= ( incidence.size()-1)) {
+        this.getElementsList().remove(elm); 
       }
 
     }
