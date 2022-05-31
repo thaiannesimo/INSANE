@@ -2235,7 +2235,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
  considering a simple average of its values in the Gaussian points
    * @return strainAverage
    */
-  public double elemenFirstInvariantAverage() {
+  public double elementFirstInvariantAverage() {
     double strainSum = 0.0;
     ListIterator<Degeneration> dgList = this.getDegenerations().listIterator();
     int dgSize = this.getDegenerations().size();

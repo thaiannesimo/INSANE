@@ -77,6 +77,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   ArrayList<Node> removingNodeList = new ArrayList<Node>();
   
   /**
+   * List of elements that at least one node has already gone through the duplication process.
+   */
+  ArrayList<Element> withDuplicateNodeElementList = new ArrayList<Element>();
+  
+  /**
    * List of elements that are not part of the model anymore.
    */
   ArrayList<Element> removingElementList = new ArrayList<Element>();
@@ -101,160 +106,260 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
   }  
   
+  /**
+   * This method is responsible to call the processes of nodal duplication and element erosion
+   */
   @Override
-  public void compute() throws Exception { //NEW TEST --> nodeCloud and Pf max
-    if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
-      this.removingExcessiveStrainElements();
-      this.removingFreeElements();
-      //this.removingElmPendurados();//se todos os nós do elemento exceto 1 tiverem apenas esse proprio elemento na nuvem remover!
-      this.removingOverLimitElements();
-    }
-    /*if(this.getModel().getFlagStep() == this.PENSAR) {// to start the erosion after a step defined previously
-      this.removingFreeElements();
-      this.removingOverLimitElements();
-    }*/
-    //finding the elements that a specific node belong
+  public void compute() throws Exception { 
+    //Verifying the erosion process
+    this.checkingErosion();
     //list of all nodes of the model in the end of a step
     ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
     while (nodeList.hasNext()) {
-      this.setRestrainedNode(false);
+      //current node
       Node referenceNode = nodeList.next();
-      //checking for nodal restriction (Restrained nodes must not be duplicated)
-      ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
-      for (int index = 0; index < nodeRestrains.size(); index++) {
-          boolean restrain = nodeRestrains.get(index);
-          if (restrain == true) {
-            this.setRestrainedNode(true);
-          }
-      }
+      //Verifying if the node is restrained or not
+      this.checkingRestraints(referenceNode);
       if(this.isRestrainedNode() == false) {
-        String referenceNodeLabel = referenceNode.getLabel();
-          // this boolean marks that the reference node was not duplicated yet
-          boolean nodeDuplicated = false;
-          //possible new node (if the duplication is needed)
-          ElementNode newElementNode = new ElementNode();
-          // if the limit crack is reached, it starts the nodal duplication
-          if (this.isCracked(referenceNode) && !referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0) && !this.thereAreNodeExceptions(referenceNode)) {
-              BooleanPointValues isCloned = new BooleanPointValues();
-            isCloned.addPointValue(true);
-            referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
-            ArrayList<Element> referenceElementCloud = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
-            ArrayList<Element> referenceElementCloudUpdated = new ArrayList<Element>();
-              ListIterator<Element> referenceElementCloudIterator = referenceElementCloud.listIterator();
-             while (referenceElementCloudIterator.hasNext()) {
-               // elements that contain the reference node
-               Element currentElm = referenceElementCloudIterator.next();
-               IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
-               IPoint3d referencePoint = (IPoint3d) referenceNode.getPoint();
-               IPoint3d localReferencePoint = this.localPoint(referenceNode, referencePoint);
-              //calculating the barycenter in the local system
-               IPoint3d localBarycenter = this.localPoint(referenceNode, barycenter);
-               if(localBarycenter.getX() > localReferencePoint.getX()) { 
-                int i = this.getIncidencePosition(currentElm, referenceNode);
-                 //if (nodeDuplicated == false) { 
-                 if (nodeDuplicated == false || (nodeDuplicated == true && referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2)) { //test
-                   //it informs that this node has already been duplicated
-                   nodeDuplicated = true;
-                   ElementNode currentNode = currentElm.getNode(referenceNodeLabel);
-                   newElementNode = this.duplicator(currentNode, currentElm);
-                   System.out.println("Reference node - Label: " + currentNode.getLabel());
-                   System.out.println("New node - Label: " +  newElementNode.getLabel());
-                   //updating incidence
-                   currentElm.getIncidence().set(i, newElementNode);
-                   //setting global indexes
-                   currentElm.setElementGlobalIndexes();
-                   this.getExtraNodeList().add(newElementNode.getNode());
-                   this.getOriginalDuplicatedNodeList().add(referenceNode);
-                 } else if (nodeDuplicated == true) {
-                   /*if another element contains the reference node and its barycenter is on the right, 
-                    * this element must use the same duplicated node as the the other element in same situation*/
-                   currentElm.getIncidence().set(i, newElementNode);
-                 }
-               }
-               else {
-                 //the current element remains in the elements cloud of the current node
-                 referenceElementCloudUpdated.add(currentElm);
-               }
-           }
-           //updating the element list of the reference and the new node
-           if(newElementNode.getNode() != null) { //only get into here if there is a new node
-             this.newNodeElementList(referenceElementCloud, referenceElementCloudUpdated, newElementNode.getNode());
-             this.connectedNodes(newElementNode.getNode());
-             ArrayList<Node> newNodeCloud = newElementNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
-             if(newNodeCloud.size() == 0) {
-               this.getRemovingNodeList().add(newElementNode);
-             }
-           }             
-           referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementCloudUpdated);  
-           this.connectedNodes(referenceNode);  
-           ArrayList<Node> referenceNodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
-           if(referenceNodeCloud.size() == 0) {
-             this.getRemovingNodeList().add(referenceNode);
-           }
-           
+        //Evaluating the duplication process  
+        this.isThereDuplication(referenceNode);
+      }
+    }
+  //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication 
+  this.extraDuplication();
+  //call the method that excludes free nodes
+  this.removingNodeList();
+  //call the method that update the node list of the model
+  this.newNodeList();
+  }
+  
+  /** This method conducts the required tests to inform if a node will be duplicate or not
+   * @param referenceNode current node 
+   * @throws Exception
+   */
+  public void isThereDuplication(Node referenceNode) throws Exception { // this boolean marks that the reference node was not duplicated yet
+    boolean nodeDuplicated = false;
+    //possible new node (if the duplication is needed)
+    ElementNode newElementNode = new ElementNode();
+    // if the limit crack is reached, it starts the nodal duplication
+    if (this.isCracked(referenceNode) && !this.thereAreNodeExceptions(referenceNode)) {
+      //setting the boolean that informs this node have been going through the duplication process
+      this.settingIsCloned(referenceNode);
+      //cloud of elements connected to the reference node
+      ArrayList<Element> referenceElementCloud = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
+      //new cloud of elements that will be connected to the reference node after the duplication 
+      ArrayList<Element> referenceElementCloudUpdated = new ArrayList<Element>();
+      //Checking all the elements of the element cloud
+      ListIterator<Element> referenceElementCloudIterator = referenceElementCloud.listIterator();
+       while (referenceElementCloudIterator.hasNext()) {
+         // elements that contain the reference node
+         Element currentElm = referenceElementCloudIterator.next();
+         //setting the current element in a list which contains all the elements with duplicate nodes
+         if(this.getWithDuplicateNodeElementList().contains(currentElm) == false) {
+           this.getWithDuplicateNodeElementList().add(currentElm);
+         }   
+         //considering the local system, informs if the element barycenter is on the right or the left
+         //of the reference node
+         boolean isElementOnTheRight = this.checkingBarycenterPosition(currentElm, referenceNode);
+         //if the element barycenter is on the right of reference node, its incidence will be update
+         //the reference node will be replaced by the new node created by the duplication process
+         if(isElementOnTheRight) { 
+           //position of the reference node in the incidence of the current element
+          int i = this.getIncidencePosition(currentElm, referenceNode);
+          //if its the first time this node is getting into the duplication process
+           if (nodeDuplicated == false) { 
+             //it informs that this node has already been duplicated
+             nodeDuplicated = true;
+             //the current element node (this object its similar to a node, but it is related to an element)
+             ElementNode currentNode = currentElm.getIncidence().get(i);
+             //calling the method that returns a new node based on the currentNode
+             newElementNode = this.duplicator(currentNode, currentElm);
+             //comments to inform about the duplication process
+             System.out.println("Reference node - Label: " + currentNode.getLabel());
+             System.out.println("New node - Label: " +  newElementNode.getLabel());
+             //calling the method that updates some node lists 
+             this.nodeUpdate(currentElm, referenceNode, newElementNode);                   
+           } 
+           //if another element contains the reference node and its barycenter is on the right, 
+           //this element must use the same duplicated node as the the other element in same situation
+           //updating incidence
+           currentElm.getIncidence().set(i, newElementNode);
+         }
+         //if the element barycenter is on the left of the reference node, it will keeps the reference node
+         else {
+           //the current element remains in the elements cloud of the current node
+           referenceElementCloudUpdated.add(currentElm);
+         }
+     }
+     //updating the element list of the reference node and the new node
+     this.elementListUpdate(referenceElementCloud, referenceElementCloudUpdated, newElementNode, referenceNode);      
+  }
+    //cleaning the values inside the key NODAL_DAMAGE_CRACK
+    referenceNode.setNodeValues(Node.NODAL_DAMAGE_CRACK, new DoublePointValues());
+  }
+  
+  /** This method evaluates if an extra duplication is necessary on not 
+   * just the nodes in the extra node list are analyzed (list with the new nodes)
+   * and in the  original duplicated node (list that contains nodes that have already been duplicate) 
+   * @throws Exception
+   */
+  public void extraDuplication() throws Exception {
+    ArrayList<Node> auxiliarNodeList = new ArrayList<Node>();
+    if(this.getExtraNodeList() !=null) {
+      ListIterator<Node> extraNodesIterator = this.getExtraNodeList().listIterator();
+      // ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
+      while(extraNodesIterator.hasNext()) {
+        Node currentExtraNode = extraNodesIterator.next();
+        if (currentExtraNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2) {
+          auxiliarNodeList.add(currentExtraNode);
+        }
+      }
+  }
+    if(this.getOriginalDuplicatedNodeList() !=null) {
+      ListIterator<Node> originalDuplicatedNodesIterator = this.getOriginalDuplicatedNodeList().listIterator();
+      // ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
+      while(originalDuplicatedNodesIterator.hasNext()) {
+        Node currentDuplicatedNode = originalDuplicatedNodesIterator.next();
+        if (currentDuplicatedNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 2) {
+          auxiliarNodeList.add(currentDuplicatedNode);
+        }
+      }
+  }
+    //já tenho a lista, resta duplicar. %PAREI AQUI
+    ListIterator<Node> auxiliarNodeListIterator = auxiliarNodeList.listIterator();
+    while(auxiliarNodeListIterator.hasNext()) {
+      Node currentAuxNode = auxiliarNodeListIterator.next();
+      System.out.println("Extra duplication - Node: " + currentAuxNode.getLabel());
+      this.isThereDuplication(currentAuxNode);
+    }
+  }
+  
+  //updating the element list of the reference and the new node
+  public void nodeUpdate(Element currentElm, Node referenceNode, ElementNode newElementNode) {
+    //setting global indexes
+    currentElm.setElementGlobalIndexes();
+    //filling lists
+    this.getExtraNodeList().add(newElementNode.getNode());
+    if(!this.getOriginalDuplicatedNodeList().contains(referenceNode)) {
+      this.getOriginalDuplicatedNodeList().add(referenceNode);
+    }    
+  }
+  
+  public void elementListUpdate(ArrayList<Element> referenceElementCloud, ArrayList<Element> referenceElementCloudUpdated, ElementNode newElementNode, Node referenceNode) {
+    if(newElementNode.getNode() != null) { //only get into here if there is a new node
+      this.newNodeElementList(referenceElementCloud, referenceElementCloudUpdated, newElementNode.getNode());
+      this.connectedNodes(newElementNode.getNode());
+      ArrayList<Node> newNodeCloud = newElementNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+      if(newNodeCloud.size() == 0) {
+        this.getRemovingNodeList().add(newElementNode);
+      }
+    }             
+    referenceNode.setNodeValues(Node.ELEMENTS_CLOUD, referenceElementCloudUpdated);  
+    this.connectedNodes(referenceNode);  
+    ArrayList<Node> referenceNodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    if(referenceNodeCloud.size() == 0) {
+      this.getRemovingNodeList().add(referenceNode);
+    }
+  }
+  
+  public boolean checkingBarycenterPosition(Element currentElm, Node referenceNode) throws CloneNotSupportedException {
+    boolean isElementOnTheRight = false;
+    IPoint3d barycenter = (IPoint3d) currentElm.getElementValues(Element.BARYCENTER);
+    IPoint3d referencePoint = (IPoint3d) referenceNode.getPoint();
+    IPoint3d localReferencePoint = this.localPoint(referenceNode, referencePoint);
+   //calculating the barycenter in the local system
+    IPoint3d localBarycenter = this.localPoint(referenceNode, barycenter);
+    if(localBarycenter.getX() > localReferencePoint.getX()) { 
+      isElementOnTheRight = true;
+    }
+    return isElementOnTheRight;
+  }
+    
+  public void checkingErosion() {
+    if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
+      this.removingExcessiveStrainElements();
+      this.removingFreeElements();
+      this.removingOverLimitElements();
+      this.newElementList();
+      this.removingNodeList();
+    }
+  }
+  
+  public void checkingRestraints(Node referenceNode) {
+    this.setRestrainedNode(false);
+    //checking for nodal restriction (Restrained nodes must not be duplicated)
+    ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+    for (int index = 0; index < nodeRestrains.size(); index++) {
+        boolean restrain = nodeRestrains.get(index);
+        if (restrain == true) {
+          this.setRestrainedNode(true);
         }
     }
-      DoublePointValues nodalDamageCrack = new DoublePointValues();
-      referenceNode.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
-      }
-  this.removingNodeList();//tentar fazer algo similar a erosao
-  this.newNodeList();
+  }
+  
+  public void settingIsCloned(Node referenceNode) {
+    BooleanPointValues isCloned = new BooleanPointValues();
+    isCloned.addPointValue(true);
+    referenceNode.setNodeValues(Node.IS_CLONED, isCloned);
   }
   
   public void removingExcessiveStrainElements() { // percorrer uma lista de elementos auxiliares
     // esses elementos devem ser aqueles cujo um dos nós já sofreu duplicação
-    ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+    if(this.getWithDuplicateNodeElementList() !=null) {
+    //ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+    ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
     while(elementListIterator.hasNext()) {
       boolean remove = false;
       Element currentElement = elementListIterator.next();
-      if(currentElement.elementEquivalentStrainAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
-      //if(currentElement.elementFirstInvariantAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
+      //if(currentElement.elementEquivalentStrainAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
+      if(currentElement.elementFirstInvariantAverage() >= this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN)) {
         remove = true;
       }
       if(remove == true) {
         this.getRemovingElementList().add(currentElement);
       }
     }
+    }
   }
   
   public void removingFreeElements() {
-    ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+    if(this.getWithDuplicateNodeElementList() !=null) {
+    //ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+    ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
     while(elementListIterator.hasNext()) {
       boolean remove = false;
       Element currentElement = elementListIterator.next();
       int aux = 0;
-      /*if(currentElement.getLabel().equals("1308")) {
+      if(currentElement.getLabel().equals("2712")) {
         System.out.println("Get into here!");
-      }*/
+      }
       ListIterator<ElementNode> nodeListIterator = currentElement.getIncidence().listIterator();
       while(nodeListIterator.hasNext()) {
         ElementNode currentNode = nodeListIterator.next();
         int size = currentNode.getNode().getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size();
-        /*if(size != 1) {
-          remove = false;
-          break;
-        }*/
-        //test-start
         if(size == 1) {
           aux = aux + 1;
-          if(aux >= (currentElement.getIncidence().size() - 1)) {
+          if(aux == (currentElement.getIncidence().size() - 1)) {
             remove = true;
           }
-        }//test-end
+        }
       }
       if(remove == true) {
         this.getRemovingElementList().add(currentElement);
+        chekingNodesConnectedToRemovedElement(currentElement);
       }
     }
+    }
   } 
-  
   
    /**
    * This method removes from the element list the elements whose PF average is bigger that a previously determined limit
    */
    public void removingOverLimitElements() {
      //Analyzing each element
-     ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+     if(this.getWithDuplicateNodeElementList() !=null) {
+     //ListIterator<Element> elementListIterator = this.getModel().getElementsList().listIterator();
+     ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
      while(elementListIterator.hasNext()) {
        Element currentElement = elementListIterator.next();
        double variableAverage = 0.0;
@@ -266,34 +371,36 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        if(variableAverage >= ((ContinuousDiscontinuousApproach) this.getModel()).getErosionLimit()) {
        //if the PF Average is bigger than the crack limit, we will remove the element from the element list
          this.getRemovingElementList().add(currentElement);
-         ListIterator<ElementNode> removingElementNodeIterator = currentElement.getIncidence().listIterator();
-           while(removingElementNodeIterator.hasNext()) {
-           Node currentNode = removingElementNodeIterator.next().getNode();
-           ArrayList<Element> referenceElementCloud = currentNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
-           //If there is a node that onle belongs to the removed element, we will also remove this node
-           if(referenceElementCloud.size() == 1) {
-             this.getRemovingNodeList().add(currentNode);
-           } else {
-             //if the node belongs to more elements, we need to update the node element cloud, removing the current element
-             ListIterator<Element> referenceElementCloudIterator = referenceElementCloud.listIterator();
-             ArrayList<Element> newElementCloud = new ArrayList<Element>();
-             while(referenceElementCloudIterator.hasNext()) {
-               Element currentReferenceElementCloud = referenceElementCloudIterator.next();
-               if(currentReferenceElementCloud != currentElement){
-                 newElementCloud.add(currentReferenceElementCloud);
-               }
-             }
-             //setting the new element cloud of the node inside the hash map
-             currentNode.setNodeValues(Node.ELEMENTS_CLOUD, newElementCloud);
-           }
-           
-         }
+         chekingNodesConnectedToRemovedElement(currentElement);
        }       
      }
       //calling the method responsible to update the element list, removing all the element that is over the crack limit
-     this.newElementList();
-     this.removingNodeList();
+     }
    }
+   
+   public void chekingNodesConnectedToRemovedElement(Element currentElement) {
+     ListIterator<ElementNode> removingElementNodeIterator = currentElement.getIncidence().listIterator();
+     while(removingElementNodeIterator.hasNext()) {
+     Node currentNode = removingElementNodeIterator.next().getNode();
+     ArrayList<Element> referenceElementCloud = currentNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
+     //If there is a node that only belongs to the removed element, we will also remove this node
+     if(referenceElementCloud.size() == 1) {
+       this.getRemovingNodeList().add(currentNode);
+     } else {
+       //if the node belongs to more elements, we need to update the node element cloud, removing the current element
+       ListIterator<Element> referenceElementCloudIterator = referenceElementCloud.listIterator();
+       ArrayList<Element> newElementCloud = new ArrayList<Element>();
+       while(referenceElementCloudIterator.hasNext()) {
+         Element currentReferenceElementCloud = referenceElementCloudIterator.next();
+         if(currentReferenceElementCloud != currentElement){
+           newElementCloud.add(currentReferenceElementCloud);
+         }
+       }
+       //setting the new element cloud of the node inside the hash map
+       currentNode.setNodeValues(Node.ELEMENTS_CLOUD, newElementCloud);
+     }     
+   }
+   }     
    
    /** 
     * This method created a new element list, including the original list
@@ -305,6 +412,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        Element removingElement = removingElementList.next();
        System.out.println("Removed element:" +  removingElement.getLabel());
        this.getModel().getElementsList().remove(removingElement);
+       if(this.getWithDuplicateNodeElementList().contains(removingElement)) {//test
+         this.getWithDuplicateNodeElementList().remove(removingElement);
+       }
      }
      this.setRemovingElementList(new ArrayList<Element>());
    }
@@ -317,14 +427,16 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      ListIterator<Node> removingNodeList = this.getRemovingNodeList().listIterator();
      while (removingNodeList.hasNext()) {
        Node currrentRemovingNode = removingNodeList.next();
-
+       if(currrentRemovingNode.getLabel().equals("1466")) {
+         System.out.println("Get into here!");
+       }
        System.out.println("Removed node:" +  currrentRemovingNode.getLabel());
        this.getModel().getNodesList().remove(currrentRemovingNode);
      }
      this.setRemovingNodeList(new ArrayList<Node>());
    }
    
-   public boolean isCracked(Node referenceNode) { //inserir o teste de def excessiva
+   public boolean isCracked(Node referenceNode) { 
      ElementNode referenceElementNode = this.getModel().getElementNode(referenceNode);
      boolean isCracked = false;
      double limit = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackLimit();
@@ -342,7 +454,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
          PrescribedDegeneration degeneration = (PrescribedDegeneration) referenceElementNode.getElementNodeValuesObject(Node.NODAL_DEGENERATION);//está certo isso?
          degeneration.update();
          double damage = (Double) degeneration.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);  
-         //preciso preencher em cada modelo constitutivo? com o que preencher quando ouver mais de uma variável de dano
+         //preciso preencher em cada modelo constitutivo? com o que preencher quando houver mais de uma variável de dano
          //EX.: DANO VOLUMETRICO SEM SER NAO LOCAL (W_P?)
          if(damage >= limit) {
            isCracked = true;
@@ -636,7 +748,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 	        ArrayList<ElementNode> incidence = currentElement.getIncidence();
 	        ListIterator<ElementNode> incidenceIterator = incidence.listIterator();
 	        int i = 0;
-	     // Loop in the incidence of the current element
+	        // Loop in the incidence of the current element
 	        while(incidenceIterator.hasNext()) {
 	          //nodes connected by an edge: current node and  next node
 	          Node currentNode = incidenceIterator.next().getNode();
@@ -825,7 +937,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       newElementNode.getNode().setNodeValues(Node.ADDITIONAL_EQUATIONS,  additionalEquations);
     }
     //nodal degeneration
-    if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2){
+    if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2 && elementNode.getElementNodeValuesObject(Node.NODAL_DEGENERATION) != null){
       IPoint3d naturalCoordsC = elementNode.getPoint(); 
       double [] coords = naturalCoordsC.getCoords();
       PrescribedDegeneration degeneration = new PrescribedDegeneration();
@@ -855,7 +967,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    */
   public boolean thereAreNodeExceptions(Node referenceNode) {
       boolean thereAreExceptions = false;
-      if(referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 1) {
+      if(referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD).size() == 1) {//avoid duplication in 
+        //elements that have just one element in their ELEMENT_CLOUD
+        thereAreExceptions = true;  
+      }
+      if(referenceNode.getNodeValues(Node.IS_CLONED).getBooleanPointValue(0)) {//avoid duplication in 
+        //elements that have already been duplicated
         thereAreExceptions = true;  
       }
       return thereAreExceptions;
@@ -885,6 +1002,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.removingNodeList = removingNodeList;
   }
   
+  public ArrayList<Element> getWithDuplicateNodeElementList() {
+    return withDuplicateNodeElementList;
+  }
+
+  public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
+    this.withDuplicateNodeElementList = withDuplicateNodeElementList;
+  }
+
   public ArrayList<Element> getRemovingElementList() {
     return removingElementList;
   }
