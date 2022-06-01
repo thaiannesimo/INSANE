@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
@@ -320,7 +321,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
-      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
+      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof FemModel) {
         IVector desl = null;
         IVector desl1 = null;
         if (this.assembler.getModel() instanceof HpCloudModel) {
@@ -340,6 +341,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         int ngl = forc.getSize();
         System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
+        System.out.println("Desplacement = [" + assembler.getXu() + "]");
       }
 
     } else {

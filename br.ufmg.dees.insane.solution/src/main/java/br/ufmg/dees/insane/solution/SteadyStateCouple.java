@@ -381,7 +381,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
             for (int j = 0; j < nodeList2.size(); j++) {
               Node nodeTest2 = nodeList2.get(j);
-              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+              if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
                 // se o nó tem coord 30 ele está no meio
                 if (nodeTest2.getX() == 30.0) {
                   if (!middleNodes.contains(nodeTest2) && countCol == 0) {
@@ -490,7 +490,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
         for (int j = 0; j < nodeList2.size(); j++) {
           Node nodeTest2 = nodeList2.get(j);
-          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+          if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
             for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
               displ.setElement(countRow, i, nodeTest2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               countRow++;  

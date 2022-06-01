@@ -32,7 +32,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1\\ModeloRefinadoPlacaQ4TrincaPoliBranchGabi";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps5Incremento4\\ModeloMultidimensionalQ4GFEMGL2Arquivos";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps7Incremento25Local4\\ModeloMultidimensionalQ4GFEMGL2Arquivos";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -91,7 +91,7 @@ public class GlobalLocalCrackPropagationPersistence {
     }
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setDivisionsNumber(5);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
     simulationManager.setGlobalSolverType(1);
@@ -201,10 +201,10 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 4.0;
+    double crackIncrement = 2.5;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 5;
+    int crackPropagationSteps = 7;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
     // Integration by Bruna Caroline
