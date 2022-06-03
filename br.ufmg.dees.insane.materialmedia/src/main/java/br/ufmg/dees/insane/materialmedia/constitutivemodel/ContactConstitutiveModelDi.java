@@ -116,7 +116,7 @@ public class ContactConstitutiveModelDi extends ConstitutiveModel {
 
   @Override
   public String getLabel() {
-    return "ContactConstitutiveModelDI";
+    return "ContactConstitutiveModelDi";
   }
 
   @Override
