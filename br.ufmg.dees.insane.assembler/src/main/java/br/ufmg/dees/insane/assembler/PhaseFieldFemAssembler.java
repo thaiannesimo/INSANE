@@ -197,22 +197,28 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
   
   @Override
   public IVector getPfFp() throws Exception {
-    IVector efv = new IVector(this.getSizeOfXufi());
-    efv.zero();
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      int[] redEquations = this.getPfElementEquations(element);
-      IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfF(element);
-      //IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getPfF(element);
-      for (int i = 0; i < elemResidual.getSize(); i++) {
-        int a = redEquations[i];
-        if (a > 0) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + elemResidual.getElement(i));
-        }
-      }
-    }
-    return (efv);
+	  IVector efv = new IVector(this.getSizeOfXufi());
+	  efv.zero();
+	  ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+	  while (elements.hasNext()) {
+		  Element element = elements.next();
+		  /*
+		   * If condition added to allow elements without phase-field. 
+		   * TO BE reviewed and improved
+		   */
+		  if (element.getAnalysisModel().getLabel().equals("PlaneStressPhaseFieldStaggeredSolver")) {
+			  int[] redEquations = this.getPfElementEquations(element);
+			  IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfF(element);
+			  //IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getPfF(element);
+			  for (int i = 0; i < elemResidual.getSize(); i++) {
+				  int a = redEquations[i];
+				  if (a > 0) {
+					  efv.setElement(a - 1, efv.getElement(a - 1) + elemResidual.getElement(i));
+				  }
+			  }
+		  }
+	  }
+	  return (efv);
   }
   
   @Override

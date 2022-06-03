@@ -215,24 +215,31 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
    * @throws Exception
    */
   public IMatrix getPfIncrementalCuu() throws Exception {
-    IMatrix kr = new SparseMatrix(this.getApPf(), this.getAiPf());
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
-      int[] redEquations = this.getPfElementEquations(element);
-      IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
-      // Adding elements' stiffness matrix to model's stiffness matrix
-      for (int i = 0; i < redEquations.length; i++) {
-        int a = redEquations[i];
-        for (int j = 0; j < redEquations.length; j++) {
-          int b = redEquations[j];
-          if (a > 0 && b > 0) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
-          }
-        }
-      }
-    }
-    return (kr);
+	  IMatrix kr = new SparseMatrix(this.getApPf(), this.getAiPf());
+	  ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+	  while (elements.hasNext()) {
+		  Element element = elements.next();
+
+		  /*
+		   * If condition added to allow elements without phase-field. 
+		   * TO BE reviewed and improved
+		   */
+		  if (element.getAnalysisModel().getLabel().equals("PlaneStressPhaseFieldStaggeredSolver")) {
+			  int[] redEquations = this.getPfElementEquations(element);
+			  IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
+			  // Adding elements' stiffness matrix to model's stiffness matrix
+			  for (int i = 0; i < redEquations.length; i++) {
+				  int a = redEquations[i];
+				  for (int j = 0; j < redEquations.length; j++) {
+					  int b = redEquations[j];
+					  if (a > 0 && b > 0) {
+						  kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+					  }
+				  }
+			  }
+		  }
+	  }
+	  return (kr);
   }
     
   /**
