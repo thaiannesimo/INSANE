@@ -186,6 +186,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("Relative global error (exact) = " + exactRelativeError);
 
     }
+    
+    this.calculateDIndex();
 
     // Cloud error (used in the adaptive procedure):
     this.setCloudError();
@@ -1630,6 +1632,50 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     this.setMaxCloudEstError(maxCloudError);
+  }
+  
+  /**
+   * This method calculates the local effectivity index of each element. See
+   * Ródenas et al. (2008): A recovery-type error estimator for the extended
+   * finite element method based on singular + smooth stress field splitting.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void calculateDIndex() {
+
+    double d = 0;
+
+    double averageD = 0.0;
+
+    for (Element element : this.getModel().getElementsList()) {
+
+      double estimatedError = (Double) ((GFemElement) element).getElementValues(GFemElement.ERROR_SPR);
+      double exactError = (Double) ((GFemElement) element).getElementValues(GFemElement.EXACT_ERROR);
+
+      double effectivityIndex = estimatedError / exactError;
+      if (effectivityIndex >= 1.0) {
+        d = effectivityIndex - 1.0;
+      } else {
+        d = 1.0 - (1.0 / effectivityIndex);
+      }
+
+      ((GFemElement) element).setElementValues(GFemElement.LOCAL_EFFECTIVITY, d);
+
+      // Used in the post processor:
+
+      DoublePointValues aux = new DoublePointValues();
+
+      aux.addDoublePointValue(0, d);
+
+      for (ElementNode n : element.getIncidence()) {
+        n.setElementNodeValues(ElementNode.LOCAL_EFFECTIVITY, aux);
+      }
+
+      averageD += d;
+    }
+
+    averageD = averageD / this.getModel().getElementsList().size();
+    System.out.println("MEAN D INDEX = " + averageD);
   }
 
   public GFemModel getModel() {

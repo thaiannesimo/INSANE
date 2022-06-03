@@ -114,17 +114,23 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     // this.executeDualSolutionTest();
 
-    long startTime = System.currentTimeMillis();
 
     // SOLVING THE PRIMAL PROBLEM:
 
     this.solveGlobalProblem();
+    
+    
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
+    System.out.println("KI= " + sifs.get(0));
+    System.out.println("KII= " + sifs.get(1));
     
     if(this.isSprEstimator()) {
       this.calculateGlobalProblemErrorSPR();
     } else {
       this.calculateGlobalProblemError();
     }
+    
+
 
 
     // this.printLatex(1);
@@ -173,7 +179,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     long endTime = System.currentTimeMillis();
 
-    System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
 
   }
 
@@ -298,18 +303,15 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       globalSolution.execute();
 
 
-      ArrayList<Double> sifs = this.getStressIntensityFactors();
-      System.out.println("KI= " + sifs.get(0));
-      System.out.println("KII= " + sifs.get(1));
-
+   
       // this.calculateGlobalProblemErrorSPR();
 
     } catch (Exception e) {
       e.printStackTrace();
     }
-    if (this.isWriteOutputFile()) {
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-    }
+//    if (this.isWriteOutputFile()) {
+//      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+//    }
   }
 
   public void solveDualProblem() {

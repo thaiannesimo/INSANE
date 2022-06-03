@@ -724,7 +724,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
-    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
+    if(this.iskIErrorEstimation()) {
+      System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+    }else {
+      System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+    }
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -769,7 +773,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         // SOLVING THE LOCAL PROBLEM
         this.solveLocalProblem();
-        this.calculateLocalProblemError();
+//        this.calculateLocalProblemError();
         // this.calculateStressIntensityFactors();
 
         if (this.isWriteOutputFile()) {
@@ -817,7 +821,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         } catch (Exception e) {
           e.printStackTrace();
         }
-        System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError2);
+        
+        if(this.iskIErrorEstimation()) {
+          System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError2);
+        }else {
+          System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError2);
+        }
+
 
         if (this.isWriteOutputFile()) {
           sendMessage();
@@ -907,7 +917,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
-    System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError);
+    if(this.iskIErrorEstimation()) {
+      System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+    }else {
+      System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+    }
 
     // Model dualGlobalModel =
     // this.getGlobalLocalDataManager().getDualGlobalModel();
@@ -1027,7 +1041,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         } catch (Exception e) {
           e.printStackTrace();
         }
-        System.out.println("\n\nGOAL ORIENTED = " + goalOrientedError2);
+        if(this.iskIErrorEstimation()) {
+          System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError2);
+        }else {
+          System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError2);
+        }
 
         // double kI2 = 0.0;
         // for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {

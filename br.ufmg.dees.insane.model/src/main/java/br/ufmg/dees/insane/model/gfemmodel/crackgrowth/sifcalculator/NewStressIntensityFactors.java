@@ -91,7 +91,7 @@ public class NewStressIntensityFactors {
 
     double radius = this.getRadius();
 
-    System.out.println("\n\n ******* RADIUS = " + radius);
+//    System.out.println("\n\n ******* RADIUS = " + radius);
 
     ArrayList<Element> integrationElements = this.getIntegrationElements(radius);
 
@@ -812,7 +812,7 @@ public class NewStressIntensityFactors {
 
     // Cuidado apenas com as coordenadas do ponto de gauss: naturais do elemento
     // global
-    if (((GFemElement) element).isStep3()) {
+    if (((GFemElement) localElement).isStep3()) {
       IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
       // Natural coords in the global element:
       naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
