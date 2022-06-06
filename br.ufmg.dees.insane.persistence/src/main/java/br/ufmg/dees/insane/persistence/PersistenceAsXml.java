@@ -67,6 +67,15 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelO
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.DoerrBondLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.EligehausenBondLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.HawkinsBondLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgLs;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -89,25 +98,18 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
-import br.ufmg.dees.insane.materialmedia.material.DoerrBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialmedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
-import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
@@ -4148,7 +4150,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               fillBondLaw(ns, xmlElement, mat, bl);
               ((BondMaterial) mat).setLawZ(bl);
             }
-
+            // Read "<CohesiveLaw ...>" used in materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CohesiveLawI"));
+            if (!(xmlElement == null)) {
+              CohesiveLaw cl = this.getCohesiveLaw(ns, xmlElement);
+              fillCohesiveLaw(ns, xmlElement, mat, cl);
+              ((CohesiveMaterial) mat).setCohesiveLawI(cl);
+            }
+            // Read "<CohesiveLaw ...>" used in materials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CohesiveLawII"));
+            if (!(xmlElement == null)) {
+              CohesiveLaw cl = this.getCohesiveLaw(ns, xmlElement);
+              fillCohesiveLaw(ns, xmlElement, mat, cl);
+              ((CohesiveMaterial) mat).setCohesiveLawII(cl);
+            }
             // Read "<FractureEnergy ...>" used in materials
             // ConcreteCohesiveCrack
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
@@ -5482,6 +5497,127 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(internalXmlElement == null)) {
         text = internalXmlElement.getText().trim();
         ((CohesiveLawHillerborgEs) bl).setGf(Double.parseDouble(text));
+      }
+
+    }
+  }
+
+  /**
+   * getCohesiveLaw.
+   * 
+   * @param ns name space.
+   * @param xmlElement omeElement.
+   * @return cohesive law.
+   */
+  private CohesiveLaw getCohesiveLaw(String ns, OMElement xmlElement) {
+    CohesiveLaw cl = null;
+
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearBondLaw")) {
+      cl = new LinearBondLaw();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgES")) {
+      cl = new CohesiveLawHillerborgEs();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgLS")) {
+      cl = new CohesiveLawHillerborgLs();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawXu")) {
+      cl = new CohesiveLawXu();
+    }
+    return cl;
+  }
+
+  /**
+   * fillCohesiveLaw.
+   * 
+   * @param ns name space.
+   * @param xmlElement omeElemet
+   * @param mat material.
+   * @param cl cohesive law.
+   */
+  private void fillCohesiveLaw(String ns, OMElement xmlElement, Material mat, CohesiveLaw cl) {
+    // Exponential variables to fill
+    OMElement dmlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "CohesiveLawVariables"));
+
+    OMElement internalXmlElement;
+    String text;
+
+    if (cl instanceof LinearBondLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "E"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((LinearBondLaw) cl).setE(Double.parseDouble(text));
+      }
+    }
+
+    if (cl instanceof CohesiveLawXu) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "d"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) cl).setD(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) cl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "gf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) cl).setGf(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "fck"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) cl).setFck(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) cl).setWe(Double.parseDouble(text));
+      }
+    }
+
+    if (cl instanceof CohesiveLawHillerborgLs) {
+
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) cl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) cl).setWe(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "wc"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) cl).setWc(Double.parseDouble(text));
+      }
+    }
+
+    if (cl instanceof CohesiveLawHillerborgEs) {
+
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) cl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) cl).setWe(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "wc"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) cl).setWc(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "gf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) cl).setGf(Double.parseDouble(text));
       }
 
     }
