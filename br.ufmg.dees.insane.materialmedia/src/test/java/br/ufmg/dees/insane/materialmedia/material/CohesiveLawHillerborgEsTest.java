@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLawHillerborgEs;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import junit.framework.TestCase;
