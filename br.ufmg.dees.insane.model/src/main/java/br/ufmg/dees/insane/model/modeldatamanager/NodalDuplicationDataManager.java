@@ -26,17 +26,22 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.analysismodel.Line2DCohesive;
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -50,6 +55,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 
@@ -85,6 +91,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * List of elements that are not part of the model anymore.
    */
   ArrayList<Element> removingElementList = new ArrayList<Element>();
+  
+  /**
+   * 
+   */
+  private ArrayList<UnidimensionalCohesiveElement> cohesiveElementList = new ArrayList<UnidimensionalCohesiveElement>();
   
   double tolerance = 0.000000009;
   
@@ -1169,5 +1180,162 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     public void setRestrainedNode(boolean restrainedNode) {
     this.restrainedNode = restrainedNode;
     } 
+    
+    public ArrayList<UnidimensionalCohesiveElement> getCohesiveElementList() {
+      return cohesiveElementList;
+    }
+
+    public void setCohesiveElementList(ArrayList<UnidimensionalCohesiveElement> cohesiveElementList) {
+      this.cohesiveElementList = cohesiveElementList;
+    }
+    
+    //***********************************cohesion***********************
+    
+    public void insertCohesiveElement(ElementNode newElmNode, ElementNode elmNode) {
+      UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
+
+      // inserindo shape
+      L2 shp = new L2();
+      cohesiveElm.setShape(shp);
+
+      // inserindo ProblemDriver
+      cohesiveElm.setMyProblemDriver(this.getModel().getProblemDriver());
+
+      // dúvida IntegrationPointType(0)
+      cohesiveElm.setIntegrationPointType(0);
+
+      // label //avaliar
+      //String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
+      String labelCohesiveElm = "labelCohesiveElm";
+      cohesiveElm.setLabel(labelCohesiveElm);
+      
+      //Creating the constitutive model and setting it into the element
+      CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
+      cohesiveElm.setConstitutiveModel(constmodel);
+
+      //Creating the cohesive analysis model and setting it into the element
+       Line2DCohesive aModel = new Line2DCohesive();
+      //ContactPointPlane aModel = new ContactPointPlane(); //point plane? nao seria line plane?
+      cohesiveElm.setAnalysisModel(aModel);
+
+      //setting the global analysis model label
+      String aGlobalModel = this.getModel().getAnalysisModelsList().get(0).getLabel();
+      cohesiveElm.setGlobalAnalysisModel(this.getModel().getAnalysisModel(aGlobalModel));
+
+      // ArrayList<ElementNode> incidence = new ArrayList();
+      // incidence.add(elmNode);
+      // incidence.add(newElmNode);
+      // cohesiveElm.setIncidence(incidence);
+
+      //Adding the original element node (elmNode) and the new element node (newElmNode)
+      cohesiveElm.addNode(elmNode.getNode());
+      cohesiveElm.addNode(newElmNode.getNode());
+
+      // CohesiveLawHillerborgEs cohesiveLaw = new CohesiveLawHillerborgEs();
+      // cohesiveLaw.setFt(3.5);
+      // cohesiveLaw.setGf(0.07);
+      // cohesiveLaw.setWe(0.0);
+      // cohesiveLaw.setWc(0.1);
+      // CohesiveMaterial material = new CohesiveMaterial();
+      /// material.setCohesiveLawI(cohesiveLaw);
+      CohesiveMaterial material = (CohesiveMaterial) this.getCohesiveMaterial();
+
+      // Degeneration
+      PrescribedDegeneration dgn = new PrescribedDegeneration();
+      double area = material.getMaterialValues().get(CohesiveMaterial.AF);
+      dgn.setArea(area);
+      dgn.setMaterial(material);
+
+      //Adding the degeneration into the cohesive element
+      cohesiveElm.addDegeneration(dgn);
+
+      //Initializing the cohesive element
+      cohesiveElm.init();
+
+      //setting nodal degenerations
+      Iterator<ElementNode> iterator = cohesiveElm.getIncidence().iterator();
+      while (iterator.hasNext()) {
+        ElementNode currentElmNode = iterator.next();
+        IPoint3d naturalCoordsC = cohesiveElm.getNaturalCoords(currentElmNode.getPoint());
+        double[] coords = naturalCoordsC.getCoords();
+        PrescribedDegeneration degeneration = new PrescribedDegeneration();
+        Representation representation = new Representation();
+        INaturalCoords nc = new INaturalCoords();
+        nc.setCsi1(coords[0]);
+        nc.setCsi2(coords[1]);
+        representation.setNaturalcoords(nc);
+        representation.setCartesianCoords(new IPoint3d(currentElmNode.getPoint().getCoords()));
+        representation.setAnalysisModel(cohesiveElm.getAnalysisModel());
+        representation.setCm(cohesiveElm.getConstitutiveModel());
+        degeneration.setRepresentation(representation);
+        degeneration.setMaterial(cohesiveElm.getDegenerations().get(0).getMaterial());
+        degeneration.setLabel("ND-" + currentElmNode.getLabel());
+        currentElmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
+      }
+
+      //adding the cohesive element into the model element list
+      this.getModel().getElementsList().add(cohesiveElm);
+      
+      //addint the cohesive element into the cohesive element list
+      this.getCohesiveElementList().add(cohesiveElm);
+
+      // IVector f = cohesiveElm.getF();
+      // f.scale(-1.0);
+      //
+      // // adicionando a força coesiva do nó já existente ao modelo
+      // FemLoading load_1 = new FemLoading();
+      // load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
+      //
+      // DoublePointValues dpv1 = new DoublePointValues();
+      // dpv1.addPointValue(f.getElement(0));
+      // dpv1.addPointValue(f.getElement(1));
+      // load_1.setNodalValues(elmNode.getNode(), dpv1);
+      // this.add(load_1);
+      //
+      // LoadCase loadCase_1 = new LoadCase();
+      // loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
+      // loadCase_1.setIsIncremental(false);
+      //
+      // // adicionando a força coesiva do novo nó ao modelo
+      // FemLoading load_2 = new FemLoading();
+      // load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+      //
+      // DoublePointValues dpv2 = new DoublePointValues();
+      // dpv2.addPointValue(f.getElement(2));
+      // dpv2.addPointValue(f.getElement(3));
+      // load_2.setNodalValues(newElmNode.getNode(), dpv2);
+      // this.add(load_2);
+      //
+      // LoadCase loadCase_2 = new LoadCase();
+      // loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
+      // loadCase_2.setIsIncremental(false);
+      //
+      // ScalarFunction aux = this.getScalarFunctionsList().get(0);
+      // loadCase_1.setScalarFunction(aux);
+      // loadCase_2.setScalarFunction(aux);
+      //
+      // this.getLoadCombinationsList().get(0).add(loadCase_1);
+      // this.getLoadCombinationsList().get(0).add(loadCase_2);
+      //
+      // FemLoading[] cohesiveForce = new FemLoading[2];
+      // cohesiveForce[0] = load_1;
+      // cohesiveForce[1] = load_2;
+      // cohesiveElm.setCohesiveForce(cohesiveForce);
+    }
+    
+    /**
+     * @return
+     */
+    private Material getCohesiveMaterial() {
+      CohesiveMaterial mat = null;
+      for (int i = 0; i < this.getModel().getMaterialsList().size(); i++) {
+        Material aux = this.getModel().getMaterialsList().get(i);
+        if (aux instanceof CohesiveMaterial) {
+          mat = (CohesiveMaterial) aux;
+          break;
+        }
+      }
+      return mat;
+    }
     
   }
