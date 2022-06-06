@@ -64,6 +64,15 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
   private String nodeLabel = "72";
+  private int nodalCont = 0;
+  private int elementCont = 0;
+
+  @Override
+  public void init() {
+    super.init();
+    nodalCont = this.getNodesList().size();
+    elementCont = this.getElementsList().size();
+  }
 
   public void update() throws Exception {
     super.update();
@@ -71,7 +80,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     this.nucleation();
 
     // ArrayList<Node> crackNodes = this.nodalCrackDefinition();
-    // this.nodalDuplication(crackNodes);
+   // this.nodalDuplication(crackNodes);
     //
     // ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
     // this.nodalDuplication3(crackNodes2);
@@ -259,8 +268,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   public void nodalDuplication(ArrayList<Node> crackNodes) throws CloneNotSupportedException {
 
-    int nNewLabel = this.getNodesList().size();
-    int nlabelCohesiveElm = this.getNumberOfElements();
+    int nNewLabel = nodalCont;
+    int nlabelCohesiveElm = elementCont;
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
 
     // Percorre a lista de nós trincados (crackNodes)
@@ -291,14 +300,16 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         ElementNode aux = incidence.get(index);
 
         if ((!node.nodeValuesContainsKey("Duplicated"))) {
-          nNewLabel += 1;
+          nodalCont += 1;
+          nNewLabel = nodalCont;
           String newlabel = String.valueOf(nNewLabel);
 
           newElmnode = nodalCopy(aux, newlabel);
           newElmnode.getNode().getNodeValues().put("Duplicated", true);
           aux.getNode().getNodeValues().put("Duplicated", true);
 
-          nlabelCohesiveElm += 1;
+          elementCont += 1;
+          nlabelCohesiveElm = elementCont;
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
           // insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
@@ -554,7 +565,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
           ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
-          if (nodalCloud.size() <= 1) {
+          if (nodalCloud.size() < 1) {
             removeNodeList.add(n);
           }
         }
@@ -566,7 +577,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           Node n = incidence.get(k).getNode();
           ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
           nodalCloud.remove(elm);
-          nodalCloud.trimToSize();
         }
 
       }
