@@ -438,6 +438,7 @@
         <xs:element minOccurs="0" ref="ShearModulus13" />
         <xs:element minOccurs="0" ref="ShearModulus23" />
         <xs:element minOccurs="0" ref="ShearFactor" />
+        <xs:element minOccurs="0" ref="Af" />
         <xs:element minOccurs="0" ref="ThermalCoeff" />
         <xs:element minOccurs="0" ref="Density" />
         <xs:element minOccurs="0" ref="DampingFactor" />
@@ -657,6 +658,7 @@
   <xs:element name="ShearModulus13" type="xs:double" />
   <xs:element name="ShearModulus23" type="xs:double" />
   <xs:element name="ShearFactor" type="xs:double" />
+  <xs:element name="Af" type="xs:double" />
   <xs:element name="ThermalCoeff" type="xs:double" />
   <xs:element name="Density" type="xs:double" />
   <xs:element name="DampingFactor" type="xs:double" />
