@@ -374,5 +374,7 @@ public interface MaterialKeys {
   
   /** The characteristic length of this Material. */
   public static final String L_CH = "l_ch";
+
+  public static final Object AF = "Af";
    
 }
