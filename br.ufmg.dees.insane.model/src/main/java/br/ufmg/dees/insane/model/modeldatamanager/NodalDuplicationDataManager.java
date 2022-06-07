@@ -93,9 +93,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   ArrayList<Element> removingElementList = new ArrayList<Element>();
   
   /**
-   * 
+   * Cohesive element list
    */
   private ArrayList<UnidimensionalCohesiveElement> cohesiveElementList = new ArrayList<UnidimensionalCohesiveElement>();
+  
+  private int labelCohesiveElement = 1; 
   
   double tolerance = 0.000000009;
   
@@ -401,6 +403,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
              //comments to inform about the duplication process
              System.out.println("Reference node - Label: " + currentNode.getLabel());
              System.out.println("New node - Label: " +  newElementNode.getLabel());
+             //calling the method that evaluates if cohesiveElements will be inserted or not;
+             this.elementsCohesive(currentNode, newElementNode);
              //calling the method that updates some node lists 
              this.nodeUpdate(currentElm, referenceNode, newElementNode);                   
            } 
@@ -1189,9 +1193,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       this.cohesiveElementList = cohesiveElementList;
     }
     
+    public int getLabelCohesiveElement() {
+      return labelCohesiveElement;
+    }
+
+    public void setLabelCohesiveElement(int labelCohesiveElement) {
+      this.labelCohesiveElement = labelCohesiveElement;
+    }
+
+    public double getTolerance() {
+      return tolerance;
+    }
+
+    public void setTolerance(double tolerance) {
+      this.tolerance = tolerance;
+    }
+    
     //***********************************cohesion***********************
     
-    public void insertCohesiveElement(ElementNode newElmNode, ElementNode elmNode) {
+    public void insertCohesiveElement(ElementNode elmNode, ElementNode newElmNode) {
       UnidimensionalCohesiveElement cohesiveElm = new UnidimensionalCohesiveElement();
 
       // inserindo shape
@@ -1204,9 +1224,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       // dúvida IntegrationPointType(0)
       cohesiveElm.setIntegrationPointType(0);
 
-      // label //avaliar
-      //String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
-      String labelCohesiveElm = "labelCohesiveElm";
+      // label //avaliar-Livia
+      String labelCohesiveElm = String.valueOf(this.getLabelCohesiveElement());
+      this.setLabelCohesiveElement(this.getLabelCohesiveElement() + 1);
+      //String labelCohesiveElm = "labelCohesiveElm";
       cohesiveElm.setLabel(labelCohesiveElm);
       
       //Creating the constitutive model and setting it into the element
@@ -1337,5 +1358,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       }
       return mat;
     }
+    
+   public void elementsCohesive(ElementNode currentNode, ElementNode newElementNode) {
+     if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsCohesive()) {
+       this.insertCohesiveElement(currentNode, newElementNode);
+     }
+   }
     
   }

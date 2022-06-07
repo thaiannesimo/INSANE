@@ -2136,6 +2136,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = elElement.getText().trim();
                 continuousDiscontinuousModel.setErosionLimit(Double.parseDouble(text));
             }
+         // Read "<ElementsCohesive ...>"
+            OMElement ecElement = dcpElement.getFirstChildWithName(new QName(ns, "ElementsCohesive"));
+              if (!(ecElement == null)) {
+                  text = ecElement.getText().trim();
+                  continuousDiscontinuousModel.setElementsCohesive(Boolean.parseBoolean(text));
+                }
 	      }
 	    } catch (Exception e) {
 	      System.out.println("Error fill Continuous Discontinuous Parameters");
@@ -4415,6 +4421,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMicrocontinuumGeometry(text);
+            }
+            
+            // Read "<Af ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Af"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(CohesiveMaterial.AF, Double.parseDouble(text));
             }
 
             model.add(mat);

@@ -79,6 +79,11 @@ private int crackCriterion;
 	* This boolean informs if the element erosion will be applied or not.
 	*/
 	boolean elementsErosion = false;
+	
+	 /**
+	  * This boolean informs if there will be cohesive elements or not.
+	  */
+	  boolean elementsCohesive = false;
 
 /**
 * This integer represents the propagation criterion adopted
@@ -178,6 +183,15 @@ private int propagationCriterion;
 	public void setElementsErosion(boolean elementsErosion) {
 		this.elementsErosion = elementsErosion;
 	}
+
+  public boolean isElementsCohesive() {
+    return elementsCohesive;
+  }
+
+  public void setElementsCohesive(boolean elementsCohesive) {
+    this.elementsCohesive = elementsCohesive;
+  }
+	
 
 
 }

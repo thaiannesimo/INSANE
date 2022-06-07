@@ -47,7 +47,7 @@ public class CohesiveMaterial extends Material implements Serializable, Document
   private static final long serialVersionUID = 1L;
 
   /** The cohesive area of this Material. */
-  public static final String AF = "AF";
+  public static final String AF = "Af";
   
   private CohesiveLaw cohesiveLawI;
   private CohesiveLaw cohesiveLawII;

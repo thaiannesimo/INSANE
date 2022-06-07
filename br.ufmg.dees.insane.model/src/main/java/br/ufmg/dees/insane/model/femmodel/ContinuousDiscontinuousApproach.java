@@ -30,6 +30,10 @@ public interface ContinuousDiscontinuousApproach {
 	
 	public boolean isElementsErosion();
 
-	public void setElementsErosion(boolean elementsErosion);
+	public void setElementsErosion(boolean elementsCohesive);
+	
+	 public boolean isElementsCohesive();
+
+	  public void setElementsCohesive(boolean elementsCohesive);
 	
 }

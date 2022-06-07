@@ -476,6 +476,9 @@ public abstract class Material implements Serializable, Documentable {
    */
   public static Material createInstance(String mat) {
     Material material = null;
+    if (CohesiveMaterial.class.getSimpleName().equals(mat)) {
+      material = new CohesiveMaterial();
+    }
     if (PhaseFieldMaterial.class.getSimpleName().equals(mat)) {
       material = new PhaseFieldMaterial();
     }

@@ -86,6 +86,11 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
 	* This boolean informs if the element erosion will be applied or not.
 	*/
 	boolean elementsErosion = false;
+	
+  /**
+   * This boolean informs if there will be cohesive elements or not.
+   */
+   boolean elementsCohesive = false;
 
   /**
    * (non-Javadoc).
@@ -177,4 +182,11 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
 		this.elementsErosion = elementsErosion;
 	}
 
+  public boolean isElementsCohesive() {
+    return elementsCohesive;
+  }
+
+  public void setElementsCohesive(boolean elementsCohesive) {
+    this.elementsCohesive = elementsCohesive;
+  }
 }
