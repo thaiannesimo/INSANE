@@ -902,7 +902,6 @@ public class BemImplicit extends BemAssembler {
 //        }
 //      }
       int numberOfThreads = this.getNumberOfThreads();
-//      IMatrix nodalC = model.getInitialElastic();
 
 //      if (numberOfThreads >= functionalNodesList.size()) {
       if (numberOfThreads == 1) {
@@ -916,6 +915,12 @@ public class BemImplicit extends BemAssembler {
           if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
               || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
             ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+            
+            // De-activate discontinuity for cells neighboring the activated cell
+            if (model.getAlwaysInactiveCellsList().contains(nodeElements.get(0))) {
+              ((BemDegenerationForCsda) nodeElements.get(0).getDegenerations().get(0)).setDiscontActiveStatus(false);
+            }
+            
             if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               model.setNewCellDiscontActivated(true);
               System.out.println(" *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *** (singleThread)");
@@ -925,6 +930,7 @@ public class BemImplicit extends BemAssembler {
               } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
                 ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
               }
             }
           }
@@ -3208,6 +3214,102 @@ public class BemImplicit extends BemAssembler {
     return elemSharingNode;
   }
 
+  
+  
+  /**
+   * Set in a list a cell which is neighboring a cell with activated discontinuity
+   * @param model
+   * @param bemElement
+   */
+  private void setNeighborCellsList(BemModel model, BemElement bemElement) {
+    Bem3dCellWithEmbeddedDiscont be = (Bem3dCellWithEmbeddedDiscont) bemElement;
+    Bem3dCellWithEmbeddedDiscont be2 = (Bem3dCellWithEmbeddedDiscont) bemElement;
+    ArrayList<BemElement> listOfSearchedCells = new ArrayList<BemElement>();
+    ArrayList<ElementNode> affectedByDispJump = new ArrayList<ElementNode>();
+    ArrayList<ElementNode> nonAffectedByDispJump = new ArrayList<ElementNode>();
+    BemElement aCell1 = new BemElement();
+    BemElement aCell2 = new BemElement();
+    boolean stopCheck = false;
+    
+    ArrayList<ElementNode> listTemp = new ArrayList<ElementNode>();
+    stopCheck = false;
+    affectedByDispJump = be.getGeomIncAffectedByDispJump();
+    for (int i = 0; i < 8; i++) {
+      ElementNode elNode = be.getGeometricIncidences().get(i);
+      if (!affectedByDispJump.contains(elNode)) {
+        nonAffectedByDispJump.add(elNode);
+      }
+    }
+        
+    while (!stopCheck) {
+      stopCheck = true;
+      int numNodes1 = 0;
+      int numNodes2 = 0;
+      
+      for (BemElement aCell : model.getCellsList()) {
+        numNodes1 = 0;
+        numNodes2 = 0;
+        if (aCell.getLabel().equals("C581")) {
+          System.out.println(" interrompido");
+        }
+        for (int i = 0; i < 8; i++) {  // only the 8 vertex nodes of an hexahedron
+          for (int j = 0; j < affectedByDispJump.size(); j++) {
+            if (((Bem3dCellWithEmbeddedDiscont) aCell).getGeometricIncidences().get(i).getNode().getLabel() == affectedByDispJump.get(j).getNode().getLabel()) {
+              numNodes1++;
+            }
+          }
+          for (int j = 0; j < nonAffectedByDispJump.size(); j++) {
+            if (((Bem3dCellWithEmbeddedDiscont) aCell).getGeometricIncidences().get(i).getNode().getLabel() == nonAffectedByDispJump.get(j).getNode().getLabel()) {
+              numNodes2++;
+            }
+          }
+        }
+        
+        if (numNodes1 == 4 && numNodes2 == 0) {
+          listOfSearchedCells.add(aCell);
+          stopCheck = false;
+          aCell1 = aCell;
+        } else  if (numNodes1 == 0 && numNodes2 == 4) {
+          listOfSearchedCells.add(aCell);
+          stopCheck = false;
+          aCell2 = aCell;
+        }
+        
+      }
+      if (!stopCheck) {
+        for (int i = 0; i < 8; i++) {
+          ElementNode elNode = ((BemConstantElement) aCell1).getGeometricIncidences().get(i);
+          if (!affectedByDispJump.contains(elNode)) {
+            listTemp.add(elNode);
+          }
+        }
+        affectedByDispJump.clear();
+        affectedByDispJump.addAll(listTemp);
+        listTemp.clear();
+      } 
+      if (!stopCheck) {
+        for (int i = 0; i < 8; i++) {
+          ElementNode elNode = ((BemConstantElement) aCell2).getGeometricIncidences().get(i);
+          if (!nonAffectedByDispJump.contains(elNode)) {
+            listTemp.add(elNode);
+          }
+        }
+        nonAffectedByDispJump.clear();
+        nonAffectedByDispJump.addAll(listTemp);
+        listTemp.clear();
+      }
+    } // loop while 
+        
+    for (int i = 0; i < listOfSearchedCells.size(); i++) {
+      if (!model.getAlwaysInactiveCellsList().contains(listOfSearchedCells.get(i)) && be.getGeomIncAffectedByDispJump().size() != 0 
+          && !((BemDegenerationForCsda) listOfSearchedCells.get(0).getDegenerations().get(0)).getDiscontActiveStatus()) {
+        model.getAlwaysInactiveCellsList().add(listOfSearchedCells.get(i));
+      }
+    }
+  }
+  
+  
+  
   @Override
   public List<IVector> getS() {
     // TODO Auto-generated method stub

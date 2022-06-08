@@ -70,6 +70,8 @@ public class BemModel extends Model implements java.io.Serializable {
   
   private ArrayList<BemElement> cellsList = new ArrayList<BemElement>();
 
+  private ArrayList<BemElement> alwaysInactiveCellsList = new ArrayList<BemElement>();
+  
   private boolean newCellDiscontActivated = false;
   
   public IMatrix getInitialElastic() {
@@ -159,6 +161,14 @@ public class BemModel extends Model implements java.io.Serializable {
     this.cellsList = cellsList;
   }
 
+  public ArrayList<BemElement> getAlwaysInactiveCellsList() {
+    return alwaysInactiveCellsList;
+  }
+  public void setAlwaysInactiveCellsList(ArrayList<BemElement> alwaysInactiveCellsList) {
+    this.alwaysInactiveCellsList = alwaysInactiveCellsList;
+  }
+    
+  
   @Override
   public void init() {
 
