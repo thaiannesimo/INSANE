@@ -297,6 +297,7 @@ public abstract class BemAssembler implements Assembler {
 //    final String filepath = "/home/ramon/insane/matrices.obj";  // google cloud
 //    final String filepath = "/home/ramonpsilva/insane/matrices.obj";  // google cloud
 //    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
+//    final String filepath = "/home/ramon/Documents/insane/alisson/matrices.obj";
     final String filepath = "C:/Insane/files/matrices.obj";
     boolean assemble = true;
     File matObj = new File(filepath);

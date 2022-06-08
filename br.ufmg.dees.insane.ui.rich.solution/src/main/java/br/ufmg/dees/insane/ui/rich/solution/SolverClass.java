@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
+import br.ufmg.dees.insane.persistence.PersistenceAsBem;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
@@ -87,8 +88,11 @@ public class SolverClass implements Runnable {
     try {
 //      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
       Assembler a;
+      PersistenceAsBem pb = null;
+      
       if (p.getModel() instanceof BemModel) {
         a = p.getAssembler();
+        pb = new PersistenceAsBem(p);
       } else {
         a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
       }
@@ -99,6 +103,11 @@ public class SolverClass implements Runnable {
       p.init();
       a.setModel(p.getModel());
       p.getModel().addObserver(p);
+      
+      if (p.getModel() instanceof BemModel) {
+        p.getModel().addObserver(pb);
+      }
+      
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
