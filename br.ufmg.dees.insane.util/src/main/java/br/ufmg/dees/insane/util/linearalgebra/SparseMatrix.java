@@ -55,6 +55,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   private double[] info = new double[90];
   private double[] control = new double[20];
 
+  private boolean dualModel = false;
+
   /**
    * A native solver based on the SuiteSparse library by Tim Davis. It uses its
    * umfpack package.
@@ -88,14 +90,16 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   native double[] suiteSparseSolver2(int[] ap, int[] ai, double[] ax, double[] b, double[] x, double[] info, double[] control);
 
   static {
-//    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
+    // System.out.println(System.getProperty("os.name") + "-" +
+    // System.getProperty("os.arch"));
     if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
                                                                                   // x64
                                                                                   // or
                                                                                   // x32
       if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
                                                                                // libraries
-//        System.out.println("*** Loading Windows x64 sparse solver classes ***");
+        // System.out.println("*** Loading Windows x64 sparse solver classes
+        // ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_seh-1");
         System.loadLibrary("libgcc_s_sjlj-1");
@@ -105,7 +109,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         System.loadLibrary("libstest_win64");
         // System.loadLibrary("stest");
       } else { // x32 libraries
-//        System.out.println("*** Loading Windows x32 sparse solver classes ***");
+        // System.out.println("*** Loading Windows x32 sparse solver classes
+        // ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_sjlj-1");
         System.loadLibrary("libquadmath-0");
@@ -114,7 +119,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         System.loadLibrary("libstest_win32");
       }
     } else { // Linux e MacOs x64
-//      System.out.println("*** Loading default x64 sparse solver class ***");
+      // System.out.println("*** Loading default x64 sparse solver class ***");
       System.loadLibrary("stest");
     }
   }
@@ -318,6 +323,10 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
     // Iterative refinement
     double babuskaTol = 1e-10;
+//    if (this.isDualModel()) {
+//      babuskaTol = 1e-8;
+//    }
+
     while (Math.abs(eps) > babuskaTol) {
       x = kn.vecMul(ei.toDoubleArray()); // x = kn ei
       t = new IVector(x); // t = x
@@ -330,7 +339,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x = ui.toDoubleArray(); // x = ui
       t = new IVector(kn.vecMul(x)); // t = kn ui
       eps /= t.dot(ui); // eps = (kn ei).ei / (kn ui).ui;
-//      System.out.println(" Babuska= " + Math.abs(eps));
+      System.out.println(" Babuska= " + Math.abs(eps));
     }
 
     // Solution vector
@@ -339,8 +348,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     }
 
     // Condition Number Calculation /GMF
-//    double a = this.getConditionNumber();
-//    System.out.println("CN = " + a);
+    // double a = this.getConditionNumber();
+    // System.out.println("CN = " + a);
 
     return x;
   }
@@ -375,14 +384,16 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
 
   static {
-//    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
+    // System.out.println(System.getProperty("os.name") + "-" +
+    // System.getProperty("os.arch"));
     if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
                                                                                   // x64
                                                                                   // or
                                                                                   // x32
       if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
                                                                                // libraries
-//        System.out.println("*** Loading Windows x64 sparse solver classes ***");
+        // System.out.println("*** Loading Windows x64 sparse solver classes
+        // ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_seh-1");
         System.loadLibrary("libgcc_s_sjlj-1");
@@ -393,7 +404,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         System.loadLibrary("libinsanespectrajni");
         // System.loadLibrary("stest");
       } else { // x32 libraries
-//        System.out.println("*** Loading Windows x32 sparse solver classes ***");
+        // System.out.println("*** Loading Windows x32 sparse solver classes
+        // ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_sjlj-1");
         System.loadLibrary("libquadmath-0");
@@ -402,7 +414,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         System.loadLibrary("libstest_win32");
       }
     } else { // Linux e MacOs x64
-//      System.out.println("*** Loading default x64 sparse solver class ***");
+      // System.out.println("*** Loading default x64 sparse solver class ***");
       System.loadLibrary("insanespectrajni");
       System.loadLibrary("stest");
     }
@@ -684,5 +696,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       // i, j);
       return 0;
     }
+  }
+
+  public boolean isDualModel() {
+    return dualModel;
+  }
+
+  public void setDualModel(boolean dualModel) {
+    this.dualModel = dualModel;
   }
 }

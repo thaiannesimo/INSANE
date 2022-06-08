@@ -186,7 +186,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       System.out.println("Relative global error (exact) = " + exactRelativeError);
 
     }
-    
+
     this.calculateDIndex();
 
     // Cloud error (used in the adaptive procedure):
@@ -433,12 +433,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
       Node node = element.getIncidence().get(i).getNode();
 
-//      IVector p = new IVector(4);
-//      p.setElement(0, 1.0);
-//      p.setElement(1, cartesianCoords.getElement(0));
-//      p.setElement(2, cartesianCoords.getElement(1));
-//      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
-      
+      // IVector p = new IVector(4);
+      // p.setElement(0, 1.0);
+      // p.setElement(1, cartesianCoords.getElement(0));
+      // p.setElement(2, cartesianCoords.getElement(1));
+      // p.setElement(3, cartesianCoords.getElement(0) *
+      // cartesianCoords.getElement(1));
+
       IMatrix p = this.getP(node, cartesianCoords);
 
       IVector pVector = new IVector(p.getNumCol());
@@ -484,8 +485,17 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
             if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
 
+              IVector singularStresses = null;
+              if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 1) {
+                singularStresses = this.getSingularStressFieldMode1(cartesianCoords);
+
+              } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 2) {
+                singularStresses = this.getSingularStressFieldMode2(cartesianCoords);
+
+              } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 4) {
+                singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
+              }
               // Getting the singular stress field:
-              IVector singularStresses = this.getSingularStressField(cartesianCoords);
 
               singularValueXX = singularStresses.getElement(0);
               singularValueYY = singularStresses.getElement(1);
@@ -745,7 +755,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
                 if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
 
                   // Getting the singular stress field:
-                  IVector singularStresses = this.getSingularStressField(cartesianCoords);
+                  IVector singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
 
                   // Calculatin the smooth stress field:
                   smoothStresses = aproxStresses.sub2(singularStresses);
@@ -804,22 +814,19 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
             p.setElement(0, 5, Math.pow(y, 2.0));
 
-//            p.setElement(0, 6, Math.pow(x, 2.0) * y);
-//            p.setElement(0, 7, x * Math.pow(y, 2.0));
-//            p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
-            
-//            p = new IMatrix(1, 4);
-//
-//            p.setElement(0, 0, 1.0);
-//            p.setElement(0, 1, x);
-//            p.setElement(0, 2, y);
-//            p.setElement(0, 3, x * y);
+            // p.setElement(0, 6, Math.pow(x, 2.0) * y);
+            // p.setElement(0, 7, x * Math.pow(y, 2.0));
+            // p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
 
-//            p.setElement(0, 4, Math.pow(x, 2.0) );
-//            p.setElement(0, 5, Math.pow(y, 2.0));
+            // p = new IMatrix(1, 4);
+            //
+            // p.setElement(0, 0, 1.0);
+            // p.setElement(0, 1, x);
+            // p.setElement(0, 2, y);
+            // p.setElement(0, 3, x * y);
 
-            
-           
+            // p.setElement(0, 4, Math.pow(x, 2.0) );
+            // p.setElement(0, 5, Math.pow(y, 2.0));
 
           }
           break;
@@ -850,7 +857,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     return p;
   }
 
-  public IVector getSingularStressField(IVector cartesianCoords) {
+  public IVector getSingularStressFieldMixedMode(IVector cartesianCoords) {
     IVector singularStresses = new IVector(3);
 
     // Cartesian coordinates:
@@ -878,11 +885,87 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
     double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
 
-    // Stress components for mode I:
+    // Stress components for mode I and II:
 
     double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta)) - constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
     double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta)) + constant2 * (sin * cos * Math.cos(1.5 * theta));
     double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta)) + constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
+  public IVector getSingularStressFieldMode1(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kI = this.getModel().getkI();
+
+    double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode I:
+
+    double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta));
+    double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta));
+    double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
+  public IVector getSingularStressFieldMode2(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kII = this.getModel().getkII();
+
+    double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode II:
+
+    double sigma_xx = -1.0*constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_yy = constant2 * (sin * cos * Math.cos(1.5 * theta));
+    double sigma_xy = constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
 
     singularStresses.setElement(0, sigma_xx);
     singularStresses.setElement(1, sigma_yy);
@@ -1633,7 +1716,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     this.setMaxCloudEstError(maxCloudError);
   }
-  
+
   /**
    * This method calculates the local effectivity index of each element. See
    * Ródenas et al. (2008): A recovery-type error estimator for the extended

@@ -56,7 +56,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
 
-    for (int a = 0; a < 6; a++) {
+    for (int a = 0; a < 1; a++) {
 
       // Enrichment
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
@@ -83,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setKappaParameter(1.0e10);
 
           // Lins 2019 with minimal enrichments
-          smTest.simulationManager.setLinsMinimal1Edge(true);
+          smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
           smTest.simulationManager.setSprEstimator(true);
 
@@ -100,7 +100,7 @@ public class GlobalLocalCrackPropagationPersistence {
           // ASYMPTOTIC PROBLEM
 
           smTest.simulationManager.setImposeAsymptoticSolution(true);
-          smTest.simulationManager.setMode(3);
+          smTest.simulationManager.setMode(2);
 
           // smTest.simulationManager.setStableGlobalLocalEnrichment(true);
           // -----------------------------------------------------------------------------
@@ -113,7 +113,6 @@ public class GlobalLocalCrackPropagationPersistence {
           // GOAL ORIENTED:
 
           smTest.simulationManager.setGoalOrientedGlobal(true);
-          
 
           // -----------------------------------------------------------------------------
 
@@ -153,7 +152,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // The STOPPING CRITERION for the global-local cycles:
 
-          smTest.simulationManager.setNumberOfCycles(5);
+          smTest.simulationManager.setNumberOfCycles(3);
           // smTest.simulationManager.setOneCycle(true);
 
           smTest.simulationManager.setSifsGlobalProblem(true);
@@ -179,7 +178,13 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
+
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -205,6 +210,14 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
           int fracModes = 4;
+
+          if (smTest.simulationManager.isLins2019()) {
+            if (smTest.simulationManager.getMode() == 1) {
+              fracModes = 1;
+            } else if (smTest.simulationManager.getMode() == 2) {
+              fracModes = 2;
+            }
+          }
           smTest.simulationManager.setFracModes(fracModes);
 
           int singleOrDoubleCrackTip = 1;
@@ -435,7 +448,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -597,7 +615,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // Lins 2019 with minimal enrichments
           smTest.simulationManager.setSmallGeometricalEnrichment(true);
-          
+
           smTest.simulationManager.setSprEstimator(true);
 
           ArrayList<EnrichmentType> enrichList1 = new ArrayList<EnrichmentType>();
@@ -626,9 +644,6 @@ public class GlobalLocalCrackPropagationPersistence {
           // smTest.simulationManager.setkIIErrorEstimation(true);
 
           smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-
-
- 
 
           // -----------------------------------------------------------------------------
           // ASYMPTOTIC PROBLEM
@@ -712,7 +727,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -965,7 +985,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -1220,7 +1245,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -1382,7 +1412,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // Lins 2019 with minimal enrichments
           smTest.simulationManager.setSmallGeometricalEnrichment(true);
-          
+
           ArrayList<EnrichmentType> enrichList1 = new ArrayList<EnrichmentType>();
           EnrichmentType enrich = new PolynomialEnrichment();
           enrich.setLabel("Poly1");
@@ -1413,8 +1443,6 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 
           // Crack enrichment in the local model:
-
-         
 
           // -----------------------------------------------------------------------------
           // ASYMPTOTIC PROBLEM
@@ -1498,7 +1526,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -1643,9 +1676,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // -------------------------------------------------------- ZZ-BD
     System.out.println("\\n\n\n\n\n\n\n\n\n\n\n ********************************************ZZ-BD");
 
-    for (int a = 0; a < 6; a++) {
-
-      
+    for (int a = 0; a < 1; a++) {
 
       if (a == 0) {
 
@@ -1669,7 +1700,7 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setKappaParameter(1.0e10);
 
           // Lins 2019 with minimal enrichments
-          smTest.simulationManager.setLinsMinimal1Edge(true);
+          smTest.simulationManager.setSmallGeometricalEnrichment(true);
 
           // smTest.simulationManager.setSprEstimator(true);
 
@@ -1680,7 +1711,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // Crack enrichment in the local model:
 
-       // Enrichment
+          // Enrichment
           ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
           smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -1688,7 +1719,7 @@ public class GlobalLocalCrackPropagationPersistence {
           // ASYMPTOTIC PROBLEM
 
           smTest.simulationManager.setImposeAsymptoticSolution(true);
-          smTest.simulationManager.setMode(3);
+          smTest.simulationManager.setMode(2);
 
           // smTest.simulationManager.setStableGlobalLocalEnrichment(true);
           // -----------------------------------------------------------------------------
@@ -1740,7 +1771,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // The STOPPING CRITERION for the global-local cycles:
 
-          smTest.simulationManager.setNumberOfCycles(5);
+          smTest.simulationManager.setNumberOfCycles(3);
           // smTest.simulationManager.setOneCycle(true);
 
           smTest.simulationManager.setSifsGlobalProblem(true);
@@ -1766,7 +1797,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -1937,7 +1973,7 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 
           // Crack enrichment in the local model:
-       // Enrichment
+          // Enrichment
           ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
           smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -2023,7 +2059,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -2185,7 +2226,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // Lins 2019 with minimal enrichments
           smTest.simulationManager.setSmallGeometricalEnrichment(true);
-       // Enrichment
+          // Enrichment
           ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
           EnrichmentType enrich = new PolynomialEnrichment();
           enrich.setLabel("Poly1");
@@ -2215,8 +2256,8 @@ public class GlobalLocalCrackPropagationPersistence {
           smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 
           // Crack enrichment in the local model:
-       // Enrichment
-       // Enrichment
+          // Enrichment
+          // Enrichment
           smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
           // -----------------------------------------------------------------------------
@@ -2301,7 +2342,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -2554,7 +2600,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -2809,7 +2860,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------
@@ -2971,6 +3027,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
           // Lins 2019 with minimal enrichments
           smTest.simulationManager.setSmallGeometricalEnrichment(true);
+
           ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
           EnrichmentType enrich = new PolynomialEnrichment();
           enrich.setLabel("Poly1");
@@ -2996,8 +3053,6 @@ public class GlobalLocalCrackPropagationPersistence {
 
           smTest.simulationManager.setkIIErrorEstimation(true);
           // smTest.simulationManager.setkIIErrorEstimation(true);
-          
-          
 
           smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 
@@ -3087,7 +3142,12 @@ public class GlobalLocalCrackPropagationPersistence {
           // Lins 2019
           smTest.simulationManager.setLins2019(true);
 
-          double interactIntegRadiusMultiplier = 6.0;
+          double interactIntegRadiusMultiplier = 0.0;
+          if (smTest.global.getElementsList().size() == 100) {
+            interactIntegRadiusMultiplier = 3.0;
+          } else {
+            interactIntegRadiusMultiplier = 6.0;
+          }
           smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
           // ----------

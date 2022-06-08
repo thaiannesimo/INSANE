@@ -114,24 +114,20 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     // this.executeDualSolutionTest();
 
-
     // SOLVING THE PRIMAL PROBLEM:
 
     this.solveGlobalProblem();
-    
-    
+
     ArrayList<Double> sifs = this.getStressIntensityFactors();
+
     System.out.println("KI= " + sifs.get(0));
     System.out.println("KII= " + sifs.get(1));
-    
-    if(this.isSprEstimator()) {
+
+    if (this.isSprEstimator()) {
       this.calculateGlobalProblemErrorSPR();
     } else {
       this.calculateGlobalProblemError();
     }
-    
-
-
 
     // this.printLatex(1);
 
@@ -147,8 +143,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       } catch (Exception e) {
         e.printStackTrace();
       }
-      
-      if(this.isSprEstimator()) {
+
+      if (this.isSprEstimator()) {
         this.calculateDualGlobalProblemErrorSPR();
       } else {
         this.calculateDualGlobalProblemError();
@@ -156,17 +152,18 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       // CALCULATING THE GOAL ORIENTED ERROR:
       double goalOrientedError = 0.0;
-      double goalOrientedErrorSPR = 0.0;
       try {
 
-        goalOrientedError = this.calculateGoalOrientedEstimatedError();
-        System.out.println("\n ZZ-BD:");
-        System.out.println("GOAL ORIENTED = " + goalOrientedError);
+        if (this.isSprEstimator()) {
+          goalOrientedError = this.calculateGoalOrientedEstimatedErrorSPR();
+          System.out.println("\n SPR:");
+          System.out.println("GOAL ORIENTED (SPR) = " + goalOrientedError);
 
-        goalOrientedErrorSPR = this.calculateGoalOrientedEstimatedErrorSPR();
-        System.out.println("\n SPR:");
-        System.out.println("GOAL ORIENTED = " + goalOrientedErrorSPR);
-
+        } else {
+          goalOrientedError = this.calculateGoalOrientedEstimatedError();
+          System.out.println("\n ZZ-BD:");
+          System.out.println("GOAL ORIENTED (ZZ-BD) = " + goalOrientedError);
+        }
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -175,11 +172,36 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         sendMessage();
       }
 
+      double k =0;
+      if(this.iskIErrorEstimation()) {
+        k = sifs.get(0);
+      } else {
+        k = sifs.get(1);
+      }
+
+      double kError = (Math.sqrt(2.0 * Math.PI) - k) / Math.sqrt(2.0 * Math.PI);
+      double qEK = (Math.sqrt(2.0 * Math.PI) - k);
+
+      double relativeExactError = 0.0;
+
+      if (this.isLins2019()) {
+
+        relativeExactError = this.exactRelativeErrors.get(0);
+
+      }
+
+      double thetaGlobal = 0.0;
+
+      if (this.isLins2019()) {
+        thetaGlobal = this.effectivityIndexes.get(0);
+      }
+
+      double relativeEstimatedError = this.estimatedRelativeErrors.get(0);
+
+      System.out.println(k + " " + qEK + " " + kError + " " + relativeExactError + " " + relativeEstimatedError + " " + thetaGlobal + " " + goalOrientedError);
+
+      long endTime = System.currentTimeMillis();
     }
-
-    long endTime = System.currentTimeMillis();
-
-
   }
 
   public void executeDualSolutionTest() {
@@ -302,16 +324,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       globalSolution.execute();
 
-
-   
       // this.calculateGlobalProblemErrorSPR();
 
     } catch (Exception e) {
       e.printStackTrace();
     }
-//    if (this.isWriteOutputFile()) {
-//      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-//    }
+     if (this.isWriteOutputFile()) {
+     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+     }
   }
 
   public void solveDualProblem() {
@@ -360,7 +380,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("KI= " + sifs.get(0));
       System.out.println("KII= " + sifs.get(1));
 
-
       // this.calculateDualGlobalProblemErrorSPR();
 
     } catch (Exception e) {
@@ -376,16 +395,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
 
-    // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
-    if (this.isImposeAsymptoticSolution()) {
-
-      for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-        ((GFemElement) element).setAsymptoticProblemBoundaryConditions(true);
-        ((GFemElement) element).setMode(this.getMode());
-      }
-    }
     manageGlobalListening();
   }
 
@@ -462,14 +471,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       this.spr_GlobalProblem.calculateError();
 
-      // this.estimatedRelativeErrors.add(this.zz_GlobalProblem.getRelativeEstimatedError());
+      this.estimatedRelativeErrors.add(this.spr_GlobalProblem.getRelativeEstimatedError());
 
-      // if (this.isLins2019()) {
-      //
-      // this.exactRelativeErrors.add(this.zz_GlobalProblem.getRelativeExactError());
-      // this.effectivityIndexes.add(this.zz_GlobalProblem.getEffectivityIndex());
-      // }
+      if (this.isLins2019()) {
 
+        this.exactRelativeErrors.add(this.spr_GlobalProblem.getRelativeExactError());
+        this.effectivityIndexes.add(this.spr_GlobalProblem.getEffectivityIndex());
+      }
     } catch (Exception e) {
       e.printStackTrace();
     }

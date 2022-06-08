@@ -190,9 +190,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Branch functions enrichment:
     this.enrichWithBranchFunctions();
-//     if (!this.getModel().isDualProblem()) {
-//     this.enrichWithBranchFunctions();
-//     }
+    // if (!this.getModel().isDualProblem()) {
+    // this.enrichWithBranchFunctions();
+    // }
 
     // Polynomial enrichment:
     this.enrichWithPolynomials();
@@ -206,8 +206,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Initializing the sparse matrices:
     this.setSparseDsError();
   }
-
-  
 
   /**
    * This method triggers the error calculation and prints the local and global
@@ -265,7 +263,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.setEffectivityIndex(theta);
 
       // Local effectivity index:
-//      this.calculateDIndex();
+      // this.calculateDIndex();
 
     }
 
@@ -296,7 +294,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // startTime) + " ms \n");
 
   }
-  
+
   /**
    * Erases the degrees of freedom associated to the error calculation.
    * 
@@ -2250,17 +2248,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
               if (enrich instanceof BranchFunctionsEnrichment) {
 
-                IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
-                IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+                IVector gModeI = new IVector(3);
 
-                enrichment_xx.add(gModeI.getElement(0));
-                enrichment_xx.add(gModeII.getElement(0));
+                IVector gModeII = new IVector(3);
 
-                enrichment_yy.add(gModeI.getElement(1));
-                enrichment_yy.add(gModeII.getElement(1));
+                int mode = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
 
-                enrichment_xy.add(gModeI.getElement(2));
-                enrichment_xy.add(gModeII.getElement(2));
+                if (mode == 1) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_xy.add(gModeI.getElement(2));
+
+                } else if (mode == 2) {
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeII.getElement(0));
+                  enrichment_yy.add(gModeII.getElement(1));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                } else if (mode == 4 || mode ==3 || mode ==3) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_xx.add(gModeII.getElement(0));
+
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_yy.add(gModeII.getElement(1));
+
+                  enrichment_xy.add(gModeI.getElement(2));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                }
 
                 // Evaluating the polynomial functions at the integration point:
               } else if (enrich instanceof PolynomialEnrichment) {
@@ -2428,17 +2448,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
               if (enrich instanceof BranchFunctionsEnrichment) {
 
-                IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
-                IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+                IVector gModeI = new IVector(3);
 
-                enrichment_xx.add(gModeI.getElement(0));
-                enrichment_xx.add(gModeII.getElement(0));
+                IVector gModeII = new IVector(3);
 
-                enrichment_yy.add(gModeI.getElement(1));
-                enrichment_yy.add(gModeII.getElement(1));
+                int mode = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
 
-                enrichment_xy.add(gModeI.getElement(2));
-                enrichment_xy.add(gModeII.getElement(2));
+                if (mode == 1) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_xy.add(gModeI.getElement(2));
+
+                } else if (mode == 2) {
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeII.getElement(0));
+                  enrichment_yy.add(gModeII.getElement(1));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                } else if (mode == 4 || mode ==3) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_xx.add(gModeII.getElement(0));
+
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_yy.add(gModeII.getElement(1));
+
+                  enrichment_xy.add(gModeI.getElement(2));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                }
 
                 // Evaluating the polynomial functions at the integration point:
               } else if (enrich instanceof PolynomialEnrichment) {
@@ -2623,17 +2665,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
               if (enrich instanceof BranchFunctionsEnrichment) {
 
-                IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
-                IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+                IVector gModeI = new IVector(3);
 
-                enrichment_xx.add(gModeI.getElement(0));
-                enrichment_xx.add(gModeII.getElement(0));
+                IVector gModeII = new IVector(3);
 
-                enrichment_yy.add(gModeI.getElement(1));
-                enrichment_yy.add(gModeII.getElement(1));
+                int mode = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
 
-                enrichment_xy.add(gModeI.getElement(2));
-                enrichment_xy.add(gModeII.getElement(2));
+                if (mode == 1) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_xy.add(gModeI.getElement(2));
+
+                } else if (mode == 2) {
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeII.getElement(0));
+                  enrichment_yy.add(gModeII.getElement(1));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                } else if (mode == 4 || mode ==3) {
+                  gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+                  gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+                  enrichment_xx.add(gModeI.getElement(0));
+                  enrichment_xx.add(gModeII.getElement(0));
+
+                  enrichment_yy.add(gModeI.getElement(1));
+                  enrichment_yy.add(gModeII.getElement(1));
+
+                  enrichment_xy.add(gModeI.getElement(2));
+                  enrichment_xy.add(gModeII.getElement(2));
+
+                }
 
                 // Evaluating the polynomial functions at the integration point:
               } else if (enrich instanceof PolynomialEnrichment) {
@@ -2785,17 +2849,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
           if (enrich instanceof BranchFunctionsEnrichment) {
 
-            IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
-            IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+            IVector gModeI = new IVector(3);
 
-            enrichment_xx.add(gModeI.getElement(0));
-            enrichment_xx.add(gModeII.getElement(0));
+            IVector gModeII = new IVector(3);
 
-            enrichment_yy.add(gModeI.getElement(1));
-            enrichment_yy.add(gModeII.getElement(1));
+            int mode = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
 
-            enrichment_xy.add(gModeI.getElement(2));
-            enrichment_xy.add(gModeII.getElement(2));
+            if (mode == 1) {
+              gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+              enrichment_xx.add(gModeI.getElement(0));
+              enrichment_yy.add(gModeI.getElement(1));
+              enrichment_xy.add(gModeI.getElement(2));
+
+            } else if (mode == 2) {
+              gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+              enrichment_xx.add(gModeII.getElement(0));
+              enrichment_yy.add(gModeII.getElement(1));
+              enrichment_xy.add(gModeII.getElement(2));
+
+            } else if (mode == 4 || mode ==3) {
+              gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+              gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+              enrichment_xx.add(gModeI.getElement(0));
+              enrichment_xx.add(gModeII.getElement(0));
+
+              enrichment_yy.add(gModeI.getElement(1));
+              enrichment_yy.add(gModeII.getElement(1));
+
+              enrichment_xy.add(gModeI.getElement(2));
+              enrichment_xy.add(gModeII.getElement(2));
+
+            }
 
             // Evaluating the polynomial functions at the integration point:
           } else if (enrich instanceof PolynomialEnrichment) {
@@ -2848,6 +2934,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Selecting the nodes to be enriched:
     ArrayList<Node> nodesToBeEnriched = this.selectBranchFunctionsNodes();
+    int mode = 0;
 
     System.out.println("Nodes enriched with branch functions: " + nodesToBeEnriched.size());
 
@@ -2868,6 +2955,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       branchFunctions.setCrackTip(crack.getLastPoint());
       branchFunctions.setTheta0(crack.getLastTheta0());
+      mode = crack.getFractureMode();
 
     }
 
@@ -2882,7 +2970,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       StringPointValues spv = new StringPointValues();
       spv.addPointValue("D0");
       spv.addPointValue("D1");
-      spv.addPointValue("D2");
+
+      if (mode == 4 || mode ==3) {
+        spv.addPointValue("D2");
+      }
 
       node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
 

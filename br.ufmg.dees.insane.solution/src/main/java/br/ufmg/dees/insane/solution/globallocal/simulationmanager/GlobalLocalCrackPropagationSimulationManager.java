@@ -1666,7 +1666,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
         System.out.println(kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
-      } else {
+      } 
+      
+      
+      else if (this.getMode() == 2) {
+
+        double goalOrientedKII = this.goalOrientedGlobalKII.get(k);
+        System.out.println(kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
+      } 
+      
+      else {
         // Tração:
         double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
 

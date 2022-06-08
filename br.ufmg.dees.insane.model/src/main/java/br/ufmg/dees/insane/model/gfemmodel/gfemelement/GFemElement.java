@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
@@ -2435,17 +2436,40 @@ public class GFemElement extends ParametricElement {
 
           if (enrich instanceof BranchFunctionsEnrichment) {
 
-            IVector gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
-            IVector gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+            IVector gModeI = new IVector(3);
 
-            enrichment_xx.add(gModeI.getElement(0));
-            enrichment_xx.add(gModeII.getElement(0));
+            IVector gModeII = new IVector(3);
 
-            enrichment_yy.add(gModeI.getElement(1));
-            enrichment_yy.add(gModeII.getElement(1));
+//            Pensar em chamar de outra forma: GMF 07-06-22
+            int mode = this.getMode();
 
-            enrichment_xy.add(gModeI.getElement(2));
-            enrichment_xy.add(gModeII.getElement(2));
+            if (mode == 1) {
+              gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+              enrichment_xx.add(gModeI.getElement(0));
+              enrichment_yy.add(gModeI.getElement(1));
+              enrichment_xy.add(gModeI.getElement(2));
+
+            } else if (mode == 2) {
+              gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+              enrichment_xx.add(gModeII.getElement(0));
+              enrichment_yy.add(gModeII.getElement(1));
+              enrichment_xy.add(gModeII.getElement(2));
+
+            } else if (mode == 4  || mode ==3) {
+              gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
+              gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
+
+              enrichment_xx.add(gModeI.getElement(0));
+              enrichment_xx.add(gModeII.getElement(0));
+
+              enrichment_yy.add(gModeI.getElement(1));
+              enrichment_yy.add(gModeII.getElement(1));
+
+              enrichment_xy.add(gModeI.getElement(2));
+              enrichment_xy.add(gModeII.getElement(2));
+
+            }
 
             // Evaluating the polynomial functions at the integration point:
           } else if (enrich instanceof PolynomialEnrichment) {

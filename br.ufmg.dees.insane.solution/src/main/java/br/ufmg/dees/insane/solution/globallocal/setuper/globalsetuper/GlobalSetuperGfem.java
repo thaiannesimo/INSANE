@@ -408,10 +408,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       // Por enquanto, seta true em todos os elementos globais. Para evitar de
       // procurar quais elementos estão no contorno.
-      if (this.simulationManager.isImposeAsymptoticSolution()) {
+      int mode = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
+      ((GFemElement) globalElement).setMode(mode);
 
+      if (this.simulationManager.isImposeAsymptoticSolution()) {
         ((GFemElement) globalElement).setAsymptoticProblemBoundaryConditions(true);
-        ((GFemElement) globalElement).setMode(this.simulationManager.getMode());
       }
 
       // Cauchy b.c.:
@@ -487,6 +488,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       // if (simulationManager.isTransferExactStresses()) {
       // ((GFemElement) globalElement).setTransferExactStresses(true);
       // }
+
+      if (this.simulationManager.isImposeAsymptoticSolution()) {
+
+        ((GFemElement) globalElement).setMode(this.simulationManager.getMode());
+      } else {
+        int mode = this.simulationManager.getFracModes();
+        ((GFemElement) globalElement).setMode(mode);
+      }
 
       // Setting the local elements:
       ArrayList<Element> localElements = new ArrayList<Element>();
