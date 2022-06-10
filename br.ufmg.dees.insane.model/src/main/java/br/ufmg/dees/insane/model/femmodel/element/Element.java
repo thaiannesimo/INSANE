@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.femmodel.edge.Edge;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -114,6 +115,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** The ConstitutiveModel of this Element. */
   private ConstitutiveModel constitutiveModel;
 
+  /** The cloud of elements of this Element. */
+  private ArrayList<Element> cloud;
+  
   /** The Shape of this Element. */
   private Shape shape;
 
@@ -125,6 +129,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** The values of this Element. */
   private HashMap<String, Object> elementValues = new HashMap<String, Object>(11);
+  
+  /** The edge list of this Element. */
+  private ArrayList<Edge> elementEdges = new ArrayList<Edge>();
 
   /**
    * The key for point dual variable (Ex.: Concentrated loads on structural
@@ -2309,6 +2316,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+
+  /** Get the cloud elements of this element
+   * @return cloud
+   */
+  public ArrayList<Element> getCloud() {
+    return cloud;
+  }
+
+  /** Set the cloud element inside this element
+   * @param cloud
+   */
+  public void setCloud(ArrayList<Element> cloud) {
+    this.cloud = cloud;
   }
 
 }
