@@ -2148,11 +2148,6 @@ public class GFemParametric extends SolidMech {
     if (((GFemElement) element).isStep3()) {
       Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
       element = globalElement;
-      // System.out.println("GLOBALELEMENT = " + element.getLabel());
-      boolean stop = false;
-      if (element.getLabel().equals("E37")) {
-        stop = true;
-      }
 
     }
 
@@ -2198,7 +2193,7 @@ public class GFemParametric extends SolidMech {
 
     // Cuidado apenas com as coordenadas do ponto de gauss: naturais do elemento
     // global
-    if (((GFemElement) element).isStep3()) {
+    if (((GFemElement) localElement).isStep3()) {
       IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
       // Natural coords in the global element:
       naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();

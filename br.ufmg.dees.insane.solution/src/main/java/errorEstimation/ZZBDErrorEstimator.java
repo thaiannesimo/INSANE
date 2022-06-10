@@ -2267,7 +2267,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if (mode == 4 || mode ==3 || mode ==3) {
+                } else if ( mode ==3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2467,7 +2467,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if (mode == 4 || mode ==3) {
+                } else if ( mode ==3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2684,7 +2684,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if (mode == 4 || mode ==3) {
+                } else if ( mode ==3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2868,7 +2868,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
               enrichment_yy.add(gModeII.getElement(1));
               enrichment_xy.add(gModeII.getElement(2));
 
-            } else if (mode == 4 || mode ==3) {
+            } else if ( mode ==3) {
               gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
               gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2946,6 +2946,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       branchFunctions.setCrackTip(crack.getLastPoint());
       branchFunctions.setTheta0(crack.getLastTheta0());
+      mode = crack.getFractureMode();
 
     }
 
@@ -2971,7 +2972,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       spv.addPointValue("D0");
       spv.addPointValue("D1");
 
-      if (mode == 4 || mode ==3) {
+      if ( mode ==3) {
         spv.addPointValue("D2");
       }
 

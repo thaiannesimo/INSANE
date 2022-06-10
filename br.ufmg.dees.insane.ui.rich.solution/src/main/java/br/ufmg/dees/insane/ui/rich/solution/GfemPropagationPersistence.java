@@ -70,6 +70,7 @@ public class GfemPropagationPersistence {
        smTest.simulationManager.setImposeAsymptoticSolution(true);
 //       smTest.simulationManager.setMode(1);
        smTest.simulationManager.setMode(2);
+//       smTest.simulationManager.setMode(3);
       //
 //       smTest.simulationManager.setkIErrorEstimation(true);
        smTest.simulationManager.setkIIErrorEstimation(true);
@@ -99,7 +100,7 @@ public class GfemPropagationPersistence {
 
       // this.mesh20 = true;
       // simulationManager.setLatexFigures(true);
-//      smTest.simulationManager.setWriteOutputFile(true);
+      smTest.simulationManager.setWriteOutputFile(true);
 
       // Printing informations:
       // if (simulationManager.isImposeAsymptoticSolution()) {

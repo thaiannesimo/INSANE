@@ -70,6 +70,8 @@ public class CrackErrorEstimation {
   
   /** The value of the enrichment radius (for geometrical enrichment). */
   private double enrichmentRadius;
+  
+  private int fractureMode = 0;
 
   // ## END ATTRIBUTES #
 
@@ -100,6 +102,7 @@ public class CrackErrorEstimation {
     this.geometricalEnrichment = crack.isGeometricalEnrichment();
     this.enrichmentRadius = crack.getEnrichmentRadius();
 
+    this.fractureMode = crack.getFractureMode();
   }
 
   /**
@@ -882,6 +885,14 @@ public class CrackErrorEstimation {
 
   public void setEnrichmentRadius(double enrichmentRadius) {
     this.enrichmentRadius = enrichmentRadius;
+  }
+
+  public int getFractureMode() {
+    return fractureMode;
+  }
+
+  public void setFractudeMode(int mode) {
+    this.fractureMode = mode;
   }
 
 }
