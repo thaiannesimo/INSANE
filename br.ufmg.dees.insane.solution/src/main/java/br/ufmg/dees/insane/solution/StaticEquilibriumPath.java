@@ -158,7 +158,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
-      if(this.getCurrentStep() == 43) {
+      if(this.getCurrentStep() == 10) {
          System.out.println("Get into here!");
          //step.getIterativeStrategy().setLoadFactor(step.getIterativeStrategy().getLoadFactor()*0.1);
       }

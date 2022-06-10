@@ -2332,4 +2332,19 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.cloud = cloud;
   }
 
+
+  /** Get the list of edges of an element 
+   * @return the list of edges of an element
+   */
+  public ArrayList<Edge> getElementEdges() {
+    return elementEdges;
+  }
+  
+  /** Set the list of edges of an element 
+   * @param elementEdges
+   */
+  public void setElementEdges(ArrayList<Edge> elementEdges) {
+   this.elementEdges = elementEdges;
+  }
+
 }

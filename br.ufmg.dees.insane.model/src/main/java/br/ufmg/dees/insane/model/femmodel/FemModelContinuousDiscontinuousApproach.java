@@ -26,10 +26,13 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import java.io.Serializable;
-
+import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a discrete crack FEM model.
@@ -42,10 +45,18 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
 
   private static final long serialVersionUID = 1L;
   
+  /** This Model's Edges list. */
+  private final ArrayList<Edge> edges = new ArrayList<Edge>();
+  
   /**
    * This integer informs the initial size of the node list;
    */
   private int nodeListPreviousSize;
+  
+  /**
+   * Data manager that informs which elements are neighbors of a current element;
+   */
+  private DataManagerElementNeighborhood elementNeighborhood;
 
   /**
    * Data manager that informs which elements belong to which nodes;
@@ -100,6 +111,9 @@ private int propagationCriterion;
   public void init() {
     // initializing the model
     super.init();
+    // initializing the ElementNeighborhood of an element data manager
+    elementNeighborhood = new DataManagerElementNeighborhood(this);
+    this.setElementNeighborhood(elementNeighborhood);
     // initializing the elements of a node data manager
     elementCloud = new NodalElementsCloud(this);
     this.setElementCloud(elementCloud);
@@ -107,7 +121,8 @@ private int propagationCriterion;
     nodalDuplication = new NodalDuplicationDataManager(this);//colocar no init
     this.setNodalDuplication(nodalDuplication);// colocar no init
     // calculating the elements barycenter and which node belongs to which elements
-    this.getElementCloud().init();    
+    this.getElementCloud().init();
+    this.getElementNeighborhood().init();
   }
   
   @Override
@@ -191,6 +206,21 @@ private int propagationCriterion;
   public void setElementsCohesive(boolean elementsCohesive) {
     this.elementsCohesive = elementsCohesive;
   }
+
+  public DataManagerElementNeighborhood getElementNeighborhood() {
+    return elementNeighborhood;
+  }
+
+  public void setElementNeighborhood(DataManagerElementNeighborhood elementNeighborhood) {
+    this.elementNeighborhood = elementNeighborhood;
+  }
+
+  public ArrayList<Edge> getEdges() {
+    return edges;
+  }
+  
+  
+  
 	
 
 
