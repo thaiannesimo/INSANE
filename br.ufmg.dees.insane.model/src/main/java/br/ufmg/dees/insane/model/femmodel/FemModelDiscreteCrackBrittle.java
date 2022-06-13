@@ -63,9 +63,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
-  private String nodeLabel = "72";
+  private String nodeLabel = "4";
   private int nodalCont = 0;
   private int elementCont = 0;
+  private ArrayList<Node> crackNodes = new ArrayList();
 
   @Override
   public void init() {
@@ -77,16 +78,18 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   public void update() throws Exception {
     super.update();
 
-    this.nucleation();
+    crackNodes = new ArrayList();
+    // this.nucleation();
 
     // ArrayList<Node> crackNodes = this.nodalCrackDefinition();
-   // this.nodalDuplication(crackNodes);
+    this.crackNodes = this.nodalCrackDefinition();
+    this.nodalDuplication(crackNodes);
     //
     // ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
-    // this.nodalDuplication3(crackNodes2);
+    // this.nodalDuplication2(crackNodes2);
     //
-    // this.computeElementErosion();
-    // // // this.computeElementErosion2();
+    this.computeElementErosion();
+    this.computeElementErosion2();
 
     elementErosionVerificationList = new ArrayList<Element>();
 
@@ -95,7 +98,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   public void nucleation() throws CloneNotSupportedException {
     boolean isCrack = false;
 
-    ArrayList<Node> crackNodes = new ArrayList();
+    // ArrayList<Node> crackNodes = new ArrayList();
     Iterator<Node> iterator = this.getNodesList().iterator();
     while (iterator.hasNext()) {
       boolean aux = false;
@@ -117,7 +120,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
               PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
               isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
               if (isCrack) {
-                crackNodes.add(node);
+                this.crackNodes.add(node);
               }
               aux = true;
               break;
@@ -158,6 +161,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
             String label2 = incidence2.get(m).getLabel();
             if (label1.equals(label2)) {
               nodeLabel = label1;
+
+              System.out.println("Proximo nó a duplicar: " + nodeLabel);
+
               aux = true;
               break;
             }
@@ -313,6 +319,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
           // insertCohesiveElm(newElmnode, aux, labelCohesiveElm);
 
+          System.out.println("Duplicando o nó: " + aux.getNode().getLabel() + " Novo nó: " + newElmnode.getNode().getLabel());
+
         }
 
         double cx = 0.0;
@@ -441,8 +449,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     }
   }
 
-  public void nodalDuplication3(ArrayList<Node> crackNodes) throws CloneNotSupportedException {
-    int nNewLabel = this.getNodesList().size();
+  public void nodalDuplication2(ArrayList<Node> crackNodes) throws CloneNotSupportedException {
+    int nNewLabel;
     int nlabelCohesiveElm = this.getNumberOfElements();
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
 
@@ -468,8 +476,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
       ElementNode aux = incidence.get(index);
       if (!(node.nodeValuesContainsKey("Duplicated2"))) {
-
-        nNewLabel += 1;
+        nodalCont += 1;
+        nNewLabel = nodalCont;
         String newlabel = String.valueOf(nNewLabel);
 
         newElmnode = nodalCopy(aux, newlabel);
@@ -535,17 +543,21 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       boolean erosion = true;
 
       ArrayList<ElementNode> incidence = elm.getIncidence();
-
+      System.out.println("Elemento:" + elm.getLabel());
       for (int j = 0; j < incidence.size(); j++) {
 
         ElementNode elmNode = incidence.get(j);
 
+        double d = (double) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation()
+            .getConstitutiveVariables(SlfoCmSoDamageDeBorstBrittleCrackFilter.DANO);
         boolean aux = (boolean) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation()
             .getConstitutiveVariables(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_EROSION);
         if (!aux) {
           erosion = false;
 
         }
+
+        System.out.println("Nó:" + elmNode.getNode().getLabel() + " Dano:" + d);
       }
 
       ArrayList<Node> removeNodeList = new ArrayList<Node>();
@@ -557,7 +569,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         this.getElementsList().remove(elm);
         // ----------------------------------------
 
+        // redefine a nuvem dos nós que ficaram
         // --------------------------------------------------------------
+        for (int k = 0; k < incidence.size(); k++) {
+
+          Node n = incidence.get(k).getNode();
+          ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+          nodalCloud.remove(elm);
+        }
 
         // verifica se os nós associados ao elemento que foi erodido
         // permaneceram ou deve ser removido também
@@ -570,14 +589,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           }
         }
         // --------------------------------------------------------------
-        // redefine a nuvem dos nós que ficaram
-        // --------------------------------------------------------------
-        for (int k = 0; k < incidence.size(); k++) {
-
-          Node n = incidence.get(k).getNode();
-          ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
-          nodalCloud.remove(elm);
-        }
 
       }
 

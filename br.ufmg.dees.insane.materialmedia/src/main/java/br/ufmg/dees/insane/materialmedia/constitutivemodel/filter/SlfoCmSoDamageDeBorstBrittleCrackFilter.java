@@ -51,6 +51,7 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
 
   public static final String IS_CRACK = "IS_CRACK";
   public static final String IS_EROSION = "IS_EROSION";
+  public static final String DANO  = "DANO";
   
   private FailureCriterion criterion;
 
@@ -143,11 +144,14 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
 //
 //     }
 
+      cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.DANO,d);
+      
       if (d > 0.95) {
         cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
       }
       if (d > 0.96) {
         cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_EROSION, true);
+        
       }
     }
 
