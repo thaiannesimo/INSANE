@@ -14481,7 +14481,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               enIter = elm.getIncidence().iterator();
             }
 
+            
+            if (!(elm instanceof BemElement)) {  // ***************************** teste não escreve nodal values
+
+            
             while (enIter.hasNext()) {
+              
               ElementNode en = enIter.next();
               if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
@@ -14584,6 +14589,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmNodeValues.addChild(elmNode);
                 cont++;
               }
+            }  
             }
 
             Iterator<ElementNode> enIter2;

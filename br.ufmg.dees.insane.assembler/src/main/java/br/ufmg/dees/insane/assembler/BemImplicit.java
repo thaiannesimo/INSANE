@@ -930,7 +930,7 @@ public class BemImplicit extends BemAssembler {
               } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
                 ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
+//                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
               }
             }
           }
@@ -3249,9 +3249,6 @@ public class BemImplicit extends BemAssembler {
       for (BemElement aCell : model.getCellsList()) {
         numNodes1 = 0;
         numNodes2 = 0;
-        if (aCell.getLabel().equals("C581")) {
-          System.out.println(" interrompido");
-        }
         for (int i = 0; i < 8; i++) {  // only the 8 vertex nodes of an hexahedron
           for (int j = 0; j < affectedByDispJump.size(); j++) {
             if (((Bem3dCellWithEmbeddedDiscont) aCell).getGeometricIncidences().get(i).getNode().getLabel() == affectedByDispJump.get(j).getNode().getLabel()) {
