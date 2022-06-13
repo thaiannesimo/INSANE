@@ -267,9 +267,9 @@ public class GFemParametric extends SolidMech {
             while (it.hasNext()) {
               ElementLoad el = it.next();
               EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
+              //e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
               
-           // No local:
+           // colocar dual global como global de si mesmo para funcionar:
 //              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
             }
           }
@@ -2182,7 +2182,7 @@ public class GFemParametric extends SolidMech {
     }
 
     // Aqui: monta dL e dG de original shape funcion - usar o global (element),
-    // pois não
+    // pois nï¿½o
     // envolve enriquecimento.
 
     // Calculating the local derivatives:
@@ -2241,7 +2241,7 @@ public class GFemParametric extends SolidMech {
   // public double getRadius() {
   //
   // // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-  // // elemento que contém a ponta
+  // // elemento que contï¿½m a ponta
   //
   //// Element e = this.getCrackTipElement();
   // Element e =

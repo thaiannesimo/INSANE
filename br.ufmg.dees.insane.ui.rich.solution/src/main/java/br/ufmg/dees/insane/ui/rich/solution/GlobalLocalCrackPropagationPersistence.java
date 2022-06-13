@@ -81,7 +81,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // -----------------------------------------------------------------------------
 
       // OUTPUT FILE:
-//       smTest.simulationManager.setWriteOutputFile(true);
+       smTest.simulationManager.setWriteOutputFile(true);
 
       // -----------------------------------------------------------------------------
 

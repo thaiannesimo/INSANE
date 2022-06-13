@@ -91,7 +91,7 @@ public class NewStressIntensityFactors {
 
     double radius = this.getRadius();
 
-//    System.out.println("\n\n ******* RADIUS = " + radius);
+    // System.out.println("\n\n ******* RADIUS = " + radius);
 
     ArrayList<Element> integrationElements = this.getIntegrationElements(radius);
 
@@ -597,7 +597,7 @@ public class NewStressIntensityFactors {
    */
   public double getRadius() {
 
-//     Element e = this.getCrackTipElement();
+    // Element e = this.getCrackTipElement();
     Element e = this.getModel().getElementsList().get(0);
 
     ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
@@ -628,8 +628,8 @@ public class NewStressIntensityFactors {
 
     double radius = diameter * this.getIntegRadius();
 
-//    Teste Rafael:
-//    double radius = ((GFemModel) this.model).getRadiusSifs();
+    // Teste Rafael:
+    // double radius = ((GFemModel) this.model).getRadiusSifs();
 
     return radius;
   }
@@ -801,7 +801,7 @@ public class NewStressIntensityFactors {
     }
 
     // Aqui: monta dL e dG de original shape funcion - usar o global (element),
-    // pois não
+    // pois nï¿½o
     // envolve enriquecimento.
 
     // Calculating the local derivatives:
@@ -865,7 +865,7 @@ public class NewStressIntensityFactors {
 
     if (this.isRecoveredStressesSifs()) {
 
-      // Tensões recuperadas: se for no problema global, passar elemento global
+      // Tensï¿½es recuperadas: se for no problema global, passar elemento global
       // com coordenadas naturais do global:
 
       if (((GFemElement) element).isStep3()) {
@@ -879,7 +879,7 @@ public class NewStressIntensityFactors {
 
     else {
       try {
-        // Cálculo de tensões no problema global enriquecido: chamar usando o
+        // Cï¿½lculo de tensï¿½es no problema global enriquecido: chamar usando o
         // elemento filho, com o ponto de gauss do filho:
 
         if (((GFemModel) this.getModel()).isDualProblem()) {
@@ -1619,7 +1619,7 @@ public class NewStressIntensityFactors {
     }
 
     // Aqui: monta dL e dG de original shape funcion - usar o global (element),
-    // pois não
+    // pois nï¿½o
     // envolve enriquecimento.
 
     // Calculating the local derivatives:

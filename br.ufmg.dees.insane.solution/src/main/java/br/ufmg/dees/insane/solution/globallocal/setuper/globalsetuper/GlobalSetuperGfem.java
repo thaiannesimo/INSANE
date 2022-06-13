@@ -58,7 +58,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   @Override
   public void setUpGlobalProblem() {
 
-    // Setar isTransferRecov neste método para aproveitar o loop
+    // Setar isTransferRecov neste mï¿½todo para aproveitar o loop
     this.setLocalElementsStage1();
     this.setStep1();
     // this.setInteractionIntegralElementsGlobal();
@@ -161,7 +161,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    */
   public void setInteractionIntegralElementsDualEnrichedGlobalModel() {
 
-    // Precisa ser chamado após setLocalElementsStep3
+    // Precisa ser chamado apï¿½s setLocalElementsStep3
 
     Model dualGlobalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getDualGlobalModel();
 
@@ -215,9 +215,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
 
-        // Armanezar também nos elementos filhos e no elemento global- mesmo se
+        // Armanezar tambï¿½m nos elementos filhos e no elemento global- mesmo se
         // for ele mesmo.
-        // Serão usados em GFemParametric getEDualProblem()
+        // Serï¿½o usados em GFemParametric getEDualProblem()
 
         ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
 
@@ -344,7 +344,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     this.getAllEnrichedGlobalNodes();
 
-    System.out.println("\nNós globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
+    System.out.println("\nNï¿½s globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
 
     // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
     // System.out.println(n.getLabel());
@@ -381,7 +381,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    */
   public void setUpEnrichedGlobalProblemCycles() {
 
-    System.out.println("\nNós globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
+    System.out.println("\nNï¿½s globais enriquecidos: " + simulationManager.getGlobalEnrichedNodes().size() + "\n");
 
     // for (Node n : simulationManager.getGlobalEnrichedNodes()) {
     // System.out.println(n.getLabel());
@@ -419,7 +419,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
         if (simulationManager.isSprEstimator()) {
-          ((GFemElement) globalElement).setTransferRecovSPR(true);
+          // ((GFemElement) globalElement).setTransferRecovSPR(true);
         }
 
       }
@@ -570,10 +570,17 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues(GFemElement.LOCAL_ELEMENTS);
 
-      dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
+      if (localElements.size() > 1) {
+        dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
 
-      for (Element localElement : localElements) {
-        localElement.setElementValues(GFemElement.DUAL_GLOBAL_ELEMENT, dualGlobalElement);
+        for (Element localElement : localElements) {
+          localElement.setElementValues(GFemElement.DUAL_GLOBAL_ELEMENT, dualGlobalElement);
+        }
+      } else {
+        // Local de si mesmo:
+        ArrayList<Element> localElement = new ArrayList<Element>();
+        localElement.add(dualGlobalElement);
+        dualGlobalElement.setElementValues(GFemElement.LOCAL_ELEMENTS, localElement);
       }
 
     }
@@ -2036,7 +2043,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       }
 
-      // System.out.println("NÓ " + globalNode.getLabel());
+      // System.out.println("Nï¿½ " + globalNode.getLabel());
 
       // for(EnrichmentType e
       // :globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
@@ -2412,7 +2419,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public double getRadius() {
 
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-    // elemento que contém a ponta
+    // elemento que contï¿½m a ponta
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
     double radiusMultiplier = crack.getIntegralRadiusMultiplier();
@@ -2454,7 +2461,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   public double getRadiusDualEnrichedGlobalModel() {
 
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho doa
-    // elemento que contém a ponta
+    // elemento que contï¿½m a ponta
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0);
     double radiusMultiplier = crack.getIntegralRadiusMultiplier();

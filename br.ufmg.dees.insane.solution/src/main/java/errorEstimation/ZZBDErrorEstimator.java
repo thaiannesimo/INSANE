@@ -1706,7 +1706,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   public double getAproximatedStrainEnergy() {
-    // Cálculo igual ao da norma: sigmaCsigma
+    // Cï¿½lculo igual ao da norma: sigmaCsigma
     double globalEnergyNorm = 0.0;
 
     // Calculating the error in each element:
@@ -1797,7 +1797,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     return globalEnergyNorm;
 
-    // // cálculo Thaianne
+    // // cï¿½lculo Thaianne
     // double strainEnergy2 = 0.0;
     // IMatrix originalDerivedShapeFunction = new IMatrix();
     // for (int i = 0; i < this.getModel().getElementsList().size(); i++) {
@@ -1846,7 +1846,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   }
 
   public double getAproximatedStrainEnergy(ArrayList<Element> elemList) {
-    // Cálculo igual ao da norma: sigmaCsigma
+    // Cï¿½lculo igual ao da norma: sigmaCsigma
     double globalEnergyNorm = 0.0;
 
     // Calculating the error in each element:
@@ -2638,7 +2638,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // localCloudElement (the son)
           IVector stresses = null;
           if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-            // Aqui eu passo o global dual para ter acesso às tensões:
+            // Aqui eu passo o global dual para ter acesso ï¿½s tensï¿½es:
             stresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
           } else {
 
@@ -3270,7 +3270,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         }
 
-        // System.out.println("Nó: " + node.getLabel());
+        // System.out.println("Nï¿½: " + node.getLabel());
         // for(EnrichmentType enrichError_aux:
         // node.getArrayNodeValues(Node.ENRICHMENT_ERROR)) {
         // System.out.println(enrichError_aux.getClass().getName());
@@ -3585,7 +3585,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   /**
    * This method calculates the local effectivity index of each element. See
-   * Ródenas et al. (2008): A recovery-type error estimator for the extended
+   * Rï¿½denas et al. (2008): A recovery-type error estimator for the extended
    * finite element method based on singular + smooth stress field splitting.
    * 
    * @author Gabriela Fonseca
@@ -4111,7 +4111,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
         // 2) Getting the exact stresses:
 
-        // Corrigindo o eixo y para a equação das tensões:
+        // Corrigindo o eixo y para a equaï¿½ï¿½o das tensï¿½es:
         double x = cartesianCoords.getElement(0);
         double y = cartesianCoords.getElement(1) - 0.5;
 

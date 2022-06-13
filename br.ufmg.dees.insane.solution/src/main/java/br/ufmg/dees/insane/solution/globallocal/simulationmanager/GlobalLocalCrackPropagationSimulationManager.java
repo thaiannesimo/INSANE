@@ -713,31 +713,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     } else {
       this.calculateDualEnrichedGlobalProblemError();
     }
-    
+
     Model dualGlobalModel = this.getGlobalLocalDataManager().getDualGlobalModel();
-
-    double kI = 0.0;
-    for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-      ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-      for (Element localElement : localElements) {
-        localElement.setElementValues("Teste", true);
-        IVector k = localElement.getE();
-        double kIElement = k.getElement(0);
-        kI += kIElement;
-      }
-
-    }
-
-    System.out.println(" K (Gratsh e Bathe) =" + kI);
-
-    for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-
-      ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-      for (Element localElement : localElements) {
-        localElement.setElementValues("Teste", false);
-      }
-
-    }
 
     // CALCULATING THE GOAL ORIENTED ERROR:
     double goalOrientedError = 0.0;
@@ -828,30 +805,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           this.solveDualEnrichedGlobalProblem();
         } catch (Exception e) {
           e.printStackTrace();
-        }
-        
-
-        double kI2 = 0.0;
-        for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-          ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-          for (Element localElement : localElements) {
-            localElement.setElementValues("Teste", true);
-            IVector k = localElement.getE();
-            double kIElement = k.getElement(0);
-            kI2 += kIElement;
-          }
-
-        }
-
-        System.out.println(" K (Gratsh e Bathe) =" + kI2);
-
-        for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
-
-          ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
-          for (Element localElement : localElements) {
-            localElement.setElementValues("Teste", false);
-          }
-
         }
 
         // Estimated error:
@@ -1164,7 +1117,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
     // SOLVING THE DUAL LOCAL PROBLEM:
-    // Aqui não há kappa e nem global element:
+    // Aqui nï¿½o hï¿½ kappa e nem global element:
     this.solveDualLocalProblem();
     this.calculateDualLocalProblemError();
 
@@ -1254,7 +1207,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         }
 
         // SOLVING THE DUAL LOCAL PROBLEM:
-        // Aqui não há kappa e nem global element:
+        // Aqui nï¿½o hï¿½ kappa e nem global element:
         // ((LocalSetuperGfem)this.localSetuper).setDualLocalModelRestraintsDispl();
         this.solveDualLocalProblem();
         this.calculateDualLocalProblemError();
@@ -1627,7 +1580,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         double goalOrientedKI = this.goalOrientedLocalKI.get(k);
         System.out.println(kI + " " + kIerror + " " + relativeExactError + " " + thetaLocal + " " + goalOrientedKI);
       } else {
-        // Tração:
+        // Traï¿½ï¿½o:
         double goalOrientedKI = this.goalOrientedLocalKI.get(k);
         System.out.println(kI + " " + kIerror + " " + relativeEstimatedError + " " + goalOrientedKI);
 
@@ -1720,7 +1673,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       else {
-        // Tração:
+        // Traï¿½ï¿½o:
         double goalOrientedKI = this.goalOrientedGlobalKI.get(k);
 
         qEKI = 425.11121240722100 - kI;
@@ -1797,7 +1750,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
           IVector stresses = localElement.getPointDualInternalVariables(naturalCoordsSon);
 
-          // Passo o dual global como parâmetro, para conseguir acessar os
+          // Passo o dual global como parï¿½metro, para conseguir acessar os
           // deslocamentos nodais do dual:
           IVector dualStresses = ((GFemElement) localElement).getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
 
@@ -1952,7 +1905,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   // IVector stresses =
   // localElement.getPointDualInternalVariables(naturalCoordsSon);
   //
-  // // Passo o dual global como parâmetro, para conseguir acessar os
+  // // Passo o dual global como parï¿½metro, para conseguir acessar os
   // // deslocamentos nodais do dual:
   // IVector dualStresses = ((GFemElement)
   // localElement).getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
@@ -2350,8 +2303,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // ***********************************
 
         // No ciclo 3, vai enriquecer:
-        // 1) Os nós que estavam enriquecidos no ciclo 2
-        // 2) Os nós selecionados pelo procedimento adaptativo do ciclo 2
+        // 1) Os nï¿½s que estavam enriquecidos no ciclo 2
+        // 2) Os nï¿½s selecionados pelo procedimento adaptativo do ciclo 2
         // Todos armazeandos em currentNodesPolyOrder e currentNodesCrack.
         this.addAdaptiveEnrichmentsFromPreviousCycle();
 
@@ -2375,12 +2328,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           sendMessage();
         }
 
-        // Salvando os nós enriquecidos: diferença em relação ao modelo local
+        // Salvando os nï¿½s enriquecidos: diferenï¿½a em relaï¿½ï¿½o ao modelo local
         // fixo
-        // Preparando para o próximo ciclo:
+        // Preparando para o prï¿½ximo ciclo:
         this.saveAlreadyEnrichedNodes_CrakPoly();
 
-        // Aqui, as listas de nós a serem enriquecidos aumentam - com os já
+        // Aqui, as listas de nï¿½s a serem enriquecidos aumentam - com os jï¿½
         // enriquecidos neste ciclo
         // e os selecionados pelo processo adaptativo.
         this.localProblemAdaptivityFirstCrackSingleSolve();
@@ -2952,15 +2905,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       this.zz_DualEnrichedGlobalProblem.calculateError();
 
-//      for (Element element : globalLocalDataManager.getDualGlobalModel().getElementsList()) {
-//        if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
-//          System.out.println("DUAL " + element.getElementValues(GFemElement.ERROR_ZZBD));
-//        } else {
-//          System.out.println(element.getLabel() + element.getElementValues(GFemElement.ERROR_ZZBD));
-//
-//        }
-//
-//      }
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -2992,7 +2936,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     localSetuper.setUpLocalProblem();
 
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
+    // procurar quais elementos estï¿½o no contorno.
     if (this.isImposeAsymptoticSolution()) {
 
       for (Element element : this.getGlobalLocalDataManager().getLocalModelsList().get(0).getElementsList()) {
@@ -3007,7 +2951,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setUpDualLocalProblem() {
     ((LocalSetuperGfem) localSetuper).setUpDualLocalProblem();
 
-    // Necessário para o teste de Bathe:
+    // Necessï¿½rio para o teste de Bathe:
     if (this.isImposeAsymptoticSolution()) {
 
       for (Element dualElement : this.getGlobalLocalDataManager().getDualLocalModel().getElementsList()) {
@@ -3025,7 +2969,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSetuper.setUpEnrichedGlobalProblem();
 
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
+    // procurar quais elementos estï¿½o no contorno.
     if (this.isImposeAsymptoticSolution()) {
 
       for (Element element : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
@@ -3040,7 +2984,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     ((GlobalSetuperGfem) globalSetuper).setUpDualEnrichedGlobalProblem();
 
     // Por enquanto, seta true em todos os elementos globais. Para evitar de
-    // procurar quais elementos estão no contorno.
+    // procurar quais elementos estï¿½o no contorno.
     if (this.isImposeAsymptoticSolution()) {
 
       for (Element element : this.getGlobalLocalDataManager().getDualGlobalModel().getElementsList()) {
@@ -3374,7 +3318,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         // stopGlobalError = this.checkGlobalError();
 
         if (this.isOneLayerEnrichment()) {
-          // Ao final da iteração, atualizar o grau de cada nó:
+          // Ao final da iteraï¿½ï¿½o, atualizar o grau de cada nï¿½:
           for (Node n : localModel.getNodesList()) {
 
             if (n.getPolyOrderCurrentIteration() != 0) {
@@ -3404,9 +3348,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
     if (!this.isAdaptiveLocalDomain()) {
-      // Aqui, eu posso zerar as listas de nós enriquecidos, pois o modelo local
+      // Aqui, eu posso zerar as listas de nï¿½s enriquecidos, pois o modelo local
       // segue o mesmo
-      // e o enriquecimento já é cumulativo
+      // e o enriquecimento jï¿½ ï¿½ cumulativo
       this.initEnrichedNodesList();
     }
 
@@ -3575,9 +3519,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
     if (!this.isAdaptiveLocalDomain()) {
-      // Aqui, eu posso zerar as listas de nós enriquecidos, pois o modelo local
+      // Aqui, eu posso zerar as listas de nï¿½s enriquecidos, pois o modelo local
       // segue o mesmo
-      // e o enriquecimento já é cumulativo
+      // e o enriquecimento jï¿½ ï¿½ cumulativo
       this.initEnrichedNodesList();
     }
 
@@ -3791,9 +3735,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-        // Considerando que o poly adaptativo foi adicionado por último: retiro
-        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-        // com função de trinca (processo p partindo de poly em todos os nós,
+        // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+        // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+        // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
         // por exemplo). Neste caso, os dof labels podem ficar com nomes
         // trocados. Mas o tamanho permanece certo.
         for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -3971,9 +3915,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-      // Considerando que o poly adaptativo foi adicionado por último: retiro
-      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-      // com função de trinca (processo p partindo de poly em todos os nós,
+      // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+      // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+      // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
       // por exemplo). Neste caso, os dof labels podem ficar com nomes
       // trocados. Mas o tamanho permanece certo.
       for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -4144,9 +4088,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-      // Considerando que o poly adaptativo foi adicionado por último: retiro
-      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-      // com função de trinca (processo p partindo de poly em todos os nós,
+      // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+      // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+      // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
       // por exemplo). Neste caso, os dof labels podem ficar com nomes
       // trocados. Mas o tamanho permanece certo.
       for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -4771,7 +4715,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Getting the minimum order of the cloud:
       int minOrder = this.getMinimumPolyOrder(cloud);
 
-      // A ordem mínima já está calculada. Vou enriquecer apenas os nós que
+      // A ordem mï¿½nima jï¿½ estï¿½ calculada. Vou enriquecer apenas os nï¿½s que
       // possuem
       // essa ordem:
 
@@ -4780,7 +4724,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (previousOrder == minOrder) {
 
-          // Checar se o nó não foi enriquecido nessa mesma iteração,
+          // Checar se o nï¿½ nï¿½o foi enriquecido nessa mesma iteraï¿½ï¿½o,
           // considerando outra nuvem
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
@@ -4832,20 +4776,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (!node.isEnrichedCurrentIteration()) {
           int previousOrder = node.getPolynomialOrder();
 
-          // ---------------1 Ordem menor que a máxima: precisamos chegar em
+          // ---------------1 Ordem menor que a mï¿½xima: precisamos chegar em
           // maxOrder + 1:
           if (previousOrder < maxOrder) {
 
             if (maxOrder == 1) {
 
-              // Ordem máxima = 1: nó tem ordem 0. Recebe p1 e p2:
+              // Ordem mï¿½xima = 1: nï¿½ tem ordem 0. Recebe p1 e p2:
               this.enrichWithPolynomials(node, 1);
               this.enrichWithPolynomials(node, 2);
               node.setEnrichedCurrentIteration(true);
 
             } else if (maxOrder == 2) {
 
-              // Ordem máxima = 2: nó tem ordem 0 ou ordem 1. Recebe p1, p2 e p3
+              // Ordem mï¿½xima = 2: nï¿½ tem ordem 0 ou ordem 1. Recebe p1, p2 e p3
               // ou p2 e p3
 
               if (previousOrder == 0) {
@@ -4866,7 +4810,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
             else if (maxOrder == 3) {
 
-              // Ordem máxima = 3: nó tem ordem 0, 1 ou 2. Recebe p1, p2 e p3
+              // Ordem mï¿½xima = 3: nï¿½ tem ordem 0, 1 ou 2. Recebe p1, p2 e p3
               // ou p2 e p3 ou p3.
 
               if (previousOrder == 0) {
@@ -4892,7 +4836,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
           }
 
-          // --------------- 2 // Ordem = máxima na nuvem:
+          // --------------- 2 // Ordem = mï¿½xima na nuvem:
           else if (previousOrder == maxOrder) {
             // Aumentar 1 grau, desde que seja menor que 3:
             if (maxOrder < 3) {
@@ -4962,7 +4906,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Getting the minimum order of the cloud:
       int minOrder = this.getMinimumPolyOrder(cloud);
 
-      // A ordem mínima já está calculada. Vou enriquecer apenas os nós que
+      // A ordem mï¿½nima jï¿½ estï¿½ calculada. Vou enriquecer apenas os nï¿½s que
       // possuem
       // essa ordem:
 
@@ -4971,7 +4915,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (previousOrder == minOrder) {
 
-          // Checar se o nó não foi enriquecido nessa mesma iteração,
+          // Checar se o nï¿½ nï¿½o foi enriquecido nessa mesma iteraï¿½ï¿½o,
           // considerando outra nuvem
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
@@ -5094,7 +5038,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           boolean previousCrack = previousCrackFunctions.get(i);
 
           if (previousCrack) {
-            // não preciso checar as f. de trinca:
+            // nï¿½o preciso checar as f. de trinca:
             this.enrichWithCrackFunctions(currentNodesList.get(i));
             System.out.println("Node " + currentNodesList.get(i).getLabel() + ", : crack");
 
@@ -6429,7 +6373,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         + "      xticklabels={},\r\n" + "      yticklabels={},\r\n" + "                    enlargelimits=true,\r\n" + "            axis on top,\r\n" + "            point meta min=-4.0,\r\n"
         + "            point meta max=1.6,\r\n" + "                   ]\r\n" + "\r\n" + "        \r\n" + "        %Crack:\r\n"
         + "            \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \r\n" + "            \r\n" + "            %Elements edges:\r\n" + "        \r\n"
-        + "%        Linhas verticais: cada uma espaçada de 1 pt\r\n" + "      \\draw [black](axis cs:-0.5,5.5) -- (axis cs:-0.5,13.5); \r\n"
+        + "%        Linhas verticais: cada uma espaï¿½ada de 1 pt\r\n" + "      \\draw [black](axis cs:-0.5,5.5) -- (axis cs:-0.5,13.5); \r\n"
         + "     \\draw [black](axis cs:0.5,5.5) -- (axis cs:0.5,13.5); \r\n" + "     \\draw [black](axis cs:1.5,5.5) -- (axis cs:1.5,13.5); \r\n"
         + "     \\draw [black](axis cs:2.5,5.5) -- (axis cs:2.5,13.5); \r\n" + "      \\draw [black](axis cs:3.5,5.5) -- (axis cs:3.5,13.5); \r\n"
         + "       \\draw [black](axis cs:4.5,5.5) -- (axis cs:4.5,13.5); \r\n" + "       \\draw [black](axis cs:5.5,5.5) -- (axis cs:5.5,13.5); \r\n"
@@ -6437,7 +6381,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         + "     \\draw [black](axis cs:8.5,5.5) -- (axis cs:8.5,13.5); \r\n" + "      \\draw [black](axis cs:9.5,5.5) -- (axis cs:9.5,13.5); \r\n"
         + "       \\draw [black](axis cs:10.5,5.5) -- (axis cs:10.5,13.5); \r\n" + "           \\draw [black](axis cs:11.5,5.5) -- (axis cs:11.5,13.5); \r\n"
         + "     \\draw [black](axis cs:12.5,5.5) -- (axis cs:12.5,13.5); \r\n" + "      \\draw [black](axis cs:13.5,5.5) -- (axis cs:13.5,13.5); \r\n" + "\r\n" + "  \r\n"
-        + "%        Linhas horizontais: cada uma espaçada de 1 pt           \r\n" + "\r\n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:13.5,5.5); \r\n"
+        + "%        Linhas horizontais: cada uma espaï¿½ada de 1 pt           \r\n" + "\r\n" + "         \\draw [black](axis cs:-0.5,5.5) -- (axis cs:13.5,5.5); \r\n"
         + "          \\draw [black](axis cs:-0.5,6.5) -- (axis cs:13.5,6.5); \r\n" + "           \\draw [black](axis cs:-0.5,7.5) -- (axis cs:13.5,7.5); \r\n"
         + "      \\draw [black](axis cs:-0.5,8.5) -- (axis cs:13.5,8.5); \r\n" + "       \\draw [black](axis cs:-0.5,9.5) -- (axis cs:13.5,9.5); \r\n"
         + "        \\draw [black](axis cs:-0.5,10.5) -- (axis cs:13.5,10.5); \r\n" + "         \\draw [black](axis cs:-0.5,11.5) -- (axis cs:13.5,11.5); \r\n"
