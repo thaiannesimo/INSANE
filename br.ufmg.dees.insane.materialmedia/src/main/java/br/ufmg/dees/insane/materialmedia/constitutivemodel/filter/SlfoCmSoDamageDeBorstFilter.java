@@ -281,6 +281,17 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, f);
     cv.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, curSDamage);
     cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, curTDamage);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);
+   
+    if(cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
+    if((Boolean)cv.get(Degeneration.NODAL_DEGENERATION)) {
+      System.out.println("nodal degeneration");
+    }
+    }
+    
+    if(curSDamage != 0.0) {
+      //System.out.println("curSDamage "+ curSDamage);
+    }
 
     double[] dv = new double[1];
     dv[0] = curSDamage;
@@ -325,6 +336,9 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
+    
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
 
     IMatrix eingenvectorMatrix = new IMatrix(nIv, nIv);
     eingenvectorMatrix.setIdentity();
@@ -376,6 +390,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.TDAMAGE));
     previous.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, cv.get(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION));
     previous.put(SlfoCmSoDamageDeBorstFilter.KAPPA, cv.get(SlfoCmSoDamageDeBorstFilter.KAPPA));
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 
 }
