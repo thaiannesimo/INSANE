@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
+import br.ufmg.dees.insane.analysismodel.Line2DCohesive;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
@@ -78,7 +79,11 @@ public class PhysicallyNonLinear extends Parametric {
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
         matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
+      } else if (analysisModel instanceof Line2DCohesive) {
+        double angle = ((Bar) e).getOrientation();
+        matrixT = ((Line2DCohesive) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+      }
+      else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
