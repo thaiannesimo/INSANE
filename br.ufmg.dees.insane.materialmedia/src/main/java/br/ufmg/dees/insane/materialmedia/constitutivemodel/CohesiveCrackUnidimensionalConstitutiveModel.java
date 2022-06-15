@@ -83,18 +83,18 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends UnifiedConstit
     double esT = cohesiveMat.getCohesiveLawII().getSecantModulus(t);
     double etT = cohesiveMat.getCohesiveLawII().getTangentModulus(t);
 
-    IVector s = new IVector(2);
+    IVector s = new IVector(1);
     s.setElement(0, stress);
-    s.setElement(1, 0);
+    //s.setElement(1, 0);
     
     IVector secModulus = new IVector(am.getNumberOfDualInternalVariables());
     IVector tangModulus = new IVector(am.getNumberOfDualInternalVariables());
 
     secModulus.setElement(0, esW);
-    secModulus.setElement(1, 0);
+    //secModulus.setElement(1, 0);
     
     tangModulus.setElement(0, etW);
-    tangModulus.setElement(1, 0);
+    //tangModulus.setElement(1, 0);
     
     
 //    IMatrix aux1 = cohesiveMat.getPs(w);
