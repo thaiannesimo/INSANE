@@ -419,7 +419,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
         if (simulationManager.isSprEstimator()) {
-          // ((GFemElement) globalElement).setTransferRecovSPR(true);
+           ((GFemElement) globalElement).setTransferRecovSPR(true);
         }
 
       }

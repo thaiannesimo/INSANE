@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -128,14 +127,31 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void setUpLocalProblem() {
 
-    // Setting the global element and the boundary information:
-     this.setGlobalElementAndBoundaryInfo();
+  //  Model localModel = this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
-//    this.setGlobalElement();
-//    this.setLocalModelRestraintsDispl();
+    //for (Node n : localModel.getNodesList()) {
+    //IPoint3d coords = n.getPoint();
+    //if (coords.getX() == 0.5 && coords.getY() == 0.5) {
+    // int dofLabels = n.getNumberOfDegreesOfFreedom();
+
+    //BooleanPointValues newRestraints = new BooleanPointValues();
+    //for (int j = 0; j < dofLabels; j++) {
+    // newRestraints.addPointValue(true);
+    //}
+    // n.setNodeValues(Node.RESTRAINTS, newRestraints);
+    // }
+    // break;
+    //}
+
+    // Setting the global element and the boundary information:
+    this.setGlobalElementAndBoundaryInfo();
+
+    // this.setGlobalElement();
+    // this.setLocalModelRestraintsDispl();
 
     // Setting the element itself as the local element:
     this.setLocalElementsStage2();
+
   }
 
   public void setUpDualLocalProblem() {
@@ -145,12 +161,12 @@ public class LocalSetuperGfem extends LocalSetuper {
     // Setting the global element and the boundary information:
 
     // this.setBoundaryInfoDualLocalModel();
-     this.setGlobalElementAndBoundaryInfoDualLocalModel();
+    this.setGlobalElementAndBoundaryInfoDualLocalModel();
 
-//     this.setGlobalElement_DualLocalModel();
-//     this.setDualLocalModelRestraintsDispl();
+    // this.setGlobalElement_DualLocalModel();
+    // this.setDualLocalModelRestraintsDispl();
 
-//    this.setDualLocalModelRestraints();
+    // this.setDualLocalModelRestraints();
 
     // Setting the element itself as the local element:
     this.setDualLocalElementsStage2();
@@ -540,7 +556,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   public double getRadius_DualLocalModel() {
 
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-    // elemento que contém a ponta
+    // elemento que contï¿½m a ponta
 
     NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualLocalModel()).getDiscontinuitiesNewLefmCrack().get(0);
     double radiusMultiplier = crack.getIntegralRadiusMultiplier();
@@ -1402,8 +1418,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Igual ao método getCrackedElementsWithoutRadius porém com 1 camada de
-   * elementos globais a mais, à frente da trinca, na horizontal. Isso permitira
+   * Igual ao mï¿½todo getCrackedElementsWithoutRadius porï¿½m com 1 camada de
+   * elementos globais a mais, ï¿½ frente da trinca, na horizontal. Isso permitira
    * um enriquecimento global-local mais adequado.
    * 
    * @author Gabriela Fonseca
@@ -1437,7 +1453,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       double checkYInf = y - limInfY;
       double checkYSup = limSupY - y;
 
-      // Considerando que a z.e. no global com 1 aresta é definida pelas 3
+      // Considerando que a z.e. no global com 1 aresta ï¿½ definida pelas 3
       // arestas tbm.
 
       // Apenas Atravessados pela trinca
@@ -1683,7 +1699,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         double checkYInf = y - limInfY;
         double checkYSup = limSupY - y;
 
-        // Considerando que a z.e. no global com 1 aresta é definida pelas 3
+        // Considerando que a z.e. no global com 1 aresta ï¿½ definida pelas 3
         // arestas tbm.
 
         if (simulationManager.getLinsMinimal3Edges() || simulationManager.getLinsMinimal1Edge()) {
@@ -1844,7 +1860,7 @@ public class LocalSetuperGfem extends LocalSetuper {
               double checkYInf = y - limInfY;
               double checkYSup = limSupY - y;
 
-              // Apenas os nós atravessados pela trinca
+              // Apenas os nï¿½s atravessados pela trinca
               if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
                 if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
                   if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
@@ -1858,14 +1874,14 @@ public class LocalSetuperGfem extends LocalSetuper {
             }
 
             if (cont == 4) {
-              // TODOS OS NÓS DENTRO DOS LIMITES: ZONA DE ENRIQUECIMENTO
+              // TODOS OS Nï¿½S DENTRO DOS LIMITES: ZONA DE ENRIQUECIMENTO
               if (!simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().contains(auxElem)) {
                 simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().add(auxElem);
               }
             }
 
             else {
-              // NEM TODOS OS NÓS DENTRO DOS LIMITES: CONTORNO
+              // NEM TODOS OS Nï¿½S DENTRO DOS LIMITES: CONTORNO
 
               if (!simulationManager.getGlobalLocalDataManager().getBoundaryElements().contains(auxElem)) {
                 simulationManager.getGlobalLocalDataManager().getBoundaryElements().add(auxElem);
@@ -1974,7 +1990,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
-    // GMF Domínio local na interface gráfica
+    // GMF Domï¿½nio local na interface grï¿½fica
     //
     this.getGlobalElementsForLocalModel();
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getLocalDomain();
@@ -2422,8 +2438,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       if (!this.simulationManager.isTransferExactStresses()) {
 
-        // Pegando kappa do primal (calculado ou pré definido) para jogar do
-        // lado direito da equação do teste:
+        // Pegando kappa do primal (calculado ou prï¿½ definido) para jogar do
+        // lado direito da equaï¿½ï¿½o do teste:
         double kappa = this.simulationManager.getKappaParameter();
         dualLocalElement.setElementValues(GFemElement.KAPPA_PARAMETER, kappa);
       }

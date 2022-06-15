@@ -65,17 +65,17 @@ public class GfemPropagationPersistence {
       smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
       smTest.simulationManager.setGlobalSolverType(201);
 
-      // PROBLEMA ASSINTÓTICO:
-       smTest. simulationManager.setLins2019(true);
-       smTest.simulationManager.setImposeAsymptoticSolution(true);
-//       smTest.simulationManager.setMode(1);
-       smTest.simulationManager.setMode(2);
-//       smTest.simulationManager.setMode(3);
+      // PROBLEMA ASSINTï¿½TICO:
+      smTest.simulationManager.setLins2019(true);
+      smTest.simulationManager.setImposeAsymptoticSolution(true);
+      smTest.simulationManager.setMode(1);
+      // smTest.simulationManager.setMode(2);
+      // smTest.simulationManager.setMode(3);
       //
-//       smTest.simulationManager.setkIErrorEstimation(true);
-       smTest.simulationManager.setkIIErrorEstimation(true);
-       
-//       smTest.simulationManager.setSprEstimator(true);
+      smTest.simulationManager.setkIErrorEstimation(true);
+      // smTest.simulationManager.setkIIErrorEstimation(true);
+
+      // smTest.simulationManager.setSprEstimator(true);
 
       // simulationManager.setEnrichmentController(0.5);
       // simulationManager.setIterMax(10);
@@ -213,7 +213,7 @@ public class GfemPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setDualGlobalModel(dualGlobal);
     simulationManager.setGlobalSolverType(201);
 
-    // PROBLEMA ASSINTÓTICO:
+    // PROBLEMA ASSINTï¿½TICO:
     simulationManager.setLins2019(true);
     simulationManager.setImposeAsymptoticSolution(true);
     simulationManager.setMode(3);

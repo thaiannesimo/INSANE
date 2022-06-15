@@ -492,7 +492,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
               } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 2) {
                 singularStresses = this.getSingularStressFieldMode2(cartesianCoords);
 
-              } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 4) {
+              } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 3) {
                 singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
               }
               // Getting the singular stress field:
@@ -623,7 +623,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Element> cloudElements = this.getNodeCloud(node);
 
-    // Cálculo temporário apenas para saber mais facilmente o tamanho de a e
+    // Cï¿½lculo temporï¿½rio apenas para saber mais facilmente o tamanho de a e
     // inicializar a matriz:
     double[] aux = new double[3];
     aux[0] = 0.0;
@@ -688,7 +688,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Element> cloudElements = this.getNodeCloud(node);
 
-    // Cálculo temporário apenas para saber mais facilmente o tamanho de p e
+    // Cï¿½lculo temporï¿½rio apenas para saber mais facilmente o tamanho de p e
     // inicializar os vetores:
     double[] aux = new double[3];
     aux[0] = 0.0;
@@ -729,7 +729,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
           IVector aproxStresses = null;
           if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-            // Aqui eu passo o global dual para ter acesso às tensões:
+            // Aqui eu passo o global dual para ter acesso ï¿½s tensï¿½es:
             try {
               aproxStresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
             } catch (Exception e) {
@@ -963,7 +963,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     // Stress components for mode II:
 
-    double sigma_xx = -1.0*constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_xx = -1.0 * constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
     double sigma_yy = constant2 * (sin * cos * Math.cos(1.5 * theta));
     double sigma_xy = constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
 
@@ -1719,7 +1719,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
   /**
    * This method calculates the local effectivity index of each element. See
-   * Ródenas et al. (2008): A recovery-type error estimator for the extended
+   * Rï¿½denas et al. (2008): A recovery-type error estimator for the extended
    * finite element method based on singular + smooth stress field splitting.
    * 
    * @author Gabriela Fonseca
