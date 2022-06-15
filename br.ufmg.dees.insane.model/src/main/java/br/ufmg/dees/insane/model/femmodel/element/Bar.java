@@ -59,7 +59,7 @@ public class Bar extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  private double orientation = 0;
+  private double orientation = 0.0;
 
   /**
    * Returns the orientation.
