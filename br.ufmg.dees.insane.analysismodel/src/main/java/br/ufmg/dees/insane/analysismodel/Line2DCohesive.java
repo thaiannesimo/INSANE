@@ -14,29 +14,61 @@ public class Line2DCohesive  extends Line2D {
   
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+    return 0.5;
+  }
+  
+  //inicializar com a identidade e depois somar com os deslocamentos
+  
+  /**
+   * returns Transformation Matrix.
+   * @param orientation orientation
+   * @param cn cn
+   * @return Transformation Matrix
+   */
+  public IMatrix getTransformationMatrix(double orientation, IMatrix cn) {
 
-    IMatrix dL = new IMatrix(1, (int) (dl.getNumCol() * 0.5));
-    for (int i = 0; i < dL.getNumCol(); i++) {
+    IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
+    double sin = Math.sin(Math.toRadians(orientation));
+    double cos = Math.cos(Math.toRadians(orientation));
 
-      dL.setElement(0, i, dl.getElement(0, i));
+    // One node transformation matrix
+    IMatrix r = new IMatrix(2, 2);
+    r.setElement(0, 0, cos);
+    r.setElement(0, 1, sin);
+    r.setElement(1, 0, -sin);
+    r.setElement(1, 1, cos);
+
+    for (int i = 0; i < cn.getNumRow(); i++) {
+      r.copySubMatrix(0, 0, 2, 2, 2 * i, 2 * i, t);
     }
 
-    IMatrix cNodais = new IMatrix((int) (cN.getNumRow() * 0.5), 2);
+    return t;
+  }
+  
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return 1;
+  }
 
-    for (int i = 0; i < cNodais.getNumRow(); i++) {
-      cNodais.setElement(i, 0, cN.getElement(i, 0));
-      cNodais.setElement(i, 1, cN.getElement(i, 1));
-    }
+  @Override
+  public int getNumberOfInternalVariables() {
+    return 1;
+  }
 
-    IMatrix jacobian = new IMatrix(dL.getNumRow(), cNodais.getNumCol());
-    jacobian.mul(dL, cNodais);
-    double j = 0;
-    for (int i = 0; i < jacobian.getNumCol(); i++) {
-      j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
-    }
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    // SIGMAxx
+    String[] dLabels = { "Stress_n"};
+    // String[] dLabels = {"\u03c3xx"};
+    return dLabels;
+  }
 
-    return Math.sqrt(j);
-
+  @Override
+  public String[] getInternalVariablesLabels() {
+    // EPSILONxx
+    String[] dLabels = { "Strain_n"};
+    // String[] dLabels = {"\u03b5xx"};
+    return dLabels;
   }
 
 }
