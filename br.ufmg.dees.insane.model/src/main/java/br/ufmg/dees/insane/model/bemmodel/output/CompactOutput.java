@@ -26,24 +26,31 @@
 
 package br.ufmg.dees.insane.model.bemmodel.output;
 
+import br.ufmg.dees.insane.model.Model;
+
+import java.util.ArrayList;
+
 /**
  * CompactOutput class.
  **/
 public class CompactOutput {
 
-//  private static ArrayList<String> compactOutputFilesInformation = new ArrayList<String>();
-//
-//  /**
-//   * writeTestSolution.
-//   * @param model A BemModel.
-//   * @param solution A Solution.
-//   * @param subPath A String.
-//   * @param seconds Execution time.
-//   */
-//  public static void writeTestSolution(Model model, Solution solution, String subPath, float seconds) {
-//
-//    SolverPreDefinedModel.setPrintAndWriteParameters(true, true, false, false);
-//    
+  private static ArrayList<String> compactOutputFilesInformation = new ArrayList<String>();
+
+  
+  /**
+   * writeTestSolution.
+   * @param model A BemModel.
+   * @param solution A Solution.
+   * @param subPath A String.
+   * @param seconds Execution time.
+   */
+//  public static void writeTestSolution(Model model, Solution solution, String subPath) {
+
+   // como acessar Solution?
+  
+  //}
+
 //    if (SolverPreDefinedModel.getWrite()) {
 //
 //      String name = model.getLabel();

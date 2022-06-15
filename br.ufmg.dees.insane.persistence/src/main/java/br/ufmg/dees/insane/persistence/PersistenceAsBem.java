@@ -37,9 +37,11 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
+import br.ufmg.dees.insane.model.bemmodel.output.CompactOutput;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
@@ -125,16 +127,18 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
       this.persistence.getModel().setLabel(label);
       int step = ((StaticEquilibriumPath)this.persistence.getSolution()).getCurrentStep();
       writeTestSolution(step, newdir2);
-
-//      writeNodalResults(subPath + fsep + modelId2 + fsep + "nodalResults", ((StaticEquilibriumPath)this.persistence.getSolution()).getCurrentStep(), ((StaticEquilibriumPath)this.persistence.getSolution()).getStep().getLoadFactorTotal());
       writeNodalResults(newdir3, step, ((StaticEquilibriumPath)this.persistence.getSolution()).getStep().getLoadFactorTotal());
+            
+      Solution solution = (StaticEquilibriumPath)this.persistence.getSolution();
+      Model model = this.persistence.getModel();
+      String path = this.persistence.getPath();
+//      CompactOutput.writeTestSolution(model, solution, path);
+
     }
     
   } //--end update
 
-  
-  
-  
+   
   
   
   public void writeTestSolution(int step, File newdir2) {
@@ -590,9 +594,10 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
               if (j == 0) {
                 out.write(" \t [" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
               } else {
-                out.write(" - [" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
+                out.write("-[" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
               }
             }
+            out.write(")\n");
           }
 
           out.write("   Discontinuity activated =   >>>  "
@@ -640,7 +645,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
             } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
               out.write("\n   Initial discont. face =");
               for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
-                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
+                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
               }
             }
 
@@ -652,7 +657,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
             } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
               out.write(" \t" + "   Final discont. face =");
               for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
-                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
+                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
               }
             }
                 
@@ -664,7 +669,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
             } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
               out.write("\n   Affected incidences =");
               for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
               }
             }
 
@@ -724,7 +729,6 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
       }
       out.write(" ********  STEP:  " + currentStep + ";    LF: " + fmt.format(loadFactorTotal) + " ********\n");
 
-//      for (int i = 0; i < model.getElementsList().size(); i++) {
       for (int i = 0; i < ((BemModel) model).getCellsList().size(); i++) {
 
         Element elem = ((BemModel) model).getCellsList().get(i);
@@ -747,6 +751,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
                 out.write(" - [" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
               }
             }
+            out.write(")\n");
           }
 
           out.write("   Discontinuity activated =   >>>  "
