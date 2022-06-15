@@ -31,16 +31,19 @@ import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
+import br.ufmg.dees.insane.analysismodel.Line2DCohesive;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
@@ -59,8 +62,11 @@ import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -258,7 +264,10 @@ public class Parametric extends SolidMech {
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
         matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
+      } else if (analysisModel instanceof Line2DCohesive) {
+        double angle = ((Bar) e).getOrientation();
+        matrixT = ((Line2DCohesive) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+      }else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
 
@@ -267,6 +276,9 @@ public class Parametric extends SolidMech {
       matrixB.mul(matrixT);
       matrixB.transpose();
       IVector f = new IVector(numberOfDegreesOfFreedom);
+      if(e instanceof UnidimensionalCohesiveElement) {
+        System.out.println("into");
+      }
       f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
@@ -275,6 +287,20 @@ public class Parametric extends SolidMech {
       f.scale(integrationCoef);
       internalForce.add(f);
     }
+    
+    if(!(e instanceof UnidimensionalCohesiveElement)) { //cohesive elements don't have nodal degenerations
+      Iterator<ElementNode> iterator = e.getIncidence().iterator();
+      while (iterator.hasNext()) {
+        ElementNode elmNode = iterator.next();
+        IPoint3d naturalCoordsC = e.getNaturalCoords(elmNode.getPoint());
+        double[] coords = naturalCoordsC.getCoords();
+        IVector strain = e.getPointInternalVariables(coords);
+        PrescribedDegeneration dgn = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+        dgn.setMaterial(e.getDegenerations().get(0).getMaterial());
+        IVector stress = ((ParametricElement) e).getDegenerationDualInternalVariables(dgn);
+      } 
+    }
+    
     return internalForce;
   }
 
