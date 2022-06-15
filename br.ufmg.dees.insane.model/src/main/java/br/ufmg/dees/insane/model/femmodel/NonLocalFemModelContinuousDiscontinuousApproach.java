@@ -111,8 +111,8 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
     // initializing the non local model
     super.init();
     // initializing the ElementNeighborhood of an element data manager
-    elementNeighborhood = new DataManagerElementNeighborhood(this);
-    this.setElementNeighborhood(elementNeighborhood);
+    /*elementNeighborhood = new DataManagerElementNeighborhood(this);
+    this.setElementNeighborhood(elementNeighborhood);*/
     // initializing the elements of a node data manager
     elementCloud = new NodalElementsCloud(this);
     this.setElementCloud(elementCloud);
@@ -121,7 +121,7 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
     this.setNodalDuplication(nodalDuplication);// colocar no init
     // calculating the elements barycenter and which node belongs to which elements
     this.getElementCloud().init();
-    this.getElementNeighborhood().init();
+    //this.getElementNeighborhood().init();
   }
   
   @Override
