@@ -1228,7 +1228,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       String labelCohesiveElm = String.valueOf(this.getLabelCohesiveElement());
       this.setLabelCohesiveElement(this.getLabelCohesiveElement() + 1);
       //String labelCohesiveElm = "labelCohesiveElm";
-      cohesiveElm.setLabel(labelCohesiveElm);
+      cohesiveElm.setLabel("c"+labelCohesiveElm); //AVALIAR!
       
       //Creating the constitutive model and setting it into the element
       CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
@@ -1274,8 +1274,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       cohesiveElm.init();
 
       //setting nodal degenerations
-      Iterator<ElementNode> iterator = cohesiveElm.getIncidence().iterator();
-      while (iterator.hasNext()) {
+      //Iterator<ElementNode> iterator = cohesiveElm.getIncidence().iterator();
+      /*while (iterator.hasNext()) {
         ElementNode currentElmNode = iterator.next();
         IPoint3d naturalCoordsC = cohesiveElm.getNaturalCoords(currentElmNode.getPoint());
         double[] coords = naturalCoordsC.getCoords();
@@ -1292,7 +1292,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
         degeneration.setMaterial(cohesiveElm.getDegenerations().get(0).getMaterial());
         degeneration.setLabel("ND-" + currentElmNode.getLabel());
         currentElmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);
-      }
+      }*/
 
       //adding the cohesive element into the model element list
       this.getModel().getElementsList().add(cohesiveElm);
@@ -1300,48 +1300,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       //addint the cohesive element into the cohesive element list
       this.getCohesiveElementList().add(cohesiveElm);
 
-      // IVector f = cohesiveElm.getF();
-      // f.scale(-1.0);
-      //
-      // // adicionando a força coesiva do nó já existente ao modelo
-      // FemLoading load_1 = new FemLoading();
-      // load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
-      //
-      // DoublePointValues dpv1 = new DoublePointValues();
-      // dpv1.addPointValue(f.getElement(0));
-      // dpv1.addPointValue(f.getElement(1));
-      // load_1.setNodalValues(elmNode.getNode(), dpv1);
-      // this.add(load_1);
-      //
-      // LoadCase loadCase_1 = new LoadCase();
-      // loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
-      // loadCase_1.setIsIncremental(false);
-      //
-      // // adicionando a força coesiva do novo nó ao modelo
-      // FemLoading load_2 = new FemLoading();
-      // load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-      //
-      // DoublePointValues dpv2 = new DoublePointValues();
-      // dpv2.addPointValue(f.getElement(2));
-      // dpv2.addPointValue(f.getElement(3));
-      // load_2.setNodalValues(newElmNode.getNode(), dpv2);
-      // this.add(load_2);
-      //
-      // LoadCase loadCase_2 = new LoadCase();
-      // loadCase_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
-      // loadCase_2.setIsIncremental(false);
-      //
-      // ScalarFunction aux = this.getScalarFunctionsList().get(0);
-      // loadCase_1.setScalarFunction(aux);
-      // loadCase_2.setScalarFunction(aux);
-      //
-      // this.getLoadCombinationsList().get(0).add(loadCase_1);
-      // this.getLoadCombinationsList().get(0).add(loadCase_2);
-      //
-      // FemLoading[] cohesiveForce = new FemLoading[2];
-      // cohesiveForce[0] = load_1;
-      // cohesiveForce[1] = load_2;
-      // cohesiveElm.setCohesiveForce(cohesiveForce);
     }
     
     /**
