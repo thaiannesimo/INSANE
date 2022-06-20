@@ -63,7 +63,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
-  private String nodeLabel = "4";
+  private String nodeLabel = "23";
   private int nodalCont = 0;
   private int elementCont = 0;
   private ArrayList<Node> crackNodes = new ArrayList();
@@ -79,17 +79,17 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     super.update();
 
     crackNodes = new ArrayList();
-    // this.nucleation();
+    this.nucleation();
 
     // ArrayList<Node> crackNodes = this.nodalCrackDefinition();
-    this.crackNodes = this.nodalCrackDefinition();
-    this.nodalDuplication(crackNodes);
+    // this.crackNodes = this.nodalCrackDefinition();
+    // this.nodalDuplication(crackNodes);
     //
     // ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
     // this.nodalDuplication2(crackNodes2);
     //
-    this.computeElementErosion();
-    this.computeElementErosion2();
+    // this.computeElementErosion();
+    // this.computeElementErosion2();
 
     elementErosionVerificationList = new ArrayList<Element>();
 
@@ -104,9 +104,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       boolean aux = false;
 
       Node node = iterator.next();
-      if (node.getLabel().equals("38")) {
-        int a = 0;
-      }
 
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       if (node.getLabel().equals(nodeLabel)) {
@@ -182,12 +179,69 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     }
   }
 
-  //
-  // public Node propagation() {
-  //
-  // return null;
-  //
-  // }
+  public void nextNodeDuplicate2(ElementNode newElmNode, Node node) {
+
+    PrescribedDegeneration dg = (PrescribedDegeneration) newElmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+    IMatrix transformation = (IMatrix) dg.getRepresentation().getConstitutiveVariables().get("TRANSFORMATION_MATRIX");
+
+    double sen_aux = Math.sqrt(transformation.getElement(0, 1));
+    double cos_aux = Math.sqrt(transformation.getElement(0, 0));
+
+    double sen_ref = cos_aux;
+    double cos_ref = -sen_aux;
+
+    System.out.println("Seno de referência: " + sen_ref + "Cosseno referência: " + cos_ref);
+
+    double sen_final;
+    double cos_final;
+
+    double dif_sen = 1.0;
+    double dif_cos = 1.0;
+
+    Node nextNode = null;
+
+    ArrayList<Element> nodalCloud = (ArrayList<Element>) newElmNode.getNode().getNodeValues().get(Node.CLOUD);
+    for (int i = 0; i < nodalCloud.size(); i++) {
+      Element elm = nodalCloud.get(i);
+      ArrayList<ElementNode> incidence = elm.getIncidence();
+
+      System.out.println("Elemento: " + elm.getLabel());
+
+      for (int j = 0; j < incidence.size(); j++) {
+        Node n = incidence.get(j).getNode();
+        String label = n.getLabel();
+
+        if (!label.equals(node.getLabel())) {
+          if (!label.equals(newElmNode.getNode().getLabel())) {
+
+            double deltaX = n.getX() - node.getX();
+            double deltaY = n.getY() - node.getY();
+            double h = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
+            double sen = deltaY / h;
+            double cos = deltaX / h;
+
+            System.out.println("Nó " + n.getLabel() + " Seno: " + sen + "Cosseno: " + cos);
+
+            if (Math.abs(cos - cos_ref) < Math.abs(dif_cos)) {
+              if (Math.abs(sen - sen_ref) < Math.abs(dif_sen)) {
+
+                nextNode = n;
+                dif_sen = sen - sen_ref;
+                dif_cos = cos - cos_ref;
+                System.out.println("dif_sen: " + dif_sen + " dif_cos: " + dif_cos);
+              }
+            }
+
+          }
+        }
+      }
+    }
+
+    nodeLabel = nextNode.getLabel();
+
+    System.out.println("Proximo nó a duplicar: " + nodeLabel);
+
+  }
 
   public ArrayList<Node> nodalCrackDefinition() {
 
@@ -414,6 +468,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
       // fim: percorre os elementos da nuvem do nó
 
+      this.nextNodeDuplicate2(newElmnode, node);
+
       // redefinição das nuvens
       ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       for (int i = 0; i < cloudRedefinition.size(); i++) {
@@ -438,7 +494,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         }
       }
 
-      this.nextNodeDuplicate(newElmnode.getNode(), node);
+      // this.nextNodeDuplicate2(newElmnode, node);
 
     }
 
