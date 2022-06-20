@@ -32,12 +32,11 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.bemmodel.output.CompactOutput;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -94,8 +93,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
   }
   @Override
   public void update(Observable o, Object arg) {
-//    System.out.println("*** PersistenceAsBem:update -" + " Current error: " + ((StaticEquilibriumPath) persistence.getSolution()).getStep().getCurrentError() + " - teste.");
-    
+
     File newdirPath = new File(this.persistence.getPath());
     if (newdirPath.mkdir()) {
       // TODO
@@ -117,9 +115,19 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
     if (newdir3.mkdir()) {
       // TODO
     }
-    
-    String fsep = System.getProperty("file.separator");
-    fsep = fsep.concat(fsep);
+
+    // rps
+//    if (((StaticEquilibriumPath) persistence.getSolution()).getCurrentStep() == 0) {
+//      System.out.println("*** PersistenceAsBem:update ***");
+//      System.out.println("newdirPath: " + this.persistence.getPath());
+//      System.out.println("newdir0   : " + newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+//      System.out.println("newdir1   : " + newdir0.getAbsolutePath() + File.separator + this.persistence.getSubPath());
+//      System.out.println("newdir2   : " + newdir1 + File.separator + "OutputPerStep");
+//      System.out.println("newdir3   : " + newdir1 + File.separator + "NodalResults");
+//    }
+    // rps
+    //String fsep = System.getProperty("file.separator");
+    //fsep = fsep.concat(fsep);
 
     if (this.persistence.getSolution() instanceof StaticEquilibriumPath) {
 
