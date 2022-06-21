@@ -66,6 +66,10 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   protected Step step;
   protected IterativeStrategy[] iterativeStrategy;
   protected LoadCombination loadCombination;
+  
+  /** Temporary. For timing tests. */
+  private boolean print = true;
+  private long firstStartingTime;
 
   public static final String STEP = "STEP";
   public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
@@ -113,6 +117,10 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public void execute() throws Exception {
     int cont = 0;
+    
+
+    startFirstTimer();
+    
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
     step.setSolverType(this.getSolverType());
@@ -142,7 +150,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
         }
       }
-
+      
       System.out.println("\n*** Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
       iterativeStrategy[cont].setStep(step);
@@ -157,7 +165,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
+      endPartialTimer(" Cumul. solution time ");
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
+    
+    endFirstTimer("\n Total solution time ");
+
   }
 
   /**
@@ -255,5 +267,38 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
+  
+  public void startFirstTimer() {
+    firstStartingTime = System.currentTimeMillis();
+  }
 
+  public void endFirstTimer(String s) {
+    long end = System.currentTimeMillis();
+    float seconds = (end - firstStartingTime) / 1000F;
+    float minutes = (end - firstStartingTime) / 60000F;
+    float hours = (end - firstStartingTime) / 3600000F;
+    if (print) {
+      //System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+      //System.out.print(s + " [" + Float.toString(seconds) + " seconds = " + Float.toString(seconds / 60F) + " minutes]\n\n");
+      //System.out.print(s + " [" + String.valueOf(seconds) + " seconds = " + String.valueOf(seconds / 60F) + " minutes]\n\n");
+      System.out.print(s + " [" + String.valueOf(seconds) + " seconds = " + String.valueOf(minutes) + " min. = " + String.valueOf(hours) + " h]\n\n");
+      System.out.flush();
+    }
+  }
+  
+  public void endPartialTimer(String s) {
+    long end = System.currentTimeMillis();
+//    float seconds = (end - firstStartingTime) / 1000F;
+//    float minutes = (end - firstStartingTime) / 60000F;
+//    float hours = (end - firstStartingTime) / 3600000F;
+    String seconds = String.format("%.2f", (end - firstStartingTime) / 1000F);
+    String minutes = String.format("%.2f", (end - firstStartingTime) / 60000F);
+    String hours = String.format("%.2f", (end - firstStartingTime) / 3600000F);
+    if (print) {
+//      System.out.print(s + " [" + String.valueOf(seconds) + " seconds = " + String.valueOf(minutes) + " min. = " + String.valueOf(hours) + " h]\n\n");
+      System.out.print(s + " [" + seconds + " seconds = " + minutes + " min. = " + hours + " h]\n");
+      System.out.flush();
+    }
+  }
+  
 }

@@ -267,7 +267,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
 
             FileWriter fstream = new FileWriter(file);
             BufferedWriter out = new BufferedWriter(fstream);
-            out.write("\nN O D E    " + n.getLabel() + "  -  (" + n.getX() + ";  " + n.getY() + ";  " + n.getZ() +")\n\n");
+            out.write("\nN O D E    " + n.getLabel() + "  -  (" + n.getX() + ";  " + n.getY() + ";  " + n.getZ() +")  - "+ this.persistence.getSubPath() +"\n\n");
 
             out.write(" Step, Load Factor, State Variables, Internal Variables and Dual Internal Variables:" + "\n\n\n");
             String spaces21 = "                     ";
@@ -608,8 +608,8 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
           
           String divar = "";
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "          " + "S33" + "           " 
-                + "S12" + "         " + "S13" + "          " + "S23" + "\n");
+            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
+                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {
@@ -762,8 +762,8 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
           
           String divar = "";
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "          " + "S33" + "           " 
-                + "S12" + "         " + "S13" + "          " + "S23" + "\n");
+            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
+                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {

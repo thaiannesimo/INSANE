@@ -259,17 +259,24 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
   public void trackDiscontinuity(IVector normal) {
 
     IPoint3d pinit = new IPoint3d();
-    
     for (int i = 0; i < geomIncOfDiscontInitialFace.size(); i++) {
       pinit.setX(pinit.getX() + geomIncOfDiscontInitialFace.get(i).getX());
       pinit.setY(pinit.getY() + geomIncOfDiscontInitialFace.get(i).getY());
       pinit.setZ(pinit.getZ() + geomIncOfDiscontInitialFace.get(i).getZ());
     }
-    
     pinit.scale(1.0 / (double)geomIncOfDiscontInitialFace.size());
     
+    IPoint3d pcenter = new IPoint3d();
+    for (int i = 0; i < getGeometricIncidences().size(); i++) {
+      pcenter.setX(pcenter.getX() + getGeometricIncidences().get(i).getX());
+      pcenter.setY(pcenter.getY() + getGeometricIncidences().get(i).getY());
+      pcenter.setZ(pcenter.getZ() + getGeometricIncidences().get(i).getZ());
+    }
+    pinit.scale(1.0 / (double)getGeometricIncidences().size());
+    
     try {
-      setGeomIncAffectedByDispJump(pinit, normal);
+//      setGeomIncAffectedByDispJump(pinit, normal);
+      setGeomIncAffectedByDispJump(pcenter, normal);
     } catch (Exception excep) {
       excep.printStackTrace();
     }
