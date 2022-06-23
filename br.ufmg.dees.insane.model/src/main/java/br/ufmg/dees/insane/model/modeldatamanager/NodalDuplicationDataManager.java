@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -55,7 +56,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.ListIterator;
 
 
@@ -96,8 +96,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * Cohesive element list
    */
   private ArrayList<UnidimensionalCohesiveElement> cohesiveElementList = new ArrayList<UnidimensionalCohesiveElement>();
-  
-  private int labelCohesiveElement = 1; 
   
   double tolerance = 0.000000009;
   
@@ -142,7 +140,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       }
     }
   //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
-  this.extraDuplication();
+  if (this.getModel().getElementsList().get(0) instanceof Triangular) {
+    this.extraDuplication();
+  }
   //call the method that excludes free nodes
   this.removingNodeList();
   //call the method that update the node list of the model
@@ -1193,13 +1193,18 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       this.cohesiveElementList = cohesiveElementList;
     }
     
-    public int getLabelCohesiveElement() {
-      return labelCohesiveElement;
+    public int getLastElementLabel() {
+      ArrayList<Element> elementList = this.getModel().getElementsList();
+      int size = elementList.size();
+      Element lastElement = elementList.get(size - 1);
+      int label =  Integer.parseInt(lastElement.getLabel());
+      return label;
+      //return labelCohesiveElement;
     }
 
-    public void setLabelCohesiveElement(int labelCohesiveElement) {
+   /*public void setLabelCohesiveElement(String labelCohesiveElement) {
       this.labelCohesiveElement = labelCohesiveElement;
-    }
+    }*/
 
     public double getTolerance() {
       return tolerance;
@@ -1224,11 +1229,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       // dúvida IntegrationPointType(0)
       cohesiveElm.setIntegrationPointType(0);
 
-      // label //avaliar-Livia
-      String labelCohesiveElm = String.valueOf(this.getLabelCohesiveElement());
-      this.setLabelCohesiveElement(this.getLabelCohesiveElement() + 1);
-      //String labelCohesiveElm = "labelCohesiveElm";
-      cohesiveElm.setLabel("c"+labelCohesiveElm); //AVALIAR!
+      // label //avaliar
+      int lastLabel = this.getLastElementLabel();
+      String labelCohesiveElm = Integer.toString(lastLabel+1);
+      cohesiveElm.setLabel(labelCohesiveElm); 
       
       //Creating the constitutive model and setting it into the element
       CohesiveCrackUnidimensionalConstitutiveModel constmodel = new CohesiveCrackUnidimensionalConstitutiveModel();
