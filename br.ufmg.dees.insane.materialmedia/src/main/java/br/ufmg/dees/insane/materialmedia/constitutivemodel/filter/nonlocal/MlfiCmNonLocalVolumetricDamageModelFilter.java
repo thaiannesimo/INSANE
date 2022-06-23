@@ -169,6 +169,8 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
     Tensor nlStrain = new Tensor(2);
     nlStrain.setTensor(nonLocalMatrix);
     cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR,nlStrain);
+    } else {
+      this.updateLocalVariables(e, am, mat, cv, previous);
     }
   }
   
