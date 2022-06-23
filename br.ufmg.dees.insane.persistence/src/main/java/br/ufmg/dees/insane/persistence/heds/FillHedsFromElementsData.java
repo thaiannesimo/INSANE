@@ -857,7 +857,7 @@ public class FillHedsFromElementsData {
               heModel.fillModelFromAFace(vList, label, solid);
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Bar.UnidimensionalCohesiveElement.L2")) {
               solid.setValue("Shape", "L2");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
