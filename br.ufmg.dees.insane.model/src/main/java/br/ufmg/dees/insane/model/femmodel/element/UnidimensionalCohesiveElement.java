@@ -7,17 +7,18 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+/** The class represents an unidimensional cohesive element
+ * that only present normal stress/strain
+ * @author Livia Ramos 
+ * @since June, 2022
+ */
 public class UnidimensionalCohesiveElement extends Bar{
   
-  /**
-   * 
+  private static final long serialVersionUID = 1L; 
+
+  /**This method calculates the internal variables
+   *dg current degeneration
    */
-  private static final long serialVersionUID = 1L;
-
-  
-  private FemLoading[] cohesiveForce = new FemLoading[2];
-  
-
   public IVector getPointInternalVariables(Degeneration dg) {
     IVector displ = new IVector(this.getStateVariables());
     
@@ -26,7 +27,7 @@ public class UnidimensionalCohesiveElement extends Bar{
     IMatrix matrixT = ((Line2DCohesive) this.getAnalysisModel()).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
     
     IVector localDisplcement = matrixT.mul(displ);
-   //w abertura de trinca s deslizamento
+   //w crack open s slipping
     double w = localDisplcement.getElement(2)-localDisplcement.getElement(0);
     double s = localDisplcement.getElement(3)-localDisplcement.getElement(1);
     IVector res = new IVector(2);
@@ -35,6 +36,9 @@ public class UnidimensionalCohesiveElement extends Bar{
     return res;
   }
   
+  /** This method updates the element
+   * informing its orientation
+   */
   @Override
   public void update() {
     super.update();
@@ -52,7 +56,6 @@ public class UnidimensionalCohesiveElement extends Bar{
     
     double hip = Math.sqrt(Math.pow(xf - xi, 2) + Math.pow(yf - yi, 2));
     
-    //double sin = (yf - yi) / hip;
     double cos = (xf - xi) / hip;
     
     double angle = Math.acos(cos);
