@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 
@@ -173,7 +174,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    */
   public void removingExcessiveStrainElements() { 
     //analyzing all the elements that have already gone through the duplication process
-    if(this.getWithDuplicateNodeElementList() !=null) {
+    if(this.getWithDuplicateNodeElementList() !=null && this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN) != null) {
     ListIterator<Element> elementListIterator = this.getWithDuplicateNodeElementList().listIterator();
     while(elementListIterator.hasNext()) {
       //setting remove as false
@@ -386,6 +387,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
          }   
          //considering the local system, informs if the element barycenter is on the right or the left
          //of the reference node
+         this.updateElementNodeDamage(referenceElementCloud);
          boolean isElementOnTheRight = this.checkingBarycenterPosition(currentElm, referenceNode);
          //if the element barycenter is on the right of reference node, its incidence will be update
          //the reference node will be replaced by the new node created by the duplication process
@@ -532,6 +534,49 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      //boolean (true or false) that informs if there are exceptions to promote the nodal duplication or not
       return thereAreExceptions;
   }
+  
+  /** This method updates the damage variable of an specific element node
+   * @param elementCloud the elements that have this node in their incidence
+   * @throws Exception
+   */
+  public void updateElementNodeDamage(ArrayList<Element> elementCloud) throws Exception {
+    if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+     // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
+     //super.updateLocalVariables();
+    //percorrendo agora as degenerações nodais.
+     ListIterator<Element> elementCloudIterator = elementCloud.listIterator();
+     
+     while (elementCloudIterator.hasNext()) {
+     Element element = elementCloudIterator.next();
+       if(!(element instanceof UnidimensionalCohesiveElement)) {
+           Iterator<ElementNode> incidence = element.getIncidence().iterator();
+           while (incidence.hasNext()) {
+             ElementNode elmNode = incidence.next();
+             Node node = elmNode.getNode();
+             Degeneration dgn = (PrescribedDegeneration)elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+             double damageCrack = (Double) dgn.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+             node.getNodeValues(Node.NODAL_DAMAGE_CRACK).addPointValue(damageCrack);
+             double damageAverage = this.damageAverage((DoublePointValues) elmNode.getNode().getNodeValues(Node.NODAL_DAMAGE_CRACK));
+             node.setNodeValues(Node.DAMAGE_AVERAGE, damageAverage);
+          }
+       } 
+     }
+    }
+   }
+      
+      /** This method calculates the damage average of a node
+       * @param damageList list with the values of damage in the node neighborhood
+       * @return damageAverage
+       */
+      public double damageAverage(DoublePointValues damageList) {
+        int size = damageList.getSize();
+        double damageAverage = 0.0;
+        for(int i=0; i<size; i++) {
+          damageAverage = damageAverage + damageList.getDoublePointValue(i);
+        }
+        damageAverage = damageAverage / size;   
+        return damageAverage;
+      }
   
   /** This method is responsible to set in the variable is cloned if this node has already been cloned 
    * @param referenceNode
