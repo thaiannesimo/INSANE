@@ -13,11 +13,16 @@ public class Line2DCohesive  extends Line2D {
   }
   
   @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+  
+  @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     return 0.5;
   }
   
-  //inicializar com a identidade e depois somar com os deslocamentos
+  //initializing with identity and, then, sum with the displacements
   
   /**
    * returns Transformation Matrix.
@@ -44,22 +49,11 @@ public class Line2DCohesive  extends Line2D {
 
     return t;
   }
-  
-  @Override
-  public int getNumberOfDualInternalVariables() {
-    return 1;
-  }
-
-  @Override
-  public int getNumberOfInternalVariables() {
-    return 1;
-  }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx
     String[] dLabels = { "Stress_n"};
-    // String[] dLabels = {"\u03c3xx"};
     return dLabels;
   }
 
@@ -67,7 +61,6 @@ public class Line2DCohesive  extends Line2D {
   public String[] getInternalVariablesLabels() {
     // EPSILONxx
     String[] dLabels = { "Strain_n"};
-    // String[] dLabels = {"\u03b5xx"};
     return dLabels;
   }
 
