@@ -158,8 +158,15 @@ public class NodalElementsCloud extends ModelDataManager {
   public void nodeCloud( ) {//this method seems to work well for any kind of element
       // Loop in the element list
       ListIterator<Element> elementsList = this.getModel().getElementsList().listIterator();
+          int label = 1; 
           while (elementsList.hasNext()) {
           Element currentElement = elementsList.next();
+          //test label-start
+          int elementListSize = this.getModel().getElementsList().size();
+          ((ContinuousDiscontinuousApproach) this.getModel()).setElementListPreviousSize(elementListSize);        
+          currentElement.setLabel(Integer.toString(label));
+          label = label + 1;
+        //test label-end
           ArrayList<ElementNode> currentElementIncidence = currentElement.getIncidence();
        // Loop in the incidence of the current element
           for(int i = 0; i < currentElementIncidence.size(); i++) {

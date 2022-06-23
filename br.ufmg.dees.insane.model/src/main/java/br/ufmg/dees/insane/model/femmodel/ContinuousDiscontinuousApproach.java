@@ -26,7 +26,11 @@ public interface ContinuousDiscontinuousApproach {
 	
 	public int getNodeListPreviousSize();
 
-	public void setNodeListPreviousSize(int nodeListPreviousSize);
+	public void setNodeListPreviousSize(int elementListPreviousSize);
+	
+	public int getElementListPreviousSize();
+
+  public void setElementListPreviousSize(int elementListPreviousSize);
 	
 	public boolean isElementsErosion();
 

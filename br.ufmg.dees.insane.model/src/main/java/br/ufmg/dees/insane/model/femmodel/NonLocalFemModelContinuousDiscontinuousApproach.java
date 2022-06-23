@@ -50,6 +50,11 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
    */
   private int nodeListPreviousSize;
   
+  /**
+   * This integer informs the initial size of the element list;
+   */
+  private int elementListPreviousSize;
+  
   /** This Model's Edges list. */
   private final ArrayList<Edge> edges = new ArrayList<Edge>();
   
@@ -189,7 +194,15 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
 		this.nodeListPreviousSize = nodeListPreviousSize;
 	}  
 	
-	public boolean isElementsErosion() {
+	public int getElementListPreviousSize() {
+    return elementListPreviousSize;
+  }
+
+  public void setElementListPreviousSize(int elementListPreviousSize) {
+    this.elementListPreviousSize = elementListPreviousSize;
+  }
+
+  public boolean isElementsErosion() {
 		return elementsErosion;
 	}
 		

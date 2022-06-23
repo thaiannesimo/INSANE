@@ -54,6 +54,11 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   private int nodeListPreviousSize;
   
   /**
+   * This integer informs the initial size of the element list;
+   */
+  private int elementListPreviousSize;
+  
+  /**
    * Data manager that informs which elements are neighbors of a current element;
    */
   private DataManagerElementNeighborhood elementNeighborhood;
@@ -189,7 +194,14 @@ private int propagationCriterion;
 	public void setNodeListPreviousSize(int nodeListPreviousSize) {
 		this.nodeListPreviousSize = nodeListPreviousSize;
 	}  
+	
+  public int getElementListPreviousSize() {
+    return elementListPreviousSize;
+  }
 
+  public void setElementListPreviousSize(int elementListPreviousSize) {
+    this.elementListPreviousSize = elementListPreviousSize;
+  }
 	   
 	public boolean isElementsErosion() {
 		return elementsErosion;
