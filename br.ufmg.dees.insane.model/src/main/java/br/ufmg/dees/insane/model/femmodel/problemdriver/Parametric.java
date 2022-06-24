@@ -288,7 +288,7 @@ public class Parametric extends SolidMech {
       internalForce.add(f);
     }
     //updates nodal degenerations
-    if(!(e instanceof UnidimensionalCohesiveElement)) { //cohesive elements don't have nodal degenerations
+    if(!(e instanceof UnidimensionalCohesiveElement) && (PrescribedDegeneration) e.getIncidence().get(0).getElementNodeValues().get(Node.NODAL_DEGENERATION) != null) { //cohesive elements don't have nodal degenerations
       Iterator<ElementNode> iterator = e.getIncidence().iterator();
       while (iterator.hasNext()) {
         ElementNode elmNode = iterator.next();
