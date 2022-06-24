@@ -80,6 +80,7 @@ public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MlfoCmRotationa
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    if( (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     // ArrayList<Object> values2 = new ArrayList<Object>();
@@ -130,7 +131,9 @@ public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MlfoCmRotationa
     // IMatrix transMatrix = nlocal2.getSpatialAverageMatrix();
     // cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX,
     // transMatrix);
-
+  } else {
+    this.updateLocalVariables(e, am, mat, cv, previous);
+  }
   }
 
 }

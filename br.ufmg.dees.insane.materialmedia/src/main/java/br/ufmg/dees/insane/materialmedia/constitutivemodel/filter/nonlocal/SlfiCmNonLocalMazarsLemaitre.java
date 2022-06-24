@@ -82,6 +82,7 @@ public class SlfiCmNonLocalMazarsLemaitre extends SlfiCmMazarsLemaitre implement
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    if( (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -120,6 +121,9 @@ public class SlfiCmNonLocalMazarsLemaitre extends SlfiCmMazarsLemaitre implement
     // nonLocalValues.getElement(1));
     // cv.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE,
     // nonLocalValues.getElement(2));
-  }
+    } else {
+      this.updateLocalVariables(e, am, mat, cv, previous);
+    }
+    }
 
 }

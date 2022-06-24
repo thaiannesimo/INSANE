@@ -131,6 +131,7 @@ public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproa
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    if( (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -159,6 +160,9 @@ public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproa
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
     cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    } else {
+    this.updateLocalVariables(e, am, mat, cv, previous);
+  }
   }
 
 }
