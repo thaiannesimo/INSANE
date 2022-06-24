@@ -287,7 +287,7 @@ public class Parametric extends SolidMech {
       f.scale(integrationCoef);
       internalForce.add(f);
     }
-    
+    //updates nodal degenerations
     if(!(e instanceof UnidimensionalCohesiveElement)) { //cohesive elements don't have nodal degenerations
       Iterator<ElementNode> iterator = e.getIncidence().iterator();
       while (iterator.hasNext()) {
