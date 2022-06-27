@@ -149,7 +149,7 @@ public class SlfoCmSoDamageDeBorstBrittleCrackFilter extends SlfoCmSoDamageDeBor
       if (d > 0.95) {
         cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
       }
-      if (d > 0.96) {
+      if (d > 0.99) {
         cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_EROSION, true);
         
       }

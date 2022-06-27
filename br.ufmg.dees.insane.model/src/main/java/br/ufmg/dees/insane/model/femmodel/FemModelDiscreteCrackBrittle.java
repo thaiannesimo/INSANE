@@ -63,7 +63,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
-  private String nodeLabel = "23";
+  private String nodeLabel = "20";
   private int nodalCont = 0;
   private int elementCont = 0;
   private ArrayList<Node> crackNodes = new ArrayList();
@@ -91,7 +91,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // this.computeElementErosion();
     // this.computeElementErosion2();
 
-    elementErosionVerificationList = new ArrayList<Element>();
+    // elementErosionVerificationList = new ArrayList<Element>();
 
   }
 
@@ -117,6 +117,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
               PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
               isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK);
               if (isCrack) {
+                IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
+                node.getNodeValues().put("PrincipalDirection", principalD);
                 this.crackNodes.add(node);
               }
               aux = true;
@@ -130,6 +132,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
 
       if (isCrack) {
+
         this.nodalDuplication(crackNodes);
 
         // procura qual será o no vigiado
@@ -419,14 +422,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         // Math.pow(Math.PI, -1) + ", seno: " + propag_Direction.getElement(0) +
         // ", cosseno: " + propag_Direction.getElement(1));
 
-        // // translacao
+        // translacao
         // double coordX_node = node.getPoint().getX() - node.getPoint().getX();
         // double coordY_node = node.getPoint().getY() - node.getPoint().getY();
         //
         // double cx_rotaux = cx - node.getPoint().getX();
         // double cy_rotaux = cy - node.getPoint().getY();
-        //
-        // // rotacao
+
+        // rotacao
         // double cx_rot = cx_rotaux * propag_Direction.getElement(1) -
         // cy_rotaux * propag_Direction.getElement(0);
         // double cy_rot = cx_rotaux * propag_Direction.getElement(0) +
@@ -623,6 +626,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         // ----------------------------------------
         System.out.println("Removendo o elemento:" + elm.getLabel());
         this.getElementsList().remove(elm);
+        elementErosionVerificationList.remove(elm);
         // ----------------------------------------
 
         // redefine a nuvem dos nós que ficaram
@@ -688,8 +692,39 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
       }
 
+      ArrayList<Node> removeNodeList = new ArrayList<Node>();
+
       if (cont >= (incidence.size() - 1)) {
+        System.out.println("Removendo o elemento:" + elm.getLabel());
         this.getElementsList().remove(elm);
+
+        // redefine a nuvem dos nós que ficaram
+        // --------------------------------------------------------------
+        for (int k = 0; k < incidence.size(); k++) {
+
+          Node n = incidence.get(k).getNode();
+          ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+          nodalCloud.remove(elm);
+        }
+
+        // verifica se os nós associados ao elemento que foi erodido
+        // permaneceram ou deve ser removido também
+        // --------------------------------------------------------------
+        for (int k = 0; k < incidence.size(); k++) {
+          Node n = incidence.get(k).getNode();
+          ArrayList<Element> nodalCloud = (ArrayList<Element>) n.getNodeValues().get(Node.CLOUD);
+          if (nodalCloud.size() < 1) {
+            removeNodeList.add(n);
+          }
+        }
+        // --------------------------------------------------------------
+
+      }
+
+      // remove os nós "soltos" (nós sem elemento)
+      for (int k = 0; k < removeNodeList.size(); k++) {
+        System.out.println("Removendo o nó:" + removeNodeList.get(k).getLabel());
+        this.getNodesList().remove(removeNodeList.get(k));
       }
 
     }
