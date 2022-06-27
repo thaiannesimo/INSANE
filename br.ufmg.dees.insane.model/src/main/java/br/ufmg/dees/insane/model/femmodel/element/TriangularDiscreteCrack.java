@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -17,6 +18,8 @@ import java.util.ListIterator;
 public class TriangularDiscreteCrack extends Triangular {
   
   private static final long serialVersionUID = 1L;
+  
+  private FemModel model;
 
   public void init() {
     super.init();
@@ -68,6 +71,22 @@ public class TriangularDiscreteCrack extends Triangular {
       degeneration.setLabel("ND-" + elmNode.getLabel());
       elmNode.getElementNodeValues().put(ElementNode.NODAL_DEGENERATION, degeneration);
     }
+  }
+  
+  @Override
+  public void update() {
+    super.update();
+    
+    
+    
+  }
+
+  public FemModel getModel() {
+    return model;
+  }
+
+  public void setModel(FemModel model) {
+    this.model = model;
   }
   
 

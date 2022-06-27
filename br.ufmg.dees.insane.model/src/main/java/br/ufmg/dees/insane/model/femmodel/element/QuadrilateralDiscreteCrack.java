@@ -17,6 +17,9 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
   
   private static final long serialVersionUID = 1L;
   
+  
+  private FemModel model;
+  
   public void init() {
     super.init();
     
@@ -70,4 +73,22 @@ public class QuadrilateralDiscreteCrack extends Quadrilateral {
     }
   }
 
+  
+  @Override
+  public void update() {
+    super.update();
+    
+    
+    
+  }
+  
+  
+  public FemModel getModel() {
+    return model;
+  }
+
+  public void setModel(FemModel model) {
+    this.model = model;
+  }
+  
 }

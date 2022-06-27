@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femmodel;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
@@ -40,6 +41,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralDiscreteCrack;
+import br.ufmg.dees.insane.model.femmodel.element.TriangularDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -70,7 +73,29 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   @Override
   public void init() {
-    super.init();
+    //super.init();
+    
+    //semelhante ao super.init() com alteração apenas na vinculação do modelo com o elemento
+      this.initKeys();
+      ListIterator<Node> i = this.getNodesList().listIterator();
+      while (i.hasNext()) {
+        Node node = i.next();
+        node.clearDofLables();
+      }
+      ListIterator<Element> j = this.getElementsList().listIterator();
+      while (j.hasNext()) {
+        Element elem = j.next();
+        elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+        elem.init();
+        
+        if(elem instanceof TriangularDiscreteCrack) {
+          ((TriangularDiscreteCrack)elem).setModel(this);
+        } else if(elem instanceof QuadrilateralDiscreteCrack) {
+          ((QuadrilateralDiscreteCrack)elem).setModel(this);
+        }
+        
+      }
+    
     nodalCont = this.getNodesList().size();
     elementCont = this.getElementsList().size();
   }
@@ -88,10 +113,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
     // this.nodalDuplication2(crackNodes2);
     //
-    // this.computeElementErosion();
-    // this.computeElementErosion2();
+     this.computeElementErosion();
+     this.computeElementErosion2();
 
-    // elementErosionVerificationList = new ArrayList<Element>();
+//     elementErosionVerificationList = new ArrayList<Element>();
 
   }
 
