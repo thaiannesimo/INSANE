@@ -60,7 +60,9 @@ public class ScaleColorsComposer implements Composable {
   private double deltaX;
   private double width;
   private double heigth;
-
+  
+  //private static int FONT_SIZE = GLUT.BITMAP_9_BY_15;
+  private static int FONT_SIZE = GLUT.BITMAP_HELVETICA_18;
   private GLUT glut = new GLUT();
 
   public static final String SCALE_COLORS_COMPOSER = "SCALE_COLORS_COMPOSER";
@@ -216,7 +218,9 @@ public class ScaleColorsComposer implements Composable {
         } else {
           value = f.format(resLimits.get(i));
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+        if(i%2 == 0 || i == (palette.size() -1)) {
+          glut.glutBitmapString(FONT_SIZE, value);
+        }
       }
       if (palette.size() == 8) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
@@ -238,7 +242,7 @@ public class ScaleColorsComposer implements Composable {
         } else {
           value = f.format(resLimits.get(i));
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+        glut.glutBitmapString(FONT_SIZE, value);
       }
 
     }
@@ -341,7 +345,7 @@ public class ScaleColorsComposer implements Composable {
             value = f.format(resLimits.get(i));
           }
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
+        glut.glutBitmapString(FONT_SIZE, value.replace(",", ""));
       }
       if (palette.size() == 8) {
         if (!this.view.getViewState().getBgcolor().equals(Color.BLACK)) {
@@ -372,7 +376,7 @@ public class ScaleColorsComposer implements Composable {
             value = f.format(resLimits.get(i));
           }
         }
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
+        glut.glutBitmapString(FONT_SIZE, value.replace(",", ""));
       }
     }
 
@@ -464,7 +468,7 @@ public class ScaleColorsComposer implements Composable {
           value = f.format(resLimits.get(i));
         }
 
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
+        glut.glutBitmapString(FONT_SIZE, value.replace(",", ""));
 
       }
       if (palette.size() == 8) {
@@ -488,7 +492,7 @@ public class ScaleColorsComposer implements Composable {
           value = f.format(resLimits.get(i));
         }
 
-        glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value.replace(",", ""));
+        glut.glutBitmapString(FONT_SIZE, value.replace(",", ""));
 
       }
     }
@@ -551,35 +555,35 @@ public class ScaleColorsComposer implements Composable {
     String key = this.view.getViewState().getGeneralVisualizable().getKeyValue();
     if (this.scaleColorsVisualizable.getInfoPosition().equals("TL1")) {
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
+      glut.glutBitmapString(FONT_SIZE, "Value: " + key);
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Min.: " + min.replace(",", ""));
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("BL2")) {
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
+      glut.glutBitmapString(FONT_SIZE, "Value: " + key);
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Min.: " + min.replace(",", ""));
       gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("TR3")) {
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
+      glut.glutBitmapString(FONT_SIZE, "Value: " + key);
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Min.: " + min.replace(",", ""));
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("BR4")) {
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
+      glut.glutBitmapString(FONT_SIZE, "Value: " + key);
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Min.: " + min.replace(",", ""));
       gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
+      glut.glutBitmapString(FONT_SIZE, "Max.: " + max.replace(",", ""));
     }
 
     gl.glPopMatrix();
