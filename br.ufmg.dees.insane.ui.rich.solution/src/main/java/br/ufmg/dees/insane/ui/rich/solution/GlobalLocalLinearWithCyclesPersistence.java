@@ -42,7 +42,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   //static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMistoQ4EnrNovo";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
   //static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMisto2Arquivos";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo3Placa5Viga10";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo4Placa5Viga5";
   
 
   static final String SUB_PATH = File.separator + "";
@@ -103,7 +103,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Alterar aqui:
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3); // manter=3
     simulationManager.setLocalSolverType(201); // manter = 201
     simulationManager.setGlobalSolverType(1); // manter = 201
@@ -119,12 +119,12 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Polígono do problema local:
 
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(150.0, 20.0, 0.0));
-    simulationManager.setLocalProblemHeight(24.0);
+    simulationManager.setLocalProblemHeight(35.0);
     simulationManager.setLocalProblemWidth(70.0);
 
     // NÃºmero de ciclos:
 
-    simulationManager.setGlobalLocalCycles(1);
+    simulationManager.setGlobalLocalCycles(4);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);

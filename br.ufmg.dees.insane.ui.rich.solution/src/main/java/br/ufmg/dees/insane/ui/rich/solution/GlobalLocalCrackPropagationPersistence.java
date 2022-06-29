@@ -32,7 +32,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1\\ModeloRefinadoPlacaQ4TrincaPoliBranchGabi";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps7Incremento25Local4\\ModeloMultidimensionalQ4GFEMGL2Arquivos";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1Local5Placa5Viga5";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -176,7 +176,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setDiscontinuityLabel(label);
 
     //IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
-    IPoint3d firstPoint = new IPoint3d(155.0, 40.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(157.5, 40.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     //double firstTheta = 0.0;
@@ -185,7 +185,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
     //IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
-    IPoint3d secondPoint = new IPoint3d(155.0, 35.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(157.5, 35.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     //double secondTheta = 0.0;
@@ -201,10 +201,10 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 2.5;
+    double crackIncrement = 1.0;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 7;
+    int crackPropagationSteps = 15;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
     // Integration by Bruna Caroline
