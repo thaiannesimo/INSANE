@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensoria
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfCmBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
@@ -561,7 +562,49 @@ public abstract class ConstitutiveModel {
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }
+    
+    
+    if (constModel.equals("SlfCmBrittleCrack_NL_SODamage_DeBorst")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_SODamage_DeBorst");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfoCmNonLocalSoDamageDeBorstFilter filter2 = new SlfoCmNonLocalSoDamageDeBorstFilter();
+      filter.setDamageFilter(filter2);
+     
+    }
+    if (constModel.equals("SlfCmBrittleCrack_NL_SIDamage_Mazars")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_SIDamage_Mazars");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmNonLocalSiDamageMazars filter2 = new SlfiCmNonLocalSiDamageMazars();
+      filter.setDamageFilter(filter2);
+    }
 
+    if (constModel.equals("SlfCmBrittleCrack_NL_deVree")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_deVree");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmDeVree filter2 = new SlfiCmNonLocalDeVree();
+      filter.setDamageFilter(filter2);
+    }
+    
+    if (constModel.equals("SlfCmBrittleCrack_NL_Mazars")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_Mazars");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmMazars filter2 = new SlfiCmNonLocalMazars();
+      filter.setDamageFilter(filter2);
+    }
+    
+    
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
     // MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
