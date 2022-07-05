@@ -147,6 +147,13 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
     cv.put(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+    
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, eigenvectors);
+    IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
+    cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX,transMatrix);
 
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
     cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
@@ -160,8 +167,10 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazars.KAPPA);
     if (preMaxStrain <= eqvs) {
       cv.put(SlfiCmSiDamageMazars.KAPPA, eqvs);
+      cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
     } else {
       cv.put(SlfiCmSiDamageMazars.KAPPA, preMaxStrain);
+      cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
     Tensor stressTensor = computeStress(am, mat, cv);
@@ -207,7 +216,6 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      //System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
     }
@@ -263,11 +271,12 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     cv.put(SlfiCmSiDamageMazars.STRAIN_TENSOR, strcv);
     Tensor evC = new Tensor(2);
     cv.put(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES, evC);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
     cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSiDamageMazars.KAPPA, k0);
     
-    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

@@ -26,8 +26,11 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -37,16 +40,12 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 /**
  * This class represents a seared constitutive model.
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
-public class SlfoCmNonLocalSoDamageDeBorstFilter extends SlfoCmSoDamageDeBorstBrittleCrackFilter implements NonLocalApproach, Serializable {
+public class SlfoCmNonLocalSoDamageDeBorstFilter extends SlfoCmSoDamageDeBorstFilter implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -107,34 +106,38 @@ public class SlfoCmNonLocalSoDamageDeBorstFilter extends SlfoCmSoDamageDeBorstBr
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-    ArrayList<Object> values = new ArrayList<Object>();
-    ArrayList<Object> weights = new ArrayList<Object>();
-    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-    for (int i = 0; i < degenerations.size(); i++) {
-      Degeneration dg = degenerations.get(i);
-      points.add(i, dg.getRepresentation().getCartesianCoords());
+    if ((ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
+      ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+      ArrayList<Object> values = new ArrayList<Object>();
+      ArrayList<Object> weights = new ArrayList<Object>();
+      ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+      for (int i = 0; i < degenerations.size(); i++) {
+        Degeneration dg = degenerations.get(i);
+        points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      Tensor eigenvalues = (Tensor) dg.getRepresentation().getConstitutiveVariables(SlfoCmNonLocalSoDamageDeBorstFilter.STRAIN_EIGENVALUES);
+        Tensor eigenvalues = (Tensor) dg.getRepresentation().getConstitutiveVariables(SlfoCmNonLocalSoDamageDeBorstFilter.STRAIN_EIGENVALUES);
 
-      double[] vec = new double[1];
-      vec[0] = this.getEquivalentStrain(eigenvalues);
-      cv.put(SlfoCmNonLocalSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL,vec[0]);
-      IVector localValues = new IVector(vec);
-      values.add(i, localValues);
+        double[] vec = new double[1];
+        vec[0] = this.getEquivalentStrain(eigenvalues);
+        cv.put(SlfoCmNonLocalSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, vec[0]);
+        IVector localValues = new IVector(vec);
+        values.add(i, localValues);
 
-      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-      weights.add(i, w * j);
+        double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+        double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+        weights.add(i, w * j);
+      }
+      SpatialAverage nlocal = new SpatialAverage();
+      nlocal.setPoints(points);
+      nlocal.setValues(values);
+      nlocal.setWeight(weights);
+      nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+      nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+      IVector nonLocalValues = nlocal.getSpatialAverageVector();
+      cv.put(SlfoCmNonLocalSoDamageDeBorstFilter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    } else {
+      this.updateLocalVariables(e, am, mat, cv, previous);
     }
-    SpatialAverage nlocal = new SpatialAverage();
-    nlocal.setPoints(points);
-    nlocal.setValues(values);
-    nlocal.setWeight(weights);
-    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-    IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SlfoCmNonLocalSoDamageDeBorstFilter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

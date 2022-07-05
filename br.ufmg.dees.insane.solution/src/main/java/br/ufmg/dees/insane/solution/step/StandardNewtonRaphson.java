@@ -191,18 +191,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         this.initialX = this.x;
         
         
-        Node n16 = ((FemModel)this.assembler.getModel()).getNode("16");
-        Node n2 = ((FemModel)this.assembler.getModel()).getNode("2");
-        
-        double dy16 = ((DoublePointValues)n16.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(1);
-        double dx2 = ((DoublePointValues)n2.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(0);
-        double fator = this.loadFactorTotal;
-        
-        DecimalFormat fmt = new DecimalFormat();
-        fmt.applyPattern("0.00000E00");
-        
-        IConsole.println(fmt.format(dx2)+"    "+fmt.format(dy16)+"   "+fmt.format(fator));
-        
+//        Node n16 = ((FemModel)this.assembler.getModel()).getNode("16");
+//        Node n2 = ((FemModel)this.assembler.getModel()).getNode("2");
+//        
+//        double dy16 = ((DoublePointValues)n16.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(1);
+//        double dx2 = ((DoublePointValues)n2.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue(0);
+//        double fator = this.loadFactorTotal;
+//        
+//        DecimalFormat fmt = new DecimalFormat();
+//        fmt.applyPattern("0.00000E00");
+//        
+//        IConsole.println(fmt.format(dx2)+"    "+fmt.format(dy16)+"   "+fmt.format(fator));
+//        
         
         return;
       }

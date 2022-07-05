@@ -29,16 +29,12 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.BrittleCrackConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.FailureCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.PrincipalStress;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -54,8 +50,10 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public UnifiedConstitutiveModelFilter damageFilter;
   
   public static final String IS_CRACK = "IS_CRACK";
+  public static final String DAMAGE_CRACK = "DAMAGE_CRACK";
+  public static final String IS_DAMAGE_GROWTH = "IS_DAMAGE_GROWTH";
   public static final String IS_EROSION = "IS_EROSION";
-  public static final String DANO  = "DANO";
+  public static final String SDAMAGE  = "SDAMAGE";
   
   private FailureCriterion criterion;
 
@@ -116,68 +114,76 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    if (!cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
-      damageFilter.updateConstitutivesVariables(e, am, mat, cv, previous);
-    }
-    criterion = new PrincipalStress();
+    damageFilter.updateConstitutivesVariables(e, am, mat, cv, previous);
 
+    criterion = new PrincipalStress();
     this.setCriterion(criterion);
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
 
-      IVector stress = null;
-      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
-        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
-        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-      } else {
-        IMatrix secantTensor = this.mountCs(am, mat, cv);
-        stress = secantTensor.mul(e);
-      }
-
-      double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
-
-      // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      double ft = 3.5;
-
-      FailureCriterion criterion = this.getCriterion();
-      criterion.setStress(stress);
-      criterion.setStrain(e);
-      criterion.setAnlModel(am);
-      criterion.setMaterialResistance(ft);
-      criterion.setMat(mat);
-
-      double v = criterion.computeCriterion();
-      double materialResistance = criterion.materialResistanceCalc();
-      //
-      double alfa = criterion.principalDirection();
-      IVector principalD = new IVector(3);
-      principalD.setElement(0, Math.sin((-1) * alfa));
-      principalD.setElement(1, Math.cos((-1) * alfa));
-      principalD.setElement(2, alfa);
-
-      cv.put("PrincipalDirection", principalD);
-      cv.put("PRINCIPAL_STRESS", v);
-     // System.out.println(v);
-      
+      // verificação de nucleação de trinca por tensão principal
+//      IVector stress = null;
+//      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+//        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+//        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+//      } else {
+//        IMatrix secantTensor = this.mountCs(am, mat, cv);
+//        stress = secantTensor.mul(e);
+//      }
+//
+//      // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+//      double ft = 3.5;
+//
+//      FailureCriterion criterion = this.getCriterion();
+//      criterion.setStress(stress);
+//      criterion.setStrain(e);
+//      criterion.setAnlModel(am);
+//      criterion.setMaterialResistance(ft);
+//      criterion.setMat(mat);
+//
+//      double v = criterion.computeCriterion();
+//      double materialResistance = criterion.materialResistanceCalc();
+//
+//      double alfa = criterion.principalDirection();
+//      IVector principalD = new IVector(3);
+//      principalD.setElement(0, Math.sin((-1) * alfa));
+//      principalD.setElement(1, Math.cos((-1) * alfa));
+//      principalD.setElement(2, alfa);
+//
+//      cv.put("PrincipalDirection", principalD);
+//      cv.put("PRINCIPAL_STRESS", v);
+//      
 //     if (v > materialResistance) {
 //       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
 //
 //     }
-
-      cv.put(SlfCmBrittleCrackFilter.DANO,d);
+      
+      //verificação de nucleação por critério de dano máximo
+      double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+//      cv.put(SlfCmBrittleCrackFilter.DANO,d);
+      
+     boolean isCracked =  (boolean)cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
+      
+      double damHist = (Double)cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK);
+      if(isCracked && d>damHist) {
+//        cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, d);
+        cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, true);
+        IConsole.println("Passou");
+      }
       
       if (d > 0.95) {
-        cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+        if(!isCracked) {
+          cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+          cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK,d);
+        }
       }
+      
       if (d > 0.99) {
         cv.put(SlfCmBrittleCrackFilter.IS_EROSION, true);
-        
       }
     }
 
   }
-
-
   
   @Override
   public int getNumberOfPreviousVariables() {
@@ -188,7 +194,6 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public int getNumberOfVariables() {
     return  this.damageFilter.getNumberOfVariables();
   }
-  
   
   public FailureCriterion getCriterion() {
     return criterion;
@@ -217,9 +222,10 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     damageFilter.init(previous, cv, am, mat);
-
     cv.put(SlfCmBrittleCrackFilter.IS_CRACK, false);
     cv.put(SlfCmBrittleCrackFilter.IS_EROSION, false);
+    cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, 0.0);
+    cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, false);
   }
 
   @Override
@@ -227,20 +233,19 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
     damageFilter.update(previous, cv);
     previous.put(SlfCmBrittleCrackFilter.IS_CRACK,cv.get(SlfCmBrittleCrackFilter.IS_CRACK));
     previous.put(SlfCmBrittleCrackFilter.IS_EROSION, cv.get(SlfCmBrittleCrackFilter.IS_EROSION));
+    previous.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK));
+    previous.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, cv.get(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH));
   }
 
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ((NonLocalApproach)damageFilter).updateNonLocalVariables(e, am, mat, cv, previous);
-    
   }
 
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ((NonLocalApproach)damageFilter).updateLocalVariables(e, am, mat, cv, previous);
-    
   }
-  
   
   /**
    * Returns the constitutive variables labels.
@@ -249,6 +254,5 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public String[] getConstitutiveVariablesLabels() {
     return damageFilter.getConstitutiveVariablesLabels();
   }
-
 
 }
