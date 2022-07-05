@@ -72,6 +72,10 @@ public class EnrichedShape extends Shape implements Serializable {
   @SuppressWarnings("unchecked")
   public IMatrix getShapeFunction(double[] g, Element e) {
 
+   /* if(e.getLabel().equals("47")) {
+      System.out.println("Aqui");
+    }*/
+    
     Element elementSon = e;
 
     // verifying if is global-local step 3 analysis - if is step 3, now the

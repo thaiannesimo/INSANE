@@ -90,6 +90,10 @@ public class GlobalLocalXigaPersistence {
     // simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setMeshRefinementType("IgaRefinament");
     simulationManager.setEvaluationModel("Local");
+    
+    // Número de ciclos:
+
+    simulationManager.setGlobalLocalCycles(3);
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(false);

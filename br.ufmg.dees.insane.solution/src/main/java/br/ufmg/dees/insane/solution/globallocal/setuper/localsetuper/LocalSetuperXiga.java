@@ -148,7 +148,7 @@ public class LocalSetuperXiga extends LocalSetuper {
     IVector knotsToBeInsertedY = knotsToBeInsertedX;
 
     // localModel.setpRefinament(2); Modelo real
-    localModel.setpRefinament(0);
+    localModel.setpRefinament(2);
     localModel.setPoly(1);
     localModel.setKnotsToBeInsertedX(knotsToBeInsertedX);
     localModel.setKnotsToBeInsertedY(knotsToBeInsertedY);
@@ -442,17 +442,203 @@ public class LocalSetuperXiga extends LocalSetuper {
      * System.out.println("Number of local Nodes Enriched: "+
      * nodesToBeEnriched.size());
      */ // Modelo real
-
-    nodesToBeEnrichedHeaviside.add("48");
+    
+    //Nodes To Be enriched p=1
+    
+   /* nodesToBeEnrichedHeaviside.add("48");
     nodesToBeEnrichedHeaviside.add("49");
     nodesToBeEnrichedHeaviside.add("50");
     nodesToBeEnrichedHeaviside.add("58");
     nodesToBeEnrichedHeaviside.add("59");
     nodesToBeEnrichedHeaviside.add("60");
+    
+    for(int count=0; count<100;count++) {
+      
+      int number = count+1;
+      if(number==48 || number==49 || number==50 || number==58 || number==59 || number==60) {
+       
+      } else {
+        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
+      }
+    }*/
+
+    /*nodesToBeEnrichedHeaviside.add("48");
+    nodesToBeEnrichedHeaviside.add("49");
+    nodesToBeEnrichedHeaviside.add("50");
+    nodesToBeEnrichedHeaviside.add("58");
+    nodesToBeEnrichedHeaviside.add("59");
+    nodesToBeEnrichedHeaviside.add("60");
+    
     nodesToBeEnrichedCrack.add("46");
     nodesToBeEnrichedCrack.add("47");
     nodesToBeEnrichedCrack.add("56");
+    nodesToBeEnrichedCrack.add("57");*/
+    
+    //Mais um Layer
+    /*nodesToBeEnrichedCrack.add("35");
+    nodesToBeEnrichedCrack.add("36");
+    nodesToBeEnrichedCrack.add("37");
+    nodesToBeEnrichedHeaviside.add("38");
+    nodesToBeEnrichedHeaviside.add("39");
+    nodesToBeEnrichedHeaviside.add("40");
+    
+    nodesToBeEnrichedCrack.add("45");
+    nodesToBeEnrichedCrack.add("55");
+    
+    nodesToBeEnrichedCrack.add("65");
+    nodesToBeEnrichedCrack.add("66");
+    nodesToBeEnrichedCrack.add("67");
+    nodesToBeEnrichedHeaviside.add("68");
+    nodesToBeEnrichedHeaviside.add("69");
+    nodesToBeEnrichedHeaviside.add("70");*/
+    
+    
+    //Nodes To Be enriched p=2
+    
+    /*nodesToBeEnrichedHeaviside.add("53");
+    nodesToBeEnrichedHeaviside.add("54");
+    nodesToBeEnrichedHeaviside.add("55");
+    nodesToBeEnrichedHeaviside.add("64");
+    nodesToBeEnrichedHeaviside.add("65");
+    nodesToBeEnrichedHeaviside.add("66");
+    nodesToBeEnrichedHeaviside.add("75");
+    nodesToBeEnrichedHeaviside.add("76");
+    nodesToBeEnrichedHeaviside.add("77");
+    
+    for(int count=0; count<121;count++) {
+      
+      int number = count+1;
+      if(number==53 || number==54 || number==55 || number==64 || number==65 || number==66 || number==75 || number==76 || number==77) {
+       
+      } else {
+        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
+    }
+    }*/
+    
+    /*nodesToBeEnrichedCrack.add("50");
+    nodesToBeEnrichedCrack.add("51");
+    nodesToBeEnrichedCrack.add("52");
+    nodesToBeEnrichedHeaviside.add("53");
+    nodesToBeEnrichedHeaviside.add("54");
+    nodesToBeEnrichedHeaviside.add("55");
+    
+    nodesToBeEnrichedCrack.add("61");
+    nodesToBeEnrichedCrack.add("62");
+    nodesToBeEnrichedCrack.add("63");
+    nodesToBeEnrichedHeaviside.add("64");
+    nodesToBeEnrichedHeaviside.add("65");
+    nodesToBeEnrichedHeaviside.add("66");
+    
+    nodesToBeEnrichedCrack.add("72");
+    nodesToBeEnrichedCrack.add("73");
+    nodesToBeEnrichedCrack.add("74");
+    nodesToBeEnrichedHeaviside.add("75");
+    nodesToBeEnrichedHeaviside.add("76");
+    nodesToBeEnrichedHeaviside.add("77");*/
+    
+    //Mais um layer
+    
+    /*nodesToBeEnrichedCrack.add("49");
+    nodesToBeEnrichedCrack.add("60");
+    nodesToBeEnrichedCrack.add("71");
+    
+    nodesToBeEnrichedCrack.add("38");
+    nodesToBeEnrichedCrack.add("39");
+    nodesToBeEnrichedCrack.add("40");
+    nodesToBeEnrichedCrack.add("41");
+    nodesToBeEnrichedHeaviside.add("42");
+    nodesToBeEnrichedHeaviside.add("43");
+    nodesToBeEnrichedHeaviside.add("44");
+    
+    nodesToBeEnrichedCrack.add("82");
+    nodesToBeEnrichedCrack.add("83");
+    nodesToBeEnrichedCrack.add("84");
+    nodesToBeEnrichedCrack.add("85");
+    nodesToBeEnrichedHeaviside.add("86");
+    nodesToBeEnrichedHeaviside.add("87");
+    nodesToBeEnrichedHeaviside.add("88");*/
+    
+   //Nodes To Be enriched p=3
+    
+    /*nodesToBeEnrichedHeaviside.add("58");
+    nodesToBeEnrichedHeaviside.add("59");
+    nodesToBeEnrichedHeaviside.add("60");
+    nodesToBeEnrichedHeaviside.add("70");
+    nodesToBeEnrichedHeaviside.add("71");
+    nodesToBeEnrichedHeaviside.add("72");
+    nodesToBeEnrichedHeaviside.add("82");
+    nodesToBeEnrichedHeaviside.add("83");
+    nodesToBeEnrichedHeaviside.add("84");
+    nodesToBeEnrichedHeaviside.add("94");
+    nodesToBeEnrichedHeaviside.add("95");
+    nodesToBeEnrichedHeaviside.add("96");
+    
+for(int count=0; count<144;count++) {
+      
+      int number = count+1;
+      if(number==58 || number==59 || number==60 || number==70 || number==71 || number==72 || number==82 || number==83 || number==84 || number==94 || number==95 || number==96) {
+       
+      } else {
+        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
+    }
+    }*/
+    
+    nodesToBeEnrichedCrack.add("54");
+    nodesToBeEnrichedCrack.add("55");
+    nodesToBeEnrichedCrack.add("56");
     nodesToBeEnrichedCrack.add("57");
+    nodesToBeEnrichedHeaviside.add("58");
+    nodesToBeEnrichedHeaviside.add("59");
+    nodesToBeEnrichedHeaviside.add("60");
+    
+    nodesToBeEnrichedCrack.add("66");
+    nodesToBeEnrichedCrack.add("67");
+    nodesToBeEnrichedCrack.add("68");
+    nodesToBeEnrichedCrack.add("69");
+    nodesToBeEnrichedHeaviside.add("70");
+    nodesToBeEnrichedHeaviside.add("71");
+    nodesToBeEnrichedHeaviside.add("72");
+    
+    nodesToBeEnrichedCrack.add("78");
+    nodesToBeEnrichedCrack.add("79");
+    nodesToBeEnrichedCrack.add("80");
+    nodesToBeEnrichedCrack.add("81");
+    nodesToBeEnrichedHeaviside.add("82");
+    nodesToBeEnrichedHeaviside.add("83");
+    nodesToBeEnrichedHeaviside.add("84");
+    
+    nodesToBeEnrichedCrack.add("90");
+    nodesToBeEnrichedCrack.add("91");
+    nodesToBeEnrichedCrack.add("92");
+    nodesToBeEnrichedCrack.add("93");
+    nodesToBeEnrichedHeaviside.add("94");
+    nodesToBeEnrichedHeaviside.add("95");
+    nodesToBeEnrichedHeaviside.add("96");
+    
+    //Mais um layer
+    
+    /*nodesToBeEnrichedCrack.add("53");
+    nodesToBeEnrichedCrack.add("65");
+    nodesToBeEnrichedCrack.add("77");
+    nodesToBeEnrichedCrack.add("89");
+    
+    nodesToBeEnrichedCrack.add("41");
+    nodesToBeEnrichedCrack.add("42");
+    nodesToBeEnrichedCrack.add("43");
+    nodesToBeEnrichedCrack.add("44");
+    nodesToBeEnrichedCrack.add("45");
+    nodesToBeEnrichedHeaviside.add("46");
+    nodesToBeEnrichedHeaviside.add("47");
+    nodesToBeEnrichedHeaviside.add("48");
+    
+    nodesToBeEnrichedCrack.add("101");
+    nodesToBeEnrichedCrack.add("102");
+    nodesToBeEnrichedCrack.add("103");
+    nodesToBeEnrichedCrack.add("104");
+    nodesToBeEnrichedCrack.add("105");
+    nodesToBeEnrichedHeaviside.add("106");
+    nodesToBeEnrichedHeaviside.add("107");
+    nodesToBeEnrichedHeaviside.add("108");*/
 
     System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
     System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
@@ -642,7 +828,7 @@ public class LocalSetuperXiga extends LocalSetuper {
      * newShape.setOriginalShape(oldShape); shape = newShape; }
      */
 
-    int[] integrationOrder = { 2, 2, 0 };
+    int[] integrationOrder = { 12, 12, 0 };
     ConstitutiveModel constitutiveModel = simulationManager.getLocalConstitutiveModel();
     Degeneration degeneration = simulationManager.getLocalDegeneration();
     AnalysisModel analysisModel = simulationManager.getLocalAnalysisModel();
@@ -696,7 +882,7 @@ public class LocalSetuperXiga extends LocalSetuper {
       for (int num = 0; num < elm.getIncidence().size(); num++) {
 
         if (((XigaElement) elm).getIncidence().get(num).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size() != 0) {
-          int[] integrationOrderEnrich = { 4, 4, 0 };
+          int[] integrationOrderEnrich = { 12, 12, 0 };
           ((ParametricElement) elm).setIntegrationOrder(integrationOrderEnrich);
           break;
         }
@@ -1108,4 +1294,20 @@ public class LocalSetuperXiga extends LocalSetuper {
 
   }
 
+  public void removeDegenerations() {
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    for (Element localElement : localModel.getElementsList()) {
+
+      ArrayList<Degeneration> degList = localElement.getDegenerations();
+      Degeneration deg = degList.get(0);
+      degList.clear();
+      // The list will contain only one degeneration - to be cloned later in the
+      // "init()" method of
+      // GfemElement class.
+      degList.add(deg);
+
+    }
+  }
+  
 }

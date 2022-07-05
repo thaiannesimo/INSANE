@@ -192,6 +192,11 @@ public class NewLefmCrackGrowthByGfem {
   ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
   ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
 
+  // Karla doutorado
+  /** True to use the geometrical enrichment strategy around the crack tip. */
+  private boolean geometricalEnrichment;
+  // karla doutorado
+
   // ## END ATTRIBUTES #
 
   /**
@@ -276,6 +281,12 @@ public class NewLefmCrackGrowthByGfem {
       this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
 
     }
+
+    // Karla doutorado
+
+    this.geometricalEnrichment = true;
+
+    // Karla doutorado
 
   }
 
@@ -875,6 +886,31 @@ public class NewLefmCrackGrowthByGfem {
 
     }
 
+    // Karla doutorado - Gabriela codigo
+
+    // Geometrical enrichment strategy: Lins 2015
+
+    if (this.isGeometricalEnrichment()) {
+
+      double radius = 5;
+
+      for (Node n : this.model.getNodesList()) {
+        double xp = n.getX();
+        double yp = n.getY();
+
+        double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
+            nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
+          }
+        }
+
+      }
+    }
+
+    // Karla doutorado
+
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
@@ -895,7 +931,7 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    */
-  public void update(){
+  public void update() {
 
     if (this.isAdaptiveLocalModel) {
 
@@ -1990,9 +2026,8 @@ public class NewLefmCrackGrowthByGfem {
 
   }
 
-  
-  //Karla doutorado
-  
+  // Karla doutorado
+
   /**
    * A method to calculate the SIFs and return the status of crack propagation
    * and its required parameters.
@@ -2061,9 +2096,8 @@ public class NewLefmCrackGrowthByGfem {
       * this.nextFirstTheta = theta; } else if (firstOrLastPoint == 2) {
       * this.nextLastTheta = theta; } return crackPropagationData; }
       */
-  
-  public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint)
-      {
+
+  public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint) {
 
     ArrayList<Double> crackPropagationData = new ArrayList<Double>();
     NewStressIntensityFactors interactionIntegral;
@@ -2073,8 +2107,8 @@ public class NewLefmCrackGrowthByGfem {
     double k_II = 0;
     // double kC =
     // this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
-    
-    Model evaluationModel = this.getModel();  
+
+    Model evaluationModel = this.getModel();
 
     if (this.evaluationModel.equals("Global")) {
       evaluationModel = this.globalModel;
@@ -2100,8 +2134,7 @@ public class NewLefmCrackGrowthByGfem {
 
       int[] fracModes = { this.fractureMode };
 
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes, evaluationModel);
 
       k_I = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
 
@@ -2129,8 +2162,9 @@ public class NewLefmCrackGrowthByGfem {
 
       int[] fracModes = { 1, 2 };
 
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes, evaluationModel);
+
+      // ArrayList<Double> num = interactionIntegral.getInteractionIntegral();
 
       k_I = interactionIntegral.getInteractionIntegral().get(0);
 
@@ -2226,19 +2260,16 @@ public class NewLefmCrackGrowthByGfem {
 
     return crackPropagationData;
   }
-  
+
   public Model getModel() {
     return model;
   }
 
   public void setModel(Model model) {
     this.model = model;
-  } 
-  
-  
- //karla doutorado
+  }
 
-
+  // karla doutorado
 
   /**
    * Checks if a node can be enriched by Heaviside or must neglected during
@@ -3151,6 +3182,14 @@ public class NewLefmCrackGrowthByGfem {
     }
 
   }
+
+  // Karla doutorado
+  public boolean isGeometricalEnrichment() {
+    return geometricalEnrichment;
+  }
+  // Karla doutorado
+
+  // Karla doutorado
 
   // ## BEGIN GETTERS AND SETTERS #
 

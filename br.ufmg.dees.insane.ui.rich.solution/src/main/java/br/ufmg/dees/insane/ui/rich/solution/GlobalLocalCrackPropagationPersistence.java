@@ -133,17 +133,23 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-   /* EnrichmentType enrich = new PolynomialEnrichment();
+    EnrichmentType enrich = new PolynomialEnrichment();
     enrich.setLabel("Poly1");
     ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
     enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+    enrichmentParametersX.add(2);
     enrichmentParametersX.add(0);
 
     ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
     enrichmentParametersY.add(0);
     enrichmentParametersY.add(1);
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(2);
 
     ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
     enrichmentParametersZ.add(0);
     enrichmentParametersZ.add(0);
 
@@ -151,7 +157,7 @@ public class GlobalLocalCrackPropagationPersistence {
     enrich.setEnrichmentParameterY(enrichmentParametersY);
     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
-    enrichList.add(enrich)*/
+    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 

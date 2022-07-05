@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperXiga;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperXiga;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
@@ -11,12 +12,12 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
   @Override
   public void execute() {
     this.solveGlobalProblem();
-    //sendMessage();
+    // sendMessage();
 
-    //this.solveGlobalLocalCycles();
-    
-    this.solveLocalProblem();
-    this.solveEnrichedGlobalProblem();
+    this.solveGlobalLocalCycles();
+
+    // this.solveLocalProblem();
+    // this.solveEnrichedGlobalProblem();
   }
 
   @Override
@@ -36,7 +37,7 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     try {
 
       globalSolution.execute();
-      //globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      // globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("\nDisplacements: \n" + displacements);
@@ -44,7 +45,6 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     } catch (Exception e) {
       e.printStackTrace();
     }
-
 
   }
 
@@ -67,7 +67,7 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     try {
 
       localSolution.execute();
-     // localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      // localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       System.out.println("\nDisplacements: \n" + displacements);
@@ -79,7 +79,6 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     } catch (Exception e) {
       e.printStackTrace();
     }
-
 
   }
 
@@ -108,7 +107,6 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
 
     IVector displacements = globalAssembler.getXu();
     System.out.println("\nDisplacements: \n" + displacements);
-
 
   }
 
@@ -143,6 +141,7 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
 
         ((GlobalSetuperXiga) globalSetuper).setStep2();
         ((GlobalSetuperXiga) globalSetuper).eraseGlobalLocalDofs();
+        ((LocalSetuperXiga) localSetuper).removeDegenerations();
 
       }
 

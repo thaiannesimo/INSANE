@@ -12,6 +12,8 @@ import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.RmThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis2D;
@@ -22,6 +24,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -93,75 +97,73 @@ public class NewStressIntensityFactors {
 
       // LOOP OVER INTEGRATION ELEMENTS
       for (Element element : integrationElements) {
+        ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
-        // double[] contri = { 0, 0 };
+        while (le.hasNext()) {
+          element = le.next();
 
-        IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
-        IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
+          IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
+          IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
 
-        // LOOP OVER GAUSS POINTS
-        for (Degeneration degeneration : element.getDegenerations()) {
+          // LOOP OVER GAUSS POINTS
+          for (Degeneration degeneration : element.getDegenerations()) {
 
-          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+            IVector nCgC = element.getCartesianPointCoords(naturalCoords);
 
-          // Derivatives of weight function q
-          IVector dqCrackTipSystem = this.getdQ(element, degeneration);
+            // Derivatives of weight function q
+            IVector dqCrackTipSystem = this.getdQ(element, degeneration);
 
-          if (element.getDegenerations().get(0) == degeneration) {
+            if (((XigaElement) element).isStep3()) {
+              dqCrackTipSystem = this.getdQ3(element, nCgC);
+            }
 
-            System.out.println("dq do Elemento " + element.getLabel() + " :");
-            System.out.println(dqCrackTipSystem);
+            // Displacements derivatives from State 1
+            IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
+            double dUdx1 = dispDerivativesLocalMatrix.getElement(0, 0);
+            double dVdx1 = dispDerivativesLocalMatrix.getElement(0, 1);
+
+            // Stress field from State 1
+            IVector sigmaCrackTipSystem = this.getStressState1(element, degeneration);
+
+            // Components from the auxiliary field - State 2:
+            IVector auxEpslonState2 = new IVector(3);
+            IVector auxStressState2 = new IVector(3);
+            IMatrix auxGradDisplacementsState2 = new IMatrix(2, 2);
+
+            // Loop over fracture modes
+            for (int k = 0; k < this.fractureModes.length; k++) {
+              auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, this.fractureModes[k]);
+              auxStressState2 = this.getAuxStressState2(element, naturalCoords, this.fractureModes[k]);
+
+              auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, this.fractureModes[k]);
+
+              // Computing the interaction strain energy W(1,2)=
+              // sigma_{ij}*epslon_{ij}
+              double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
+                  + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
+
+              // Computing terms in the interaction integral I1
+              double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
+                  * dqCrackTipSystem.getElement(0)
+                  + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
+                      * dqCrackTipSystem.getElement(1);
+
+              // Computing terms in the interaction integral I2
+              double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1) * dqCrackTipSystem.getElement(0)
+                  + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1) * dqCrackTipSystem.getElement(1);
+
+              // Calculating the jacobian for the numerical integration
+              IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+              double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN, cE, wE), cN);
+
+              // Final expression of the Interaction Integral
+              interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
+
+            }
           }
 
-          // Displacements derivatives from State 1
-          IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
-          double dUdx1 = dispDerivativesLocalMatrix.getElement(0, 0);
-          double dVdx1 = dispDerivativesLocalMatrix.getElement(0, 1);
-
-          // Stress field from State 1
-          IVector sigmaCrackTipSystem = this.getStressState1(element, degeneration);
-
-          // Components from the auxiliary field - State 2:
-          IVector auxEpslonState2 = new IVector(3);
-          IVector auxStressState2 = new IVector(3);
-          IMatrix auxGradDisplacementsState2 = new IMatrix(2, 2);
-
-          // Loop over fracture modes
-          for (int k = 0; k < this.fractureModes.length; k++) {
-            auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, this.fractureModes[k]);
-            auxStressState2 = this.getAuxStressState2(element, naturalCoords, this.fractureModes[k]);
-            auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, this.fractureModes[k]);
-
-            // Computing the interaction strain energy W(1,2)=
-            // sigma_{ij}*epslon_{ij}
-            double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
-                + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
-
-            // Computing terms in the interaction integral I1
-            double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
-                * dqCrackTipSystem.getElement(0)
-                + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
-                    * dqCrackTipSystem.getElement(1);
-
-            // Computing terms in the interaction integral I2
-            double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1) * dqCrackTipSystem.getElement(0)
-                + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1) * dqCrackTipSystem.getElement(1);
-
-            // Calculating the jacobian for the numerical integration
-            IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-            double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN, cE, wE), cN);
-
-            // Final expression of the Interaction Integral
-            interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
-
-            // contri[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) *
-            // degeneration.getRepresentation().getWeight() * jac;
-
-          }
         }
-
-        // System.out.println("Elemento " + element.getLabel());
-        // System.out.println(contri[0]);
 
       } // end of loop over integration elements
 
@@ -195,70 +197,72 @@ public class NewStressIntensityFactors {
       // LOOP OVER INTEGRATION ELEMENTS
       for (Element element : integrationElements) {
 
-        double[] contri = { 0, 0 };
+        ListIterator<Element> le = ((ArrayList<Element>) element.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
-        // LOOP OVER GAUSS POINTS
-        for (Degeneration degeneration : element.getDegenerations()) {
+        while (le.hasNext()) {
+          element = le.next();
 
-          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+          // LOOP OVER GAUSS POINTS
+          for (Degeneration degeneration : element.getDegenerations()) {
 
-          // Derivatives of weight function q
-          IVector dqCrackTipSystem = this.getdQ(element, degeneration);
+            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 
-          if (element.getDegenerations().get(0) == degeneration) {
+            IVector nCgC = element.getCartesianPointCoords(naturalCoords);
 
-            System.out.println("dq do Elemento " + element.getLabel() + " :");
-            System.out.println(dqCrackTipSystem);
+            IVector dqCrackTipSystem = this.getdQ(element, degeneration);
+
+            if (((GFemElement) element).isStep3()) {
+              dqCrackTipSystem = this.getdQ3(element, nCgC);
+            }
+
+            // Derivatives of weight function q
+            // Displacements derivatives from State 1
+            IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
+            double dUdx1 = dispDerivativesLocalMatrix.getElement(0, 0);
+            double dVdx1 = dispDerivativesLocalMatrix.getElement(0, 1);
+
+            // Stress field from State 1
+            IVector sigmaCrackTipSystem = this.getStressState1(element, degeneration);
+
+            // Components from the auxiliary field - State 2:
+            IVector auxEpslonState2 = new IVector(3);
+            IVector auxStressState2 = new IVector(3);
+            IMatrix auxGradDisplacementsState2 = new IMatrix(2, 2);
+
+            // Loop over fracture modes
+            for (int k = 0; k < this.fractureModes.length; k++) {
+              auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, this.fractureModes[k]);
+              auxStressState2 = this.getAuxStressState2(element, naturalCoords, this.fractureModes[k]);
+
+              auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, this.fractureModes[k]);
+
+              // Computing the interaction strain energy W(1,2)=
+              // sigma_{ij}*epslon_{ij}
+              double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
+                  + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
+
+              // Computing terms in the interaction integral I1
+              double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
+                  * dqCrackTipSystem.getElement(0)
+                  + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
+                      * dqCrackTipSystem.getElement(1);
+
+              // Computing terms in the interaction integral I2
+              double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1) * dqCrackTipSystem.getElement(0)
+                  + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1) * dqCrackTipSystem.getElement(1);
+
+              // Calculating the jacobian for the numerical integration
+              IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+              double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
+
+              // Final expression of the Interaction Integral
+              interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
+
+            }
           }
 
-          // Displacements derivatives from State 1
-          IMatrix dispDerivativesLocalMatrix = this.getDisplacementsDerivativesState1(element, degeneration);
-          double dUdx1 = dispDerivativesLocalMatrix.getElement(0, 0);
-          double dVdx1 = dispDerivativesLocalMatrix.getElement(0, 1);
-
-          // Stress field from State 1
-          IVector sigmaCrackTipSystem = this.getStressState1(element, degeneration);
-
-          // Components from the auxiliary field - State 2:
-          IVector auxEpslonState2 = new IVector(3);
-          IVector auxStressState2 = new IVector(3);
-          IMatrix auxGradDisplacementsState2 = new IMatrix(2, 2);
-
-          // Loop over fracture modes
-          for (int k = 0; k < this.fractureModes.length; k++) {
-            auxEpslonState2 = this.getAuxEpslonState2(element, naturalCoords, this.fractureModes[k]);
-            auxStressState2 = this.getAuxStressState2(element, naturalCoords, this.fractureModes[k]);
-            auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords, this.fractureModes[k]);
-
-            // Computing the interaction strain energy W(1,2)=
-            // sigma_{ij}*epslon_{ij}
-            double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0) + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
-                + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
-
-            // Computing terms in the interaction integral I1
-            double i1 = (sigmaCrackTipSystem.getElement(0) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(1, 0))
-                * dqCrackTipSystem.getElement(0)
-                + (sigmaCrackTipSystem.getElement(2) * auxGradDisplacementsState2.getElement(0, 0) + sigmaCrackTipSystem.getElement(1) * auxGradDisplacementsState2.getElement(1, 0))
-                    * dqCrackTipSystem.getElement(1);
-
-            // Computing terms in the interaction integral I2
-            double i2 = (auxStressState2.getElement(0) * dUdx1 + auxStressState2.getElement(2) * dVdx1) * dqCrackTipSystem.getElement(0)
-                + (auxStressState2.getElement(2) * dUdx1 + auxStressState2.getElement(1) * dVdx1) * dqCrackTipSystem.getElement(1);
-
-            // Calculating the jacobian for the numerical integration
-            IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-            double jac = element.getAnalysisModel().getJacobianTransformation(element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
-
-            // Final expression of the Interaction Integral
-            interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac;
-
-            // contri[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) *
-            // degeneration.getRepresentation().getWeight() * jac;
-
-          }
         }
-        // System.out.println("Elemento " + element.getLabel());
-        // System.out.println(contri[0]);
+
       } // end of loop over integration elements
 
       // Calculating SIFs
@@ -636,24 +640,25 @@ public class NewStressIntensityFactors {
        * integrationElements.add(this.model.getElementsList().get(34));
        */
 
-      integrationElements.add(this.model.getElementsList().get(13));
-      integrationElements.add(this.model.getElementsList().get(14));
-      integrationElements.add(this.model.getElementsList().get(17));
-      integrationElements.add(this.model.getElementsList().get(18));
-      integrationElements.add(this.model.getElementsList().get(19));
-      integrationElements.add(this.model.getElementsList().get(21));
-      integrationElements.add(this.model.getElementsList().get(22));
-      integrationElements.add(this.model.getElementsList().get(23));
-      integrationElements.add(this.model.getElementsList().get(24));
-      integrationElements.add(this.model.getElementsList().get(26));
-      integrationElements.add(this.model.getElementsList().get(27));
-      integrationElements.add(this.model.getElementsList().get(28));
-      integrationElements.add(this.model.getElementsList().get(29));
-      integrationElements.add(this.model.getElementsList().get(32));
-      integrationElements.add(this.model.getElementsList().get(33));
-      integrationElements.add(this.model.getElementsList().get(34));
-      integrationElements.add(this.model.getElementsList().get(38));
-      integrationElements.add(this.model.getElementsList().get(39));
+      int menos = 1;
+      // integrationElements.add(this.model.getElementsList().get(22 - menos));
+      // integrationElements.add(this.model.getElementsList().get(23 - menos));
+      // integrationElements.add(this.model.getElementsList().get(24 - menos));
+      // integrationElements.add(this.model.getElementsList().get(27 - menos));
+      integrationElements.add(this.model.getElementsList().get(28 - menos));
+      integrationElements.add(this.model.getElementsList().get(29 - menos));
+      integrationElements.add(this.model.getElementsList().get(30 - menos));
+      // integrationElements.add(this.model.getElementsList().get(33 - menos));
+      integrationElements.add(this.model.getElementsList().get(34 - menos));
+      integrationElements.add(this.model.getElementsList().get(35 - menos));
+      integrationElements.add(this.model.getElementsList().get(36 - menos));
+      // integrationElements.add(this.model.getElementsList().get(39 - menos));
+      integrationElements.add(this.model.getElementsList().get(40 - menos));
+      integrationElements.add(this.model.getElementsList().get(41 - menos));
+      integrationElements.add(this.model.getElementsList().get(42 - menos));
+      // integrationElements.add(this.model.getElementsList().get(46 - menos));
+      // integrationElements.add(this.model.getElementsList().get(47 - menos));
+      // integrationElements.add(this.model.getElementsList().get(48 - menos));
 
       /*
        * integrationElements.add(this.model.getElementsList().get(8));
@@ -785,7 +790,8 @@ public class NewStressIntensityFactors {
 
     if (this.getModel() instanceof XigaModel) {
 
-      double radius = 2 * this.getIntegRadius();
+      double radius = 1.74079 * this.getIntegRadius();
+      // double radius = 1.7*this.getIntegRadius();
       return radius;
     }
 
@@ -858,63 +864,48 @@ public class NewStressIntensityFactors {
 
     double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
 
-    IVector displ = new IVector(elm.getStateVariables());
+    // IVector displ = new IVector(elm.getStateVariables());
 
-    /*
-     * if (this.getModel() instanceof XigaModel) { IVector displAux = new
-     * IVector(elm.getStateVariables()); int poly = ((XigaModel)
-     * this.getModel()).getPoly(); IVector displAuxTotal = new
-     * IVector(displAux.getSize()); // double[] DisplxList = new double[(poly +
-     * 1) * (poly + 1)]; // double[] DisplyList = new double[(poly + 1) * (poly
-     * + 1)]; double[] degAux = new double[2]; for (int count = 0; count < (poly
-     * + 1) * (poly + 1); count++) { if (poly == 1) { switch (count) { case 0:
-     * degAux[0] = -1; degAux[1] = -1; break; case 1: degAux[0] = 1; degAux[1] =
-     * -1; break; case 2: degAux[0] = -1; degAux[1] = 1; break; case 3:
-     * degAux[0] = 1; degAux[1] = 1; break; } } if (poly == 2) { switch (count)
-     * { case 0: degAux[0] = -1; degAux[1] = -1; break; case 1: degAux[0] = 0;
-     * degAux[1] = -1; break; case 2: degAux[0] = 1; degAux[1] = -1; break; case
-     * 3: degAux[0] = -1; degAux[1] = 0; break; case 4: degAux[0] = 0; degAux[1]
-     * = 0; break; case 5: degAux[0] = 1; degAux[1] = 0; break; case 6:
-     * degAux[0] = -1; degAux[1] = 1; break; case 7: degAux[0] = 0; degAux[1] =
-     * 1; break; case 8: degAux[0] = 1; degAux[1] = 1; break; } } if (poly == 3)
-     * { switch (count) { case 0: degAux[0] = -1; degAux[1] = -1; break; case 1:
-     * degAux[0] = -0.3333; degAux[1] = -1; break; case 2: degAux[0] = 0.3333;
-     * degAux[1] = -1; break; case 3: degAux[0] = 1; degAux[1] = -1; break; case
-     * 4: degAux[0] = -1; degAux[1] = -0.3333; break; case 5: degAux[0] =
-     * -0.3333; degAux[1] = -0.3333; break; case 6: degAux[0] = 0.3333;
-     * degAux[1] = -0.3333; break; case 7: degAux[0] = 1; degAux[1] = -0.3333;
-     * break; case 8: degAux[0] = -1; degAux[1] = 0.3333; break; case 9:
-     * degAux[0] = -0.3333; degAux[1] = 0.3333; break; case 10: degAux[0] =
-     * 0.3333; degAux[1] = 0.3333; break; case 11: degAux[0] = 1; degAux[1] =
-     * 0.3333; break; case 12: degAux[0] = -1; degAux[1] = 1; break; case 13:
-     * degAux[0] = -0.3333; degAux[1] = 1; break; case 14: degAux[0] = 0.3333;
-     * degAux[1] = 1; break; case 15: degAux[0] = 1; degAux[1] = 1; break; } }
-     * double[] naturalCoordsAux = degAux; //IMatrix cE = ((QuadrilateralIga)
-     * ((XigaElement) elm).getParametricElm()).getcE(); //IVector wE =
-     * ((QuadrilateralIga) ((XigaElement)
-     * elm).getParametricElm()).getWeightElement(); //EnrichedShapeXiga shape =
-     * (EnrichedShapeXiga) elm.getShape(); IMatrix cN =
-     * elm.getLocalCartesianNodalCoordsMatrix(); IMatrix shapeFunction =
-     * ((EnrichedShapeXiga) elm.getShape()).getShapeFunction(naturalCoordsAux,
-     * elm); //IMatrix nFinal = new IMatrix(3, elm.getNumberOfDegreesOfFreedom()
-     * / 3); int tamanho = displ.getSize() / 2; IMatrix dis2 = new IMatrix(2,
-     * tamanho); for (int k = 0; k < tamanho; k++) { dis2.setElement(0, k,
-     * displ.getElement(2 * k)); dis2.setElement(1, k, displ.getElement(2 * k +
-     * 1)); } IVector nEmX = shapeFunction.getRowInVectorForm(0); IVector
-     * deslocU = dis2.getRowInVectorForm(0); double nXdU = nEmX.dot(deslocU);
-     * IVector nEmY = shapeFunction.getRowInVectorForm(1); IVector deslocV =
-     * dis2.getRowInVectorForm(1); double nYdV = nEmY.dot(deslocV); double
-     * deslocxAux = 0; double deslocyAux = 0; for (int i = 0; i <
-     * elm.getIncidence().size(); i++) { deslocxAux = deslocxAux +
-     * displAux.getElement((i * 2)) * shapeFunction.getElement(i); deslocyAux =
-     * deslocyAux + displAux.getElement((i * 2 + 1)) *
-     * shapeFunction.getElement(i); } displAuxTotal.setElement((count * 2),
-     * nXdU); displAuxTotal.setElement((count * 2 + 1), nYdV); } displ.zero();
-     * displ=displAuxTotal; }
-     */
+    IVector displ = null;
+
+    // Deslocamentos nodais do elemento global:
+
+    if (this.getModel() instanceof XigaModel) {
+
+      if (((XigaElement) elm).isStep3()) {
+        Element globalElement = (Element) ((XigaElement) elm).getElementValues(XigaElement.GLOBAL_ELEMENT);
+        displ = new IVector(globalElement.getStateVariables());
+
+      } else {
+        displ = new IVector(elm.getStateVariables());
+      }
+
+    } else {
+
+      if (((GFemElement) elm).isStep3()) {
+        Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.GLOBAL_ELEMENT);
+        displ = new IVector(globalElement.getStateVariables());
+
+      } else {
+        displ = new IVector(elm.getStateVariables());
+      }
+
+    }
+
+    // IMatrix t = new IMatrix();
+
+    // if (this.getModel() instanceof XigaModel) {
+
+    // IMatrix cE = elm.getcE();
+    // IVector wE = elm.getWeightElement();
+    // t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShapeXiga)
+    // elm.getShape()).getDerivedShapeFunction(naturalCoords, elm),
+    // elm.getCartesianNodalCoordsMatrix());
+
+    // } else {
 
     IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm), elm.getCartesianNodalCoordsMatrix());
-
+    // }
     // DG matrix (considering enrichment)
 
     IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
@@ -986,23 +977,23 @@ public class NewStressIntensityFactors {
 
     if (this.getModel() instanceof XigaModel) {
 
-      // int poly = ((XigaModel) this.getModel()).getPoly();
+      Element localElement = element;
+
+      if (((XigaElement) element).isStep3()) {
+        Element globalElement = (Element) ((XigaElement) localElement).getElementValues(XigaElement.GLOBAL_ELEMENT);
+        element = globalElement;
+
+      }
 
       ArrayList<Double> q = new ArrayList<Double>();
 
-      // double[] xList = new double[(poly + 1) * (poly + 1)];
       double[] xList = new double[4];
-      // double[] yList = new double[(poly + 1) * (poly + 1)];
       double[] yList = new double[4];
       double[] degAux = new double[2];
-
-      // for (int count = 0; count < (poly + 1) * (poly + 1); count++) {
 
       IMatrix cN2 = new IMatrix(4, 2);
 
       for (int count = 0; count < 4; count++) {
-
-        // if (poly == 1) {
 
         switch (count) {
           case 0:
@@ -1052,13 +1043,8 @@ public class NewStressIntensityFactors {
       cN2.setColumn(0, xList);
       cN2.setColumn(1, yList);
 
-      // for (int i = 0; i < (poly + 1) * (poly + 1); i++) {
-
+      // Definition of the weight function q:
       for (int i = 0; i < 4; i++) {
-        // Definition of the weight function q:
-
-        // double xp = element.getIncidence().get(i).getX();
-        // double yp = element.getIncidence().get(i).getY();
 
         double xp = xList[i];
         double yp = yList[i];
@@ -1083,10 +1069,7 @@ public class NewStressIntensityFactors {
 
       double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
-      // IMatrix cE = ((QuadrilateralIga) ((XigaElement)
-      // element).getParametricElm()).getcE();
-      // IVector wE = ((QuadrilateralIga) ((XigaElement)
-      // element).getParametricElm()).getWeightElement();
+      IVector nCgC = element.getCartesianPointCoords(naturalCoords);
 
       IMatrix cE = new IMatrix(4, 4);
       cE.setZero();
@@ -1101,14 +1084,493 @@ public class NewStressIntensityFactors {
       wE.setElement(2, 1);
       wE.setElement(3, 1);
 
-      // EnrichedShapeXiga shape = (EnrichedShapeXiga) element.getShape();
+      NurbsBasis2D shape = new NurbsBasis2D();
+      shape.setPoly(1);
+
+      if (((XigaElement) element).isStep3()) {
+        IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
+
+        // Natural coords in the global element:
+        naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+      }
+
+      // Local Derivatives - DL Matrix
+      IMatrix puLocalDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN2, cE, wE);
+
+      // Jacobian Matrix
+      IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN2.getNumCol());
+      jacobian.mul(puLocalDerivedShapeFunction, cN2);
+
+      // Inverse of Jacobian
+      IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN2.getNumCol());
+      j1.setElement(0, 0, jacobian.getElement(1, 1));
+      j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+      j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+      j1.setElement(1, 1, jacobian.getElement(0, 0));
+      j1.transpose();
+      j1.setScale(1.0 / jacobian.determinantLu());
+
+      // Global Derivatives - DG Matrix
+      IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN2.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+      puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
+
+      // Weight function derivatives
+      IVector dq = puGlobalDerivedShapeFunc.mul(qNodalVector);
+
+      // Rotation matrix - crack tip coordinate system:
+      IVector dqCrackTipSystem = this.getRotationMatrix().mul(dq);
+
+      return dqCrackTipSystem;
+
+    } else {
+
+      Element localElement = element;
+
+      if (((GFemElement) element).isStep3()) {
+        Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+        element = globalElement;
+
+      }
+
+      ArrayList<Double> q = new ArrayList<Double>();
+
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+
+        // Definition of the weight function q:
+
+        double xp = element.getIncidence().get(i).getX();
+        double yp = element.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+
+        if (rad <= this.getRadius()) {
+          q.add(1.0);
+
+        } else {
+          q.add(0.0);
+        }
+      }
+
+      IVector qNodalVector = new IVector(q.size());
+      for (int i = 0; i < q.size(); i++) {
+        qNodalVector.setElement(i, q.get(i));
+
+      }
+
+      // Calculating the local derivatives:
+
+      double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+
+      IVector nCgC = element.getCartesianPointCoords(naturalCoords);
+
+      EnrichedShape shape;
+
+      shape = (EnrichedShape) element.getShape();
+
+      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+      if (((GFemElement) element).isStep3()) {
+        IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
+
+        // Natural coords in the global element:
+        naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+      }
+
+      // Local Derivatives - DL Matrix
+      IMatrix puLocalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+
+      // Jacobian Matrix
+      IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+      jacobian.mul(puLocalDerivedShapeFunction, cN);
+
+      // Inverse of Jacobian
+      IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+      j1.setElement(0, 0, jacobian.getElement(1, 1));
+      j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+      j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+      j1.setElement(1, 1, jacobian.getElement(0, 0));
+      j1.transpose();
+      j1.setScale(1.0 / jacobian.determinantLu());
+
+      // Global Derivatives - DG Matrix
+      IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+      puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
+
+      // Weight function derivatives
+      IVector dq = puGlobalDerivedShapeFunc.mul(qNodalVector);
+
+      // Rotation matrix - crack tip coordinate system:
+      IVector dqCrackTipSystem = this.getRotationMatrix().mul(dq);
+
+      return dqCrackTipSystem;
+    }
+  }
+
+  public IVector getdQ2(Element element, Degeneration deg) {
+
+    Element localElement = element;
+
+    if (((GFemElement) element).isStep3()) {
+      Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+      element = globalElement;
+
+    }
+
+    ArrayList<Double> q = new ArrayList<Double>();
+
+    // mexendo inicio
+
+    GFemElement aux = new GFemElement();
+
+    double xAux1 = localElement.getIncidence().get(0).getNode().getPoint().getX();
+    ;
+    double xAux2 = localElement.getIncidence().get(1).getNode().getPoint().getX();
+    ;
+    double xAux3 = localElement.getIncidence().get(2).getNode().getPoint().getX();
+    ;
+    double xAux4 = localElement.getIncidence().get(3).getNode().getPoint().getX();
+    ;
+    double yAux1 = localElement.getIncidence().get(0).getNode().getPoint().getY();
+    ;
+    double yAux2 = localElement.getIncidence().get(1).getNode().getPoint().getY();
+    ;
+    double yAux3 = localElement.getIncidence().get(2).getNode().getPoint().getY();
+    ;
+    double yAux4 = localElement.getIncidence().get(3).getNode().getPoint().getY();
+    ;
+
+    double xMaior = 0;
+    double xMenor = 0;
+    double yMaior = 0;
+    double yMenor = 0;
+
+    int[] auxArray = { 0, 0, 0, 0 };
+
+    double[] xArray = { 0, 0, 0, 0 };
+    double[] yArray = { 0, 0, 0, 0 };
+
+    for (int i = 0; i < 4; i++) {
+
+      if ((xAux1 - xAux2) > Math.pow(10, -3)) {
+
+        xMaior = xAux1;
+        xMenor = xAux2;
+        break;
+
+      }
+      if ((xAux2 - xAux3) > Math.pow(10, -3)) {
+
+        xMaior = xAux2;
+        xMenor = xAux3;
+        break;
+
+      }
+      if ((xAux3 - xAux4) > Math.pow(10, -3)) {
+
+        xMaior = xAux3;
+        xMenor = xAux4;
+        break;
+
+      }
+      if ((xAux4 - xAux1) > Math.pow(10, -3)) {
+
+        xMaior = xAux4;
+        xMenor = xAux1;
+        break;
+
+      }
+
+    }
+
+    for (int i = 0; i < 4; i++) {
+
+      if ((yAux1 - yAux2) > Math.pow(10, -3)) {
+
+        yMaior = yAux1;
+        yMenor = yAux2;
+        break;
+
+      }
+      if ((yAux2 - yAux3) > Math.pow(10, -3)) {
+
+        yMaior = yAux2;
+        yMenor = yAux3;
+        break;
+
+      }
+      if ((yAux3 - yAux4) > Math.pow(10, -3)) {
+
+        yMaior = yAux3;
+        yMenor = yAux4;
+        break;
+
+      }
+      if ((yAux4 - yAux1) > Math.pow(10, -3)) {
+
+        yMaior = yAux4;
+        yMenor = yAux1;
+        break;
+
+      }
+
+    }
+
+    for (int i = 0; i < localElement.getIncidence().size(); i++) {
+
+      xAux1 = localElement.getIncidence().get(i).getNode().getPoint().getX();
+      yAux1 = localElement.getIncidence().get(i).getNode().getPoint().getY();
+
+      if (Math.abs((xAux1 - xMaior)) < Math.pow(10, -3)) {
+
+        if (Math.abs((yAux1 - yMaior)) < Math.pow(10, -3)) {
+          auxArray[0] = i;
+        }
+
+      }
+
+      if (Math.abs((xAux1 - xMaior)) < Math.pow(10, -3)) {
+
+        if (Math.abs((yAux1 - yMenor)) < Math.pow(10, -3)) {
+          auxArray[1] = i;
+        }
+
+      }
+
+      if (Math.abs((xAux1 - xMenor)) < Math.pow(10, -3)) {
+
+        if (Math.abs((yAux1 - yMaior)) < Math.pow(10, -3)) {
+          auxArray[2] = i;
+        }
+
+      }
+
+      if (Math.abs((xAux1 - xMenor)) < Math.pow(10, -3)) {
+
+        if (Math.abs((yAux1 - yMenor)) < Math.pow(10, -3)) {
+          auxArray[3] = i;
+        }
+
+      }
+    }
+
+    xAux1 = element.getIncidence().get(0).getNode().getPoint().getX();
+    ;
+    xAux2 = element.getIncidence().get(1).getNode().getPoint().getX();
+    ;
+    xAux3 = element.getIncidence().get(2).getNode().getPoint().getX();
+    ;
+    xAux4 = element.getIncidence().get(3).getNode().getPoint().getX();
+    ;
+    yAux1 = element.getIncidence().get(0).getNode().getPoint().getY();
+    ;
+    yAux2 = element.getIncidence().get(1).getNode().getPoint().getY();
+    ;
+    yAux3 = element.getIncidence().get(2).getNode().getPoint().getY();
+    ;
+    yAux4 = element.getIncidence().get(3).getNode().getPoint().getY();
+    ;
+
+    xArray[auxArray[3]] = xAux1;
+    yArray[auxArray[3]] = yAux1;
+
+    xArray[auxArray[1]] = xAux2;
+    yArray[auxArray[1]] = yAux2;
+
+    xArray[auxArray[0]] = xAux3;
+    yArray[auxArray[0]] = yAux3;
+
+    xArray[auxArray[2]] = xAux4;
+    yArray[auxArray[2]] = yAux4;
+
+    // mexendo final
+
+    for (int i = 0; i < xArray.length; i++) {
+
+      // Definition of the weight function q:
+
+      double xp = xArray[i];
+      double yp = yArray[i];
+
+      double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+
+      if (rad <= this.getRadius()) {
+        q.add(1.0);
+
+      } else {
+        q.add(0.0);
+      }
+    }
+
+    IVector qNodalVector = new IVector(q.size());
+    for (int i = 0; i < q.size(); i++) {
+      qNodalVector.setElement(i, q.get(i));
+
+    }
+
+    // Calculating the local derivatives:
+
+    double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+
+    EnrichedShape shape;
+
+    shape = (EnrichedShape) element.getShape();
+
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+
+    if (((GFemElement) element).isStep3()) {
+      IVector cartesianCoords = localElement.getCartesianPointCoords(naturalCoords);
+      // Natural coords in the global element:
+      naturalCoords = element.getNaturalCoords(new IPoint3d(cartesianCoords.getElement(0), cartesianCoords.getElement(1), cartesianCoords.getElement(2))).getCoords();
+    }
+
+    // Local Derivatives - DL Matrix
+    IMatrix puLocalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+
+    // Jacobian Matrix
+    IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    jacobian.mul(puLocalDerivedShapeFunction, cN);
+
+    // Inverse of Jacobian
+    IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    j1.setElement(0, 0, jacobian.getElement(1, 1));
+    j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+    j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+    j1.setElement(1, 1, jacobian.getElement(0, 0));
+    j1.transpose();
+    j1.setScale(1.0 / jacobian.determinantLu());
+
+    // Global Derivatives - DG Matrix
+    IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+    puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
+
+    // Weight function derivatives
+    IVector dq = puGlobalDerivedShapeFunc.mul(qNodalVector);
+
+    // Rotation matrix - crack tip coordinate system:
+    IVector dqCrackTipSystem = this.getRotationMatrix().mul(dq);
+
+    return dqCrackTipSystem;
+
+  }
+
+  public IVector getdQ3(Element element, IVector cartesianCoords) {
+    if (this.getModel() instanceof XigaModel) {
+
+      Element localElement = element;
+
+      if (((XigaElement) element).isStep3()) {
+        Element globalElement = (Element) ((XigaElement) localElement).getElementValues(XigaElement.GLOBAL_ELEMENT);
+        element = globalElement;
+
+      }
+
+      ArrayList<Double> q = new ArrayList<Double>();
+
+      double[] xList = new double[4];
+      double[] yList = new double[4];
+      double[] degAux = new double[2];
+
+      IMatrix cN2 = new IMatrix(4, 2);
+
+      for (int count = 0; count < 4; count++) {
+
+        switch (count) {
+          case 0:
+            degAux[0] = -1;
+            degAux[1] = -1;
+            break;
+
+          case 1:
+            degAux[0] = 1;
+            degAux[1] = -1;
+            break;
+
+          case 2:
+            degAux[0] = -1;
+            degAux[1] = 1;
+            break;
+
+          case 3:
+            degAux[0] = 1;
+            degAux[1] = 1;
+            break;
+        }
+
+        double[] naturalCoords = degAux;
+
+        IMatrix cE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getcE();
+        IVector wE = ((QuadrilateralIga) ((XigaElement) element).getParametricElm()).getWeightElement();
+
+        EnrichedShapeXiga shape = (EnrichedShapeXiga) element.getShape();
+
+        IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+        IVector ShapeFunction = shape.getOriginalShape().getShapeFunction(naturalCoords, cN, cE, wE);
+
+        double xAux = 0;
+        double yAux = 0;
+
+        for (int i = 0; i < element.getIncidence().size(); i++) {
+          xAux = xAux + element.getIncidence().get(i).getX() * ShapeFunction.getElement(i);
+          yAux = yAux + element.getIncidence().get(i).getY() * ShapeFunction.getElement(i);
+        }
+
+        xList[count] = xAux;
+        yList[count] = yAux;
+
+      }
+
+      cN2.setColumn(0, xList);
+      cN2.setColumn(1, yList);
+
+      // Definition of the weight function q:
+      for (int i = 0; i < 4; i++) {
+
+        double xp = xList[i];
+        double yp = yList[i];
+
+        double rad = Math.sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+
+        if (rad <= this.getRadius()) {
+          q.add(1.0);
+
+        } else {
+          q.add(0.0);
+        }
+      }
+
+      IVector qNodalVector = new IVector(q.size());
+      for (int i = 0; i < q.size(); i++) {
+        qNodalVector.setElement(i, q.get(i));
+
+      }
+
+      // Calculating the local derivatives:
+
+      IMatrix cE = new IMatrix(4, 4);
+      cE.setZero();
+      cE.setElement(0, 0, 1);
+      cE.setElement(1, 1, 1);
+      cE.setElement(2, 2, 1);
+      cE.setElement(3, 3, 1);
+
+      IVector wE = new IVector(4);
+      wE.setElement(0, 1);
+      wE.setElement(1, 1);
+      wE.setElement(2, 1);
+      wE.setElement(3, 1);
 
       NurbsBasis2D shape = new NurbsBasis2D();
       shape.setPoly(1);
 
-      // IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-
       // Local Derivatives - DL Matrix
+      IPoint3d cartesianCoordsPoint = new IPoint3d();
+
+      cartesianCoordsPoint.setX(cartesianCoords.getElement(0));
+      cartesianCoordsPoint.setY(cartesianCoords.getElement(1));
+
+      IPoint3d naturalCoordsAux = element.getNaturalCoords(cartesianCoordsPoint);
+      double[] naturalCoords = naturalCoordsAux.getCoords();
+
       IMatrix puLocalDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN2, cE, wE);
 
       // IMatrix puLocalDerivedShapeFunction =
@@ -1141,6 +1603,14 @@ public class NewStressIntensityFactors {
 
     } else {
 
+      Element localElement = element;
+
+      if (((GFemElement) element).isStep3()) {
+        Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+        element = globalElement;
+
+      }
+
       ArrayList<Double> q = new ArrayList<Double>();
 
       for (int i = 0; i < element.getIncidence().size(); i++) {
@@ -1168,16 +1638,19 @@ public class NewStressIntensityFactors {
 
       // Calculating the local derivatives:
 
-      double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
+      IPoint3d cartesianCoordsPoint = new IPoint3d();
+
+      cartesianCoordsPoint.setX(cartesianCoords.getElement(0));
+      cartesianCoordsPoint.setY(cartesianCoords.getElement(1));
+
+      IPoint3d naturalCoordsAux = element.getNaturalCoords(cartesianCoordsPoint);
+
+      double[] naturalCoords = naturalCoordsAux.getCoords();
 
       EnrichedShape shape;
 
-      if (this.getModel() instanceof XigaModel) {
-        shape = (EnrichedShapeXiga) element.getShape();
-      } else {
+      shape = (EnrichedShape) element.getShape();
 
-        shape = (EnrichedShape) element.getShape();
-      }
       IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
       // Local Derivatives - DL Matrix

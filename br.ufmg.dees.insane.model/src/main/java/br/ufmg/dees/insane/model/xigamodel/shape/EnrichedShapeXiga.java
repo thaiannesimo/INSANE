@@ -32,6 +32,11 @@ public class EnrichedShapeXiga extends EnrichedShape {
   
   @Override
   public IMatrix getShapeFunction(double[] g, Element e) {
+    
+    /*if(e.getLabel().equals("E45")) {
+      System.out.println("Aqui");
+    }*/
+    
 
     Element elementSon = e;
 
