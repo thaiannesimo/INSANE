@@ -252,7 +252,7 @@ public class NewLefmCrackGrowthByGfem {
     this.enrichmentRadius = enrichmentRadius;
     this.onlyODenrichments = onlyOD;
 
-    // Lins 2019 com enriquecimento mínimo: manter lins2019=true no SM e false
+    // Lins 2019 com enriquecimento mï¿½nimo: manter lins2019=true no SM e false
     // aqui GMF
     this.lins2019 = lins2019;
     this.buildNotch = buildNotch;
@@ -362,13 +362,13 @@ public class NewLefmCrackGrowthByGfem {
             if (this.isSubdivisionIntegration()) {
               if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setFullyDivided(true);
-                System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+//                System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
               } else if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setCrackTipInside(true);
-                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+//                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
               } else if (!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setCrackTipInside(true);
-                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+//                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
               }
               // BRUNA END
             }
@@ -401,7 +401,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (this.isSubdivisionIntegration()) {
                     if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
                       elements.get(i).setFullyDivided(true);
-                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+//                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
                     }
                     // BRUNA END
                   }
@@ -448,7 +448,7 @@ public class NewLefmCrackGrowthByGfem {
                   if (this.isSubdivisionIntegration()) {
                     if (ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
                       elements.get(i).setFullyDivided(true);
-                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+//                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
                     }
                     // BRUNA END
                   }
@@ -477,7 +477,7 @@ public class NewLefmCrackGrowthByGfem {
                 // BRUNA BEGIN
                 if (this.isSubdivisionIntegration()) {
                   elements.get(i).setFullyDivided(true);
-                  System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+//                  System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
                   // BRUNA END
                 }
                 break;
@@ -1239,7 +1239,7 @@ public class NewLefmCrackGrowthByGfem {
 
                     for (Element cloudElement : cloud) {
 
-                      // Garanto que os elementos da ponta não terão a ordem
+                      // Garanto que os elementos da ponta nï¿½o terï¿½o a ordem
                       // trocada para 12x12:
                       if (!this.elemDiscontinuity.contains(cloudElement)) {
                         this.elemDiscontinuity.add(cloudElement);
@@ -2687,7 +2687,7 @@ public class NewLefmCrackGrowthByGfem {
     double kI = 0.0;
     double kII = 0.0;
 
-    // Comentado em 01-07-21 para testar ciclos + aumento do domínio local
+    // Comentado em 01-07-21 para testar ciclos + aumento do domï¿½nio local
     // if (!this.isAdaptiveLocalModel) {
     // this.calculateStressIntensityFactors();
     // }
@@ -2985,9 +2985,9 @@ public class NewLefmCrackGrowthByGfem {
     // System.out.println(node.getLabel());
     // }
     // }
-    //
-    // System.out.println("\nNodes enriched with Crack Enrichment functions: " +
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+    
+     System.out.println("\nNodes enriched with Crack Enrichment functions: " +
+     nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;

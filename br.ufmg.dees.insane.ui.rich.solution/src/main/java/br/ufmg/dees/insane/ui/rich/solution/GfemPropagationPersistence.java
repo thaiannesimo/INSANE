@@ -50,77 +50,87 @@ public class GfemPropagationPersistence {
     int numberOfGlobalModels = smTest.getNumberOfGlobalModelFiles();
 
     for (int i = 0; i < numberOfGlobalModels; i++) {
-      // Fill global model
-      smTest.fillGlobalModel(i);
-      smTest.fillDualGlobalModel(i);
 
-      // SimulationManager
-      smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
-      smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-      smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+      for (int b = 0; b < 1; b++) {
+        // Fill global model
+        smTest.fillGlobalModel(i);
+        smTest.fillDualGlobalModel(i);
 
-      // SimulationManager
-      smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
-      smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-      smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
-      smTest.simulationManager.setGlobalSolverType(201);
+        // SimulationManager
+        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+        smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
 
-      // PROBLEMA ASSINT�TICO:
-      smTest.simulationManager.setLins2019(true);
-      smTest.simulationManager.setImposeAsymptoticSolution(true);
-      smTest.simulationManager.setMode(1);
-      // smTest.simulationManager.setMode(2);
-      // smTest.simulationManager.setMode(3);
-      //
-      smTest.simulationManager.setkIErrorEstimation(true);
-      // smTest.simulationManager.setkIIErrorEstimation(true);
+        // SimulationManager
+        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+        smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
+        smTest.simulationManager.setGlobalSolverType(201);
 
-      // smTest.simulationManager.setSprEstimator(true);
+        // PROBLEMA ASSINT�TICO:
+         smTest.simulationManager.setLins2019(true);
+         smTest.simulationManager.setImposeAsymptoticSolution(true);
+         smTest.simulationManager.setMode(1);
+        // smTest.simulationManager.setMode(2);
+        
+//        Manter ou alterar setInteractionIntegralElements, puxando da trinca do xml do global:
+//        smTest.simulationManager.setMode(3);
+//
+//        smTest.simulationManager.setCisalhamento(true);
+        //
+//        smTest.simulationManager.setkIErrorEstimation(true);
+         smTest.simulationManager.setkIErrorEstimation(true);
 
-      // simulationManager.setEnrichmentController(0.5);
-      // simulationManager.setIterMax(10);
-      // simulationManager.setGlobalErrorTolerance(0.02);
-      // simulationManager.setMaxPolyOrder(3);
-      //
-      // simulationManager.setOneLayerEnrichment(true);
-      // simulationManager.setTwoLayersEnrichment(true);
+//        if (b == 0) {
+//          smTest.simulationManager.setSprEstimator(true);
+//        }
 
-      // simulationManager.setMaxOrder(true);
-      // simulationManager.setMinOrder(true);
-      // simulationManager.setMixedOrder(true);
+//         smTest.simulationManager.setSprEstimator(true);
 
-      // simulationManager.setStableCrackEnrichmentsStrategy(true);
+        // simulationManager.setEnrichmentController(0.5);
+        // simulationManager.setIterMax(10);
+        // simulationManager.setGlobalErrorTolerance(0.02);
+        // simulationManager.setMaxPolyOrder(3);
+        //
+        // simulationManager.setOneLayerEnrichment(true);
+        // simulationManager.setTwoLayersEnrichment(true);
 
-      // simulationManager.setCrackFunctionsAdaptivity(true);
+        // simulationManager.setMaxOrder(true);
+        // simulationManager.setMinOrder(true);
+        // simulationManager.setMixedOrder(true);
 
-      // simulationManager.setCompleteShapeFunctions(true);
-      // simulationManager.setCompletePolynomials(true);
-      //
-      // simulationManager.setStablePoly(true);
+        // simulationManager.setStableCrackEnrichmentsStrategy(true);
 
-      // this.mesh20 = true;
-      // simulationManager.setLatexFigures(true);
-      smTest.simulationManager.setWriteOutputFile(true);
+        // simulationManager.setCrackFunctionsAdaptivity(true);
 
-      // Printing informations:
-      // if (simulationManager.isImposeAsymptoticSolution()) {
-      // System.out.println("Asymptotic problem, Mode: " +
-      // simulationManager.getMode());
-      //
-      //
-      // }
+        // simulationManager.setCompleteShapeFunctions(true);
+        // simulationManager.setCompletePolynomials(true);
+        //
+        // simulationManager.setStablePoly(true);
 
-      smTest.simulationManager.addObserver(p);
+        // this.mesh20 = true;
+        // simulationManager.setLatexFigures(true);
+        smTest.simulationManager.setWriteOutputFile(true);
 
-      // // Configuring persistence
-      p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
-      p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+        // Printing informations:
+        // if (simulationManager.isImposeAsymptoticSolution()) {
+        // System.out.println("Asymptotic problem, Mode: " +
+        // simulationManager.getMode());
+        //
+        //
+        // }
 
-      // Running tests
-      smTest.testGlobalLocal();
+        smTest.simulationManager.addObserver(p);
 
+        // // Configuring persistence
+        p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+        p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+        // Running tests
+        smTest.testGlobalLocal();
+
+      }
     }
-
   }
 
   // MAIN RAFAEL:

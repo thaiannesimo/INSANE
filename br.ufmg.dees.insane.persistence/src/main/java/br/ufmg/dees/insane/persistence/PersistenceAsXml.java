@@ -14747,7 +14747,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmNodeValues.addChild(elmPreVelocities);
         }
 
-        // GMF AQRUIVO DE SAÍDA SIMPLES
+        // GMF AQRUIVO DE SAï¿½DA SIMPLES
 
         // // Creating elements "Displacements"
         // if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {

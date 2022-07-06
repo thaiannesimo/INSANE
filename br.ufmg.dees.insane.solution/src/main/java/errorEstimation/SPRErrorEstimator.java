@@ -184,10 +184,10 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       double exactRelativeError = this.getGlobalExactRelativeError();
       this.setRelativeExactError(exactRelativeError);
       System.out.println("Relative global error (exact) = " + exactRelativeError);
-
+      this.calculateDIndex();
     }
 
-    this.calculateDIndex();
+    
 
     // Cloud error (used in the adaptive procedure):
     this.setCloudError();
@@ -494,6 +494,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
               } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 3) {
                 singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
+//                singularStresses = this.getSingularStressFieldMode2(cartesianCoords);
               }
               // Getting the singular stress field:
 

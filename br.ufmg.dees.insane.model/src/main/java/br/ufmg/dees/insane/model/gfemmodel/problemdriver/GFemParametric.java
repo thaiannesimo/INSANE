@@ -267,17 +267,14 @@ public class GFemParametric extends SolidMech {
             while (it.hasNext()) {
               ElementLoad el = it.next();
               EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-              //e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
-              
-           // colocar dual global como global de si mesmo para funcionar:
-//              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+
+              // Global enriquecido:
+              e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
+
+              // GFEM:
+              // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
             }
           }
-          // No local:
-//           if (((GFemElement)
-//           e).elementValuesContainsKey(GFemElement.KAPPA_PARAMETER)) {
-//           e1.add(((GFemElement) e).getRpmCauchy2());
-//           }
         }
 
         // teste = false
@@ -333,7 +330,7 @@ public class GFemParametric extends SolidMech {
 
       } else {
 
-//     sem a chave teste
+        // sem a chave teste
 
         // add Point Equivalent Node Values
         if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {

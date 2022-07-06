@@ -150,6 +150,22 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         this.calculateDualGlobalProblemError();
       }
 
+      
+//      Model dualGlobalModel = this.getGlobalLocalDataManager().getDualGlobalModel();
+//      double kI = 0.0;
+//      for (Element dualGlobalElement : dualGlobalModel.getElementsList()) {
+//        ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+//        for (Element localElement : localElements) {
+//          localElement.setElementValues("Teste", true);
+//          IVector k = localElement.getE();
+//          double kIElement = k.getElement(0);
+//          kI += kIElement;
+//        }
+//
+//      }
+//
+//      System.out.println(" K (Gratsh e Bathe) =" + kI);
+
       // CALCULATING THE GOAL ORIENTED ERROR:
       double goalOrientedError = 0.0;
       try {
@@ -172,8 +188,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         sendMessage();
       }
 
-      double k =0;
-      if(this.iskIErrorEstimation()) {
+      double k = 0;
+      if (this.iskIErrorEstimation()) {
         k = sifs.get(0);
       } else {
         k = sifs.get(1);
@@ -198,7 +214,29 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       double relativeEstimatedError = this.estimatedRelativeErrors.get(0);
 
-      System.out.println(k + " " + qEK + " " + kError + " " + relativeExactError + " " + relativeEstimatedError + " " + thetaGlobal + " " + goalOrientedError);
+      if (this.isLins2019()) {
+        System.out.println(k + " " + qEK + " " + kError + " " + relativeExactError + " " + relativeEstimatedError + " " + thetaGlobal + " " + goalOrientedError);
+
+      }
+      if (this.isCisalhamento()) {
+        // Traï¿½ï¿½o:
+
+        double goalOrientedK = 0.0;
+        double qE = 0.0;
+        double kerror = 0.0;
+
+        if (this.iskIErrorEstimation()) {
+          qE = 34.0 - k;
+          kerror = qE / 34.0;
+        } else {
+
+          qE = 4.55 - k;
+          kerror = qE / 4.55;
+        }
+
+        System.out.println(k + " " + qE + " " + kerror + " " + relativeEstimatedError + " " + goalOrientedError);
+
+      }
 
       long endTime = System.currentTimeMillis();
     }
@@ -329,9 +367,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     } catch (Exception e) {
       e.printStackTrace();
     }
-     if (this.isWriteOutputFile()) {
-     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-     }
+    if (this.isWriteOutputFile()) {
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    }
   }
 
   public void solveDualProblem() {
@@ -565,7 +603,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-      // Tirei o loop nos elementos filhos. Não vai funcionar a QoI, nesse
+      // Tirei o loop nos elementos filhos. Nï¿½o vai funcionar a QoI, nesse
       // formato, no global enriquecido:
 
       ListIterator<Degeneration> gns = element.getDegenerations().listIterator();
@@ -686,7 +724,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-      // Tirei o loop nos elementos filhos. Não vai funcionar a QoI, nesse
+      // Tirei o loop nos elementos filhos. Nï¿½o vai funcionar a QoI, nesse
       // formato, no global enriquecido:
 
       ListIterator<Degeneration> gns = element.getDegenerations().listIterator();
@@ -933,7 +971,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         stopGlobalError = this.checkGlobalError();
 
         if (this.isOneLayerEnrichment() || this.isTwoLayersEnrichment()) {
-          // Ao final da iteração, atualizar o grau de cada nó:
+          // Ao final da iteraï¿½ï¿½o, atualizar o grau de cada nï¿½:
           for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
             if (n.getPolyOrderCurrentIteration() != 0) {
@@ -1124,7 +1162,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         stopGlobalError = this.checkGlobalError();
 
         if (this.isOneLayerEnrichment()) {
-          // Ao final da iteração, atualizar o grau de cada nó:
+          // Ao final da iteraï¿½ï¿½o, atualizar o grau de cada nï¿½:
           for (Node n : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
             if (n.getPolyOrderCurrentIteration() != 0) {
@@ -1604,9 +1642,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-        // Considerando que o poly adaptativo foi adicionado por último: retiro
-        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-        // com função de trinca (processo p partindo de poly em todos os nós,
+        // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+        // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+        // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
         // por exemplo). Neste caso, os dof labels podem ficar com nomes
         // trocados. Mas o tamanho permanece certo.
         for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -1798,10 +1836,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
           int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-          // Considerando que o poly adaptativo foi adicionado por último:
+          // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo:
           // retiro
-          // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-          // com função de trinca (processo p partindo de poly em todos os nós,
+          // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+          // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
           // por exemplo). Neste caso, os dof labels podem ficar com nomes
           // trocados. Mas o tamanho permanece certo.
           for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -1955,7 +1993,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       // Getting the minimum order of the cloud:
       int minOrder = this.getMinimumPolyOrder(cloud);
 
-      // A ordem mínima já está calculada. Vou enriquecer apenas os nós que
+      // A ordem mï¿½nima jï¿½ estï¿½ calculada. Vou enriquecer apenas os nï¿½s que
       // possuem
       // essa ordem:
 
@@ -1966,7 +2004,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         if (previousOrder == minOrder) {
 
-          // Checar se o nó não foi enriquecido nessa mesma iteração,
+          // Checar se o nï¿½ nï¿½o foi enriquecido nessa mesma iteraï¿½ï¿½o,
           // considerando outra nuvem
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
@@ -2080,13 +2118,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
           int previousOrder = node.getPolynomialOrder();
 
-          // Subir 1 grau em todos os nós:
+          // Subir 1 grau em todos os nï¿½s:
           if (maxOrder < this.getMaxPolyOrder()) {
             this.enrichWithPolynomials(node, (maxOrder + 1));
             node.setEnrichedCurrentIteration(true);
           } else {
 
-            // Máxima ordem = 3: subir os nós com ordem menor para 3
+            // Mï¿½xima ordem = 3: subir os nï¿½s com ordem menor para 3
 
             if (previousOrder < this.getMaxPolyOrder()) {
               this.enrichWithPolynomials(node, 3);
@@ -2317,9 +2355,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-      // Considerando que o poly adaptativo foi adicionado por último: retiro
-      // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-      // com função de trinca (processo p partindo de poly em todos os nós,
+      // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+      // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+      // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
       // por exemplo). Neste caso, os dof labels podem ficar com nomes
       // trocados. Mas o tamanho permanece certo.
       for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -2499,9 +2537,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
         int previousNumberOfParam = previousPoly.getNumberOfParameters();
 
-        // Considerando que o poly adaptativo foi adicionado por último: retiro
-        // os últimos. Pode acontecer de um nó ter sido enriquecido por último
-        // com função de trinca (processo p partindo de poly em todos os nós,
+        // Considerando que o poly adaptativo foi adicionado por ï¿½ltimo: retiro
+        // os ï¿½ltimos. Pode acontecer de um nï¿½ ter sido enriquecido por ï¿½ltimo
+        // com funï¿½ï¿½o de trinca (processo p partindo de poly em todos os nï¿½s,
         // por exemplo). Neste caso, os dof labels podem ficar com nomes
         // trocados. Mas o tamanho permanece certo.
         for (int k = 0; k < (oldNumberOfDofs - 2 * previousNumberOfParam); k++) {
@@ -3288,7 +3326,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         }
       }
 
-      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + " }");
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteraï¿½ï¿½o " + iter + " }");
 
       System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
     }
@@ -3411,7 +3449,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
       //
 
-      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteração " + iter + " }");
+      System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{Iteraï¿½ï¿½o " + iter + " }");
 
       System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
     }
@@ -4240,7 +4278,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     }
 
     // Aqui: monta dL e dG de original shape funcion - usar o global (element),
-    // pois não
+    // pois nï¿½o
     // envolve enriquecimento.
 
     // Calculating the local derivatives:

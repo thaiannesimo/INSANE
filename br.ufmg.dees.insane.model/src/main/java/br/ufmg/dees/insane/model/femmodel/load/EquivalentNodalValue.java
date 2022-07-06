@@ -508,8 +508,11 @@ public abstract class EquivalentNodalValue {
       // 8x2:
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
       
-      Element dualGlobalElement = (Element) ((GFemElement)this.element).getElementValues("DUAL_GLOBAL_ELEMENT");
+      Element dualGlobalElement = this.element;
+      if(((GFemElement)this.element).isStep3()) {
+        dualGlobalElement = (Element) ((GFemElement)this.element).getElementValues("DUAL_GLOBAL_ELEMENT");
 
+      }
       // 8x1
       IVector nodalDisplacementsGlobalElm = new IVector(dualGlobalElement.getStateVariables());
 
@@ -926,7 +929,7 @@ public abstract class EquivalentNodalValue {
     // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
     // naturalCoordsInGlobalCoords, cN, incidence);
     IMatrix shape = ((EnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element);
-    // Aqui cN não é usada. Posso mandar qualquer uma:
+    // Aqui cN nï¿½o ï¿½ usada. Posso mandar qualquer uma:
     IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
     return n;
   }
@@ -963,7 +966,7 @@ public abstract class EquivalentNodalValue {
     // IVector shape = this.element.getShape().getShapeFunction(naturalCoords,
     // naturalCoordsInGlobalCoords, cN, incidence);
     IMatrix shape = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
-    // Aqui cN não é usada. Posso mandar qualquer uma:
+    // Aqui cN nï¿½o ï¿½ usada. Posso mandar qualquer uma:
     IMatrix n = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
     return n;
   }

@@ -137,11 +137,11 @@ public class LocalSetuperGfem extends LocalSetuper {
     //BooleanPointValues newRestraints = new BooleanPointValues();
     //for (int j = 0; j < dofLabels; j++) {
     // newRestraints.addPointValue(true);
-    //}
+    // }
     // n.setNodeValues(Node.RESTRAINTS, newRestraints);
     // }
     // break;
-    //}
+    // }
 
     // Setting the global element and the boundary information:
     this.setGlobalElementAndBoundaryInfo();
@@ -930,6 +930,67 @@ public class LocalSetuperGfem extends LocalSetuper {
       ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
       localDomain.addAll(aux4);
       localDomain.addAll(boundary5);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
+
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);
+    }
+    // 4) ENRICHMENT ZONE + 4 LAYERS
+    else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_6Layers")) {
+
+      if (simulationManager.isA1Strategy()) {
+
+        enrZone = this.selectEnrichmentZone_A1();
+      } else {
+
+        enrZone = this.getCrackedElements();
+      }
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
+      ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+      ArrayList<Element> aux1 = new ArrayList<Element>();
+      aux1.addAll(enrZone);
+      aux1.addAll(boundary);
+
+      ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+      ArrayList<Element> aux2 = new ArrayList<Element>();
+      aux2.addAll(aux1);
+      aux2.addAll(boundary2);
+
+      ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+      ArrayList<Element> aux3 = new ArrayList<Element>();
+      aux3.addAll(aux2);
+      aux3.addAll(boundary3);
+
+      ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+      ArrayList<Element> aux4 = new ArrayList<Element>();
+      aux4.addAll(aux3);
+      aux4.addAll(boundary4);
+
+      ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+
+      ArrayList<Element> aux5 = new ArrayList<Element>();
+      aux5.addAll(aux4);
+      aux5.addAll(boundary5);
+
+      ArrayList<Element> boundary6 = this.getBoundaryLayer(aux5);
+      
+      ArrayList<Element> aux6 = new ArrayList<Element>();
+      aux6.addAll(aux5);
+      aux6.addAll(boundary6);
+
+      ArrayList<Element> boundary7 = this.getBoundaryLayer(aux6);
+
+      localDomain.addAll(aux6);
+      localDomain.addAll(boundary7);
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
