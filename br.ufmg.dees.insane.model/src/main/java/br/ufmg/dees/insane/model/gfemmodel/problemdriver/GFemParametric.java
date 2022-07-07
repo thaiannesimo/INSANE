@@ -272,7 +272,7 @@ public class GFemParametric extends SolidMech {
               e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
 
               // GFEM:
-              // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+//               e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
             }
           }
         }

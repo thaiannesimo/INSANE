@@ -1515,6 +1515,7 @@
         <xs:element minOccurs="0" ref="IntVarLabels" />
         <xs:element minOccurs="0" ref="DualIntVarLabels" />
         <xs:element minOccurs="0" ref="ErrorLabels" />
+         <xs:element minOccurs="0" ref="DualErrorLabels" />
         <xs:element minOccurs="0" ref="GoalOrientedErrorLabels" />
         <xs:element minOccurs="0" ref="ExactErrorLabels" />
         <xs:element minOccurs="0" ref="LocalDomainLabels" />
@@ -1530,6 +1531,7 @@
   <xs:element name="IntVarLabels" type="xs:string" />
   <xs:element name="DualIntVarLabels" type="xs:string" />
   <xs:element name="ErrorLabels" type="xs:string" />
+   <xs:element name="DualErrorLabels" type="xs:string" />
   <xs:element name="GoalOrientedErrorLabels" type="xs:string" />
   <xs:element name="ExactErrorLabels" type="xs:string" />
    <xs:element name="LocalDomainLabels" type="xs:string" />
@@ -1715,6 +1717,7 @@
         <xs:element minOccurs="0" ref="NodalTemperatureGradient" />
         <xs:element minOccurs="0" ref="NodalThermalFlux" />
         <xs:element minOccurs="0" ref="NodalErrorEnergyNorm" />
+         <xs:element minOccurs="0" ref="NodalErrorEnergyNormDualProblem" />
          <xs:element minOccurs="0" ref="NodalErrorGoalOriented" />
         <xs:element minOccurs="0" ref="ExactNodalErrorEnergyNorm" />
         <xs:element minOccurs="0" ref="NodalLocalDomain" />
@@ -1733,6 +1736,7 @@
   <xs:element name="NodalTemperatureGradient" type="xs:string" />
   <xs:element name="NodalThermalFlux" type="xs:string" />
   <xs:element name="NodalErrorEnergyNorm" type="xs:string" />
+   <xs:element name="NodalErrorEnergyNormDualProblem" type="xs:string" />
     <xs:element name="NodalErrorGoalOriented" type="xs:string" />
   <xs:element name="ExactNodalErrorEnergyNorm" type="xs:string" />
    <xs:element name="NodalLocalDomain" type="xs:string" />

@@ -54,12 +54,14 @@ import org.apache.axiom.om.OMElement;
 
 /**
  * FillHedsFromElementsData class.
+ * 
  * @author Samuel Silva Penna
  */
 public class FillHedsFromElementsData {
 
   /**
    * fillElementsListFromFile.
+   * 
    * @param elementListElement xmlElement
    * @param ns namespace
    * @param heModel data structure.
@@ -78,16 +80,17 @@ public class FillHedsFromElementsData {
     StringPointValues intDualVar = new StringPointValues();
     StringPointValues damageVar = new StringPointValues();
     StringPointValues constVar = new StringPointValues();
-//    GMF BEGIN
+    // GMF BEGIN
     StringPointValues errorVar = new StringPointValues();
+    StringPointValues dualErrorVar = new StringPointValues();
     StringPointValues exactErrorVar = new StringPointValues();
     StringPointValues localDomainVar = new StringPointValues();
     StringPointValues localEffectivityVar = new StringPointValues();
     StringPointValues recovErrorVar = new StringPointValues();
-    
+
     StringPointValues geErrorVar = new StringPointValues();
-    
-//    GMF END
+
+    // GMF END
     ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
     try {
       String text;
@@ -1061,10 +1064,8 @@ public class FillHedsFromElementsData {
               }
               createFace(heModel, vList, label, solid);
 
-            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("BemElement.BemCell.BQ1") 
-                || elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("BemConstantElement.BemCell.BQ1")) {
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemCell.BQ1")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemConstantElement.BemCell.BQ1")) {
               solid.setValue("Shape", "BQ1");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
@@ -1105,7 +1106,7 @@ public class FillHedsFromElementsData {
               createFace(heModel, vList, label, solid);
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BU1")) {
-              //TODO
+              // TODO
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BL2")) {
               solid.setValue("Shape", "BL2");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1295,10 +1296,11 @@ public class FillHedsFromElementsData {
             intVar = new StringPointValues();
             intDualVar = new StringPointValues();
             errorVar = new StringPointValues();
+            dualErrorVar = new StringPointValues();
             localEffectivityVar = new StringPointValues();
             recovErrorVar = new StringPointValues();
             geErrorVar = new StringPointValues();
-            
+
             // Read <ElementInternalValues>
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
             if (!(xmlElement == null)) {
@@ -1325,9 +1327,9 @@ public class FillHedsFromElementsData {
                     intDualVar.addPointValue(stk.nextToken());
                   }
                 } // End of <IntVarLabels>
-                
-//                GMF BEGIN
-             // Read <ErrorLabels>
+
+                // GMF BEGIN
+                // Read <ErrorLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ErrorLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1336,7 +1338,17 @@ public class FillHedsFromElementsData {
                     errorVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ErrorLabels>
-                
+
+                // Read <ErrorLabels>
+                if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualErrorLabels"))) {
+                  text = elmIntVal.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dualErrorVar.addPointValue(stk.nextToken());
+                  }
+                } // End of <ErrorLabels>
+
                 // Read <GoalOrientedErrorLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("GoalOrientedErrorLabels"))) {
                   text = elmIntVal.getText().trim();
@@ -1346,9 +1358,8 @@ public class FillHedsFromElementsData {
                     geErrorVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ErrorLabels>
-                
-                
-             // Read <ExactErrorLabels>
+
+                // Read <ExactErrorLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ExactErrorLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1357,7 +1368,7 @@ public class FillHedsFromElementsData {
                     exactErrorVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ExactErrorLabels>
-                
+
                 // Read <ExactErrorLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("LocalDomainLabels"))) {
                   text = elmIntVal.getText().trim();
@@ -1367,8 +1378,8 @@ public class FillHedsFromElementsData {
                     localDomainVar.addPointValue(stk.nextToken());
                   }
                 } // End of <ExactErrorLabels>
-                
-             // Read <LocalEffectivity>
+
+                // Read <LocalEffectivity>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("LocalEffectivityLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1377,9 +1388,8 @@ public class FillHedsFromElementsData {
                     localEffectivityVar.addPointValue(stk.nextToken());
                   }
                 } // End of <LocalEffectivity>
-                
-                
-             // Read <RecovSolutionError>
+
+                // Read <RecovSolutionError>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("RecovSolutionErrorLabels"))) {
                   text = elmIntVal.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1388,7 +1398,7 @@ public class FillHedsFromElementsData {
                     recovErrorVar.addPointValue(stk.nextToken());
                   }
                 } // End of <RecovSolutionError>
-//                GMF END
+                // GMF END
 
                 // Read <DamageVarLabels>
                 if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
@@ -1573,200 +1583,232 @@ public class FillHedsFromElementsData {
                       }
                     } // End of <NodalGeneralizedDamage>
 
-//                  GMF BEGIN
-               // Read <NodalErrorEnergyNorm>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorEnergyNorm"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = errorVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
+                    // GMF BEGIN
+                    // Read <NodalErrorEnergyNorm>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorEnergyNorm"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = errorVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
 
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
                       }
+                    } // End of <NodalErrorEnergyNorm>
 
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
+                    // Read <NodalErrorEnergyNormDualProblem>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorEnergyNormDualProblem"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = dualErrorVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
                       }
+                    } // End of <NodalErrorEnergyNormDualProblem>
 
+                    // Read <NodalErrorGoalOriented>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorGoalOriented"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = geErrorVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
+                      }
+                    } // End of <NodalErrorGoalOriented>
+
+                    // Read <ExactNodalErrorEnergyNorm>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("ExactNodalErrorEnergyNorm"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = exactErrorVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
+                      }
+                    } // End of <ExactNodalErrorEnergyNorm>
+
+                    // Read <ExactNodalErrorEnergyNorm>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalDomain"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = localDomainVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
+                      }
+                    } // End of <ExactNodalErrorEnergyNorm>
+
+                    // Read <NodalLocalEffectivityIndex>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalEffectivityIndex"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = localEffectivityVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
+                      }
                     }
-                  } // End of <NodalErrorEnergyNorm>
-                  
-                  // Read <NodalErrorGoalOriented>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalErrorGoalOriented"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = geErrorVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
 
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
+                    // Read <NodalRecovSolutionError>
+                    if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalRecovSolutionError"))) {
+                      text = elmNode.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        String key = recovErrorVar.getPointValue(i);
+                        double token = Double.parseDouble(stk.nextToken());
+
+                        if (v.getValues().containsKey(key)) {
+                          double value = (Double) v.getValue(key) + token;
+                          v.setValue(key, value);
+                        } else {
+                          double value = token;
+                          v.setValue(key, value);
+                        }
+
+                        if (solid.getValues().containsKey(key)) {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        } else {
+                          double value = token;
+                          ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+                          elmDualIntVar.add(value);
+                          solid.setValue(key, elmDualIntVar);
+                        }
+
                       }
-
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      }
-
                     }
-                  } // End of <NodalErrorGoalOriented>
-                  
-                  // Read <ExactNodalErrorEnergyNorm>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("ExactNodalErrorEnergyNorm"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = exactErrorVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
-
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
-                      }
-
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      }
-
-                    }
-                  } // End of <ExactNodalErrorEnergyNorm>
-                  
-                  // Read <ExactNodalErrorEnergyNorm>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalDomain"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = localDomainVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
-
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
-                      }
-
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      }
-
-                    }
-                  } // End of <ExactNodalErrorEnergyNorm>
-                  
-               // Read <NodalLocalEffectivityIndex>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalLocalEffectivityIndex"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = localEffectivityVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
-
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
-                      }
-
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      }
-
-                    }
-                  } 
-                  
-                  // Read <NodalRecovSolutionError>
-                  if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalRecovSolutionError"))) {
-                    text = elmNode.getText().trim();
-                    StringTokenizer stk = new StringTokenizer(text, " \t");
-                    int cont = stk.countTokens();
-                    for (int i = 0; i < cont; i++) {
-                      String key = recovErrorVar.getPointValue(i);
-                      double token = Double.parseDouble(stk.nextToken());
-
-                      if (v.getValues().containsKey(key)) {
-                        double value = (Double) v.getValue(key) + token;
-                        v.setValue(key, value);
-                      } else {
-                        double value = token;
-                        v.setValue(key, value);
-                      }
-
-                      if (solid.getValues().containsKey(key)) {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      } else {
-                        double value = token;
-                        ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-                        elmDualIntVar.add(value);
-                        solid.setValue(key, elmDualIntVar);
-                      }
-
-                    }
-                  } 
-                }
-//                  GMF END
+                  }
+                  // GMF END
 
                 } // End of <ElmNode>
 
@@ -2005,8 +2047,10 @@ public class FillHedsFromElementsData {
   }
 
   /**
-   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
-   * the face are filled, as well as the half-Edges list and Loops list. At last the face is added in the model.
+   * The method fill a face through their vertices and the face id and put it in
+   * the planar subdivision. Edges list of the face are filled, as well as the
+   * half-Edges list and Loops list. At last the face is added in the model.
+   * 
    * @param heModel data structure.
    * @param vertices The List of vertices of this face.
    * @param faceId The identification of this face.
@@ -2086,6 +2130,7 @@ public class FillHedsFromElementsData {
 
   /**
    * Returns the vertex.
+   * 
    * @param solid The heds.
    * @param id The vertex identification.
    * @return the specified vertex
@@ -2102,6 +2147,7 @@ public class FillHedsFromElementsData {
 
   /**
    * Returns the vertex.
+   * 
    * @param vertices the vertices list.
    * @param id The vertex identification.
    * @return the specified vertex
@@ -2117,7 +2163,9 @@ public class FillHedsFromElementsData {
   }
 
   /**
-   * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
+   * The method check if a vertex exist in a linkedList. If they are equals
+   * return true if are not return false.
+   * 
    * @param vertex The vertex.
    * @param verticesList The linkedList
    * @return compare true or false.
@@ -2137,7 +2185,9 @@ public class FillHedsFromElementsData {
   }
 
   /**
-   * The method search in a linkedList a vertex equals to the vertex passed as parameter.
+   * The method search in a linkedList a vertex equals to the vertex passed as
+   * parameter.
+   * 
    * @param vertex The vertex
    * @param verticesList The linkedList
    * @return The vertex founded
@@ -2157,7 +2207,9 @@ public class FillHedsFromElementsData {
   }
 
   /**
-   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * The method check if an edges exist in a linkedlist. If they are equals
+   * return true if are not return false.
+   * 
    * @param edge The edge.
    * @param edgesList The linkedList.
    * @return compare true or false.
@@ -2179,7 +2231,9 @@ public class FillHedsFromElementsData {
   }
 
   /**
-   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * The method search in a linkedList an edge equals to the edge passed as
+   * parameter.
+   * 
    * @param edge The edge.
    * @param edgesList The linkedList.
    * @return The edge founded.

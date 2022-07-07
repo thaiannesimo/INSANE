@@ -242,7 +242,13 @@ public class GFemModel extends FemModel {
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       GFemElement elem = (GFemElement) j.next();
-      elem.clearErrorDofsZZBD();
+      
+      if(this.isDualProblem()) {
+        elem.clearErrorDofsZZBDDualProblem();
+      }else {
+        elem.clearErrorDofsZZBD();
+      }
+      
     }
 
   }

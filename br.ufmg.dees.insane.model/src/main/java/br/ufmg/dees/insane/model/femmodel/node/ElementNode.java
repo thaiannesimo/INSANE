@@ -71,6 +71,7 @@ public class ElementNode extends Node implements java.io.Serializable {
   
 //  GMF BEGIN
   public static final String ERROR_ENERGY_NORM = "ERROR_ENERGY_NORM";
+  public static final String ERROR_ENERGY_NORM_DUAL_PROBLEM = "ERROR_ENERGY_NORM_DUAL_PROBLEM";
   
   public static final String EXACT_ERROR = "EXACT_ERROR";
   

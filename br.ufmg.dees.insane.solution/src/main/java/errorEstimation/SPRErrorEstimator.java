@@ -289,12 +289,12 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         // The local element must call this method, with its natural
         // coordinates.
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+//        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+//          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+//        } else {
 
           stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+//        }
 
         // 2) Getting the recovered stresses:
 
@@ -729,15 +729,15 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           }
 
           IVector aproxStresses = null;
-          if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-            // Aqui eu passo o global dual para ter acesso �s tens�es:
-            try {
-              aproxStresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-            } catch (Exception e) {
-              // TODO Auto-generated catch block
-              e.printStackTrace();
-            }
-          } else {
+//          if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+//            // Aqui eu passo o global dual para ter acesso �s tens�es:
+//            try {
+//              aproxStresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+//            } catch (Exception e) {
+//              // TODO Auto-generated catch block
+//              e.printStackTrace();
+//            }
+//          } else {
 
             try {
               aproxStresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
@@ -745,7 +745,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
               // TODO Auto-generated catch block
               e.printStackTrace();
             }
-          }
+//          }
 
           IVector smoothStresses = aproxStresses;
 
@@ -1176,12 +1176,12 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+//        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+//          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+//        } else {
 
           stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+//        }
 
         // 2) Getting the exact stresses:
 

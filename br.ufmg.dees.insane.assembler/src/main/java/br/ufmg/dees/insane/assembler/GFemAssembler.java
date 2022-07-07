@@ -542,10 +542,14 @@ public class GFemAssembler extends FemAssembler {
 
       IVector e = new IVector(this.getSizeOfXu());
 
-      if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_ELEMENT)) {
+      if (((GFemElement) element).elementValuesContainsKey(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT)) {
+        
+        if((Boolean)((GFemElement) element).getElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT) == true) {
+          e = ((GFemElement) element).getEDualProblem();
+        }
 //        System.out.println(element.getLabel());
 
-        e = ((GFemElement) element).getEDualProblem();
+        
 
       }
 

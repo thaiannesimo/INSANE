@@ -95,6 +95,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   // gmf:
   private int ngl;
+  private IMatrix cuu ;
 
   @Override
   public Assembler getAssembler() {
@@ -150,6 +151,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
+      this.setCuu(cuu);
 
       this.ngl = cuu.getNumRow();
       // //GMF
@@ -505,6 +507,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   public void setNgl(int ngl) {
     this.ngl = ngl;
+  }
+
+  public IMatrix getCuu() {
+    return cuu;
+  }
+
+  public void setCuu(IMatrix cuu) {
+    this.cuu = cuu;
   }
 
 }

@@ -196,6 +196,7 @@ public class Node extends IPoint3d {
    * sigma_xx) //GMF
    */
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
+  public static final String DUAL_NODAL_PARAM_ZZBD_1 = "DUAL_NODAL_PARAM_ZZBD_1";
 
   public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
 
@@ -204,6 +205,7 @@ public class Node extends IPoint3d {
    * sigma_yy//GMF
    */
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
+  public static final String DUAL_NODAL_PARAM_ZZBD_2 = "DUAL_NODAL_PARAM_ZZBD_2";
   public static final String NODAL_PARAM_SPR_2 = "NODAL_PARAM_SPR_2";
 
   /**
@@ -211,9 +213,11 @@ public class Node extends IPoint3d {
    * sigma_xy)//GMF
    */
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
+  public static final String DUAL_NODAL_PARAM_ZZBD_3 = "DUAL_NODAL_PARAM_ZZBD_3";
   public static final String NODAL_PARAM_SPR_3 = "NODAL_PARAM_SPR_3";
 
   public static final String DUAL_PROBLEM_PARAM = "DUAL_PROBLEM_PARAM";
+  public static final String DUAL_PROBLEM_STATE_VARIABLES = "DUAL_PROBLEM_STATE_VARIABLES";
 
   private int polynomialOrder = 0;
 
@@ -573,6 +577,7 @@ public class Node extends IPoint3d {
   public void init(PointValues dofLabels) {
     this.setNodeValues(DOF_LABELS, dofLabels);
     DoublePointValues stateVar = new DoublePointValues();
+    DoublePointValues dualStateVar = new DoublePointValues();
     // DoublePointValues derivedStateVar = new DoublePointValues();
     // DoublePointValues secondDerivedStateVar = new DoublePointValues();
     // DoublePointValues dualVar = new DoublePointValues();
@@ -580,6 +585,7 @@ public class Node extends IPoint3d {
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabels.getSize(); i++) {
       stateVar.addPointValue(0.0);
+      dualStateVar.addPointValue(0.0);
       // derivedStateVar.addPointValue(0.0);
       // secondDerivedStateVar.addPointValue(0.0);
       // dualVar.addPointValue(0.0);
@@ -587,6 +593,7 @@ public class Node extends IPoint3d {
       equations.addPointValue(0);
     }
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+    this.setNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES,dualStateVar);
     // this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
     // this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE,
     // secondDerivedStateVar);
@@ -604,7 +611,7 @@ public class Node extends IPoint3d {
   public void initErrorZZBD(PointValues dofLabelsError) {
 
     this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
-    // System.out.println("Nó: " + this.getLabel());
+    // System.out.println("Nï¿½: " + this.getLabel());
     // for(int i=0; i <dofLabelsError.getSize(); i++) {
     // System.out.println(dofLabelsError.getStringPointValue(i));
     // }
@@ -612,6 +619,10 @@ public class Node extends IPoint3d {
     DoublePointValues nodalParam1 = new DoublePointValues();
     DoublePointValues nodalParam2 = new DoublePointValues();
     DoublePointValues nodalParam3 = new DoublePointValues();
+    
+    DoublePointValues dualNodalParam1 = new DoublePointValues();
+    DoublePointValues dualNodalParam2 = new DoublePointValues();
+    DoublePointValues dualNodalParam3 = new DoublePointValues();
 
     IntPointValues equations = new IntPointValues();
     for (int i = 0; i < dofLabelsError.getSize(); i++) {
@@ -624,8 +635,44 @@ public class Node extends IPoint3d {
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_1, nodalParam1);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_2, nodalParam2);
     this.setNodeValues(Node.NODAL_PARAM_ZZBD_3, nodalParam3);
+    
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_1, dualNodalParam1);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_2, dualNodalParam2);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_3, dualNodalParam3);
   }
 
+  /**
+   * The method initializes the unknown variables of the node for error
+   * calculation by the ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void initErrorZZBDDualProblem(PointValues dofLabelsError) {
+
+    this.setNodeValues(DOF_LABELS_ERROR, dofLabelsError);
+    // System.out.println("Nï¿½: " + this.getLabel());
+    // for(int i=0; i <dofLabelsError.getSize(); i++) {
+    // System.out.println(dofLabelsError.getStringPointValue(i));
+    // }
+
+    
+    DoublePointValues dualNodalParam1 = new DoublePointValues();
+    DoublePointValues dualNodalParam2 = new DoublePointValues();
+    DoublePointValues dualNodalParam3 = new DoublePointValues();
+
+    IntPointValues equations = new IntPointValues();
+    for (int i = 0; i < dofLabelsError.getSize(); i++) {
+      equations.addPointValue(0);
+      dualNodalParam1.addPointValue(0.0);
+      dualNodalParam2.addPointValue(0.0);
+      dualNodalParam3.addPointValue(0.0);
+    }
+    this.setNodeValues(Node.EQUATIONS_ERROR, equations);
+    
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_1, dualNodalParam1);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_2, dualNodalParam2);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_3, dualNodalParam3);
+  }
   public void initErrorSPR() {
 
     StringPointValues dofLabelsError = new StringPointValues();
@@ -635,7 +682,7 @@ public class Node extends IPoint3d {
     dofLabelsError.addPointValue("D3");
 
     this.setNodeValues(DOF_LABELS_ERROR_SPR, dofLabelsError);
-    // System.out.println("Nó: " + this.getLabel());
+    // System.out.println("Nï¿½: " + this.getLabel());
     // for(int i=0; i <dofLabelsError.getSize(); i++) {
     // System.out.println(dofLabelsError.getStringPointValue(i));
     // }

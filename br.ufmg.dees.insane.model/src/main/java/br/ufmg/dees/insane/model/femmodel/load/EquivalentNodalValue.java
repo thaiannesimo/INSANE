@@ -438,7 +438,7 @@ public abstract class EquivalentNodalValue {
       IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
       // 8x1
-      IVector nodalDisplacementsGlobalElm = new IVector(element.getStateVariables());
+      IVector nodalDisplacementsGlobalElm = new IVector(((GFemElement) element).getDualElementStateVariables());
 
       // The global displacements in the integration point: [u,v]: 2x1
       IVector dualU = n.mul(nodalDisplacementsGlobalElm);
@@ -510,11 +510,11 @@ public abstract class EquivalentNodalValue {
       
       Element dualGlobalElement = this.element;
       if(((GFemElement)this.element).isStep3()) {
-        dualGlobalElement = (Element) ((GFemElement)this.element).getElementValues("DUAL_GLOBAL_ELEMENT");
+        dualGlobalElement = (Element) ((GFemElement)this.element).getElementValues("GLOBAL_ELEMENT");
 
       }
       // 8x1
-      IVector nodalDisplacementsGlobalElm = new IVector(dualGlobalElement.getStateVariables());
+      IVector nodalDisplacementsGlobalElm = new IVector(((GFemElement) dualGlobalElement).getDualElementStateVariables());
 
       // The global displacements in the integration point: [u,v]: 2x1
       IVector dualU = n.mul(nodalDisplacementsGlobalElm);

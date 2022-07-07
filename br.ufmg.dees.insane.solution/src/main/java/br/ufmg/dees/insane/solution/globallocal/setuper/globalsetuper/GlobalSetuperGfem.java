@@ -128,7 +128,69 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       if (cont > 0 && cont != element.getIncidence().size()) {
         // Required in the problem driver:
-        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
+        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
+        ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
+        ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+        ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
+
+        int mode = 0;
+        if (this.simulationManager.getMode() == 3) {
+          if (this.simulationManager.iskIErrorEstimation()) {
+            mode = 1;
+          } else if (this.simulationManager.iskIIErrorEstimation()) {
+            mode = 2;
+          }
+
+        } else if (this.simulationManager.getMode() == 2) {
+          mode = 2;
+        }
+
+        else {
+          mode = 1;
+        }
+        ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE, mode);
+      }
+    }
+
+  }
+
+  /**
+   * Sets the elements involved in the interaction integral calculation of the
+   * dual problem.
+   */
+  public void setInteractionIntegralElements2() {
+
+    Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
+    IPoint3d crackTipPoint = crack.getLastPoint();
+
+    double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
+    double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
+
+    double radius = this.getRadius();
+
+    for (Element element : globalModel.getElementsList()) {
+
+      int cont = 0;
+
+      for (int i = 0; i < element.getIncidence().size(); i++) {
+
+        double xp = element.getIncidence().get(i).getX();
+        double yp = element.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          cont++;
+
+        }
+      }
+
+      if (cont > 0 && cont != element.getIncidence().size()) {
+        // Required in the problem driver:
+        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
@@ -192,7 +254,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       if (cont > 0 && cont != dualGlobalElement.getIncidence().size()) {
         // Required in the problem driver:
-        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.CRACK, crack);
@@ -244,6 +306,117 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
 
       }
+    }
+
+  }
+
+  /**
+   * Sets the elements involved in the interaction integral calculation of the
+   * dual problem.
+   */
+  public void setInteractionIntegralElementsDualEnrichedGlobalModel2() {
+
+    // Precisa ser chamado ap�s setLocalElementsStep3
+
+    Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0);
+    IPoint3d crackTipPoint = crack.getLastPoint();
+
+    double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
+    double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
+
+    double radius = this.getRadiusDualEnrichedGlobalModel();
+
+    for (Element dualGlobalElement : globalModel.getElementsList()) {
+
+      int cont = 0;
+
+      for (int i = 0; i < dualGlobalElement.getIncidence().size(); i++) {
+
+        double xp = dualGlobalElement.getIncidence().get(i).getX();
+        double yp = dualGlobalElement.getIncidence().get(i).getY();
+
+        double rad = Math.sqrt(Math.pow((crackTipPoint.getX() - xp), 2) + Math.pow((crackTipPoint.getY() - yp), 2));
+
+        if (rad <= radius) {
+          cont++;
+
+        }
+      }
+
+      if (cont > 0 && cont != dualGlobalElement.getIncidence().size()) {
+        // Required in the problem driver:
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_E, e);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+
+        int mode = 0;
+        if (this.simulationManager.getMode() == 3) {
+          if (this.simulationManager.iskIErrorEstimation()) {
+            mode = 1;
+          } else if (this.simulationManager.iskIIErrorEstimation()) {
+            mode = 2;
+          }
+
+        } else if (this.simulationManager.getMode() == 2) {
+          mode = 2;
+        }
+
+        else {
+          mode = 1;
+        }
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+
+        // Armanezar tamb�m nos elementos filhos e no elemento global- mesmo se
+        // for ele mesmo.
+        // Ser�o usados em GFemParametric getEDualProblem()
+
+        ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+
+        for (Element localElement : localElements) {
+          // ((GFemElement)
+          // dualLocalElement).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT,
+          // true);
+          ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_E, e);
+          ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+          ((GFemElement) localElement).setElementValues(GFemElement.CRACK, crack);
+          ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+          ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+
+          if (((GFemElement) localElement).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+            Element globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+
+            ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_E, e);
+            ((GFemElement) globalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
+            ((GFemElement) globalElement).setElementValues(GFemElement.CRACK, crack);
+            ((GFemElement) globalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
+            ((GFemElement) globalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+          }
+
+        }
+
+      }
+    }
+
+  }
+
+  /**
+   * Sets the elements involved in the interaction integral calculation of the
+   * dual problem.
+   */
+  public void eraseInteractionIntegralElementsDualEnrichedGlobalModel2() {
+
+    // Precisa ser chamado ap�s setLocalElementsStep3
+
+    Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
+
+    for (Element dualGlobalElement : globalModel.getElementsList()) {
+
+      ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, false);
+
     }
 
   }
@@ -419,7 +592,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (simulationManager.isTransferRecovSolution()) {
         ((GFemElement) globalElement).setTransferRecovSolution(true);
         if (simulationManager.isSprEstimator()) {
-           ((GFemElement) globalElement).setTransferRecovSPR(true);
+          ((GFemElement) globalElement).setTransferRecovSPR(true);
         }
 
       }
@@ -1215,6 +1388,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
+          DoublePointValues dualStateVariable = new DoublePointValues();
+
 
           if (numberOfEnrichTypes == 1) {
 
@@ -1240,7 +1415,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             // 1st dof
             double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-
             stateVariable.addDoublePointValue(0, stateVar);
 
             // 2nd dof
@@ -1248,6 +1422,20 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             stateVariable.addDoublePointValue(1, stateVar);
 
             currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+            
+            if(currentNode.nodeValuesContainsKey(Node.DUAL_PROBLEM_STATE_VARIABLES)) {
+              
+           // 1st dof
+              double dualStateVar = currentNode.getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(0);
+              dualStateVariable.addDoublePointValue(0, dualStateVar);
+
+              // 2nd dof
+              dualStateVar = currentNode.getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(1);
+              dualStateVariable.addDoublePointValue(1, dualStateVar);
+
+              currentNode.setNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES, dualStateVariable);
+              
+            }
 
           } else {
             StringPointValues newDofLabel = new StringPointValues();
@@ -1271,13 +1459,33 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             // 2nd dof
             stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
             stateVariable.addDoublePointValue(1, stateVar);
-            ;
 
             for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
               stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
             }
 
             currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+            
+            if(currentNode.nodeValuesContainsKey(Node.DUAL_PROBLEM_STATE_VARIABLES)) {
+              
+              // 1st dof
+              double dualStateVar = currentNode.getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(0);
+              dualStateVariable.addDoublePointValue(0, dualStateVar);
+
+              // 2nd dof
+              dualStateVar = currentNode.getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(1);
+              dualStateVariable.addDoublePointValue(1, dualStateVar);
+
+              for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+                dualStateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(k));
+              }
+
+              currentNode.setNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES, dualStateVariable);
+              
+            }
+            
+            
+            
 
             BooleanPointValues newRestraints = new BooleanPointValues();
 
@@ -2421,7 +2629,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
     // elemento que cont�m a ponta
 
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getDualGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
     double radiusMultiplier = crack.getIntegralRadiusMultiplier();
 
     // Element e = this.getCrackTipElement();

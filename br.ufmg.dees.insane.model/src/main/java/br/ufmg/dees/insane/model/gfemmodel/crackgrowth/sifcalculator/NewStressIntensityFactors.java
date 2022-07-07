@@ -882,13 +882,13 @@ public class NewStressIntensityFactors {
         // C�lculo de tens�es no problema global enriquecido: chamar usando o
         // elemento filho, com o ponto de gauss do filho:
 
-        if (((GFemModel) this.getModel()).isDualProblem()) {
-          sigma = ((GFemElement) element).getPointDualInternalVariablesDualEnriched(naturalCoords);
-        }
-
-        else {
+//        if (((GFemModel) this.getModel()).isDualProblem()) {
+//          sigma = ((GFemElement) element).getPointDualInternalVariablesDualEnriched(naturalCoords);
+//        }
+//
+//        else {
           sigma = element.getPointDualInternalVariables(naturalCoords);
-        }
+//        }
 
       } catch (Exception e) {
         e.printStackTrace();

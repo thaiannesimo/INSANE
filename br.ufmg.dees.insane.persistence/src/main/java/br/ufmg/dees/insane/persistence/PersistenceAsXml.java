@@ -12519,6 +12519,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             elmInternalValues.addChild(errorLabels);
           }
+          
+       // Creating elements "DualErrorLabels"
+          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+            OMElement errorLabels = fac.createOMElement("DualErrorLabels", omNs);
+            String[] errorLabels2 = new String[1];
+            errorLabels2[0] = "ZZ_BD_DUAL";
+            for (int i = 0; i < errorLabels2.length; i++) {
+              errorLabels.addChild(fac.createOMText(errorLabels2[i]));
+            }
+            elmInternalValues.addChild(errorLabels);
+          }
 
           if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
             OMElement goalOrientedErrorLabels = fac.createOMElement("GoalOrientedErrorLabels", omNs);
@@ -13434,6 +13445,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   elmNode.addChild(elmNodalError);
                 }
 
+                
+                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation()) {
+                  if(elm.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+                    if((Boolean) elm.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
+                      
+                      // Creating elements "NodalErrorEnergyNorm"
+                      OMElement dualElmNodalError = fac.createOMElement("NodalErrorEnergyNormDualProblem", omNs);
+                      fmt.applyPattern("0.000000000E00"); // rps
+
+                      ArrayList<Double> error = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM).getDoublePointValue();
+                      dualElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
+                      elmNode.addChild(dualElmNodalError);
+                      
+                    }
+                  }
+                
+                }
+                
+                
                 if (elm instanceof GFemElement && en.elementNodeValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
                   // // Creating elements "NodalLocalEffectivityIndex"
                   OMElement nodalLocalDomain = fac.createOMElement("NodalLocalDomain", omNs);

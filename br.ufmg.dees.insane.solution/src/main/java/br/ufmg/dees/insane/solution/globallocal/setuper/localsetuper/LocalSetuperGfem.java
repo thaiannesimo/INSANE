@@ -526,7 +526,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       if (cont > 0 && cont != element.getIncidence().size()) {
         // Required in the problem driver:
-        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_ELEMENT, true);
+        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);

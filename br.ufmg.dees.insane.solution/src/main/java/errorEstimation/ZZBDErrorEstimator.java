@@ -301,7 +301,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * @author Gabriela Fonseca
    */
   public void clearErrorDOFSEnrichedGlobalProblem() {
+
     ((GFemModel) this.getModel()).clearErrorDofsZZBD();
+
   }
 
   /**
@@ -659,12 +661,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // The local element must call this method, with its natural
         // coordinates.
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 2) Getting the recovered stresses:
 
@@ -733,7 +736,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // Estimated error:
     energyError = Math.sqrt(energyError);
 
-    element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+    if (this.isDualProblem()) {
+      element.setElementValues(GFemElement.DUAL_ERROR_ZZBD, energyError);
+    } else {
+      element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
+    }
 
     element.setEstimatedErrorZZBD(energyError);
 
@@ -743,8 +750,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     aux.addDoublePointValue(0, energyError);
 
-    for (ElementNode n : element.getIncidence()) {
-      n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+    if (this.isDualProblem()) {
+      for (ElementNode n : element.getIncidence()) {
+        n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM, aux);
+      }
+    } else {
+      for (ElementNode n : element.getIncidence()) {
+        n.setElementNodeValues(ElementNode.ERROR_ENERGY_NORM, aux);
+      }
     }
 
     // System.out.println("Elemento:" +element.getLabel() + " erro = " +
@@ -873,12 +886,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 2) Getting the exact stresses:
 
@@ -1425,12 +1439,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // The local element must call this method, with its natural
         // coordinates.
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 3) Getting the C matrix (Compliance matrix: {strains} = [C]
         // {Stresses})
@@ -1736,12 +1751,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           IVector stresses = null;
           ;
           try {
-            if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-              stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-            } else {
+            // if (this.getModel().isDualProblem() &&
+            // this.enrichedGlobalProblem) {
+            // stresses =
+            // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+            // } else {
 
-              stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-            }
+            stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+            // }
           } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -1875,12 +1892,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // coordinates.
           IVector stresses = null;
           try {
-            if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-              stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-            } else {
+            // if (this.getModel().isDualProblem() &&
+            // this.enrichedGlobalProblem) {
+            // stresses =
+            // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+            // } else {
 
-              stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-            }
+            stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+            // }
           } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -2267,7 +2286,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if ( mode ==3) {
+                } else if (mode == 3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2422,12 +2441,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // Stress component at the current gauss point: obtained in
           // localCloudElement (the son)
           IVector stresses = null;
-          if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-            stresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-          } else {
+          // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem)
+          // {
+          // stresses =
+          // localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+          // } else {
 
-            stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
-          }
+          stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+          // }
           // Initializing the enrichment functions:
 
           ArrayList<EnrichmentType> enrichmentArray = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
@@ -2467,7 +2488,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if ( mode ==3) {
+                } else if (mode == 3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2637,13 +2658,15 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           // Stress component at the current gauss point: obtained in
           // localCloudElement (the son)
           IVector stresses = null;
-          if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-            // Aqui eu passo o global dual para ter acesso �s tens�es:
-            stresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-          } else {
+          // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem)
+          // {
+          // // Aqui eu passo o global dual para ter acesso �s tens�es:
+          // stresses =
+          // localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+          // } else {
 
-            stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
-          }
+          stresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+          // }
 
           // Initializing the enrichment functions:
 
@@ -2684,7 +2707,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_yy.add(gModeII.getElement(1));
                   enrichment_xy.add(gModeII.getElement(2));
 
-                } else if ( mode ==3) {
+                } else if (mode == 3) {
                   gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
                   gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2777,6 +2800,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     IVector nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBD(2));
     IVector nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBD(3));
 
+    if (this.isDualProblem()) {
+      nodalParameters_xx = new IVector(element.getNodalParametersErrorZZBDDualElement(1));
+      nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBDDualElement(2));
+      nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBDDualElement(3));
+
+    }
+
     // Shape functions x nodal parameters for each stress component:
     double recoveredStress_xx = IVector.mul(shapeRecov_xx, nodalParameters_xx);
     double recoveredStress_yy = IVector.mul(shapeRecov_yy, nodalParameters_yy);
@@ -2868,7 +2898,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
               enrichment_yy.add(gModeII.getElement(1));
               enrichment_xy.add(gModeII.getElement(2));
 
-            } else if ( mode ==3) {
+            } else if (mode == 3) {
               gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
               gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
@@ -2972,7 +3002,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       spv.addPointValue("D0");
       spv.addPointValue("D1");
 
-      if ( mode ==3) {
+      if (mode == 3) {
         spv.addPointValue("D2");
       }
 
@@ -3348,11 +3378,25 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       }
 
       if (d == 1) {
-        node.getNodeValues(Node.NODAL_PARAM_ZZBD_1).setPointValueAsDouble(tempStateVariable);
+
+        if (this.isDualProblem()) {
+          node.getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_1).setPointValueAsDouble(tempStateVariable);
+        } else {
+          node.getNodeValues(Node.NODAL_PARAM_ZZBD_1).setPointValueAsDouble(tempStateVariable);
+        }
+
       } else if (d == 2) {
-        node.getNodeValues(Node.NODAL_PARAM_ZZBD_2).setPointValueAsDouble(tempStateVariable);
+        if (this.isDualProblem()) {
+          node.getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_2).setPointValueAsDouble(tempStateVariable);
+        } else {
+          node.getNodeValues(Node.NODAL_PARAM_ZZBD_2).setPointValueAsDouble(tempStateVariable);
+        }
       } else if (d == 3) {
-        node.getNodeValues(Node.NODAL_PARAM_ZZBD_3).setPointValueAsDouble(tempStateVariable);
+        if (this.isDualProblem()) {
+          node.getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_3).setPointValueAsDouble(tempStateVariable);
+        } else {
+          node.getNodeValues(Node.NODAL_PARAM_ZZBD_3).setPointValueAsDouble(tempStateVariable);
+        }
       }
 
     }
@@ -4102,12 +4146,13 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = null;
-        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 2) Getting the exact stresses:
 

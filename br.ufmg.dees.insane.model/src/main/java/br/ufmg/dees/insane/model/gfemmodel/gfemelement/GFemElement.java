@@ -164,7 +164,9 @@ public class GFemElement extends ParametricElement {
    * The key informing the estimated error by the ZZ-BD /GMF.
    */
   public static final String ERROR_ZZBD = "ERROR_ZZBD";
-  
+
+  public static final String DUAL_ERROR_ZZBD = "DUAL_ERROR_ZZBD";
+
   public static final String ERROR_SPR = "ERROR_SPR";
 
   /**
@@ -212,10 +214,13 @@ public class GFemElement extends ParametricElement {
   public static final String NEIGHBORS = "NEIGHBORS";
 
   private Double estimatedErrorZZBD;
-  
+
   private Double estimatedErrorSPR;
 
-  public static final String DUAL_PROBLEM_ELEMENT = "DUAL_PROBLEM_ELEMENT";
+  public static final String DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT = "DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT";
+
+  public static final String DUAL_MODEL_ELEMENT = "DUAL_MODEL_ELEMENT";
+
   public static final String MATERIAL_E = "MATERIAL_E";
   public static final String MATERIAL_POISSON = "MATERIAL_POISSON";
   public static final String CRACK = "CRACK";
@@ -228,6 +233,12 @@ public class GFemElement extends ParametricElement {
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
 
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
+
+  public static final String DUAL_NODAL_PARAM_ZZBD_1 = "DUAL_NODAL_PARAM_ZZBD_1";
+
+  public static final String DUAL_NODAL_PARAM_ZZBD_2 = "DUAL_NODAL_PARAM_ZZBD_2";
+
+  public static final String DUAL_NODAL_PARAM_ZZBD_3 = "DUAL_NODAL_PARAM_ZZBD_3";
 
   public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
 
@@ -267,6 +278,51 @@ public class GFemElement extends ParametricElement {
    * @author Modified by Gabriela Fonseca 06/08/2019 -- strain energy of each
    *         element.
    */
+  // public IVector getPointInternalVariables(double[] a) {
+  //
+  // // The local element (son) calls this method //GMF
+  // GFemElement e = null;
+  // if (((GFemElement) this).isStep3()) {
+  // GFemElement elementFather = ((GFemElement)
+  // this.getElementValues("GLOBAL_ELEMENT"));
+  // e = elementFather;
+  // } else {
+  // e = this;
+  // }
+  //
+  // IMatrix c = e.getCartesianNodalCoordsMatrix();
+  //
+  // IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(),
+  // e.getNumberOfDegreesOfFreedom());
+  // t.setIdentity();
+  //
+  // // The local element (son) call this methods to calculate the B matrix of
+  // // the global (father) element // GMF
+  // IMatrix matrixB;
+  // IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a,
+  // this);
+  // IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
+  // IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
+  // matrixB = ((GFemAnalysisModel)
+  // this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+  // matrixB =
+  // this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+  //
+  // // Displacements of the global element:
+  // IVector displ = new IVector(e.getStateVariables());
+  //
+  // return (matrixB.mul(t.mul(displ)));
+  // }
+
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @param a The array containing the tree natural coordinates of the point.
+   * @return iv The IVector containing the internal variables in a provided
+   *         point
+   * @author Modified by Gabriela Fonseca 06/08/2019 -- strain energy of each
+   *         element.
+   */
   public IVector getPointInternalVariables(double[] a) {
 
     // The local element (son) calls this method //GMF
@@ -295,6 +351,12 @@ public class GFemElement extends ParametricElement {
     // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
 
+    if (e.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+      if ((Boolean) e.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
+        displ = new IVector(e.getDualElementStateVariables());
+      }
+    }
+
     return (matrixB.mul(t.mul(displ)));
   }
 
@@ -304,38 +366,47 @@ public class GFemElement extends ParametricElement {
    * 
    * @author Gabriela Fonseca
    */
-  public IVector getPointInternalVariablesDualEnriched(double[] naturalCoordsLocalElement) {
-
-    // The local element calls this method.
-
-    // The local element (son) calls this method //GMF
-    GFemElement e = null;
-    if (((GFemElement) this).isStep3()) {
-      GFemElement elementFather = (GFemElement) this.getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
-      e = elementFather;
-    } else {
-      e = this;
-    }
-
-    IMatrix c = e.getCartesianNodalCoordsMatrix();
-
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
-    t.setIdentity();
-
-    // The local element (son) call this methods to calculate the B matrix of
-    // the global (father) element // GMF
-    IMatrix matrixB;
-    IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(naturalCoordsLocalElement, this);
-    IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(naturalCoordsLocalElement, c);
-    IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(naturalCoordsLocalElement, this);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-    matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-
-    // Displacements of the global element:
-    IVector displ = new IVector(e.getStateVariables());
-
-    return (matrixB.mul(t.mul(displ)));
-  }
+  // public IVector getPointInternalVariablesDualEnriched(double[]
+  // naturalCoordsLocalElement) {
+  //
+  // // The local element calls this method.
+  //
+  // // The local element (son) calls this method //GMF
+  // GFemElement e = null;
+  // if (((GFemElement) this).isStep3()) {
+  // GFemElement elementFather = (GFemElement)
+  // this.getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
+  // e = elementFather;
+  // } else {
+  // e = this;
+  // }
+  //
+  // IMatrix c = e.getCartesianNodalCoordsMatrix();
+  //
+  // IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(),
+  // e.getNumberOfDegreesOfFreedom());
+  // t.setIdentity();
+  //
+  // // The local element (son) call this methods to calculate the B matrix of
+  // // the global (father) element // GMF
+  // IMatrix matrixB;
+  // IMatrix dG = ((EnrichedShape)
+  // this.getShape()).getDerivedShapeFunction(naturalCoordsLocalElement, this);
+  // IMatrix d2 =
+  // this.getShape().getSecondDerivedShapeFunction(naturalCoordsLocalElement,
+  // c);
+  // IMatrix n = ((EnrichedShape)
+  // this.getShape()).getShapeFunction(naturalCoordsLocalElement, this);
+  // matrixB = ((GFemAnalysisModel)
+  // this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+  // matrixB =
+  // this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+  //
+  // // Displacements of the global element:
+  // IVector displ = new IVector(e.getStateVariables());
+  //
+  // return (matrixB.mul(t.mul(displ)));
+  // }
 
   /**
    * Return the Internal Variables in a provided point.
@@ -457,6 +528,34 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+   * Return the nodal state variable of this Element.
+   * 
+   * @return state variables array
+   */
+  public double[] getDualElementStateVariables() {
+    double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
+    ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+    int j = 0;
+    while (nodes.hasNext()) {
+      int k = 0;
+      ElementNode node = nodes.next();
+      // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
+      PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
+        } else {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.DUAL_PROBLEM_STATE_VARIABLES).getDoublePointValue(i);
+        }
+        k++;
+      }
+      j = (j + nDof);
+    }
+    return (elmNodeStateVariables);
+  }
+
+  /**
    * Returns the nodal parameters of the recovered stresses computed by the
    * ZZ-BD error estimator.
    * 
@@ -506,6 +605,60 @@ public class GFemElement extends ParametricElement {
       this.setElementValues(NODAL_PARAM_ZZBD_2, new IVector(elmNodeStateVariables));
     } else if (d == 3) {
       this.setElementValues(NODAL_PARAM_ZZBD_3, new IVector(elmNodeStateVariables));
+    }
+    return (elmNodeStateVariables);
+  }
+
+  /**
+   * Returns the nodal parameters of the recovered stresses computed by the
+   * ZZ-BD error estimator.
+   * 
+   * @author Gabriela Fonseca
+   * @return state variables array
+   */
+  public double[] getNodalParametersErrorZZBDDualElement(int d) {
+
+    double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedomError())];
+
+    // Reorganizing the incidence:
+    ArrayList<ElementNode> incidence = this.getIncidence();
+
+    ListIterator<ElementNode> nodes = incidence.listIterator();
+    int j = 0;
+
+    while (nodes.hasNext()) {
+
+      int k = 0;
+
+      ElementNode node = nodes.next();
+
+      PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS_ERROR);
+
+      int nDof = dofLabels.getSize();
+
+      for (int i = 0; i < nDof; i++) {
+
+        if (d == 1) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_1).getDoublePointValue(i);
+          k++;
+        } else if (d == 2) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_2).getDoublePointValue(i);
+          k++;
+        } else if (d == 3) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_3).getDoublePointValue(i);
+          k++;
+        }
+
+      }
+      j = (j + nDof);
+    }
+
+    if (d == 1) {
+      this.setElementValues(DUAL_NODAL_PARAM_ZZBD_1, new IVector(elmNodeStateVariables));
+    } else if (d == 2) {
+      this.setElementValues(DUAL_NODAL_PARAM_ZZBD_2, new IVector(elmNodeStateVariables));
+    } else if (d == 3) {
+      this.setElementValues(DUAL_NODAL_PARAM_ZZBD_3, new IVector(elmNodeStateVariables));
     }
     return (elmNodeStateVariables);
   }
@@ -617,9 +770,11 @@ public class GFemElement extends ParametricElement {
     return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
   }
 
-  public IVector getPointDualInternalVariablesDualEnriched(double[] a) throws Exception {
-    return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesDualEnriched(a));
-  }
+  // public IVector getPointDualInternalVariablesDualEnriched(double[] a) throws
+  // Exception {
+  // return
+  // this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesDualEnriched(a));
+  // }
 
   /**
    * Return the traction in a provided point. This method is no longer used /GMF
@@ -996,6 +1151,38 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+   * Erases the degrees of freedom associated to the error calculation.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void clearErrorDofsZZBDDualProblem() {
+    ArrayList<ElementNode> incidence = this.getIncidence();
+
+    for (ElementNode elmNode : incidence) {
+      Node node = elmNode.getNode();
+      StringPointValues dofLabelsError = new StringPointValues();
+
+      node.setNodeValues(Node.DOF_LABELS_ERROR, dofLabelsError);
+
+      DoublePointValues nodalParam1 = new DoublePointValues();
+      DoublePointValues nodalParam2 = new DoublePointValues();
+      DoublePointValues nodalParam3 = new DoublePointValues();
+
+      IntPointValues equations = new IntPointValues();
+      node.setNodeValues(Node.EQUATIONS_ERROR, equations);
+      node.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_1, nodalParam1);
+      node.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_2, nodalParam2);
+      node.setNodeValues(Node.DUAL_NODAL_PARAM_ZZBD_3, nodalParam3);
+
+      // Removes the branch functions in Node.ENRICHMENT_ERROR
+      ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+      node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+    }
+    ;
+  }
+
+  /**
    * Assigns initial state.
    */
   public void assignInitialState() {
@@ -1297,8 +1484,12 @@ public class GFemElement extends ParametricElement {
 
       if (node.getNodeValues(Node.DOF_LABELS_ERROR) == null) {
 
-        this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
-                                                // Equations_Erros
+        if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+          this.getNode(i).initErrorZZBDDualProblem(newDofs);
+        } else {
+          this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
+          // Equations_Erros
+        }
 
       } else { // DOF labels previously defined (enrichWithBranchFunctions
                // method).
@@ -1306,11 +1497,21 @@ public class GFemElement extends ParametricElement {
         oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
 
         if (newDofs.getSize() > oldDofs.getSize()) {
-          this.getNode(i).initErrorZZBD(newDofs);
+          if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+            this.getNode(i).initErrorZZBDDualProblem(newDofs);
+          } else {
+            this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
+            // Equations_Erros
+          }
 
         } else {
+          if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+            this.getNode(i).initErrorZZBDDualProblem(oldDofs);
+          } else {
+            this.getNode(i).initErrorZZBD(oldDofs); // Adds zeros to
+            // Equations_Erros
+          }
 
-          this.getNode(i).initErrorZZBD(oldDofs);
         }
       }
       i++;
@@ -1359,8 +1560,12 @@ public class GFemElement extends ParametricElement {
       newDofs = nodalDoflabels.get(i); // spv: "D0"
 
       if (node.getNodeValues(Node.DOF_LABELS_ERROR).getStringPointValue().isEmpty()) {
-
-        this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to Equations_Erros
+        if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+          this.getNode(i).initErrorZZBDDualProblem(newDofs);
+        } else {
+          this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
+          // Equations_Erros
+        }
 
       } else { // DOF labels previously defined (enrichWithBranchFunctions
                // method).
@@ -1368,11 +1573,21 @@ public class GFemElement extends ParametricElement {
         oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);
 
         if (newDofs.getSize() > oldDofs.getSize()) {
-          this.getNode(i).initErrorZZBD(newDofs);
+          if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+            this.getNode(i).initErrorZZBDDualProblem(newDofs);
+          } else {
+            this.getNode(i).initErrorZZBD(newDofs); // Adds zeros to
+            // Equations_Erros
+          }
 
         } else {
 
-          this.getNode(i).initErrorZZBD(oldDofs);
+          if (this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+            this.getNode(i).initErrorZZBDDualProblem(oldDofs);
+          } else {
+            this.getNode(i).initErrorZZBD(oldDofs); // Adds zeros to
+            // Equations_Erros
+          }
         }
       }
       i++;
@@ -2118,12 +2333,13 @@ public class GFemElement extends ParametricElement {
 
       Node node = this.getIncidence().get(i).getNode();
 
-//      IVector p = new IVector(4);
-//      p.setElement(0, 1.0);
-//      p.setElement(1, cartesianCoords.getElement(0));
-//      p.setElement(2, cartesianCoords.getElement(1));
-//      p.setElement(3, cartesianCoords.getElement(0) * cartesianCoords.getElement(1));
-      
+      // IVector p = new IVector(4);
+      // p.setElement(0, 1.0);
+      // p.setElement(1, cartesianCoords.getElement(0));
+      // p.setElement(2, cartesianCoords.getElement(1));
+      // p.setElement(3, cartesianCoords.getElement(0) *
+      // cartesianCoords.getElement(1));
+
       IMatrix p = this.getP(node, cartesianCoords);
 
       IVector pVector = new IVector(p.getNumCol());
@@ -2131,7 +2347,6 @@ public class GFemElement extends ParametricElement {
       for (int a = 0; a < p.getNumCol(); a++) {
         pVector.setElement(a, p.getElement(0, a));
       }
-
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
       IVector a_xxVector = new IVector(a_xx.size());
@@ -2197,7 +2412,7 @@ public class GFemElement extends ParametricElement {
 
     return recoveredStresses;
   }
-  
+
   public IMatrix getP(Node vertexNode, IVector cartesianCoords) {
     IMatrix p = null;
     double x = cartesianCoords.getElement(0);
@@ -2225,22 +2440,19 @@ public class GFemElement extends ParametricElement {
 
             p.setElement(0, 5, Math.pow(y, 2.0));
 
-//            p.setElement(0, 6, Math.pow(x, 2.0) * y);
-//            p.setElement(0, 7, x * Math.pow(y, 2.0));
-//            p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
-            
-//            p = new IMatrix(1, 4);
-//
-//            p.setElement(0, 0, 1.0);
-//            p.setElement(0, 1, x);
-//            p.setElement(0, 2, y);
-//            p.setElement(0, 3, x * y);
+            // p.setElement(0, 6, Math.pow(x, 2.0) * y);
+            // p.setElement(0, 7, x * Math.pow(y, 2.0));
+            // p.setElement(0, 8, Math.pow(x, 2.0) * Math.pow(y, 2.0));
 
-//            p.setElement(0, 4, Math.pow(x, 2.0) );
-//            p.setElement(0, 5, Math.pow(y, 2.0));
+            // p = new IMatrix(1, 4);
+            //
+            // p.setElement(0, 0, 1.0);
+            // p.setElement(0, 1, x);
+            // p.setElement(0, 2, y);
+            // p.setElement(0, 3, x * y);
 
-            
-           
+            // p.setElement(0, 4, Math.pow(x, 2.0) );
+            // p.setElement(0, 5, Math.pow(y, 2.0));
 
           }
           break;
@@ -2326,8 +2538,8 @@ public class GFemElement extends ParametricElement {
     theta0 = this.getCurrentModelCrackTheta();
     IPoint3d crackTip = this.getCurrentModelCrackTip();
 
-   double XcrackTip = crackTip.getX();
-   double YcrackTip = crackTip.getY();
+    double XcrackTip = crackTip.getX();
+    double YcrackTip = crackTip.getY();
 
     double Xp = cartesianCoordinates.getElement(0);
     double Yp = cartesianCoordinates.getElement(1);
@@ -2440,7 +2652,7 @@ public class GFemElement extends ParametricElement {
 
             IVector gModeII = new IVector(3);
 
-//            Pensar em chamar de outra forma: GMF 07-06-22
+            // Pensar em chamar de outra forma: GMF 07-06-22
             int mode = this.getMode();
 
             if (mode == 1) {
@@ -2456,7 +2668,7 @@ public class GFemElement extends ParametricElement {
               enrichment_yy.add(gModeII.getElement(1));
               enrichment_xy.add(gModeII.getElement(2));
 
-            } else if (mode == 4  || mode ==3) {
+            } else if (mode == 4 || mode == 3) {
               gModeI = ((BranchFunctionsEnrichment) enrich).getG1(cartesianCoords, node);
               gModeII = ((BranchFunctionsEnrichment) enrich).getG2(cartesianCoords, node);
 
