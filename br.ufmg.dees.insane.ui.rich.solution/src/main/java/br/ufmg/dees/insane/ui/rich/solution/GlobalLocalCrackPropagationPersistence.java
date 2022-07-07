@@ -67,12 +67,10 @@ public class GlobalLocalCrackPropagationPersistence {
 
         // Fill global model
         smTest.fillGlobalModel(i);
-        smTest.fillDualGlobalModel(i);
 
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-        smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
 
         // -----------------------------------------------------------------------------
         // ASYMPTOTIC PROBLEM
@@ -81,9 +79,9 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setMode(1);
         // smTest.simulationManager.setMode(3);
 
-//         smTest.simulationManager.setStableGlobalLocalEnrichment(true);
+        // smTest.simulationManager.setStableGlobalLocalEnrichment(true);
         // -----------------------------------------------------------------------------
-         smTest.simulationManager.setWriteOutputFile(true); //
+        smTest.simulationManager.setWriteOutputFile(true); //
         // -----------------------------------------------------------------------------
 
         // smTest.simulationManager.setCisalhamento(true);
@@ -97,7 +95,7 @@ public class GlobalLocalCrackPropagationPersistence {
         // System.out.println("ZZ-BD");
         // } else {
         // System.out.println("SPR");
-//         smTest.simulationManager.setSprEstimator(true);
+        // smTest.simulationManager.setSprEstimator(true);
         // }
 
         // -----------------------------------------------------------------------------
@@ -107,11 +105,11 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
         // LOCAL DOMAIN:
-//        smTest.simulationManager.setAdaptiveLocalDomain(true);
-//        smTest.simulationManager.setErrorParam(0.2);
+        // smTest.simulationManager.setAdaptiveLocalDomain(true);
+        // smTest.simulationManager.setErrorParam(0.2);
 
-         smTest.simulationManager.setA2Strategy(true);
-        
+        smTest.simulationManager.setA2Strategy(true);
+
         // smTest.simulationManager.setA2Gupta(true);
 
         // -----------------------------------------------------------------------------
@@ -140,11 +138,12 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setDivisionsNumber(2);
         // -----------------------------------------------------------------------------
         // if (b == 0) {
-//        System.out.println("1 ARESTA");
-//
-//        smTest.simulationManager.setLinsMinimal1Edge(true);
-//        ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//        smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+        // System.out.println("1 ARESTA");
+        //
+        // smTest.simulationManager.setLinsMinimal1Edge(true);
+        // ArrayList<EnrichmentType> enrichList = new
+        // ArrayList<EnrichmentType>();
+        // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
         // } else if (b == 2) {
         //
@@ -205,11 +204,11 @@ public class GlobalLocalCrackPropagationPersistence {
         // }
         // else if (b == 1) {
         //
-         System.out.println("RAIO");
-        
-         smTest.simulationManager.setSmallGeometricalEnrichment(true);
-         ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-         smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+        System.out.println("RAIO");
+
+        smTest.simulationManager.setSmallGeometricalEnrichment(true);
+        ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+        smTest.simulationManager.setLocalEnrichmentsList(enrichList);
         //
         // }
 
@@ -522,71 +521,6 @@ public class GlobalLocalCrackPropagationPersistence {
   /**
    * fillGlobalModel.
    */
-  public void fillDualGlobalModel(int fileNumber) {
-
-    long startTime = System.currentTimeMillis();
-
-    // Getting input file
-    File dir = new File(ROOT_PATH + SUB_PATH);
-
-    if (dir.isDirectory()) {
-      File[] files = getInputFiles(dir);
-
-      File file = files[fileNumber];
-
-      if (file.isFile()) {
-        System.out.println("\n--------------------------------------------------");
-        System.out.println("\nStart MODEL No_" + (fileNumber + 1) + ": " + file.getName());
-        long startTimeRun = System.currentTimeMillis();
-
-        // Setting file to persistence
-        p.setPath(dir.getAbsolutePath());
-        p.setSubPath(file.getName().replace(".xml", ""));
-        p.setFileName(file.getName().replace(".xml", ""));
-
-        // Filling Insane from file
-        System.out.println("\nFilling INSANE from file...");
-        try {
-          p.fillInsaneFromFile(file.getPath());
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-        this.dualGlobal = p.getModel();
-      }
-    }
-
-  }
-
-  public void fillDualGlobalModel() {
-
-    // Getting input file
-    File dir = new File(ROOT_PATH + SUB_PATH);
-
-    if (dir.isDirectory()) {
-      File[] files = getInputFiles(dir);
-
-      for (int i = 0; i < files.length; i++) {
-        File file = files[i];
-
-        if (file.isFile()) {
-
-          // Setting file to persistence
-          p.setPath(dir.getAbsolutePath());
-          p.setSubPath(file.getName().replace(".xml", ""));
-          p.setFileName(file.getName().replace(".xml", ""));
-
-          // Filling Insane from file
-          try {
-            p.fillInsaneFromFile(file.getPath());
-          } catch (Exception e) {
-            e.printStackTrace();
-          }
-          this.dualGlobal = p.getModel();
-        }
-      }
-    }
-
-  }
 
   /**
    * Gets all the .xml files inside a given directory.

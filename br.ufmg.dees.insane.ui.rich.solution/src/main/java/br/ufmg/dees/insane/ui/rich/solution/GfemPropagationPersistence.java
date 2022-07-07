@@ -59,7 +59,6 @@ public class GfemPropagationPersistence {
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-        smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
 
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
@@ -220,7 +219,6 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.getGlobalLocalDataManager().setDualGlobalModel(dualGlobal);
     simulationManager.setGlobalSolverType(201);
 
     // PROBLEMA ASSINT�TICO:

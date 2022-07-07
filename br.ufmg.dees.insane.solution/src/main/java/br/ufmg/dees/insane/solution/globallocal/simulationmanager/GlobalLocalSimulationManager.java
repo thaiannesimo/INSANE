@@ -123,7 +123,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** Global Nodes to be enriched with the Global-Local enrichment function. */
   protected ArrayList<Node> globalEnrichedNodes;
-  
+
   protected ArrayList<Node> dualGlobalEnrichedNodes;
 
   /** Local Problem Setuper. */
@@ -137,19 +137,15 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The global problem solver class. */
   protected Solution globalSolution;
-  protected Solution dualGlobalSolution;
 
   /** The local problem solver class. */
   protected Solution localSolution;
-  protected Solution dualLocalSolution;
 
   /** The global assembler. */
   protected Assembler globalAssembler;
-  protected Assembler dualGlobalAssembler;
 
   /** The local assembler. */
   protected Assembler localAssembler;
-  protected Assembler dualLocalAssembler;
 
   // BEGIN GMF - Crack Propagation
 
@@ -300,14 +296,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean kIErrorEstimation = false;
   protected boolean kIIErrorEstimation = false;
-  
-  
+
   protected boolean goalOrientedGlobal = false;
-  
+
   protected boolean goalOrientedLocal = false;
 
-  
-//  BEGIN GMF: DO CRACKPROPAGATION SM:
+  // BEGIN GMF: DO CRACKPROPAGATION SM:
 
   /** The current step of crack propagation. */
   public int stepNumber;
@@ -367,7 +361,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public ZZBDErrorEstimator zz_DualLocalProblem;
   public ZZBDErrorEstimator zz_EnrichedGlobalProblem;
   public ZZBDErrorEstimator zz_DualEnrichedGlobalProblem;
-  
+
   public SPRErrorEstimator spr_GlobalProblem;
   public SPRErrorEstimator spr_DualGlobalProblem;
   public SPRErrorEstimator spr_EnrichedGlobalProblem;
@@ -392,15 +386,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public int selectedNodes = 0;
 
-   ArrayList<Integer> currentNodesPolyOrder;
+  ArrayList<Integer> currentNodesPolyOrder;
   public ArrayList<Boolean> currentNodesCrackFunctions;
-  
-  public boolean sprEstimator  =false;
-  
-  
-  
-  
-//  END GMF DO CRACKPROPAGATION SM:
+
+  public boolean sprEstimator = false;
+
+  // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
 
@@ -591,13 +582,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setGlobalLocalDataManager(glDataManager);
       Solution solution = new SteadyState();
       glSimulationManager.setGlobalSolution(solution);
-      glSimulationManager.setDualGlobalSolution(solution);
       glSimulationManager.setLocalSolution(solution);
-      glSimulationManager.setDualLocalSolution(solution);
       glSimulationManager.setGlobalAssembler(globalAssembler);
-      glSimulationManager.setDualGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
-      glSimulationManager.setDualLocalAssembler(localAssembler);
       return glSimulationManager;
     }
 
@@ -626,10 +613,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setGlobalLocalDataManager(glDataManager);
       Solution solution = new SteadyState();
       glSimulationManager.setGlobalSolution(solution);
-      glSimulationManager.setDualGlobalSolution(solution);
       glSimulationManager.setLocalSolution(solution);
       glSimulationManager.setGlobalAssembler(globalAssembler);
-      glSimulationManager.setDualGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
@@ -654,17 +639,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     globalLocalDataManager.getGlobalModel().addObserver(this);
   }
 
-  protected void manageDualGlobalListening() {
-    // Observing the global solution
-    dualGlobalSolution.addObserver(this);
-
-    // Listening to global (solution)
-    dualGlobalSolution.addPropertyChangeListener(this);
-
-    // Listening to global model
-    globalLocalDataManager.getDualGlobalModel().addObserver(this);
-  }
-
   /**
    * Manages the listening of local instances.
    * 
@@ -680,15 +654,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
         model.addObserver(this);
       }
     }
-  }
-
-  protected void manageDualLocalListening() {
-    // Listening to local solution
-    dualLocalSolution.addObserver(this);
-
-    // Listening to local model(s)
-
-    globalLocalDataManager.getDualLocalModel().addObserver(this);
   }
 
   // # END CLASS METHODS #
@@ -1570,22 +1535,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.singleSolve = singleSolve;
   }
 
-  public Assembler getDualGlobalAssembler() {
-    return dualGlobalAssembler;
-  }
-
-  public void setDualGlobalAssembler(Assembler dualGlobalAssembler) {
-    this.dualGlobalAssembler = dualGlobalAssembler;
-  }
-
-  public Solution getDualGlobalSolution() {
-    return dualGlobalSolution;
-  }
-
-  public void setDualGlobalSolution(Solution dualGlobalSolution) {
-    this.dualGlobalSolution = dualGlobalSolution;
-  }
-
   public boolean iskIErrorEstimation() {
     return kIErrorEstimation;
   }
@@ -1600,22 +1549,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setkIIErrorEstimation(boolean kIIErrorEstimation) {
     this.kIIErrorEstimation = kIIErrorEstimation;
-  }
-
-  public Solution getDualLocalSolution() {
-    return dualLocalSolution;
-  }
-
-  public void setDualLocalSolution(Solution dualLocalSolution) {
-    this.dualLocalSolution = dualLocalSolution;
-  }
-
-  public Assembler getDualLocalAssembler() {
-    return dualLocalAssembler;
-  }
-
-  public void setDualLocalAssembler(Assembler dualLocalAssembler) {
-    this.dualLocalAssembler = dualLocalAssembler;
   }
 
   public ArrayList<Node> getDualGlobalEnrichedNodes() {
