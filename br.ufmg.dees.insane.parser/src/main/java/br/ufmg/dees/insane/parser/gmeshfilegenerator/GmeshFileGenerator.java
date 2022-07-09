@@ -1,19 +1,13 @@
 package br.ufmg.dees.insane.parser.gmeshfilegenerator;
 
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.File;
-
 import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.Date;
@@ -21,23 +15,21 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import javax.swing.JFileChooser;
-import javax.swing.JMenuItem;
-
 public class GmeshFileGenerator {
 
   public static void main(String[] args) {
-    double minSieveSize = 6.3;
-    double maxSieveSize = 19.0;
 
-    double fullerExp = 0.5;
-    double particleFraction = 0.2;
+    double minSieveSize = 4.75;
+    double maxSieveSize = 12.5;
+
+    double fullerExp = 0.7909;
+    double particleFraction = 0.3;
 
     double distributionFactor = 0.2;
     String particleType = ParticleGenerator.CIRCULAR;
 
-    double matrixMeshSize = 1.0;
-    double particleMeshSize = 3.0;
+    double matrixMeshSize = 1.5;
+    double particleMeshSize = 1.5;
     
     String distributionType = ParticleGenerator.CONTINUOUS;
     
@@ -61,25 +53,30 @@ public class GmeshFileGenerator {
   }
   
   public static HalfEdgeDataStructure createHead() {
-
-    IPoint3d pointA = new IPoint3d(0.0, 0.0, 0.0);
-    Vertex vertexA = new Vertex("1", pointA);
-
-    IPoint3d pointB = new IPoint3d(200.0, 0.0, 0.0);
-    Vertex vertexB = new Vertex("2", pointB);
-
-    IPoint3d pointC = new IPoint3d(200.0, 200.0, 0.0);
-    Vertex vertexC = new Vertex("3", pointC);
-
-    IPoint3d pointD = new IPoint3d(0.0, 200.0, 0.0);
-    Vertex vertexD = new Vertex("4", pointD);
-
+    double specimenSize = 65.0;
     LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-    verticesList.add(vertexA);
-    verticesList.add(vertexB);
-    verticesList.add(vertexC);
-    verticesList.add(vertexD);
-
+    
+    // Inserting Points
+    IPoint3d point = new IPoint3d(0.0, 0.0, 0.0);
+    Vertex vertex = new Vertex("1", point);
+    verticesList.add(vertex);
+    
+    point = new IPoint3d(specimenSize, 0.0, 0.0);
+    vertex = new Vertex("2", point);
+    verticesList.add(vertex);
+    
+    point = new IPoint3d(specimenSize, specimenSize, 0.0);
+    vertex = new Vertex("3", point);
+    verticesList.add(vertex);
+    
+    point = new IPoint3d(0.0, specimenSize, 0.0);
+    vertex = new Vertex("4", point);
+    verticesList.add(vertex);
+    
+    point = new IPoint3d(0.0, specimenSize/2, 0.0);
+    vertex = new Vertex("5", point);
+    verticesList.add(vertex);
+    
     HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
     boundary.setVerticesList(verticesList);
