@@ -459,7 +459,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       for (int i = 0; i < 6; i++) {
         this.assignState(i);
-        System.out.println("Solving state: " + (i + 1) + " of 6");
+        System.out.println("Solving state: " + (i + 1) + "/6");
         solution.execute();
         System.out.println("SUCCESS");
 
@@ -468,8 +468,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         // related to the states 1 to 6
         //*********************************************************************************
 
-        //super.writeFemModelToXml(this.getFemModel(), i);
-
+        //*********************************************************************************
+        super.writeFemModelToXml(this.getFemModel(), i);
+        //*********************************************************************************
         for (int j = 0; j < 6; j++) {
           constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
         }

@@ -24,7 +24,7 @@
 
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
@@ -42,6 +42,8 @@ import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshSinglephaseElementTreatTypeSetuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.RandomDegenerationTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
@@ -105,7 +107,7 @@ public class RveFactory {
    * @param particlesNu Particles's material's Poisson's coefficient.
    * @return
    */
-  public static PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
+  public static PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, String treatmentType, double minSieveSize, 
       double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
       double matrixE, double matrixNu, double particlesE, double particlesNu, boolean generateParticles) {
 
@@ -137,7 +139,7 @@ public class RveFactory {
     HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
 
-    Combinable comb = new PlaneStaticAnalysis("PlaneStress");
+    Combinable comb = new PlaneStaticAnalysis("PlaneStrain");
     //2 - Filling the RVE half-edge data structure
 
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
@@ -219,7 +221,7 @@ public class RveFactory {
     particleDegeneration.setMaterial(mat2);
 
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
-    comb.setAnalysisModel(PlaneStress.class.getSimpleName());
+    comb.setAnalysisModel(PlaneStrain.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
 
     //Verificar este trecho
@@ -233,7 +235,7 @@ public class RveFactory {
     }
 
     FemModel model = comb.buildFemModel(heds);
-    String modelLabel = "rve-" + rveSize + "_" + mappingType + "-mesh-" + elementSize;
+    String modelLabel = "VE_" + rveSize + "_" + mappingType + "_" + treatmentType + "_mesh_" + elementSize;
     model.setLabel(modelLabel);
 
     if (mappingType.equals("Random1")) {
@@ -304,8 +306,20 @@ public class RveFactory {
     }
 
     //Modifying the Gauss's points material values
-    NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
-    setuper.setUp(model, pdm);
+    
+    if (treatmentType.equals("singlePhase")) {
+      NonConformMeshSinglephaseElementTreatTypeSetuper setuper = new NonConformMeshSinglephaseElementTreatTypeSetuper();
+      setuper.setUp(model, pdm);
+    }
+    else if (treatmentType.equals("multiPhase")) {
+      NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
+      setuper.setUp(model, pdm);
+    }
+    else if (treatmentType.equals("RandomDegeneration")) {
+      RandomDegenerationTreatTypeSetuper setuper = new RandomDegenerationTreatTypeSetuper();
+      setuper.setUp(model, pdm);
+    }
+   
     System.out.println("Degeneration setup completed");
 
     //Setting and returning the RVE

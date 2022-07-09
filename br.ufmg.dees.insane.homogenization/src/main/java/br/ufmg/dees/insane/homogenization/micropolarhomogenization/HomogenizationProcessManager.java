@@ -50,69 +50,87 @@ public class HomogenizationProcessManager {
 
     long startTime = System.currentTimeMillis();
 
-    double[] rveSize = {60};
+    double[] rveSize = {120};
+
 
     String distributionType = MesoModelTags.CONTINUOUS;
 
     /*About the mappingType:
-     * Transfinite1: Q4 elements mesh, with 1 integration points per element
+     * Transfinite1: Q4 elements mesh, with 1 integration point per element
      * Transfinite2: Q4 elements mesh, with 4 integration points per element
      * Random1: T3 elements mesh, with 1 integration point per element
-     * Random2: T3 elements mesh, with 1 integration point per element
+     * Random2: T3 elements mesh, with 3 integration points per element
      *
      */
-    String mappingType = "Transfinite2"; 
+    String mappingType = "Transfinite2";
     
-    double[] elementSize = {1};
+    String heterogeneityTreatment= "multiPhase";
 
+    boolean evaluateMeshTypes = true;
+
+    double[] elementSize = {10, 8, 6, 4, 2, 1, 0.5,
+                            10, 8, 6, 4, 2, 1};
     /*
      * Complete ABNT sieve series:
      * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
      * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
      */
-    double minSieveSize = 6.3;
-    double maxSieveSize = 19.0;
+     double minSieveSize = 6.3;
+     double maxSieveSize = 19.0;
 
-    double fullerExp = 0.5;
-    double particleFraction = 0.2;
+     double fullerExp = 0.5;
+     double particleFraction = 0.2;
 
-    double distributionFactor = 0.2;
-    String particleType = MesoModelTags.SPHERICAL;
+     double distributionFactor = 0.2;
+     String particleType = MesoModelTags.SPHERICAL;
 
-    double matrixE = 32000.0;
-    double matrixNu = 0.2;
+     double matrixE = 32000.0;
+     double matrixNu = 0.2;
 
-    double particlesE = 100000.0;
-    double particlesNu = 0.2;
+     double particlesE = 100000.0;
+     double particlesNu = 0.2;
 
-    for (int i = 0; i < rveSize.length; i++) {
-      for (int j = 0; j < elementSize.length; j++) {
+     for (int i = 0; i < rveSize.length; i++) {
+       for (int j = 0; j < elementSize.length; j++) {
 
-        boolean generateParticles = true;
-        if (j != 0) {
-          generateParticles = false;
-        } 
+         if (evaluateMeshTypes == true) {
 
-        PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
-            maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
-            matrixE, matrixNu, particlesE, particlesNu, generateParticles);
+           if (j == 0 || j ==1 || j == 2 || j == 3 || j == 4 || j == 5 || j == 6) {
+             mappingType = "Transfinite2";
+           }
 
-        IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
+           else if (j == 7 || j == 8 || j == 9 || j == 10 || j == 11 || j == 12) {
+             mappingType = "Random1";
+           }
+         }
 
-        System.out.println(constitutiveMatrix);
+         boolean generateParticles = true;
 
-        HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize[j], planeRve.getConstitutiveMatrixLabels());
-      }
-    }
-    long endTime = System.currentTimeMillis();
+         if (j != 0) {
+           generateParticles = false;
+         } 
 
-    System.out.println("TOTAL RUNNING TIME " + (endTime - startTime) + " ms");
 
+         PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, heterogeneityTreatment, minSieveSize, 
+             maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
+             matrixE, matrixNu, particlesE, particlesNu, generateParticles);
+
+         IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
+
+         System.out.println(constitutiveMatrix);
+
+         HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize[j], mappingType, planeRve.getConstitutiveMatrixLabels());
+       }
+     }
+     long endTime = System.currentTimeMillis();
+
+     System.out.println("TOTAL RUNNING TIME " + (endTime - startTime) + " ms");
   }
+
 
   /** Method to write the Constitutive Matrix on a CSV File.
    */
-  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, ArrayList<String> constitutiveMatrixLabels) {
+  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, String mappingType, ArrayList<String> constitutiveMatrixLabels) {
     FileWriter fileWriter;
 
     //Check if the CSV file has already been created. If not, create one
@@ -129,6 +147,7 @@ public class HomogenizationProcessManager {
         String header = "";
         header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
         header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
+        header += "Mesh Type" + HomogenizationProcessManager.COMMA_DELIMITER;
         //				header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
         ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
 
@@ -164,8 +183,11 @@ public class HomogenizationProcessManager {
       fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
       //Appending the element size
       fileWriter.append(String.valueOf(fmt.format(elementSize)));
-
       fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+      //Appending the mesh type
+      fileWriter.append(mappingType);
+      fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+
       for (int i = 0; i < matrix.getNumRow(); i++) {
         for (int j = 0; j < matrix.getNumCol(); j++) {
           fileWriter.append(String.valueOf(fmt.format(matrix.getElement(i, j))));
