@@ -26,6 +26,40 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -62,6 +96,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfCmBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.DoerrBondLaw;
@@ -382,41 +417,6 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -501,6 +501,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double theta0;
   private double lambda;
 
+  
+  /** Required parameters for crack propagation by nodal duplication 
+   * 
+   * Reading in Model and filling in ConstitutiveModel
+   * 
+   * */
+  private boolean isMaxDamage;
+  private  double maxDamageLimit;
+  
+  
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
@@ -543,6 +553,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     if (model instanceof FemModelNonLocalBrittle) {
       fillNonLocalBrittleParametersFromFile(fileName);
+      fillCrackPropagationCriterion(fileName);
     }
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
@@ -2082,6 +2093,60 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } catch (Exception e) {
       System.out.println("Error fill nonlocal Parameters");
     }
+  }
+  
+  
+  public void fillCrackPropagationCriterion(String fileName) throws Exception { 
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<CrackPropagationCriterion ...>"
+      OMElement cpcElement = modelElement.getFirstChildWithName(new QName(ns, "CrackPropagationCriterion"));
+      
+
+      // Read "<NodalCrack ...>"
+      OMElement nodalcrackElement = cpcElement.getFirstChildWithName(new QName(ns, "NodalCrack"));
+      if (!(nodalcrackElement == null)) {
+
+        OMElement singlecrackElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
+        if (!(singlecrackElement == null)) {
+          text = singlecrackElement.getText().trim();
+
+          boolean isSingle = Boolean.parseBoolean(text);
+          ((FemModelDiscreteCrackBrittle) this.model).setSingleCrack(isSingle);
+        }
+        
+        OMElement nucleationNodeElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationNode"));
+        if (!(nucleationNodeElement == null)) {
+          text = nucleationNodeElement.getText().trim();
+          String nucleationNode = text;
+          ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleationNode);
+        }
+        
+        
+        OMElement maxDamageElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
+        if (!(maxDamageElement == null)) {
+          text = maxDamageElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxDamage = (Boolean.parseBoolean(stk.nextToken()));
+          maxDamageLimit = (Double.parseDouble(stk.nextToken()));
+        }
+        
+
+      }
+      
+
+
+    } catch (Exception e) {
+      System.out.println("Invalid Crak Propagation Criterion");
+    }
+    
+    
   }
   
   /**
@@ -6336,6 +6401,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
                   ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
                 }
+                
+                if (((UnifiedConstitutiveModel) cm).getFilter() instanceof SlfCmBrittleCrackFilter) {
+                  //SlfCmBrittleCrackFilter filter = (SlfCmBrittleCrackFilter) ((UnifiedConstitutiveModel) cm).getFilter();
+                  SlfCmBrittleCrackFilter.MAX_DAMAGE = maxDamageLimit;
+                  SlfCmBrittleCrackFilter.IS_MAX_DAMAGE = isMaxDamage;
+                  
+                }
+                
+                
+                
               }
 
               if (cm != null) {

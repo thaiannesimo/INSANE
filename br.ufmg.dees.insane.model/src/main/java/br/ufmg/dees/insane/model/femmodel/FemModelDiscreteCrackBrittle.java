@@ -62,13 +62,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
   private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
-  private String nodeLabel = "23";
+
   private int nodalCont = 0;
   private int elementCont = 0;
   private ArrayList<Node> crackNodes = new ArrayList();
   private ArrayList<ElementNode> newNodes = new ArrayList();
   
   private boolean singleCrack = true;
+  private String nucleatioNode = "23";
   
   @Override
   public void init() {
@@ -120,12 +121,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // this.nodalDuplication2(crackNodes2);
      
     // erosão de elementos baseado no dano máximo
-//    this.computeElementErosionByMaxDamage();
+    this.computeElementErosionByMaxDamage();
      
      //erosão de elementos "pendurados"
 //     this.computeElementErosion2();
 
-//     elementErosionVerificationList = new ArrayList<Element>();
+     elementErosionVerificationList = new ArrayList<Element>();
 
   }
 
@@ -136,14 +137,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       boolean aux = false;
       Node node = iterator.next();
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
-      if (node.getLabel().equals(nodeLabel)) {
+      if (node.getLabel().equals(nucleatioNode)) {
         for (int i = 0; i < nodalCloud.size(); i++) {
           Element e = nodalCloud.get(i);
           ArrayList<ElementNode> elmNodesList = e.getIncidence();
           for (int j = 0; j < elmNodesList.size(); j++) {
             ElementNode elmNode = elmNodesList.get(j);
             String llabel = elmNode.getNode().getLabel();
-            if (elmNode.getNode().getLabel().equals(nodeLabel)) {
+            if (elmNode.getNode().getLabel().equals(nucleatioNode)) {
               PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
               isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
               if (isCrack) {
@@ -186,9 +187,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           for (int m = 0; m < incidence2.size(); m++) {
             String label2 = incidence2.get(m).getLabel();
             if (label1.equals(label2)) {
-              nodeLabel = label1;
+              nucleatioNode = label1;
 
-              System.out.println("Proximo nó a duplicar: " + nodeLabel);
+              System.out.println("Proximo nó a duplicar: " + nucleatioNode);
 
               aux = true;
               break;
@@ -266,9 +267,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
     }
 
-    nodeLabel = nextNode.getLabel();
+    nucleatioNode = nextNode.getLabel();
 
-    System.out.println("Proximo nó a duplicar: " + nodeLabel);
+    System.out.println("Proximo nó a duplicar: " + nucleatioNode);
 
   }
   
@@ -1293,53 +1294,22 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   }
   
-  private IMatrix getPropagationDirection2(ArrayList<Element> nodalCloud, ElementNode elmNode) {
-
-    IMatrix rotationMatrix = new IMatrix(3, 3);
-
-     ElementNode maxDmgElmNode = getMaxDamageElmNode(nodalCloud, elmNode);
-//     ElementNode maxDmgElmNode = getMaxStressElmNode(nodalCloud, elmNode);
-
-     double deltaX = maxDmgElmNode.getNode().getX() -
-     elmNode.getNode().getX();
-     double deltaY = maxDmgElmNode.getNode().getY() -
-     elmNode.getNode().getY();
-    
-     double h = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-     double senAux = deltaY / h;
-     double cosAux = deltaX / h;
-    
-     // senAux = 0.866025403;
-     // cosAux = -0.5;
-    
-     double sen = -cosAux;
-     double cos = senAux;
-
-     
-     
-     
-//    PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-//    IMatrix transformation = (IMatrix) dg.getRepresentation().getConstitutiveVariables().get("TRANSFORMATION_MATRIX");
-//
-//    double sen = Math.sqrt(transformation.getElement(0, 1));
-//    double cos = Math.sqrt(transformation.getElement(0, 0));
 
 
-    if (Math.abs(sen) < 0.0000000000001) {
-      sen = 0;
-      cos = 1;
-    }
+  public boolean isSingleCrack() {
+    return singleCrack;
+  }
 
-    System.out.println("\nSeno: " + sen + " Coseno: " + cos);
+  public void setSingleCrack(boolean singleCrack) {
+    this.singleCrack = singleCrack;
+  }
 
-    rotationMatrix.setElement(0, 0, cos);
-    rotationMatrix.setElement(0, 1, sen);
-    rotationMatrix.setElement(1, 0, -sen);
-    rotationMatrix.setElement(1, 1, cos);
-    rotationMatrix.setElement(2, 2, 1.0);
+  public String getNucleatioNode() {
+    return nucleatioNode;
+  }
 
-    return rotationMatrix;
-
+  public void setNucleatioNode(String nucleatioNode) {
+    this.nucleatioNode = nucleatioNode;
   }
   
 }

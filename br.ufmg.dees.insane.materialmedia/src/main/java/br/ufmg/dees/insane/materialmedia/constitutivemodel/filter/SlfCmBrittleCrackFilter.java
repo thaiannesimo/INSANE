@@ -55,6 +55,15 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public static final String IS_EROSION = "IS_EROSION";
   public static final String SDAMAGE  = "SDAMAGE";
   
+  public static double MAX_DAMAGE= 0.95;
+  public static boolean  IS_MAX_DAMAGE= true;
+  
+  
+  public static double MAX_DAMAGE_EROSION= 0.99;
+  public static boolean  IS_MAX_DAMAGE_EROSION= true;
+  
+  
+  
   private FailureCriterion criterion;
 
   /**
@@ -122,65 +131,77 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
 
       // verificação de nucleação de trinca por tensão principal
-//      IVector stress = null;
-//      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
-//        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
-//        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-//      } else {
-//        IMatrix secantTensor = this.mountCs(am, mat, cv);
-//        stress = secantTensor.mul(e);
-//      }
-//
-//      // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-//      double ft = 3.5;
-//
-//      FailureCriterion criterion = this.getCriterion();
-//      criterion.setStress(stress);
-//      criterion.setStrain(e);
-//      criterion.setAnlModel(am);
-//      criterion.setMaterialResistance(ft);
-//      criterion.setMat(mat);
-//
-//      double v = criterion.computeCriterion();
-//      double materialResistance = criterion.materialResistanceCalc();
-//
-//      double alfa = criterion.principalDirection();
-//      IVector principalD = new IVector(3);
-//      principalD.setElement(0, Math.sin((-1) * alfa));
-//      principalD.setElement(1, Math.cos((-1) * alfa));
-//      principalD.setElement(2, alfa);
-//
-//      cv.put("PrincipalDirection", principalD);
-//      cv.put("PRINCIPAL_STRESS", v);
-//      
-//     if (v > materialResistance) {
-//       cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-//
-//     }
-      
-      //verificação de nucleação por critério de dano máximo
-      double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
-//      cv.put(SlfCmBrittleCrackFilter.DANO,d);
-      
-     boolean isCracked =  (boolean)cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
-      
-      double damHist = (Double)cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK);
-      if(isCracked && d>damHist) {
-//        cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, d);
-        cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, true);
-        IConsole.println("Passou");
+      // IVector stress = null;
+      // if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+      // Tensor s = (Tensor)
+      // cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+      // stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+      // } else {
+      // IMatrix secantTensor = this.mountCs(am, mat, cv);
+      // stress = secantTensor.mul(e);
+      // }
+      //
+      // // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+      // double ft = 3.5;
+      //
+      // FailureCriterion criterion = this.getCriterion();
+      // criterion.setStress(stress);
+      // criterion.setStrain(e);
+      // criterion.setAnlModel(am);
+      // criterion.setMaterialResistance(ft);
+      // criterion.setMat(mat);
+      //
+      // double v = criterion.computeCriterion();
+      // double materialResistance = criterion.materialResistanceCalc();
+      //
+      // double alfa = criterion.principalDirection();
+      // IVector principalD = new IVector(3);
+      // principalD.setElement(0, Math.sin((-1) * alfa));
+      // principalD.setElement(1, Math.cos((-1) * alfa));
+      // principalD.setElement(2, alfa);
+      //
+      // cv.put("PrincipalDirection", principalD);
+      // cv.put("PRINCIPAL_STRESS", v);
+      //
+      // if (v > materialResistance) {
+      // cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
+      //
+      // }
+
+      boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
+
+    
+      if (IS_MAX_DAMAGE) {
+        // verificação de nucleação por critério de dano máximo
+        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+
+        // double damHist =
+        // (Double)cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK);
+        // if(isCracked && d>damHist) {
+        // cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, true);
+        // IConsole.println("Passou");
+        // }
+
+        if (d > MAX_DAMAGE) {
+          if (!isCracked) {
+            cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+            cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, d);
+          }
+        }
       }
-      
-      if (d > 0.95) {
-        if(!isCracked) {
-          cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
-          cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK,d);
+
+      if (IS_MAX_DAMAGE_EROSION) {
+        double  d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+        if (d > MAX_DAMAGE_EROSION) {
+          cv.put(SlfCmBrittleCrackFilter.IS_EROSION, true);
         }
       }
       
-      if (d > 0.99) {
-        cv.put(SlfCmBrittleCrackFilter.IS_EROSION, true);
-      }
+      
+      
+      
+      
+
     }
 
   }
