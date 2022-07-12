@@ -176,8 +176,7 @@ public class CohesiveCrackUnidimensionalConstitutiveModel extends UnifiedConstit
     // IVector(am.getNumberOfDualInternalVariables()));
 
     IVector aux = new IVector(am.getNumberOfDualInternalVariables());
-    aux.setElement(0, 33800.0);
-
+    aux.setElement(0, 0.0);
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.TANGENT_MODULUS, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(CohesiveCrackUnidimensionalConstitutiveModel.SECANT_MODULUS, aux);
 
