@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
@@ -71,6 +72,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      if(!(element instanceof UnidimensionalCohesiveElement)) {
       int[] redEquations = this.getPfElementEquations(element);
       IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -83,6 +85,9 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
           }
         }
       }
+    } else {
+      System.out.println("here");
+    }
     }
     return (kr);
   }
@@ -202,6 +207,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      if(!(element instanceof UnidimensionalCohesiveElement)) {
       int[] redEquations = this.getPfElementEquations(element);
       IVector elemResidual = ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getPfF(element);
       for (int i = 0; i < elemResidual.getSize(); i++) {
@@ -210,6 +216,9 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
           efv.setElement(a - 1, efv.getElement(a - 1) + elemResidual.getElement(i));
         }
       }
+    }else {
+      System.out.println("here");
+    }
     }
     return (efv);
   }
