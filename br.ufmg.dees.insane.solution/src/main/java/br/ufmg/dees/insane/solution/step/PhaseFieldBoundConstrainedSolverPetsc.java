@@ -14,6 +14,13 @@ public class PhaseFieldBoundConstrainedSolverPetsc extends PhaseFieldStandardNew
  * This class uses the Petsc library to calculate the convergence of the
  * phase-field.
  * 
+ * 
+ * Warning: To use this class and this branch you need to download the PETSc library on your computer together with openBLAS. 
+ * In addition, it needs to be on linux, and correctly set the JAVA_HOME and PETSC_DIR. 
+ * Put LD_PRELOAD in Environment in Run COnfiguration the library: /lib/jvm/java-17-oracle/lib/libjsig.so. 
+ * It is worth mentioning that if you use MKL for BLAS and LAPACK, you need to put other loads in PRELOAD, such as: /lib/jvm/jdk-17/lib/libjsig.so:/opt/intel/oneapi/mkl/2022.0. 2/lib/intel64/libmkl_def.so.2:/opt/intel/oneapi/mkl/2022.0.2/lib/intel64/libmkl_avx2.so.2:/opt/intel/oneapi/mkl/2022.0.2/lib/ intel64/libmkl_core.so.2:/opt/intel/oneapi/mkl/2022.0.2/lib/intel64/libmkl_intel_lp64.so.2:/opt/intel/oneapi/mkl/2022.0.2/lib/intel64/libmkl_intel_thread. so.2:/opt/intel/oneapi/compiler/2022.0.2/linux/compiler/lib/intel64_lin/libiomp5.so. 
+ * For more information, see the dissertation by Matheus Moreno Fortes 2022 in chapter 3 and appendix A.
+ * 
  * @author Matheus Moreno Fortes
  * @since May, 2021
  */
