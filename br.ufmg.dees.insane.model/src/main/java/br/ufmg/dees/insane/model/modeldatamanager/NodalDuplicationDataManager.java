@@ -388,25 +388,28 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
          //considering the local system, informs if the element barycenter is on the right or the left
          //of the reference node
          this.updateElementNodeDamage(referenceElementCloud);
-         boolean isElementOnTheRight = this.checkingBarycenterPosition(currentElm, referenceNode);
+         int i = this.getIncidencePosition(currentElm, referenceNode); //to use the transformation matrix
+         ElementNode currentElmNode = currentElm.getIncidence().get(i); //to use the transformation matrix
+         //boolean isElementOnTheRight = this.checkingBarycenterPosition(currentElm, referenceNode);
+         boolean isElementOnTheRight = this.checkingBarycenterPosition(currentElm, referenceNode, currentElmNode);//to use the transformation matrix
          //if the element barycenter is on the right of reference node, its incidence will be update
          //the reference node will be replaced by the new node created by the duplication process
          if(isElementOnTheRight) { 
            //position of the reference node in the incidence of the current element
-          int i = this.getIncidencePosition(currentElm, referenceNode);
+          //int i = this.getIncidencePosition(currentElm, referenceNode);
           //if its the first time this node is getting into the duplication process
            if (nodeDuplicated == false) { 
              //it informs that this node has already been duplicated
              nodeDuplicated = true;
              //the current element node (this object its similar to a node, but it is related to an element)
-             ElementNode currentNode = currentElm.getIncidence().get(i);
+             //ElementNode currentNode = currentElm.getIncidence().get(i);
              //calling the method that returns a new node based on the currentNode
-             newElementNode = this.duplicator(currentNode, currentElm);
+             newElementNode = this.duplicator(currentElmNode, currentElm);
              //comments to inform about the duplication process
-             System.out.println("Reference node - Label: " + currentNode.getLabel());
+             System.out.println("Reference node - Label: " + currentElmNode.getLabel());
              System.out.println("New node - Label: " +  newElementNode.getLabel());
              //calling the method that evaluates if cohesiveElements will be inserted or not;
-             this.elementsCohesive(currentNode, newElementNode);
+             this.elementsCohesive(currentElmNode, newElementNode);
              //calling the method that updates some node lists 
              this.nodeUpdate(currentElm, referenceNode, newElementNode);                   
            } 
@@ -595,7 +598,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @return true (right); false (left)
    * @throws CloneNotSupportedException
    */
-  public boolean checkingBarycenterPosition(Element currentElm, Node referenceNode) throws CloneNotSupportedException {
+  public boolean checkingBarycenterPosition(Element currentElm, Node referenceNode, ElementNode elmNode) throws CloneNotSupportedException {
     //setting isElementOnTheRight initially as false
     boolean isElementOnTheRight = false;
     //getting the barycenter IPoint 3d
@@ -603,9 +606,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //getting the reference node IPoint 3d
     IPoint3d referencePoint = (IPoint3d) referenceNode.getPoint();
     //getting the reference point in the local system
-    IPoint3d localReferencePoint = this.localPoint(referenceNode, referencePoint);
+    IPoint3d localReferencePoint = this.localPoint(currentElm, referenceNode, referencePoint, elmNode);
    //calculating the barycenter in the local system
-    IPoint3d localBarycenter = this.localPoint(referenceNode, barycenter);
+    IPoint3d localBarycenter = this.localPoint(currentElm, referenceNode, barycenter, elmNode);
     //if the coordinate X of the local barycenter is on the right of the local reference point
     if(localBarycenter.getX() > localReferencePoint.getX()) { 
       isElementOnTheRight = true;
@@ -619,15 +622,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param globalPoint
    * @return local point
    */
-  public IPoint3d localPoint(Node referenceNode, IPoint3d globalPoint) {
+  public IPoint3d localPoint(Element currentElm, Node referenceNode, IPoint3d globalPoint, ElementNode elmNode) {
     //calling the rotation matrix
-    IMatrix rotationMatrix = this.rotationMatrix(referenceNode);
-    //converting the global point into a global vector
-    IVector globalVector = globalPoint.toVector();
-    //rotating the global vector to the local system
-    IVector localIVector = rotationMatrix.mul(globalVector);
-    //converting the local vector into a local point
-    IPoint3d localPoint = new IPoint3d(localIVector.getElement(0), localIVector.getElement(1), localIVector.getElement(2));
+    IPoint3d localPoint = new IPoint3d();
+    if(((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 0) {
+    localPoint.setX(globalPoint.getX());
+    localPoint.setY(globalPoint.getY());
+    localPoint.setZ(globalPoint.getZ());
+    }
+    else {
+      IMatrix rotationMatrix = this.rotationMatrix(currentElm, elmNode);
+      //converting the global point into a global vector
+      IVector globalVector = globalPoint.toVector();
+      //rotating the global vector to the local system
+      IVector localIVector = rotationMatrix.mul(globalVector);
+      //converting the local vector into a local point
+      localPoint.setX(localIVector.getElement(0));
+      localPoint.setY(localIVector.getElement(1));
+      localPoint.setZ(localIVector.getElement(2));
+    }    
     return localPoint;
   }
   
@@ -636,7 +649,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param referenceNode current node
    * @return rotation matrix
    */
-  public IMatrix rotationMatrix(Node referenceNode) {
+  public IMatrix rotationMatrixMaxDegradationValue(Node referenceNode) {
     // new matriz 3x3
     IMatrix matrixRotZ = new IMatrix(3,3);
     Node nodeMax = new Node();
@@ -698,29 +711,32 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /** Alternative method to obtain the rotation matrix of an element degeneration
    * @param currentElement
    * @return rotationMatrix 
-   * 0 - the propagation direction is not controlled
-   * 1 - the propagation direction is based on the strain eigenvectors
-   * 2 - the propagation direction is based on the transformation matrix
+   * 0 - the propagation direction is not controlled (rotation matrix = identity)
+   * 1 - the propagation direction is based on the transformation matrix
+   * 2 - the propagation direction is based on the strain eigenvectors
    * 3 - the propagation direction is based on the strain eigenvalues
+   * 4 - the propagation direction is based on the node in the neighborhood with maximum degradation
    */
-   public IMatrix rotationMatrix(Element currentElement) {
+   public IMatrix rotationMatrix(Element currentElement, ElementNode elmNode) {
      IMatrix rotationMatrix = new IMatrix(4, 4);
-     //rotation matrix as the identity
-     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 0) {
-       rotationMatrix.setIdentity();  
+
+     //rotation matrix based on the transformation matrix
+     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
+       rotationMatrix = this.rotationMatrixTransformation(elmNode); 
      }
      //rotation matrix based on the strain eigenvectors
-     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
-       rotationMatrix = this.rotationMatrixStrainEigenVectors(currentElement);
-     }
-     //rotation matrix based on the transformation matriz
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 2) {
-       rotationMatrix = this.rotationMatrixTransformation(currentElement); 
+       rotationMatrix = this.rotationMatrixStrainEigenVectors(currentElement);
      }
    //rotation matrix based on the strain eigenvalues
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 3) {
        rotationMatrix = this.rotationMatrixStrainEigenValues(currentElement); 
      }
+     //rotation matrix in the direction of the maximum value of degradation
+     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4) {
+       rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode.getNode());
+     }
+     
        return rotationMatrix;
    }
  
@@ -728,7 +744,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   * @param currentElement
   * @return angle 
   */
- public IMatrix rotationMatrixTransformation(Element currentElement) { 
+ public IMatrix rotationMatrixTransformationOld(Element currentElement) { 
      double angle = 0.0;
      if(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX) != null) {
        IMatrix trans = (IMatrix) currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX);
@@ -742,6 +758,31 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      IMatrix matrixRotZ = rotZ.getMatrix();
      return matrixRotZ;
    }
+ 
+   /** This method is responsible to obtain the rotation angle of an element degeneration
+    * @param currentElement
+    * @return angle 
+    */
+   public IMatrix rotationMatrixTransformation(ElementNode elmNode) { 
+   IMatrix rotationMatrix = new IMatrix (3,3);
+   PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+   IMatrix transformation = (IMatrix) dg.getRepresentation().getConstitutiveVariables().get("TRANSFORMATION_MATRIX");
+   double sen = Math.sqrt(transformation.getElement(0, 1));
+   double cos = Math.sqrt(transformation.getElement(0, 0));
+     if (Math.abs(sen) < 0.0000000000001) {
+       sen = 0.0; 
+       cos = 1.0;
+     }
+     System.out.println("\nSeno: " + sen + " Coseno: " + cos);
+     rotationMatrix.setElement(0, 0, cos);
+     rotationMatrix.setElement(0, 1, sen);
+     rotationMatrix.setElement(1, 0, -sen);
+     rotationMatrix.setElement(1, 1, cos);
+     rotationMatrix.setElement(2, 2, 1.0);
+  return rotationMatrix;
+   }
+   
+   
  
   /** This method is responsible to obtain the rotation matrix using the strain eigenvalues
   * @param currentElement
