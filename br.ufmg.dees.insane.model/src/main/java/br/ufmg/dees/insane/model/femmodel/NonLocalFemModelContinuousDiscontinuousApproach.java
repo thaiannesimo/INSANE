@@ -92,11 +92,13 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
 	
 	/**
 	* This integer represents the propagation criterion adopted
-	* 0 - the propagation direction is not controlled
-	* 1 - the propagation direction is based on the strain eigenvectors
-	* 2 - the propagation direction is based on the transformation matrix
+   * 0 - the propagation direction is not controlled (rotation matrix = identity)
+   * 1 - the propagation direction is based on the transformation matrix
+   * 2 - the propagation direction is based on the strain eigenvectors
+   * 3 - the propagation direction is based on the strain eigenvalues
+   * 4 - the propagation direction is based on the node in the neighborhood with maximum degradation
 	*/
-	private int propagationCriterion;
+	private int propagationCriterion = 0;
 	
 	/**
 	* This boolean informs if the element erosion will be applied or not.
