@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -221,6 +222,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      if(!(element instanceof UnidimensionalCohesiveElement)) {
       int[] redEquations = this.getPfElementEquations(element);
       IMatrix c = ((PhaseFieldPhysicallyNonLinear) element.getProblemDriver()).getPfIncrementalC(element);
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -233,6 +235,9 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
           }
         }
       }
+    } else {
+      System.out.println("here");
+    }
     }
     return (kr);
   }
