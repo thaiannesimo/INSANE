@@ -59,6 +59,10 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	  public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 
 	  public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+	  
+	  public static final String EQUIVALENT_STRAIN_P = "EQUIVALENT_STRAIN_P";
+	  
+	  public static final String EQUIVALENT_STRAIN_N = "EQUIVALENT_STRAIN_N";
 
 	  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
@@ -84,28 +88,180 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	  public SlfiCmModifiedMazarsDoubleEqvStrain2() {
 
 	  }
-
+	  
+	  /**
+	   * getAlphaTension.
+	   * @param tStrains tensor
+	   * @param cStrains tensor
+	   * @param cv cv
+	   * @return weight
+	   */
+	  protected double getAlphaTension(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+		  double alphaT = 0.0;
+		    IVector h = this.getActivationVector(tStrains, cStrains);
+		    Tensor strainEigenvalues = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVALUES);
+		    double es=0.0;
+		    
+		    for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
+			      double aux = strainEigenvalues.getTensor().getElement(i, i);
+			      if (aux > 0) {
+			        aux = Math.pow(strainEigenvalues.getTensor().getElement(i, i), 2);
+			      } else {
+			        aux = 0.0;
+			      }
+			      es += aux;
+			 }
+		    
+		    double eqvs = Math.sqrt(es);
+		    if (eqvs != 0) {
+		      for (int i = 0; i < 3; i++) {
+		        alphaT += h.getElement(i) * (tStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i))) * (1.0 / (eqvs * eqvs));
+		      }
+		    }
+		    
+		    return alphaT;
+	  }
+	  
+	  /**
+	   * getEquivalentStrain.
+	   * @param strainTensor strain.
+	   * @return eqv strain.
+	   */
+	  protected double getEquivalentStrain(Tensor strainTensor, HashMap<Object, Object> cv) {
+	    double es = 0.0;
+	    Tensor principalStress = new Tensor(2);
+	    principalStress = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES);
+	    double s1 = principalStress.getValue(1, 1);
+	    double s2 = principalStress.getValue(2, 2);
+	    
+	    if(s1>=-tol & s2>=-tol) {
+		    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+		      double aux = strainTensor.getTensor().getElement(i, i);
+		      if (aux > 0) {
+		        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+		      } else {
+		        aux = 0.0;
+		      }
+		      es += aux;
+		    }
+	    }else if(s1<=tol & s2<=tol) {
+	    	for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+			      double aux = strainTensor.getTensor().getElement(i, i);
+			      if (aux < 0) {
+			        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+			      } else {
+			        aux = 0.0;
+			      }
+			      es += aux;
+			    }
+	    }else //if(fInvariant < 0 & s1<0 & s2>0 || fInvariant < 0 & s1>0 & s2<0) {
+	    {
+	    	double alphaTs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_T);
+		    double alphaCs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_C);
+		    double eqvStrainT = 0.0;
+		    double eqvStrainC = 0.0;
+		    
+		    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+			      double aux = strainTensor.getTensor().getElement(i, i);
+			      if (aux > 0) {
+			        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+			      } else {
+			        aux = 0.0;
+			      }
+			      eqvStrainT += aux;
+			    }
+		    
+		    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+			      double aux = strainTensor.getTensor().getElement(i, i);
+			      if (aux < 0) {
+			        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+			      } else {
+			        aux = 0.0;
+			      }
+			      eqvStrainC += aux;
+			    }
+		    es = alphaTs * eqvStrainT + alphaCs*eqvStrainC;
+		    es = eqvStrainC + eqvStrainT;
+	    }
+	    es = Math.sqrt(es);
+	    return es;
+	  }
+	  
+	  /**
+	   * getEquivalentStrain.
+	   * @param strainTensor strain.
+	   * @return eqv strain.
+	   */
+	  protected double getPositiveEquivalentStrain(Tensor strainTensor, HashMap<Object, Object> cv) {
+	    double es = 0.0;
+	    double fInvariant = this.getFirstInvariant(strainTensor);
+	    Tensor principalStress = new Tensor(2);
+	    principalStress = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES);
+	    
+		    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+		      double aux = strainTensor.getTensor().getElement(i, i);
+		      if (aux > 0) {
+		        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+		      } else {
+		        aux = 0.0;
+		      }
+		      es += aux;
+		    }
+	    es = Math.sqrt(es);
+	    return es;
+	  }
+	  
+	  /**
+	   * getEquivalentStrain.
+	   * @param strainTensor strain.
+	   * @return eqv strain.
+	   */
+	  protected double getNegativeEquivalentStrain(Tensor strainTensor, HashMap<Object, Object> cv) {
+	    double es = 0.0;
+	    double fInvariant = this.getFirstInvariant(strainTensor);
+	    Tensor principalStress = new Tensor(2);
+	    principalStress = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES);
+	    
+		    for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
+		      double aux = strainTensor.getTensor().getElement(i, i);
+		      if (aux < 0) {
+		        aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+		      } else {
+		        aux = 0.0;
+		      }
+		      es += aux;
+		    }
+	    es = Math.sqrt(es);
+	    return es;
+	  }
+	  
 	  @Override
 	  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 	    Tensor strainTensor = new Tensor(2);
-	    //IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); Pq é diferente do simplificado?
+//	    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); //Pq é diferente do simplificado?
 	    IMatrix acv = am.getActiveInternalVariablesTensor(e); //tentativa
 	    strainTensor.setTensor(acv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_TENSOR, strainTensor);
-
+	    
+	    
 	    Tensor strainEigenvalues = new Tensor(2);
 	    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
 	    IMatrix values = r3.getD();
 	    strainEigenvalues.setTensor(values);
+	    
+	    IVector active_principalStrains = new IVector(e.getSize());
+	    active_principalStrains.addElement(0, strainEigenvalues.getValue(1, 1));
+	    active_principalStrains.addElement(1, strainEigenvalues.getValue(2, 2));
+	    IMatrix aux = am.getInternalVariablesTensor(active_principalStrains, mat.getPs());
+
+	    strainEigenvalues.setTensor(aux);
+	    
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVALUES, strainEigenvalues);
 
 	    IMatrix eigenvectors = new IMatrix(3, 3);
 	    eigenvectors = new IMatrix(r3.getV());
 	    eigenvectors.transpose();
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVECTORS, eigenvectors);
-
-	    double eqvs = this.getEquivalentStrain(strainEigenvalues);
-	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN, eqvs);
 
 	    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 	    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
@@ -114,28 +270,55 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	    Tensor principalStress = new Tensor(2);
 	    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES, principalStress);
-
+	    
+	    double eqvs = this.getEquivalentStrain(strainEigenvalues, cv);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN, eqvs);
+	    
+	    double eqvsP = this.getPositiveEquivalentStrain(strainEigenvalues, cv);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_P, eqvsP);
+	    
+	    double eqvsN = this.getNegativeEquivalentStrain(strainEigenvalues, cv);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_N, eqvsN);
+	    
 	    Tensor positiveStress = getDecomposedStress(principalStress, 1);
 	    Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
 	    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
-	       
-	    double fInvariant = this.getFirstInvariant(strainTensor);
+	    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+	    Tensor cStrains = compliance.ijkldotkl(negativeStress);
 	    
-	 // Computing the historical variable.
-	    if(fInvariant >= 0) {
-	    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T);
-	    	if (preMaxStrain <= eqvs) {
-	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T, eqvs);
-	    	} else {
-	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T, preMaxStrain);
-	    	}
-	    }else {
+	    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+
+	    if (alphaT > 1.0) {
+	      alphaT = 1.0;
+	    } else if (alphaT < 0) {
+	      alphaT = 0.0;
+	    }
+
+	    double alphaC = 1.0 - alphaT;
+
+
+	    cv.put(SlfiCmModifiedMazars.ALPHA_T, alphaT);
+	    cv.put(SlfiCmModifiedMazars.ALPHA_C, alphaC);
+	    
+	    double s1 = principalStress.getValue(1, 1);
+	    double s2 = principalStress.getValue(2, 2);
+	    
+	    double fInvariant = this.getFirstInvariant(strainTensor);
+	   
+	    if(s1<=tol & s2<=tol) {
 	    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C);
 	    	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
 	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C, Math.abs(eqvs));
 	    	} else {
 	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C, Math.abs(preMaxStrain));
+	    	}
+	    }else {
+	    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T);
+	    	if (preMaxStrain <= eqvs) {
+	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T, eqvsP);
+	    	} else {
+	    		cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T, preMaxStrain);
 	    	}
 	    }
 	    this.unLoadLaw(e, am, mat, cv, previous, fInvariant);
@@ -157,7 +340,13 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	    double curTDamage = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.TDAMAGE);
 	    double prevSDamage = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.SDAMAGE);
 	    
-	   if(fInvariant >= 0) {
+	    Tensor principalStress = new Tensor(2);
+	    principalStress = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES);
+	    double s1 = principalStress.getValue(1, 1);
+	    double s2 = principalStress.getValue(2, 2);
+	    
+	    
+	   if(s1>=-tol & s2>=-tol) {
 	    double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getTensionDamageLaw()).getKappa0();
 	    double kcur = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T);
 	    double kprev = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T);
@@ -165,7 +354,8 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	    double f = curEqvStrain - kcur;
 	    double kp = kcur - kprev;
 	    double fp = f - ((Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.LOADING_FUNCTION));
-
+	    
+	    
 	    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
 	      // Elastic behavior
 	    	curSDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
@@ -187,7 +377,7 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 		    curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
 	    }
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.LOADING_FUNCTION, f);
-	   }else {
+	   }else if(s1<=tol & s2<=tol) {
 		 double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getCompressionDamageLaw()).getKappa0();
 	     double kcur = (Double) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C);
 	     double kprev = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C);
@@ -217,6 +407,57 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 		    curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
 	    }
 	     cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.LOADING_FUNCTION, f);
+	   }else //if(fInvariant < 0 & s1<0 & s2>0 || fInvariant < 0 & s1>0 & s2<0) {
+	   {
+		   double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getTensionDamageLaw()).getKappa0();
+		    double kcur = (Double) cv.get(SlfiCmModifiedMazars.KAPPA_T);
+		    double kprev = (Double) previous.get(SlfiCmModifiedMazars.KAPPA_T);
+		    
+		    double f = curEqvStrain - kcur;
+		    double kp = kcur - kprev;
+		    double fp = f - ((Double) previous.get(SlfiCmModifiedMazars.LOADING_FUNCTION));
+		    
+		    double dSt = 0.0;
+		    double dSc = 0.0;
+		    double dTt = 0.0;
+		    double dTc = 0.0;
+		    double alphaTs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_T);
+		    double alphaCs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_C);
+		    
+		    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+		      // Elastic behavior
+		    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+		    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+		    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+		    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+		    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+			    curTDamage = alphaTs * dTt + alphaCs * dTc;
+		    } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
+		      // Loading with damage
+		    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+		    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+		    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+		    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+		    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+			    curTDamage = alphaTs * dTt + alphaCs * dTc;
+		    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
+		      // Unloading
+		    	curSDamage = prevSDamage;
+		    	curTDamage = prevSDamage;
+		    } else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
+		      // Reloading
+		    	curSDamage = prevSDamage;
+		    	curTDamage = prevSDamage;
+		    } else {
+		    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+		    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+		    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+		    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+		    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+			    curTDamage = alphaTs * dTt + alphaCs * dTc;
+		    }
+		    cv.put(SlfiCmModifiedMazars.LOADING_FUNCTION, f);
+	   
 	   }
 	    
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.SDAMAGE, curSDamage);
@@ -233,6 +474,8 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	  @Override
 	  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN, 0.0);
+	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_P, 0.0);
+	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_N, 0.0);
 	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.SDAMAGE, 0.0);
 	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.TDAMAGE, 0.0);
 
@@ -245,6 +488,8 @@ public class SlfiCmModifiedMazarsDoubleEqvStrain2 extends SlfiCmModifiedMazarsDo
 	    previous.put(SlfiCmModifiedMazarsDoubleEqvStrain2.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN, 0.0);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_P, 0.0);
+	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN_N, 0.0);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.SDAMAGE, 0.0);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.TDAMAGE, 0.0);
 	    Tensor strcv = new Tensor(2);

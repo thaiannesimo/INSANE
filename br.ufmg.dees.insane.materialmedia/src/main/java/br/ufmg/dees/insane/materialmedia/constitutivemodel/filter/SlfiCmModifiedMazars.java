@@ -315,8 +315,8 @@ public class SlfiCmModifiedMazars extends IsotropicConstitutiveModelFilter imple
 	  @Override
 	  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 	    Tensor strainTensor = new Tensor(2);
-	    //IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); Pq é diferente do simplificado?
-	    IMatrix acv = am.getActiveInternalVariablesTensor(e); //tentativa
+	    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); //Pq é diferente do simplificado?
+	    //IMatrix acv = am.getActiveInternalVariablesTensor(e); //tentativa
 	    strainTensor.setTensor(acv);
 	    cv.put(SlfiCmModifiedMazars.STRAIN_TENSOR, strainTensor);
 

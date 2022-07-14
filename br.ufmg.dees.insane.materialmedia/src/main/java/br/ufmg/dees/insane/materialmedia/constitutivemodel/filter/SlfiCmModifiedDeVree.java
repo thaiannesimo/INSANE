@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterialBimodularBehavior;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -182,38 +184,160 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 		}
 		return fInvariant;  
   }
+  
+  /**
+   * getActivationVector.
+   * @param tStrains tension strains
+   * @param cStrains copmpression strains
+   * @return vector.
+   */
+  protected IVector getActivationVector(Tensor tStrains, Tensor cStrains) {
+    IVector h = new IVector(3);
+    for (int i = 0; i < 3; i++) {
+      double e = tStrains.getElement(i, i) + cStrains.getElement(i, i);
+      if (e > 0) {
+        h.setElement(i, 1.0);
+      } else {
+        h.setElement(i, 0.0);
+      }
+    }
+    return h;
+  }
+  
+  /**
+   * getDecomposedStress.
+   * @param stress stress.
+   * @param sign 1 or -1.
+   * @return tensor
+   */
+  protected Tensor getDecomposedStress(Tensor stress, int sign) {
+    Tensor decomposed = new Tensor(2);
+    IMatrix aux = stress.getTensor();
+    for (int i = 0; i < aux.getNumRow(); i++) {
+      for (int j = 0; j < aux.getNumCol(); j++) {
+        if (sign > 0) {
+          double v = aux.getElement(i, j);
+          if (v > 0) {
+            decomposed.setElement(i, j, v);
+          } else {
+            decomposed.setElement(i, j, 0.0);
+          }
+        } else {
+          double v = aux.getElement(i, j);
+          if (v < 0) {
+            decomposed.setElement(i, j, v);
+          } else {
+            decomposed.setElement(i, j, 0.0);
+          }
+        }
+      }
+    }
+    return decomposed;
+  }
+  
+  /**
+   * getAlphaTension.
+   * @param tStrains tensor
+   * @param cStrains tensor
+   * @param cv cv
+   * @return weight
+   */
+  protected double getAlphaTension(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+	  double alphaT = 0.0;
+	    IVector h = this.getActivationVector(tStrains, cStrains);
+	    Tensor strainEigenvalues = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVALUES);
+	    double es=0.0;
+	    
+	    for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
+		      double aux = strainEigenvalues.getTensor().getElement(i, i);
+		      if (aux > 0) {
+		        aux = Math.pow(strainEigenvalues.getTensor().getElement(i, i), 2);
+		      } else {
+		        aux = 0.0;
+		      }
+		      es += aux;
+		 }
+	    
+	    double eqvs = Math.sqrt(es);
+	    if (eqvs != 0) {
+	      for (int i = 0; i < 3; i++) {
+	        alphaT += h.getElement(i) * (tStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i))) * (1.0 / (eqvs * eqvs));
+	      }
+	    }
+	    
+	    return alphaT;
+  }
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+//    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     cv.put(SlfiCmModifiedDeVree.STRAIN_TENSOR, strainTensor);
+    
+    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+    Tensor strainEigenvalues = new Tensor(2);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVALUES, strainEigenvalues);
 
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVECTORS, eigenvectors);
+
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_TENSOR_TRIAL, stress);
+
+    Tensor principalStress = new Tensor(2);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES, principalStress);
+    
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
     cv.put(SlfiCmModifiedDeVree.EQUIVALENT_STRAIN, eqvs);
     
     double fInvariant = this.getFirstInvariant(strainTensor);
 
-    // Persist the hardening softening potential
-    // Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
-    // double hspot = aux.getValue();
-    // cv.put(SLFICMDeVree.HARDENING_SOFTENING_POTENTIAL, hspot);
+    Tensor positiveStress = getDecomposedStress(principalStress, 1);
+    Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
-    // Computing the historical variable.
-    double curEqvS = eqvs;
-    if(fInvariant >= 0) {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_T);
-    	if (preMaxStrain <= eqvs) {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, eqvs);
-    	} else {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, preMaxStrain);
-    	}
-    }else {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_C);
+    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
+    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+    Tensor cStrains = compliance.ijkldotkl(negativeStress);
+    
+    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+
+    if (alphaT > 1.0) {
+      alphaT = 1.0;
+    } else if (alphaT < 0) {
+      alphaT = 0.0;
+    }
+
+    double alphaC = 1.0 - alphaT;
+
+
+    cv.put(SlfiCmModifiedMazars.ALPHA_T, alphaT);
+    cv.put(SlfiCmModifiedMazars.ALPHA_C, alphaC);
+    
+    double s1 = principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
+    
+   
+    if(s1<=tol & s2<=tol) {
+    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_C);
     	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
     		cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(eqvs));
     	} else {
     		cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(preMaxStrain));
+    	}
+    }else {
+    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedMazarsDoubleEqvStrain2.KAPPA_T);
+    	if (preMaxStrain <= eqvs) {
+    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, eqvs);
+    	} else {
+    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, preMaxStrain);
     	}
     }
 
@@ -236,7 +360,12 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
     double curTDamage = (Double) cv.get(SlfiCmModifiedDeVree.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmModifiedDeVree.SDAMAGE);
     
-    if(fInvariant >= 0) {
+    Tensor principalStress = new Tensor(2);
+    principalStress = (Tensor) cv.get(SlfiCmModifiedMazarsDoubleEqvStrain2.STRESS_EIGENVALUES);
+    double s1 = principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
+    
+    if(s1>=-tol & s2>=-tol) {
 	    double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getTensionDamageLaw()).getKappa0();
 	    double kcur = (Double) cv.get(SlfiCmModifiedDeVree.KAPPA_T);
 	    double kprev = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_T);
@@ -265,7 +394,7 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 		  curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
 	    }
 	    cv.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, f);
-    }else {
+    }else if(s1<=tol & s2<=tol){
 		 double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getCompressionDamageLaw()).getKappa0();
 	     double kcur = (Double) cv.get(SlfiCmModifiedDeVree.KAPPA_C);
 	     double kprev = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_C);
@@ -294,6 +423,55 @@ public class SlfiCmModifiedDeVree extends IsotropicConstitutiveModelFilter imple
 		      curTDamage = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
 		    }
 	     cv.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, f);
+    }else {
+	    double k0 = ((InelasticLaw)((DamageableMaterialBimodularBehavior)mat).getTensionDamageLaw()).getKappa0();
+	    double kcur = (Double) cv.get(SlfiCmModifiedDeVree.KAPPA_T);
+	    double kprev = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_T);
+
+	    double f = curEqvStrain - kcur;
+	    double kp = kcur - kprev;
+	    double fp = f - ((Double) previous.get(SlfiCmModifiedDeVree.LOADING_FUNCTION));
+	    
+	    double dSt = 0.0;
+	    double dSc = 0.0;
+	    double dTt = 0.0;
+	    double dTc = 0.0;
+	    double alphaTs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_T);
+	    double alphaCs = (Double) cv.get(SlfiCmModifiedMazars.ALPHA_C);
+	    
+	    if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+	      // Elastic behavior
+	    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+	    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+	    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+	    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+	    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+		    curTDamage = alphaTs * dTt + alphaCs * dTc;
+	    } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
+	      // Loading with damage
+	    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+	    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+	    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+	    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+	    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+		    curTDamage = alphaTs * dTt + alphaCs * dTc;
+	    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
+	      // Unloading
+	    	curSDamage = prevSDamage;
+	    	curTDamage = prevSDamage;
+	    } else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
+	      // Reloading
+	    	curSDamage = prevSDamage;
+	    	curTDamage = prevSDamage;
+	    } else {
+	    	dSt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionDamage(curEqvStrain));
+	    	dSc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionDamage(curEqvStrain));
+	    	dTt = ((double)((DamageableMaterialBimodularBehavior)mat).getTensionInelasticModulus(curEqvStrain));
+	    	dTc = ((double)((DamageableMaterialBimodularBehavior)mat).getCompressionInelasticModulus(curEqvStrain));
+	    	curSDamage = alphaTs * dSt + alphaCs * dSc;
+		    curTDamage = alphaTs * dTt + alphaCs * dTc;
+	    }
+	    cv.put(SlfiCmModifiedDeVree.LOADING_FUNCTION, f);
   }
     cv.put(SlfiCmModifiedDeVree.SDAMAGE, curSDamage);
     cv.put(SlfiCmModifiedDeVree.TDAMAGE, curTDamage);
