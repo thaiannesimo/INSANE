@@ -1,6 +1,5 @@
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -10,10 +9,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
+import java.util.Set;
 
 /**
  * This class represents an staggered assembler for a phase-field fem model.
@@ -243,38 +245,18 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       node = nodes.next();
-      BooleanPointValues restraints = new BooleanPointValues();
-      BooleanPointValues addRestraints = new BooleanPointValues();
-      DoublePointValues preState = new DoublePointValues();
-      DoublePointValues addPreState = new DoublePointValues();
-      StringPointValues dofLabels = new StringPointValues();
-      for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
-        if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
-          dofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i));
-          restraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
-          preState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-        } else {
-          addRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
-          addPreState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-          restraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
-          preState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
-        }  
-      }
-      node.setNodeValues(Node.DOF_LABELS, dofLabels);
-      node.setNodeValues(Node.RESTRAINTS, restraints);
-      node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, addRestraints);
-      node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
-      node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
+      HashMap<String, Object> modMap = this.getPfModifiedMap(node.getNodeValues());
+      
+      IntPointValues additionalEquations = new IntPointValues();
+      additionalEquations.addPointValue(0);
+      modMap.put(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
       
       DoublePointValues dpv = new DoublePointValues();
       dpv.addPointValue(0.0);
-      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-      StringPointValues aditionalDofLabels = new StringPointValues();
-      aditionalDofLabels.addPointValue("PF");
-      node.setNodeValues(Node.ADDITIONAL_DOF_LABELS, aditionalDofLabels);
-      IntPointValues additionalEquations = new IntPointValues();
-      additionalEquations.addPointValue(0);
-      node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
+      modMap.put(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+      
+      node.setNodeValues(modMap);
+            
     }
     
     Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldPhysicallyNonLinear) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
@@ -288,6 +270,53 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     super.init();
   }
   
+  private HashMap<String, Object> getPfModifiedMap(HashMap<String, Object> map){
+    StringPointValues oldDofs = (StringPointValues) map.get(Node.DOF_LABELS);
+    String[] keys = map.keySet().toArray(String[]::new);
+    HashMap<String, Object> modMap = new HashMap<>(keys.length);
+    for(int i = 0; i < keys.length; i++) {
+      String key = keys[i];
+      PointValues mapPv = (PointValues) map.get(key);
+      PointValues dispPv = this.getInstanceOfPointValue(mapPv);
+      PointValues pfPv = this.getInstanceOfPointValue(mapPv);
+      for (int j = 0; j < oldDofs.getSize(); j++) {
+        if(!oldDofs.getPointValue(j).equals("PF")) {
+          this.addPointValue(dispPv, mapPv.getPointValue(j));
+        } else {
+          this.addPointValue(pfPv, mapPv.getPointValue(j));
+        }
+      }
+      modMap.put(key, dispPv);
+      modMap.put("ADDITIONAL_" + key, pfPv);
+    }
+    return modMap;
+  }
+  
+  private PointValues getInstanceOfPointValue(PointValues pv) {
+    PointValues ansPv = null;
+    if(pv instanceof BooleanPointValues) {
+      ansPv = new BooleanPointValues();
+    } else if (pv instanceof StringPointValues) {
+      ansPv = new StringPointValues();
+    } else if (pv instanceof DoublePointValues) {
+      ansPv = new DoublePointValues();
+    } else if (pv instanceof IntPointValues) {
+      ansPv = new IntPointValues();
+    }
+    return ansPv;
+  }
+  
+  private void addPointValue(PointValues pv, Object value) {
+    if(pv instanceof BooleanPointValues) {
+      pv.addPointValue((boolean) value);
+    } else if (pv instanceof StringPointValues) {
+      pv.addPointValue((String) value);
+    } else if (pv instanceof DoublePointValues) {
+      pv.addPointValue((double) value);
+    } else if (pv instanceof IntPointValues) {
+      pv.addPointValue((int) value);
+    }
+  }
 
 
   
