@@ -36,9 +36,8 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 
 /**
  * This class represents a unified constitutive model.
- * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
- * @since 12/05/2010
- * @version 14/12/2012, last modified December 2012
+ * @author Livia Ramos
+ * @since January, 2021
  */
 public class UnifiedCompoundConstitutiveModel extends UnifiedConstitutiveModel implements Serializable {
 
