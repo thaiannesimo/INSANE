@@ -285,7 +285,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
    
     if(cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
     if((Boolean)cv.get(Degeneration.NODAL_DEGENERATION)) {
-      System.out.println("nodal degeneration");
     }
     }
     
