@@ -276,9 +276,6 @@ public class Parametric extends SolidMech {
       matrixB.mul(matrixT);
       matrixB.transpose();
       IVector f = new IVector(numberOfDegreesOfFreedom);
-      if(e instanceof UnidimensionalCohesiveElement) {
-        System.out.println("into");
-      }
       f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
