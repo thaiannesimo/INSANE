@@ -372,6 +372,7 @@
         <xs:element maxOccurs="unbounded" ref="SingleCrack" />
         <xs:element maxOccurs="unbounded" ref="NucleationNode" />
         <xs:element maxOccurs="unbounded" ref="MaxDamage" />
+        <xs:element maxOccurs="unbounded" ref="MaxStress" />
         <xs:element maxOccurs="unbounded" ref="MaxStrain" />
       </xs:sequence>
     </xs:complexType>
@@ -380,6 +381,7 @@
  <xs:element name="SingleCrack" type="xs:string" />
  <xs:element name="NucleationNode" type="xs:string" />
  <xs:element name="MaxDamage" type="xs:string" />
+ <xs:element name="MaxStress" type="xs:string" />
  <xs:element name="MaxStrain" type="xs:string" />
 
  <xs:element name="ElementErosion">
@@ -387,9 +389,12 @@
       <xs:sequence>
         <xs:element maxOccurs="unbounded" ref="MaxDamage" />
         <xs:element maxOccurs="unbounded" ref="MaxStrain" />
+        <xs:element maxOccurs="unbounded" ref="Erosion2" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  
+<xs:element name="Erosion2" type="xs:string" />  
 
 <xs:element name="PropagationDirection" type="xs:string" />
 

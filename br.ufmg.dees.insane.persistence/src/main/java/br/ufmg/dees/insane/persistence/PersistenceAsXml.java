@@ -501,16 +501,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double theta0;
   private double lambda;
 
-  
-  /** Required parameters for crack propagation by nodal duplication 
-   * 
-   * Reading in Model and filling in ConstitutiveModel
-   * 
-   * */
+  /**
+   * Required parameters for crack propagation by nodal duplication Reading in
+   * Model and filling in ConstitutiveModel
+   */
   private boolean isMaxDamage;
-  private  double maxDamageLimit;
-  
-  
+  private double maxDamageLimit;
+  private boolean isMaxDamageErosion;
+  private double maxDamageErosion;
+  private boolean isMaxStress;
+  private boolean isMaxStrain;
+  private double maxStrainLimit;
+  private boolean isMaxStrainErosion;
+  private double maxStrainErosion;
+
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
@@ -1889,10 +1893,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModelDiscreteCrackCohesive();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackBrittle")) {
           model = new FemModelDiscreteCrackBrittle();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelNonLocalBrittle")){
-          model = new FemModelNonLocalBrittle();  
-        }
-        else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelNonLocalBrittle")) {
+          model = new FemModelNonLocalBrittle();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
           } else {
@@ -2094,9 +2097,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill nonlocal Parameters");
     }
   }
-  
-  
-  public void fillCrackPropagationCriterion(String fileName) throws Exception { 
+
+  public void fillCrackPropagationCriterion(String fileName) throws Exception {
     try {
       String ns = elementRoot.getNamespace().getNamespaceURI();
       OMElement xmlElement;
@@ -2107,7 +2109,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       // Read "<CrackPropagationCriterion ...>"
       OMElement cpcElement = modelElement.getFirstChildWithName(new QName(ns, "CrackPropagationCriterion"));
-      
 
       // Read "<NodalCrack ...>"
       OMElement nodalcrackElement = cpcElement.getFirstChildWithName(new QName(ns, "NodalCrack"));
@@ -2120,15 +2121,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           boolean isSingle = Boolean.parseBoolean(text);
           ((FemModelDiscreteCrackBrittle) this.model).setSingleCrack(isSingle);
         }
-        
+
         OMElement nucleationNodeElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationNode"));
         if (!(nucleationNodeElement == null)) {
           text = nucleationNodeElement.getText().trim();
           String nucleationNode = text;
           ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleationNode);
         }
-        
-        
+
         OMElement maxDamageElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
         if (!(maxDamageElement == null)) {
           text = maxDamageElement.getText().trim();
@@ -2136,19 +2136,71 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           isMaxDamage = (Boolean.parseBoolean(stk.nextToken()));
           maxDamageLimit = (Double.parseDouble(stk.nextToken()));
         }
-        
+
+        OMElement maxStressElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxStress"));
+        if (!(maxStressElement == null)) {
+          text = maxStressElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStress = (Boolean.parseBoolean(stk.nextToken()));
+        }
+
+        OMElement maxStrainElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
+        if (!(maxStrainElement == null)) {
+          text = maxStrainElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStrain = (Boolean.parseBoolean(stk.nextToken()));
+          maxStrainLimit = (Double.parseDouble(stk.nextToken()));
+        }
 
       }
-      
 
+      // Read "<ElementErosion ...>"
+      OMElement elmErosionElement = cpcElement.getFirstChildWithName(new QName(ns, "ElementErosion"));
+      if (!(elmErosionElement == null)) {
+
+        OMElement damageErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
+        if (!(damageErosionElement == null)) {
+          text = damageErosionElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxDamageErosion = (Boolean.parseBoolean(stk.nextToken()));
+          maxDamageErosion = (Double.parseDouble(stk.nextToken()));
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxDamageErosion(isMaxDamageErosion);
+        }
+
+        OMElement strainErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
+        if (!(strainErosionElement == null)) {
+          text = strainErosionElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStrainErosion = (Boolean.parseBoolean(stk.nextToken()));
+          maxStrainErosion = (Double.parseDouble(stk.nextToken()));
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(isMaxStrainErosion);
+        }
+
+        OMElement erosion2Element = elmErosionElement.getFirstChildWithName(new QName(ns, "Erosion2"));
+        if (!(erosion2Element == null)) {
+          text = erosion2Element.getText().trim();
+
+          boolean isErosion2 = Boolean.parseBoolean(text);
+          ((FemModelDiscreteCrackBrittle) this.model).setErosion2(isErosion2);
+        }
+
+      }
+
+      // Read "<PropagationDirection ...>"
+      OMElement propagDirectionElement = cpcElement.getFirstChildWithName(new QName(ns, "PropagationDirection"));
+      if (!(propagDirectionElement == null)) {
+        text = propagDirectionElement.getText().trim();
+        int propagDirection = Integer.parseInt(text);
+        ((FemModelDiscreteCrackBrittle) this.model).setPropagDirection(propagDirection);
+        ;
+      }
 
     } catch (Exception e) {
-      System.out.println("Invalid Crak Propagation Criterion");
+      System.out.println("Invalid Crack Propagation Criterion");
     }
-    
-    
+
   }
-  
+
   /**
    * This method fill the nonlocal model parameters.
    * 
@@ -6401,16 +6453,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
                   ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
                 }
-                
+
                 if (((UnifiedConstitutiveModel) cm).getFilter() instanceof SlfCmBrittleCrackFilter) {
-                  //SlfCmBrittleCrackFilter filter = (SlfCmBrittleCrackFilter) ((UnifiedConstitutiveModel) cm).getFilter();
+                  // SlfCmBrittleCrackFilter filter = (SlfCmBrittleCrackFilter)
+                  // ((UnifiedConstitutiveModel) cm).getFilter();
                   SlfCmBrittleCrackFilter.MAX_DAMAGE = maxDamageLimit;
                   SlfCmBrittleCrackFilter.IS_MAX_DAMAGE = isMaxDamage;
-                  
+                  SlfCmBrittleCrackFilter.IS_MAX_DAMAGE_EROSION = isMaxDamageErosion;
+                  SlfCmBrittleCrackFilter.MAX_DAMAGE_EROSION = maxDamageErosion;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRESS = isMaxStress;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRAIN = isMaxStrain;
+                  SlfCmBrittleCrackFilter.MAX_STRAIN = maxStrainLimit;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRAIN_EROSION = isMaxStrainErosion;
+                  SlfCmBrittleCrackFilter.MAX_STRAIN_EROSION = maxStrainErosion;
                 }
-                
-                
-                
+
               }
 
               if (cm != null) {
@@ -9438,7 +9495,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill file from model atributes");
     }
   }
-  
+
   /**
    * This Method fill a xml file with model attributes data.
    */

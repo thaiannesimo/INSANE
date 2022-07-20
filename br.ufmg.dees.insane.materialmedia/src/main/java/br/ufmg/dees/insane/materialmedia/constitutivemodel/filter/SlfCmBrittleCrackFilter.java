@@ -40,30 +40,36 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
- * This class represents a Brittle Crack Filter applied to any SLF constitutive model
+ * This class represents a Brittle Crack Filter applied to any SLF constitutive
+ * model
  * 
  * @author
- * @since 27/06/2022
-/*/
+ * @since 27/06/2022 /
+ */
 public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter implements NonLocalApproach {
-  
+
   public UnifiedConstitutiveModelFilter damageFilter;
-  
+
   public static final String IS_CRACK = "IS_CRACK";
   public static final String DAMAGE_CRACK = "DAMAGE_CRACK";
   public static final String IS_DAMAGE_GROWTH = "IS_DAMAGE_GROWTH";
   public static final String IS_EROSION = "IS_EROSION";
-  public static final String SDAMAGE  = "SDAMAGE";
-  
-  public static double MAX_DAMAGE= 0.95;
-  public static boolean  IS_MAX_DAMAGE= true;
-  
-  
-  public static double MAX_DAMAGE_EROSION= 0.99;
-  public static boolean  IS_MAX_DAMAGE_EROSION= true;
-  
-  
-  
+  public static final String SDAMAGE = "SDAMAGE";
+
+  public static double MAX_DAMAGE = 0.95;
+  public static boolean IS_MAX_DAMAGE = true;
+
+  public static double MAX_DAMAGE_EROSION = 0.99;
+  public static boolean IS_MAX_DAMAGE_EROSION = true;
+
+  public static boolean IS_MAX_STRESS = false;
+
+  public static double MAX_STRAIN = 1E-03;
+  public static boolean IS_MAX_STRAIN = false;
+
+  public static double MAX_STRAIN_EROSION = 1E-03;
+  public static boolean IS_MAX_STRAIN_EROSION = false;
+
   private FailureCriterion criterion;
 
   /**
@@ -78,27 +84,28 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
   /**
    * getSecantTensor.
+   * 
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
    * @return The secant tensor for Analysis Model.
    */
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-   return damageFilter.getSecantTensor(am, mat, cv);
+    return damageFilter.getSecantTensor(am, mat, cv);
   }
 
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return damageFilter.getInelasticPotential(am, mat, cv);
   }
-  
+
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return damageFilter.getLoadingFunctionPotential(am, mat, cv);
   }
-  
+
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     return damageFilter.getHardeningSofteningPotential(am, mat, cv);
   }
-  
+
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor secantOperator = this.getSecantTensor(am, mat, cv);
     IMatrix c = am.reduceToMatrix(secantOperator);
@@ -130,49 +137,54 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
     if (cv.containsKey(Degeneration.NODAL_DEGENERATION)) {
 
-      // verificação de nucleação de trinca por tensão principal
-      // IVector stress = null;
-      // if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
-      // Tensor s = (Tensor)
-      // cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
-      // stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-      // } else {
-      // IMatrix secantTensor = this.mountCs(am, mat, cv);
-      // stress = secantTensor.mul(e);
-      // }
-      //
-      // // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      // double ft = 3.5;
+      IVector stress = null;
+      if (cv.containsKey(UnifiedConstitutiveModelFilter.STRESS_TENSOR)) {
+        Tensor s = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRESS_TENSOR);
+        stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+      } else {
+        IMatrix secantTensor = this.mountCs(am, mat, cv);
+        stress = secantTensor.mul(e);
+      }
+      // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
+      double ft = 3.5;
       //
       // FailureCriterion criterion = this.getCriterion();
-      // criterion.setStress(stress);
-      // criterion.setStrain(e);
-      // criterion.setAnlModel(am);
-      // criterion.setMaterialResistance(ft);
-      // criterion.setMat(mat);
-      //
-      // double v = criterion.computeCriterion();
-      // double materialResistance = criterion.materialResistanceCalc();
-      //
-      // double alfa = criterion.principalDirection();
-      // IVector principalD = new IVector(3);
-      // principalD.setElement(0, Math.sin((-1) * alfa));
-      // principalD.setElement(1, Math.cos((-1) * alfa));
-      // principalD.setElement(2, alfa);
-      //
-      // cv.put("PrincipalDirection", principalD);
-      // cv.put("PRINCIPAL_STRESS", v);
-      //
-      // if (v > materialResistance) {
-      // cv.put(SlfoCmSoDamageDeBorstBrittleCrackFilter.IS_CRACK, true);
-      //
-      // }
+      criterion.setStress(stress);
+      criterion.setStrain(e);
+      criterion.setAnlModel(am);
+      criterion.setMaterialResistance(ft);
+      criterion.setMat(mat);
+
+      double v = criterion.computeCriterion();
+      double materialResistance = criterion.materialResistanceCalc();
+
+      double alfa = criterion.principalDirection();
+      IVector principalD = new IVector(3);
+      principalD.setElement(0, Math.sin(alfa));
+      principalD.setElement(1, Math.cos(alfa));
+      principalD.setElement(2, alfa);
+
+      cv.put("PrincipalDirection", principalD);
+      cv.put("PRINCIPAL_STRESS", v);
+
+      // ------------------------------------------------------------------
+      // CRITÉRIOS DE NUCLEAÇÃO DA TRINCA
+      // ------------------------------------------------------------------
+
+      // ------------------------------------------------------------------
+      // verificação de nucleação de trinca por tensão principal
+      if (IS_MAX_STRESS) {
+        if (v > materialResistance) {
+          cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+        }
+      }
 
       boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
 
-    
+      // ------------------------------------------------------------------
+      // verificação de nucleação por critério de dano máximo
       if (IS_MAX_DAMAGE) {
-        // verificação de nucleação por critério de dano máximo
+
         double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
 
         // double damHist =
@@ -190,22 +202,27 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
         }
       }
 
+      // ------------------------------------------------------------------
+      if (IS_MAX_STRAIN) {
+
+      }
+
+      // ------------------------------------------------------------------
+      // CRITÉRIOS DE EROSÃO
+      // ------------------------------------------------------------------
+
+      // verificação de nucleação por critério de dano máximo
       if (IS_MAX_DAMAGE_EROSION) {
-        double  d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
         if (d > MAX_DAMAGE_EROSION) {
           cv.put(SlfCmBrittleCrackFilter.IS_EROSION, true);
         }
       }
-      
-      
-      
-      
-      
 
     }
 
   }
-  
+
   @Override
   public int getNumberOfPreviousVariables() {
     return this.damageFilter.getNumberOfPreviousVariables();
@@ -213,9 +230,9 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
   @Override
   public int getNumberOfVariables() {
-    return  this.damageFilter.getNumberOfVariables();
+    return this.damageFilter.getNumberOfVariables();
   }
-  
+
   public FailureCriterion getCriterion() {
     return criterion;
   }
@@ -239,7 +256,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public void setFilter(UnifiedConstitutiveModelFilter filter) {
     this.damageFilter = filter;
   }
-  
+
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     damageFilter.init(previous, cv, am, mat);
@@ -252,7 +269,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     damageFilter.update(previous, cv);
-    previous.put(SlfCmBrittleCrackFilter.IS_CRACK,cv.get(SlfCmBrittleCrackFilter.IS_CRACK));
+    previous.put(SlfCmBrittleCrackFilter.IS_CRACK, cv.get(SlfCmBrittleCrackFilter.IS_CRACK));
     previous.put(SlfCmBrittleCrackFilter.IS_EROSION, cv.get(SlfCmBrittleCrackFilter.IS_EROSION));
     previous.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK));
     previous.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, cv.get(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH));
@@ -260,16 +277,17 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    ((NonLocalApproach)damageFilter).updateNonLocalVariables(e, am, mat, cv, previous);
+    ((NonLocalApproach) damageFilter).updateNonLocalVariables(e, am, mat, cv, previous);
   }
 
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    ((NonLocalApproach)damageFilter).updateLocalVariables(e, am, mat, cv, previous);
+    ((NonLocalApproach) damageFilter).updateLocalVariables(e, am, mat, cv, previous);
   }
-  
+
   /**
    * Returns the constitutive variables labels.
+   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
