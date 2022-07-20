@@ -81,8 +81,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private boolean isErosion2 = false;
   private int propagDirection = 1;
   
-  
-  IMatrix transformation;
+  private ArrayList<Element> nodalCloudRedefinition= new ArrayList<Element>();
+  private IMatrix transformation;
 
   @Override
   public void init() {
@@ -132,7 +132,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       crackNodes = new ArrayList();
       boolean isCracked = this.nucleation();
       if(isCracked) {
-        //this.nodalDuplication(crackNodes);
+//        this.nodalDuplication(crackNodes);
         nodalDuplicationA(crackNodes);
       }
     } else {
@@ -239,7 +239,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   
   
-  ArrayList<Element> elmcloudredef = new ArrayList<Element>();
+  
   @SuppressWarnings("unchecked")
   public void nodalDuplicationA(ArrayList<Node> crackNodes) throws CloneNotSupportedException {
    
@@ -297,7 +297,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
       
       // redefinição das nuvens
-//      cloudRedefinition(elmcloudredef,node);
+      cloudRedefinition(nodalCloudRedefinition,node);
       
     }
     nodesListRedefinition(); 
@@ -329,7 +329,26 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     
     
     //definindo a matriz de transformação
-    IMatrix rotationMatrix = getPropagationDirectionByTransformationMatrix(null,newElmNode);
+    IMatrix rotationMatrix = null;
+    ArrayList<Element> nodalCloud = (ArrayList<Element>) originalElmNode.getNode().getNodeValues().get(Node.CLOUD);
+    // direção de propagação segundo a matriz de transformação (modelo
+    // constitutivo)
+    if (propagDirection == 1) {
+      rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, originalElmNode);
+    }
+    // direção de propagação do dano com base no nó vizinho de maior dano
+    else if (propagDirection == 2) {
+      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode);
+    }
+    // direção de propagação do dano com base no nó vizinho de maior tensão
+    // principal
+    else if (propagDirection == 3) {
+      rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, originalElmNode);
+    }
+    // direção de propagação do dano com base na direção principal
+    else if (propagDirection == 4) {
+      rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, originalElmNode);
+    }
     transformation = rotationMatrix;
     
     IVector centroidCoordsRot = getRotatedCoordinates(newElmNode.getNode().getPoint().toVector(),centroidCoords, rotationMatrix);
@@ -341,7 +360,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     if (cx_rot > coordX_node) {
       //remove da incidencia do elemento o nó original e adiciona o novo nó
       element.setChangeNode(originalElmNode, newElmNode);
-      elmcloudredef.add(element);
+      nodalCloudRedefinition.add(element);
     } 
     
   }
@@ -406,19 +425,19 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   // identifica o próximo nó a ser duplicado de acordo com a matriz de
   // transformação vinda do modelo constitutivo
   public void nextNodeDuplicate(ElementNode newElmNode, Node node) {
-    IMatrix transformation = null;
+//    IMatrix transformation = null;
 
     ArrayList<Element> nodalCloud = (ArrayList<Element>) newElmNode.getNode().getNodeValues().get(Node.CLOUD);
 
-    if (propagDirection == 1) {
-      transformation = (IMatrix) this.getPropagationDirectionByTransformationMatrix(nodalCloud, newElmNode);
-    } else if (propagDirection == 2) {
-      transformation = (IMatrix) this.getPropagationDirectionByMaxDamage(nodalCloud, newElmNode);
-    } else if (propagDirection == 3) {
-      transformation = (IMatrix) this.getPropagationDirectionByMaxStress(nodalCloud, newElmNode);
-    } else if (propagDirection == 4) {
-      transformation = (IMatrix) this.getPropagationDirectionByPrincipalDirection(nodalCloud, newElmNode);
-    }
+//    if (propagDirection == 1) {
+//      transformation = (IMatrix) this.getPropagationDirectionByTransformationMatrix(nodalCloud, newElmNode);
+//    } else if (propagDirection == 2) {
+//      transformation = (IMatrix) this.getPropagationDirectionByMaxDamage(nodalCloud, newElmNode);
+//    } else if (propagDirection == 3) {
+//      transformation = (IMatrix) this.getPropagationDirectionByMaxStress(nodalCloud, newElmNode);
+//    } else if (propagDirection == 4) {
+//      transformation = (IMatrix) this.getPropagationDirectionByPrincipalDirection(nodalCloud, newElmNode);
+//    }
 
     double sen_aux = (transformation.getElement(0, 1));
     double cos_aux = (transformation.getElement(0, 0));
@@ -470,11 +489,21 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         }
       }
     }
-
+    
     nucleatioNode[0] = nextNode.getLabel();
-
+    
+//  crackTipDefinition(node.getLabel(),nextNode.getLabel());
+    
     System.out.println("Proximo nó a duplicar: " + nucleatioNode);
 
+  }
+  
+  private void crackTipDefinition(String currentNodeCrackTipLabel, String newNodeCrackTipLabel) {
+    for(int i = 0;i<nucleatioNode.length;i++) {
+      if(currentNodeCrackTipLabel.equals(newNodeCrackTipLabel)) {
+        nucleatioNode[i] = newNodeCrackTipLabel;
+      }
+    }
   }
 
   // percorre a lista de nós do modelo e adiciona os nós trincados a
