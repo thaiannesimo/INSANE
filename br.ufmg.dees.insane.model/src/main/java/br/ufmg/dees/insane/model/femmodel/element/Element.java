@@ -390,6 +390,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
     incidence.add(b, a);
   }
 
+  /** This method change a node of the incidence of the element
+   * @param originalElmNode
+   * @param newElmNode
+   */
+  public void setChangeNode(ElementNode originalElmNode, ElementNode newElmNode) {
+    int index = incidence.indexOf(originalElmNode);
+    incidence.remove(index);
+    incidence.add(index, newElmNode);
+  }
+  
   /**
    * Adds the specified Node to the incidence.
    * 

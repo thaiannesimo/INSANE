@@ -2125,8 +2125,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         OMElement nucleationNodeElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationNode"));
         if (!(nucleationNodeElement == null)) {
           text = nucleationNodeElement.getText().trim();
-          String nucleationNode = text;
-          ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleationNode);
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          int cont = stk.countTokens();
+          String[] nucleantionNodes = new String[cont];
+          for (int i = 0; i < cont; i++) {
+            String s = stk.nextToken();
+            nucleantionNodes[i] = s.trim();
+          }
+          ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleantionNodes);
         }
 
         OMElement maxDamageElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
