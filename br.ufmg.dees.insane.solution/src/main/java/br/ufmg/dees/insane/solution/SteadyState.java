@@ -501,9 +501,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
           if (step == 3) {
 
-            this.calculateDisplacementGL();
+            //this.calculateDisplacementGL();
             this.calculateSIF();
-            this.calculateStressGL();
+            //this.calculateStressGL();
 
           }
         }

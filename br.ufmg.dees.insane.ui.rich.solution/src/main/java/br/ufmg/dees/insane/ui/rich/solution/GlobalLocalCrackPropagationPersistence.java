@@ -81,7 +81,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setDivisionsNumber(0);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
@@ -133,7 +133,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    EnrichmentType enrich = new PolynomialEnrichment();
+    /*EnrichmentType enrich = new PolynomialEnrichment();
     enrich.setLabel("Poly1");
     ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
     enrichmentParametersX.add(1);
@@ -157,7 +157,7 @@ public class GlobalLocalCrackPropagationPersistence {
     enrich.setEnrichmentParameterY(enrichmentParametersY);
     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
-    enrichList.add(enrich);
+    enrichList.add(enrich);*/
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 

@@ -294,13 +294,13 @@ public class LocalProblemParser {
         if (localEnrichmentsList != null) {
           for (int j = 0; j < defaultIntegrationOrder.length; j++) {
            // integrationOrder[j] = 4 * defaultIntegrationOrder[j];
-          integrationOrder[j] = 12;
+          integrationOrder[j] = 8;
           }
         } else {
           //integrationOrder[0] = defaultIntegrationOrder[0]*4;
           //integrationOrder[1] = defaultIntegrationOrder[0]*4;
-          integrationOrder[0] = 12;
-          integrationOrder[1] = 12;
+          integrationOrder[0] = 8;
+          integrationOrder[1] = 8;
           //integrationOrder[2] = 0;
 
         }

@@ -284,7 +284,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Karla doutorado
 
-    this.geometricalEnrichment = true;
+    this.geometricalEnrichment = false;
 
     // Karla doutorado
 
