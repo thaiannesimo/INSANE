@@ -148,7 +148,7 @@ public class LocalSetuperXiga extends LocalSetuper {
     IVector knotsToBeInsertedY = knotsToBeInsertedX;
 
     // localModel.setpRefinament(2); Modelo real
-    localModel.setpRefinament(2);
+    localModel.setpRefinament(0);
     localModel.setPoly(1);
     localModel.setKnotsToBeInsertedX(knotsToBeInsertedX);
     localModel.setKnotsToBeInsertedY(knotsToBeInsertedY);
@@ -462,7 +462,7 @@ public class LocalSetuperXiga extends LocalSetuper {
       }
     }*/
 
-    /*nodesToBeEnrichedHeaviside.add("48");
+    nodesToBeEnrichedHeaviside.add("48");
     nodesToBeEnrichedHeaviside.add("49");
     nodesToBeEnrichedHeaviside.add("50");
     nodesToBeEnrichedHeaviside.add("58");
@@ -472,7 +472,7 @@ public class LocalSetuperXiga extends LocalSetuper {
     nodesToBeEnrichedCrack.add("46");
     nodesToBeEnrichedCrack.add("47");
     nodesToBeEnrichedCrack.add("56");
-    nodesToBeEnrichedCrack.add("57");*/
+    nodesToBeEnrichedCrack.add("57");
     
     //Mais um Layer
     /*nodesToBeEnrichedCrack.add("35");
@@ -583,7 +583,7 @@ for(int count=0; count<144;count++) {
     }
     }*/
     
-    nodesToBeEnrichedCrack.add("54");
+    /*nodesToBeEnrichedCrack.add("54");
     nodesToBeEnrichedCrack.add("55");
     nodesToBeEnrichedCrack.add("56");
     nodesToBeEnrichedCrack.add("57");
@@ -613,7 +613,7 @@ for(int count=0; count<144;count++) {
     nodesToBeEnrichedCrack.add("93");
     nodesToBeEnrichedHeaviside.add("94");
     nodesToBeEnrichedHeaviside.add("95");
-    nodesToBeEnrichedHeaviside.add("96");
+    nodesToBeEnrichedHeaviside.add("96");*/
     
     //Mais um layer
     
@@ -828,7 +828,7 @@ for(int count=0; count<144;count++) {
      * newShape.setOriginalShape(oldShape); shape = newShape; }
      */
 
-    int[] integrationOrder = { 12, 12, 0 };
+    int[] integrationOrder = { 8, 8, 0 };
     ConstitutiveModel constitutiveModel = simulationManager.getLocalConstitutiveModel();
     Degeneration degeneration = simulationManager.getLocalDegeneration();
     AnalysisModel analysisModel = simulationManager.getLocalAnalysisModel();
@@ -882,7 +882,7 @@ for(int count=0; count<144;count++) {
       for (int num = 0; num < elm.getIncidence().size(); num++) {
 
         if (((XigaElement) elm).getIncidence().get(num).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size() != 0) {
-          int[] integrationOrderEnrich = { 12, 12, 0 };
+          int[] integrationOrderEnrich = { 8, 8, 0 };
           ((ParametricElement) elm).setIntegrationOrder(integrationOrderEnrich);
           break;
         }
