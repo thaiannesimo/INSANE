@@ -144,7 +144,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         else {
           mode = 1;
         }
-        ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE, mode);
+        ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, mode);
       }
     }
 
@@ -211,7 +211,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         else {
           mode = 1;
         }
-        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, mode);
 
         // Armanezar tamb�m nos elementos filhos e no elemento global- mesmo se
         // for ele mesmo.
@@ -224,7 +224,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
           ((GFemElement) localElement).setElementValues(GFemElement.CRACK, crack);
           ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
-          ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE, mode);
+          ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, mode);
 
         }
 

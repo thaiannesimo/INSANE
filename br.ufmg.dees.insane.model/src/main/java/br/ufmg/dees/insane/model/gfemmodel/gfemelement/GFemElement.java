@@ -225,7 +225,7 @@ public class GFemElement extends ParametricElement {
   public static final String MATERIAL_POISSON = "MATERIAL_POISSON";
   public static final String CRACK = "CRACK";
   public static final String RADIUS_SIFS = "RADIUS_SIFS";
-  public static final String FRACTURE_MODE = "FRACTURE_MODE";
+  public static final String FRACTURE_MODE_DUAL_PROBLEM = "FRACTURE_MODE_DUAL_PROBLEM";
 
   public static final String GOAL_ORIENTED_ERROR = "GOAL_ORIENTED_ERROR";
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
@@ -1227,7 +1227,7 @@ public class GFemElement extends ParametricElement {
   }
 
   public IVector getEDualProblem() {
-    int fractureMode = (int) this.getElementValues(FRACTURE_MODE);
+    int fractureMode = (int) this.getElementValues(FRACTURE_MODE_DUAL_PROBLEM);
     return ((GFemParametric) this.getProblemDriver()).getEDualProblem(this, fractureMode);
   }
 

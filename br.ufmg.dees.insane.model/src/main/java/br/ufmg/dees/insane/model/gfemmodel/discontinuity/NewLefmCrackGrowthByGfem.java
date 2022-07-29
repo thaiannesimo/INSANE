@@ -206,11 +206,7 @@ public class NewLefmCrackGrowthByGfem {
   /** True for GFEM analysis (not GFEM global-local) */
   private boolean buildNotch;
 
-  private boolean linsMinimal3Edges;
-
   private boolean linsMinimal1Edge;
-
-  private boolean smallGeometricalEnrichment = false;
 
   // ## END ATTRIBUTES #
 
@@ -241,7 +237,7 @@ public class NewLefmCrackGrowthByGfem {
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
       int singleOrDoubleCrackTip, double crackInc, boolean isSubdivisionIntegration, boolean geometricalEnrichment, double enrichmentRadius, boolean onlyOD, boolean lins2019, boolean buildNotch,
-      boolean linsMinimal3Edges, boolean linsMinimal1Edge, boolean stableEnrichmentStrategy) {
+      boolean linsMinimal1Edge, boolean stableEnrichmentStrategy) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
@@ -260,10 +256,9 @@ public class NewLefmCrackGrowthByGfem {
     // mudar aqui quando voltar a propagar a trinca 19-07-21
     this.setLastCrack(true);
 
-    this.linsMinimal3Edges = linsMinimal3Edges;
     this.linsMinimal1Edge = linsMinimal1Edge;
 
-    this.stableEnrichmentStrategy = false;
+    this.stableEnrichmentStrategy = stableEnrichmentStrategy;
 
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -362,13 +357,16 @@ public class NewLefmCrackGrowthByGfem {
             if (this.isSubdivisionIntegration()) {
               if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setFullyDivided(true);
-//                System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                // System.out.println("Set FULLY DIVIDED on element " +
+                // elements.get(i).getLabel());
               } else if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setCrackTipInside(true);
-//                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+                // System.out.println("Set CRACK TIP INSIDE on element " +
+                // elements.get(i).getLabel());
               } else if (!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
                 elements.get(i).setCrackTipInside(true);
-//                System.out.println("Set CRACK TIP INSIDE on element " + elements.get(i).getLabel());
+                // System.out.println("Set CRACK TIP INSIDE on element " +
+                // elements.get(i).getLabel());
               }
               // BRUNA END
             }
@@ -401,7 +399,8 @@ public class NewLefmCrackGrowthByGfem {
                   if (this.isSubdivisionIntegration()) {
                     if (ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
                       elements.get(i).setFullyDivided(true);
-//                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                      // System.out.println("Set FULLY DIVIDED on element " +
+                      // elements.get(i).getLabel());
                     }
                     // BRUNA END
                   }
@@ -448,7 +447,8 @@ public class NewLefmCrackGrowthByGfem {
                   if (this.isSubdivisionIntegration()) {
                     if (ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
                       elements.get(i).setFullyDivided(true);
-//                      System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                      // System.out.println("Set FULLY DIVIDED on element " +
+                      // elements.get(i).getLabel());
                     }
                     // BRUNA END
                   }
@@ -477,7 +477,8 @@ public class NewLefmCrackGrowthByGfem {
                 // BRUNA BEGIN
                 if (this.isSubdivisionIntegration()) {
                   elements.get(i).setFullyDivided(true);
-//                  System.out.println("Set FULLY DIVIDED on element " + elements.get(i).getLabel());
+                  // System.out.println("Set FULLY DIVIDED on element " +
+                  // elements.get(i).getLabel());
                   // BRUNA END
                 }
                 break;
@@ -975,7 +976,7 @@ public class NewLefmCrackGrowthByGfem {
       }
 
       // Geometrical enrichment strategy: Lins 2015
-      if (this.SingleOrDoubleCrackTip == 1 && isLastPointInsideElem && isLastCrack) {
+      if (this.isLastCrack) {
         if (this.isGeometricalEnrichment()) {
 
           double radius = this.getEnrichmentRadius();
@@ -1008,12 +1009,54 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
 
-            // CORRIGIR GMF 06-07-21
-            if (this.SingleOrDoubleCrackTip == 2) {
+          }
+        }
+      }
+      if (this.SingleOrDoubleCrackTip == 2) {
+        // Only OD enrichments:
+
+//        if (this.onlyODenrichments) {
+//
+//          for (Node auxN : nodesToBeEnrichedWithHeaviside) {
+//            if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(auxN)) {
+//              nodesToBeEnrichedWithCrackEnrichmentFirstPoint.add(auxN);
+//            }
+//          }
+//          nodesToBeEnrichedWithHeaviside.clear();
+//        }
+
+        // Geometrical enrichment strategy: Lins 2015
+        if (this.isLastCrack) {
+          if (this.isGeometricalEnrichment()) {
+
+            double radius = this.getEnrichmentRadius();
+
+            for (Node n : this.model.getNodesList()) {
+              double xp = n.getX();
+              double yp = n.getY();
+
+              double rad = Math.sqrt(Math.pow((this.firstPoint.getX() - xp), 2) + Math.pow((this.firstPoint.getY() - yp), 2));
+
               if (rad <= radius) {
                 if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
                   nodesToBeEnrichedWithCrackEnrichmentFirstPoint.add(n);
 
+                  // // Changing the integration order
+                  // ArrayList<Element> cloud = this.getNodeCloud(n,
+                  // this.model);
+                  //
+                  // for (Element cloudElement : cloud) {
+                  //
+                  //// if (!this.elemDiscontinuity.contains(cloudElement)) {
+                  //// this.elemDiscontinuity.add(cloudElement);
+                  //
+                  // int[] integrationOrder = { 24, 24, 0 };
+                  // ((ParametricElement)
+                  // cloudElement).setIntegrationOrder(integrationOrder);
+                  //
+                  //// }
+                  //
+                  // }
                 }
               }
 
@@ -1021,7 +1064,6 @@ public class NewLefmCrackGrowthByGfem {
           }
         }
       }
-
       // Enriching the nodes.
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
@@ -1073,40 +1115,8 @@ public class NewLefmCrackGrowthByGfem {
 
         double checkY = 0.5 - y;
 
-        // 1) ENRIQUECENDO 3 ARESTAS
-        if (this.isLinsMinimal3Edges()) {
-
-          // Apenas Atravessados pela trinca
-          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5+h
-            if (checkYInf > 0.0 || Math.abs(checkYInf) < 1e-6) { // y>=0.5-h
-              if (checkYSup > 0.0 || Math.abs(checkYSup) < 1e-6) { // y<=0.5+h
-                if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-                  nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-
-                  // Changing the integration order
-                  ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
-
-                  for (Element cloudElement : cloud) {
-
-                    if (!this.elemDiscontinuity.contains(cloudElement)) {
-                      this.elemDiscontinuity.add(cloudElement);
-
-                      int[] integrationOrder = { 12, 12, 0 };
-                      ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                    }
-
-                  }
-                }
-
-              }
-            }
-          }
-
-        }
-
-        // 2) ENRIQUECENDO APENAS 1 ARESTA
-        else if (this.isLinsMinimal1Edge()) {
+        // ENRIQUECENDO APENAS 1 ARESTA
+        if (this.isLinsMinimal1Edge()) {
 
           // Apenas Atravessados pela trinca
           if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
@@ -1135,70 +1145,7 @@ public class NewLefmCrackGrowthByGfem {
 
         }
 
-        // RAIO DE ENRIQUECIMENTO PEQUENO
-        else if (this.smallGeometricalEnrichment) {
-
-          // Apenas Atravessados pela trinca
-          if (checkXSup > 0.0 || Math.abs(checkXSup) < 1e-6) {  // x<=0.5
-            if (Math.abs(checkY) < 1e-6) { // y=0.5
-              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-
-                // Changing the integration order
-                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
-
-                for (Element cloudElement : cloud) {
-
-                  if (!this.elemDiscontinuity.contains(cloudElement)) {
-                    this.elemDiscontinuity.add(cloudElement);
-
-                    int[] integrationOrder = { 12, 12, 0 };
-                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                  }
-
-                }
-
-              }
-            }
-          }
-
-          // Raio de enriquecimento
-
-          xEsq = 0.39;
-          xDir = 0.61;
-
-          yInf = 0.39;
-          ySup = 0.61;
-
-          if (x >= xEsq && x <= xDir) {
-            if (y >= yInf && y <= ySup) {
-
-              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
-                nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(node);
-
-                // Changing the integration order
-                ArrayList<Element> cloud = this.getNodeCloud(node, this.model);
-
-                for (Element cloudElement : cloud) {
-
-                  if (!this.elemDiscontinuity.contains(cloudElement)) {
-                    this.elemDiscontinuity.add(cloudElement);
-
-                    int[] integrationOrder = { 12, 12, 0 };
-                    ((ParametricElement) cloudElement).setIntegrationOrder(integrationOrder);
-
-                  }
-
-                }
-              }
-
-            }
-          }
-
-        }
-
-        // 3) Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
+        // Lins 2019 COM RAIO DE ENRIQUECIMENTO + 3 ARESTAS
         else {
 
           // Atravessados pela trinca
@@ -2985,9 +2932,8 @@ public class NewLefmCrackGrowthByGfem {
     // System.out.println(node.getLabel());
     // }
     // }
-    
-     System.out.println("\nNodes enriched with Crack Enrichment functions: " +
-     nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
+
+    System.out.println("\nNodes enriched with Crack Enrichment functions: " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
     EnrichmentType enrichmentDiscontinuous = null;
     EnrichmentType enrichmentCrack1FirstPoint = null;
@@ -3259,7 +3205,7 @@ public class NewLefmCrackGrowthByGfem {
         // End of loop over Crack Enrichment Mode I
       }
 
-      // Assigns Crack Enrichment Mode I
+      // Assigns Crack Enrichment Mode II
 
       // 3) Crack Enrichment Mode II, first Point
       if (this.getFractureMode() == 2 || this.getFractureMode() == 3) {
@@ -4123,28 +4069,12 @@ public class NewLefmCrackGrowthByGfem {
     this.onlyODenrichments = onlyODenrichments;
   }
 
-  public boolean isLinsMinimal3Edges() {
-    return linsMinimal3Edges;
-  }
-
-  public void setLinsMinimal3Edges(boolean linsMinimal) {
-    this.linsMinimal3Edges = linsMinimal;
-  }
-
   public boolean isLinsMinimal1Edge() {
     return linsMinimal1Edge;
   }
 
   public void setLinsMinimal1Edge(boolean linsMinimal1Edge) {
     this.linsMinimal1Edge = linsMinimal1Edge;
-  }
-
-  public boolean isSmallGeometricalEnrichment() {
-    return smallGeometricalEnrichment;
-  }
-
-  public void setSmallGeometricalEnrichment(boolean smallGeometricalLocalProblem) {
-    this.smallGeometricalEnrichment = smallGeometricalLocalProblem;
   }
 
   public DiscontinuousEnrichment getEnrichmentDiscontinuous() {

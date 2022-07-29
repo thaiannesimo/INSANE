@@ -346,7 +346,6 @@ public class StableEnrichmentType extends EnrichmentType {
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
       }
 
-
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 
       ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
@@ -558,7 +557,7 @@ public class StableEnrichmentType extends EnrichmentType {
 
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
-   // GMF
+      // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
 
         Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
@@ -836,7 +835,7 @@ public class StableEnrichmentType extends EnrichmentType {
   public Element getLocalElement(IPoint3d globalNodeCoords) {
 
     Element localElement = new GFemElement();
-
+int cont =0;
     for (Element auxLocalElement : this.getLocalModel().getElementsList()) {
 
       ArrayList<ElementNode> incidence = auxLocalElement.getIncidence();
@@ -844,9 +843,13 @@ public class StableEnrichmentType extends EnrichmentType {
         Node auxLocalNode = elmNode.getNode();
         if (auxLocalNode.getPoint().isTheSame(globalNodeCoords)) {
           localElement = auxLocalElement;
+          cont++;
+          break;
         }
       }
-
+      if(cont>0) {
+        break;
+      }
     }
     return localElement;
   }

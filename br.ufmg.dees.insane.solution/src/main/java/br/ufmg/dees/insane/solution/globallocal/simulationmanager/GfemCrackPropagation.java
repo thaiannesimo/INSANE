@@ -227,15 +227,15 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         double kerror = 0.0;
 
         if (this.iskIErrorEstimation()) {
-          qE = 34.0 - k;
-          kerror = qE / 34.0;
+          // qE = 34.0 - k;
+          // kerror = qE / 34.0;
         } else {
 
-          qE = 4.55 - k;
-          kerror = qE / 4.55;
+          // qE = 4.55 - k;
+          // kerror = qE / 4.55;
         }
 
-        System.out.println(k + " " + qE + " " + kerror + " " + relativeEstimatedError + " " + goalOrientedError);
+        System.out.println(relativeEstimatedError + " " + k + " " + qE + " " + kerror + " " + goalOrientedError);
 
       }
 
@@ -338,8 +338,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       ArrayList<Double> tempStateVariable = new ArrayList<Double>();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-
-        tempStateVariable.add(x.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          tempStateVariable.add(x.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        } else if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+          tempStateVariable.add(0.0);
+        }
 
       }
 
@@ -383,10 +386,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     if (this.islPanel()) {
       this.zz_GlobalProblem.setlPanel(true);
-    }
-
-    if (this.isGeometricalBranchFunctionsEnrichment()) {
-      zz_GlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
     }
 
     try {
@@ -445,11 +444,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     this.zz_DualGlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
     this.zz_DualGlobalProblem.setDualProblem(true);
-
-
-    if (this.isGeometricalBranchFunctionsEnrichment()) {
-      zz_DualGlobalProblem.setGeometricalBranchFunctionsEnrichment(true);
-    }
 
     if (this.isLins2019()) {
       zz_DualGlobalProblem.setAsymptoticProblem(true);

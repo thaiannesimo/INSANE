@@ -147,8 +147,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   private double maxCloudEstError;
 
-  private boolean geometricalBranchFunctionsEnrichment = false;
-
   private boolean dualProblem = false;
 
   // END ATTRIBUTES
@@ -3025,25 +3023,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     else {
 
-      // // Geometrical Enrichment:
-      // if (this.isGeometricalBranchFunctionsEnrichment()) {
-      // nodesToBeEnriched = this.getGeometricalEnrichmentNodes();
-      //
-      // } else {
-
       // Nodes enriched with Heaviside or crack funcions:
       nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
-      // ArrayList<Node> nodestobeenriched2 =
-      // this.getGeometricalEnrichmentNodes();
-      // for (Node n : nodestobeenriched2) {
-      // if (!nodesToBeEnriched.contains(n)) {
-      // nodesToBeEnriched.add(n);
-      // }
-      //
-      // }
 
     }
-    // }
     nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
   }
@@ -3079,6 +3062,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       for (Node aux2 : nodesEnrichedWithCrackEnr) {
         if (!nodesToBeEnriched.contains(aux2)) {
           nodesToBeEnriched.add(aux2);
+        }
+      }
+    }
+    
+    ArrayList<Node> nodesEnrichedWithCrackEnrFirst = crack.getEnrichedNodesByCrackEnrFirstPoint();
+
+    if (nodesEnrichedWithCrackEnrFirst.size() != 0) {
+
+      for (Node aux3 : nodesEnrichedWithCrackEnrFirst) {
+        if (!nodesToBeEnriched.contains(aux3)) {
+          nodesToBeEnriched.add(aux3);
         }
       }
     }
@@ -4268,14 +4262,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
   public void setMaxCloudEstError(double maxCloudEstError) {
     this.maxCloudEstError = maxCloudEstError;
-  }
-
-  public boolean isGeometricalBranchFunctionsEnrichment() {
-    return geometricalBranchFunctionsEnrichment;
-  }
-
-  public void setGeometricalBranchFunctionsEnrichment(boolean geometricalBranchFunctionsEnrichment) {
-    this.geometricalBranchFunctionsEnrichment = geometricalBranchFunctionsEnrichment;
   }
 
   public double getGlobalSolutionNorm() {

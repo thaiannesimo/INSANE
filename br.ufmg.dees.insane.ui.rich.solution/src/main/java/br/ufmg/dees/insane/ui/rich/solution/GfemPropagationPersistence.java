@@ -54,22 +54,16 @@ public class GfemPropagationPersistence {
       for (int b = 0; b < 1; b++) {
         // Fill global model
         smTest.fillGlobalModel(i);
-        smTest.fillDualGlobalModel(i);
 
         // SimulationManager
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-
-        // SimulationManager
-        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
-        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-//        smTest.simulationManager.getGlobalLocalDataManager().setDualGlobalModel(smTest.dualGlobal);
         smTest.simulationManager.setGlobalSolverType(201);
 
         // PROBLEMA ASSINT�TICO:
          smTest.simulationManager.setLins2019(true);
          smTest.simulationManager.setImposeAsymptoticSolution(true);
-         smTest.simulationManager.setMode(1);
+         smTest.simulationManager.setMode(3);
         // smTest.simulationManager.setMode(2);
         
 //        Manter ou alterar setInteractionIntegralElements, puxando da trinca do xml do global:
@@ -109,7 +103,7 @@ public class GfemPropagationPersistence {
 
         // this.mesh20 = true;
         // simulationManager.setLatexFigures(true);
-        smTest.simulationManager.setWriteOutputFile(true);
+//        smTest.simulationManager.setWriteOutputFile(true);
 
         // Printing informations:
         // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -214,7 +208,6 @@ public class GfemPropagationPersistence {
   public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
-    this.fillDualGlobalModel();
 
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
@@ -226,7 +219,7 @@ public class GfemPropagationPersistence {
     simulationManager.setImposeAsymptoticSolution(true);
     simulationManager.setMode(3);
 
-    simulationManager.setkIErrorEstimation(true);
+    simulationManager.setkIIErrorEstimation(true);
     // simulationManager.setkIIErrorEstimation(true);
 
     // simulationManager.setEnrichmentController(0.5);
@@ -329,39 +322,6 @@ public class GfemPropagationPersistence {
 
   } // end fillGlobalModel
 
-  /**
-   * fillGlobalModel.
-   */
-  public void fillDualGlobalModel() {
-
-    // Getting input file
-    File dir = new File(ROOT_PATH + SUB_PATH);
-
-    if (dir.isDirectory()) {
-      File[] files = getInputFiles(dir);
-
-      for (int i = 0; i < files.length; i++) {
-        File file = files[i];
-
-        if (file.isFile()) {
-
-          // Setting file to persistence
-          p.setPath(dir.getAbsolutePath());
-          p.setSubPath(file.getName().replace(".xml", ""));
-          p.setFileName(file.getName().replace(".xml", ""));
-
-          // Filling Insane from file
-          try {
-            p.fillInsaneFromFile(file.getPath());
-          } catch (Exception e) {
-            e.printStackTrace();
-          }
-          this.dualGlobal = p.getModel();
-        }
-      }
-    }
-
-  } // end fillGlobalModel
 
   /**
    * fillGlobalModel.
@@ -402,43 +362,6 @@ public class GfemPropagationPersistence {
 
   }
 
-  /**
-   * fillGlobalModel.
-   */
-  public void fillDualGlobalModel(int fileNumber) {
-
-    long startTime = System.currentTimeMillis();
-
-    // Getting input file
-    File dir = new File(ROOT_PATH + SUB_PATH);
-
-    if (dir.isDirectory()) {
-      File[] files = getInputFiles(dir);
-
-      File file = files[fileNumber];
-
-      if (file.isFile()) {
-        System.out.println("\n--------------------------------------------------");
-        System.out.println("\nStart MODEL No_" + (fileNumber + 1) + ": " + file.getName());
-        long startTimeRun = System.currentTimeMillis();
-
-        // Setting file to persistence
-        p.setPath(dir.getAbsolutePath());
-        p.setSubPath(file.getName().replace(".xml", ""));
-        p.setFileName(file.getName().replace(".xml", ""));
-
-        // Filling Insane from file
-        System.out.println("\nFilling INSANE from file...");
-        try {
-          p.fillInsaneFromFile(file.getPath());
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-        this.dualGlobal = p.getModel();
-      }
-    }
-
-  }
 
   /**
    * Gets all the .xml files inside a given directory.

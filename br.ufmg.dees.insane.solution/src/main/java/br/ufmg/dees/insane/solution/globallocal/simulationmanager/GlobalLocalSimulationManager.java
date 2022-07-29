@@ -198,8 +198,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean writeOutputFile = false;
 
-  protected boolean linsMinimal3Edges = false;
-
   protected String localDomainStrategy;
 
   protected boolean adaptiveLEFMAnalysis = false;
@@ -218,8 +216,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   // protected boolean testsBC = false;
 
-  protected boolean smallGeometricalEnrichment = false;
-
   protected double errorParam = 0.0;
 
   protected boolean oneCycle = false;
@@ -231,6 +227,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean lPanel = false;
 
   protected boolean cisalhamento = false;
+  
+  protected boolean tracao = false;
 
   protected boolean cisalhamentoInclinada = false;
 
@@ -264,8 +262,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean coupledAdaptivity = false;
 
   protected int numberOfCycles = 0;
-
-  protected boolean geometricalBranchFunctionsEnrichment = false;
 
   protected boolean stablePoly = false;
 
@@ -1119,14 +1115,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.transferAverageStresses = transferAverageStresses;
   }
 
-  public boolean getLinsMinimal3Edges() {
-    return linsMinimal3Edges;
-  }
-
-  public void setLinsMinimal3Edges(boolean linsMinimal) {
-    this.linsMinimal3Edges = linsMinimal;
-  }
-
   public String getLocalDomainStrategy() {
     return localDomainStrategy;
   }
@@ -1214,14 +1202,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   // public void setTestsBC(boolean testsBC) {
   // this.testsBC = testsBC;
   // }
-
-  public boolean isSmallGeometricalEnrichment() {
-    return smallGeometricalEnrichment;
-  }
-
-  public void setSmallGeometricalEnrichment(boolean smallGeometricalEnrichment) {
-    this.smallGeometricalEnrichment = smallGeometricalEnrichment;
-  }
 
   public double getErrorParam() {
     return errorParam;
@@ -1397,14 +1377,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setNumberOfCycles(int numberOfCycles) {
     this.numberOfCycles = numberOfCycles;
-  }
-
-  public boolean isGeometricalBranchFunctionsEnrichment() {
-    return geometricalBranchFunctionsEnrichment;
-  }
-
-  public void setGeometricalBranchFunctionsEnrichment(boolean geometricalBranchFunctionsEnrichment) {
-    this.geometricalBranchFunctionsEnrichment = geometricalBranchFunctionsEnrichment;
   }
 
   public boolean isStablePoly() {
@@ -1949,6 +1921,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSprEstimator(boolean sprEstimator) {
     this.sprEstimator = sprEstimator;
+  }
+
+  public boolean isTracao() {
+    return tracao;
+  }
+
+  public void setTracao(boolean tracao) {
+    this.tracao = tracao;
   }
 
 } // end class
