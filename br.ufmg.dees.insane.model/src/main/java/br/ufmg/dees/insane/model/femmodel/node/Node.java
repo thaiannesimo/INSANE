@@ -197,8 +197,10 @@ public class Node extends IPoint3d {
    */
   public static final String NODAL_PARAM_ZZBD_1 = "NODAL_PARAM_ZZBD_1";
   public static final String DUAL_NODAL_PARAM_ZZBD_1 = "DUAL_NODAL_PARAM_ZZBD_1";
-
   public static final String NODAL_PARAM_SPR_1 = "NODAL_PARAM_SPR_1";
+  public static final String DUAL_NODAL_PARAM_SPR_1 = "DUAL_NODAL_PARAM_SPR_1";
+  
+  
 
   /**
    * The nodal parameters of the ZZ-BD error estimador (stress component
@@ -207,6 +209,8 @@ public class Node extends IPoint3d {
   public static final String NODAL_PARAM_ZZBD_2 = "NODAL_PARAM_ZZBD_2";
   public static final String DUAL_NODAL_PARAM_ZZBD_2 = "DUAL_NODAL_PARAM_ZZBD_2";
   public static final String NODAL_PARAM_SPR_2 = "NODAL_PARAM_SPR_2";
+  public static final String DUAL_NODAL_PARAM_SPR_2 = "DUAL_NODAL_PARAM_SPR_2";
+  
 
   /**
    * The nodal parameters of the ZZ-BD error estimador (stress component
@@ -215,6 +219,7 @@ public class Node extends IPoint3d {
   public static final String NODAL_PARAM_ZZBD_3 = "NODAL_PARAM_ZZBD_3";
   public static final String DUAL_NODAL_PARAM_ZZBD_3 = "DUAL_NODAL_PARAM_ZZBD_3";
   public static final String NODAL_PARAM_SPR_3 = "NODAL_PARAM_SPR_3";
+  public static final String DUAL_NODAL_PARAM_SPR_3 = "DUAL_NODAL_PARAM_SPR_3";
 
   public static final String DUAL_PROBLEM_PARAM = "DUAL_PROBLEM_PARAM";
   public static final String DUAL_PROBLEM_STATE_VARIABLES = "DUAL_PROBLEM_STATE_VARIABLES";
@@ -230,6 +235,8 @@ public class Node extends IPoint3d {
   private boolean enrichedCurrentIteration = false;
 
   private int polyOrderCurrentIteration = 0;
+  
+  private ArrayList<ArrayList<Double>> multiplierSgfem = new ArrayList<ArrayList<Double>>();
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -704,6 +711,37 @@ public class Node extends IPoint3d {
     this.setNodeValues(Node.NODAL_PARAM_SPR_3, nodalParam3);
   }
 
+  public void initErrorSPRDualProblem() {
+
+    StringPointValues dofLabelsError = new StringPointValues();
+    dofLabelsError.addPointValue("D0");
+    dofLabelsError.addPointValue("D1");
+    dofLabelsError.addPointValue("D2");
+    dofLabelsError.addPointValue("D3");
+
+    this.setNodeValues(DOF_LABELS_ERROR_SPR, dofLabelsError);
+    // System.out.println("N�: " + this.getLabel());
+    // for(int i=0; i <dofLabelsError.getSize(); i++) {
+    // System.out.println(dofLabelsError.getStringPointValue(i));
+    // }
+
+    DoublePointValues nodalParam1 = new DoublePointValues();
+    DoublePointValues nodalParam2 = new DoublePointValues();
+    DoublePointValues nodalParam3 = new DoublePointValues();
+
+    IntPointValues equations = new IntPointValues();
+    for (int i = 0; i < dofLabelsError.getSize(); i++) {
+      equations.addPointValue(i+1);
+      nodalParam1.addPointValue(0.0);
+      nodalParam2.addPointValue(0.0);
+      nodalParam3.addPointValue(0.0);
+    }
+    this.setNodeValues(Node.EQUATIONS_ERROR_SPR, equations);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_SPR_1, nodalParam1);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_SPR_2, nodalParam2);
+    this.setNodeValues(Node.DUAL_NODAL_PARAM_SPR_3, nodalParam3);
+  }
+
   /**
    * Assigns initial state.
    */
@@ -870,6 +908,14 @@ public class Node extends IPoint3d {
 
   public void setPolyOrderCurrentIteration(int polyOrderCurrentIteration) {
     this.polyOrderCurrentIteration = polyOrderCurrentIteration;
+  }
+
+  public ArrayList<ArrayList<Double>> getMultiplierSgfem() {
+    return multiplierSgfem;
+  }
+
+  public void setMultiplierSgfem(ArrayList<ArrayList<Double>> multiplierSgfem) {
+    this.multiplierSgfem = multiplierSgfem;
   }
 
 }

@@ -63,11 +63,8 @@ public class GfemPropagationPersistence {
         // PROBLEMA ASSINT�TICO:
          smTest.simulationManager.setLins2019(true);
          smTest.simulationManager.setImposeAsymptoticSolution(true);
-         smTest.simulationManager.setMode(3);
-        // smTest.simulationManager.setMode(2);
+         smTest.simulationManager.setMode(1);
         
-//        Manter ou alterar setInteractionIntegralElements, puxando da trinca do xml do global:
-//        smTest.simulationManager.setMode(3);
 //
 //        smTest.simulationManager.setCisalhamento(true);
         //
@@ -103,8 +100,8 @@ public class GfemPropagationPersistence {
 
         // this.mesh20 = true;
         // simulationManager.setLatexFigures(true);
-//        smTest.simulationManager.setWriteOutputFile(true);
-
+        smTest.simulationManager.setWriteOutputFile(true);
+//
         // Printing informations:
         // if (simulationManager.isImposeAsymptoticSolution()) {
         // System.out.println("Asymptotic problem, Mode: " +

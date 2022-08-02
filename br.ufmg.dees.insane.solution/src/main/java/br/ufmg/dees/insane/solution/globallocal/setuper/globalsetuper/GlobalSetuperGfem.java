@@ -1,12 +1,12 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -21,7 +21,6 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
-import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -447,6 +446,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     for (Element global : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
+      if (simulationManager.isSprEstimator()) {
+        ((GFemElement) global).setMode(this.simulationManager.getMode());
+      }
       if (this.simulationManager.isImposeAsymptoticSolution()) {
 
         ((GFemElement) global).setAsymptoticProblemBoundaryConditions(true);
@@ -918,6 +920,15 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
   }
 
+  public void eraseNodalStableMultipliers() {
+    for (Element globalElement : this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+      for (ElementNode globalNode : globalElement.getIncidence()) {
+        globalNode.getNode().getMultiplierSgfem().clear();
+
+      }
+    }
+  }
+
   /**
    * Returns a vector containing the displacements of the element "e" evaluated
    * at the point of interest "b".
@@ -1141,6 +1152,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       }
 
       globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+      globalNode.setNodeValues("EnrichedWithGL", true);
 
     }
 

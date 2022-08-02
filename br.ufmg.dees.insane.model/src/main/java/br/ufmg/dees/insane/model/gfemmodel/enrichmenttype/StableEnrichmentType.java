@@ -110,10 +110,17 @@ public class StableEnrichmentType extends EnrichmentType {
 
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        
+        if(currentNodeNew.getNode().getMultiplierSgfem().isEmpty()) {
+          Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
 
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          currentNodeNew.getNode().setMultiplierSgfem(multipliersNew);
 
+        } else {
+          multipliersNew = currentNodeNew.getNode().getMultiplierSgfem();
+        }
+       
       } else {
 
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
@@ -335,13 +342,20 @@ public class StableEnrichmentType extends EnrichmentType {
 
       ArrayList<ArrayList<Double>> multipliersNew = null;
 
-      // GMF
+   // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
+        
+        if(currentNodeNew.getNode().getMultiplierSgfem().isEmpty()) {
+          Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          currentNodeNew.getNode().setMultiplierSgfem(multipliersNew);
 
-      } else {
+        } else {
+          multipliersNew = currentNodeNew.getNode().getMultiplierSgfem();
+        } 
+        
+      }else {
 
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
       }
@@ -559,13 +573,20 @@ public class StableEnrichmentType extends EnrichmentType {
 
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
+        
+        if(currentNodeNew.getNode().getMultiplierSgfem().isEmpty()) {
+          Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          currentNodeNew.getNode().setMultiplierSgfem(multipliersNew);
 
-      } else {
+        } else {
+          multipliersNew = currentNodeNew.getNode().getMultiplierSgfem();
+        } 
+        
+      }else {
+
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
-
       }
 
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
@@ -756,10 +777,18 @@ public class StableEnrichmentType extends EnrichmentType {
 
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+        
+        if(currentNodeNew.getNode().getMultiplierSgfem().isEmpty()) {
+          Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
 
-      } else {
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          currentNodeNew.getNode().setMultiplierSgfem(multipliersNew);
+
+        } else {
+          multipliersNew = currentNodeNew.getNode().getMultiplierSgfem();
+        } 
+        
+      }else {
 
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
       }

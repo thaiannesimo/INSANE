@@ -675,11 +675,13 @@ public class NewStressIntensityFactors {
     // Deslocamentos nodais do elemento global:
 
     if (((GFemModel) this.getModel()).isDualProblem()) {
+      
       if (((GFemElement) elm).isStep3()) {
-        Element globalElement = (Element) ((GFemElement) elm).getElementValues(GFemElement.DUAL_GLOBAL_ELEMENT);
-        displ = new IVector(globalElement.getStateVariables());
+        GFemElement globalElement =  ((GFemElement) elm.getElementValues(GFemElement.GLOBAL_ELEMENT));
+        displ = new IVector(globalElement.getDualElementStateVariables());
+
       } else {
-        displ = new IVector(elm.getStateVariables());
+        displ = new IVector (((GFemElement) elm).getDualElementStateVariables());
       }
     } else {
 

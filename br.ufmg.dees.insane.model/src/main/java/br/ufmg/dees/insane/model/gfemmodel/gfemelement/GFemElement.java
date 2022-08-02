@@ -214,6 +214,7 @@ public class GFemElement extends ParametricElement {
   public static final String NEIGHBORS = "NEIGHBORS";
 
   private Double estimatedErrorZZBD;
+  private Double goalOrientedError;
 
   private Double estimatedErrorSPR;
 
@@ -1524,7 +1525,13 @@ public class GFemElement extends ParametricElement {
     for (ElementNode elmN : this.getIncidence()) {
 
       Node node = elmN.getNode();
-      node.initErrorSPR();
+      
+      if(this.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+        node.initErrorSPRDualProblem();
+      }else {
+        node.initErrorSPR();
+      }
+      
     }
 
   }
@@ -2344,11 +2351,12 @@ public class GFemElement extends ParametricElement {
 
       IVector pVector = new IVector(p.getNumCol());
 
-      for (int a = 0; a < p.getNumCol(); a++) {
-        pVector.setElement(a, p.getElement(0, a));
+      for (int k = 0; k < p.getNumCol(); k++) {
+        pVector.setElement(k, p.getElement(0, k));
       }
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
+
       IVector a_xxVector = new IVector(a_xx.size());
 
       for (int j = 0; j < a_xx.size(); j++) {
@@ -2356,6 +2364,7 @@ public class GFemElement extends ParametricElement {
       }
 
       ArrayList<Double> a_yy = node.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue();
+
       IVector a_yyVector = new IVector(a_yy.size());
 
       for (int j = 0; j < a_yy.size(); j++) {
@@ -2363,6 +2372,7 @@ public class GFemElement extends ParametricElement {
       }
 
       ArrayList<Double> a_xy = node.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue();
+
       IVector a_xyVector = new IVector(a_xy.size());
 
       for (int j = 0; j < a_xy.size(); j++) {
@@ -2380,22 +2390,27 @@ public class GFemElement extends ParametricElement {
       double nodePU = pU.getElement(i);
 
       // Checking if the node is enriched with crack functions:
-      if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        if (!node.getArrayNodeValues(Node.ENRICHMENT_TYPE).isEmpty()) {
-          for (EnrichmentType enrich : node.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
-            if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof GlobalLocalEnrichment || enrich instanceof StableEnrichmentType) {
+            if (node.nodeValuesContainsKey("EnrichedWithGL")) {
 
+              IVector singularStresses = null;
+              if (this.getMode()==1) {
+                singularStresses = this.getSingularStressFieldMode1(cartesianCoords);
+
+              } else if (this.getMode()==2) {
+                singularStresses = this.getSingularStressFieldMode2(cartesianCoords);
+
+              } else if (this.getMode()==3) {
+                singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
+                // singularStresses =
+                // this.getSingularStressFieldMode2(cartesianCoords);
+              }
               // Getting the singular stress field:
-              IVector singularStresses = this.getSingularStressField(cartesianCoords);
 
               singularValueXX = singularStresses.getElement(0);
               singularValueYY = singularStresses.getElement(1);
               singularValueXY = singularStresses.getElement(2);
               break;
             }
-          }
-        }
-      }
 
       double recoveredStressXX = nodePU * (sigmaP_xx + singularValueXX);
       double recoveredStressYY = nodePU * (sigmaP_yy + singularValueYY);
@@ -2411,6 +2426,122 @@ public class GFemElement extends ParametricElement {
     }
 
     return recoveredStresses;
+  }
+  public IVector getSingularStressFieldMixedMode(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kI = this.getkI();
+
+    double kII = this.getkII();
+
+    double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
+    double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode I and II:
+
+    double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta)) - constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta)) + constant2 * (sin * cos * Math.cos(1.5 * theta));
+    double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta)) + constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
+  public IVector getSingularStressFieldMode1(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kI = this.getkI();
+
+    double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode I:
+
+    double sigma_xx = constant1 * cos * (1.0 - sin * Math.sin(1.5 * theta));
+    double sigma_yy = constant1 * cos * (1.0 + sin * Math.sin(1.5 * theta));
+    double sigma_xy = constant1 * cos * (sin * Math.cos(1.5 * theta));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
+  }
+
+  public IVector getSingularStressFieldMode2(IVector cartesianCoords) {
+    IVector singularStresses = new IVector(3);
+
+    // Cartesian coordinates:
+
+    // Polar coordinates:
+    ArrayList<Double> polarCoordinates = this.getPolarCoordinates(cartesianCoords);
+
+    double r = polarCoordinates.get(0);
+
+    double theta = polarCoordinates.get(1);
+
+    if (theta > Math.PI) {
+      theta = theta - 2.0 * Math.PI;
+    } else if (theta < -Math.PI) {
+      theta = theta + 2.0 * Math.PI;
+    }
+
+    double cos = Math.cos(0.5 * theta);
+    double sin = Math.sin(0.5 * theta);
+
+    double kII = this.getkII();
+
+    double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
+
+    // Stress components for mode II:
+
+    double sigma_xx = -1.0 * constant2 * (sin * (2.0 + cos * Math.cos(1.5 * theta)));
+    double sigma_yy = constant2 * (sin * cos * Math.cos(1.5 * theta));
+    double sigma_xy = constant2 * (cos * (1.0 - sin * Math.sin(1.5 * theta)));
+
+    singularStresses.setElement(0, sigma_xx);
+    singularStresses.setElement(1, sigma_yy);
+    singularStresses.setElement(2, sigma_xy);
+
+    return singularStresses;
   }
 
   public IMatrix getP(Node vertexNode, IVector cartesianCoords) {
@@ -2852,13 +2983,13 @@ public class GFemElement extends ParametricElement {
     this.transferExactStresses = transferExactStresses;
   }
 
-  public Double getEstimatedErrorZZBD() {
-    return estimatedErrorZZBD;
-  }
-
-  public void setEstimatedErrorZZBD(double estimatedErrorZZBD) {
-    this.estimatedErrorZZBD = estimatedErrorZZBD;
-  }
+//  public Double getEstimatedErrorZZBD() {
+//    return estimatedErrorZZBD;
+//  }
+//
+//  public void setEstimatedErrorZZBD(double estimatedErrorZZBD) {
+//    this.estimatedErrorZZBD = estimatedErrorZZBD;
+//  }
 
   public boolean isTransferRecovSPR() {
     return transferRecovSPR;
@@ -2900,13 +3031,21 @@ public class GFemElement extends ParametricElement {
     this.currentModelCrackTheta = currentModelCrackTheta;
   }
 
-  public Double getEstimatedErrorSPR() {
-    return estimatedErrorSPR;
-  }
-
-  public void setEstimatedErrorSPR(Double estimatedErrorSPR) {
-    this.estimatedErrorSPR = estimatedErrorSPR;
-  }
+//  public Double getEstimatedErrorSPR() {
+//    return estimatedErrorSPR;
+//  }
+//
+//  public void setEstimatedErrorSPR(Double estimatedErrorSPR) {
+//    this.estimatedErrorSPR = estimatedErrorSPR;
+//  }
+//
+//  public Double getGoalOrientedError() {
+//    return goalOrientedError;
+//  }
+//
+//  public void setGoalOrientedError(Double goalOrientedError) {
+//    this.goalOrientedError = goalOrientedError;
+//  }
 
   // public boolean isCycle2() {
   // return cycle2;

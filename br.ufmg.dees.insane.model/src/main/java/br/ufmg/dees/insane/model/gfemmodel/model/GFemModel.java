@@ -66,6 +66,9 @@ public class GFemModel extends FemModel {
   
   private double kI;
   private double kII;
+  
+  private double dualkI;
+  private double dualkII;
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -620,6 +623,22 @@ public class GFemModel extends FemModel {
 
   public void setRadiusSifs(double radiusSifs) {
     this.radiusSifs = radiusSifs;
+  }
+
+  public double getDualkI() {
+    return dualkI;
+  }
+
+  public void setDualkI(double dualkI) {
+    this.dualkI = dualkI;
+  }
+
+  public double getDualkII() {
+    return dualkII;
+  }
+
+  public void setDualkII(double dualkII) {
+    this.dualkII = dualkII;
   }
 
 }

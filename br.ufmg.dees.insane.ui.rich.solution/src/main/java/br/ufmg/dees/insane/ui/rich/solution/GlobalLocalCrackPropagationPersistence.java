@@ -76,9 +76,9 @@ public class GlobalLocalCrackPropagationPersistence {
 
         smTest.simulationManager.setGoalOrientedGlobal(true);
 
-//        smTest.simulationManager.setStableGlobalLocalEnrichment(true);
+        smTest.simulationManager.setStableGlobalLocalEnrichment(true);
 
-        // smTest.simulationManager.setWriteOutputFile(true); 
+//         smTest.simulationManager.setWriteOutputFile(true); 
 
         // MODEL PROBLEM:
 
@@ -87,12 +87,14 @@ public class GlobalLocalCrackPropagationPersistence {
 //        smTest.simulationManager.setTracao(true);
 
         // GOAL ORIENTED:
+         
+//         smTest.simulationManager.setSprEstimator(true);
 
         // LINS 2019:
         if (smTest.simulationManager.isLins2019()) {
           smTest.simulationManager.setImposeAsymptoticSolution(true);
-          smTest.simulationManager.setMode(3);
-          smTest.simulationManager.setkIErrorEstimation(true);
+          smTest.simulationManager.setMode(2);
+          smTest.simulationManager.setkIIErrorEstimation(true);
           // smTest.simulationManager.setkIIErrorEstimation(true);
 
         }
@@ -136,8 +138,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
         System.out.println("CAUCHY");
         smTest.simulationManager.setKappaCalculation(true);
-        // smTest.simulationManager.setTransferDiscontinuousStresses(true);
-        smTest.simulationManager.setTransferRecovSolution(true);
+      smTest.simulationManager.setTransferRecovSolution(true);
+        
+//        smTest.simulationManager.setKappaCalculation(false);
+//        smTest.simulationManager.setKappaParameter(1.0e10);
+//         smTest.simulationManager.setTransferDiscontinuousStresses(true);
+
 
         // -----------------------------------------------------------------------------
 
@@ -176,6 +182,10 @@ public class GlobalLocalCrackPropagationPersistence {
           } else if (smTest.global.getElementsList().size() == 400) {
             interactIntegRadiusMultiplier = 6.0;
             smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+            
+//            smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
+//          smTest.simulationManager.setAdaptiveLocalDomain(true);
+//          smTest.simulationManager.setErrorParam(0.4);
 
           } else if (smTest.global.getElementsList().size() == 1600) {
             interactIntegRadiusMultiplier = 12.0;

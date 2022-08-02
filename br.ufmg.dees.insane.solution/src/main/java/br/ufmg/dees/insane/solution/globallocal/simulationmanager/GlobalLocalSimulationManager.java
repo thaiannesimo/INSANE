@@ -387,6 +387,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public boolean sprEstimator = false;
 
+  
+  public boolean adaptiveDomainGoalOriented = false;
+
   // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
@@ -1929,6 +1932,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTracao(boolean tracao) {
     this.tracao = tracao;
+  }
+
+  public boolean isAdaptiveDomainGoalOriented() {
+    return adaptiveDomainGoalOriented;
+  }
+
+  public void setAdaptiveDomainGoalOriented(boolean adaptiveDomainGoalOriented) {
+    this.adaptiveDomainGoalOriented = adaptiveDomainGoalOriented;
   }
 
 } // end class

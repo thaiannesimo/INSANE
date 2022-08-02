@@ -184,10 +184,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       double exactRelativeError = this.getGlobalExactRelativeError();
       this.setRelativeExactError(exactRelativeError);
       System.out.println("Relative global error (exact) = " + exactRelativeError);
-      this.calculateDIndex();
+//      this.calculateDIndex();
     }
-
-    
 
     // Cloud error (used in the adaptive procedure):
     this.setCloudError();
@@ -289,12 +287,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         // The local element must call this method, with its natural
         // coordinates.
         IVector stresses = null;
-//        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-//          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-//        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-//        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 2) Getting the recovered stresses:
 
@@ -367,7 +366,7 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
     element.setElementValues(GFemElement.ERROR_SPR, energyError);
 
-    element.setEstimatedErrorSPR(energyError);
+//    element.setEstimatedErrorSPR(energyError);
 
     // Used in the post processor:
 
@@ -449,6 +448,10 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       }
 
       ArrayList<Double> a_xx = node.getNodeValues(Node.NODAL_PARAM_SPR_1).getDoublePointValue();
+
+      if (this.isDualProblem()) {
+        a_xx = node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_1).getDoublePointValue();
+      }
       IVector a_xxVector = new IVector(a_xx.size());
 
       for (int j = 0; j < a_xx.size(); j++) {
@@ -456,6 +459,10 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       }
 
       ArrayList<Double> a_yy = node.getNodeValues(Node.NODAL_PARAM_SPR_2).getDoublePointValue();
+
+      if (this.isDualProblem()) {
+        a_yy = node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_2).getDoublePointValue();
+      }
       IVector a_yyVector = new IVector(a_yy.size());
 
       for (int j = 0; j < a_yy.size(); j++) {
@@ -463,6 +470,10 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
       }
 
       ArrayList<Double> a_xy = node.getNodeValues(Node.NODAL_PARAM_SPR_3).getDoublePointValue();
+
+      if (this.isDualProblem()) {
+        a_xy = node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_3).getDoublePointValue();
+      }
       IVector a_xyVector = new IVector(a_xy.size());
 
       for (int j = 0; j < a_xy.size(); j++) {
@@ -494,7 +505,8 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
 
               } else if (((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode() == 3) {
                 singularStresses = this.getSingularStressFieldMixedMode(cartesianCoords);
-//                singularStresses = this.getSingularStressFieldMode2(cartesianCoords);
+                // singularStresses =
+                // this.getSingularStressFieldMode2(cartesianCoords);
               }
               // Getting the singular stress field:
 
@@ -729,23 +741,25 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
           }
 
           IVector aproxStresses = null;
-//          if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-//            // Aqui eu passo o global dual para ter acesso �s tens�es:
-//            try {
-//              aproxStresses = localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-//            } catch (Exception e) {
-//              // TODO Auto-generated catch block
-//              e.printStackTrace();
-//            }
-//          } else {
+          // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem)
+          // {
+          // // Aqui eu passo o global dual para ter acesso �s tens�es:
+          // try {
+          // aproxStresses =
+          // localCloudElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+          // } catch (Exception e) {
+          // // TODO Auto-generated catch block
+          // e.printStackTrace();
+          // }
+          // } else {
 
-            try {
-              aproxStresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
-            } catch (Exception e) {
-              // TODO Auto-generated catch block
-              e.printStackTrace();
-            }
-//          }
+          try {
+            aproxStresses = localCloudElement.getPointDualInternalVariables(naturalCoordsSon);
+          } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+          }
+          // }
 
           IVector smoothStresses = aproxStresses;
 
@@ -882,6 +896,11 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     double kI = this.getModel().getkI();
 
     double kII = this.getModel().getkII();
+    if (this.isDualProblem()) {
+      kI = this.getModel().getDualkI();
+
+      kII = this.getModel().getDualkII();
+    }
 
     double constant1 = kI / (Math.sqrt(2.0 * Math.PI * r));
     double constant2 = kII / (Math.sqrt(2.0 * Math.PI * r));
@@ -1026,11 +1045,24 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
     }
 
     if (d == 1) {
-      node.getNodeValues(Node.NODAL_PARAM_SPR_1).setPointValueAsDouble(a);
+      if (this.isDualProblem()) {
+        node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_1).setPointValueAsDouble(a);
+      } else {
+        node.getNodeValues(Node.NODAL_PARAM_SPR_1).setPointValueAsDouble(a);
+      }
+
     } else if (d == 2) {
-      node.getNodeValues(Node.NODAL_PARAM_SPR_2).setPointValueAsDouble(a);
+      if (this.isDualProblem()) {
+        node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_2).setPointValueAsDouble(a);
+      } else {
+        node.getNodeValues(Node.NODAL_PARAM_SPR_2).setPointValueAsDouble(a);
+      }
     } else if (d == 3) {
-      node.getNodeValues(Node.NODAL_PARAM_SPR_3).setPointValueAsDouble(a);
+      if (this.isDualProblem()) {
+        node.getNodeValues(Node.DUAL_NODAL_PARAM_SPR_3).setPointValueAsDouble(a);
+      } else {
+        node.getNodeValues(Node.NODAL_PARAM_SPR_3).setPointValueAsDouble(a);
+      }
     }
   }
 
@@ -1176,12 +1208,13 @@ public class SPRErrorEstimator implements RecoveryBasedErrorEstimator {
         // 1) Getting the GFEM stresses:
 
         IVector stresses = null;
-//        if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
-//          stresses = sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
-//        } else {
+        // if (this.getModel().isDualProblem() && this.enrichedGlobalProblem) {
+        // stresses =
+        // sonElement.getPointDualInternalVariablesDualEnriched(naturalCoordsSon);
+        // } else {
 
-          stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
-//        }
+        stresses = sonElement.getPointDualInternalVariables(naturalCoordsSon);
+        // }
 
         // 2) Getting the exact stresses:
 

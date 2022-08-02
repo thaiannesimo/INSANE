@@ -740,7 +740,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
     }
 
-    element.setEstimatedErrorZZBD(energyError);
+//    element.setEstimatedErrorZZBD(energyError);
 
     // Used in the post processor:
 
