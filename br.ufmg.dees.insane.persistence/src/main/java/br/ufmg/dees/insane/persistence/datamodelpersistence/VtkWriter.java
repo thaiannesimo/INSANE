@@ -479,18 +479,13 @@ public class VtkWriter {
 				}
 
 				//Appending the dual internal variables
-				try {
-					IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-					int dualInternalVariablesCounter = 0;
-					for (double value : dualIntVar.getVector()) {
-						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
-						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
-								value);
-						dualInternalVariablesCounter++;
-					}
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+				IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+				int dualInternalVariablesCounter = 0;
+				for (double value : dualIntVar.getVector()) {
+					smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+					.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+							value);
+					dualInternalVariablesCounter++;
 				}
 
 
@@ -615,13 +610,9 @@ public class VtkWriter {
 				} else {
 					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
 				}
-				IVector dualIntVar = null;
-				try {
-					dualIntVar = dg.mountDualInternalVariableVector(intVar);
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
+				
+				IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+				
 				for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
 					String tetrahedronLabel = integrationDomain.getLabel() + "-" + intCell.getLabel();
 					if (this.integrationDomainsIndices.containsKey(tetrahedronLabel)) {
