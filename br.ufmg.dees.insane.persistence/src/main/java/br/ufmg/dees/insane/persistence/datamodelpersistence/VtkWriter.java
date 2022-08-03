@@ -6,6 +6,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.StringTokenizer;
 
 import javax.naming.OperationNotSupportedException;
 
@@ -207,10 +208,82 @@ public class VtkWriter {
 					}
 				}
 			} else if (integrationDomain instanceof FacetBasedSmoothingDomain) {
+				
+				/*
+				 * Getting the three nodes from the facet associated to the 
+				 * smoothing domain
+				 */
+				String id_label = ((FacetBasedSmoothingDomain) integrationDomain).getFacet();
+				StringTokenizer st = new StringTokenizer(id_label, "-");
+				st.nextToken();//f
+				int v0 = this.verticesIndices.get("n-" + st.nextToken());
+				int v1 = this.verticesIndices.get("n-" + st.nextToken());
+				int v2 = this.verticesIndices.get("n-" + st.nextToken());
+				
 				if (integrationDomain.getIntegrationCells().size() == 4) {
-					//TODO
+					/*
+					 * Getting the fourth vertex, searching for a centroid among the 
+					 * incidence vertices of each integration cell.
+					 */
+					int v3 = 0;
+					for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+						if (intCell instanceof TriangularIntCell) {
+							for (IntegrationCellVertex intCellVertex : intCell.getIncidence()) {
+								if (intCellVertex.getLabel().contains("c-")) {
+									v3 = this.verticesIndices.get(intCellVertex.getLabel());
+									break;
+								}
+							}
+						} else {
+							throw new OperationNotSupportedException("Operation not supported");
+						}
+					}
+					vtkTetra tetrahedron = new vtkTetra();
+					tetrahedron.GetPointIds().SetId(0, v0);
+					tetrahedron.GetPointIds().SetId(1, v1);
+					tetrahedron.GetPointIds().SetId(2, v2);
+					tetrahedron.GetPointIds().SetId(3, v3);
+					this.integrationDomainsList.InsertNextCell(tetrahedron);
+					this.integrationDomainsIndices.put(integrationDomain.getLabel(), tetrahedronCounter);
+					tetrahedronCounter++;
 				} else if (integrationDomain.getIntegrationCells().size() == 6) {
-					//TODO
+					
+					int v3 = 0;
+					int v4 = 0;
+					
+					for (IntegrationCell intCell : integrationDomain.getIntegrationCells()) {
+						if (intCell instanceof TriangularIntCell) {
+							for (IntegrationCellVertex intCellVertex : intCell.getIncidence()) {
+								if (intCellVertex.getLabel().contains("c-") && v3 == 0) {
+									v3 = this.verticesIndices.get(intCellVertex.getLabel());
+								} else if (intCellVertex.getLabel().contains("c-") && v3 != 0) {
+									v4 = this.verticesIndices.get(intCellVertex.getLabel());
+									break;
+								}
+							}
+						} else {
+							throw new OperationNotSupportedException("Operation not supported");
+						}
+					}
+					
+					vtkTetra tetrahedron1 = new vtkTetra();
+					tetrahedron1.GetPointIds().SetId(0, v0);
+					tetrahedron1.GetPointIds().SetId(1, v1);
+					tetrahedron1.GetPointIds().SetId(2, v2);
+					tetrahedron1.GetPointIds().SetId(3, v3);
+					this.integrationDomainsList.InsertNextCell(tetrahedron1);
+					this.integrationDomainsIndices.put(integrationDomain.getLabel() + "-1", tetrahedronCounter);
+					tetrahedronCounter++;
+					
+					vtkTetra tetrahedron2 = new vtkTetra();
+					tetrahedron2.GetPointIds().SetId(0, v0);
+					tetrahedron2.GetPointIds().SetId(1, v1);
+					tetrahedron2.GetPointIds().SetId(2, v2);
+					tetrahedron2.GetPointIds().SetId(3, v4);
+					this.integrationDomainsList.InsertNextCell(tetrahedron2);
+					this.integrationDomainsIndices.put(integrationDomain.getLabel() + "-2", tetrahedronCounter);
+					tetrahedronCounter++;
+					
 				} else {
 					throw new OperationNotSupportedException("Invalid Facet Based Smoothing Domain");
 				}
