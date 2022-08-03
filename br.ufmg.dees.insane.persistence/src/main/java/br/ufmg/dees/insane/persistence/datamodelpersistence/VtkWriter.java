@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshFreeTotalLagran
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -598,9 +599,24 @@ public class VtkWriter {
 			variablesArray.SetName(variable);
 			smoothingDomainsVariables.put(variable, variablesArray);
 		}
+		
+		//Adding the labels of the constitutive variables
+		//TODO see how to generalise
+		Degeneration aux = ((SmoothingDomain) integrationDomains.get(0)).getDg();
+		if (aux.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+			//The constitutive variables labels
+			String[] cvLabels = aux.getRepresentation().getCm().getConstitutiveVariablesLabels();
+			for (int i = 0; i < cvLabels.length; i++) {
+				vtkDoubleArray variablesArray = new vtkDoubleArray();
+				variablesArray.SetNumberOfTuples(this.integrationDomainsIndices.size());
+				variablesArray.SetName(cvLabels[i]);
+				smoothingDomainsVariables.put(cvLabels[i], variablesArray);
+			}
+		}
 
 		for (IntegrationDomain integrationDomain : integrationDomains) {
-			if (integrationDomain instanceof SmoothingDomain) {
+			if (integrationDomain instanceof NodeBasedSmoothingDomain) {
 				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
 
 				IVector intVar;
@@ -635,6 +651,91 @@ public class VtkWriter {
 				//Appending the constitutive variables
 				//TODO
 
+			} else if(integrationDomain instanceof FacetBasedSmoothingDomain) {
+				
+				Degeneration dg = ((SmoothingDomain) integrationDomain).getDg();
+
+				IVector intVar;
+				if (((SmoothingDomain) integrationDomain).getAnalysisModel() instanceof 
+						PlaneStrainMeshFreeTotalLagrangianGreenLagrangeStrain) {
+					intVar = ((SmoothingDomain) integrationDomain).getGreenLagrangeStrainTensor();
+				} else {
+					intVar = ((SmoothingDomain) integrationDomain).getPointInternalVariables();
+				}
+				
+				IVector dualIntVar = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+				
+				if (integrationDomain.getIntegrationCells().size() == 4) { 
+
+					int internalVariablesCounter = 0;
+					for (double value : intVar.getVector()) {
+						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), value);
+						internalVariablesCounter++;
+					}
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel()), value);
+						dualInternalVariablesCounter++;
+					}
+					
+					//Adding the value of the constitutive variables
+					//TODO see how to generalise
+					if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+						//The constitutive variables labels
+						String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+						for (int i = 0; i < cvLabels.length; i++) {
+							double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+							smoothingDomainsVariables.get(cvLabels[i]).SetValue(
+									this.integrationDomainsIndices.get(integrationDomain.getLabel()), 
+									value);
+						}
+					}
+					
+
+				} else if (integrationDomain.getIntegrationCells().size() == 6) {
+
+					int internalVariablesCounter = 0;
+					for (double value : intVar.getVector()) {
+						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-1"), value);
+						smoothingDomainsVariables.get(internalVariables[internalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-2"), value);
+						internalVariablesCounter++;
+					}
+					int dualInternalVariablesCounter = 0;
+					for (double value : dualIntVar.getVector()) {
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-1"), value);
+						smoothingDomainsVariables.get(dualInternalVariables[dualInternalVariablesCounter])
+						.SetValue(this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-2"), value);
+						dualInternalVariablesCounter++;
+					}
+					
+					//Adding the value of the constitutive variables
+					//TODO see how to generalise
+					if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+						//The constitutive variables labels
+						String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+						for (int i = 0; i < cvLabels.length; i++) {
+							double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+							smoothingDomainsVariables.get(cvLabels[i]).SetValue(
+									this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-1"), 
+									value);
+							smoothingDomainsVariables.get(cvLabels[i]).SetValue(
+									this.integrationDomainsIndices.get(integrationDomain.getLabel() + "-2"), 
+									value);
+						}
+					}
+					
+				} else {
+					throw new UnsupportedOperationException("Operation not supported"); 
+				}
+
+				
 			} else {
 				throw new UnsupportedOperationException("Operation not supported"); 
 			}
