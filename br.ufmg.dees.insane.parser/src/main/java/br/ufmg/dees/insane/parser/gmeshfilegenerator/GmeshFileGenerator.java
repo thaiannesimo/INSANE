@@ -47,7 +47,7 @@ public class GmeshFileGenerator {
     
     pg.init();
     
-    generateGmeshFile(pg, matrixMeshSize, particleMeshSize);
+    generateGmeshFile(pg, matrixMeshSize, particleMeshSize, "test");
       
 
   }
@@ -85,9 +85,9 @@ public class GmeshFileGenerator {
     return boundary;
   }
   
-  public static void generateGmeshFile(ParticleGenerator pg, double matrixMeshSize, double particleMeshSize) {
+  public static void generateGmeshFile(ParticleGenerator pg, double matrixMeshSize, double particleMeshSize, String fileName) {
     try {
-      String path =  System.getProperty("user.home") + "\\Desktop\\file.geo";
+      String path =  System.getProperty("user.home") + "\\Desktop\\" + fileName +".geo";
       File file = new File(path);
       FileWriter fileWriter = new FileWriter(file);
       
@@ -100,12 +100,7 @@ public class GmeshFileGenerator {
       
       insertParticles(pg, fileWriter, particleMeshSize);
       insertBoundary(pg, fileWriter, matrixMeshSize);
-      
-      
-      
-      
-      
-      
+      insertPhysicalSurfaces(pg, fileWriter);
       
       // Closing the file writer
       fileWriter.flush();
@@ -117,6 +112,27 @@ public class GmeshFileGenerator {
     }
   }
   
+  private static void insertPhysicalSurfaces(ParticleGenerator pg, FileWriter fileWriter) {
+    try {
+      ArrayList<Particle> particles = pg.getParticleList();
+      fileWriter.append("//+ \n");
+      String text = "Physical Surface(\"Agregate\") = {";
+      for (int i = 0; i<particles.size(); i++) {
+        Particle particle = particles.get(i);
+        text += particle.getLabel() + ", ";
+      }
+      text = text.substring(0, text.length()-2);
+      text += "};\n";
+      fileWriter.append(text);
+      fileWriter.append("//+ \n");
+      text = "Physical Surface(\"Matrix\") = {" + (pg.getParticleList().size() + 1) + "};\n";
+      fileWriter.append(text);
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+  }
+
   public static void insertParticles(ParticleGenerator pg, FileWriter fileWriter, double particleMeshSize) {
     try {
       ArrayList<Particle> particles = pg.getParticleList();
@@ -215,6 +231,10 @@ public class GmeshFileGenerator {
     
   }
   
+  public static void generateMeshFile(String fileName) throws IOException {
+    String path =  System.getProperty("user.home") + "\\Desktop\\" + fileName +".geo";
+    Runtime.getRuntime().exec("gmsh " + path + " -2");
+  }
   
  
   
