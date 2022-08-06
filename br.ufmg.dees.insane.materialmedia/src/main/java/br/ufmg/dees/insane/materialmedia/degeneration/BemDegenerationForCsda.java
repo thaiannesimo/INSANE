@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * A class representing a BemNode Degeneration for Continuum Strong Discontinuity Approach.
  * @author Rodrigo Peixoto
@@ -53,6 +55,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private static final long serialVersionUID = 1L;
 
   private boolean discontActive = false;
+  private boolean temporaryCtrl = false;
 
   private IVector displJump = new IVector(2);   // correção para 3 é feita em método "init", para caso tridimensional
 
@@ -64,9 +67,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private IVector discontNormal = new IVector(2);
 
-  private double tolerance = 0.0001;
+  private double tolerance = 0.0005;  // 0.0001
 
-  private int maxIter = 2000;
+  private int maxIter = 50000;
 
   private boolean conv = false;
 
@@ -314,11 +317,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
     mbNcT.transpose();
  
-    
     do {
       j++;
       if (j > maxIter) {
-        System.out.print(" Non-convergence during displacement jump evaluation.  -<<<<<<<<<<<<<<<<< \n");
+        System.out.print(" NON-CONVERGENCE during displacement jump evaluation.  -<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< \n");
+        System.out.print("  displJump= [" + displJump.getElement(0) + "; " + displJump.getElement(1) + "; " + displJump.getElement(2) + "]\n");
+        System.out.print("  normal= [" + discontNormal.getElement(0) + "; " + discontNormal.getElement(1) + "; " + discontNormal.getElement(2) + "]\n");
+        System.out.print("  gradie= [" + geometricGradient.getElement(0) + "; " + geometricGradient.getElement(1) + "; " + geometricGradient.getElement(2) + "]\n");
+        System.in.read();
         break;
       }
       
@@ -331,6 +337,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       sel.solveEquations();
       duJump.set(sel.getXVector());
       displJump.add(duJump);
+      double value = displJump.norm();
+      double value2 = (duJump.norm() / value);
 
       if (displJump.norm() > zero) {
         if ((duJump.norm() / displJump.norm()) < tolerance) {
@@ -434,12 +442,21 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     } else {
 
       updateBandwidthFromInelasticLaw();
-      this.updateDiplacementJump(strain);
+      this.updateDiplacementJump(strain);    // <<<<< atualização do salto de deslocamento no passo
       
       if (!this.getConvergence()) {     // this is used to force the analysis to be interrupted, imposing a hight strains
-        IVector aux = new IVector(strain.getSize());
-        aux.setAllElements(9.9e99);
-        strain.set(aux);
+        if (strain.getSize() == 6) {
+          IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+          IVector regStrain = new IVector(strain);
+          IVector stress = matrixEo.mul(regStrain);
+          System.out.print("  stress: S11="+ stress.getElement(0) + "; S22=" + stress.getElement(1) + "; S33=" + stress.getElement(2) + "\n");
+          System.out.print("         S12="+ stress.getElement(3) + "; S13=" + stress.getElement(4) + "; S23=" + stress.getElement(5) + "\n");
+          IVector aux = new IVector(strain.getSize());
+          aux.setAllElements(9.9e99);
+          strain.set(aux);
+          temporaryCtrl = true;
+          return aux;
+        }
       }
       
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
@@ -549,14 +566,18 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             
             
             
+            
             // ********************************************************************************************
             // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
             // Para retornar, apagar a sequencia abaixo
-            double[] vector1 = {1.0 , 0.0 , 0.0};
-            firstPrincipalDir.set(vector1);
-            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
-            System.out.print("  Imposed orientation");
+////            double[] vector1 = {-0.7071 , 0.7071 , 0.0};
+////            double[] vector1 = {-0.5 , 0.8660254037844 , 0.0};
+//            double[] vector1 = {firstPrincipalDir.getElement(0) , firstPrincipalDir.getElement(1) , 0.0}; //--Z fixed
+//            firstPrincipalDir.set(vector1);
+//            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+//            System.out.print("  Imposed orientation");
             // ********************************************************************************************   
+            
             
             
             this.updateBandwidthFromInelasticLaw();

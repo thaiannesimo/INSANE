@@ -137,9 +137,9 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
       writeTestSolution(step, newdir2);
       writeNodalResults(newdir3, step, ((StaticEquilibriumPath)this.persistence.getSolution()).getStep().getLoadFactorTotal());
             
-      Solution solution = (StaticEquilibriumPath)this.persistence.getSolution();
-      Model model = this.persistence.getModel();
-      String path = this.persistence.getPath();
+//      Solution solution = (StaticEquilibriumPath)this.persistence.getSolution();
+//      Model model = this.persistence.getModel();
+//      String path = this.persistence.getPath();
 //      CompactOutput.writeTestSolution(model, solution, path);
 
     }
@@ -202,7 +202,9 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
 
     for (Node n : this.persistence.getModel().getNodesList()) {
       
-      if (n.getLabel().equals(nodeControlLabel)) {
+      //**************************************************************************** limita saída a nós de interesse
+      if (n.getLabel().equals(nodeControlLabel) || n.getLabel().equals("16") ||
+          n.getLabel().equals("37") || n.getLabel().equals("14")) {    //--- write only node control results?
         
         int numberOfDoF = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size();
         int numberOfIntVar = 0;
@@ -650,24 +652,26 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
               for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
                 out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
               }
-            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write("\n   Initial discont. face =");
-              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
-                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
-              }
             }
+//            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//              out.write("\n   Initial discont. face =");
+//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
+//                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
+//              }
+//            }
 
             if (elem instanceof BemElementWithEmbeddedDiscont) {
               out.write("\n   Final discont. edge =");
               for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
                 out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
               }
-            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write(" \t" + "   Final discont. face =");
-              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
-                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
-              }
             }
+//            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//              out.write(" \t" + "   Final discont. face =");
+//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
+//                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
+//              }
+//            }
                 
             if (elem instanceof BemElementWithEmbeddedDiscont) {
               out.write("\n   Affected incidences =");
@@ -788,18 +792,18 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
                 + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(2)));
             }
 
-            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write("\n   Initial discont. face =");
-              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
-                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
-              }
-            }
-            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write(" \t" + "   Final discont. face =");
-              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
-                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
-              }
-            }
+//            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//              out.write("\n   Initial discont. face =");
+//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
+//                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
+//              }
+//            }
+//            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//              out.write(" \t" + "   Final discont. face =");
+//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
+//                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
+//              }
+//            }
                 
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
             out.write("\n   Affected incidences =");

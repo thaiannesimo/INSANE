@@ -272,7 +272,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
       pcenter.setY(pcenter.getY() + getGeometricIncidences().get(i).getY());
       pcenter.setZ(pcenter.getZ() + getGeometricIncidences().get(i).getZ());
     }
-    pinit.scale(1.0 / (double)getGeometricIncidences().size());
+    pcenter.scale(1.0 / (double)getGeometricIncidences().size());
     
     try {
 //      setGeomIncAffectedByDispJump(pinit, normal);

@@ -1053,6 +1053,11 @@ public class BemImplicit extends BemAssembler {
                   IVector nodalS = nodalE; //. inicializa
                   try {
                     nodalS = (bn.getDgn().mountDualInternalVariableVector(nodalE));
+                    //********************* TEMPORARY CONTROL
+//                    if (nodalS.getElement(0) > 1.0E99 || nodalS.getElement(1) > 1.0E99 || nodalS.getElement(2) > 1.0E99) {
+//                      System.out.print("        for NODE: "+ bn.getLabel() + " \n");
+//                    }
+                    //***************************************
                   } catch (Exception e1) {
                     // TODO Auto-generated catch block
                     e1.printStackTrace();
