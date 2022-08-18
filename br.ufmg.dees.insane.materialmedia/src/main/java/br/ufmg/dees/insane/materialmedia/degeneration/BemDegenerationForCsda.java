@@ -320,11 +320,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     do {
       j++;
       if (j > maxIter) {
-        System.out.print(" NON-CONVERGENCE during displacement jump evaluation.  -<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< \n");
+        System.out.print("\n NON-CONVERGENCE during displacement jump evaluation.  -<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< \n");
         System.out.print("  displJump= [" + displJump.getElement(0) + "; " + displJump.getElement(1) + "; " + displJump.getElement(2) + "]\n");
-        System.out.print("  normal= [" + discontNormal.getElement(0) + "; " + discontNormal.getElement(1) + "; " + discontNormal.getElement(2) + "]\n");
-        System.out.print("  gradie= [" + geometricGradient.getElement(0) + "; " + geometricGradient.getElement(1) + "; " + geometricGradient.getElement(2) + "]\n");
-        System.in.read();
+//        System.out.print("  normal= [" + discontNormal.getElement(0) + "; " + discontNormal.getElement(1) + "; " + discontNormal.getElement(2) + "]\n");
+//        System.out.print("  gradie= [" + geometricGradient.getElement(0) + "; " + geometricGradient.getElement(1) + "; " + geometricGradient.getElement(2) + "]\n");
+//        System.in.read();
         break;
       }
       
@@ -449,13 +449,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
           IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
           IVector regStrain = new IVector(strain);
           IVector stress = matrixEo.mul(regStrain);
-          System.out.print("  stress: S11="+ stress.getElement(0) + "; S22=" + stress.getElement(1) + "; S33=" + stress.getElement(2) + "\n");
-          System.out.print("         S12="+ stress.getElement(3) + "; S13=" + stress.getElement(4) + "; S23=" + stress.getElement(5) + "\n");
-          IVector aux = new IVector(strain.getSize());
-          aux.setAllElements(9.9e99);
-          strain.set(aux);
-          temporaryCtrl = true;
-          return aux;
+          System.in.read();
+//          System.out.print("  stress: S11="+ stress.getElement(0) + "; S22=" + stress.getElement(1) + "; S33=" + stress.getElement(2) + "\n");
+//          System.out.print("         S12="+ stress.getElement(3) + "; S13=" + stress.getElement(4) + "; S23=" + stress.getElement(5) + "\n");
+//          IVector aux = new IVector(strain.getSize());
+//          aux.setAllElements(9.9e99);
+//          strain.set(aux);
+//          temporaryCtrl = true;
+//          return aux;
         }
       }
       

@@ -2348,6 +2348,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         OMElement printElement = bemDefinitions.getFirstChildWithName(new QName(ns, "Print"));
         text = printElement.getText().trim();
         ((BemAssembler) assembler).setPrint(Boolean.parseBoolean(text));
+
+        // Read "<Print nodal results ...>"      
+        OMElement xmlElement3 = bemDefinitions.getFirstChildWithName(new QName(ns, "PrintNodalResults"));
+        if (!(xmlElement3 == null)) {
+          text = xmlElement3.getText().trim();
+          BemModel bModel = (BemModel) this.getModel();                   
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          ArrayList<String> nodeName = new ArrayList<String>();
+          while (stk.hasMoreTokens()) {
+            nodeName.add(stk.nextToken());
+            
+          }
+          bModel.setPrintNodalResultList(nodeName);
+        }
         
         // Read "<CellGenerationCriteria ...>"
         xmlElement = bemDefinitions.getFirstChildWithName(new QName(ns, "CellGenerationCriteria"));

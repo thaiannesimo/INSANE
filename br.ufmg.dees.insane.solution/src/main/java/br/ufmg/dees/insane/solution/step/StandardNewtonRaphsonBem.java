@@ -103,7 +103,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     currentIteration = 1;
         
     for (int j = 0; j < numMaxIterations; j++) {
-//      if (j % 50 == 0) {System.out.print("\n");}
+//      if (j != 0 && j % 100 == 0) {System.out.print(j+"\n");}
 //      if (j % 1 == 0) {System.out.print(".");}
 //      if (j = 110 == 0) {
 //        System.in.read();

@@ -69,6 +69,8 @@ public class BemModel extends Model implements java.io.Serializable {
   private IMatrix initialElastic;
   
   private ArrayList<BemElement> cellsList = new ArrayList<BemElement>();
+  
+  private ArrayList<String> printNodalResultList = new ArrayList<String>();
 
   private ArrayList<BemElement> alwaysInactiveCellsList = new ArrayList<BemElement>();
   
@@ -1942,6 +1944,13 @@ public class BemModel extends Model implements java.io.Serializable {
 
   public void setNewCellDiscontActivated(boolean newCellDiscontActivated) {
     this.newCellDiscontActivated = newCellDiscontActivated;
+  }
+
+  public ArrayList<String> getPrintNodalResultList() {
+    return printNodalResultList;
+  }
+  public void setPrintNodalResultList(ArrayList<String> printNodalResultList) {
+    this.printNodalResultList = printNodalResultList;
   }
 
   

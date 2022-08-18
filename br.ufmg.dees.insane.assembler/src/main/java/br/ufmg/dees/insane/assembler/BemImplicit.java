@@ -924,6 +924,11 @@ public class BemImplicit extends BemAssembler {
             if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               model.setNewCellDiscontActivated(true);
               System.out.println(" *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *** (singleThread)");
+
+//              if (bn.getLabel().equals("NC132")) {
+//                System.in.read();
+//              }
+              
               if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
                 ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());

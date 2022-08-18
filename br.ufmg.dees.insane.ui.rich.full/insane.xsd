@@ -2633,6 +2633,7 @@
         <xs:element minOccurs="1" ref="NumberOfThreads" />
         <xs:element minOccurs="1" ref="CellGenerationCriteria" />
         <xs:element minOccurs="0" ref="Print" />
+        <xs:element minOccurs="0" ref="PrintNodalResults" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2641,7 +2642,7 @@
 <xs:element name="NumberOfThreads" type="xs:string" />  
 <xs:element name="CellGenerationCriteria" type="xs:string" />
 <xs:element name="Print" type="xs:boolean" />
-
+<xs:element name="PrintNodalResults" type="xs:string" />
 
   <!--<xs:element name="NodeWeightFunction" type="xs:string"/> -->
 

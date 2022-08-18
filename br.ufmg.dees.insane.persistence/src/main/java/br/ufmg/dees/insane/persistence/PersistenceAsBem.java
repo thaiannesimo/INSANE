@@ -199,12 +199,18 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
     fmt.setDecimalFormatSymbols(fsym);
     String fsep = System.getProperty("file.separator");
     fsep = fsep.concat(fsep);
-
+    BemModel bm = (BemModel) this.persistence.getModel();
+    
     for (Node n : this.persistence.getModel().getNodesList()) {
-      
+      BemNode bnode = (BemNode) n;
+      boolean printResult = false;
+      if (bm.getPrintNodalResultList().contains(n.getLabel()) || bnode.getLabel().equals(nodeControlLabel)   ) {
+        printResult = true;
+      }
+            
       //**************************************************************************** limita saída a nós de interesse
-      if (n.getLabel().equals(nodeControlLabel) || n.getLabel().equals("16") ||
-          n.getLabel().equals("37") || n.getLabel().equals("14")) {    //--- write only node control results?
+//      if (n.getLabel().equals(nodeControlLabel) || n.getLabel().equals("1434")) { 
+      if (printResult) {
         
         int numberOfDoF = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size();
         int numberOfIntVar = 0;
@@ -306,7 +312,7 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
           throw new UnsupportedOperationException("Exception.");
         }
                 
-      } //--- write only node control results
+      } //--- write only some node results
       
     }
   }
@@ -616,16 +622,35 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
           IVector damg = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES);
           out.write("   Damage D(r) =  " + fmt.format(damg.getElement(0)) + "\n");
           
+          String ivar = "";
           String divar = "";
+//          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
+//                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
+//            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+//              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+//              for (int ii = 0; ii < v.getSize(); ii++) {
+//                divar += fmt.format(v.getElement(ii)) + "   ";
+//              }
+//              out.write("          " + divar);
+//            }
+//          }
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
-                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
+            out.write("          " + "\t" + "*11" + "          " + "*22" + "            " + "*33" + "             " 
+                + "*12" + "           " + "*13" + "            " + "*23" + "\n");
+            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof IVector) {
+              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+              for (int ii = 0; ii < v.getSize(); ii++) {
+                ivar += fmt.format(v.getElement(ii)) + "   ";
+              }
+              out.write("   strain: " + ivar+ "\n");
+            }
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {
                 divar += fmt.format(v.getElement(ii)) + "   ";
               }
-              out.write("          " + divar);
+              out.write("   stress: " + divar);
             }
           }
           if (elem instanceof BemElementWithEmbeddedDiscont) {
@@ -773,15 +798,34 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
           out.write("   Damage D(r) =  " + fmt.format(damg.getElement(0)) + "\n");
           
           String divar = "";
+          String ivar = "";
+//          if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
+//                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
+//            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+//              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+//              for (int ii = 0; ii < v.getSize(); ii++) {
+//                divar += fmt.format(v.getElement(ii)) + "   ";
+//              }
+//              out.write("          " + divar);
+//            }
+//          }
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-            out.write("   Stress:" + "\t" + "S11" + "          " + "S22" + "           " + "S33" + "            " 
-                + "S12" + "           " + "S13" + "            " + "S23" + "\n");
+            out.write("          " + "\t" + "*11" + "          " + "*22" + "            " + "*33" + "             " 
+                + "*12" + "           " + "*13" + "            " + "*23" + "\n");
+            if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof IVector) {
+              IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+              for (int ii = 0; ii < v.getSize(); ii++) {
+                ivar += fmt.format(v.getElement(ii)) + "   ";
+              }
+              out.write("   strain: " + ivar+ "\n");
+            }
             if (bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
               IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
               for (int ii = 0; ii < v.getSize(); ii++) {
                 divar += fmt.format(v.getElement(ii)) + "   ";
               }
-              out.write("          " + divar);
+              out.write("   stress: " + divar);
             }
           }
           
