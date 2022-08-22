@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.stre
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -55,6 +56,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public static final String IS_DAMAGE_GROWTH = "IS_DAMAGE_GROWTH";
   public static final String IS_EROSION = "IS_EROSION";
   public static final String SDAMAGE = "SDAMAGE";
+  public static final String FIRST_INVARIANT = "FIRST_INVARIANT";
 
   public static double MAX_DAMAGE = 0.95;
   public static boolean IS_MAX_DAMAGE = true;
@@ -63,6 +65,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public static boolean IS_MAX_DAMAGE_EROSION = true;
 
   public static boolean IS_MAX_STRESS = false;
+  public static double MAX_STRESS = 3.5;
 
   public static double MAX_STRAIN = 1E-03;
   public static boolean IS_MAX_STRAIN = false;
@@ -146,7 +149,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
         stress = secantTensor.mul(e);
       }
       // double ft = mat.getMaterialValues().get(BrittleMaterial.F_T);
-      double ft = 3.5;
+      double ft = MAX_STRESS;
       //
       // FailureCriterion criterion = this.getCriterion();
       criterion.setStress(stress);
@@ -170,16 +173,17 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
       // ------------------------------------------------------------------
       // CRITÉRIOS DE NUCLEAÇÃO DA TRINCA
       // ------------------------------------------------------------------
+      boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
 
       // ------------------------------------------------------------------
       // verificação de nucleação de trinca por tensão principal
       if (IS_MAX_STRESS) {
         if (v > materialResistance) {
-          cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+          if (!isCracked) {
+            cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+          }
         }
       }
-
-      boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
 
       // ------------------------------------------------------------------
       // verificação de nucleação por critério de dano máximo
@@ -203,8 +207,28 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
       }
 
       // ------------------------------------------------------------------
-      if (IS_MAX_STRAIN) {
+      if (IS_MAX_STRAIN || IS_MAX_STRAIN_EROSION) {
+        Tensor strainEigenvalues = new Tensor(2);
+        IMatrix aux = am.getActiveInternalVariablesTensor(e);
+        aux.trim(2, 2);
+        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+        IMatrix values = ievd.getD();
 
+        strainEigenvalues = new Tensor(2);
+        strainEigenvalues.setTensor(values);
+        double strain11 = strainEigenvalues.getElement(0, 0);
+        double strain22 = strainEigenvalues.getElement(1, 1);
+
+        double first_invariant = strain11 + strain22;
+        cv.put(SlfCmBrittleCrackFilter.FIRST_INVARIANT, first_invariant);
+
+        if (IS_MAX_STRAIN) {
+          if ((first_invariant) > MAX_STRAIN) {
+            if (!isCracked) {
+              cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+            }
+          }
+        }
       }
 
       // ------------------------------------------------------------------
