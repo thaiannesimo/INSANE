@@ -510,6 +510,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private boolean isMaxDamageErosion;
   private double maxDamageErosion;
   private boolean isMaxStress;
+  private double maxStressLimit;
   private boolean isMaxStrain;
   private double maxStrainLimit;
   private boolean isMaxStrainErosion;
@@ -2148,6 +2149,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           text = maxStressElement.getText().trim();
           StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
           isMaxStress = (Boolean.parseBoolean(stk.nextToken()));
+          maxStressLimit = (Double.parseDouble(stk.nextToken()));
         }
 
         OMElement maxStrainElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
@@ -2180,6 +2182,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           isMaxStrainErosion = (Boolean.parseBoolean(stk.nextToken()));
           maxStrainErosion = (Double.parseDouble(stk.nextToken()));
           ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(isMaxStrainErosion);
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(maxStrainErosion);
         }
 
         OMElement erosion2Element = elmErosionElement.getFirstChildWithName(new QName(ns, "Erosion2"));
@@ -2199,6 +2202,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         int propagDirection = Integer.parseInt(text);
         ((FemModelDiscreteCrackBrittle) this.model).setPropagDirection(propagDirection);
         ;
+      }
+
+      // Read "<Cohesion ...>"
+      OMElement cohesionElement = cpcElement.getFirstChildWithName(new QName(ns, "Cohesion"));
+      if (!(cohesionElement == null)) {
+        text = cohesionElement.getText().trim();
+        Boolean cohesion = Boolean.parseBoolean(text);
+        ((FemModelDiscreteCrackBrittle) this.model).setCohesion(cohesion);
       }
 
     } catch (Exception e) {
@@ -6468,6 +6479,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   SlfCmBrittleCrackFilter.IS_MAX_DAMAGE_EROSION = isMaxDamageErosion;
                   SlfCmBrittleCrackFilter.MAX_DAMAGE_EROSION = maxDamageErosion;
                   SlfCmBrittleCrackFilter.IS_MAX_STRESS = isMaxStress;
+                  SlfCmBrittleCrackFilter.MAX_STRESS = maxStressLimit;
                   SlfCmBrittleCrackFilter.IS_MAX_STRAIN = isMaxStrain;
                   SlfCmBrittleCrackFilter.MAX_STRAIN = maxStrainLimit;
                   SlfCmBrittleCrackFilter.IS_MAX_STRAIN_EROSION = isMaxStrainErosion;

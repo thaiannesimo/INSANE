@@ -362,6 +362,7 @@
         <xs:element maxOccurs="unbounded" ref="NodalCrack" />
         <xs:element maxOccurs="unbounded" ref="ElementErosion" />
         <xs:element maxOccurs="unbounded" ref="PropagationDirection" />
+        <xs:element maxOccurs="unbounded" ref="Cohesion" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -393,10 +394,12 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  
+ 
 <xs:element name="Erosion2" type="xs:string" />  
 
 <xs:element name="PropagationDirection" type="xs:string" />
+
+<xs:element name="Cohesion" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for LOCALIZATION_ANALYSIS -->
