@@ -317,11 +317,15 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
     mbNcT.transpose();
  
+    double value = 0.0;
+    double value2 = 0.0;
+    double value3 = 0.0;
     do {
       j++;
       if (j > maxIter) {
-        System.out.print("\n NON-CONVERGENCE during displacement jump evaluation.  -<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< \n");
-        System.out.print("  displJump= [" + displJump.getElement(0) + "; " + displJump.getElement(1) + "; " + displJump.getElement(2) + "]\n");
+        System.out.print("\n NON-CONVERGENCE during displac. jump evaluation (error= " + value3 + ") -<<<<<<<<<<<<<<<<<<<<< \n");
+        System.out.print("    (displJump.norm= " + value + "; duJump.norm= " + value2 + ")\n");
+        System.out.print("    displJump= [" + displJump.getElement(0) + "; " + displJump.getElement(1) + "; " + displJump.getElement(2) + "]\n");
 //        System.out.print("  normal= [" + discontNormal.getElement(0) + "; " + discontNormal.getElement(1) + "; " + discontNormal.getElement(2) + "]\n");
 //        System.out.print("  gradie= [" + geometricGradient.getElement(0) + "; " + geometricGradient.getElement(1) + "; " + geometricGradient.getElement(2) + "]\n");
 //        System.in.read();
@@ -337,8 +341,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       sel.solveEquations();
       duJump.set(sel.getXVector());
       displJump.add(duJump);
-      double value = displJump.norm();
-      double value2 = (duJump.norm() / value);
+      value = displJump.norm();
+      value2 = duJump.norm();
+      value3 = (value2 / value);
 
       if (displJump.norm() > zero) {
         if ((duJump.norm() / displJump.norm()) < tolerance) {
@@ -446,10 +451,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       if (!this.getConvergence()) {     // this is used to force the analysis to be interrupted, imposing a hight strains
         if (strain.getSize() == 6) {
-          IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-          IVector regStrain = new IVector(strain);
-          IVector stress = matrixEo.mul(regStrain);
-          System.in.read();
+//          IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+//          IVector regStrain = new IVector(strain);
+//          IVector stress = matrixEo.mul(regStrain);
+//          System.in.read();
 //          System.out.print("  stress: S11="+ stress.getElement(0) + "; S22=" + stress.getElement(1) + "; S33=" + stress.getElement(2) + "\n");
 //          System.out.print("         S12="+ stress.getElement(3) + "; S13=" + stress.getElement(4) + "; S23=" + stress.getElement(5) + "\n");
 //          IVector aux = new IVector(strain.getSize());
@@ -568,16 +573,16 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             
             
             
-            // ********************************************************************************************
-            // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
-            // Para retornar, apagar a sequencia abaixo
-////            double[] vector1 = {-0.7071 , 0.7071 , 0.0};
+//            // ********************************************************************************************
+//            // Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
+//            // Para retornar, apagar a sequencia abaixo
+//            double[] vector1 = {-1.0 , 0.0 , 0.0};
 ////            double[] vector1 = {-0.5 , 0.8660254037844 , 0.0};
-//            double[] vector1 = {firstPrincipalDir.getElement(0) , firstPrincipalDir.getElement(1) , 0.0}; //--Z fixed
+////            double[] vector1 = {firstPrincipalDir.getElement(0) , firstPrincipalDir.getElement(1) , 0.0}; //--Z fixed
 //            firstPrincipalDir.set(vector1);
 //            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
 //            System.out.print("  Imposed orientation");
-            // ********************************************************************************************   
+//            // ********************************************************************************************   
             
             
             
