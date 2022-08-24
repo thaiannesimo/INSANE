@@ -977,7 +977,62 @@ public class LocalSetuperGfem extends LocalSetuper {
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);
     }
-    // 4) ENRICHMENT ZONE + 4 LAYERS
+
+    // ENRICHMENT ZONE + 5 LAYERS
+    else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_5Layers")) {
+
+      if (simulationManager.isA1Strategy()) {
+
+        enrZone = this.selectEnrichmentZone_A1();
+      } else {
+
+        enrZone = this.getCrackedElements();
+      }
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
+      ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+      ArrayList<Element> aux1 = new ArrayList<Element>();
+      aux1.addAll(enrZone);
+      aux1.addAll(boundary);
+
+      ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+      ArrayList<Element> aux2 = new ArrayList<Element>();
+      aux2.addAll(aux1);
+      aux2.addAll(boundary2);
+
+      ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+      ArrayList<Element> aux3 = new ArrayList<Element>();
+      aux3.addAll(aux2);
+      aux3.addAll(boundary3);
+
+      ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+      ArrayList<Element> aux4 = new ArrayList<Element>();
+      aux4.addAll(aux3);
+      aux4.addAll(boundary4);
+
+      ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+      ArrayList<Element> aux5 = new ArrayList<Element>();
+      aux5.addAll(aux4);
+      aux5.addAll(boundary5);
+
+      ArrayList<Element> boundary6 = this.getBoundaryLayer(aux5);
+
+      localDomain.addAll(aux5);
+      localDomain.addAll(boundary6);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
+
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary6);
+    }
+    // ENRICHMENT ZONE + 6 LAYERS
     else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_6Layers")) {
 
       if (simulationManager.isA1Strategy()) {
@@ -1036,7 +1091,93 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary7);
+    }
+
+    // ENRICHMENT ZONE + 7 LAYERS
+    else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_10Layers")) {
+
+      if (simulationManager.isA1Strategy()) {
+
+        enrZone = this.selectEnrichmentZone_A1();
+      } else {
+
+        enrZone = this.getCrackedElements();
+      }
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+
+      ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+      ArrayList<Element> aux1 = new ArrayList<Element>();
+      aux1.addAll(enrZone);
+      aux1.addAll(boundary);
+
+      ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+      ArrayList<Element> aux2 = new ArrayList<Element>();
+      aux2.addAll(aux1);
+      aux2.addAll(boundary2);
+
+      ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+      ArrayList<Element> aux3 = new ArrayList<Element>();
+      aux3.addAll(aux2);
+      aux3.addAll(boundary3);
+
+      ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+      ArrayList<Element> aux4 = new ArrayList<Element>();
+      aux4.addAll(aux3);
+      aux4.addAll(boundary4);
+
+      ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+
+      ArrayList<Element> aux5 = new ArrayList<Element>();
+      aux5.addAll(aux4);
+      aux5.addAll(boundary5);
+
+      ArrayList<Element> boundary6 = this.getBoundaryLayer(aux5);
+
+      ArrayList<Element> aux6 = new ArrayList<Element>();
+      aux6.addAll(aux5);
+      aux6.addAll(boundary6);
+
+      ArrayList<Element> boundary7 = this.getBoundaryLayer(aux6);
+
+      ArrayList<Element> aux7 = new ArrayList<Element>();
+      aux7.addAll(aux6);
+      aux7.addAll(boundary7);
+
+      ArrayList<Element> boundary8 = this.getBoundaryLayer(aux7);
+
+      ArrayList<Element> aux8 = new ArrayList<Element>();
+      aux8.addAll(aux7);
+      aux8.addAll(boundary8);
+
+      ArrayList<Element> boundary9 = this.getBoundaryLayer(aux8);
+
+      ArrayList<Element> aux9 = new ArrayList<Element>();
+      aux9.addAll(aux8);
+      aux9.addAll(boundary9);
+
+      ArrayList<Element> boundary10 = this.getBoundaryLayer(aux9);
+
+      ArrayList<Element> aux10 = new ArrayList<Element>();
+      aux10.addAll(aux9);
+      aux10.addAll(boundary10);
+
+      ArrayList<Element> boundary11 = this.getBoundaryLayer(aux10);
+
+      localDomain.addAll(aux10);
+      localDomain.addAll(boundary11);
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
+
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary8);
     }
 
     //// Setting the nodes to be enriched with the global-local functions:
@@ -1100,60 +1241,74 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       double cloudError = 0.0;
 
-      // double cloudError = 0.0;
       //
       // // Calculating the average error in the crack tip - will be stored in
       // the
       // // data manager:
       //
-      if (this.simulationManager.getGlobalLocalDataManager().getCloudError() == 0.0) {
+      // if (this.simulationManager.getGlobalLocalDataManager().getCloudError()
+      // == 0.0) {
+      // this.sortByErrorGoalOriented(enrZoneElements);
+      //
+      // Element highestError = enrZoneElements.get(enrZoneElements.size() - 1);
+      // System.out.println("Maior erro = "+ highestError.getLabel());
+      // cloudError = (double)
+      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+
+      // ArrayList<Element> cloud = new ArrayList<Element>();
+      // Element crackElement = this.getCrackTipElement();
+      //
+      // // Crack tip inside an element
+      // if (crackElement != null) {
+      // cloud.add(crackElement);
+      //
+      // for (ElementNode n : crackElement.getIncidence()) {
+      // ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
+      // for (Element auxElem : auxCloud) {
+      // if (!cloud.contains(auxElem)) {
+      // cloud.add(auxElem);
+      //
+      // }
+      // }
+      //
+      // }
+      //
+      // }
+      // // Crack tip lies in a node:
+      // else {
+      // cloud = this.getCrackNodeCloud();
+      //
+      // }
+      // System.out.println("Cloud:");
+      // for (Element e : cloud) {
+      // System.out.println(e.getLabel());
+      // }
+      //
+      // // Simple average: error sum / number of elements
+      // cloudError = this.getEstimatedErrorWithoutSquare(cloud);
+      //
+      // cloudError = cloudError / (cloud.size());
+      // System.out.println("Cloud error = " + cloudError);
+      if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
         this.sortByErrorGoalOriented(enrZoneElements);
-
-        Element highestError = enrZoneElements.get(enrZoneElements.size() - 1);
-        System.out.println("Maior erro = "+ highestError.getLabel());
-        cloudError = (double) highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
-
-        //
-        // ArrayList<Element> cloud = new ArrayList<Element>();
-        // Element crackElement = this.getCrackTipElement();
-        //
-        // // Crack tip inside an element
-        // if (crackElement != null) {
-        // cloud.add(crackElement);
-        //
-        // for (ElementNode n : crackElement.getIncidence()) {
-        // ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
-        // for (Element auxElem : auxCloud) {
-        // if (!cloud.contains(auxElem)) {
-        // cloud.add(auxElem);
-        //
-        // }
-        // }
-        //
-        // }
-        //
-        // }
-        // // Crack tip lies in a node:
-        // else {
-        // cloud = this.getCrackNodeCloud();
-        //
-        // }
-        // System.out.println("Cloud:");
-        // for (Element e : cloud) {
-        // System.out.println(e.getLabel());
-        // }
-        //
-        // // Simple average: error sum / number of elements
-        // cloudError = this.getEstimatedErrorWithoutSquare(cloud);
-        //
-        // cloudError = cloudError / (cloud.size());
-        // System.out.println("Cloud error = " + cloudError);
-
-        this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
-
       } else {
-        cloudError = this.simulationManager.getGlobalLocalDataManager().getCloudError();
+        this.sortByError(enrZoneElements);
       }
+
+      Element highestError = enrZoneElements.get(enrZoneElements.size() - 1);
+      System.out.println("Maior erro = " + highestError.getLabel());
+      if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+        cloudError = (double) highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+      } else {
+        cloudError = (double) highestError.getElementValues(GFemElement.ERROR_ZZBD);
+      }
+
+      this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+
+      // } else {
+      // cloudError =
+      // this.simulationManager.getGlobalLocalDataManager().getCloudError();
+      // }
 
       // Calculating the tolerance:
 
@@ -2763,6 +2918,14 @@ public class LocalSetuperGfem extends LocalSetuper {
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
+    if (this.simulationManager.isRadiusMesh20()) {
+      firstCrack.setRadiusMesh20(true);
+    }
+
+    if (this.simulationManager.isRadiusMesh40()) {
+      firstCrack.setRadiusMesh40(true);
+    }
+
     if (simulationManager.isAutomatedLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
@@ -3721,69 +3884,197 @@ public class LocalSetuperGfem extends LocalSetuper {
     enrichmentParametersZ_1.add(0);
     enrichmentParametersZ_1.add(0);
 
-    if (this.simulationManager.isCompleteShapeFunctions()) {
+    if (!this.simulationManager.isStablePoly()) {
+      if (this.simulationManager.isCompleteShapeFunctions()) {
 
-      // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
-      poly2.setLabel("Poly2");
+        // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
+        poly2.setLabel("Poly2");
 
-      enrichmentParametersX_2.add(1);
-      enrichmentParametersX_2.add(0);
-      enrichmentParametersX_2.add(2);
-      enrichmentParametersX_2.add(2);
-      enrichmentParametersX_2.add(0);
+        enrichmentParametersX_2.add(1);
+        enrichmentParametersX_2.add(0);
+        enrichmentParametersX_2.add(2);
+        enrichmentParametersX_2.add(2);
+        enrichmentParametersX_2.add(0);
 
-      enrichmentParametersY_2.add(0);
-      enrichmentParametersY_2.add(1);
-      enrichmentParametersY_2.add(2);
-      enrichmentParametersY_2.add(0);
-      enrichmentParametersY_2.add(2);
+        enrichmentParametersY_2.add(0);
+        enrichmentParametersY_2.add(1);
+        enrichmentParametersY_2.add(2);
+        enrichmentParametersY_2.add(0);
+        enrichmentParametersY_2.add(2);
 
-      enrichmentParametersZ_2.add(0);
-      enrichmentParametersZ_2.add(0);
-      enrichmentParametersZ_2.add(0);
-      enrichmentParametersZ_2.add(0);
-      enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
 
-      // POLY3 para obter P4 completo: x, y, x2, y2, x3, y3, x2y2, x3y3, xy3,
-      // x3y
-      poly3.setLabel("Poly3");
+        // POLY3 para obter P4 completo: x, y, x2, y2, x3, y3, x2y2, x3y3, xy3,
+        // x3y
+        poly3.setLabel("Poly3");
 
-      enrichmentParametersX_3.add(1);
-      enrichmentParametersX_3.add(0);
-      enrichmentParametersX_3.add(2);
-      enrichmentParametersX_3.add(0);
-      enrichmentParametersX_3.add(3);
-      enrichmentParametersX_3.add(0);
-      enrichmentParametersX_3.add(2);
-      enrichmentParametersX_3.add(3);
-      enrichmentParametersX_3.add(1);
-      enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(3);
 
-      enrichmentParametersY_3.add(0);
-      enrichmentParametersY_3.add(1);
-      enrichmentParametersY_3.add(0);
-      enrichmentParametersY_3.add(2);
-      enrichmentParametersY_3.add(0);
-      enrichmentParametersY_3.add(3);
-      enrichmentParametersY_3.add(2);
-      enrichmentParametersY_3.add(3);
-      enrichmentParametersY_3.add(3);
-      enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(1);
 
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
-      enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
 
-    } else if (this.simulationManager.isCompletePolynomials()) {
+      } else if (this.simulationManager.isCompletePolynomials()) {
 
-      // ****** P2 COMPLETO ********:
+        // ****** P2 COMPLETO ********:
+        poly2.setLabel("Poly2");
+
+        enrichmentParametersX_2.add(1);
+        enrichmentParametersX_2.add(0);
+        enrichmentParametersX_2.add(2);
+        enrichmentParametersX_2.add(1);
+        enrichmentParametersX_2.add(0);
+        enrichmentParametersX_2.add(2);
+        enrichmentParametersX_2.add(1);
+        enrichmentParametersX_2.add(2);
+
+        enrichmentParametersY_2.add(0);
+        enrichmentParametersY_2.add(1);
+        enrichmentParametersY_2.add(0);
+        enrichmentParametersY_2.add(1);
+        enrichmentParametersY_2.add(2);
+        enrichmentParametersY_2.add(1);
+        enrichmentParametersY_2.add(2);
+        enrichmentParametersY_2.add(2);
+
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+        enrichmentParametersZ_2.add(0);
+
+        // ****** P3 COMPLETO:******
+        poly3.setLabel("Poly3");
+
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(0);
+        enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(1);
+        enrichmentParametersX_3.add(3);
+        enrichmentParametersX_3.add(2);
+        enrichmentParametersX_3.add(3);
+
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(0);
+        enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(1);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(2);
+        enrichmentParametersY_3.add(3);
+        enrichmentParametersY_3.add(3);
+
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+        enrichmentParametersZ_3.add(0);
+
+      }
+
+      poly1.setEnrichmentParameters(enrichmentParametersX_1, enrichmentParametersY_1, enrichmentParametersZ_1);
+      poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
+      poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
+
+      this.simulationManager.setPoly1(poly1);
+      this.simulationManager.setPoly2(poly2);
+      this.simulationManager.setPoly3(poly3);
+
+      // Adding the polynomial enrichments in the global model:
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);
+      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly3);
+
+    }
+
+    // POLYS PARA STABLE
+    else {
+//      poly2.setLabel("Poly2");
+//
+//      enrichmentParametersX_2.add(2);
+//      enrichmentParametersX_2.add(0);
+//
+//      enrichmentParametersY_2.add(0);
+//      enrichmentParametersY_2.add(2);
+//
+//      enrichmentParametersZ_2.add(0);
+//      enrichmentParametersZ_2.add(0);
+//
+//      poly3.setLabel("Poly3");
+//      enrichmentParametersX_3.add(2);
+//      enrichmentParametersX_3.add(0);
+//      enrichmentParametersX_3.add(3);
+//      enrichmentParametersX_3.add(0);
+//
+//      enrichmentParametersY_3.add(0);
+//      enrichmentParametersY_3.add(2);
+//      enrichmentParametersY_3.add(0);
+//      enrichmentParametersY_3.add(3);
+//
+//      enrichmentParametersZ_3.add(0);
+//      enrichmentParametersZ_3.add(0);
+//      enrichmentParametersZ_3.add(0);
+//      enrichmentParametersZ_3.add(0);
+      
+   // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
       poly2.setLabel("Poly2");
 
       enrichmentParametersX_2.add(1);
@@ -3864,35 +4155,18 @@ public class LocalSetuperGfem extends LocalSetuper {
       enrichmentParametersZ_3.add(0);
       enrichmentParametersZ_3.add(0);
 
-    }
+      poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
+      poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
 
-    poly1.setEnrichmentParameters(enrichmentParametersX_1, enrichmentParametersY_1, enrichmentParametersZ_1);
-    poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
-    poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
-
-    // Stable polynomials:
-
-    if (this.simulationManager.isStablePoly()) {
       StableEnrichmentType stablePoly2 = new StableEnrichmentType(poly2);
       StableEnrichmentType stablePoly3 = new StableEnrichmentType(poly3);
 
       this.simulationManager.setStablePoly2(stablePoly2);
       this.simulationManager.setStablePoly3(stablePoly3);
 
-      // Adding the polynomial enrichments in the local model:
+      // Adding the polynomial enrichments in the global model:
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(stablePoly2);
       ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(stablePoly3);
-
-    } else {
-
-      this.simulationManager.setPoly1(poly1);
-      this.simulationManager.setPoly2(poly2);
-      this.simulationManager.setPoly3(poly3);
-
-      // Adding the polynomial enrichments in the local model:
-      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly1);
-      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly2);
-      ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).add(poly3);
     }
   }
 

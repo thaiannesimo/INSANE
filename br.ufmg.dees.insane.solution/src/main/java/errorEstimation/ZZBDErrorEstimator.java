@@ -14,7 +14,9 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -182,17 +184,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void initError() {
 
     // Clearing DOFs in the enriched global problem:
-    if (this.enrichedGlobalProblem) {
-      this.clearErrorDOFSEnrichedGlobalProblem();
+    if (this.enrichedGlobalProblem || this.isDualProblem()) {
+      this.clearErrorDOFS();
     }
-
-    // Branch functions enrichment:
+    // já ficam armazenados na classe node:
     this.enrichWithBranchFunctions();
-    // if (!this.getModel().isDualProblem()) {
-    // this.enrichWithBranchFunctions();
-    // }
-
-    // Polynomial enrichment:
     this.enrichWithPolynomials();
 
     // Initializing DOF Labels:
@@ -213,84 +209,96 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public void calculateError() throws Exception {
 
-    // Measuring the time:
-    long startTime = System.currentTimeMillis();
-    System.out.println("\n\n*********** ZZ-BD ERROR ESTIMATOR ***********");
-    System.out.println("*** Starting the error calculation... *** \n");
-
-    // Initializing the equations:
-
-    this.initError();
-
-    // Assembling Ad and Fd for the 3 stress components:
-    System.out.println("Assembling Ad and Fd...");
-
-    if (this.solverType == 1) {
-      this.assembleAd2();
-    } else {
-      this.assembleAd();
+    // DUAL PROBLEM:
+    // Only the Fd vector needs to be recalculated:
+    if (this.isDualProblem()) {
+      this.assembleFd();
+      System.out.println("Calculating nodal parameters...");
+      this.calculateNodalParameters();
     }
 
-    this.assembleFd();
-    // this.assembleAdFd();
+    // PRIMAL PROBLEM:
+    else {
+      // Measuring the time:
+      long startTime = System.currentTimeMillis();
+      System.out.println("\n\n*********** ZZ-BD ERROR ESTIMATOR ***********");
+      System.out.println("*** Starting the error calculation... *** \n");
 
-    // Calculating the nodal parameters:
+      // Initializing the equations:
 
-    System.out.println("Calculating nodal parameters...");
-    this.calculateNodalParameters();
+      this.initError();
 
-    // Calculating the global error in energy norm:
+      // Assembling Ad and Fd for the 3 stress components:
+      System.out.println("Assembling Ad and Fd...");
 
-    double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
-    System.out.println("\nGLOBAL ESTIMATED ERROR (ZZ-BD)= " + globalNorms[0]);
-    this.setGlobalEstError(globalNorms[0]);
-    this.setGlobalSolutionNorm(globalNorms[1]);
+      if (!this.isDualProblem()) {
+        if (this.solverType == 1) {
+          this.assembleAd2();
+        } else {
+          this.assembleAd();
+        }
+      }
 
-    if (this.asymptoticProblem) {
+      this.assembleFd();
+      // this.assembleAdFd();
 
-      // Exact global error:
-      double globalExactNorms[] = this.getGlobalExactEnergyNormErrorAndSolutionNorm();
-      System.out.println("EXACT GLOBAL ERROR = " + globalExactNorms[0]);
-      this.setGlobalExactError(globalExactNorms[0]);
-      this.setGlobalExactSolutionNorm(globalExactNorms[1]);
+      // Calculating the nodal parameters:
 
-      // Effectivity index:
+      System.out.println("Calculating nodal parameters...");
+      this.calculateNodalParameters();
 
-      double theta = globalNorms[0] / globalExactNorms[0];
-      System.out.println("EFFECTIVITY INDEX (ZZ-BD) = " + theta);
-      this.setEffectivityIndex(theta);
+      // Calculating the global error in energy norm:
 
-      // Local effectivity index:
-      // this.calculateDIndex();
+      double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
+      System.out.println("\nGLOBAL ESTIMATED ERROR (ZZ-BD)= " + globalNorms[0]);
+      this.setGlobalEstError(globalNorms[0]);
+      this.setGlobalSolutionNorm(globalNorms[1]);
 
+      if (this.asymptoticProblem && !this.isDualProblem()) {
+
+        // Exact global error:
+        double globalExactNorms[] = this.getGlobalExactEnergyNormErrorAndSolutionNorm();
+        System.out.println("EXACT GLOBAL ERROR = " + globalExactNorms[0]);
+        this.setGlobalExactError(globalExactNorms[0]);
+        this.setGlobalExactSolutionNorm(globalExactNorms[1]);
+
+        // Effectivity index:
+
+        double theta = globalNorms[0] / globalExactNorms[0];
+        System.out.println("EFFECTIVITY INDEX (ZZ-BD) = " + theta);
+        this.setEffectivityIndex(theta);
+
+        // Local effectivity index:
+        // this.calculateDIndex();
+
+      }
+
+      // this.getExactGlobalEnergyNormErrorCantileverBeam();
+
+      // Relative error:
+
+      double relativeError = this.getGlobalEstimatedRelativeError();
+      System.out.println("\nRelative global error (estimated) = " + relativeError);
+      this.setRelativeEstimatedError(relativeError);
+
+      // Relative exact error:
+      if (this.asymptoticProblem && !this.isDualProblem()) {
+
+        // Exact relative error:
+        double exactRelativeError = this.getGlobalExactRelativeError();
+        this.setRelativeExactError(exactRelativeError);
+        System.out.println("Relative global error (exact) = " + exactRelativeError);
+
+      }
+
+      // Cloud error (used in the adaptive procedure):
+      this.setMaxCloudError();
+
+      // Printing the time spent in error calculation:
+      long endTime = System.currentTimeMillis();
+      // System.out.printf("\nTime spent in error calculation: " + (endTime -
+      // startTime) + " ms \n");
     }
-
-    // this.getExactGlobalEnergyNormErrorCantileverBeam();
-
-    // Relative error:
-
-    double relativeError = this.getGlobalEstimatedRelativeError();
-    System.out.println("\nRelative global error (estimated) = " + relativeError);
-    this.setRelativeEstimatedError(relativeError);
-
-    // Relative exact error:
-    if (this.asymptoticProblem) {
-
-      // Exact relative error:
-      double exactRelativeError = this.getGlobalExactRelativeError();
-      this.setRelativeExactError(exactRelativeError);
-      System.out.println("Relative global error (exact) = " + exactRelativeError);
-
-    }
-
-    // Cloud error (used in the adaptive procedure):
-    this.setCloudError();
-
-    // Printing the time spent in error calculation:
-    long endTime = System.currentTimeMillis();
-    // System.out.printf("\nTime spent in error calculation: " + (endTime -
-    // startTime) + " ms \n");
-
   }
 
   /**
@@ -298,7 +306,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    * 
    * @author Gabriela Fonseca
    */
-  public void clearErrorDOFSEnrichedGlobalProblem() {
+  public void clearErrorDOFS() {
 
     ((GFemModel) this.getModel()).clearErrorDofsZZBD();
 
@@ -307,7 +315,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   /**
    * This method stores the cloud error in each node of the model.
    */
-  public void setCloudError() {
+  public void setMaxCloudError() {
 
     double maxCloudError = 0.0;
 
@@ -740,7 +748,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       element.setElementValues(GFemElement.ERROR_ZZBD, energyError);
     }
 
-//    element.setEstimatedErrorZZBD(energyError);
+    // element.setEstimatedErrorZZBD(energyError);
 
     // Used in the post processor:
 
@@ -2793,12 +2801,14 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     IVector shapeRecov_yy = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords).get(1);
     IVector shapeRecov_xy = this.getShapeFunctionRecoveredStresses(element, naturalCoordsFather, cartesianCoords).get(2);
 
-    // The nodal parameters of the recovered solution:
-    IVector nodalParameters_xx = new IVector(element.getNodalParametersErrorZZBD(1));
-    IVector nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBD(2));
-    IVector nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBD(3));
+    IVector nodalParameters_xx, nodalParameters_yy, nodalParameters_xy = null;
 
-    if (this.isDualProblem()) {
+    if (!this.isDualProblem()) {
+      // The nodal parameters of the recovered solution:
+      nodalParameters_xx = new IVector(element.getNodalParametersErrorZZBD(1));
+      nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBD(2));
+      nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBD(3));
+    } else {
       nodalParameters_xx = new IVector(element.getNodalParametersErrorZZBDDualElement(1));
       nodalParameters_yy = new IVector(element.getNodalParametersErrorZZBDDualElement(2));
       nodalParameters_xy = new IVector(element.getNodalParametersErrorZZBDDualElement(3));
@@ -2994,6 +3004,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
       ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
       enrich.add(branchFunctions);
+      // aqui ele limpa os enriquecimentos anteriores. Tem que ser chamado antes
+      // de enrichwithpolynomias
       node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
 
       StringPointValues spv = new StringPointValues();
@@ -3065,7 +3077,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         }
       }
     }
-    
+
     ArrayList<Node> nodesEnrichedWithCrackEnrFirst = crack.getEnrichedNodesByCrackEnrFirstPoint();
 
     if (nodesEnrichedWithCrackEnrFirst.size() != 0) {
@@ -3251,15 +3263,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
           if (enrich instanceof PolynomialEnrichment) {
 
             polyEnr = true;
+            // System.out.println(node.getLabel());
+
             // Adding the polynomial enrichment:
             ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
             newEnrichment.add(enrich);
 
-            // Getting the previous enrichment (possibly branch functions)
-            ArrayList<EnrichmentType> previousEnrichment = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
+            // Getting the previous enrichment (only branch functions)
+            ArrayList<EnrichmentType> previousEnrichmentError = node.getArrayNodeValues(Node.ENRICHMENT_ERROR);
 
             // No previous enrichment:
-            if (previousEnrichment == null || previousEnrichment.isEmpty()) {
+            if (previousEnrichmentError == null || previousEnrichmentError.isEmpty()) {
               node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
 
               // Including DOFLabels:
@@ -3275,9 +3289,17 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
             } else {
 
-              // Node previously enriched with branch functions:
-              for (EnrichmentType enrichError_aux : previousEnrichment) {
+              // Node previously enriched with branch functions or other
+              // polynomials. Keep only the branch functions
+              for (EnrichmentType enrichError_aux : previousEnrichmentError) {
+                // if (enrichError_aux instanceof BranchFunctionsEnrichment) {
                 newEnrichment.add(enrichError_aux);
+                // }
+
+                // else {
+                // newEnrichment.add(enrichError_aux);
+                // }
+
               }
 
               node.setNodeValues(Node.ENRICHMENT_ERROR, newEnrichment);
@@ -3302,9 +3324,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       }
     }
 
-    if (polyEnr) {
-      System.out.println("Enriched with polynomials");
-    }
   }
 
   /**

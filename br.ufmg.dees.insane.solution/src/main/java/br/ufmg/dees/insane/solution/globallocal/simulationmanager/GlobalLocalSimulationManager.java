@@ -233,6 +233,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean cisalhamentoInclinada = false;
 
   protected boolean localProblemAdaptivity = false;
+  
+  protected boolean globalProblemAdaptivity = false;
 
   protected double enrichmentController;
 
@@ -294,6 +296,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean kIIErrorEstimation = false;
 
   protected boolean goalOrientedGlobal = false;
+  
+  protected boolean globalGoAdaptivity = false;
 
   protected boolean goalOrientedLocal = false;
 
@@ -329,8 +333,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public int cycleNumber;
 
   /** The SIFs and errors obtained in each Global-Local cycle. */
-  public ArrayList<Double> allkI = new ArrayList<Double>();
-  public ArrayList<Double> allkII = new ArrayList<Double>();
+  public ArrayList<Double> allkILocalProblem = new ArrayList<Double>();
+  public ArrayList<Double> allkIILocalProblem = new ArrayList<Double>();
 
   public ArrayList<Double> allkIGlobalProblem = new ArrayList<Double>();
   public ArrayList<Double> allkIIGlobalProblem = new ArrayList<Double>();
@@ -381,15 +385,26 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   ArrayList<Double> effectivityIndexesLocalProblemAdap = new ArrayList<Double>();
 
   public int selectedNodes = 0;
+  public int selectedNodesGlobalProblem = 0;
 
-  ArrayList<Integer> currentNodesPolyOrder;
+  ArrayList<Integer> currentNodesPolyOrderLocalModel;
+  ArrayList<Integer> currentNodesPolyOrderGlobalModel;
   public ArrayList<Boolean> currentNodesCrackFunctions;
 
   public boolean sprEstimator = false;
 
   
   public boolean adaptiveDomainGoalOriented = false;
+  public boolean goalOrientedAdaptivity = false;
+  
+  public boolean onlyCrackAdaptivity = false;
 
+  
+  private boolean radiusMesh20;
+  private boolean radiusMesh40;
+  
+  private boolean geometericalLocalDomain;
+  private boolean topogicalLocalDomain;
   // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
@@ -1623,19 +1638,19 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   }
 
   public ArrayList<Double> getAllkI() {
-    return allkI;
+    return allkILocalProblem;
   }
 
   public void setAllkI(ArrayList<Double> allkI) {
-    this.allkI = allkI;
+    this.allkILocalProblem = allkI;
   }
 
   public ArrayList<Double> getAllkII() {
-    return allkII;
+    return allkIILocalProblem;
   }
 
   public void setAllkII(ArrayList<Double> allkII) {
-    this.allkII = allkII;
+    this.allkIILocalProblem = allkII;
   }
 
   public ArrayList<Double> getAllkIGlobalProblem() {
@@ -1878,12 +1893,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.selectedNodes = selectedNodes;
   }
 
-  public ArrayList<Integer> getCurrentNodesPolyOrder() {
-    return currentNodesPolyOrder;
+  public ArrayList<Integer> getCurrentNodesPolyOrderLocalModel() {
+    return currentNodesPolyOrderLocalModel;
   }
 
-  public void setCurrentNodesPolyOrder(ArrayList<Integer> currentNodesPolyOrder) {
-    this.currentNodesPolyOrder = currentNodesPolyOrder;
+  public void setCurrentNodesPolyOrderLocalModel(ArrayList<Integer> currentNodesPolyOrder) {
+    this.currentNodesPolyOrderLocalModel = currentNodesPolyOrder;
   }
 
   public ArrayList<Boolean> getCurrentNodesCrackFunctions() {
@@ -1940,6 +1955,86 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setAdaptiveDomainGoalOriented(boolean adaptiveDomainGoalOriented) {
     this.adaptiveDomainGoalOriented = adaptiveDomainGoalOriented;
+  }
+
+  public boolean isGoalOrientedAdaptivity() {
+    return goalOrientedAdaptivity;
+  }
+
+  public void setGoalOrientedAdaptivity(boolean goalOrientedAdaptivity) {
+    this.goalOrientedAdaptivity = goalOrientedAdaptivity;
+  }
+
+  public boolean isOnlyCrackAdaptivity() {
+    return onlyCrackAdaptivity;
+  }
+
+  public void setOnlyCrackAdaptivity(boolean onlyCrackAdaptivity) {
+    this.onlyCrackAdaptivity = onlyCrackAdaptivity;
+  }
+
+  public ArrayList<Integer> getCurrentNodesPolyOrderGlobalModel() {
+    return currentNodesPolyOrderGlobalModel;
+  }
+
+  public void setCurrentNodesPolyOrderGlobalModel(ArrayList<Integer> currentNodesPolyOrderGlobalModel) {
+    this.currentNodesPolyOrderGlobalModel = currentNodesPolyOrderGlobalModel;
+  }
+
+  public int getSelectedNodesGlobalProblem() {
+    return selectedNodesGlobalProblem;
+  }
+
+  public void setSelectedNodesGlobalProblem(int selectedNodesGlobalProblem) {
+    this.selectedNodesGlobalProblem = selectedNodesGlobalProblem;
+  }
+
+  public boolean isGlobalGoAdaptivity() {
+    return globalGoAdaptivity;
+  }
+
+  public void setGlobalGoAdaptivity(boolean globalGoAdaptivity) {
+    this.globalGoAdaptivity = globalGoAdaptivity;
+  }
+
+  public boolean isGlobalProblemAdaptivity() {
+    return globalProblemAdaptivity;
+  }
+
+  public void setGlobalProblemAdaptivity(boolean globalProblemAdaptivity) {
+    this.globalProblemAdaptivity = globalProblemAdaptivity;
+  }
+
+  public boolean isRadiusMesh20() {
+    return radiusMesh20;
+  }
+
+  public void setRadiusMesh20(boolean radiusMesh20) {
+    this.radiusMesh20 = radiusMesh20;
+  }
+
+  public boolean isRadiusMesh40() {
+    return radiusMesh40;
+  }
+
+  public void setRadiusMesh40(boolean radiusMesh40) {
+    this.radiusMesh40 = radiusMesh40;
+  }
+
+  public boolean isGeometericalLocalDomain() {
+    return geometericalLocalDomain;
+  }
+
+  public void setGeometericalLocalDomain(boolean geometericalLocalDomain) {
+    this.geometericalLocalDomain = geometericalLocalDomain;
+  }
+
+  public boolean isTopogicalLocalDomain() {
+    return topogicalLocalDomain;
+  }
+
+  public void setTopogicalLocalDomain(boolean topogicalLocalDomain) {
+    this.topogicalLocalDomain = topogicalLocalDomain;
   }
 
 } // end class

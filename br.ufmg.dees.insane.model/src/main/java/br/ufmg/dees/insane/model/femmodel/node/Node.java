@@ -227,6 +227,7 @@ public class Node extends IPoint3d {
   private int polynomialOrder = 0;
 
   private double cloudError;
+  private double cloudGoalOrientedError;
 
   private ArrayList<IMatrix> adList;
 
@@ -916,6 +917,14 @@ public class Node extends IPoint3d {
 
   public void setMultiplierSgfem(ArrayList<ArrayList<Double>> multiplierSgfem) {
     this.multiplierSgfem = multiplierSgfem;
+  }
+
+  public double getCloudGoalOrientedError() {
+    return cloudGoalOrientedError;
+  }
+
+  public void setCloudGoalOrientedError(double cloudGoalOrientedError) {
+    this.cloudGoalOrientedError = cloudGoalOrientedError;
   }
 
 }

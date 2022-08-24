@@ -582,6 +582,10 @@ public class GFemElement extends ParametricElement {
       PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS_ERROR);
 
       int nDof = dofLabels.getSize();
+      int a=0;
+      if(this.getLabel().equals("E107")) {
+        a=2;
+      }
 
       for (int i = 0; i < nDof; i++) {
 
@@ -1492,7 +1496,7 @@ public class GFemElement extends ParametricElement {
           // Equations_Erros
         }
 
-      } else { // DOF labels previously defined (enrichWithBranchFunctions
+      } else { // DOF labels previously defined (enrichWithBranchFunctions or poly
                // method).
 
         oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS_ERROR);

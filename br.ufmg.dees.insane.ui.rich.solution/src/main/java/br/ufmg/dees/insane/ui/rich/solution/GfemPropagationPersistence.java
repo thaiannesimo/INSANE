@@ -61,47 +61,51 @@ public class GfemPropagationPersistence {
         smTest.simulationManager.setGlobalSolverType(201);
 
         // PROBLEMA ASSINT�TICO:
-         smTest.simulationManager.setLins2019(true);
-         smTest.simulationManager.setImposeAsymptoticSolution(true);
-         smTest.simulationManager.setMode(1);
+        smTest.simulationManager.setLins2019(true);
+        smTest.simulationManager.setImposeAsymptoticSolution(true);
+        smTest.simulationManager.setMode(3);
+
+        smTest.simulationManager.setGoalOrientedGlobal(true);
+
+        //
+        // smTest.simulationManager.setCisalhamento(true);
+        //
+        // smTest.simulationManager.setkIErrorEstimation(true);
+        smTest.simulationManager.setkIErrorEstimation(true);
+
+        // if (b == 0) {
+        // smTest.simulationManager.setSprEstimator(true);
+        // }
+
+        // smTest.simulationManager.setSprEstimator(true);
+
+         smTest.simulationManager.setGoalOrientedAdaptivity(true);
+         smTest.simulationManager.setEnrichmentController(0.8);
+         smTest.simulationManager.setIterMax(5);
+         smTest.simulationManager.setGlobalErrorTolerance(0.000002);
+         smTest.simulationManager.setMaxPolyOrder(3);
         
-//
-//        smTest.simulationManager.setCisalhamento(true);
+         smTest.simulationManager.setOneLayerEnrichment(true);
+         // smTest.simulationManager.setTwoLayersEnrichment(true);
+         // smTest.simulationManager.setMaxOrder(true);
+         smTest.simulationManager.setMinOrder(true);
+         // smTest.simulationManager.setMixedOrder(true);
+         // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
+        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+         smTest.simulationManager.setCompleteShapeFunctions(true);
+         // smTest.simulationManager.setCompletePolynomials(true);
+        
+        // smTest.simulationManager.setStablePoly(true);
+
+        if (smTest.global.getElementsList().size() == 100) {
+          smTest.simulationManager.setMesh10(true);
+        } else if (smTest.global.getElementsList().size() == 400) {
+          smTest.simulationManager.setMesh20(true);
+        }
+
+         smTest.simulationManager.setLatexFigures(true);
+//        smTest.simulationManager.setWriteOutputFile(true);
         //
-//        smTest.simulationManager.setkIErrorEstimation(true);
-         smTest.simulationManager.setkIErrorEstimation(true);
-
-//        if (b == 0) {
-//          smTest.simulationManager.setSprEstimator(true);
-//        }
-
-//         smTest.simulationManager.setSprEstimator(true);
-
-        // simulationManager.setEnrichmentController(0.5);
-        // simulationManager.setIterMax(10);
-        // simulationManager.setGlobalErrorTolerance(0.02);
-        // simulationManager.setMaxPolyOrder(3);
-        //
-        // simulationManager.setOneLayerEnrichment(true);
-        // simulationManager.setTwoLayersEnrichment(true);
-
-        // simulationManager.setMaxOrder(true);
-        // simulationManager.setMinOrder(true);
-        // simulationManager.setMixedOrder(true);
-
-        // simulationManager.setStableCrackEnrichmentsStrategy(true);
-
-        // simulationManager.setCrackFunctionsAdaptivity(true);
-
-        // simulationManager.setCompleteShapeFunctions(true);
-        // simulationManager.setCompletePolynomials(true);
-        //
-        // simulationManager.setStablePoly(true);
-
-        // this.mesh20 = true;
-        // simulationManager.setLatexFigures(true);
-        smTest.simulationManager.setWriteOutputFile(true);
-//
         // Printing informations:
         // if (simulationManager.isImposeAsymptoticSolution()) {
         // System.out.println("Asymptotic problem, Mode: " +
@@ -319,7 +323,6 @@ public class GfemPropagationPersistence {
 
   } // end fillGlobalModel
 
-
   /**
    * fillGlobalModel.
    */
@@ -358,7 +361,6 @@ public class GfemPropagationPersistence {
     }
 
   }
-
 
   /**
    * Gets all the .xml files inside a given directory.
