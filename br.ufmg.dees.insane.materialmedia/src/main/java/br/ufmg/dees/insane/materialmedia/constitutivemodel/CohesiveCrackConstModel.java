@@ -48,7 +48,7 @@ import java.util.HashMap;
  * @author Kelson Wolff
  */
 public class CohesiveCrackConstModel extends CrackingConstModel {
-
+  
   private static final long serialVersionUID = 1L;
 
   /**
@@ -153,7 +153,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
-    double t11 = (ft / kappa) * Math.exp((-ft / gf) * kappa);
+    double t11 = (ft / kappa) * Math.exp((-ft/ gf) * kappa);
     double t22 = dinit;
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
@@ -239,11 +239,11 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     } else if ((Boolean) cv.get(CohesiveCrackConstModel.ISUNLOADING)) {
       double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
       double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-      t11 = (ft / this.getKapa(cv)) * Math.exp((-ft / gf) * this.getKapa(cv)) * providedKapa;
+      t11 = (ft / this.getKapa(cv)) * Math.exp((-ft/ gf) * this.getKapa(cv)) * providedKapa;
     } else {
       double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
       double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-      t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+      t11 = (ft) * Math.exp(-(ft/ gf) * this.getKapa(cv));
     }
     // t22 = dinit;
 
