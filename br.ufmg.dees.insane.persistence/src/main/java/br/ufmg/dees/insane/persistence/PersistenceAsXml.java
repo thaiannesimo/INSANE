@@ -1874,6 +1874,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new XigaModel();
           int degree = 1;
           int pRefinament = 0;
+          int numberOfElementsX = 0;
+          int numberOfElementsY = 0;
 
           // Read "<Iga...>"
           OMElement igaList = modelElement.getFirstChildWithName(new QName(ns, "Iga"));
@@ -1932,11 +1934,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
                 int i = 0;
                 ArrayList<Double> io = new ArrayList<Double>();
-                while (strings.hasMoreTokens()) {
-                  String stk = strings.nextToken();
 
-                  io.add(Double.parseDouble(stk));
-                  i++;
+                if (strings.countTokens() == 1) {
+                  text = igaElement.getText().trim();
+                  numberOfElementsX = Integer.parseInt(text);
+
+                  double xKnot = 0.0;
+
+                  for (int i1 = 0; i1 < numberOfElementsX - 1; i1++) {
+
+                    xKnot = xKnot + (1.0 / (numberOfElementsX));
+                    io.add(xKnot);
+
+                  }
+                } else {
+                  while (strings.hasMoreTokens()) {
+                    String stk = strings.nextToken();
+
+                    io.add(Double.parseDouble(stk));
+                    i++;
+
+                  }
 
                 }
                 ((IgaModel) model).createKnotsToBeInsertedX(io);
@@ -1948,12 +1966,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 StringTokenizer strings = new StringTokenizer(knotVectorIter, " ");
                 int i = 0;
                 ArrayList<Double> io = new ArrayList<Double>();
-                while (strings.hasMoreTokens()) {
-                  String stk = strings.nextToken();
 
-                  io.add(Double.parseDouble(stk));
-                  i++;
+                if (strings.countTokens() == 1) {
+                  text = igaElement.getText().trim();
+                  numberOfElementsY = Integer.parseInt(text);
 
+                  double yKnot = 0.0;
+
+                  for (int i1 = 0; i1 < numberOfElementsY - 1; i1++) {
+
+                    yKnot = yKnot + (1.0 / (numberOfElementsY));
+                    io.add(yKnot);
+
+                  }
+                } else {
+                  while (strings.hasMoreTokens()) {
+                    String stk = strings.nextToken();
+
+                    io.add(Double.parseDouble(stk));
+                    i++;
+
+                  }
                 }
                 ((IgaModel) model).createKnotsToBeInsertedY(io);
               }
@@ -17468,9 +17501,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         ref.makePRefinamentB2D();
 
-        //System.out.println(ref.getqW());
-        //System.out.println(ref.getuH());
-        //System.out.println(ref.getWeightsNew());
+        // System.out.println(ref.getqW());
+        // System.out.println(ref.getuH());
+        // System.out.println(ref.getWeightsNew());
 
       }
       if (round == 2) {
@@ -18473,13 +18506,74 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     }
 
-    /*
-     * for (int i = 0; i < totalEnr; i++) { EnrichmentType enrich = ((XigaModel)
-     * model).getEnrichList().get(i); int totalNode =
-     * enrich.getNodesEnriched().size(); for (int j = 0; j < totalNode; j++) {
-     * enrich.getNodesEnriched().get(j).setNodeValues(Node.ENRICHMENT_TYPE,
-     * enrich); } }
-     */
+    boolean enrichYesOrNo = false;
+
+    if (enrichYesOrNo) {
+
+      ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+      EnrichmentType enrich = new PolynomialEnrichment();
+      enrich.setLabel("Poly1");
+      ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+      enrichmentParametersX.add(1);
+      enrichmentParametersX.add(0);
+      // enrichmentParametersX.add(2);
+      // enrichmentParametersX.add(0);
+
+      ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+      enrichmentParametersY.add(0);
+      enrichmentParametersY.add(1);
+      // enrichmentParametersY.add(0);
+      // enrichmentParametersY.add(2);
+
+      ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+      enrichmentParametersZ.add(0);
+      enrichmentParametersZ.add(0);
+      // enrichmentParametersZ.add(0);
+      // enrichmentParametersZ.add(0);
+
+      enrich.setEnrichmentParameterX(enrichmentParametersX);
+      enrich.setEnrichmentParameterY(enrichmentParametersY);
+      enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+      enrichList.add(enrich);
+
+      for (int i = 0; i < totalNodes; i++) {
+
+        Node aux = model.getNodesList().get(i);
+
+        aux.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+
+        StringPointValues spv = new StringPointValues();
+        spv.addPointValue("Dx");
+        spv.addPointValue("Dy");
+        spv.addPointValue("e1");
+        spv.addPointValue("e2");
+        spv.addPointValue("e3");
+        spv.addPointValue("e4");
+        aux.setNodeValues(Node.DOF_LABELS, spv);
+
+        BooleanPointValues bpv = new BooleanPointValues();
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        aux.setNodeValues(Node.RESTRAINTS, bpv);
+
+        model.getNodesList().get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+        model.getNodesList().get(i).setNodeValues(Node.DOF_LABELS, spv);
+        model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
+
+        DoublePointValues dpv = new DoublePointValues();
+
+        dpv.addPointValue(1.4621);
+
+        model.getNodesList().get(i).setNodeValues(Node.SCALING_FACTOR, dpv);
+
+      }
+
+    }
 
   }
 
