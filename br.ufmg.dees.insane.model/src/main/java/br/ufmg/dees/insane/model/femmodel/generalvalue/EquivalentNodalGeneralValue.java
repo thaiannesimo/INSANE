@@ -3867,8 +3867,10 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4021,8 +4023,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4175,8 +4180,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4329,8 +4337,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4471,8 +4482,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4574,8 +4588,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4676,8 +4693,11 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
             edgesList.add(aux);
 
           }
@@ -4778,8 +4798,12 @@ public abstract class EquivalentNodalGeneralValue {
           for (int k = 0; k < 4; k++) {
 
             IPoint3d aux = new IPoint3d();
-            aux.setX(Math.round(cN3.getElement(k, 0)));
-            aux.setY(Math.round(cN3.getElement(k, 1)));
+            //aux.setX(Math.round(cN3.getElement(k, 0)));
+            //aux.setY(Math.round(cN3.getElement(k, 1)));
+            
+            aux.setX(cN3.getElement(k, 0));
+            aux.setY(cN3.getElement(k, 1));
+            
             edgesList.add(aux);
 
           }

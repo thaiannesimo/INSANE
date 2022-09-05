@@ -344,7 +344,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
               // if (((XigaElement)
               // aux).getElementValues(XigaElement.STEP_GL).equals("3")) {
 
-              PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
+              PlaneStrain analysisModel = (PlaneStrain) aux.getAnalysisModel();
               IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
               Shape shape = (Shape) aux.getShape();
               double strainEnergyElement = 0;
@@ -383,7 +383,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
             } else {
 
               ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-              PlaneStress analysisModel = (PlaneStress) aux.getAnalysisModel();
+              PlaneStrain analysisModel = (PlaneStrain) aux.getAnalysisModel();
               IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
               Shape shape = (Shape) aux.getShape();
               double strainEnergyElement = 0;
@@ -473,9 +473,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Strain Energy new = " + strainEnergy2);
       }
       
-      /*this.calculateDisplacement();
-      this.calculateSIF();
-      this.calculateStress();*/
+      //this.calculateDisplacement();
+      //this.calculateSIF();
+      //this.calculateStress();
 
       if (assembler instanceof XigaAssembler) {
         XigaElement aux = (XigaElement) this.getAssembler().getModel().getElementsList().get(0);
@@ -486,9 +486,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
           if (step == 3) {
 
-            this.calculateDisplacementGL();
+            //this.calculateDisplacementGL();
             this.calculateSIF();
-            this.calculateStressGL();
+            //this.calculateStressGL();
 
           }
         }
@@ -781,12 +781,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
       double[] b = { 0, 0, 0 };
 
       if (i == 0) {
-        b[0] = 10;
-        b[1] = 10.001;
+        b[0] = 0;
+        b[1] = 8.001;
         b[2] = 0;
       } else {
-        b[0] = 10;
-        b[1] = 9.999;
+        b[0] = 0;
+        b[1] = 7.999;
         b[2] = 0;
       }
 
@@ -795,24 +795,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
         XigaElement aux = new XigaElement();
         XigaElement father = new XigaElement();
         if (i == 0) {
-          father = (XigaElement) assembler.getModel().getElementsList().get(35);
+          father = (XigaElement) assembler.getModel().getElementsList().get(49);
           ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
           while (novoLe.hasNext()) {
 
             Element aux3 = novoLe.next();
 
-            if (aux3.getLabel().equals("E45")) {
+            if (aux3.getLabel().equals("E61")) {
               aux = (XigaElement) aux3;
             }
           }
         } else {
-          father = (XigaElement) assembler.getModel().getElementsList().get(35);
+          father = (XigaElement) assembler.getModel().getElementsList().get(49);
           ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           while (novoLe.hasNext()) {
             Element aux3 = novoLe.next();
 
-            if (aux3.getLabel().equals("E45")) {
+            if (aux3.getLabel().equals("E61")) {
 
               aux = (XigaElement) aux3;
 
@@ -862,24 +862,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
         GFemElement aux = new GFemElement();
         GFemElement father = new GFemElement();
         if (i == 0) {
-          father = (GFemElement) assembler.getModel().getElementsList().get(35);
+          father = (GFemElement) assembler.getModel().getElementsList().get(97);
           ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
           while (novoLe.hasNext()) {
 
             Element aux3 = novoLe.next();
 
-            if (aux3.getLabel().equals("47")) {
+            if (aux3.getLabel().equals("114")) {
               aux = (GFemElement) aux3;
             }
           }
         } else {
-          father = (GFemElement) assembler.getModel().getElementsList().get(35);
+          father = (GFemElement) assembler.getModel().getElementsList().get(97);
           ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           while (novoLe.hasNext()) {
             Element aux3 = novoLe.next();
 
-            if (aux3.getLabel().equals("47")) {
+            if (aux3.getLabel().equals("114")) {
 
               aux = (GFemElement) aux3;
 
@@ -935,16 +935,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
     // SIF by JIntegral
     IPoint3d crackTipPoint = new IPoint3d();
-    crackTipPoint.setX(8.0);
-    crackTipPoint.setY(10.0);
+    crackTipPoint.setX(3.5);
+    crackTipPoint.setY(8.0);
     crackTipPoint.setZ(0);
-     double integRadius = 1.1489;
-    //double integRadius = 1.3;
+     //double integRadius = 1.5;
+    double integRadius = 1.45;
     NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
     sif.setFractureMode(4);
     sif.setIntegralRadiusMultiplier(integRadius);
     sif.setModel(this.assembler.getModel());
-    sif.getCrackPropagationStatus(crackTipPoint, 3.141592, 2);
+    sif.getCrackPropagationStatus(crackTipPoint, 0, 2);
     // endTime = System.currentTimeMillis();
     // System.out.println("Computation of SIFs took " + (endTime - startTime) +
     // "ms");
@@ -957,7 +957,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       ArrayList<double[]> a = new ArrayList<double[]>();
 
-      double[] a1 = { 7.99944, 10 };
+      double[] a1 = { 3.5001, 8 };
       //double[] a2 = { 7.999, 10 };
       //double[] a3 = { 7.995, 10 };
       //double[] a4 = { 7.99, 10 };
@@ -972,12 +972,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
       XigaElement father = new XigaElement();
       XigaElement aux1 = new XigaElement();
 
-      father = (XigaElement) this.getAssembler().getModel().getElementsList().get(34);
+      father = (XigaElement) this.getAssembler().getModel().getElementsList().get(52);
       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
       while (le.hasNext()) {
         Element aux = le.next();
 
-        if (aux.getLabel().equals("E42")) {
+        if (aux.getLabel().equals("E71")) {
 
           aux1 = (XigaElement) aux;
 
@@ -1017,7 +1017,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       ArrayList<double[]> a = new ArrayList<double[]>();
 
-      double[] a1 = { 7.99944, 10 };
+      double[] a1 = { 3.5001, 8 };
       //double[] a2 = { 7.999, 10 };
       //double[] a3 = { 7.995, 10 };
       //double[] a4 = { 7.99, 10 };
@@ -1032,12 +1032,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
       GFemElement father = new GFemElement();
       GFemElement aux1 = new GFemElement();
 
-      father = (GFemElement) this.getAssembler().getModel().getElementsList().get(34);
+      father = (GFemElement) this.getAssembler().getModel().getElementsList().get(52);
       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
       while (le.hasNext()) {
         Element aux = le.next();
 
-        if (aux.getLabel().equals("29")) {
+        if (aux.getLabel().equals("23")) {
 
           aux1 = (GFemElement) aux;
 

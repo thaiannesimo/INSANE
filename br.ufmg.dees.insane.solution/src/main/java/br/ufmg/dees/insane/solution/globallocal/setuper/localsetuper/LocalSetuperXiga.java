@@ -15,6 +15,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
@@ -35,6 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
@@ -46,6 +48,8 @@ import java.util.List;
 public class LocalSetuperXiga extends LocalSetuper {
 
   private Model model;
+  private ArrayList<String> nodesToBeEnrichedHeaviside;
+  private ArrayList<String> nodesToBeEnrichedCrack;
 
   @Override
   public void buildLocalProblem() {
@@ -126,28 +130,30 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    IVector knotsToBeInsertedX = new IVector(8);
-    knotsToBeInsertedX.setElement(0, 0.1111);
-    knotsToBeInsertedX.setElement(1, 0.2222);
-    knotsToBeInsertedX.setElement(2, 0.3333);
-    knotsToBeInsertedX.setElement(3, 0.4444);
-    knotsToBeInsertedX.setElement(4, 0.5555);
-    knotsToBeInsertedX.setElement(5, 0.6666);
-    knotsToBeInsertedX.setElement(6, 0.7777);
-    knotsToBeInsertedX.setElement(7, 0.8888);
+    int xDiv = 17;
+    double xKnot = 0.0;
 
-    /*
-     * IVector knotsToBeInsertedY = new IVector(7);
-     * knotsToBeInsertedY.setElement(0, 0.125); knotsToBeInsertedY.setElement(1,
-     * 0.25); knotsToBeInsertedY.setElement(2, 0.375);
-     * knotsToBeInsertedY.setElement(3, 0.5); knotsToBeInsertedY.setElement(4,
-     * 0.625); knotsToBeInsertedY.setElement(5, 0.75);
-     * knotsToBeInsertedY.setElement(6, 0.875);
-     */ // Modelo real
+    IVector knotsToBeInsertedX = new IVector(xDiv);
 
-    IVector knotsToBeInsertedY = knotsToBeInsertedX;
+    for (int i = 0; i < xDiv; i++) {
 
-    // localModel.setpRefinament(2); Modelo real
+      xKnot = xKnot + (1.0 / (xDiv + 1));
+      knotsToBeInsertedX.setElement(i, xKnot);
+
+    }
+
+    int yDiv = 14;
+    double yKnot = 0.0;
+
+    IVector knotsToBeInsertedY = new IVector(yDiv);
+
+    for (int i = 0; i < yDiv; i++) {
+
+      yKnot = yKnot + (1.0 / (yDiv + 1));
+      knotsToBeInsertedY.setElement(i, yKnot);
+
+    }
+
     localModel.setpRefinament(0);
     localModel.setPoly(1);
     localModel.setKnotsToBeInsertedX(knotsToBeInsertedX);
@@ -405,6 +411,10 @@ public class LocalSetuperXiga extends LocalSetuper {
       bpv.addPointValue(false);
       aux.setNodeValues(Node.RESTRAINTS, bpv);
 
+      DoublePointValues dpv = new DoublePointValues();
+      dpv.addPointValue(0.4873713);
+      aux.setNodeValues(Node.SCALING_FACTOR, dpv);
+
       model.add(aux);
     }
 
@@ -428,220 +438,41 @@ public class LocalSetuperXiga extends LocalSetuper {
     ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
     ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
 
+    this.enrichedNodes2(model);
+    nodesToBeEnrichedHeaviside = this.getNodesToBeEnrichedHeaviside();
+    nodesToBeEnrichedCrack = this.getNodesToBeEnrichedCrack();
+
     /*
-     * ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>(); IPoint3d
-     * x1 = new IPoint3d(5.9, 8, 0); IPoint3d x2 = new IPoint3d(10, 8, 0);
-     * IPoint3d y1 = new IPoint3d(5.9, 12, 0); IPoint3d y2 = new IPoint3d(10,
-     * 12, 0); polygonVertices.add(x1); polygonVertices.add(x2);
-     * polygonVertices.add(y2); polygonVertices.add(y1); int numberOfLocalNodes
-     * = model.getNumberOfNodes(); for (int k = 0; k < numberOfLocalNodes; k++)
-     * { Node aux = model.getNodesList().get(k); if
-     * (ComputationalGeometry.isPointInOrOnPolygon(aux.getPoint(),
-     * polygonVertices)) { if (!nodesToBeEnriched.contains(aux.getLabel())) {
-     * nodesToBeEnriched.add(aux.getLabel()); } } }
-     * System.out.println("Number of local Nodes Enriched: "+
-     * nodesToBeEnriched.size());
-     */ // Modelo real
-    
-    //Nodes To Be enriched p=1
-    
-   /* nodesToBeEnrichedHeaviside.add("48");
-    nodesToBeEnrichedHeaviside.add("49");
-    nodesToBeEnrichedHeaviside.add("50");
-    nodesToBeEnrichedHeaviside.add("58");
-    nodesToBeEnrichedHeaviside.add("59");
-    nodesToBeEnrichedHeaviside.add("60");
-    
-    for(int count=0; count<100;count++) {
-      
-      int number = count+1;
-      if(number==48 || number==49 || number==50 || number==58 || number==59 || number==60) {
-       
-      } else {
-        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
-      }
-    }*/
-
-    nodesToBeEnrichedHeaviside.add("48");
-    nodesToBeEnrichedHeaviside.add("49");
-    nodesToBeEnrichedHeaviside.add("50");
-    nodesToBeEnrichedHeaviside.add("58");
-    nodesToBeEnrichedHeaviside.add("59");
-    nodesToBeEnrichedHeaviside.add("60");
-    
-    nodesToBeEnrichedCrack.add("46");
-    nodesToBeEnrichedCrack.add("47");
-    nodesToBeEnrichedCrack.add("56");
-    nodesToBeEnrichedCrack.add("57");
-    
-    //Mais um Layer
-    /*nodesToBeEnrichedCrack.add("35");
-    nodesToBeEnrichedCrack.add("36");
-    nodesToBeEnrichedCrack.add("37");
-    nodesToBeEnrichedHeaviside.add("38");
-    nodesToBeEnrichedHeaviside.add("39");
-    nodesToBeEnrichedHeaviside.add("40");
-    
-    nodesToBeEnrichedCrack.add("45");
-    nodesToBeEnrichedCrack.add("55");
-    
-    nodesToBeEnrichedCrack.add("65");
-    nodesToBeEnrichedCrack.add("66");
-    nodesToBeEnrichedCrack.add("67");
-    nodesToBeEnrichedHeaviside.add("68");
-    nodesToBeEnrichedHeaviside.add("69");
-    nodesToBeEnrichedHeaviside.add("70");*/
-    
-    
-    //Nodes To Be enriched p=2
-    
-    /*nodesToBeEnrichedHeaviside.add("53");
-    nodesToBeEnrichedHeaviside.add("54");
-    nodesToBeEnrichedHeaviside.add("55");
-    nodesToBeEnrichedHeaviside.add("64");
-    nodesToBeEnrichedHeaviside.add("65");
-    nodesToBeEnrichedHeaviside.add("66");
-    nodesToBeEnrichedHeaviside.add("75");
-    nodesToBeEnrichedHeaviside.add("76");
-    nodesToBeEnrichedHeaviside.add("77");
-    
-    for(int count=0; count<121;count++) {
-      
-      int number = count+1;
-      if(number==53 || number==54 || number==55 || number==64 || number==65 || number==66 || number==75 || number==76 || number==77) {
-       
-      } else {
-        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
-    }
-    }*/
-    
-    /*nodesToBeEnrichedCrack.add("50");
-    nodesToBeEnrichedCrack.add("51");
-    nodesToBeEnrichedCrack.add("52");
-    nodesToBeEnrichedHeaviside.add("53");
-    nodesToBeEnrichedHeaviside.add("54");
-    nodesToBeEnrichedHeaviside.add("55");
-    
-    nodesToBeEnrichedCrack.add("61");
-    nodesToBeEnrichedCrack.add("62");
-    nodesToBeEnrichedCrack.add("63");
-    nodesToBeEnrichedHeaviside.add("64");
-    nodesToBeEnrichedHeaviside.add("65");
-    nodesToBeEnrichedHeaviside.add("66");
-    
-    nodesToBeEnrichedCrack.add("72");
-    nodesToBeEnrichedCrack.add("73");
-    nodesToBeEnrichedCrack.add("74");
-    nodesToBeEnrichedHeaviside.add("75");
-    nodesToBeEnrichedHeaviside.add("76");
-    nodesToBeEnrichedHeaviside.add("77");*/
-    
-    //Mais um layer
-    
-    /*nodesToBeEnrichedCrack.add("49");
-    nodesToBeEnrichedCrack.add("60");
-    nodesToBeEnrichedCrack.add("71");
-    
-    nodesToBeEnrichedCrack.add("38");
-    nodesToBeEnrichedCrack.add("39");
-    nodesToBeEnrichedCrack.add("40");
-    nodesToBeEnrichedCrack.add("41");
-    nodesToBeEnrichedHeaviside.add("42");
-    nodesToBeEnrichedHeaviside.add("43");
-    nodesToBeEnrichedHeaviside.add("44");
-    
-    nodesToBeEnrichedCrack.add("82");
-    nodesToBeEnrichedCrack.add("83");
-    nodesToBeEnrichedCrack.add("84");
-    nodesToBeEnrichedCrack.add("85");
-    nodesToBeEnrichedHeaviside.add("86");
-    nodesToBeEnrichedHeaviside.add("87");
-    nodesToBeEnrichedHeaviside.add("88");*/
-    
-   //Nodes To Be enriched p=3
-    
-    /*nodesToBeEnrichedHeaviside.add("58");
-    nodesToBeEnrichedHeaviside.add("59");
-    nodesToBeEnrichedHeaviside.add("60");
-    nodesToBeEnrichedHeaviside.add("70");
-    nodesToBeEnrichedHeaviside.add("71");
-    nodesToBeEnrichedHeaviside.add("72");
-    nodesToBeEnrichedHeaviside.add("82");
-    nodesToBeEnrichedHeaviside.add("83");
-    nodesToBeEnrichedHeaviside.add("84");
-    nodesToBeEnrichedHeaviside.add("94");
-    nodesToBeEnrichedHeaviside.add("95");
-    nodesToBeEnrichedHeaviside.add("96");
-    
-for(int count=0; count<144;count++) {
-      
-      int number = count+1;
-      if(number==58 || number==59 || number==60 || number==70 || number==71 || number==72 || number==82 || number==83 || number==84 || number==94 || number==95 || number==96) {
-       
-      } else {
-        nodesToBeEnrichedCrack.add(String.valueOf((count+1)));
-    }
-    }*/
-    
-    /*nodesToBeEnrichedCrack.add("54");
-    nodesToBeEnrichedCrack.add("55");
-    nodesToBeEnrichedCrack.add("56");
-    nodesToBeEnrichedCrack.add("57");
-    nodesToBeEnrichedHeaviside.add("58");
-    nodesToBeEnrichedHeaviside.add("59");
-    nodesToBeEnrichedHeaviside.add("60");
-    
-    nodesToBeEnrichedCrack.add("66");
-    nodesToBeEnrichedCrack.add("67");
-    nodesToBeEnrichedCrack.add("68");
-    nodesToBeEnrichedCrack.add("69");
-    nodesToBeEnrichedHeaviside.add("70");
-    nodesToBeEnrichedHeaviside.add("71");
-    nodesToBeEnrichedHeaviside.add("72");
-    
-    nodesToBeEnrichedCrack.add("78");
-    nodesToBeEnrichedCrack.add("79");
-    nodesToBeEnrichedCrack.add("80");
-    nodesToBeEnrichedCrack.add("81");
-    nodesToBeEnrichedHeaviside.add("82");
-    nodesToBeEnrichedHeaviside.add("83");
-    nodesToBeEnrichedHeaviside.add("84");
-    
-    nodesToBeEnrichedCrack.add("90");
-    nodesToBeEnrichedCrack.add("91");
-    nodesToBeEnrichedCrack.add("92");
-    nodesToBeEnrichedCrack.add("93");
-    nodesToBeEnrichedHeaviside.add("94");
-    nodesToBeEnrichedHeaviside.add("95");
-    nodesToBeEnrichedHeaviside.add("96");*/
-    
-    //Mais um layer
-    
-    /*nodesToBeEnrichedCrack.add("53");
-    nodesToBeEnrichedCrack.add("65");
-    nodesToBeEnrichedCrack.add("77");
-    nodesToBeEnrichedCrack.add("89");
-    
-    nodesToBeEnrichedCrack.add("41");
-    nodesToBeEnrichedCrack.add("42");
-    nodesToBeEnrichedCrack.add("43");
-    nodesToBeEnrichedCrack.add("44");
-    nodesToBeEnrichedCrack.add("45");
-    nodesToBeEnrichedHeaviside.add("46");
-    nodesToBeEnrichedHeaviside.add("47");
-    nodesToBeEnrichedHeaviside.add("48");
-    
-    nodesToBeEnrichedCrack.add("101");
-    nodesToBeEnrichedCrack.add("102");
-    nodesToBeEnrichedCrack.add("103");
-    nodesToBeEnrichedCrack.add("104");
-    nodesToBeEnrichedCrack.add("105");
-    nodesToBeEnrichedHeaviside.add("106");
-    nodesToBeEnrichedHeaviside.add("107");
-    nodesToBeEnrichedHeaviside.add("108");*/
-
-    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
-    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
+     * double scale = Math.pow(10, 5); double xLimitInf = Math.round((1.0 * 3 +
+     * 1.0 / 3) * scale) / scale; double xLimitSup = Math.round((1.0 * 3 + 1.0 /
+     * 3 * 2) * scale) / scale; double yLimitInf = Math.round((16.0 / 15.0 * 7.0
+     * + 16.0 / 15.0 / 3.0) * scale) / scale; double yLimitSup =
+     * Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
+     * if (((XigaModel) model).getPoly() == 1) { for (int i = 0; i <
+     * ((XigaModel) model).getNodesList().size(); i++) { Node nodeAux =
+     * model.getNodesList().get(i); double xNodeAux = nodeAux.getPoint().getX();
+     * double yNodeAux = nodeAux.getPoint().getY(); // if
+     * (ComputationalGeometry.isPointInOrOnPolygon(pointAux, //
+     * polygonVertices)) { if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup &&
+     * yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
+     * nodesToBeEnrichedCrack.add(nodeAux.getLabel()); } } } else {
+     * System.out.println("Tratar nos a serem enriquecidos p>1"); } xLimitInf =
+     * 0; xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
+     * yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) /
+     * scale; yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2)
+     * * scale) / scale; if (((XigaModel) model).getPoly() == 1) { for (int i =
+     * 0; i < ((XigaModel) model).getNodesList().size(); i++) { Node nodeAux =
+     * model.getNodesList().get(i); double xNodeAux = nodeAux.getPoint().getX();
+     * double yNodeAux = nodeAux.getPoint().getY(); if (xNodeAux >= xLimitInf &&
+     * xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup
+     * && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
+     * nodesToBeEnrichedHeaviside.add(nodeAux.getLabel()); } } } else {
+     * System.out.println("Tratar nos a serem enriquecidos p>1"); }
+     * System.out.println("Number of local Nodes Enriched with Heaviside: " +
+     * nodesToBeEnrichedHeaviside.size());
+     * System.out.println("Number of local Nodes Enriched with Crack: " +
+     * nodesToBeEnrichedCrack.size());
+     */
 
     for (int i = 0; i < model.getNumberOfNodes(); i++) {
       ArrayList<EnrichmentType> enrichmentNodeList = new ArrayList<EnrichmentType>();
@@ -650,6 +481,8 @@ for(int count=0; count<144;count++) {
       EnrichmentType enrichHeaviside = ((XigaModel) model).getEnrichmentType("Sign");
       EnrichmentType enrichCrackI = ((XigaModel) model).getEnrichmentType("crackI");
       EnrichmentType enrichCrackII = ((XigaModel) model).getEnrichmentType("crackII");
+      EnrichmentType enrich = new PolynomialEnrichment();
+      enrich.setLabel("Poly1");
 
       int numberOfNodesenrichHeaviside = nodesToBeEnrichedHeaviside.size();
       for (int l = 0; l < numberOfNodesenrichHeaviside; l++) {
@@ -672,9 +505,74 @@ for(int count=0; count<144;count++) {
 
       }
 
-      if (enrichmentNodeList.size() == 0) {
+      boolean polyEnrichYesOrNo = false;
+      int polyNumber = 2;
 
-      } else if (enrichmentNodeList.size() == 1) {
+      if (polyEnrichYesOrNo && polyNumber == 1) {
+
+        ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+        enrichmentParametersX.add(1);
+        enrichmentParametersX.add(0);
+        // enrichmentParametersX.add(2);
+        // enrichmentParametersX.add(0);
+
+        ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+        enrichmentParametersY.add(0);
+        enrichmentParametersY.add(1);
+        // enrichmentParametersY.add(0);
+        // enrichmentParametersY.add(2);
+
+        ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+        enrichmentParametersZ.add(0);
+        enrichmentParametersZ.add(0);
+        // enrichmentParametersZ.add(0);
+        // enrichmentParametersZ.add(0);
+
+        enrich.setEnrichmentParameterX(enrichmentParametersX);
+        enrich.setEnrichmentParameterY(enrichmentParametersY);
+        enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+        enrichmentNodeList.add(enrich);
+      }
+      if (polyEnrichYesOrNo && polyNumber == 2) {
+
+        ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+        enrichmentParametersX.add(1);
+        enrichmentParametersX.add(0);
+        enrichmentParametersX.add(2);
+        enrichmentParametersX.add(0);
+
+        ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+        enrichmentParametersY.add(0);
+        enrichmentParametersY.add(1);
+        enrichmentParametersY.add(0);
+        enrichmentParametersY.add(2);
+
+        ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+        enrichmentParametersZ.add(0);
+        enrichmentParametersZ.add(0);
+        enrichmentParametersZ.add(0);
+        enrichmentParametersZ.add(0);
+
+        enrich.setEnrichmentParameterX(enrichmentParametersX);
+        enrich.setEnrichmentParameterY(enrichmentParametersY);
+        enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+        enrichmentNodeList.add(enrich);
+      }
+
+      int size = 0;
+      if (polyEnrichYesOrNo && polyNumber == 1) {
+        size = enrichmentNodeList.size() + 1;
+      } else if (polyEnrichYesOrNo && polyNumber == 2) {
+        size = enrichmentNodeList.size() + 3;
+      } else {
+        size = enrichmentNodeList.size();
+      }
+
+      if (size == 0) {
+
+      } else if (size == 1) {
 
         StringPointValues spv = new StringPointValues();
         spv.addPointValue("Dx");
@@ -690,7 +588,7 @@ for(int count=0; count<144;count++) {
         bpv.addPointValue(false);
         model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
 
-      } else if (enrichmentNodeList.size() == 2) {
+      } else if (size == 2) {
 
         StringPointValues spv = new StringPointValues();
         spv.addPointValue("Dx");
@@ -710,7 +608,7 @@ for(int count=0; count<144;count++) {
         bpv.addPointValue(false);
         model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
 
-      } else if (enrichmentNodeList.size() == 3) {
+      } else if (size == 3) {
 
         StringPointValues spv = new StringPointValues();
         spv.addPointValue("Dx");
@@ -734,7 +632,7 @@ for(int count=0; count<144;count++) {
         bpv.addPointValue(false);
         model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
 
-      } else if (enrichmentNodeList.size() == 4) {
+      } else if (size == 4) {
 
         StringPointValues spv = new StringPointValues();
         spv.addPointValue("Dx");
@@ -750,6 +648,74 @@ for(int count=0; count<144;count++) {
         model.getNodesList().get(i).setNodeValues(Node.DOF_LABELS, spv);
 
         BooleanPointValues bpv = new BooleanPointValues();
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
+
+      } else if (size == 5) {
+
+        StringPointValues spv = new StringPointValues();
+        spv.addPointValue("Dx");
+        spv.addPointValue("Dy");
+        spv.addPointValue("e1");
+        spv.addPointValue("e2");
+        spv.addPointValue("e3");
+        spv.addPointValue("e4");
+        spv.addPointValue("e5");
+        spv.addPointValue("e6");
+        spv.addPointValue("e7");
+        spv.addPointValue("e8");
+        spv.addPointValue("e9");
+        spv.addPointValue("e10");
+        model.getNodesList().get(i).setNodeValues(Node.DOF_LABELS, spv);
+
+        BooleanPointValues bpv = new BooleanPointValues();
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, bpv);
+
+      } else if (size == 6) {
+
+        StringPointValues spv = new StringPointValues();
+        spv.addPointValue("Dx");
+        spv.addPointValue("Dy");
+        spv.addPointValue("e1");
+        spv.addPointValue("e2");
+        spv.addPointValue("e3");
+        spv.addPointValue("e4");
+        spv.addPointValue("e5");
+        spv.addPointValue("e6");
+        spv.addPointValue("e7");
+        spv.addPointValue("e8");
+        spv.addPointValue("e9");
+        spv.addPointValue("e10");
+        spv.addPointValue("e11");
+        spv.addPointValue("e12");
+        model.getNodesList().get(i).setNodeValues(Node.DOF_LABELS, spv);
+
+        BooleanPointValues bpv = new BooleanPointValues();
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
+        bpv.addPointValue(false);
         bpv.addPointValue(false);
         bpv.addPointValue(false);
         bpv.addPointValue(false);
@@ -828,7 +794,7 @@ for(int count=0; count<144;count++) {
      * newShape.setOriginalShape(oldShape); shape = newShape; }
      */
 
-    int[] integrationOrder = { 8, 8, 0 };
+    int[] integrationOrder = { 4, 4, 0 };
     ConstitutiveModel constitutiveModel = simulationManager.getLocalConstitutiveModel();
     Degeneration degeneration = simulationManager.getLocalDegeneration();
     AnalysisModel analysisModel = simulationManager.getLocalAnalysisModel();
@@ -1051,15 +1017,40 @@ for(int count=0; count<144;count++) {
               break;
 
           }
-          // if (nodeAux1.getX() == 5 && nodeAux2.getX() == 5 || nodeAux1.getY()
-          // == 7.2727 && nodeAux2.getY() == 7.4242 || nodeAux1.getY() ==
-          // 12.7272 && nodeAux2.getY() == 12.7272) {
 
-          if (Math.abs(nodeAux1.getX() - 5) < 1e-5 && Math.abs(nodeAux2.getX() - 5) < 1e-5 || Math.abs(nodeAux1.getY() - 7.272727) < 1e-5 && Math.abs(nodeAux2.getY() - 7.272727) < 1e-5
-              || Math.abs(nodeAux1.getY() - 12.727272) < 1e-5 && Math.abs(nodeAux2.getY() - 12.727272) < 1e-5) {
+          // Inicial
+
+          if (Math.abs(nodeAux1.getX() - 6) < 1e-5 && Math.abs(nodeAux2.getX() - 6) < 1e-5 || Math.abs(nodeAux1.getY() - 5.33333) < 1e-4 && Math.abs(nodeAux2.getY() - 5.33333) < 1e-4
+              || Math.abs(nodeAux1.getY() - 10.66667) < 1e-4 && Math.abs(nodeAux2.getY() - 10.66667) < 1e-4) {
             boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
+          }
 
-          } else {
+          // REF1
+
+          /*
+           * if (Math.abs(nodeAux1.getX() - 5.444) < 1e-2 &&
+           * Math.abs(nodeAux2.getX() - 5.444) < 1e-2 ||
+           * Math.abs(nodeAux1.getY() - 5.647) < 1e-5 &&
+           * Math.abs(nodeAux2.getY() - 5.647) < 1e-5 ||
+           * Math.abs(nodeAux1.getY() - 10.353) < 1e-5 &&
+           * Math.abs(nodeAux2.getY() - 10.353) < 1e-5) {
+           * boundaryInformation.add(simulationManager.
+           * getBoundaryInformationNumber()); }
+           */
+
+          // REF2
+
+          /*
+           * if (Math.abs(nodeAux1.getX() - 5.09) < 1e-4 &&
+           * Math.abs(nodeAux2.getX() - 5.09) < 1e-4 || Math.abs(nodeAux1.getY()
+           * - 5.894737) < 1e-4 && Math.abs(nodeAux2.getY() - 5.894737) < 1e-4
+           * || Math.abs(nodeAux1.getY() - 10.105263) < 1e-4 &&
+           * Math.abs(nodeAux2.getY() - 10.105263) < 1e-4) {
+           * boundaryInformation.add(simulationManager.
+           * getBoundaryInformationNumber()); }
+           */
+
+          else {
             boundaryInformation.add(0);
           }
         }
@@ -1087,6 +1078,13 @@ for(int count=0; count<144;count++) {
          * getBoundaryInformationNumber()); } else { boundaryInformation.add(0);
          * } }
          */
+
+        if (localElement.getLabel().equals("E1")) {
+          System.out.println(boundaryInformation);
+        }
+        if (localElement.getLabel().equals("E21870")) {
+          System.out.println(boundaryInformation);
+        }
 
         localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
       }
@@ -1133,6 +1131,11 @@ for(int count=0; count<144;count++) {
            * break; }
            */
         }
+
+        /*
+         * if(localElement.getElementValues("GLOBAL_ELEMENT")==null) {
+         * System.out.println(localElement.getLabel()); }
+         */
 
       }
 
@@ -1309,5 +1312,210 @@ for(int count=0; count<144;count++) {
 
     }
   }
-  
+
+  public void enrichedNodes(Model model) {
+    ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
+
+    double scale = Math.pow(10, 5);
+
+    double xLimitInf = Math.round((1.0 * 3 + 1.0 / 3) * scale) / scale;
+    double xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
+    double yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) / scale;
+    double yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
+
+    if (((XigaModel) model).getPoly() == 1) {
+
+      for (int i = 0; i < ((XigaModel) model).getNodesList().size(); i++) {
+
+        Node nodeAux = model.getNodesList().get(i);
+
+        double xNodeAux = nodeAux.getPoint().getX();
+        double yNodeAux = nodeAux.getPoint().getY();
+
+        // if (ComputationalGeometry.isPointInOrOnPolygon(pointAux,
+        // polygonVertices)) {
+        if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
+          nodesToBeEnrichedCrack.add(nodeAux.getLabel());
+        }
+
+      }
+
+    } else {
+      System.out.println("Tratar nos a serem enriquecidos p>1");
+    }
+
+    xLimitInf = 0;
+    xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
+    yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) / scale;
+    yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
+
+    if (((XigaModel) model).getPoly() == 1) {
+
+      for (int i = 0; i < ((XigaModel) model).getNodesList().size(); i++) {
+
+        Node nodeAux = model.getNodesList().get(i);
+
+        double xNodeAux = nodeAux.getPoint().getX();
+        double yNodeAux = nodeAux.getPoint().getY();
+
+        if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
+          nodesToBeEnrichedHeaviside.add(nodeAux.getLabel());
+        }
+
+      }
+
+    } else {
+      System.out.println("Tratar nos a serem enriquecidos p>1");
+    }
+
+    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
+    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
+    this.setNodesToBeEnrichedHeaviside(nodesToBeEnrichedHeaviside);
+    this.setNodesToBeEnrichedCrack(nodesToBeEnrichedCrack);
+  }
+
+  public void enrichedNodes2(Model model) {
+    ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
+
+    double scale = Math.pow(10, 5);
+
+    // R00
+    double xLimitInf = 0;
+    double xLimitSup = Math.round((1.0 * 3) * scale) / scale;
+    double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 1) * scale) / scale;
+    double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 2) * scale) / scale;
+
+    // R01
+    // double xLimitSup = Math.round((1.0 * 3 + (1.0 / 9) * 3) * scale) / scale;
+    // double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9)
+    // * 4) * scale) / scale;
+    // double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9)
+    // * 5) * scale) / scale;
+
+    // R02
+    // double xLimitSup = Math.round((1.0 * 3 + (1.0 / 27) * 12) * scale) /
+    // scale;
+    // double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27)
+    // * 13) * scale) / scale;
+    // double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27)
+    // * 14) * scale) / scale;
+
+    if (((XigaModel) model).getPoly() == 1) {
+
+      for (int i = 0; i < ((XigaModel) model).getNodesList().size(); i++) {
+
+        Node nodeAux = model.getNodesList().get(i);
+
+        double xNodeAux = Math.round(nodeAux.getPoint().getX() * scale) / scale;
+        double yNodeAux = Math.round(nodeAux.getPoint().getY() * scale) / scale;
+
+        if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
+          nodesToBeEnrichedHeaviside.add(nodeAux.getLabel());
+        }
+
+      }
+
+    } else {
+      System.out.println("Tratar nos a serem enriquecidos p>1");
+    }
+
+    double radius = 0.2437;
+
+    for (Node n : model.getNodesList()) {
+      double xp = n.getX();
+      double yp = n.getY();
+
+      double lastPointX = 3.5;
+      double lastPointY = 8.0;
+
+      double rad = Math.sqrt(Math.pow((lastPointX - xp), 2) + Math.pow((lastPointY - yp), 2));
+
+      if (rad <= radius) {
+        if (!nodesToBeEnrichedHeaviside.contains(n.getLabel())) {
+          nodesToBeEnrichedCrack.add(n.getLabel());
+        }
+      }
+
+    }
+
+    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
+    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
+    this.setNodesToBeEnrichedHeaviside(nodesToBeEnrichedHeaviside);
+    this.setNodesToBeEnrichedCrack(nodesToBeEnrichedCrack);
+  }
+
+  public void enrichedNodes3(Model model) {
+    ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
+
+    nodesToBeEnrichedHeaviside.add("141");
+    nodesToBeEnrichedHeaviside.add("142");
+    nodesToBeEnrichedHeaviside.add("143");
+    nodesToBeEnrichedHeaviside.add("144");
+    nodesToBeEnrichedHeaviside.add("145");
+    nodesToBeEnrichedHeaviside.add("146");
+    nodesToBeEnrichedHeaviside.add("147");
+    nodesToBeEnrichedHeaviside.add("148");
+    nodesToBeEnrichedHeaviside.add("149");
+    nodesToBeEnrichedHeaviside.add("150");
+
+    nodesToBeEnrichedHeaviside.add("161");
+    nodesToBeEnrichedHeaviside.add("162");
+    nodesToBeEnrichedHeaviside.add("163");
+    nodesToBeEnrichedHeaviside.add("164");
+    nodesToBeEnrichedHeaviside.add("165");
+    nodesToBeEnrichedHeaviside.add("166");
+    nodesToBeEnrichedHeaviside.add("167");
+    nodesToBeEnrichedHeaviside.add("168");
+    nodesToBeEnrichedHeaviside.add("169");
+    nodesToBeEnrichedHeaviside.add("170");
+
+    nodesToBeEnrichedHeaviside.add("181");
+    nodesToBeEnrichedHeaviside.add("182");
+    nodesToBeEnrichedHeaviside.add("183");
+    nodesToBeEnrichedHeaviside.add("184");
+    nodesToBeEnrichedHeaviside.add("185");
+    nodesToBeEnrichedHeaviside.add("186");
+    nodesToBeEnrichedHeaviside.add("187");
+    nodesToBeEnrichedHeaviside.add("188");
+    nodesToBeEnrichedHeaviside.add("189");
+    nodesToBeEnrichedHeaviside.add("190");
+
+    nodesToBeEnrichedCrack.add("151");
+    nodesToBeEnrichedCrack.add("152");
+    nodesToBeEnrichedCrack.add("153");
+
+    nodesToBeEnrichedCrack.add("171");
+    nodesToBeEnrichedCrack.add("172");
+    nodesToBeEnrichedCrack.add("173");
+
+    nodesToBeEnrichedCrack.add("191");
+    nodesToBeEnrichedCrack.add("192");
+    nodesToBeEnrichedCrack.add("193");
+
+    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
+    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
+    this.setNodesToBeEnrichedHeaviside(nodesToBeEnrichedHeaviside);
+    this.setNodesToBeEnrichedCrack(nodesToBeEnrichedCrack);
+
+  }
+
+  public ArrayList<String> getNodesToBeEnrichedHeaviside() {
+    return nodesToBeEnrichedHeaviside;
+  }
+
+  public void setNodesToBeEnrichedHeaviside(ArrayList<String> nodesToBeEnrichedHeaviside) {
+    this.nodesToBeEnrichedHeaviside = nodesToBeEnrichedHeaviside;
+  }
+
+  public ArrayList<String> getNodesToBeEnrichedCrack() {
+    return nodesToBeEnrichedCrack;
+  }
+
+  public void setNodesToBeEnrichedCrack(ArrayList<String> nodesToBeEnrichedCrack) {
+    this.nodesToBeEnrichedCrack = nodesToBeEnrichedCrack;
+  }
+
 }

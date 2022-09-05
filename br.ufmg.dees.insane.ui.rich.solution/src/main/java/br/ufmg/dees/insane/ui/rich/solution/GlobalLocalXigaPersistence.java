@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.XigaPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.XigaPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -27,10 +28,9 @@ public class GlobalLocalXigaPersistence {
   static String glsmType = "GlobalLocalXigaSimulationManager";
   static String globalSetUpType = "GlobalSetuperXiga";
   static String localSetUpType = "LocalSetuperXiga";
-  // static final String ROOT_PATH =
-  // "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
-  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalXIGA\\GlobalMaisRefinado";
+  // Inicial
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalXIGA\\CisalhamentoGabrielaP2";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -81,27 +81,27 @@ public class GlobalLocalXigaPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-   // simulationManager.setDivisionsNumber(5);
+    // simulationManager.setDivisionsNumber(5);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(1);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setGlobalSolverType(201);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     // simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setMeshRefinementType("IgaRefinament");
     simulationManager.setEvaluationModel("Local");
-    
+
     // Número de ciclos:
 
-    simulationManager.setGlobalLocalCycles(3);
+    simulationManager.setGlobalLocalCycles(4);
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(false);
-    //simulationManager.setLocalProblemCenterPoint(new IPoint3d(7, 10, 0.0)); Modelo real
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(7.5, 10, 0.0));
-    //simulationManager.setLocalProblemHeight(8); Modelo real
-    simulationManager.setLocalProblemHeight(5.45454545);
-    simulationManager.setLocalProblemWidth(5);
+
+    // Inicial
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3, 8, 0.0));
+    simulationManager.setLocalProblemHeight((16.0/15*5));
+    simulationManager.setLocalProblemWidth(6);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -114,7 +114,7 @@ public class GlobalLocalXigaPersistence {
     simulationManager.setLocalLabel("XigaModel");
 
     // AnalysisModel
-    AnalysisModel am = new XigaPlaneStress();
+    AnalysisModel am = new XigaPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -131,7 +131,7 @@ public class GlobalLocalXigaPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(0.10);
+    deg.setThickness(1.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
@@ -156,7 +156,7 @@ public class GlobalLocalXigaPersistence {
 
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
     enrichList = ((XigaModel) simulationManager.getGlobalLocalDataManager().getGlobalModel()).getEnrichList();
-    
+
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // Crack Propagation

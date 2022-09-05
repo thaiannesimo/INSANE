@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -151,45 +152,69 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // LocalSetuperGfem class.
     if (!simulationManager.isAdaptiveLocalModel()) {
 
-      ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+      // Karla doutorado (para funcionar dominio local maior)
 
-      ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
+      /*
+       * ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem)
+       * simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+       * ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem)
+       * simulationManager.getLocalProblemSetuper()).
+       * getGlobalElementsForLocalModel(); for (Element globalElement :
+       * globalElementsForLocalModel) { for (int i = 0; i <
+       * globalElement.getIncidence().size(); i++) { Node globalNode =
+       * globalElement.getIncidence().get(i).getNode(); // Select all nodes of
+       * globalElementsForGlobalModel located completely // inside the polygon -
+       * clouds entirely within the local domain. if
+       * (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices,
+       * globalNode)) { if (!globalEnrichedNodes.contains(globalNode)) {
+       * globalEnrichedNodes.add(globalNode); } } ArrayList<Element> cloud =
+       * simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(
+       * globalNode); int cont = 0; for (Element cloudGlobalElement : cloud) {
+       * if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+       * cont++; } } if (cont == 0) { if
+       * (!globalEnrichedNodes.contains(globalNode)) {
+       * globalEnrichedNodes.add(globalNode); } } } }
+       */
+      
+      int tamanho = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumberOfNodes();
+      
+      double scale = Math.pow(10, 5);
+      
+      //R00
+      double xLimitInf = 0;
+      //double xLimitSup = Math.round((1.0 * 4.0) * scale) / scale;
+      //double yLimitInf = Math.round(((16.0 / 15.0) * 7.0)  * scale) / scale;
+      //double yLimitSup = Math.round(((16.0 / 15.0) * 8.0) * scale) / scale;
 
-      for (Element globalElement : globalElementsForLocalModel) {
+      //R01
+      //double xLimitSup = Math.round((1.0 * 3 + (1.0 / 3) * 2) * scale) / scale;
+      //double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3) * 1) * scale) / scale;
+      //double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3) * 2) * scale) / scale;
+      
+      double xLimitSup = Math.round((1.0 * 3 + (1.0 / 3) * 3) * scale) / scale;
+      double yLimitInf = Math.round(((16.0 / 15.0) * 7.0) * scale) / scale;
+      double yLimitSup = Math.round(((16.0 / 15.0) * 8.0) * scale) / scale;
+      
+      //R02
+      //double xLimitSup = Math.round((1.0 * 3 + (1.0 / 27) * 12) * scale) / scale;
+      //double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 13) * scale) / scale;
+      //double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 14) * scale) / scale;
 
-        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+        for (int i = 0; i < tamanho; i++) {
 
-          Node globalNode = globalElement.getIncidence().get(i).getNode();
+          Node nodeAux = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(i);
 
-          // Select all nodes of globalElementsForGlobalModel located completely
-          // inside the polygon - clouds entirely within the local domain.
+          double xNodeAux = Math.round(nodeAux.getPoint().getX() * scale) / scale;
+          double yNodeAux = Math.round(nodeAux.getPoint().getY() * scale) / scale;
 
-          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
-
-            if (!globalEnrichedNodes.contains(globalNode)) {
-              globalEnrichedNodes.add(globalNode);
-
-            }
-
-          }
-
-          ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
-          int cont = 0;
-          for (Element cloudGlobalElement : cloud) {
-            if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
-              cont++;
-            }
-          }
-          if (cont == 0) {
-            if (!globalEnrichedNodes.contains(globalNode)) {
-              globalEnrichedNodes.add(globalNode);
-
-            }
+          if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
+            
+            globalEnrichedNodes.add(nodeAux);
           }
 
         }
 
-      }
+      // Karla doutorado
 
       simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
     }

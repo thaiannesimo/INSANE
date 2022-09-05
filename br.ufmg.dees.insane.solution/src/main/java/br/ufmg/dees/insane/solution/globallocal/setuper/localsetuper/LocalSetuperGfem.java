@@ -78,7 +78,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElement();
-    this.setBoundaryInformation();
+    System.out.println("Passou no global element");
+    this.setBoundaryInformation3();
+    System.out.println("Passou no boundary");
     this.setLocalElementsStage2();
   }
 
@@ -134,30 +136,23 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
+      // Karla doutorado (Fiz pelo cetroide)
+
       for (Element globalElement : globalElements) {
 
-        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+        ArrayList<IPoint3d> elementVertices = new ArrayList<IPoint3d>();
+        elementVertices.add(globalElement.getIncidence().get(0).getPoint());
+        elementVertices.add(globalElement.getIncidence().get(1).getPoint());
+        elementVertices.add(globalElement.getIncidence().get(2).getPoint());
 
-          // If the element has at least one node inside the polygon, it is
-          // added to globalElementsForLocalModel.
+        Vertex aux = ComputationalGeometry.barycentre2(elementVertices);
 
-          //Karla doutorado (Não funciona para em cima da aresta)
-          
-         /* if (ComputationalGeometry.isPointInPolygon(globalElement.getNode(i),polygonVertices)) {
-            globalElementsForLocalModel.add(globalElement);
-            break;
-          }*/
-          
-          if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-            globalElementsForLocalModel.add(globalElement);
-            break;
-          }
-          
-          //Karla doutorado (Não funciona para em cima da aresta)
-
-          
-          
+        if (ComputationalGeometry.isPointInPolygon(aux.getCoords(), polygonVertices)) {
+          globalElementsForLocalModel.add(globalElement);
         }
+
+        // Karla doutorado (Fiz pelo cetroide)
+
       }
     }
     return globalElementsForLocalModel;
@@ -270,6 +265,143 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
+  public void setBoundaryInformation2() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      // All the boundary edges of the local models
+      ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getAllLocalModelsBoundaryEdges();
+
+      // All the boundary edges of the global model
+      ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
+
+        // Heds of the local element
+        HalfEdgeDataStructure localElementHeds = simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(localElement);
+
+        // All the edges of the local element
+        LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
+
+        for (Edge localEdge : localElementEdges) {
+
+          for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
+
+            // If the edge does not belong to the local boundary, it will not
+            // receive the boundary conditions from the global problem:
+            if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
+              boundaryInformation.add(0);
+              break;
+
+              // If the edge belongs to the local boundary, check if it also
+              // belongs to the global boundary:
+            } else {
+
+              IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
+              IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
+
+              boolean isOuterEdge = false;
+              for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
+
+                IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
+                IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
+
+                if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin) && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
+                  isOuterEdge = true;
+                  break;
+                }
+              }
+              // If the edge belongs to the global boundary, it will not receive
+              // the boundary conditions from the global problem.
+              if (isOuterEdge) {
+                boundaryInformation.add(0);
+                break;
+                // If the edge does not belong to the global boundary, it will
+                // receive the boundary conditions from the global problem.
+              } else if (!isOuterEdge) {
+                boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
+                break;
+              }
+            }
+
+          }
+
+        }
+        localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
+      }
+    }
+
+  }
+  
+  public void setBoundaryInformation3() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      // All the boundary edges of the local models
+      //ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getAllLocalModelsBoundaryEdges();
+
+      // All the boundary edges of the global model
+      //ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
+
+        // Heds of the local element
+        HalfEdgeDataStructure localElementHeds = simulationManager.getGlobalLocalDataManager().getElementHalfEdgeDataStructure(localElement);
+
+        // All the edges of the local element
+        LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
+
+        for (Edge localEdge : localElementEdges) {
+
+          //for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
+
+            // If the edge does not belong to the local boundary, it will not
+            // receive the boundary conditions from the global problem:
+            //if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
+          if (!this.isLocalBoundaryEdge2(localEdge)) {
+              boundaryInformation.add(0);
+
+              // If the edge belongs to the local boundary, check if it also
+              // belongs to the global boundary:
+            } else {
+              boundaryInformation.add(3);
+            }
+          
+          /*
+               * else { IPoint3d localPIni =
+               * localEdge.getVerticesList().get(0).getCoords(); IPoint3d
+               * localPFin = localEdge.getVerticesList().get(1).getCoords();
+               * boolean isOuterEdge = false; for (Edge globalBoundaryEdge :
+               * allGlobalModelBoundaryEdges) { IPoint3d globalPIni =
+               * globalBoundaryEdge.getVerticesList().get(0).getCoords();
+               * IPoint3d globalPFin =
+               * globalBoundaryEdge.getVerticesList().get(1).getCoords(); if
+               * (ComputationalGeometry.isPointOnStraightLine(localPIni,
+               * globalPIni, globalPFin) &&
+               * ComputationalGeometry.isPointOnStraightLine(localPFin,
+               * globalPIni, globalPFin)) { isOuterEdge = true; break; } } // If
+               * the edge belongs to the global boundary, it will not receive //
+               * the boundary conditions from the global problem. if
+               * (isOuterEdge) { boundaryInformation.add(0); break; // If the
+               * edge does not belong to the global boundary, it will // receive
+               * the boundary conditions from the global problem. } else if
+               * (!isOuterEdge) { boundaryInformation.add(simulationManager.
+               * getBoundaryInformationNumber()); break; } }
+               */
+
+         // }
+
+        }
+        localElement.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation);
+      }
+    }
+
+  }
+
   /**
    * Checks whether an edge belongs to the set of boundary edges of a local
    * model.
@@ -318,6 +450,31 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
     else if (Math.abs(iniX - 1.0) < 1e-4 && Math.abs(finX - 1.0) < 1e-4) {
+      a = true;
+    }
+    return a;
+  }
+  
+  public boolean isLocalBoundaryEdge2(Edge localEdge) {
+    boolean a = false;
+
+    Vertex ini = localEdge.getVerticesList().get(0);
+    double iniY = ini.getCoords().getY();
+    double iniX = ini.getCoords().getX();
+
+    Vertex fin = localEdge.getVerticesList().get(1);
+    double finY = fin.getCoords().getY();
+    double finX = fin.getCoords().getX();
+
+    if (Math.abs(iniY - 10.66667) < 1e-4 && Math.abs(finY - 10.66667) < 1e-4) {
+      a = true;
+    }
+
+    else if (Math.abs(iniY - 5.33333) < 1e-4 && Math.abs(finY - 5.33333) < 1e-4) {
+      a = true;
+    }
+
+    else if (Math.abs(iniX - 6.0) < 1e-4 && Math.abs(finX - 6.0) < 1e-4) {
       a = true;
     }
     return a;
@@ -602,6 +759,35 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
+  // Karla doutorado
+
+  public void addInitialNotch2() {
+
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
+        simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+
+    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
+    ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+    if (simulationManager.isAdaptiveLocalModel()) {
+      firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+      firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
+      firstCrack.setAdaptiveLocalModel(true);
+      firstCrack.setLastCrack(true);
+      firstCrack.setInitialNotch(true);
+      firstCrack.buildNotch();
+
+    } else {
+      firstCrack.setAdaptiveLocalModel(false);
+      firstCrack.buildNotch2();
+    }
+
+  }
+
+  // Karla doutorado
+
   /**
    * Returns the global elements that will form the adaptive local problem for
    * GlobalLocalCrackPropagationSimulationManager.
@@ -610,11 +796,11 @@ public class LocalSetuperGfem extends LocalSetuper {
    * the nodes of these elements as "crackNodes" (these are all the global nodes
    * that will be enriched with the local solution); (3) The local domain is
    * defined by the union of global elements sharing a "crackNode".
-   * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
-   *        J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
-   *        <p>
-   *        NOTE: This method also sets the global enriched nodes.
    * 
+   * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
+   * J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
+   * <p>
+   * NOTE: This method also sets the global enriched nodes.
    * @author Gabriela Fonseca
    * @return globalElementsForLocalModel A list with global elements that will
    *         form the local model.

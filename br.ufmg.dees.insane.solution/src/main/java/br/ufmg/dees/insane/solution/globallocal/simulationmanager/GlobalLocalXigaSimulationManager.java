@@ -1,8 +1,10 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.assembler.XigaAssemblerSparse;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperXiga;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperXiga;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
@@ -27,6 +29,8 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     this.setUpGlobalProblem();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
+
+    globalAssembler = new XigaAssemblerSparse();
 
     globalAssembler.setModel(globalModel);
 
@@ -53,9 +57,11 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     System.out.println("\nSolving Local Problem");
 
     // Considering only one local Model
-    this.setUpLocalProblem();
+    //this.setUpLocalProblem();
 
     XigaModel localModel = (XigaModel) globalLocalDataManager.getLocalModelsList().get(0);
+
+    localAssembler = new XigaAssemblerSparse();
 
     localAssembler.setModel(localModel);
 
@@ -136,6 +142,13 @@ public class GlobalLocalXigaSimulationManager extends GlobalLocalSimulationManag
     for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
 
       System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
+
+      if (i == 0) {
+        
+        // Builds the local model only once:
+        this.setUpLocalProblem();
+
+      }
 
       if (i > 0) {
 

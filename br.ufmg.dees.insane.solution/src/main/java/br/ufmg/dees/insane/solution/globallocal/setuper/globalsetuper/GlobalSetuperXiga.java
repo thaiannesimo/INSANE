@@ -22,6 +22,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.ListIterator;
 
 public class GlobalSetuperXiga extends GlobalSetuper {
@@ -138,34 +139,101 @@ public class GlobalSetuperXiga extends GlobalSetuper {
     // LocalSetuperGfem class.
     if (!simulationManager.isAdaptiveLocalModel()) {
 
-      /*ArrayList<IPoint3d> polygonVertices = ((LocalSetuperXiga) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+      // Modelo global XIGA P2 INICIAL
 
-      int numberOfGlobalNodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumberOfNodes();
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("64"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("65"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("66"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("67"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("68"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("69"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("73"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("74"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("75"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("76"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("77"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("78"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("82"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("83"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("84"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("85"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("86"));
+      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("87"));
 
-      for (int k = 0; k < numberOfGlobalNodes; k++) {
+      // Modelo global XIGA P2 REF2
 
-        Node aux = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(k);
+      /*
+       * ArrayList<String> nodesToBeEnrichedGL = new ArrayList<String>(); for
+       * (int i = 3969; i < 4005; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4032; i
+       * < 4068; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4095; i
+       * < 4131; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4158; i
+       * < 4194; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4221; i
+       * < 4257; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4284; i
+       * < 4320; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4347; i
+       * < 4383; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4410; i
+       * < 4446; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } } for (int i = 4473; i
+       * < 4509; i++) { Element auxElm =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().
+       * getElementsList().get(i); for (int j = 0; j <
+       * auxElm.getIncidence().size(); j++) { Node nodeAux =
+       * auxElm.getIncidence().get(j); if
+       * (!nodesToBeEnrichedGL.contains(nodeAux.getLabel())) {
+       * nodesToBeEnrichedGL.add(nodeAux.getLabel()); } } }
+       * Collections.sort(nodesToBeEnrichedGL); for (int j = 0; j <
+       * nodesToBeEnrichedGL.size(); j++) { String e =
+       * nodesToBeEnrichedGL.get(j); Node nodeAux =
+       * simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode(
+       * e); globalEnrichedNodes.add(nodeAux); }
+       */
 
-        if (ComputationalGeometry.isPointInPolygon(aux.getPoint(), polygonVertices)) {
-          if (!globalEnrichedNodes.contains(aux)) {
-            globalEnrichedNodes.add(aux);
-
-          }
-
-        }
-
-      }*/
-      /*globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("30"));*/ //Modelo real
-    
-    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("40"));
-    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("41"));
-    
-    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("42"));
-    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("47"));
-    
-    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("48"));
-      globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode("49"));
-           
       /*
        * ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperXiga)
        * simulationManager.getLocalProblemSetuper()).

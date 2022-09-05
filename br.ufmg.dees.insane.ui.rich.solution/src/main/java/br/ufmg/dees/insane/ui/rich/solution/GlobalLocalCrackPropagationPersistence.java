@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -26,10 +27,11 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  //static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
+  // static final String ROOT_PATH =
+  // "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
 
-  static final String ROOT_PATH ="C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalGFEM\\GlobalMaisRefinado\\P1";
-  
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalGFEM\\CisalhamentoGabriela\\P2";
+
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -81,21 +83,20 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(0);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(1);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setGlobalSolverType(201);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
 
-    
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(true);
-//    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.45, 3.25, 0.0));
-//    simulationManager.setLocalProblemHeight(1.42);
-//    simulationManager.setLocalProblemWidth(1.044);
+    simulationManager.setAdaptiveLocalModel(false);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.0, 8.0, 0.0));
+    simulationManager.setLocalProblemHeight((16.0 / 15.0 * 5.0));
+    simulationManager.setLocalProblemWidth(6.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -108,7 +109,8 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    // AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -125,7 +127,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(0.10);
+    deg.setThickness(1.00);
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
@@ -169,17 +171,17 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(10.0, 10.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 3.14159265358;
+    double firstTheta = 0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(8.0, 10.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.14159265358;
+    double secondTheta = 0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;

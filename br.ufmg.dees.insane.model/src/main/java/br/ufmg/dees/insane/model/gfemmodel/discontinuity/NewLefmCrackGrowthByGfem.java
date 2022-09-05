@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -284,7 +285,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Karla doutorado
 
-    this.geometricalEnrichment = false;
+    this.geometricalEnrichment = true;
 
     // Karla doutorado
 
@@ -892,7 +893,7 @@ public class NewLefmCrackGrowthByGfem {
 
     if (this.isGeometricalEnrichment()) {
 
-      double radius = 5;
+      double radius = 0.2437;
 
       for (Node n : this.model.getNodesList()) {
         double xp = n.getX();
@@ -924,6 +925,115 @@ public class NewLefmCrackGrowthByGfem {
     this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
 
   }
+
+  // Karla doutorado
+
+  public void buildNotch2() {
+    
+    /*
+     * for(int i =0; i<this.getGlobalModel().getElementsList().size();i++) {
+     * if(this.getGlobalModel().getElementsList().get(i).getLabel().equals("E99"
+     * )) { this.getGlobalModel().getElementsList().get(i).getElementValues(
+     * GFemElement.LOCAL_ELEMENTS); } }
+     */
+
+    ArrayList<Node> nodesToBeEnrichedWithHeaviside = new ArrayList<Node>();
+    ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint = new ArrayList<Node>();
+    ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint = new ArrayList<Node>();
+
+    ArrayList<String> nodesToBeEnrichedHeaviside = new ArrayList<String>();
+    ArrayList<String> nodesToBeEnrichedCrack = new ArrayList<String>();
+
+    double scale = Math.pow(10, 5);
+
+    double xLimitInf = Math.round((1.0 * 3 + 1.0 / 3) * scale) / scale;
+    double xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
+    double yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) / scale;
+    double yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
+
+    for (int i = 0; i < ((GFemModel) model).getNodesList().size(); i++) {
+
+      Node nodeAux = model.getNodesList().get(i);
+
+      double xNodeAux = nodeAux.getPoint().getX();
+      double yNodeAux = nodeAux.getPoint().getY();
+
+      // if (ComputationalGeometry.isPointInOrOnPolygon(pointAux,
+      // polygonVertices)) {
+      if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
+        nodesToBeEnrichedCrack.add(nodeAux.getLabel());
+      }
+
+    }
+
+    xLimitInf = 0;
+    xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
+    yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) / scale;
+    yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
+
+    for (int i = 0; i < ((GFemModel) model).getNodesList().size(); i++) {
+
+      Node nodeAux = model.getNodesList().get(i);
+
+      double xNodeAux = nodeAux.getPoint().getX();
+      double yNodeAux = nodeAux.getPoint().getY();
+
+      if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
+        nodesToBeEnrichedHeaviside.add(nodeAux.getLabel());
+      }
+
+    }
+
+    System.out.println("Number of local Nodes Enriched with Heaviside: " + nodesToBeEnrichedHeaviside.size());
+    System.out.println("Number of local Nodes Enriched with Crack: " + nodesToBeEnrichedCrack.size());
+
+    for (int i = 0; i < model.getNumberOfNodes(); i++) {
+
+      Node aux = model.getNodesList().get(i);
+
+      int numberOfNodesenrichHeaviside = nodesToBeEnrichedHeaviside.size();
+      for (int l = 0; l < numberOfNodesenrichHeaviside; l++) {
+
+        if (nodesToBeEnrichedHeaviside.get(l).equals(aux.getLabel())) {
+          nodesToBeEnrichedWithHeaviside.add(aux);
+
+        }
+
+      }
+
+      int numberOfNodesenrichCrack = nodesToBeEnrichedCrack.size();
+      for (int l = 0; l < numberOfNodesenrichCrack; l++) {
+
+        if (nodesToBeEnrichedCrack.get(l).equals(aux.getLabel())) {
+
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(aux);
+
+        }
+
+      }
+    }
+    
+    // Enriching the nodes.
+    
+    //elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
+    //elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, lastPoint);
+    
+    this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+    for (Element element : this.elements) {
+      element.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
+      element.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, lastPoint);
+      ((GFemElement) element).getListOfCracks().add(this);
+
+    }
+    
+    this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
+    this.enrichedNodesByCrackEnrFirstPoint = nodesToBeEnrichedWithCrackEnrichmentFirstPoint;
+    this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
+
+  }
+
+  // karla doutorado
 
   /**
    * This method updates the representation of the discontinuity due to the

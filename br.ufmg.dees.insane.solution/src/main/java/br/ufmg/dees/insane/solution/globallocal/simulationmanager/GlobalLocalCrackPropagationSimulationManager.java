@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -118,6 +119,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
            sendMessage();
 
         }
+        
 
         // Solves the Global-Local Cycles (until kI convergence):
         this.solveGlobalLocalCycles();
@@ -275,10 +277,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     System.out.println("\nSolving Global Problem");
 
     this.setUpGlobalProblem();
+    
+    globalAssembler=new GFemAssemblerSparse();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
+
 
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
@@ -311,6 +316,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // this.setUpLocalProblem();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
+    
+    localAssembler = new GFemAssemblerSparse();
 
     localAssembler.setModel(localModel);
 
@@ -825,7 +832,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     if (this.stepNumber == 0) {
       localSetuper.buildLocalProblem();
       this.setUpLocalProblem();
+      System.out.println("Passou no setUp");
       ((LocalSetuperGfem) localSetuper).addInitialNotch();
+      System.out.println("Passou na trinca");
     }
 
     // SOLVES THE LOCAL PROBLEM
