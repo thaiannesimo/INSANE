@@ -1132,8 +1132,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     double senAux = deltaY / h;
     double cosAux = deltaX / h;
 
-    double sen = -cosAux;
+    //double sen = -cosAux;
+    //double cos = senAux;
+    
+    double sen = cosAux;
     double cos = senAux;
+
 
     if (Math.abs(sen) < 0.0000000000001) {
       sen = 0;
