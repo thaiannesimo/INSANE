@@ -196,13 +196,18 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           if (crack) {
             if (!crackNodes.contains(node)) {
               this.crackNodes.add(node);
-              isCrack = true;
+              // isCrack = true;
               // break;
             }
           }
         }
       }
     }
+
+    if (!crackNodes.isEmpty()) {
+      isCrack = true;
+    }
+
     return isCrack;
   }
 
@@ -261,7 +266,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     // Percorre a lista de nós trincados (crackNodes)
     Iterator<Node> iterator = crackNodes.iterator();
+
+    int aux_cont = 0;
     while (iterator.hasNext()) {
+
       Node node = iterator.next();
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       ElementNode newElmNode = null;
@@ -270,10 +278,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       while (it.hasNext()) {
         Element element = it.next();
         ElementNode originalElmNode = element.getNode(node.getLabel());
-
-        if (originalElmNode.getNode().getLabel().equals("118")) {
-          int a = 0;
-        }
 
         // Duplicando o nó
         if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
@@ -323,6 +327,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
       nodalCloudRedefinition = new ArrayList<Element>();
       nodalNewCloudRedefinition = new ArrayList<Element>();
+
+      aux_cont += 1;
 
     }
     // nodesListRedefinition();
@@ -515,7 +521,15 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       nextNode = maxDmgElmNode.getNode();
     }
 
-    nucleatioNode[0] = nextNode.getLabel();
+    int cont = 0;
+
+    for (int i = 0; i < nucleatioNode.length; i++) {
+      if (nucleatioNode[i].equals(node.getLabel())) {
+        cont = i;
+      }
+    }
+
+    nucleatioNode[cont] = nextNode.getLabel();
 
     // crackTipDefinition(node.getLabel(),nextNode.getLabel());
 
@@ -612,7 +626,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     // Percorre a lista de nós trincados (crackNodes)
     Iterator<Node> iterator2 = crackNodes.iterator();
+
+    int aux_cont = 0;
+
     while (iterator2.hasNext()) {
+
       Node node = iterator2.next();
       ElementNode newElmnode = null;
 
@@ -755,6 +773,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
 
       // this.nextNodeDuplicate2(newElmnode, node);
+
+      aux_cont += 1;
 
     }
 
@@ -1208,9 +1228,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     // sen = 0.5;
     // cos = 0.86602540378;
-
-    // sen = -1.0;
-    // cos = 0.0;
+//
+//    sen = 0.0;
+//    cos = 1.0;
 
     System.out.println("\nSeno: " + sen + " Coseno: " + cos);
 
