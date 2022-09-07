@@ -172,7 +172,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    //strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmDeVree.STRAIN_TENSOR, strainTensor);
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);

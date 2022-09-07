@@ -57,7 +57,7 @@ public class SlfiCmNonLocalModifiedDeVree extends SlfiCmModifiedDeVree implement
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    //strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmModifiedDeVree.STRAIN_TENSOR, strainTensor);
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
@@ -69,7 +69,7 @@ public class SlfiCmNonLocalModifiedDeVree extends SlfiCmModifiedDeVree implement
     this.updateNonLocalVariables(e, am, mat, cv, previous);
     
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    //strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmModifiedDeVree.STRAIN_TENSOR, strainTensor);
     
     double eqvStrain = (Double) cv.get(SlfiCmModifiedDeVree.EQUIVALENT_STRAIN);

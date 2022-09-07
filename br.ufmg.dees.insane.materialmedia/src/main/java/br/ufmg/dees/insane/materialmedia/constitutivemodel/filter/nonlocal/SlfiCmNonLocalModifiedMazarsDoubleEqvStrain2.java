@@ -76,7 +76,7 @@ public class SlfiCmNonLocalModifiedMazarsDoubleEqvStrain2 extends SlfiCmModified
 	    eigenvectors.transpose();
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.STRAIN_EIGENVECTORS, eigenvectors);
 
-	    double eqvs = this.getEquivalentStrain(strainEigenvalues);
+	    double eqvs = this.getEquivalentStrain(strainEigenvalues,cv);
 	    cv.put(SlfiCmModifiedMazarsDoubleEqvStrain2.EQUIVALENT_STRAIN, eqvs);
 
 	    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
