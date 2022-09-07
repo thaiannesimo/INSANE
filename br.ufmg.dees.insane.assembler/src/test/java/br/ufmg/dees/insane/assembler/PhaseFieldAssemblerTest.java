@@ -58,6 +58,7 @@ public class PhaseFieldAssemblerTest {
     DoublePointValues dpv = new DoublePointValues();
     dpv.addPointValue(0.0);
     dpv.addPointValue(0.05);
+    dpv.addPointValue(-0.03);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
     dpv = new DoublePointValues();
     dpv.addPointValue(0.0);
@@ -78,6 +79,7 @@ public class PhaseFieldAssemblerTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(-0.2);
     dpv.addPointValue(-0.25);
+    dpv.addPointValue(0.42);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
     dpv = new DoublePointValues();
     dpv.addPointValue(-0.2);
@@ -98,6 +100,7 @@ public class PhaseFieldAssemblerTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(0.56);
     dpv.addPointValue(0.98);
+    dpv.addPointValue(-0.2);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
     dpv = new DoublePointValues();
     dpv.addPointValue(0.56);
@@ -118,6 +121,7 @@ public class PhaseFieldAssemblerTest {
     dpv = new DoublePointValues();
     dpv.addPointValue(0.7);
     dpv.addPointValue(0.86);
+    dpv.addPointValue(0.45);
     node.setNodeValues(Node.STATE_VARIABLE, dpv);
     dpv = new DoublePointValues();
     dpv.addPointValue(0.7);
@@ -130,35 +134,6 @@ public class PhaseFieldAssemblerTest {
     model.setProblemDriver(pd);
     assembler.initAditionalKeys();
     assembler.numberEquations();;
-    
-    
-    //Add state variables for tests
-    //This has to be done because method initAditionalKeys set it as zero
-    //Node 1
-    node = model.getNode("1");
-    dpv = new DoublePointValues();
-    dpv.addPointValue(-0.03);
-    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-    
-    //Node 2
-    node = model.getNode("2");
-    dpv = new DoublePointValues();
-    dpv.addPointValue(0.42);
-    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-    
-    //Node 3
-    node = model.getNode("3");
-    dpv = new DoublePointValues();
-    dpv.addPointValue(-0.2);
-    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-    
-    //Node 4
-    node = model.getNode("4");
-    dpv = new DoublePointValues();
-    dpv.addPointValue(0.45);
-    node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-    
-    
     
     Element elm = Element.createInstance("ParametricElement.Quadrilateral");
     elm.setLabel("element");
@@ -276,8 +251,8 @@ public class PhaseFieldAssemblerTest {
   @Test
   public void testGetXufi() {
     IVector Xufi = assembler.getXufi();
-    assertEquals(0.42, Xufi.getElement(0), 0.0);
-    assertEquals(-0.2, Xufi.getElement(1), 0.0);
+    assertEquals(0.0, Xufi.getElement(0), 0.0);
+    assertEquals(0.0, Xufi.getElement(1), 0.0);
   }
   
   /**
