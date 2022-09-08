@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
@@ -59,11 +55,16 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
 
 /**
  * A class defining a Gfem Parametric solid mech problem driver.
@@ -113,6 +114,11 @@ public class GFemParametric extends SolidMech {
         double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        if (e instanceof GFemElementDiscreteCrack) {
+          if (((GFemElementDiscreteCrack) e).isRedefined()) {
+            jac = 1.0;
+          }
+        }
         double coeff = aux.getElmCoefficient();
         stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
         IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -322,7 +328,8 @@ public class GFemParametric extends SolidMech {
 
       // add Line Equivalent Node Values for Global Elements
       if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        //ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
+        // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
+        // e.getElementValues("BOUNDARY_INFORMATION");
         // Iterator<ElementLoad> it = dualVariables.iterator();
         // while (it.hasNext()) {
         // ElementLoad el = it.next();
@@ -579,6 +586,11 @@ public class GFemParametric extends SolidMech {
       matrixB.transpose();
       f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      if (e instanceof GFemElementDiscreteCrack) {
+        if (((GFemElementDiscreteCrack) e).isRedefined()) {
+          jac = 1.0;
+        }
+      }
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);
@@ -675,6 +687,7 @@ public class GFemParametric extends SolidMech {
     }
     return (finalDampingMatrix);
   }
+
   @Override
   public IMatrix getIncrementalA(Element e) {
     return null;
