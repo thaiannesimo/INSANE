@@ -283,6 +283,11 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	    manager = new DataManagerElementNeighborhood(this);
 	    manager.init();
 	    
+	 // initializing data manager for numerical integration
+	    if (this.getNumericalIntegrationDataManager() != null) {
+	      this.getNumericalIntegrationDataManager().init();
+	    }
+	    
 
 	}
 
@@ -290,10 +295,19 @@ public class GFemModelDiscreteCrack extends GFemModel {
 		super.update();
 		if (withCrackPropagation) {
 			this.evaluateCracksPropagation();
+			if (this.getNumericalIntegrationDataManager() != null) {
+        this.getNumericalIntegrationDataManager().compute();
+      }
 			if (!onlyOneCrack) {
 				this.evaluateCracksNucleation();
+				if (this.getNumericalIntegrationDataManager() != null) {
+	        this.getNumericalIntegrationDataManager().compute();
+	      }
 			} else if (this.discontinuities.size() == 0) {
 				this.evaluateCracksNucleation();
+				if (this.getNumericalIntegrationDataManager() != null) {
+	        this.getNumericalIntegrationDataManager().compute();
+	      }
 			}
 		}
 	}
