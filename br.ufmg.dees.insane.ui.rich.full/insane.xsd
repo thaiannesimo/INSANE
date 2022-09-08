@@ -285,6 +285,7 @@
         <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw" />
         <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw" />
         <xs:element minOccurs="0" ref="CrackPropagation" />
+		<xs:element minOccurs="0" ref="NumIntegrationRedefinition" />															 
         <xs:element minOccurs="0" ref="NonLinearConstitutiveModel" />
         <xs:element minOccurs="0" ref="MfreeNodeList" />
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
@@ -381,6 +382,39 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for NUMERICAL INTEGRATION REDEFINITION -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="NumIntegrationRedefinition">
+  <xs:complexType>
+  	<xs:all>
+  		<xs:element minOccurs="1" ref="SplitStrategy" />
+		<xs:element minOccurs="0" ref="CrackTipStrategy"/>
+	</xs:all>
+
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SplitStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CrackTipStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string"/>
+  <xs:element name="IPNumber" type="xs:string"/>																																	 
   <xs:element name="Indexed" type="xs:string" />
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
