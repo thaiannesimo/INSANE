@@ -26,40 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -260,8 +226,8 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6Qp;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -303,6 +269,10 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.MappingAndSubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.SubdivisionOfElements;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -412,6 +382,41 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -597,6 +602,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 		if (model instanceof NonLocalGFemModelDiscreteCrack) {
 			fillNonLocalGFemParametersFromFile(fileName);
 		}
+		fillNumIntegrationRedefinitionFromFile(fileName);
 	}
 
 	/**
@@ -14890,6 +14896,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 						// }
 						// }
 						// }
+						
+						ArrayList<Degeneration> dgs = null;
+            if (((GFemModelDiscreteCrack) this.getModel()).getNumericalIntegrationDataManager() != null) {
+              if (((GFemElementDiscreteCrack) elm).isFullyDivided() || ((GFemElementDiscreteCrack) elm).isCrackTipInside()) {
+                dgs = ((GFemModelDiscreteCrack) this.getModel()).getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
+              } else {
+                dgs = elm.getDegenerations();
+              }
+            } else {
+              dgs = elm.getDegenerations();
+            }
 
 						if (this.getSolution() instanceof StaticEquilibriumPath
 								&& !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
@@ -16957,6 +16974,93 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 		}
 
 	}
+	
+	 /**
+   * This method fills the redefinition of numerical integration data.
+   * 
+   * @param fileName
+   *          the with data.
+   * @throws Exception
+   *           The exception.
+   */
+  public void fillNumIntegrationRedefinitionFromFile(String fileName) throws Exception {
+    NumericalIntegrationDataManager numIntegrationDm = null;
+    NumericalIntegrationRedefinition splitStrategy = null;
+    NumericalIntegrationRedefinition crackTipStrategy = null;
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    // Read "<NumericalIntegrationRedefition>"
+    OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
+    if (!(xmlElement == null)) {
+      numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
+      ((GFemModelDiscreteCrack) model).setNumericalIntegrationDataManager(numIntegrationDm);
+
+      // Read "<SplitStrategy>"
+      OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
+      if (!(sstElement == null)) {
+
+        // Read "<Type>"
+        OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if (!(splitType == null)) {
+          text = splitType.getText().trim();
+          if (text.equals("SubdivisionOfElements")) {
+            splitStrategy = new SubdivisionOfElements();
+            numIntegrationDm.setSplitRedefinition(splitStrategy);
+            splitStrategy.setModel(model);
+          }
+        }
+
+        // Read <IPNumber>
+        OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if (!(splitIPNumber == null)) {
+          text = splitIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i = 0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
+          }
+          splitStrategy.setIPNumber(ipnumber);
+        }
+      }
+
+      // Read "<CrackTipStrategy>"
+      OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
+      if (!(ctstElement == null)) {
+
+        // Read <Type>
+        OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if (!(crackTipType == null)) {
+          text = crackTipType.getText().trim();
+          if (text.equals("MappingAndSubdivisionOfElements")) {
+            crackTipStrategy = new MappingAndSubdivisionOfElements();
+            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+            crackTipStrategy.setModel(model);
+          }
+        }
+
+        // Read <IPNumber>
+        OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if (!(crackTipIPNumber == null)) {
+          text = crackTipIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i = 0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
+          }
+          crackTipStrategy.setIPNumber(ipnumber);
+        }
+      }
+
+    }
+                  
+  }
 
 	/**
 	 * Return the csv file path.

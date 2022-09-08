@@ -223,9 +223,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public static final String LAMBDA = "LAMBDA";
 
-	/** Check if this element has its numerical integration redefined. */
-	private boolean isRedefined = false;
-
 	private int integrationPointType = 0;
 
 	/**
@@ -2207,28 +2204,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	}
 
 	/**
-	 * Return true if the element had his numerical integration redefined or false
-	 * otherwise. Utilized for numerical integration strategies associated with
-	 * elements that are cut by a crack.
-	 * 
-	 * @return the isRedefined
-	 */
-	public boolean isRedefined() {
-		return isRedefined;
-	}
-
-	/**
-	 * Sets true if the element had his numerical integration redefined or false
-	 * otherwise. Utilized for numerical integration strategies associated with
-	 * elements that are cut by a crack.
-	 * 
-	 * @param isRedefined the isRedefined to set
-	 */
-	public void setRedefined(boolean isRedefined) {
-		this.isRedefined = isRedefined;
-	}
-
-	/**
 	 * Returns the IntegrationPointType of this Element (working for
 	 * ParametricElement.Bar).
 	 * 
@@ -2256,5 +2231,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public void setCloud(ArrayList<Element> cloud) {
 		this.cloud = cloud;
 	}
+	
+
+  /**
+   * Return the list of element's corner vertices.
+   * 
+   * @return the corner vertices list
+   */
+	
+  public ArrayList<ElementNode> getCornerVertices() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
 }

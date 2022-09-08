@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -57,7 +58,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     fillIntersectionVertices();
     fillTriangulation();
     createFictitiousElements();  
-    getElementToRedefine().setRedefined(true);
+    ((GFemElementDiscreteCrack) getElementToRedefine()).setRedefined(true);
   }
   
   /** 

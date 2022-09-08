@@ -1576,5 +1576,122 @@ public final class ComputationalGeometry {
 			return 2; // counterclock wise
 		}
 	}
+	
+	/**
+   * Returns TRUE if a point is above a reference line or FALSE otherwise,
+   * considering a two dimensional space. Adapted from class IPoint3d.
+   * 
+   * @param p   Point to be checked
+   * @param ref Reference line
+   * @return true or false
+   * 
+   * @author Bruna Caroline
+   */
+	
+	 public static boolean isPointLeft(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
+	    double calc = ((secondPLine.getX() - firstPLine.getX()) * (p.getY() - firstPLine.getY())
+	        - (p.getX() - firstPLine.getX()) * (secondPLine.getY() - firstPLine.getY()));
+	    if (calc < 0) {
+	      return true;
+	    }
+	    return false;
+	  }
+	 
+	 //Rever - pode estar redundante
+	 
+	 /**
+	   * Returns the area of a convex polygon.
+	   * 
+	   * @param vertexList List of vertices ordered in a clock-wise or anti clock-wise
+	   *                   manner
+	   * @param n          Number of edges             
+	   * @return Polygon area           
+	   */
+	  public static double getPolygonArea(List<? extends IPoint3d> vertexList, int n) {
+	    double areaAux = 0.0;
+	    double[] coordsX = new double[vertexList.size()];
+	    double[] coordsY = new double[vertexList.size()];
+	                   
+	                
+	                
+
+	    for (int i = 0; i < vertexList.size(); i++) {
+	      coordsX[i] = vertexList.get(i).getX();
+	      coordsY[i] = vertexList.get(i).getY();
+	    }
+
+	    int j = n - 1;
+	    for (int k = 0; k < n; k++) {
+	      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] - coordsY[k]);
+	      j = k;
+	    }
+	    double area = Math.abs(areaAux / 2);
+
+	    return area;
+	  }
+	  
+	  //Possível redundância
+	  
+	  /**
+	   * Returns the intersection point between the straight line defined by a point
+	   * and an angle and the straight line defined by pInitialL2 and pFinalL2,
+	   * including intersection in the extension, if exists intersection between them.
+	   * Note: Applicable to straight lines in the xy plane.      
+	   * 
+	   * Adapted from method above, modified by Bruna Caroline                            
+	   * 
+	   * @param pInitialL1 The initial point of the straight line L1
+	   * @param pFinalL1   The final point of the straight line L1
+	   * @param pInitialL2 The initial point of the straight line L2
+	   * @param pFinalL2   The final point of the straight line L2
+	   * @return The intersection point between the straight line defined by
+	   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
+	   *         and pFinalL2, including intersection in the extension, if exists
+	   *         intersection between them. Adapted from the class Segment.
+	   */
+	  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, double theta, IPoint3d pInitialL2,
+	      IPoint3d pFinalL2) {
+
+	    double a = Math.tan(theta);
+	    double b = pInitialL1.getY() - a * pInitialL1.getX();
+
+	    // arbitrary point contained on the straight line with equation y = ax + b
+	    double x2 = 2 * pInitialL1.getX();
+	    double y2 = a * x2 + b;
+
+	    IPoint3d pFinalL1 = new IPoint3d(x2, y2, 0);
+
+	    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
+	        pFinalL1.getZ() - pInitialL1.getZ());
+	    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
+	        pFinalL2.getZ() - pInitialL2.getZ());
+
+	    IMatrix m = new IMatrix(2, 2);
+	    IVector v = new IVector(2);
+
+	    m.setElement(0, 0, vectorL1.getX());
+	    m.setElement(0, 1, -vectorL2.getX());
+	    m.setElement(1, 0, vectorL1.getY());
+	    m.setElement(1, 1, -vectorL2.getY());
+
+	    if (Math.abs(m.getElement(0, 0) * m.getElement(1, 1) - m.getElement(1, 0) * m.getElement(0, 1)) > 1.0e-6) {
+	      v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
+	      v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
+
+	      IMatrix cho = new IMatrix(2, 2);
+	      IVector perm = new IVector(2);
+	      m.lud(cho, perm);
+	      IVector fac = new IVector(2);
+	      fac.ludBackSolve(cho, v, perm);
+
+	      double x = pInitialL1.getX() + fac.getElement(0) * vectorL1.getX();
+	      double y = pInitialL1.getY() + fac.getElement(0) * vectorL1.getY();
+	      IPoint3d iPoint = new IPoint3d(x, y);
+	      return iPoint;
+	    } else {
+	      return null;
+	    }
+	  }
+	  
 
 } // end of this class

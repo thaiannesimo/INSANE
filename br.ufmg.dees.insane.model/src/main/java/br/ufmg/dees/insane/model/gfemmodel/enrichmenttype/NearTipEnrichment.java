@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 /**
  * A class representing a near tip enrichment.
  * 
- * @author Thaianne Oliveira, Felicio Barros
+ * @author Thaianne Oliveira, Felício Barros
  * @since June 2020
  * @see BELYTSCHKO, T. and BLACK, T. Elastic crack growth in finite elements
  *      with minimal remeshing. International Journal for Numerical Methods in

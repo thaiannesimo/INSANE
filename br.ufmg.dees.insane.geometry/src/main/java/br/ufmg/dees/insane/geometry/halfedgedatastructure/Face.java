@@ -326,5 +326,14 @@ public class Face implements Serializable {
     }
     return new IPolygon(points);
   }
+  
+  /**
+   * The method sets the internal vertices
+   * 
+   * @param internalVertices
+   */
+  public void setInternalVertices(LinkedList<Vertex> internalVertices) {
+    this.internalVertices = internalVertices;
+  }
 
 }

@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -142,7 +143,7 @@ public class StressIntensityFactors {
 					IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 					double jac = element.getAnalysisModel().getJacobianTransformation(
 							element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
-					if (element.isRedefined()) {
+					if (((GFemElementDiscreteCrack) element).isRedefined()) {
 						jac = 1.0;
 					}
 					// Final expression of the Interaction Integral

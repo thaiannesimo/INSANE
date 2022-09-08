@@ -97,7 +97,7 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 	      stiffnessMatrix.mul(k1, matrixB);
 	      double weight = degeneration.getRepresentation().getWeight();
 	      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-	      if (e.isRedefined()) {
+	      if (((GFemElementDiscreteCrack) e).isRedefined()) {
 	        jac = 1.0;
 	      }
 	      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
@@ -183,7 +183,7 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 	      stiffnessMatrix.mul(k1, matrixB);
 	      double weight = degeneration.getRepresentation().getWeight();
 	      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-	      if (e.isRedefined()) {
+	      if (((GFemElementDiscreteCrack) e).isRedefined()) {
 	        jac = 1.0;
 	      }
 	      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
@@ -273,7 +273,7 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 			f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
 			double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
 					cartesianNodalCoordsMatrix);
-			if (e.isRedefined()) {
+			if (((GFemElementDiscreteCrack) e).isRedefined()) {
 				jac = 1.0;
 			}
 			double weight = degeneration.getRepresentation().getWeight();

@@ -65,6 +65,9 @@ public class GFemElementDiscreteCrack extends GFemElement {
 
 	private ArrayList<DiscontinuityByGfem> listOfCracks = new ArrayList<DiscontinuityByGfem>();
 	
+	 /** Check if this element has its numerical integration redefined. */
+  private boolean isRedefined = false;
+	
 	/** DiscontinuityType. */
 	private String discontinuityType;
 	
@@ -155,46 +158,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
 		}
 	}
 
-	/**
-	 * Checks, by singularity of acoustical tensor, if the strain localization
-	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
-	 * (ConcreteCohesiveCrack), checks by tensile strength.
-	 * 
-	 * @return True if the strain localization phenomenon occurs in any Gauss point.
-	 */
-//	public boolean checksStrainLocalizationForPropagation(int pos) {
-//		if (this.crackTipIntegPoints.get(pos).getMaterial() instanceof ConcreteCohesiveCrack) {
-//			double ft = this.crackTipIntegPoints.get(pos).getMaterial()
-//					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-//			IVector stress = null;
-//			try {
-//				stress = this.crackTipIntegPoints.get(pos).mountDualInternalVariableVector(
-//						this.getPointInternalVariables(this.crackTipIntegPoints.get(pos)));
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//			}
-//			IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-//			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-//			IMatrix eigenvalues = ievd.getD();
-//			for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-//				if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-//					return true;
-//				}
-//			}
-//			return false;
-//		} else {
-//			try {
-//				if (getAnalysisModel().checksStrainLocalization(this.crackTipIntegPoints.get(pos).mountCt())) {
-//					return true;
-//				}
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//				return false;
-//			}
-//		}
-//		return false;
-//	}
-	
+
 	/**
 	 * Checks, by singularity of acoustical tensor, if the strain localization
 	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
@@ -588,6 +552,28 @@ public class GFemElementDiscreteCrack extends GFemElement {
 		// TODO Auto-generated method stub
 		
 	}
+
+  /**
+   * Return true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with
+   * elements that are cut by a crack.
+   * 
+   * @return the isRedefined
+   */
+  public boolean isRedefined() {
+    return isRedefined;
+  }
+  
+  /**
+   * Sets true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with
+   * elements that are cut by a crack.
+   * 
+   * @param isRedefined the isRedefined to set
+   */
+  public void setRedefined(boolean isRedefined) {
+    this.isRedefined = isRedefined;
+  }
 
 
 }

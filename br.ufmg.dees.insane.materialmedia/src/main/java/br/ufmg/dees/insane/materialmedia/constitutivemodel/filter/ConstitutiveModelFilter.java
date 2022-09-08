@@ -27,10 +27,12 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -70,5 +72,14 @@ public abstract class ConstitutiveModelFilter implements Serializable {
   public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
+  
+  /**
+   * @param dgn current degeneration where data will be stored.
+   * @param previousDegenerations the previous degenerations.
+   */
+  public abstract void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations);
+  
+  public abstract void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations);
+
 
 }

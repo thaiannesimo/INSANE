@@ -16,6 +16,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -79,7 +81,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
       extrapolateNonLinearData();
     }    
-    getElementToRedefine().setRedefined(true);
+   ((GFemElementDiscreteCrack) getElementToRedefine()).setRedefined(true);
   }
   
   /** 
@@ -89,7 +91,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     intersectionPoints = new LinkedList<Vertex>();
 
     int k = 1;
-    ListIterator<DiscontinuityByGfem> discList = this.getModel().getDiscontinuities().listIterator(); 
+    ListIterator<DiscontinuityByGfem> discList = ((GFemModelDiscreteCrack) this.getModel()).getDiscontinuities().listIterator(); 
     while (discList.hasNext()){
       DiscontinuityByGfem discItem = discList.next();
       IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);

@@ -26,15 +26,16 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * Class representing a GFEM for discrete crack modelling.
@@ -54,6 +55,9 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
 	/** DiscontinuityType. */
 	private String discontinuityType;
+	
+  /** This Model's NumericalIntegrationDataManager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
 
 	/**
 	 * Variable that sets if nucleation phenomena, introduction and propagation of
@@ -310,7 +314,21 @@ public class GFemModelDiscreteCrack extends GFemModel {
 		this.crackIncrement = crackIncrement;
 	}
 	
-	
+  /**
+   * Gets the numerical integration data manager.
+   * 
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
 
+  /**
+   * @param numericalIntegrationDataManager
+   *          The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
+  }
 
 }
