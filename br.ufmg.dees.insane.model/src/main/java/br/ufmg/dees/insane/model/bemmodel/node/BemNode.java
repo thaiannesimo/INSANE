@@ -54,6 +54,7 @@ public class BemNode extends Node {
   private boolean detached = false;
   private boolean internal = false;
   private boolean active = true;
+  private boolean preAffectedNode = false;
 
   private Degeneration dgn;
 
@@ -126,7 +127,6 @@ public class BemNode extends Node {
   public boolean isActive() {
     return active;
   }
-
   /**
    * Set this node active-as-collocation-point status (true/false).
    * @param active The boolean value to be set.
@@ -134,6 +134,15 @@ public class BemNode extends Node {
   public void setActive(boolean active) {
     this.active = active;
   }
+
+  
+  public boolean isPreAffectedNode() {
+    return preAffectedNode;
+  }
+  public void setPreAffectedNode(boolean preAffectedNode) {
+    this.preAffectedNode = preAffectedNode;
+  }
+
 
   /**
    * Set this node as detached from elements (true/false).

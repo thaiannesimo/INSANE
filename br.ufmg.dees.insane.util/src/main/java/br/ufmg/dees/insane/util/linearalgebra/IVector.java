@@ -113,6 +113,21 @@ public class IVector implements Serializable, Cloneable {
   }
 
   /**
+   * Constructs a new IVector from initial point to final point
+   * @param pi The initial point IPoint3d
+   * @param pf The final point IPoint3d 
+   */
+  public IVector(IPoint3d pi, IPoint3d pf) {
+    size = 3;
+    double[] v = new double[3];
+    v[0] = pf.getX() - pi.getX();
+    v[1] = pf.getY() - pi.getY();
+    v[2] = pf.getZ() - pi.getZ();
+    this.vector = v;
+  }
+  
+  
+  /**
    * Returns the Vector.
    * 
    * @return the vector

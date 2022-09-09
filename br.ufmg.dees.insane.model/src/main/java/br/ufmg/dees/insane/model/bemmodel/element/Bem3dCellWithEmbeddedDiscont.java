@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
+
 
 /**
  * A class representing a 3D Cells with embedded strong discontinuity.
@@ -249,6 +251,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
     }
   }
 
+  
   /**
    * A method to track the discontinuity segment inside the element, using a normal direction given by degeneration.
    * By now (22dez20), it just takes the baricenter of the initial geometric face of the element as initial point, and the 
@@ -295,6 +298,134 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
 
   }
 
+  
+  public void imposeDiscontinuitySurface() {
+    
+    for (ElementNode elementNode : this.getGeometricIncidences()) {
+      if ( ((BemNode) elementNode.getNode()).isPreAffectedNode() ) {
+        geomIncAffectedByDispJump.add(elementNode);
+      }
+    }
+    if (this.geomIncAffectedByDispJump.size() < 4) {
+      System.out.print("\n Error: cell "+ this.getLabel()+ " have less than 4 nodes pre-defined as affected-nodes. \n");
+    }
+    
+ // normal to cell surface with affected nodes
+    
+  // sentido dos nós (sequencial ou alternado?)  
+    IVector v12 = new IVector(geomIncAffectedByDispJump.get(0),geomIncAffectedByDispJump.get(1));
+    IVector v13 = new IVector(geomIncAffectedByDispJump.get(0),geomIncAffectedByDispJump.get(2));
+    IVector v14 = new IVector(geomIncAffectedByDispJump.get(0),geomIncAffectedByDispJump.get(3));
+
+  // criar um ponto médio entre os nós afetados
+    IPoint3d pcenter = new IPoint3d();
+    for (int i = 0; i < geomIncAffectedByDispJump.size(); i++) {
+      pcenter.setX(pcenter.getX() + geomIncAffectedByDispJump.get(i).getX());
+      pcenter.setY(pcenter.getY() + geomIncAffectedByDispJump.get(i).getY());
+      pcenter.setZ(pcenter.getZ() + geomIncAffectedByDispJump.get(i).getZ());
+    }
+    pcenter.scale(1.0 / (double)geomIncAffectedByDispJump.size());
+  // criar vetores, resultantes da multiplicação vetorial de: vetor centro-un nó XVX vetor centro-outro nó
+    IVector vectors = new IVector(3);
+
+    IVector vi = new IVector(pcenter, geomIncAffectedByDispJump.get(0));
+    IVector vii = new IVector(pcenter, geomIncAffectedByDispJump.get(1));
+    IVector viii = new IVector(pcenter, geomIncAffectedByDispJump.get(2));
+    IVector viv = new IVector(pcenter, geomIncAffectedByDispJump.get(3));
+    vi.scale(1.0 / vi.norm());
+    vii.scale(1.0 / vii.norm());
+    viii.scale(1.0 / viii.norm());
+    viv.scale(1.0 / viv.norm());
+
+//    IVector vi = new IVector(3);
+//    IVector vii = new IVector(3);
+//    IVector viii = new IVector(3);
+//    IVector viv = new IVector(3);
+    
+//      for (int i = 0; i < geomIncAffectedByDispJump.size(); i++) {
+//        int j = i;
+//        int k = i+1;
+//        if ( i == geomIncAffectedByDispJump.size()) { k = 0; }
+//        vi.setElement(0, (pcenter.getX() - geomIncAffectedByDispJump.get(j).getX()));
+//        vi.setElement(1, (pcenter.getY() - geomIncAffectedByDispJump.get(j).getY()));
+//        vi.setElement(2, (pcenter.getZ() - geomIncAffectedByDispJump.get(j).getZ()));
+//        vi.scale(1.0 / vi.norm());
+//        vii.setElement(0, (pcenter.getX() - geomIncAffectedByDispJump.get(k).getX()));
+//        vii.setElement(1, (pcenter.getY() - geomIncAffectedByDispJump.get(k).getY()));
+//        vii.setElement(2, (pcenter.getZ() - geomIncAffectedByDispJump.get(k).getZ()));
+//        vii.scale(1.0 / vii.norm());        
+//        viii.cross(vi, vii);
+//        vectors.add(viii);
+//      }
+
+//    vi.setElement(0, (geomIncAffectedByDispJump.get(0).getX() - pcenter.getX()));
+//    vi.setElement(1, (geomIncAffectedByDispJump.get(0).getY() - pcenter.getY()));
+//    vi.setElement(2, (geomIncAffectedByDispJump.get(0).getZ() - pcenter.getZ()));
+//    vi.scale(1.0 / vi.norm());
+//    vii.setElement(0, (geomIncAffectedByDispJump.get(1).getX() - pcenter.getX()));
+//    vii.setElement(1, (geomIncAffectedByDispJump.get(1).getY() - pcenter.getY()));
+//    vii.setElement(2, (geomIncAffectedByDispJump.get(1).getZ() - pcenter.getZ()));
+//    vii.scale(1.0 / vii.norm());
+//    viii.setElement(0, (geomIncAffectedByDispJump.get(2).getX() - pcenter.getX()));
+//    viii.setElement(1, (geomIncAffectedByDispJump.get(2).getY() - pcenter.getY()));
+//    viii.setElement(2, (geomIncAffectedByDispJump.get(2).getZ() - pcenter.getZ()));
+//    viii.scale(1.0 / viii.norm());
+//    viv.setElement(0, (geomIncAffectedByDispJump.get(3).getX() - pcenter.getX()));
+//    viv.setElement(1, (geomIncAffectedByDispJump.get(3).getY() - pcenter.getY()));
+//    viv.setElement(2, (geomIncAffectedByDispJump.get(3).getZ() - pcenter.getZ()));
+//    viv.scale(1.0 / viv.norm());
+    
+    if ((v12.cross(v13)).dot(v13.cross(v14)) > 0) {
+      vectors.add(vi.cross(vii));
+      vectors.add(vii.cross(viii));
+      vectors.add(viii.cross(viv));
+      vectors.add(viv.cross(vi));
+    } else {
+      vectors.add(vi.cross(vii));
+      vectors.add(vii.cross(viv));
+      vectors.add(viv.cross(viii));
+      vectors.add(viii.cross(vi));        
+    }
+    
+//    if ( vi.dot(vii) >= 0 && vii.dot(viii) >= 0 && viii.dot(viv) >= 0 && viv.dot(vi) >= 0) {
+//      vectors.add(vi.cross(vii));
+//      vectors.add(vii.cross(viii));
+//      vectors.add(viii.cross(viv));
+//      vectors.add(viv.cross(vi));
+//    } else {
+//      vectors.add(vi.cross(vii));
+//      vectors.add(vii.cross(viv));
+//      vectors.add(viv.cross(viii));
+//      vectors.add(viii.cross(vi));        
+//    }
+  
+    vectors.scale(1.0 / vectors.norm());  // normaliza os vetores normais somados, para obter um vetor medio
+    
+    // garante normal apontando pra fora
+    IPoint3d cellcenter = new IPoint3d();
+    for (int i = 0; i < getGeometricIncidences().size(); i++) {
+      cellcenter.setX(cellcenter.getX() + getGeometricIncidences().get(i).getX());
+      cellcenter.setY(cellcenter.getY() + getGeometricIncidences().get(i).getY());
+      cellcenter.setZ(cellcenter.getZ() + getGeometricIncidences().get(i).getZ());
+    }
+    cellcenter.scale(1.0 / (double)getGeometricIncidences().size());
+//    IVector vv = new IVector(3);
+//    vv.setElement(0, (pcenter.getX() - cellcenter.getX()));
+//    vv.setElement(1, (pcenter.getY() - cellcenter.getY()));
+//    vv.setElement(2, (pcenter.getZ() - cellcenter.getZ()));
+//    vv.scale(1.0 / vv.norm());
+    
+    IVector vv = new IVector(cellcenter, pcenter);
+    vv.scale(1.0 / vi.norm());
+    if ( vv.dot(vectors) < 0) {
+      vectors.scale(-1.0);
+    }
+    
+    ((BemDegenerationForCsda) this.getDegenerations().get(0)).setDiscontinuityNormalVector(vectors);
+  }
+  
+  
+  
   /**
    * A method to get the gradient of function Phi, which limits the jump displacements effects inside this element.
    * @return gradPhi the IVector with gradient components.

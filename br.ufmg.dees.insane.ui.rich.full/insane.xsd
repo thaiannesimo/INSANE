@@ -2632,6 +2632,7 @@
         <xs:element minOccurs="1" ref="BemAssembler" />
         <xs:element minOccurs="1" ref="NumberOfThreads" />
         <xs:element minOccurs="1" ref="CellGenerationCriteria" />
+        <xs:element minOccurs="0" ref="ImposeDiscontSurfaceDirections" />        
         <xs:element minOccurs="0" ref="Print" />
         <xs:element minOccurs="0" ref="PrintNodalResults" />
       </xs:all>
@@ -2641,6 +2642,7 @@
 <xs:element name="BemAssembler" type="xs:string" />
 <xs:element name="NumberOfThreads" type="xs:string" />  
 <xs:element name="CellGenerationCriteria" type="xs:string" />
+<xs:element name="ImposeDiscontSurfaceDirections" type="xs:string" />
 <xs:element name="Print" type="xs:boolean" />
 <xs:element name="PrintNodalResults" type="xs:string" />
 
@@ -2796,6 +2798,7 @@
         <xs:element minOccurs="0" ref="PrStrainStressLabels" />
         <xs:element minOccurs="0" ref="PrStrain" />
         <xs:element minOccurs="0" ref="PrStress" />
+        <xs:element minOccurs="0" ref="AffectedNode" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2809,6 +2812,7 @@
 
   <xs:element name="Internal" type="xs:boolean" />
   <xs:element name="Active" type="xs:boolean" />
+  <xs:element name="AffectedNode" type="xs:boolean" />
   <!-- Bem Model end -->
 
 </xs:schema>

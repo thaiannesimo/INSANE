@@ -917,9 +917,9 @@ public class BemImplicit extends BemAssembler {
             ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
             
             // De-activate discontinuity for cells neighboring the activated cell
-            if (model.getAlwaysInactiveCellsList().contains(nodeElements.get(0))) {
-              ((BemDegenerationForCsda) nodeElements.get(0).getDegenerations().get(0)).setDiscontActiveStatus(false);
-            }
+//            if (model.getAlwaysInactiveCellsList().contains(nodeElements.get(0))) {
+//              ((BemDegenerationForCsda) nodeElements.get(0).getDegenerations().get(0)).setDiscontActiveStatus(false);
+//            }
             
             if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               model.setNewCellDiscontActivated(true);
@@ -933,7 +933,12 @@ public class BemImplicit extends BemAssembler {
                 ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
               } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
-                ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+                
+                if (!model.isImposeDiscontSurfaceDirections()) {
+                  ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+                } else {
+                  ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).imposeDiscontinuitySurface();
+                }
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
 //                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
               }
@@ -1084,8 +1089,14 @@ public class BemImplicit extends BemAssembler {
                         ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                         ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
                       } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
-                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+
+                        if (!model.isImposeDiscontSurfaceDirections()) {
+                          ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
+                        } else {
+                          ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).imposeDiscontinuitySurface();
+                        }
                         ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+//                        setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
                       }
                     }
                   }

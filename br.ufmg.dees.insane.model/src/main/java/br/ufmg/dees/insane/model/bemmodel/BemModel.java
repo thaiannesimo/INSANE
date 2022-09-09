@@ -76,6 +76,8 @@ public class BemModel extends Model implements java.io.Serializable {
   
   private boolean newCellDiscontActivated = false;
   
+  private boolean  ImposeDiscontSurfaceDirections = false;
+  
   public IMatrix getInitialElastic() {
     return initialElastic;
   }
@@ -1951,6 +1953,14 @@ public class BemModel extends Model implements java.io.Serializable {
   }
   public void setPrintNodalResultList(ArrayList<String> printNodalResultList) {
     this.printNodalResultList = printNodalResultList;
+  }
+
+  public boolean isImposeDiscontSurfaceDirections() {
+    return ImposeDiscontSurfaceDirections;
+  }
+
+  public void setImposeDiscontSurfaceDirections(boolean imposeDiscontSurfaceDirections) {
+    ImposeDiscontSurfaceDirections = imposeDiscontSurfaceDirections;
   }
 
   

@@ -2362,6 +2362,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           bModel.setPrintNodalResultList(nodeName);
         }
+              
+        // Read "<ImposeDiscontSurfaceDirections ...>"      
+        OMElement xmlElement4 = bemDefinitions.getFirstChildWithName(new QName(ns, "ImposeDiscontSurfaceDirections"));
+        if (!(xmlElement4 == null)) {
+          text = xmlElement4.getText().trim();
+          BemModel bModel = (BemModel) this.getModel();     
+          bModel.setImposeDiscontSurfaceDirections(Boolean.parseBoolean(text));
+        }
         
         // Read "<CellGenerationCriteria ...>"
         xmlElement = bemDefinitions.getFirstChildWithName(new QName(ns, "CellGenerationCriteria"));
@@ -2754,6 +2762,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   bemNode.setActive(Boolean.parseBoolean(text));
                 } // end of Read "<Active ...>"
 
+                // Read "<AffectedNode ...>"
+                xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "AffectedNode"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  bemNode.setPreAffectedNode(Boolean.parseBoolean(text));
+                } // end of Read "<Active ...>"
+                
                 // Read "<Angle ...>"
                 xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
                 if (!(xmlElement == null)) {
