@@ -175,62 +175,78 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
       // ------------------------------------------------------------------
       boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
 
-      // ------------------------------------------------------------------
-      // verificação de nucleação de trinca por tensão principal
-      if (IS_MAX_STRESS) {
-        if (v > materialResistance) {
-          if (!isCracked) {
+      if (!isCracked) {
+        // ------------------------------------------------------------------
+        // verificação de nucleação de trinca por tensão principal
+        if (IS_MAX_STRESS) {
+          if (v > materialResistance) {
             cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
           }
         }
-      }
 
-      // ------------------------------------------------------------------
-      // verificação de nucleação por critério de dano máximo
-      if (IS_MAX_DAMAGE) {
+        // ------------------------------------------------------------------
+        // verificação de nucleação por critério de dano máximo
+        if (IS_MAX_DAMAGE) {
 
-        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+          double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
 
-        // double damHist =
-        // (Double)cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK);
-        // if(isCracked && d>damHist) {
-        // cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, true);
-        // IConsole.println("Passou");
-        // }
+          // double damHist =
+          // (Double)cv.get(SlfCmBrittleCrackFilter.DAMAGE_CRACK);
+          // if(isCracked && d>damHist) {
+          // cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, true);
+          // IConsole.println("Passou");
+          // }
 
-        if (d > MAX_DAMAGE) {
-          if (!isCracked) {
+          if (d > MAX_DAMAGE) {
+
             cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
             cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, d);
+
           }
         }
-      }
 
-      // ------------------------------------------------------------------
-      if (IS_MAX_STRAIN || IS_MAX_STRAIN_EROSION) {
-        Tensor strainEigenvalues = new Tensor(2);
-        IMatrix aux = am.getActiveInternalVariablesTensor(e);
-        aux.trim(2, 2);
-        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-        IMatrix values = ievd.getD();
+        // ------------------------------------------------------------------
+        if (IS_MAX_STRAIN || IS_MAX_STRAIN_EROSION) {
+          Tensor strainEigenvalues = new Tensor(2);
+          IMatrix aux = am.getActiveInternalVariablesTensor(e);
+          aux.trim(2, 2);
+          IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+          IMatrix values = ievd.getD();
 
-        strainEigenvalues = new Tensor(2);
-        strainEigenvalues.setTensor(values);
-        double strain11 = strainEigenvalues.getElement(0, 0);
-        double strain22 = strainEigenvalues.getElement(1, 1);
+          strainEigenvalues = new Tensor(2);
+          strainEigenvalues.setTensor(values);
+          double strain11 = strainEigenvalues.getElement(0, 0);
+          double strain22 = strainEigenvalues.getElement(1, 1);
 
-        double first_invariant = strain11 + strain22;
-        cv.put(SlfCmBrittleCrackFilter.FIRST_INVARIANT, first_invariant);
+          double first_invariant = strain11 + strain22;
+          cv.put(SlfCmBrittleCrackFilter.FIRST_INVARIANT, first_invariant);
 
-        if (IS_MAX_STRAIN) {
-          if ((first_invariant) > MAX_STRAIN) {
-            if (!isCracked) {
+          if (IS_MAX_STRAIN) {
+            if ((first_invariant) > MAX_STRAIN) {
+
               cv.put(SlfCmBrittleCrackFilter.IS_CRACK, true);
+
             }
           }
         }
-      }
 
+        // verificacao para uma segunda duplicação nodal
+      } else if (isCracked){
+        
+        
+        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+        if(d>0.98) {
+          
+        }
+        
+       
+        
+        
+      }
+        
+        
+      
+      
       // ------------------------------------------------------------------
       // CRITÉRIOS DE EROSÃO
       // ------------------------------------------------------------------
