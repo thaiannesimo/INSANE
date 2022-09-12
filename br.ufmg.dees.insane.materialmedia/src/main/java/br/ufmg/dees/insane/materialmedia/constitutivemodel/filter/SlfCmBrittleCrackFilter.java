@@ -238,9 +238,12 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
         if(d>0.98) {
           
         }
-        
        
-        
+        IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+        double first_invariant = acv.getElement(0, 0) + acv.getElement(1, 1) + acv.getElement(2, 2);
+        if(first_invariant>0.001) {
+          
+        }
         
       }
         
