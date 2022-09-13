@@ -84,6 +84,11 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   private double erosionLimit = 0.0;
   
   /**
+   * It informs if the model will have only a single crack.
+   */
+  private boolean singleCrack = false;
+  
+  /**
  * This integer represents the crack criterion adopted
  * 1 - phase-field criterion;
  * 2 - damage criterion;
@@ -232,6 +237,15 @@ private int propagationCriterion = 0;
   public ArrayList<Edge> getEdges() {
     return edges;
   }
+
+  public boolean isSingleCrack() {
+    return singleCrack;
+  }
+
+  public void setSingleCrack(boolean singleCrack) {
+    this.singleCrack = singleCrack;
+  }
+  
   
   
   

@@ -100,6 +100,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   
   double tolerance = 0.000000009;
   
+  private boolean singleCrackBegin = false;
+  
+  Node crackTipNode;
+  
   /**
    * The constructor of this class.
    */
@@ -129,21 +133,28 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //Verifying the erosion process
     this.checkingErosion();
     //list of all nodes of the model in the end of a step
-    ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
-    while (nodeList.hasNext()) {
-      //current node
-      Node referenceNode = nodeList.next();
-      //Verifying if the node is restrained or not
-      this.checkingRestraints(referenceNode);
-      if(this.isRestrainedNode() == false) {
-        //Evaluating the duplication process  
-        this.isThereDuplication(referenceNode);
+    if(this.isSingleCrackBegin()) {
+      this.isThereDuplication(this.getCrackTipNode());
+    } else {
+      ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+      while (nodeList.hasNext()) {
+        //current node
+        Node referenceNode = nodeList.next();
+        //Verifying if the node is restrained or not
+        this.checkingRestraints(referenceNode);
+        if(this.isSingleCrackBegin()) {
+          break;
+        }
+        if(this.isRestrainedNode() == false) {
+          //Evaluating the duplication process  
+          this.isThereDuplication(referenceNode);
+        }
       }
+    //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
+    if (this.getModel().getElementsList().get(0) instanceof Triangular) {
+      this.extraDuplication();
     }
-  //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
-  if (this.getModel().getElementsList().get(0) instanceof Triangular) {
-    this.extraDuplication();
-  }
+    }
   //call the method that excludes free nodes
   this.removingNodeList();
   //call the method that update the node list of the model
@@ -372,6 +383,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     if (this.isCracked(referenceNode) && !this.thereAreNodeExceptions(referenceNode)) {
       //setting the boolean that informs this node have been going through the duplication process
       this.settingIsCloned(referenceNode);
+      if(((ContinuousDiscontinuousApproach) this.getModel()).isSingleCrack() == true & this.isSingleCrackBegin() == false){
+        this.setSingleCrackBegin(true);
+        //PAREI AQUI (CRIAR LISTA DE NÓS VIZINHOS E ELEMENTOS VIZINHOS; LEMBRAR DE ATUALIZAR NÓ DA PONTA DA TRINCA)
+      }
       //cloud of elements connected to the reference node
       ArrayList<Element> referenceElementCloud = referenceNode.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
       //new cloud of elements that will be connected to the reference node after the duplication 
@@ -657,6 +672,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
     //node of the cloud with the maximum value of degradation 
     nodeMax = this.getNodeMaxDegradation(nodeCloud);
+    this.setCrackTipNode(nodeMax);
     //calculating sen and cos
     double deltaY = nodeMax.getY() - referenceNode.getY();
     double deltaX = nodeMax.getX() - referenceNode.getX();
@@ -1412,5 +1428,25 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        this.insertCohesiveElement(currentNode, newElementNode);
      }
    }
+
+  public boolean isSingleCrackBegin() {
+    return singleCrackBegin;
+  }
+
+  public void setSingleCrackBegin(boolean singleCrackBegin) {
+    this.singleCrackBegin = singleCrackBegin;
+  }
+
+  public Node getCrackTipNode() {
+    return crackTipNode;
+  }
+
+  public void setCrackTipNode(Node crackTipNode) {
+    this.crackTipNode = crackTipNode;
+  }
+  
+  
+   
+   
     
   }

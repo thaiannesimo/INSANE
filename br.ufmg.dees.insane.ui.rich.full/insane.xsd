@@ -367,6 +367,7 @@
       <xs:sequence>
         <xs:element minOccurs="1" ref="CrackCriterion" />
         <xs:element minOccurs="1" ref="CrackLimit" />
+        <xs:element minOccurs="0" ref="SingleCrack" />
         <xs:element minOccurs="1" ref="PropagationCriterion" />
         <xs:element minOccurs="0" ref="ElementsErosion" />
         <xs:element minOccurs="0" ref="ErosionLimit" />
@@ -377,6 +378,7 @@
   
   <xs:element name="CrackCriterion" type="xs:int" />
   <xs:element name="CrackLimit" type="xs:double" />
+  <xs:element name="SingleCrack" type="xs:boolean" />
     <xs:element name="PropagationCriterion" type="xs:int" />
   <xs:element name="ElementsErosion" type="xs:boolean" />
   <xs:element name="ErosionLimit" type="xs:double" />

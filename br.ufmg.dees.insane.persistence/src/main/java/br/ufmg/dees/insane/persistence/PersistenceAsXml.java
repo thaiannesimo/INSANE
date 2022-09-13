@@ -2118,6 +2118,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              text = clElement.getText().trim();
 	              continuousDiscontinuousModel.setCrackLimit(Double.parseDouble(text));
 	            }
+            // Read "<SingleCrack ...>"
+            OMElement scElement = dcpElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
+              if (!(scElement == null)) {
+                  text = scElement.getText().trim();
+                  continuousDiscontinuousModel.setSingleCrack(Boolean.parseBoolean(text));
+                }
          // Read "<PropagationCriterion ...>"
 	        OMElement pcElement = dcpElement.getFirstChildWithName(new QName(ns, "PropagationCriterion"));
             if (!(pcElement == null)) {

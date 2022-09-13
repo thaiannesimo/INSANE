@@ -12,6 +12,10 @@ public interface ContinuousDiscontinuousApproach {
 
 	public void setCrackLimit(double crackLimit);
 	
+	public boolean isSingleCrack();
+
+  public void setSingleCrack(boolean singleCrack);
+	
 	public double getErosionLimit();
 
   public void setErosionLimit(double crackLimit);
