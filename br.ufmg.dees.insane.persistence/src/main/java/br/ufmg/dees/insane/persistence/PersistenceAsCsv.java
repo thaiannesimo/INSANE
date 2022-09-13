@@ -384,9 +384,11 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     final long startTimeTot = System.currentTimeMillis();
 
     // Fill the nodes list
+    this.fillNodalHead();
     this.fillCsvFemModelNodesListFromInputData();
 
     // Fill the finite elements list
+    this.fillElementHead();
     this.fillCsvFemModelFiniteElementsListFromInputData();
 
     final long endTimeTot = System.currentTimeMillis();
@@ -395,6 +397,23 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     System.out.println(endTimeTot - startTimeTot + " ms");
     System.out.println("----------------------------------------------------");
 
+  }
+
+  private void fillNodalHead() {
+    this.nodalHead.add("NodeLabel");
+    this.nodalHead.add("Coords");
+    this.nodalHead.add("DOFLabels");
+    this.nodalHead.add("Restraints");
+  }
+  
+  private void fillElementHead() {
+    this.elementHead.add("Label");
+    this.elementHead.add("Class");
+    this.elementHead.add("Incidence");
+    this.elementHead.add("AnalysisModel");
+    this.elementHead.add("IntegrationOrder");
+    this.elementHead.add("ConstitutiveModel");
+    this.elementHead.add("ElmDegenerations");
   }
 
   /**
