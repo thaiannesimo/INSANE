@@ -886,9 +886,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           DoublePointValues preDisplacements = new DoublePointValues();
           preDisplacements.setPoint(incidence.get(j).getCoords());
 
-          for (int k = 0; k < dofLabels.size(); k++) {
+          for (int k = 0; k < dofLabelsWithAdditionals.size(); k++) {
             try {
-              preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dofLabels.get(k)));
+              preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dofLabelsWithAdditionals.get(k)));
             } catch (NullPointerException e) {
               preDisplacements.addPointValue(0.0);
             }
