@@ -129,6 +129,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The possible DOF Labels of this Node. */
   public static final String DOF_LABELS = "DOF_LABELS";
+  public static final String ADDITIONAL_MASTER_SLAVE_DOF = "ADDITIONAL_MASTER_SLAVE_DOF";
 
   /** The coefficient A. */
   public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
@@ -138,6 +139,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The coefficient C. */
   public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
+  public static final String ADDIITONAL_COEFFICIENTS_C = "ADDITIONAL_COEFFICIENTS_C";
 
   /** The type of enrichment. */
   public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";

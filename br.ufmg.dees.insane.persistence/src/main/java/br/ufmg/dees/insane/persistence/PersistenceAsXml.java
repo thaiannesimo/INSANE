@@ -12089,7 +12089,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(i))));
               positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
-            numberOfDegreesOfFreedom = positionsOfInterest.size();
           }
           
           elmNodeValues.addChild(elmLabels);
@@ -12103,7 +12102,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (i != numberOfDegreesOfFreedom - 1) {
               elmRestraints.addChild(fac.createOMText(" "));
             }
-          }      
+          }
+          
+          //Additional Restraints for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getSize(); i++) {
+              elmRestraints.addChild(fac.createOMText(" "));
+              elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(i))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+          }
+          
           elmNodeValues.addChild(elmRestraints);
         }
         
@@ -12113,6 +12122,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmMasterSlaveDofs.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(positionsOfInterest.get(i)))));
             if (i != numberOfDegreesOfFreedom - 1) {
               elmMasterSlaveDofs.addChild(fac.createOMText(" "));
+            }
+          }
+          
+          //Additional MasterDofs for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_MASTER_SLAVE_DOF)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_MASTER_SLAVE_DOF).getSize(); i++) {
+              elmMasterSlaveDofs.addChild(fac.createOMText(" "));
+              elmMasterSlaveDofs.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_MASTER_SLAVE_DOF).getStringPointValue(i))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
           }
           elmNodeValues.addChild(elmMasterSlaveDofs);
@@ -12126,6 +12144,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(positionsOfInterest.get(i))))));
             if (i != numberOfDegreesOfFreedom - 1) {
               elmMySpring.addChild(fac.createOMText(" "));
+            }
+          }
+          //Additional Stiffness variable for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDIITONAL_COEFFICIENTS_C)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDIITONAL_COEFFICIENTS_C).getSize(); i++) {
+              elmMySpring.addChild(fac.createOMText(" "));
+              elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.ADDIITONAL_COEFFICIENTS_C).getDoublePointValue(i)))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
           }
           elmNodeValues.addChild(elmMySpring);
@@ -12165,6 +12191,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(positionsOfInterest.get(i))))));
             if (i != numberOfDegreesOfFreedom - 1) {
               elmPreDisplacements.addChild(fac.createOMText(" "));
+            }
+          }
+          //Additional Pre-State variable for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getSize(); i++) {
+              elmPreDisplacements.addChild(fac.createOMText(" "));
+              elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(i)))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
           }
           elmNodeValues.addChild(elmPreDisplacements);
