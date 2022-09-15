@@ -329,6 +329,281 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   }
 
+  /**
+   * Usado no estimador ZZ-BD
+   */
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Node currentNode, Element element) {
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+
+    // 1) NewLefmCrackGrowthByGfem
+
+    if (this.discontinuityType.contentEquals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
+
+      IPoint3d firstPoint = null;
+      IPoint3d secondPoint = null;
+      IPoint3d analysisPoint = null;
+      double[] allAbxAc = new double[2];
+      double finalAbxAc = 0.0;
+
+      ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = ((GFemElement) element).getListOfCracks();
+
+      if (!listOfCracks.isEmpty()) {
+
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+
+        // Only one crack
+        if (listOfCracks.size() == 1) {
+
+          NewLefmCrackGrowthByGfem crack = listOfCracks.get(0);
+          String crackLabel = crack.getLabel();
+
+          firstPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+
+          secondPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+          IPoint3d realFirstPoint = new IPoint3d();
+          IPoint3d realSecondPoint = new IPoint3d();
+
+          // Crack segment from left to right
+          if (firstPoint.getX() < secondPoint.getX()) {
+            realFirstPoint = firstPoint;
+            listOfFirstPoints.add(realFirstPoint);
+
+            realSecondPoint = secondPoint;
+            listOfLastPoints.add(realSecondPoint);
+
+          } else {
+            realFirstPoint = secondPoint;
+            listOfFirstPoints.add(realFirstPoint);
+
+            realSecondPoint = firstPoint;
+            listOfLastPoints.add(realSecondPoint);
+          }
+
+          IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+          IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+          double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+          if (abxac < 0) { // On the right of the vector ab.
+            multipliers.add(1.0);
+          } else { // On the left or on the vector ab.
+            multipliers.add(0.0);
+          }
+
+        }
+
+        // Two cracks across the element
+
+        else if (listOfCracks.size() == 2) {
+          for (int i = 0; i < listOfCracks.size(); i++) {
+
+            NewLefmCrackGrowthByGfem crack = listOfCracks.get(i);
+
+            String crackLabel = crack.getLabel();
+
+            firstPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+            IPoint3d realFirstPoint = new IPoint3d();
+            IPoint3d realSecondPoint = new IPoint3d();
+
+            // Crack segment from left to right
+            if (firstPoint.getX() < secondPoint.getX()) {
+              realFirstPoint = firstPoint;
+              listOfFirstPoints.add(realFirstPoint);
+
+              realSecondPoint = secondPoint;
+              listOfLastPoints.add(realSecondPoint);
+
+            } else {
+              realFirstPoint = secondPoint;
+              listOfFirstPoints.add(realFirstPoint);
+
+              realSecondPoint = firstPoint;
+              listOfLastPoints.add(realSecondPoint);
+            }
+
+            IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+            IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+            double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+            allAbxAc[i] = abxac;
+
+          }
+
+          if ((allAbxAc[0] > 0 && allAbxAc[1] > 0) || (allAbxAc[0] < 0 && allAbxAc[1] < 0)) {
+            if (allAbxAc[0] < 0) { // On the right of the vector ab.
+              multipliers.add(1.0);
+            } else { // On the left or on the vector ab.
+              multipliers.add(0.0);
+            }
+          }
+
+          // Different signals:
+          else {
+
+            // Projection of the integration point on the first crack segment:
+
+            IPoint3d projectionOnFirstCrackSegment = ComputationalGeometry.getProjectionPoint(listOfFirstPoints.get(0), listOfLastPoints.get(0), analysisPoint);
+
+            if (ComputationalGeometry.isPointOnStraightLine(projectionOnFirstCrackSegment, listOfFirstPoints.get(0), listOfLastPoints.get(0))) {
+              finalAbxAc = allAbxAc[0]; // From first crack
+            } else {
+              finalAbxAc = allAbxAc[1];
+            }
+
+            if (finalAbxAc < 0) { // On the right of the vector ab.
+              multipliers.add(1.0);
+            } else { // On the left or on the vector ab.
+              multipliers.add(0.0);
+            }
+
+          }
+        }
+      } else if (listOfCracks.isEmpty()) {
+
+        // Element is not crossed by the crack (but has a node enriched with
+        // Heaviside)
+
+        analysisPoint = currentNode.getPoint();
+
+        Element crackElement = new GFemElement();
+        NewLefmCrackGrowthByGfem auxCrack = new NewLefmCrackGrowthByGfem();
+
+        ArrayList<NewLefmCrackGrowthByGfem> listOfCracks2 = ((GFemModel) this.model).getDiscontinuitiesNewLefmCrack();
+        for (NewLefmCrackGrowthByGfem crack : listOfCracks2) {
+          ArrayList<Node> enrichedNodesByHeaviside = crack.getEnrichedNodesByHeaviside();
+
+          for (Node auxNode : enrichedNodesByHeaviside) {
+            if (auxNode.getPoint().isTheSame(currentNode.getPoint())) {
+              auxCrack = crack;
+              break;
+
+            }
+          }
+        }
+
+        for (Element auxElement : auxCrack.getElemDiscontinuity()) {
+
+          ArrayList<ElementNode> incidenceAuxElement = auxElement.getIncidence();
+          for (ElementNode a : incidenceAuxElement) {
+            Node auxNode = a.getNode();
+            if (auxNode.getPoint().isTheSame(currentNode.getPoint())) {
+              crackElement = auxElement;
+              break;
+
+            }
+
+          }
+
+        }
+        String crackLabel = auxCrack.getLabel();
+
+        firstPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+
+        secondPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+        IPoint3d realFirstPoint = new IPoint3d();
+        IPoint3d realSecondPoint = new IPoint3d();
+
+        // Crack segment from left to right
+        if (firstPoint.getX() < secondPoint.getX()) {
+          realFirstPoint = firstPoint;
+          listOfFirstPoints.add(realFirstPoint);
+
+          realSecondPoint = secondPoint;
+          listOfLastPoints.add(realSecondPoint);
+
+        } else {
+          realFirstPoint = secondPoint;
+          listOfFirstPoints.add(realFirstPoint);
+
+          realSecondPoint = firstPoint;
+          listOfLastPoints.add(realSecondPoint);
+        }
+
+        IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+        IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+        double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+        if (abxac < 0) { // On the right of the vector ab.
+          multipliers.add(1.0);
+        } else { // On the left or on the vector ab.
+          multipliers.add(0.0);
+        }
+
+      }
+    }
+
+    // 2) DiscontinuityByGfem
+
+    else if (this.discontinuityType.equals(DiscontinuityByGfem.class.getSimpleName())) {
+
+      IPoint3d firstPoint = null;
+      IPoint3d secondPoint = null;
+      IPoint3d analysisPoint = null;
+
+      if (this.discontinuity.getElemDiscontinuity().contains(element)) {
+        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+      } else {
+        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
+
+      double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+      // if (discontinuity.isCrackOnEdgeAndElementsOnRight()) {
+      // if (abxac < 0) { // On the right of the vector ab.
+      // multipliers.add(1.0);
+      // } else { // On the left or on the vector ab.
+      // multipliers.add(0.0);
+      // }
+      // } else {
+      if (abxac <= 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else { // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
+    }
+
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    // int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+    int originalDofs = 2;
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    // System.out.println("Elemento: " + element.getLabel() + " Nó: " +
+    // currentNode.getNode().getLabel() + " PG: ("
+    // + naturalCoordsInGlobalCoords.getElement(0) + ", " +
+    // naturalCoordsInGlobalCoords.getElement(1) + "mult = "
+    // + multipliers.get(0));
+
+    listOfFirstPoints.clear();
+    listOfLastPoints.clear();
+
+    return generalMul;
+
+  }
+
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();

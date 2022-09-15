@@ -124,47 +124,63 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       this.calculateGlobalProblemError();
     }
 
-    // SOLVING THE DUAL PROBLEM:
-    try {
-      this.solveDualProblem();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+    if (this.getMode() == 3 && !this.isTracao()) {
+      // -------------KI
+      this.setkIErrorEstimation(true);
+      this.setkIIErrorEstimation(false);
 
-    if (this.isSprEstimator()) {
-      this.getStressIntensityFactors();
-      this.calculateDualGlobalProblemErrorSPR();
-    }
+      try {
+        this.solveDualProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
 
-    else {
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
       this.calculateDualGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // -------------KII
+
+      this.setkIErrorEstimation(false);
+      this.setkIIErrorEstimation(true);
+
+      try {
+        this.solveDualProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
     }
-
-    this.getSifsGratschBathe();
-
-    this.resetPrimalProblemKeys();
-    // CALCULATING THE GOAL ORIENTED ERROR:
-    double goalOrientedError = 0.0;
-    try {
-
-      goalOrientedError = this.calculateGoalOrientedEstimatedError();
-      System.out.println("\n ZZ-BD:");
-      System.out.println("GOAL ORIENTED (ZZ-BD) = " + goalOrientedError);
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    if (this.isWriteOutputFile()) {
-      sendMessage();
-    }
-
-    this.resetPrimalProblemKeys();
     this.printResults();
 
     // if (this.isCrackFunctionsAdaptivity()) {
     // this.globalProblemAdaptivityFirstCrack();
     // } else {
-    this.globalProblemAdaptivity();
+//    this.globalProblemAdaptivity();
     // }
 
     long endTime = System.currentTimeMillis();
@@ -456,20 +472,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    */
   public void calculateDualGlobalProblemError() {
 
-    GFemModel globalModel = (GFemModel) globalLocalDataManager.getGlobalModel();
-
-    this.zz_DualGlobalProblem = new ZZBDErrorEstimator((GFemModel) globalModel, 201);
-    this.zz_DualGlobalProblem.setDualProblem(true);
-
-    if (this.isLins2019()) {
-      zz_DualGlobalProblem.setAsymptoticProblem(true);
-    }
-
+    this.zz_GlobalProblem.setDualProblem(true);
     try {
-
-      this.zz_DualGlobalProblem.calculateError();
-
+      this.zz_GlobalProblem.calculateError();
     } catch (Exception e) {
+      // TODO Auto-generated catch block
       e.printStackTrace();
     }
 
@@ -558,20 +565,14 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         element.setElementValues(GFemElement.DUAL_MODEL_ELEMENT, false);
         IVector recoveredStresses = null;
         IVector dualRecoveredStresses = null;
-        if (this.isSprEstimator()) {
-          recoveredStresses = this.spr_GlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
-        } else {
-          recoveredStresses = this.zz_GlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
-        }
 
+        this.zz_GlobalProblem.setDualProblem(false);
+        element.setElementValues(GFemElement.DUAL_MODEL_ELEMENT, false);
+        recoveredStresses = this.zz_GlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
+
+        this.zz_GlobalProblem.setDualProblem(true);
         element.setElementValues(GFemElement.DUAL_MODEL_ELEMENT, true);
-
-        if (this.isSprEstimator()) {
-
-          dualRecoveredStresses = this.spr_DualGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
-        } else {
-          dualRecoveredStresses = this.zz_DualGlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
-        }
+        dualRecoveredStresses = this.zz_GlobalProblem.getRecoveredStressesAtGaussPoint((GFemElement) element, naturalCoords, cartesianCoords);
         // 3) Subtracting Sigma* - Sigma
 
         IVector diff = recoveredStresses.sub2(stresses);
@@ -621,7 +622,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
       // Saving the square root of the element error:
 
-      element.setElementValues(GFemElement.GOAL_ORIENTED_ERROR, Math.sqrt(Math.abs(elementError)));
+      element.setElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI, Math.sqrt(Math.abs(elementError)));
 
       DoublePointValues aux = new DoublePointValues();
 
@@ -710,31 +711,30 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         // Checking the polynomial order and removing the nodes with p =
         // p_max:
         ArrayList<Node> selectedCloudsChecked = this.checkPolyOrder(selectedClouds);
-//        ----------------------------------------------------
+        // ----------------------------------------------------
         ArrayList<Vertex> boundaryNodes = this.globalLocalDataManager.getModelBoundaryVertices(this.getGlobalLocalDataManager().getGlobalModel());
         ArrayList<Node> newselectedCloudsChecked = new ArrayList<Node>();
 
-       
-       for(Node n: selectedCloudsChecked) {
-         int cont=0;
-        IPoint3d nodeCoords = n.getPoint();
+        for (Node n : selectedCloudsChecked) {
+          int cont = 0;
+          IPoint3d nodeCoords = n.getPoint();
 
-        for (Vertex v : boundaryNodes) {
-          IPoint3d vertexCoords = v.getCoords();
+          for (Vertex v : boundaryNodes) {
+            IPoint3d vertexCoords = v.getCoords();
 
-          if (nodeCoords.isTheSame(vertexCoords)) {
-            cont++;
-            break;
+            if (nodeCoords.isTheSame(vertexCoords)) {
+              cont++;
+              break;
+            }
+          }
+
+          if (cont == 0) {
+            newselectedCloudsChecked.add(n);
           }
         }
-        
-        if(cont==0) {
-          newselectedCloudsChecked.add(n);
-        }
-      }
-      
-       selectedCloudsChecked = newselectedCloudsChecked;
-//    ----------------------------------------------------
+
+        selectedCloudsChecked = newselectedCloudsChecked;
+        // ----------------------------------------------------
 
         // Printing the clouds:
         System.out.println("\nSelected clouds - largest errors:");
@@ -764,30 +764,29 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
             // Checking the polynomial order and removing the nodes with p =
             // p_max:
             ArrayList<Node> selectedCloudsChecked2 = this.checkPolyOrder(selectedClouds2);
-//          ----------------------------------------------------
+            // ----------------------------------------------------
             ArrayList<Node> newselectedCloudsChecked2 = new ArrayList<Node>();
 
-           
-           for(Node n: selectedCloudsChecked2) {
-             int cont2=0;
-            IPoint3d nodeCoords = n.getPoint();
+            for (Node n : selectedCloudsChecked2) {
+              int cont2 = 0;
+              IPoint3d nodeCoords = n.getPoint();
 
-            for (Vertex v : boundaryNodes) {
-              IPoint3d vertexCoords = v.getCoords();
+              for (Vertex v : boundaryNodes) {
+                IPoint3d vertexCoords = v.getCoords();
 
-              if (nodeCoords.isTheSame(vertexCoords)) {
-                cont2++;
-                break;
+                if (nodeCoords.isTheSame(vertexCoords)) {
+                  cont2++;
+                  break;
+                }
+              }
+
+              if (cont2 == 0) {
+                newselectedCloudsChecked2.add(n);
               }
             }
-            
-            if(cont2==0) {
-              newselectedCloudsChecked2.add(n);
-            }
-          }
-          
-           selectedCloudsChecked2 = newselectedCloudsChecked2;
-//        ----------------------------------------------------
+
+            selectedCloudsChecked2 = newselectedCloudsChecked2;
+            // ----------------------------------------------------
 
             // Updating the nodes list:
             selectedCloudsChecked = selectedCloudsChecked2;
@@ -838,7 +837,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           ArrayList<Node> newselectedCloudsChecked3 = new ArrayList<Node>();
 
           for (int k = 0; k < selectedCloudsChecked.size(); k++) {
-            int cont3=0;
+            int cont3 = 0;
             Node n = selectedCloudsChecked.get(k);
             IPoint3d nodeCoords = n.getPoint();
 
@@ -850,8 +849,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
                 break;
               }
             }
-            
-            if(cont3==0) {
+
+            if (cont3 == 0) {
               newselectedCloudsChecked3.add(n);
             }
           }

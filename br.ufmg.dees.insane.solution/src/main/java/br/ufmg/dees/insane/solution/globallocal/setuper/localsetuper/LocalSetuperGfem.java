@@ -1241,74 +1241,90 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       double cloudError = 0.0;
 
-      //
-      // // Calculating the average error in the crack tip - will be stored in
+      // Calculating the average error in the crack tip - will be stored in
       // the
-      // // data manager:
-      //
-      // if (this.simulationManager.getGlobalLocalDataManager().getCloudError()
-      // == 0.0) {
-      // this.sortByErrorGoalOriented(enrZoneElements);
-      //
-      // Element highestError = enrZoneElements.get(enrZoneElements.size() - 1);
-      // System.out.println("Maior erro = "+ highestError.getLabel());
-      // cloudError = (double)
-      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+      // data manager:
 
-      // ArrayList<Element> cloud = new ArrayList<Element>();
-      // Element crackElement = this.getCrackTipElement();
-      //
-      // // Crack tip inside an element
-      // if (crackElement != null) {
-      // cloud.add(crackElement);
-      //
-      // for (ElementNode n : crackElement.getIncidence()) {
-      // ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
-      // for (Element auxElem : auxCloud) {
-      // if (!cloud.contains(auxElem)) {
-      // cloud.add(auxElem);
-      //
-      // }
-      // }
-      //
-      // }
-      //
-      // }
-      // // Crack tip lies in a node:
-      // else {
-      // cloud = this.getCrackNodeCloud();
-      //
-      // }
-      // System.out.println("Cloud:");
-      // for (Element e : cloud) {
-      // System.out.println(e.getLabel());
-      // }
-      //
-      // // Simple average: error sum / number of elements
-      // cloudError = this.getEstimatedErrorWithoutSquare(cloud);
-      //
-      // cloudError = cloudError / (cloud.size());
-      // System.out.println("Cloud error = " + cloudError);
-      if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-        this.sortByErrorGoalOriented(enrZoneElements);
-      } else {
-        this.sortByError(enrZoneElements);
-      }
+//      if (this.simulationManager.getGlobalLocalDataManager().getCloudError() == 0.0) {
 
-      Element highestError = enrZoneElements.get(enrZoneElements.size() - 1);
-      System.out.println("Maior erro = " + highestError.getLabel());
-      if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-        cloudError = (double) highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
-      } else {
-        cloudError = (double) highestError.getElementValues(GFemElement.ERROR_ZZBD);
-      }
+        ArrayList<Element> cloud = new ArrayList<Element>();
+        Element crackElement = this.getCrackTipElement();
 
-      this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+        // Crack tip inside an element
+        if (crackElement != null) {
+          cloud.add(crackElement);
 
-      // } else {
-      // cloudError =
-      // this.simulationManager.getGlobalLocalDataManager().getCloudError();
-      // }
+//          for (ElementNode n : crackElement.getIncidence()) {
+//            ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
+//            for (Element auxElem : auxCloud) {
+//              if (!cloud.contains(auxElem)) {
+//                cloud.add(auxElem);
+//
+//              }
+//            }
+//
+//          }
+
+        }
+        // Crack tip lies in a node:
+        else {
+          cloud = this.getCrackNodeCloud();
+
+        }
+        System.out.println("Cloud:");
+        for (Element e : cloud) {
+          System.out.println(e.getLabel());
+        }
+
+        // Simple average: error sum / number of elements
+        cloudError = this.getEstimatedErrorWithoutSquare(cloud);
+
+        cloudError = cloudError / (cloud.size());
+        System.out.println("Cloud error = " + cloudError);
+
+        // if
+        // (this.simulationManager.getGlobalLocalDataManager().getCloudError()
+        // == 0.0) {
+
+        // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+        //
+        // if (this.simulationManager.getMode() == 3) {
+        // this.sortByErrorGoalOrientedMixedMode(enrZoneElements);
+        // } else {
+        // this.sortByErrorGoalOrientedModeI(enrZoneElements);
+        // }
+        //
+        // } else {
+        // this.sortByError(enrZoneElements);
+        // }
+        //
+        // Element highestError = enrZoneElements.get(enrZoneElements.size() -
+        // 1);
+        // System.out.println("Maior erro = " + highestError.getLabel());
+        //
+        // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+        //
+        // double cloudError1 = (double)
+        // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+        // double cloudError2 = (double)
+        // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+        //
+        // if(cloudError1> cloudError2) {
+        // cloudError = cloudError1;
+        // }else{
+        // cloudError = cloudError2;
+        // }
+        //
+        // else {
+        // cloudError = (double)
+        // highestError.getElementValues(GFemElement.ERROR_ZZBD);
+        // }
+        //
+        // this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+        // }
+//      } else {
+//        cloudError = this.simulationManager.getGlobalLocalDataManager().getCloudError();
+//      }
 
       // Calculating the tolerance:
 
@@ -1331,7 +1347,13 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         // Sorting the boundary list by the error:
         if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-          this.sortByErrorGoalOriented(boundaryLayer);
+
+          if (this.simulationManager.getMode() == 3) {
+            this.sortByErrorGoalOrientedMixedMode(boundaryLayer);
+          } else {
+            this.sortByErrorGoalOrientedModeI(boundaryLayer);
+          }
+
         } else {
           this.sortByError(boundaryLayer);
         }
@@ -1344,7 +1366,14 @@ public class LocalSetuperGfem extends LocalSetuper {
         double newElementError = 0.0;
 
         if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-          newElementError = (double) newElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+          double newElementError1 = (double) newElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+          double newElementError2 = (double) newElement.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+
+          if (newElementError1 > newElementError2) {
+            newElementError = newElementError1;
+          } else {
+            newElementError = newElementError2;
+          }
         } else {
           newElementError = (double) newElement.getElementValues(GFemElement.ERROR_ZZBD);
         }
@@ -1560,15 +1589,15 @@ public class LocalSetuperGfem extends LocalSetuper {
       double errorNorm = 0.0;
 
       if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-        errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+        errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
       } else {
         errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.ERROR_ZZBD);
       }
 
-      errorSum += errorNorm;
+      errorSum += (errorNorm*errorNorm);
     }
 
-    return errorSum;
+    return Math.sqrt(errorSum);
 
   }
 
@@ -3461,12 +3490,47 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  private void sortByErrorGoalOriented(ArrayList<Element> elemList) {
+  private void sortByErrorGoalOrientedMixedMode(ArrayList<Element> elemList) {
     Collections.sort(elemList, new Comparator<Element>() {
       @Override
       public int compare(Element e1, Element e2) {
 
-        return ((Double) ((GFemElement) e1).getElementValues(GFemElement.GOAL_ORIENTED_ERROR)).compareTo(((Double) ((GFemElement) e2).getElementValues(GFemElement.GOAL_ORIENTED_ERROR)));
+        double goKIe1 = (double) ((GFemElement) e1).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+        double goKIIe1 = (double) ((GFemElement) e1).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+
+        Double goe1 = 0.0;
+        if (goKIe1 > goKIIe1) {
+          goe1 = goKIe1;
+        } else {
+          goe1 = goKIIe1;
+        }
+
+        double goKIe2 = (double) ((GFemElement) e2).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+        double goKIIe2 = (double) ((GFemElement) e2).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+        Double goe2 = 0.0;
+
+        if (goKIe2 > goKIIe2) {
+          goe2 = goKIe2;
+        } else {
+          goe2 = goKIIe2;
+        }
+
+        return (goe1.compareTo(goe2));
+      }
+
+    });
+  }
+
+  private void sortByErrorGoalOrientedModeI(ArrayList<Element> elemList) {
+    Collections.sort(elemList, new Comparator<Element>() {
+      @Override
+      public int compare(Element e1, Element e2) {
+
+        Double goKIe1 = (double) ((GFemElement) e1).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+
+        Double goKIe2 = (double) ((GFemElement) e2).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+
+        return (goKIe1.compareTo(goKIe2));
       }
 
     });

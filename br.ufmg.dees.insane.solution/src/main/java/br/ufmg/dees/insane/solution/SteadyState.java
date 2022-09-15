@@ -159,6 +159,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
+      
+      if(((GFemModel) this.assembler.getModel()).isAsymptoticProblem()){
+        sel.setAsymptoticProblem(true);
+      }
 
       // Choice of the solver:
       String solverName = new String();

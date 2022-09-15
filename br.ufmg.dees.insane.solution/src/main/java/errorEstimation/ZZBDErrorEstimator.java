@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
@@ -189,6 +190,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
     // já ficam armazenados na classe node:
     this.enrichWithBranchFunctions();
+//    this.enrichWithHeavisideFunctions();
     this.enrichWithPolynomials();
 
     // Initializing DOF Labels:
@@ -215,6 +217,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.assembleFd();
       System.out.println("Calculating nodal parameters...");
       this.calculateNodalParameters();
+      
+//      Para ter mapa de erro do dual no arquivo de saída, chamar:
+//      double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
     }
 
     // PRIMAL PROBLEM:
@@ -3021,6 +3026,66 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     }
   }
 
+  /**
+   * This method enriches the recovered solution space with branch functions.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void enrichWithHeavisideFunctions() {
+
+    // Selecting the nodes to be enriched:
+    ArrayList<Node> nodesToBeEnriched = this.selectBranchFunctionsNodes();
+    int mode = 0;
+
+    System.out.println("Nodes enriched with branch functions: " + nodesToBeEnriched.size());
+
+    DiscontinuousEnrichment heaviside = new DiscontinuousEnrichment();
+    heaviside.setLabel("BranchFunction");
+
+    if (this.isEnrichedGlobalProblem()) {
+//      CrackErrorEstimation crack = this.model.getCrackErrorEstimation().get(0);
+//
+//      heaviside.setDiscontinuity(null);
+//      heaviside.setModel(this.getModel());
+//      
+//      branchFunctions.setTheta0(crack.getLastTheta0());
+//      mode = crack.getFractureMode();
+
+    }
+
+    else {
+
+      NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+
+      heaviside.setDiscontinuity(crack);
+      heaviside.setModel(this.getModel());
+
+    }
+
+    for (Node node : nodesToBeEnriched) {
+
+      // System.out.println(node.getLabel());
+
+      ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+      enrich.add(heaviside);
+      // aqui ele limpa os enriquecimentos anteriores. Tem que ser chamado antes
+      // de enrichwithpolynomias
+      node.setNodeValues(Node.ENRICHMENT_ERROR, enrich);
+
+      StringPointValues spv = new StringPointValues();
+      spv.addPointValue("D0");
+      spv.addPointValue("D1");
+
+      if (mode == 3) {
+        spv.addPointValue("D2");
+      }
+
+      node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
+
+    }
+  }
+
+  
   /**
    * This method selects the nodes to be enriched with the branch functions.
    * 

@@ -44,6 +44,19 @@ public class GfemPropagationPersistence {
    * @throws Exception
    */
   public static void main(String[] args) throws Exception {
+    
+//    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
+//    this.simulationManager.setInitialFirstPoint(firstPoint);
+//
+//    double firstTheta = 2.356194;
+//
+//    this.simulationManager.setInitialFirstTheta(firstTheta);
+//
+//    IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
+//    this.simulationManager.setInitialSecondPoint(secondPoint);
+//
+//    double secondTheta = 5.497787;
+//    this.simulationManager.setInitialSecondTheta(secondTheta);
 
     GfemPropagationPersistence smTest = new GfemPropagationPersistence();
 
@@ -61,17 +74,18 @@ public class GfemPropagationPersistence {
         smTest.simulationManager.setGlobalSolverType(201);
 
         // PROBLEMA ASSINT�TICO:
-        smTest.simulationManager.setLins2019(true);
-        smTest.simulationManager.setImposeAsymptoticSolution(true);
+//        smTest.simulationManager.setLins2019(true);
+//        smTest.simulationManager.setImposeAsymptoticSolution(true);
         smTest.simulationManager.setMode(3);
+        
 
         smTest.simulationManager.setGoalOrientedGlobal(true);
 
         //
         // smTest.simulationManager.setCisalhamento(true);
         //
-        // smTest.simulationManager.setkIErrorEstimation(true);
-        smTest.simulationManager.setkIErrorEstimation(true);
+//         smTest.simulationManager.setkIErrorEstimation(true);
+//        smTest.simulationManager.setkIIErrorEstimation(true);
 
         // if (b == 0) {
         // smTest.simulationManager.setSprEstimator(true);
@@ -79,21 +93,21 @@ public class GfemPropagationPersistence {
 
         // smTest.simulationManager.setSprEstimator(true);
 
-         smTest.simulationManager.setGoalOrientedAdaptivity(true);
-         smTest.simulationManager.setEnrichmentController(0.8);
-         smTest.simulationManager.setIterMax(5);
-         smTest.simulationManager.setGlobalErrorTolerance(0.000002);
-         smTest.simulationManager.setMaxPolyOrder(3);
-        
-         smTest.simulationManager.setOneLayerEnrichment(true);
-         // smTest.simulationManager.setTwoLayersEnrichment(true);
-         // smTest.simulationManager.setMaxOrder(true);
-         smTest.simulationManager.setMinOrder(true);
-         // smTest.simulationManager.setMixedOrder(true);
-         // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
-        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-         smTest.simulationManager.setCompleteShapeFunctions(true);
-         // smTest.simulationManager.setCompletePolynomials(true);
+//         smTest.simulationManager.setGoalOrientedAdaptivity(true);
+//         smTest.simulationManager.setEnrichmentController(0.8);
+//         smTest.simulationManager.setIterMax(5);
+//         smTest.simulationManager.setGlobalErrorTolerance(0.000002);
+//         smTest.simulationManager.setMaxPolyOrder(3);
+//        
+//         smTest.simulationManager.setOneLayerEnrichment(true);
+//         // smTest.simulationManager.setTwoLayersEnrichment(true);
+//         // smTest.simulationManager.setMaxOrder(true);
+//         smTest.simulationManager.setMinOrder(true);
+//         // smTest.simulationManager.setMixedOrder(true);
+//         // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
+//        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+//         smTest.simulationManager.setCompleteShapeFunctions(true);
+//         // smTest.simulationManager.setCompletePolynomials(true);
         
         // smTest.simulationManager.setStablePoly(true);
 
@@ -103,7 +117,7 @@ public class GfemPropagationPersistence {
           smTest.simulationManager.setMesh20(true);
         }
 
-         smTest.simulationManager.setLatexFigures(true);
+//         smTest.simulationManager.setLatexFigures(true);
 //        smTest.simulationManager.setWriteOutputFile(true);
         //
         // Printing informations:

@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetupe
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
+import java.io.PrintStream;
 import java.util.ArrayList;
 
 import errorEstimation.SPRErrorEstimator;
@@ -390,6 +391,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   ArrayList<Integer> currentNodesPolyOrderLocalModel;
   ArrayList<Integer> currentNodesPolyOrderGlobalModel;
   public ArrayList<Boolean> currentNodesCrackFunctions;
+  
+  public ArrayList<IPoint3d> currentPointsCrackFunctions = new  ArrayList<IPoint3d>();
 
   public boolean sprEstimator = false;
 
@@ -405,6 +408,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   private boolean geometericalLocalDomain;
   private boolean topogicalLocalDomain;
+  
+  private boolean cNCalculation;
+  
+  private PrintStream latexLocal;
+  private PrintStream latexGlobal;
   // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
@@ -2035,6 +2043,38 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTopogicalLocalDomain(boolean topogicalLocalDomain) {
     this.topogicalLocalDomain = topogicalLocalDomain;
+  }
+
+  public boolean iscNCalculation() {
+    return cNCalculation;
+  }
+
+  public void setcNCalculation(boolean cNCalculation) {
+    this.cNCalculation = cNCalculation;
+  }
+
+  public ArrayList<IPoint3d> getCurrentPointsCrackFunctions() {
+    return currentPointsCrackFunctions;
+  }
+
+  public void setCurrentPointsCrackFunctions(ArrayList<IPoint3d> currentPointsCrackFunctions) {
+    this.currentPointsCrackFunctions = currentPointsCrackFunctions;
+  }
+
+  public PrintStream getLatexLocal() {
+    return latexLocal;
+  }
+
+  public void setLatexLocal(PrintStream latexLocal) {
+    this.latexLocal = latexLocal;
+  }
+
+  public PrintStream getLatexGlobal() {
+    return latexGlobal;
+  }
+
+  public void setLatexGlobal(PrintStream latexGlobal) {
+    this.latexGlobal = latexGlobal;
   }
 
 } // end class

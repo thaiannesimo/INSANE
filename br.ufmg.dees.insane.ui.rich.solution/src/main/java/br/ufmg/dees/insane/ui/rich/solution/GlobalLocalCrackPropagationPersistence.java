@@ -18,7 +18,9 @@ import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSim
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FilenameFilter;
+import java.io.PrintStream;
 import java.util.ArrayList;
 
 import org.apache.log4j.net.SMTPAppender;
@@ -61,472 +63,505 @@ public class GlobalLocalCrackPropagationPersistence {
 
     int numberOfGlobalModels = smTest.getNumberOfGlobalModelFiles();
 
-    for (int i = 0; i < numberOfGlobalModels; i++) {
-
-      for (int b = 0; b < 1; b++) {
-
-        // for (int d = 0; d < 2; d++) {
-
-        // Fill global model
-        smTest.fillGlobalModel(i);
-
-        // SimulationManager
-        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
-        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
-
-        // -----------------------------------------------------------------------------
-
-         smTest.simulationManager.setGoalOrientedGlobal(true);
-
-        smTest.simulationManager.setStableGlobalLocalEnrichment(true);
-
-//        smTest.simulationManager.setWriteOutputFile(true);
-         smTest.simulationManager.setLatexFigures(true);
-
-        smTest.simulationManager.setTopogicalLocalDomain(true);
-        // smTest.simulationManager.setGeometericalLocalDomain(true);
-
-        // smTest.simulationManager.setAdaptiveLocalDomain(true);
-        // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
-        // smTest.simulationManager.setErrorParam(0.5);
-
-        // MODEL PROBLEM:
-
-        smTest.simulationManager.setLins2019(true);
-        // smTest.simulationManager.setCisalhamento(true);
-        // smTest.simulationManager.setTracao(true);
-
-        // GOAL ORIENTED:
-
-//         smTest.simulationManager.setLocalProblemAdaptivity(true);
-         smTest.simulationManager.setGlobalProblemAdaptivity(true);
-         smTest.simulationManager.setGlobalGoAdaptivity(true);
-        //
-//         smTest.simulationManager.setLinsMinimal1Edge(true);
-//         smTest.simulationManager.setOnlyCrackAdaptivity(true);
-//        smTest.simulationManager.setCoupledAdaptivity(true);
-        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-        smTest.simulationManager.setSingleSolve(true);
-        smTest.simulationManager.setEnrichmentController(0.8);
-        smTest.simulationManager.setIterMax(3);
-        smTest.simulationManager.setMaxPolyOrder(3);
-        smTest.simulationManager.setOneLayerEnrichment(true);
-        smTest.simulationManager.setMinOrder(true);
-        smTest.simulationManager.setCompleteShapeFunctions(true);
-
-        // LINS 2019:
-        if (smTest.simulationManager.isLins2019()) {
-          smTest.simulationManager.setImposeAsymptoticSolution(true);
-          smTest.simulationManager.setMode(3);
-           smTest.simulationManager.setkIErrorEstimation(true);
-          // smTest.simulationManager.setkIIErrorEstimation(true);
-
-        }
-
-        // // CISALHAMENTO:
-        // else if (smTest.simulationManager.isCisalhamento()) {
-        // smTest.simulationManager.setMode(3);
-        // smTest.simulationManager.setkIIErrorEstimation(true);
-        // // smTest.simulationManager.setkIIErrorEstimation(true);
-        //
-        // }
-        //
-        // // TRAÇÃO:
-        // else if (smTest.simulationManager.isTracao()) {
-        // smTest.simulationManager.setMode(1);
-        // smTest.simulationManager.setkIErrorEstimation(true);
-        // }
-
-        // -----------------------------------------------------------------------------
-
-        // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
-
-        smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
-
-        // LOCAL DOMAIN:
-        // smTest.simulationManager.setAdaptiveLocalDomain(true);
-        // smTest.simulationManager.setErrorParam(0.2);
-
-        smTest.simulationManager.setA2Strategy(true);
-        // smTest.simulationManager.setA2Gupta(true);
-
-        // -----------------------------------------------------------------------------
-
-        // The STOPPING CRITERION for the global-local cycles:
-
-        smTest.simulationManager.setNumberOfCycles(3);
-        smTest.simulationManager.setSifsGlobalProblem(true);
-
-        // -----------------------------------------------------------------------------
-
-        // BOUNDARY CONDITIONS:
-
-        System.out.println("CAUCHY");
-        smTest.simulationManager.setKappaCalculation(true);
-        smTest.simulationManager.setTransferRecovSolution(true);
-
-        // smTest.simulationManager.setKappaCalculation(false);
-        // smTest.simulationManager.setKappaParameter(1.0e10);
-        // smTest.simulationManager.setTransferDiscontinuousStresses(true);
-
-        // -----------------------------------------------------------------------------
-
-        if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
-          smTest.simulationManager.setDivisionsNumber(3);
-        } else {
-          smTest.simulationManager.setDivisionsNumber(2);
-        }
-
-        // CRACK PROPAGATION
-
-        double interactIntegRadiusMultiplier = 2.0;
-        smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-
-        if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
-
-          if (smTest.global.getElementsList().size() == 55) {
-            interactIntegRadiusMultiplier = 1.5;
-
-          } else if (smTest.global.getElementsList().size() == 495) {
-            interactIntegRadiusMultiplier = 4.5;
-            if (smTest.simulationManager.isGeometericalLocalDomain()) {
-              smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-            }
-
-          } else if (smTest.global.getElementsList().size() == 275) {
-            interactIntegRadiusMultiplier = 3.0;
-            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-          }
-        }
-
-        else {
-
-          // 10X10
-          if (smTest.global.getElementsList().size() == 100) {
-            interactIntegRadiusMultiplier = 3.0;
-
-          }
-
-          // 20X20
-          else if (smTest.global.getElementsList().size() == 400) {
-            interactIntegRadiusMultiplier = 6.0;
-
-            if (smTest.simulationManager.isGeometericalLocalDomain()) {
-              smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-            } else {
-
-              if (!smTest.simulationManager.getLinsMinimal1Edge()) {
-                smTest.simulationManager.setRadiusMesh20(true);
-              }
-
-            }
-
-          }
-
-          // 40X40
-          else if (smTest.global.getElementsList().size() == 1600) {
-            interactIntegRadiusMultiplier = 12.0;
-            if (smTest.simulationManager.isGeometericalLocalDomain()) {
-              smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layers");
-            } else {
-
-              if (!smTest.simulationManager.getLinsMinimal1Edge()) {
-                smTest.simulationManager.setRadiusMesh40(true);
-              }
-
-            }
-
-          }
-        }
-        System.out.println("\n Radius mult = " + interactIntegRadiusMultiplier);
-        smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
-
-        smTest.simulationManager.setEvaluationModel("Local");
-
-        String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
-        smTest.simulationManager.setDiscontinuityType(discontinuityType);
-
-        String label = "D1";
-        smTest.simulationManager.setDiscontinuityLabel(label);
-
-        int fracModes = 3;
-
-        if (smTest.simulationManager.isLins2019()) {
-          if (smTest.simulationManager.getMode() == 1) {
-            fracModes = 1;
-          } else if (smTest.simulationManager.getMode() == 2) {
-            fracModes = 2;
-          }
-        } else if (smTest.simulationManager.isTracao()) {
-          fracModes = 1;
-        }
-
-        smTest.simulationManager.setFracModes(fracModes);
-
-        int singleOrDoubleCrackTip = 1;
-        smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
-
-        double crackIncrement = 0.0701;
-        smTest.simulationManager.setCrackIncrement(crackIncrement);
-
-        int crackPropagationSteps = 1;
-        smTest.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
-
-        // Integration by Bruna Caroline
-        boolean subdivisionIntegration = true;
-        smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
-
-        // GFEM Analysis
-        boolean gfemAnalysis = false;
-        smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
-
-        // ------------------------------------------- MUDAR AQUI:
-
-        if (smTest.simulationManager.isCisalhamento()) {
-
-          IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
-          smTest.simulationManager.setInitialFirstPoint(firstPoint);
-
-          double firstTheta = 0.0;
-
-          smTest.simulationManager.setInitialFirstTheta(firstTheta);
-
-          IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
-          smTest.simulationManager.setInitialSecondPoint(secondPoint);
-
-          double secondTheta = 0.0;
-          smTest.simulationManager.setInitialSecondTheta(secondTheta);
-
-          // Only OD enrichments
-          smTest.simulationManager.setOnlyODenrichments(true);
-          //
-          // // Enrichment radius
-          double enrichmentRadius = 1.75;
-          smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
-          //
-          // // Geometrical Enrichment
-          smTest.simulationManager.setGeometricalEnrichment(true);
-
-        } else if (smTest.simulationManager.isLins2019()) {
-
-          IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
-          smTest.simulationManager.setInitialFirstPoint(firstPoint);
-
-          double firstTheta = 0.0;
-
-          smTest.simulationManager.setInitialFirstTheta(firstTheta);
-
-          IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
-          smTest.simulationManager.setInitialSecondPoint(secondPoint);
-
-          double secondTheta = 0.0;
-          smTest.simulationManager.setInitialSecondTheta(secondTheta);
-
-        } else if (smTest.simulationManager.isTracao()) {
-          IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
-          smTest.simulationManager.setInitialFirstPoint(firstPoint);
-
-          double firstTheta = 0.0;
-
-          smTest.simulationManager.setInitialFirstTheta(firstTheta);
-
-          IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
-          smTest.simulationManager.setInitialSecondPoint(secondPoint);
-
-          double secondTheta = 0.0;
-          smTest.simulationManager.setInitialSecondTheta(secondTheta);
-
-          // Only OD enrichments
-          smTest.simulationManager.setOnlyODenrichments(true);
-          //
-          // // Enrichment radius
-          double enrichmentRadius = 1.75;
-          smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
-          //
-          // // Geometrical Enrichment
-          smTest.simulationManager.setGeometricalEnrichment(true);
-        }
-        // -----------------------------------------------------------------------------
-
-        // GENERAL INFORMATIONS:
-
-        // SOLVER
-        smTest.simulationManager.setLocalSolverType(201);
-        smTest.simulationManager.setGlobalSolverType(201);
-
-        // LOCAL MESH
-
-        smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
-
-        // TRUE FOR MIXED MODE
-        smTest.simulationManager.setConvergencekII(true);
-
-        // Label
-        smTest.simulationManager.setLocalLabel("GfemModel");
-
-        // AnalysisModel
-        AnalysisModel am = smTest.global.getGlobalAnalysisModel();
-        smTest.simulationManager.setLocalAnalysisModel(am);
-
-        // ProblemDriver
-        ProblemDriver pd = new GFemParametric();
-        smTest.simulationManager.setLocalProblemDriver(pd);
-
-        // ConstitutiveModel
-        ConstitutiveModel cm = new LinearElasticConstModel();
-        smTest.simulationManager.setLocalConstitutiveModel(cm);
-
-        // Material
-        Material mat = smTest.global.getMaterialsList().get(0);
-        smTest.simulationManager.setLocalMaterial(mat);
-
-        // Degenerations
-        PrescribedDegeneration deg = new PrescribedDegeneration();
-        deg.setThickness(1.0);
-        deg.setMaterial(mat);
-        deg.setOriginalLabel("deg");
-        deg.setLabel("deg");
-        smTest.simulationManager.setLocalDegeneration(deg);
-
-        // Enrichment
-        ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-         smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-        // EnrichmentType enrich = new PolynomialEnrichment();
-        // enrich.setLabel("Poly1");
-        // ArrayList<Integer> enrichmentParametersX = new
-        // ArrayList<Integer>();
-        // ArrayList<Integer> enrichmentParametersY = new
-        // ArrayList<Integer>();
-        // ArrayList<Integer> enrichmentParametersZ = new
-        // ArrayList<Integer>();
-        // // P1:
-        // enrichmentParametersX.add(1);
-        // enrichmentParametersX.add(0);
-        // enrichmentParametersX.add(1);
-        // enrichmentParametersY.add(0);
-        // enrichmentParametersY.add(1);
-        // enrichmentParametersY.add(1);
-        // enrichmentParametersZ.add(0);
-        // enrichmentParametersZ.add(0);
-        // enrichmentParametersZ.add(0);
-        // enrich.setEnrichmentParameterX(enrichmentParametersX);
-        // enrich.setEnrichmentParameterY(enrichmentParametersY);
-        // enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-        // enrichList.add(enrich);
-        // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-
-        
-//        ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//        EnrichmentType poly2 = new PolynomialEnrichment();
-//        poly2.setLabel("Poly2");
-//
-//        ArrayList<Integer> enrichmentParametersX_2 = new ArrayList<Integer>();
-//        ArrayList<Integer> enrichmentParametersY_2 = new ArrayList<Integer>();
-//        ArrayList<Integer> enrichmentParametersZ_2 = new ArrayList<Integer>();
-//
-//        enrichmentParametersX_2.add(1);
-//        enrichmentParametersX_2.add(0);
-//        enrichmentParametersX_2.add(2);
-//        enrichmentParametersX_2.add(2);
-//        enrichmentParametersX_2.add(0);
-//
-//        enrichmentParametersY_2.add(0);
-//        enrichmentParametersY_2.add(1);
-//        enrichmentParametersY_2.add(2);
-//        enrichmentParametersY_2.add(0);
-//        enrichmentParametersY_2.add(2);
-//
-//        enrichmentParametersZ_2.add(0);
-//        enrichmentParametersZ_2.add(0);
-//        enrichmentParametersZ_2.add(0);
-//        enrichmentParametersZ_2.add(0);
-//        enrichmentParametersZ_2.add(0);
-//        poly2.setEnrichmentParameters(enrichmentParametersX_2, enrichmentParametersY_2, enrichmentParametersZ_2);
-//        enrichList.add(poly2);
-//        smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-
-        
-//      ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//      EnrichmentType poly3 = new PolynomialEnrichment();
-//      poly3.setLabel("Poly3");
-//      ArrayList<Integer> enrichmentParametersX_3 = new ArrayList<Integer>();
-//      ArrayList<Integer> enrichmentParametersY_3 = new ArrayList<Integer>();
-//      ArrayList<Integer> enrichmentParametersZ_3 = new ArrayList<Integer>();
-//
-//      enrichmentParametersX_3.add(1);
-//      enrichmentParametersX_3.add(0);
-//      enrichmentParametersX_3.add(2);
-//      enrichmentParametersX_3.add(0);
-//      enrichmentParametersX_3.add(3);
-//      enrichmentParametersX_3.add(0);
-//      enrichmentParametersX_3.add(2);
-//      enrichmentParametersX_3.add(3);
-//      enrichmentParametersX_3.add(1);
-//      enrichmentParametersX_3.add(3);
-//
-//      enrichmentParametersY_3.add(0);
-//      enrichmentParametersY_3.add(1);
-//      enrichmentParametersY_3.add(0);
-//      enrichmentParametersY_3.add(2);
-//      enrichmentParametersY_3.add(0);
-//      enrichmentParametersY_3.add(3);
-//      enrichmentParametersY_3.add(2);
-//      enrichmentParametersY_3.add(3);
-//      enrichmentParametersY_3.add(3);
-//      enrichmentParametersY_3.add(1);
-//
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      poly3.setEnrichmentParameters(enrichmentParametersX_3, enrichmentParametersY_3, enrichmentParametersZ_3);
-//      enrichList.add(poly3);
-//      smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-        // -----------------------------------------------------------------------------
-
-        smTest.simulationManager.addObserver(p);
-
-        // // Configuring persistence
-        p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
-        p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-
-        // Running tests
-        smTest.testGlobalLocal();
-
-        //
-        // System.out.println("1 ARESTA + ADAP CRACK");
-        // // 1 aresta + poly adap:
-        // smTest.simulationManager.setLinsMinimal1Edge(true);
-        //
-        //
-        // smTest.simulationManager.setLocalProblemAdaptivity(true);
-        // smTest.simulationManager.setCoupledAdaptivity(true);
-        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-        // smTest.simulationManager.setSingleSolve(true);
-        // // // smTest.simulationManager.setLatexFigures(true);
-        // smTest.simulationManager.setEnrichmentController(0.8);
-        // smTest.simulationManager.setIterMax(1);
-        // // smTest.simulationManager.setGlobalErrorTolerance(0.001);
-        // smTest.simulationManager.setMaxPolyOrder(3);
-        // smTest.simulationManager.setOneLayerEnrichment(true);
-        // // // smTest.simulationManager.setMaxOrder(true);
-        // smTest.simulationManager.setMinOrder(true);
-        // // // smTest.simulationManager.setInteractionElementsTest(true);
-        // smTest.simulationManager.setCompleteShapeFunctions(true);
-        // // // smTest.simulationManager.setCompletePolynomials(true);
-        //
-        // ArrayList<EnrichmentType> enrichList = new
-        // ArrayList<EnrichmentType>();
-        // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-        //
+    for (Integer i = 0; i < numberOfGlobalModels; i++) {
+
+      // Fill global model
+      smTest.fillGlobalModel(i);
+
+      // SimulationManager
+      smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+      smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+
+      // Creating a File object that
+      // represents the disk file
+      String a = "LatexLocalModelo_" + i.toString();
+
+      String b = "LatexGlobalModelo_" + i.toString();
+
+      String rootLocal = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada\\" + a + ".txt";
+      String rootGlobal = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada\\" + b + ".txt";
+      PrintStream o = null;
+      try {
+        o = new PrintStream(new File(rootLocal));
+
+      } catch (FileNotFoundException e1) {
+        // TODO Auto-generated catch block
+        e1.printStackTrace();
+      }
+
+      // Creating a File object that
+      // represents the disk file
+      PrintStream o2 = null;
+      try {
+        o2 = new PrintStream(new File(rootGlobal));
+
+      } catch (FileNotFoundException e1) {
+        // TODO Auto-generated catch block
+        e1.printStackTrace();
+      }
+
+      smTest.simulationManager.setLatexLocal(o);
+      smTest.simulationManager.setLatexGlobal(o2);
+
+      // -----------------------------------------------------------------------------
+
+      smTest.simulationManager.setGoalOrientedGlobal(true);
+
+      smTest.simulationManager.setStableGlobalLocalEnrichment(true);
+
+      // // smTest.simulationManager.setcNCalculation(true);
+      //
+      smTest.simulationManager.setWriteOutputFile(true);
+      smTest.simulationManager.setLatexFigures(true);
+      //
+      smTest.simulationManager.setTopogicalLocalDomain(true);
+      // smTest.simulationManager.setGeometericalLocalDomain(true);
+
+      smTest.simulationManager.setA2Strategy(true);
+      // smTest.simulationManager.setA2Gupta(true);
+
+//       smTest.simulationManager.setAdaptiveLocalDomain(true);
+      // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
+//       smTest.simulationManager.setErrorParam(0.5);
+
+      // MODEL PROBLEM:
+
+       smTest.simulationManager.setLins2019(true);
+      // smTest.simulationManager.setCisalhamento(true);
+//      smTest.simulationManager.setTracao(true);
+
+      // GOAL ORIENTED:
+      //
+//       smTest.simulationManager.setLocalProblemAdaptivity(true);
+      // smTest.simulationManager.setGlobalProblemAdaptivity(true);
+      // smTest.simulationManager.setGlobalGoAdaptivity(true);
+      //
+       smTest.simulationManager.setLinsMinimal1Edge(true);
+      smTest.simulationManager.setOnlyCrackAdaptivity(true);
+      smTest.simulationManager.setCoupledAdaptivity(true);
+      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+      smTest.simulationManager.setSingleSolve(true);
+      smTest.simulationManager.setEnrichmentController(0.5);
+      // smTest.simulationManager.setIterMax(4);
+      // smTest.simulationManager.setMaxPolyOrder(3);
+      smTest.simulationManager.setOneLayerEnrichment(true);
+      // smTest.simulationManager.setCompleteShapeFunctions(true);
+
+      // LINS 2019:
+      if (smTest.simulationManager.isLins2019()) {
+        smTest.simulationManager.setImposeAsymptoticSolution(true);
+        smTest.simulationManager.setMode(3);
 
       }
+
+      // // CISALHAMENTO:
+      if (smTest.simulationManager.isCisalhamento()) {
+        smTest.simulationManager.setMode(3);
+
+      }
+      //
+      // // // TRAÇÃO:
+      if (smTest.simulationManager.isTracao()) {
+        smTest.simulationManager.setMode(1);
+      }
+
+      // -----------------------------------------------------------------------------
+
+      // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
+
+      smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
+
+      // -----------------------------------------------------------------------------
+
+      // The STOPPING CRITERION for the global-local cycles:
+
+      smTest.simulationManager.setNumberOfCycles(3);
+
+      // -----------------------------------------------------------------------------
+
+      // BOUNDARY CONDITIONS:
+
+      System.out.println("CAUCHY");
+      smTest.simulationManager.setKappaCalculation(true);
+      smTest.simulationManager.setTransferRecovSolution(true);
+
+      // smTest.simulationManager.setKappaCalculation(false);
+      // smTest.simulationManager.setKappaParameter(1.0e10);
+      // smTest.simulationManager.setTransferDiscontinuousStresses(true);
+
+      // -----------------------------------------------------------------------------
+
+      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
+        smTest.simulationManager.setDivisionsNumber(3);
+      } else {
+        smTest.simulationManager.setDivisionsNumber(2);
+      }
+
+      // CRACK PROPAGATION
+
+      double interactIntegRadiusMultiplier = 2.0;
+
+      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+
+      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
+
+        if (smTest.global.getElementsList().size() == 55) {
+          interactIntegRadiusMultiplier = 1.5;
+          smTest.simulationManager.setErrorParam(0.8);
+
+        } else if (smTest.global.getElementsList().size() == 495) {
+          interactIntegRadiusMultiplier = 4.5;
+          if (smTest.simulationManager.isGeometericalLocalDomain()) {
+            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
+          }
+
+        } else if (smTest.global.getElementsList().size() == 275) {
+          interactIntegRadiusMultiplier = 3.0;
+          if (smTest.simulationManager.isGeometericalLocalDomain()) {
+            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+          }
+        } else if (smTest.global.getElementsList().size() == 1175) {
+          interactIntegRadiusMultiplier = 8.0;
+        }
+      }
+
+      else {
+
+        // 10X10
+        if (smTest.global.getElementsList().size() == 100) {
+          interactIntegRadiusMultiplier = 3.0;
+          smTest.simulationManager.setErrorParam(0.8);
+        }
+        // 20X20
+        else if (smTest.global.getElementsList().size() == 400) {
+          interactIntegRadiusMultiplier = 6.0;
+
+          if (smTest.simulationManager.isGeometericalLocalDomain()) {
+            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+          } else {
+
+            if (!smTest.simulationManager.getLinsMinimal1Edge()) {
+              smTest.simulationManager.setRadiusMesh20(true);
+            }
+
+          }
+
+        }
+
+        // 40X40
+        else if (smTest.global.getElementsList().size() == 1600) {
+          interactIntegRadiusMultiplier = 12.0;
+          if (smTest.simulationManager.isGeometericalLocalDomain()) {
+            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layers");
+          } else {
+
+            if (!smTest.simulationManager.getLinsMinimal1Edge()) {
+              smTest.simulationManager.setRadiusMesh40(true);
+            }
+
+          }
+
+        }
+      }
+      System.out.println("\n Radius mult = " + interactIntegRadiusMultiplier);
+      smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
+
+      smTest.simulationManager.setEvaluationModel("Local");
+
+      String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+      smTest.simulationManager.setDiscontinuityType(discontinuityType);
+
+      String label = "D1";
+      smTest.simulationManager.setDiscontinuityLabel(label);
+
+      int fracModes = 3;
+
+      if (smTest.simulationManager.isLins2019()) {
+        if (smTest.simulationManager.getMode() == 1) {
+          fracModes = 1;
+        } else if (smTest.simulationManager.getMode() == 2) {
+          fracModes = 2;
+        }
+      } else if (smTest.simulationManager.isTracao()) {
+        fracModes = 1;
+      }
+
+      smTest.simulationManager.setFracModes(fracModes);
+
+      int singleOrDoubleCrackTip = 1;
+      smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
+
+      double crackIncrement = 0.0701;
+      smTest.simulationManager.setCrackIncrement(crackIncrement);
+
+      int crackPropagationSteps = 1;
+      smTest.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
+
+      // Integration by Bruna Caroline
+      boolean subdivisionIntegration = true;
+      smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
+
+      // GFEM Analysis
+      boolean gfemAnalysis = false;
+      smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
+
+      // ------------------------------------------- MUDAR AQUI:
+
+      if (smTest.simulationManager.isCisalhamento()) {
+
+        // CISALHAMENTO:
+
+        IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+        smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+        double firstTheta = 0.0;
+
+        smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+        IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+        smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+        double secondTheta = 0.0;
+        smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+        // Only OD enrichments
+        smTest.simulationManager.setOnlyODenrichments(true);
+        //
+        // // Enrichment radius
+        double enrichmentRadius = 1.75;
+        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+        // smTest.simulationManager.setGeometricalEnrichment(true);
+
+      } else if (smTest.simulationManager.isLins2019()) {
+
+        IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
+        smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+        double firstTheta = 0.0;
+
+        smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+        IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
+        smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+        double secondTheta = 0.0;
+        smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+      }
+
+      // TRAÇÃO:
+      else if (smTest.simulationManager.isTracao()) {
+        IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+        smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+        double firstTheta = 0.0;
+
+        smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+        IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+        smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+        double secondTheta = 0.0;
+        smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+        // Only OD enrichments
+        smTest.simulationManager.setOnlyODenrichments(true);
+        //
+        // // Enrichment radius
+        double enrichmentRadius = 1.75;
+        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+        // smTest.simulationManager.setGeometricalEnrichment(true);
+      }
+      // -----------------------------------------------------------------------------
+
+      // GENERAL INFORMATIONS:
+
+      // SOLVER
+      smTest.simulationManager.setLocalSolverType(201);
+      smTest.simulationManager.setGlobalSolverType(201);
+
+      // LOCAL MESH
+
+      smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
+
+      // TRUE FOR MIXED MODE
+      smTest.simulationManager.setConvergencekII(true);
+
+      // Label
+      smTest.simulationManager.setLocalLabel("GfemModel");
+
+      // AnalysisModel
+      AnalysisModel am = smTest.global.getGlobalAnalysisModel();
+      smTest.simulationManager.setLocalAnalysisModel(am);
+
+      // ProblemDriver
+      ProblemDriver pd = new GFemParametric();
+      smTest.simulationManager.setLocalProblemDriver(pd);
+
+      // ConstitutiveModel
+      ConstitutiveModel cm = new LinearElasticConstModel();
+      smTest.simulationManager.setLocalConstitutiveModel(cm);
+
+      // Material
+      Material mat = smTest.global.getMaterialsList().get(0);
+      smTest.simulationManager.setLocalMaterial(mat);
+
+      // Degenerations
+      PrescribedDegeneration deg = new PrescribedDegeneration();
+      deg.setThickness(1.0);
+      deg.setMaterial(mat);
+      deg.setOriginalLabel("deg");
+      deg.setLabel("deg");
+      smTest.simulationManager.setLocalDegeneration(deg);
+
+      // Enrichment
+      ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+      smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+      // EnrichmentType enrich = new PolynomialEnrichment();
+      // enrich.setLabel("Poly1");
+      // ArrayList<Integer> enrichmentParametersX = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersY = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersZ = new
+      // ArrayList<Integer>();
+      // // P1:
+      // enrichmentParametersX.add(1);
+      // enrichmentParametersX.add(0);
+      // enrichmentParametersX.add(1);
+      // enrichmentParametersY.add(0);
+      // enrichmentParametersY.add(1);
+      // enrichmentParametersY.add(1);
+      // enrichmentParametersZ.add(0);
+      // enrichmentParametersZ.add(0);
+      // enrichmentParametersZ.add(0);
+      // enrich.setEnrichmentParameterX(enrichmentParametersX);
+      // enrich.setEnrichmentParameterY(enrichmentParametersY);
+      // enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+      // enrichList.add(enrich);
+      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+
+      // ArrayList<EnrichmentType> enrichList = new
+      // ArrayList<EnrichmentType>();
+      // EnrichmentType poly2 = new PolynomialEnrichment();
+      // poly2.setLabel("Poly2");
+      //
+      // ArrayList<Integer> enrichmentParametersX_2 = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersY_2 = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersZ_2 = new
+      // ArrayList<Integer>();
+      //
+      // enrichmentParametersX_2.add(1);
+      // enrichmentParametersX_2.add(0);
+      // enrichmentParametersX_2.add(2);
+      // enrichmentParametersX_2.add(2);
+      // enrichmentParametersX_2.add(0);
+      //
+      // enrichmentParametersY_2.add(0);
+      // enrichmentParametersY_2.add(1);
+      // enrichmentParametersY_2.add(2);
+      // enrichmentParametersY_2.add(0);
+      // enrichmentParametersY_2.add(2);
+      //
+      // enrichmentParametersZ_2.add(0);
+      // enrichmentParametersZ_2.add(0);
+      // enrichmentParametersZ_2.add(0);
+      // enrichmentParametersZ_2.add(0);
+      // enrichmentParametersZ_2.add(0);
+      // poly2.setEnrichmentParameters(enrichmentParametersX_2,
+      // enrichmentParametersY_2, enrichmentParametersZ_2);
+      // enrichList.add(poly2);
+      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+
+      // ArrayList<EnrichmentType> enrichList = new
+      // ArrayList<EnrichmentType>();
+      // EnrichmentType poly3 = new PolynomialEnrichment();
+      // poly3.setLabel("Poly3");
+      // ArrayList<Integer> enrichmentParametersX_3 = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersY_3 = new
+      // ArrayList<Integer>();
+      // ArrayList<Integer> enrichmentParametersZ_3 = new
+      // ArrayList<Integer>();
+      //
+      // enrichmentParametersX_3.add(1);
+      // enrichmentParametersX_3.add(0);
+      // enrichmentParametersX_3.add(2);
+      // enrichmentParametersX_3.add(0);
+      // enrichmentParametersX_3.add(3);
+      // enrichmentParametersX_3.add(0);
+      // enrichmentParametersX_3.add(2);
+      // enrichmentParametersX_3.add(3);
+      // enrichmentParametersX_3.add(1);
+      // enrichmentParametersX_3.add(3);
+      //
+      // enrichmentParametersY_3.add(0);
+      // enrichmentParametersY_3.add(1);
+      // enrichmentParametersY_3.add(0);
+      // enrichmentParametersY_3.add(2);
+      // enrichmentParametersY_3.add(0);
+      // enrichmentParametersY_3.add(3);
+      // enrichmentParametersY_3.add(2);
+      // enrichmentParametersY_3.add(3);
+      // enrichmentParametersY_3.add(3);
+      // enrichmentParametersY_3.add(1);
+      //
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // poly3.setEnrichmentParameters(enrichmentParametersX_3,
+      // enrichmentParametersY_3, enrichmentParametersZ_3);
+      // enrichList.add(poly3);
+      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+      // -----------------------------------------------------------------------------
+
+      smTest.simulationManager.addObserver(p);
+
+      // // Configuring persistence
+      p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+      p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+      // Running tests
+      smTest.testGlobalLocal();
+
+      //
+      // System.out.println("1 ARESTA + ADAP CRACK");
+      // // 1 aresta + poly adap:
+      // smTest.simulationManager.setLinsMinimal1Edge(true);
+      //
+      //
+      // smTest.simulationManager.setLocalProblemAdaptivity(true);
+      // smTest.simulationManager.setCoupledAdaptivity(true);
+      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+      // smTest.simulationManager.setSingleSolve(true);
+      // // // smTest.simulationManager.setLatexFigures(true);
+      // smTest.simulationManager.setEnrichmentController(0.8);
+      // smTest.simulationManager.setIterMax(1);
+      // // smTest.simulationManager.setGlobalErrorTolerance(0.001);
+      // smTest.simulationManager.setMaxPolyOrder(3);
+      // smTest.simulationManager.setOneLayerEnrichment(true);
+      // // // smTest.simulationManager.setMaxOrder(true);
+      // smTest.simulationManager.setMinOrder(true);
+      // // // smTest.simulationManager.setInteractionElementsTest(true);
+      // smTest.simulationManager.setCompleteShapeFunctions(true);
+      // // // smTest.simulationManager.setCompletePolynomials(true);
+      //
+      // ArrayList<EnrichmentType> enrichList = new
+      // ArrayList<EnrichmentType>();
+      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+      //
+
     }
 
   }

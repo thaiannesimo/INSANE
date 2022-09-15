@@ -13449,7 +13449,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation()) {
                   if(elm.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
                     if((Boolean) elm.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
-                      
+                      if(en.elementNodeValuesContainsKey(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM)) {
+                        
                       // Creating elements "NodalErrorEnergyNorm"
                       OMElement dualElmNodalError = fac.createOMElement("NodalErrorEnergyNormDualProblem", omNs);
                       fmt.applyPattern("0.000000000E00"); // rps
@@ -13458,7 +13459,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       dualElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
                       elmNode.addChild(dualElmNodalError);
                       
-                    }
+                    }}
                   }
                 
                 }

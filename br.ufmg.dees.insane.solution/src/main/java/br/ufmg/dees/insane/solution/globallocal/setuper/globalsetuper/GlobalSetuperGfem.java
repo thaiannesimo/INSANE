@@ -2092,7 +2092,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
 
   }
-  
+
   /**
    * This method stores the cloud error in each node of the model.
    */
@@ -2102,13 +2102,29 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     for (Node node : globalModel.getNodesList()) {
-      
-    
+
       double cloudError = 0.0;
       ArrayList<Element> nodalCloud = ((LocalSetuperGfem) this.simulationManager.getLocalProblemSetuper()).getGlobalNodeCloud(node);
 
       for (Element cloudElement : nodalCloud) {
-        double estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.GOAL_ORIENTED_ERROR);
+
+        double estError = 0.0;
+
+        if (this.simulationManager.getMode() == 3) {
+
+          double estErrorKI = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+          double estErrorKII = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+          estError = 0.5 * (estErrorKI + estErrorKII);
+
+        } else if (this.simulationManager.getMode() == 1) {
+
+          estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+
+        } else if (this.simulationManager.getMode() == 2) {
+
+          estError = (double) ((GFemElement) cloudElement).getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+        }
+
         cloudError += estError;
       }
       cloudError = cloudError / nodalCloud.size();
