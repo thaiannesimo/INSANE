@@ -1349,7 +1349,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
           double deltaY = (node.getPoint().getY() - aux.getPoint().getY());
           double deltaX = (node.getPoint().getX() - aux.getPoint().getX());
-          double angle = Math.atan2(deltaY, deltaX);
+//          double angle = Math.atan2(deltaY, deltaX);
+          double angle =  getAngle(deltaY, deltaX); 
           double ref = Math.PI * Math.pow(6, -1);
 
           if (angle > (previousDirection - ref) && angle < (previousDirection + ref)) {
@@ -1373,6 +1374,24 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return node_direction;
 
   }
+  
+  
+  
+  private double getAngle(double deltaY, double deltaX) {
+    double angle =0.0;
+    if(deltaX>0 && deltaY>0) {
+      angle = Math.atan(deltaY/deltaX);
+    } else if(deltaX<0 && deltaY>0) {
+      angle = Math.atan(deltaY/deltaX)+Math.PI/2.0;
+    } else if(deltaX<0 && deltaY<0) {
+      angle = Math.abs(Math.atan(deltaY/deltaX))+Math.PI;
+    } else if(deltaX>0 && deltaY<0) {
+      angle = Math.atan(deltaY/deltaX);
+    }
+    return angle*180.0/Math.PI;
+  }
+  
+  
 
   private ElementNode getMaxStressElmNode(ArrayList<Element> nodalCloud, ElementNode aux) {
     System.out.println("\nNó duplicado: " + aux.getNode().getLabel());
