@@ -52,6 +52,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
   public UnifiedConstitutiveModelFilter damageFilter;
 
   public static final String IS_CRACK = "IS_CRACK";
+  public static final String SECOND_DUPLICATION = "SECOND_DUPLICATION";
   public static final String DAMAGE_CRACK = "DAMAGE_CRACK";
   public static final String IS_DAMAGE_GROWTH = "IS_DAMAGE_GROWTH";
   public static final String IS_EROSION = "IS_EROSION";
@@ -215,10 +216,10 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
 
           strainEigenvalues = new Tensor(2);
           strainEigenvalues.setTensor(values);
-          double strain11 = strainEigenvalues.getElement(0, 0);
-          double strain22 = strainEigenvalues.getElement(1, 1);
 
-          double first_invariant = strain11 + strain22;
+          IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+          double first_invariant = acv.getElement(0, 0) + acv.getElement(1, 1) + acv.getElement(2, 2);
+          
           cv.put(SlfCmBrittleCrackFilter.FIRST_INVARIANT, first_invariant);
 
           if (IS_MAX_STRAIN) {
@@ -234,15 +235,15 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
       } else if (isCracked){
         
         
-        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
-        if(d>0.98) {
-          
-        }
+//        double d = (double) cv.get(SlfConstitutiveModelFilter.SDAMAGE);
+//        if (d > 0.99) {
+//          cv.put(SlfCmBrittleCrackFilter.SECOND_DUPLICATION, true);
+//        }
        
         IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
         double first_invariant = acv.getElement(0, 0) + acv.getElement(1, 1) + acv.getElement(2, 2);
-        if(first_invariant>0.001) {
-          
+        if(first_invariant>0.04) {
+       //   cv.put(SlfCmBrittleCrackFilter.SECOND_DUPLICATION, true);
         }
         
       }
@@ -307,6 +308,7 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
     cv.put(SlfCmBrittleCrackFilter.IS_EROSION, false);
     cv.put(SlfCmBrittleCrackFilter.DAMAGE_CRACK, 0.0);
     cv.put(SlfCmBrittleCrackFilter.IS_DAMAGE_GROWTH, false);
+    cv.put(SlfCmBrittleCrackFilter.SECOND_DUPLICATION, false);
   }
 
   @Override
