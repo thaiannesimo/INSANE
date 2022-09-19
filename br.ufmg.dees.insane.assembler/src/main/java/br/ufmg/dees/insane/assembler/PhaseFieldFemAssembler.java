@@ -266,9 +266,11 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
       node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
       node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
       
-      DoublePointValues dpv = new DoublePointValues();
-      dpv.addPointValue(0.0);
-      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+      //DoublePointValues dpv = new DoublePointValues();
+      //dpv.addPointValue(0.0);
+      //node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
+      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, addPreState);
+      
       StringPointValues aditionalDofLabels = new StringPointValues();
       aditionalDofLabels.addPointValue("PF");
       node.setNodeValues(Node.ADDITIONAL_DOF_LABELS, aditionalDofLabels);

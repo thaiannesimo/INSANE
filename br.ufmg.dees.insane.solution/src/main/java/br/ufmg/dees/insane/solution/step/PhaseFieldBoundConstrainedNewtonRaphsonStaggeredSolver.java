@@ -29,7 +29,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   private IVector restrictedFFi;
   private IVector stageXFi;
   
-  private static final double ZERO = 1E-15;
+  protected static final double ZERO = 1E-15;
     
   
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver() {
@@ -303,10 +303,10 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   }
 
 
-  @Override
-  public void setFiConvergence() {
-    convResultFi = restrictedFFi.norm() < tolerance;
-  }
+//  @Override
+//  public void setFiConvergence() {
+//    convResultFi = restrictedFFi.norm() < tolerance;
+//  }
 
 
   

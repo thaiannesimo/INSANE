@@ -32,7 +32,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   private boolean convResultDisp;
   protected boolean convResultFi;
   private boolean bothConvergence;
-  private double globalTolerance;
+  protected double globalTolerance;
   
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
@@ -43,7 +43,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 /**
    * This method initializes the variables that will be used in execute method.
    */
-  private void init() {
+  protected void init() throws Exception{
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());

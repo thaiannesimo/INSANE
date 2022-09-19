@@ -138,7 +138,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
+  public IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
     Representation repr = dgn.getRepresentation();
     Shape shp = e.getShape();
     IMatrix c = e.getCartesianNodalCoordsMatrix();
@@ -157,7 +157,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * 
    * @return state variables array
    */
-  private double[] getAdditionalStateVariables(Element e) {
+  public double[] getAdditionalStateVariables(Element e) {
     double[] elmNodeStateVariables = new double[e.getIncidence().size()];
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int k = 0;
@@ -178,7 +178,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * for a 3D analysis.
    * @return The reduced phase field gradient [phi_x phi_y] or [phi_x phi_y phi_z]
    */
-  private IVector getReducedPhaseFieldGradient(AnalysisModel am, IVector e) {
+  public IVector getReducedPhaseFieldGradient(AnalysisModel am, IVector e) {
     int dim = am.getDominion();
     IVector nablaPhi = new IVector(dim);
     for (int i=0; i<dim; i++) {
