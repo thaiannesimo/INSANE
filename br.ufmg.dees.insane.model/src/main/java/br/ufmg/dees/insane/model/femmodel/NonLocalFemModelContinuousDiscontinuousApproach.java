@@ -26,13 +26,14 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a NonLocal discrete crack FEM model.
@@ -87,6 +88,11 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
    * It informs if the model will have only a single crack.
    */
   private boolean singleCrack = false;
+  
+  /**
+   * It informs the node where the single crack starts.
+   */
+  private Node crackTipNode;
   
 	  /**
 	 * This integer represents the crack criterion adopted
@@ -243,6 +249,15 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
 
   public void setSingleCrack(boolean singleCrack) {
     this.singleCrack = singleCrack;
+  }
+
+  public Node getCrackTipNode() {
+    return crackTipNode;
+  }
+  
+  public void setCrackTipNode(String crackTipNodeLabel) {
+    Node crackTipNode = this.getNode(crackTipNodeLabel);
+    this.crackTipNode = crackTipNode;
   }
   
   

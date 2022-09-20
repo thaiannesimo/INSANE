@@ -125,8 +125,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
   }  
   
-  /**
-   * This method is responsible to call the processes of nodal duplication and element erosion
+  /** This method is responsible to call the processes of nodal duplication and element erosion.
    */
   @Override
   public void compute() throws Exception { 
@@ -161,12 +160,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   this.newNodeList();
   }
   
-  /** This method evaluates the conditions
+  /** This method evaluates the conditions.
    * that trigger the process of erosion
    */
   public void checkingErosion() {
     //it analyzes if the element erosion is active or not in the current simulation
-    if(((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
+    if (((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
       //call the method that removes elements with excessive strain from the model
       this.removingExcessiveStrainElements();
       //call the method that removes free elements from the mesh
@@ -180,7 +179,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     }
   }
   
-  /** This method removes the elements with excessive strain from the element list
+  /** This method removes the elements with excessive strain from the element list.
    * 
    */
   public void removingExcessiveStrainElements() { 
