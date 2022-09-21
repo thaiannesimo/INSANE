@@ -1064,6 +1064,10 @@ public class BemImplicit extends BemAssembler {
                   try {
                     nodalS = (bn.getDgn().mountDualInternalVariableVector(nodalE));
                     //********************* TEMPORARY CONTROL
+                    if (((BemDegenerationForCsda) bn.getDgn()).getMaximumNumberOfIterations() == 20001) {
+                      System.out.print(" .... for Cell = " +  bn.getLabel() + "\n" );
+                      ((BemDegenerationForCsda) bn.getDgn()).setMaximumNumberOfIterations(20000);
+                    }
 //                    if (nodalS.getElement(0) > 1.0E99 || nodalS.getElement(1) > 1.0E99 || nodalS.getElement(2) > 1.0E99) {
 //                      System.out.print("        for NODE: "+ bn.getLabel() + " \n");
 //                    }

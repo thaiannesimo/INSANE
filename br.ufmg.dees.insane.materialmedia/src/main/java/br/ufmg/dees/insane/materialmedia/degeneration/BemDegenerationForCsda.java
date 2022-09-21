@@ -462,6 +462,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 //          strain.set(aux);
 //          temporaryCtrl = true;
 //          return aux;
+          this.setMaximumNumberOfIterations(20001);;
+          Thread.sleep(120000);
         }
       }
       
