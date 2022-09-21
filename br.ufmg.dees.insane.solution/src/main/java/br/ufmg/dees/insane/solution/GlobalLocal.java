@@ -174,7 +174,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       sel.addToBVector(this.getCupXp());
 
       IMatrix cuu = globalAssembler.getCuu();
-      System.out.println(cuu);
+      //System.out.println(cuu);
       sel.setAMatrix(cuu);
       // solverType = 4;
 
