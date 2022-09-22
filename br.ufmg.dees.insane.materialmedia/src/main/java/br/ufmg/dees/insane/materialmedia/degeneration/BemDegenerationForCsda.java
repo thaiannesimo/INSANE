@@ -55,7 +55,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private static final long serialVersionUID = 1L;
 
   private boolean discontActive = false;
-  private boolean temporaryCtrl = false;
 
   private IVector displJump = new IVector(2);   // correção para 3 é feita em método "init", para caso tridimensional
 
@@ -451,19 +450,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       if (!this.getConvergence()) {     // this is used to force the analysis to be interrupted, imposing a hight strains
         if (strain.getSize() == 6) {
-//          IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-//          IVector regStrain = new IVector(strain);
-//          IVector stress = matrixEo.mul(regStrain);
 //          System.in.read();
-//          System.out.print("  stress: S11="+ stress.getElement(0) + "; S22=" + stress.getElement(1) + "; S33=" + stress.getElement(2) + "\n");
-//          System.out.print("         S12="+ stress.getElement(3) + "; S13=" + stress.getElement(4) + "; S23=" + stress.getElement(5) + "\n");
-//          IVector aux = new IVector(strain.getSize());
-//          aux.setAllElements(9.9e99);
-//          strain.set(aux);
 //          temporaryCtrl = true;
 //          return aux;
-          this.setMaximumNumberOfIterations(20001);;
-          Thread.sleep(120000);
+          this.setMaximumNumberOfIterations(20001);
+//          Thread.sleep(120000);
         }
       }
       

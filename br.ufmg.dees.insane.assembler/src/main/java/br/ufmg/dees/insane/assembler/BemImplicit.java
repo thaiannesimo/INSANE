@@ -180,6 +180,8 @@ public class BemImplicit extends BemAssembler {
   private IMatrix mMxmMsinv;
 
   private IMatrix mMuimMsinv;
+  
+  private int counter;
 
   private BemImplicitAdapter iAdapter;
   
@@ -910,7 +912,18 @@ public class BemImplicit extends BemAssembler {
           IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
           IVector nodalS = new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-          // ------------------
+
+          //*************** Temporary control
+          if (((BemDegenerationForCsda) bn.getDgn()).getMaximumNumberOfIterations() == 20001) {
+            System.out.print("   .... for Cell = " +  bn.getLabel() + "\n" );
+            counter++;
+            if (counter > 20) {
+              System.out.print("\n\n >>>>>> PROCESS STOPPED for multiple non-convergence jump!!!.\n" );
+              System.exit(1);
+            }
+            ((BemDegenerationForCsda) bn.getDgn()).setMaximumNumberOfIterations(20000);
+          }
+          //*********************************
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
           if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
               || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
@@ -1063,15 +1076,18 @@ public class BemImplicit extends BemAssembler {
                   IVector nodalS = nodalE; //. inicializa
                   try {
                     nodalS = (bn.getDgn().mountDualInternalVariableVector(nodalE));
-                    //********************* TEMPORARY CONTROL
+
+                    //*************** Temporary control
                     if (((BemDegenerationForCsda) bn.getDgn()).getMaximumNumberOfIterations() == 20001) {
-                      System.out.print(" .... for Cell = " +  bn.getLabel() + "\n" );
+                      System.out.print("   .... for Cell = " +  bn.getLabel() + "\n" );
+                      counter++;
+                      if (counter > 20) {
+                        System.out.print("\n\n >>>>>> PROCESS STOPPED for multiple non-convergence jump!!!.\n" );
+                        System.exit(1);
+                      }
                       ((BemDegenerationForCsda) bn.getDgn()).setMaximumNumberOfIterations(20000);
                     }
-//                    if (nodalS.getElement(0) > 1.0E99 || nodalS.getElement(1) > 1.0E99 || nodalS.getElement(2) > 1.0E99) {
-//                      System.out.print("        for NODE: "+ bn.getLabel() + " \n");
-//                    }
-                    //***************************************
+                    //*********************************
                   } catch (Exception e1) {
                     // TODO Auto-generated catch block
                     e1.printStackTrace();
