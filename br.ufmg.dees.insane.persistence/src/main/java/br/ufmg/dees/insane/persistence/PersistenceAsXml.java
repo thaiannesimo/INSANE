@@ -2124,12 +2124,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   text = scElement.getText().trim();
                   continuousDiscontinuousModel.setSingleCrack(Boolean.parseBoolean(text));
                 }
-           // Read "<CrackTipNode ...>"
-              OMElement ctnElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackTipNode"));
-                if (!(scElement == null)) {
-                    text = ctnElement.getText().trim();
-                    continuousDiscontinuousModel.setCrackTipNode(text);
+           // Read "<CrackTipsNodes ...>"
+              OMElement ctnElement = dcpElement.getFirstChildWithName(new QName(ns, "CrackTipsNodes"));
+                if (!(ctnElement == null)) {                      
+                      String ctn = ctnElement.getText().trim();
+                      StringTokenizer token = new StringTokenizer(ctn, " \t\n\r");
+                      String[] crackTipsNodeList = new String[token.countTokens()];
+                      /*for(int aux = 0; aux < token.countTokens(); aux = aux + 1) {
+                        String currentCrackTipNode = token.nextToken();
+                        crackTipsNodeList[aux] = currentCrackTipNode;
+                      }*/
+                      int aux = 0;
+                      while(token.hasMoreTokens()) {
+                        crackTipsNodeList[aux] = token.nextToken();
+                        aux = aux + 1;
+                      }
+                      continuousDiscontinuousModel.setCrackTipsNodesListLabels(crackTipsNodeList);
                   }
+                 
          // Read "<PropagationCriterion ...>"
 	        OMElement pcElement = dcpElement.getFirstChildWithName(new QName(ns, "PropagationCriterion"));
             if (!(pcElement == null)) {

@@ -102,7 +102,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   
   private boolean singleCrackBegin = false;
   
-  Node crackTipNode;
+  Node singleCrackTipNode;
   
   /**
    * The constructor of this class.
@@ -133,7 +133,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.checkingErosion();
     //list of all nodes of the model in the end of a step
     if(this.isSingleCrackBegin()) {
-      this.isThereDuplication(this.getCrackTipNode());
+      this.isThereDuplication(this.getSingleCrackTipNode());
     } else {
       ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
       while (nodeList.hasNext()) {
@@ -671,7 +671,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
     //node of the cloud with the maximum value of degradation 
     nodeMax = this.getNodeMaxDegradation(nodeCloud);
-    this.setCrackTipNode(nodeMax);
+    this.setSingleCrackTipNode(nodeMax);
     //calculating sen and cos
     double deltaY = nodeMax.getY() - referenceNode.getY();
     double deltaX = nodeMax.getX() - referenceNode.getX();
@@ -1436,12 +1436,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     this.singleCrackBegin = singleCrackBegin;
   }
 
-  public Node getCrackTipNode() {
-    return crackTipNode;
+  public Node getSingleCrackTipNode() {
+    return singleCrackTipNode;
   }
 
-  public void setCrackTipNode(Node crackTipNode) {
-    this.crackTipNode = crackTipNode;
+  public void setSingleCrackTipNode(Node singleCrackTipNode) {
+    this.singleCrackTipNode = singleCrackTipNode;
   }
   
   

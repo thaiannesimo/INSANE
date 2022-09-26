@@ -74,7 +74,7 @@ public class NodalElementsCloud extends ModelDataManager {
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
 	  this.nodeCloud( );
-	  if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2) {
+	  if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2 || ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes()!= null) {
 	    this.nodalDegeneration();
 	  }
     }

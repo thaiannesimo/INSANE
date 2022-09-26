@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.femmodel;
 import br.ufmg.dees.insane.model.femmodel.edge.Edge;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
+import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationCrackTipDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 
@@ -90,9 +91,14 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   private boolean singleCrack = false;
   
   /**
-   * It informs the node where the single crack starts.
+   * It informs the node where the cracks starts.
    */
-  private Node crackTipNode;
+  private ArrayList<Node> crackTipsNodes;
+  
+  /**
+   * It informs the node labels where the cracks starts.
+   */
+  public String[] crackTipsNodesListLabels;
   
   /**
  * This integer represents the crack criterion adopted
@@ -136,11 +142,28 @@ private int propagationCriterion = 0;
     elementCloud = new NodalElementsCloud(this);
     this.setElementCloud(elementCloud);
     //initializing the nodal duplication data manager
-    nodalDuplication = new NodalDuplicationDataManager(this);//colocar no init
+    if(this.crackTipsNodesListLabels == null) {
+      nodalDuplication = new NodalDuplicationDataManager(this);
+    } else {
+      nodalDuplication = new NodalDuplicationCrackTipDataManager(this);
+      //setting the crack tip node informed by the user
+      this.startCrackTipsNodes();  
+    }    
     this.setNodalDuplication(nodalDuplication);// colocar no init
     // calculating the elements barycenter and which node belongs to which elements
     this.getElementCloud().init();
     //this.getElementNeighborhood().init();
+  }
+  
+  public void startCrackTipsNodes() {
+    String[] crackTipNodeLabels = this.getCrackTipsNodesListLabels();
+    ArrayList<Node> crackTipsNodes = new  ArrayList<Node>(crackTipNodeLabels.length);
+    for (int aux = 0; aux < crackTipNodeLabels.length; aux++) {
+      String currentCrackTipNodeLabel = crackTipNodeLabels[aux];
+      Node currentCrackTipNode = this.getNode(currentCrackTipNodeLabel);
+      crackTipsNodes.add(aux, currentCrackTipNode);
+      this.setCrackTipsNodesList(crackTipsNodes);
+    }
   }
   
   @Override
@@ -252,19 +275,23 @@ private int propagationCriterion = 0;
     this.singleCrack = singleCrack;
   }
 
-  public Node getCrackTipNode() {
-    return crackTipNode;
+  public ArrayList<Node> getCrackTipsNodes() {
+    return crackTipsNodes;
   }
 
-  public void setCrackTipNode(String crackTipNodeLabel) {
-    Node crackTipNode = this.getNode(crackTipNodeLabel);
-    this.crackTipNode = crackTipNode;
+  public void setCrackTipsNodes(Node crackTipNode) {
+      this.getCrackTipsNodes().add(crackTipNode);
   }
   
-  
-  
-  
-	
+  public void setCrackTipsNodesList(ArrayList<Node> crackTipNodeList) {
+    this.crackTipsNodes = crackTipNodeList;
+}
 
+  public String[] getCrackTipsNodesListLabels() {
+    return crackTipsNodesListLabels;
+  }
 
+  public void setCrackTipsNodesListLabels(String[] crackTipsNodesListLabels) {
+    this.crackTipsNodesListLabels = crackTipsNodesListLabels;
+  }
 }

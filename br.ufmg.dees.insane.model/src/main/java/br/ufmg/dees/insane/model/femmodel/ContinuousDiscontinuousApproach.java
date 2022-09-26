@@ -2,6 +2,8 @@ package br.ufmg.dees.insane.model.femmodel;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 
+import java.util.ArrayList;
+
 /** This interface identifies a discrete crack model.
  * All the models with remesh must have the methods that 
  * inform the crack criterion and the crack limit.
@@ -14,9 +16,15 @@ public interface ContinuousDiscontinuousApproach {
 
 	public void setCrackLimit(double crackLimit);
 	
-	public Node getCrackTipNode();
+	public ArrayList<Node> getCrackTipsNodes();
 	
-	public void setCrackTipNode(String crackTipNode);
+	public void setCrackTipsNodes(Node crackTipsNodes);
+	
+	public void setCrackTipsNodesList(ArrayList<Node> crackTipsNodesList);
+	
+	public String[] getCrackTipsNodesListLabels();
+	
+	public void setCrackTipsNodesListLabels(String[] creakTipsNodesListLabel);
 	
 	public boolean isSingleCrack();
 
