@@ -316,9 +316,7 @@ public class NewLefmCrackGrowthByGfem {
 
     this.subdivisionIntegration = true;
 
-    if (this.buildNotch) {
-      this.buildNotch();
-    }
+    this.buildNotch();
 
   }
 
@@ -1067,8 +1065,12 @@ public class NewLefmCrackGrowthByGfem {
           }
         }
       }
-      // Enriching the nodes.
-      this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+      if (this.isBuildNotch()) {
+        // Enriching the nodes.
+        this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+      }
 
       for (Element element : this.elemDiscontinuity) {
         ((GFemElement) element).getListOfCracks().add(this);
@@ -1101,19 +1103,19 @@ public class NewLefmCrackGrowthByGfem {
       double ySup = 0.625;
       double yInf = 0.375;
 
-      if (this.isRadiusMesh20()) {
-
-        xDir = 0.56;
-        xEsq = 0.44;
-        ySup = 0.56;
-        yInf = 0.44;
-
-      } else if (this.isRadiusMesh40()) {
-        xDir = 0.53;
-        xEsq = 0.47;
-        ySup = 0.53;
-        yInf = 0.47;
-      }
+//      if (this.isRadiusMesh20()) {
+//
+//        xDir = 0.56;
+//        xEsq = 0.44;
+//        ySup = 0.56;
+//        yInf = 0.44;
+//
+//      } else if (this.isRadiusMesh40()) {
+//        xDir = 0.53;
+//        xEsq = 0.47;
+//        ySup = 0.53;
+//        yInf = 0.47;
+//      }
 
       for (Node node : this.model.getNodesList()) {
 
@@ -1267,8 +1269,12 @@ public class NewLefmCrackGrowthByGfem {
           }
         }
       }
-      // Enriching the nodes.
-      this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+      if (this.isBuildNotch()) {
+        // Enriching the nodes.
+        this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+      }
 
       for (Element element : this.elemDiscontinuity) {
 
@@ -2952,12 +2958,13 @@ public class NewLefmCrackGrowthByGfem {
     // }
     // }
     //
-//    if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
-//      System.out.println("\nNodes enriched with Crack Enrichment functions-last  crack tip point:");
-//      for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
-//        System.out.println(node.getLabel());
-//      }
-//    }
+    // if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.size() != 0) {
+    // System.out.println("\nNodes enriched with Crack Enrichment functions-last
+    // crack tip point:");
+    // for (Node node : nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+    // System.out.println(node.getLabel());
+    // }
+    // }
 
     System.out.println("\nNodes enriched with Crack Enrichment functions: " + nodesToBeEnrichedWithCrackEnrichmentLastPoint.size());
 
@@ -4197,6 +4204,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setRadiusMesh40(boolean radiusMesh40) {
     this.radiusMesh40 = radiusMesh40;
+  }
+
+  public boolean isBuildNotch() {
+    return buildNotch;
+  }
+
+  public void setBuildNotch(boolean buildNotch) {
+    this.buildNotch = buildNotch;
   }
 
   // ## END GETTERS AND SETTERS #

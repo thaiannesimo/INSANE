@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfe
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
@@ -2828,6 +2829,17 @@ public class GFemElement extends ParametricElement {
               enrichment_xx.add(polyMult);
               enrichment_yy.add(polyMult);
               enrichment_xy.add(polyMult);
+            }
+
+          }
+          else if (enrich instanceof DiscontinuousEnrichment) {
+
+            ArrayList<Double> multipliers = ((DiscontinuousEnrichment)enrich).getEnrichmentMultipliers(cartesianCoords, node, this).get(0);
+
+            for (Double mult : multipliers) {
+              enrichment_xx.add(mult);
+              enrichment_yy.add(mult);
+              enrichment_xy.add(mult);
             }
 
           }

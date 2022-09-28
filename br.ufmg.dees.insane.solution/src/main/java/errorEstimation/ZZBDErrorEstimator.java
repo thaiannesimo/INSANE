@@ -112,10 +112,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   private boolean enrichedGlobalProblem;
 
-  /**
-   * The crack representation in the enriched global problem
-   */
-  private CrackErrorEstimation crackInEnrichedGlobalProblem;
 
   /**
    * Asymptotic problem from Lins (2019)
@@ -189,8 +185,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.clearErrorDOFS();
     }
     // já ficam armazenados na classe node:
+    this.enrichWithHeavisideFunctions();
     this.enrichWithBranchFunctions();
-//    this.enrichWithHeavisideFunctions();
+
     this.enrichWithPolynomials();
 
     // Initializing DOF Labels:
@@ -217,9 +214,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.assembleFd();
       System.out.println("Calculating nodal parameters...");
       this.calculateNodalParameters();
-      
-//      Para ter mapa de erro do dual no arquivo de saída, chamar:
-//      double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
+
+      // Para ter mapa de erro do dual no arquivo de saída, chamar:
+      // double globalNorms[] =
+      // this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
     }
 
     // PRIMAL PROBLEM:
@@ -2323,6 +2321,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_xy.add(polyMult);
                 }
 
+              } else if (enrich instanceof DiscontinuousEnrichment) {
+
+                ArrayList<Double> multipliers = ((DiscontinuousEnrichment) enrich).getEnrichmentMultipliers(cartesianCoords, node, cloudElement).get(0);
+
+                for (Double mult : multipliers) {
+                  enrichment_xx.add(mult);
+                  enrichment_yy.add(mult);
+                  enrichment_xy.add(mult);
+                }
+
               }
             }
           }
@@ -2744,6 +2752,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
                   enrichment_xy.add(polyMult);
                 }
 
+              } else if (enrich instanceof DiscontinuousEnrichment) {
+
+                ArrayList<Double> multipliers = ((DiscontinuousEnrichment) enrich).getEnrichmentMultipliers(cartesianCoords, node, cloudElement).get(0);
+
+                for (Double mult : multipliers) {
+                  enrichment_xx.add(mult);
+                  enrichment_yy.add(mult);
+                  enrichment_xy.add(mult);
+                }
+
               }
             }
           }
@@ -2937,6 +2955,16 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
               enrichment_xy.add(polyMult);
             }
 
+          } else if (enrich instanceof DiscontinuousEnrichment) {
+
+            ArrayList<Double> multipliers = ((DiscontinuousEnrichment) enrich).getEnrichmentMultipliers(cartesianCoords, node, element).get(0);
+
+            for (Double mult : multipliers) {
+              enrichment_xx.add(mult);
+              enrichment_yy.add(mult);
+              enrichment_xy.add(mult);
+            }
+
           }
         }
       }
@@ -3034,33 +3062,20 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void enrichWithHeavisideFunctions() {
 
     // Selecting the nodes to be enriched:
-    ArrayList<Node> nodesToBeEnriched = this.selectBranchFunctionsNodes();
-    int mode = 0;
+    ArrayList<Node> nodesToBeEnriched = this.selectHeavisideNodes();
 
-    System.out.println("Nodes enriched with branch functions: " + nodesToBeEnriched.size());
+    System.out.println("Nodes enriched with heaviside functions: " + nodesToBeEnriched.size());
 
     DiscontinuousEnrichment heaviside = new DiscontinuousEnrichment();
-    heaviside.setLabel("BranchFunction");
+    heaviside.setLabel("Heaviside");
 
-    if (this.isEnrichedGlobalProblem()) {
-//      CrackErrorEstimation crack = this.model.getCrackErrorEstimation().get(0);
-//
-//      heaviside.setDiscontinuity(null);
-//      heaviside.setModel(this.getModel());
-//      
-//      branchFunctions.setTheta0(crack.getLastTheta0());
-//      mode = crack.getFractureMode();
 
-    }
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
 
-    else {
+    heaviside.setDiscontinuity(crack);
+    heaviside.setModel(this.getModel());
 
-      NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
-
-      heaviside.setDiscontinuity(crack);
-      heaviside.setModel(this.getModel());
-
-    }
+    // }
 
     for (Node node : nodesToBeEnriched) {
 
@@ -3076,16 +3091,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       spv.addPointValue("D0");
       spv.addPointValue("D1");
 
-      if (mode == 3) {
-        spv.addPointValue("D2");
-      }
-
       node.setNodeValues(Node.DOF_LABELS_ERROR, spv);
 
     }
   }
 
-  
   /**
    * This method selects the nodes to be enriched with the branch functions.
    * 
@@ -3094,16 +3104,39 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public ArrayList<Node> selectBranchFunctionsNodes() {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+    // pegar nós com GL - Nós com GL - nós já enriquecidos com heaviside
     if (this.isEnrichedGlobalProblem()) {
-      nodesToBeEnriched = this.getNodesEnrichedWithGL();
+      ArrayList<Node> nodesWithGL = this.getNodesEnrichedWithGL();
+      ArrayList<Node> nodesWithHeaviside = this.selectHeavisideNodes();
+      for (Node n : nodesWithGL) {
+        if (!nodesWithHeaviside.contains(n)) {
+          nodesToBeEnriched.add(n);
+        }
+
+      }
+
     }
 
     else {
 
       // Nodes enriched with Heaviside or crack funcions:
-      nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
+      nodesToBeEnriched = this.getNodesEnrichedWithCrackFunctions();
 
     }
+    nodesToBeEnriched.trimToSize();
+    return nodesToBeEnriched;
+  }
+
+  /**
+   * This method selects the nodes to be enriched with the branch functions.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Node> selectHeavisideNodes() {
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+    nodesToBeEnriched = this.getNodesEnrichedWithHeavisideFunctions();
+
     nodesToBeEnriched.trimToSize();
     return nodesToBeEnriched;
   }
@@ -3154,6 +3187,71 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       }
     }
     nodesToBeEnriched.trimToSize();
+
+    return nodesToBeEnriched;
+  }
+
+  /**
+   * Returns the node enriched with Heaviside or crack enrichment functions.
+   * 
+   * @author Gabriela Fonseca
+   * @return
+   */
+  public ArrayList<Node> getNodesEnrichedWithCrackFunctions() {
+
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+
+    // The nodes previously enriched with crack enrichment functions:
+    ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
+
+    if (nodesEnrichedWithCrackEnr.size() != 0) {
+
+      for (Node aux2 : nodesEnrichedWithCrackEnr) {
+        if (!nodesToBeEnriched.contains(aux2)) {
+          nodesToBeEnriched.add(aux2);
+        }
+      }
+    }
+
+    ArrayList<Node> nodesEnrichedWithCrackEnrFirst = crack.getEnrichedNodesByCrackEnrFirstPoint();
+
+    if (nodesEnrichedWithCrackEnrFirst.size() != 0) {
+
+      for (Node aux3 : nodesEnrichedWithCrackEnrFirst) {
+        if (!nodesToBeEnriched.contains(aux3)) {
+          nodesToBeEnriched.add(aux3);
+        }
+      }
+    }
+    nodesToBeEnriched.trimToSize();
+
+    return nodesToBeEnriched;
+  }
+
+  /**
+   * Returns the node enriched with Heaviside or crack enrichment functions.
+   * 
+   * @author Gabriela Fonseca
+   * @return
+   */
+  public ArrayList<Node> getNodesEnrichedWithHeavisideFunctions() {
+
+    ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
+
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+
+    // The nodes previously enriched with the Heaviside function:
+    ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
+    if (nodesEnrichedWithHeaviside.size() != 0) {
+      for (Node aux1 : nodesEnrichedWithHeaviside) {
+
+        if (!nodesToBeEnriched.contains(aux1)) {
+          nodesToBeEnriched.add(aux1);
+        }
+      }
+    }
 
     return nodesToBeEnriched;
   }
@@ -3624,22 +3722,12 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double XcrackTip = 0.0;
     double YcrackTip = 0.0;
 
-    if (this.enrichedGlobalProblem) {
-
-      CrackErrorEstimation crackEnrichedGlP = model.getCrackErrorEstimation().get(0);
-
-      theta0 = crackEnrichedGlP.getLastTheta0();
-      XcrackTip = crackEnrichedGlP.getLastPoint().getX();
-      YcrackTip = crackEnrichedGlP.getLastPoint().getY();
-
-    } else {
 
       NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
 
       theta0 = crack.getLastTheta0();
       XcrackTip = crack.getLastPoint().getX();
       YcrackTip = crack.getLastPoint().getY();
-    }
 
     double Xp = cartesianCoordinates.getElement(0);
     double Yp = cartesianCoordinates.getElement(1);
@@ -3913,13 +4001,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     this.enrichedGlobalProblem = enrichedGlobalProblem;
   }
 
-  public CrackErrorEstimation getCrackInEnrichedGlobalProblem() {
-    return crackInEnrichedGlobalProblem;
-  }
-
-  public void setCrackInEnrichedGlobalProblem(CrackErrorEstimation crackInEnrichedGlobalProblem) {
-    this.crackInEnrichedGlobalProblem = crackInEnrichedGlobalProblem;
-  }
 
   public boolean isAsymptoticProblem() {
     return asymptoticProblem;

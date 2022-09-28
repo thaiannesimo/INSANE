@@ -66,7 +66,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   // BEGIN ATTRIBUTES
 
-
   static final String SUB_PATH = File.separator + "";
 
   public ArrayList<Double> goalOrientedLocalKI = new ArrayList<Double>();
@@ -87,7 +86,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   private int selectedNodesNumber = 0;
   ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
 
- 
   // END ATTRIBUTES
 
   // # BEGIN METHODS #
@@ -100,8 +98,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
-
-   
 
     // ADAPTIVE LEFM:
     if (this.adaptiveLEFMAnalysis) {
@@ -156,7 +152,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (this.isCoupledAdaptivity()) {
           this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivity();
         } else {
-          this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupled();
+          this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupledLastCycle();
         }
       }
 
@@ -620,6 +616,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
+    
+    
 
     if (!this.isOneCycle()) {
       do {
@@ -824,6 +822,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       sendMessage();
     }
 
+    this.localProblemAdaptivityOnlyCrackUncoupled();
+
     // *********************************** ENRICHED GLOBAL PROBLEM
     // ***********************************
 
@@ -836,36 +836,376 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.calculateEnrichedGlobalProblemError();
 
     // SOLVING THE DUAL PROBLEM:
-    try {
-      this.solveDualEnrichedGlobalProblem();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
 
-    // Estimated error:
-    this.calculateDualEnrichedGlobalProblemError();
+    if (this.getMode() == 3 && !this.isTracao()) {
 
-    // GRATSCH AND BATHE TEST:
-    this.getSifsGratschBathe();
+      this.setkIErrorEstimation(true);
+      this.setkIIErrorEstimation(false);
 
-    this.resetPrimalProblemKeys();
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
 
-    // CALCULATING THE GOAL ORIENTED ERROR:
-    double goalOrientedError = 0.0;
-    try {
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
 
-      goalOrientedError = this.calculateGoalOrientedEstimatedError();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-    if (this.iskIErrorEstimation()) {
-      System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // -------------KII
+
+      this.setkIErrorEstimation(false);
+      this.setkIIErrorEstimation(true);
+
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
     } else {
-      System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+
+      // MODE I:
+      this.setkIErrorEstimation(true);
+      try {
+        try {
+          this.solveDualEnrichedGlobalProblem();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+
+        // GRATSCH AND BATHE TEST:
+        this.getSifsGratschBathe();
+
+        // Estimated error:
+        this.calculateDualEnrichedGlobalProblemError();
+
+        this.resetPrimalProblemKeys();
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
     }
 
     if (this.isWriteOutputFile()) {
       sendMessage();
+    }
+
+    if (this.isLatexFigures()) {
+      this.printLatexGlobalProblem();
+    }
+
+    this.resetPrimalProblemKeys();
+
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    if (!this.isOneCycle()) {
+      do {
+
+        System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        // Erases the additional degrees of freedom due to crack propagation or
+        // global-local
+        // cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+          ((GlobalSetuperGfem) globalSetuper).eraseInteractionIntegralElementsDualEnrichedGlobalModel();
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+          if (this.isStableGlobalLocalEnrichment()) {
+            ((GlobalSetuperGfem) globalSetuper).eraseNodalStableMultipliers();
+          }
+
+        }
+
+        // *********************************** LOCAL PROBLEM
+        // ***********************************
+
+        // SOLVING THE LOCAL PROBLEM
+
+        // SOLVING THE LOCAL PROBLEM
+        if (this.isAdaptiveLocalDomain()) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+          
+          this.addAdaptiveEnrichmentsFromPreviousCycle();
+
+          // Adds the initial notch for the first crack propagation step:
+          if (this.stepNumber == 0) {
+            ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+          } else if (this.stepNumber != 0) {
+            // Adds all the crack segments for the current propagation step:
+            this.addAllCracks();
+          }
+
+        }
+        // SOLVING THE LOCAL PROBLEM
+       
+        this.solveLocalProblem();
+
+        ((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).clearErrorDofsZZBD();
+        this.calculateLocalProblemError();
+
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        this.localProblemAdaptivityOnlyCrackUncoupled();
+
+        // *********************************** ENRICHED GLOBAL PROBLEM
+        // ***********************************
+
+        this.solveEnrichedGlobalProblem();
+
+        // SIFs:
+        this.calculateStressIntensityFactorsGlobalModel();
+
+        this.calculateEnrichedGlobalProblemError();
+
+        // SOLVING THE DUAL PROBLEM:
+
+        if (this.getMode() == 3 && !this.isTracao()) {
+
+          this.setkIErrorEstimation(true);
+          this.setkIIErrorEstimation(false);
+
+          try {
+            this.solveDualEnrichedGlobalProblem();
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+          // GRATSCH AND BATHE TEST:
+          this.getSifsGratschBathe();
+
+          // Estimated error:
+          this.calculateDualEnrichedGlobalProblemError();
+
+          this.resetPrimalProblemKeys();
+          try {
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+          // -------------KII
+
+          this.setkIErrorEstimation(false);
+          this.setkIIErrorEstimation(true);
+
+          try {
+            this.solveDualEnrichedGlobalProblem();
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+          // GRATSCH AND BATHE TEST:
+          this.getSifsGratschBathe();
+
+          // Estimated error:
+          this.calculateDualEnrichedGlobalProblemError();
+
+          this.resetPrimalProblemKeys();
+          try {
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+        } else {
+          this.setkIErrorEstimation(true);
+          // MODE I:
+          try {
+            try {
+              this.solveDualEnrichedGlobalProblem();
+            } catch (Exception e) {
+              e.printStackTrace();
+            }
+
+            // GRATSCH AND BATHE TEST:
+            this.getSifsGratschBathe();
+
+            // Estimated error:
+            this.calculateDualEnrichedGlobalProblemError();
+
+            this.resetPrimalProblemKeys();
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+        }
+
+        if (this.isWriteOutputFile()) {
+          sendMessage();
+        }
+
+        if (this.isLatexFigures()) {
+          this.printLatexGlobalProblem();
+        }
+
+        this.resetPrimalProblemKeys();
+
+        // Updates the cycle number:
+        this.cycleNumber = this.cycleNumber + 1;
+
+      } while (this.cycleNumber < this.getNumberOfCycles());
+    }
+
+
+    this.printCyclesGoalOriented_Global();
+  }
+
+  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupledLastCycle() {
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    // Adds the initial notch for the first crack propagation step:
+    ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    // SOLVING THE LOCAL PROBLEMA
+    this.setInitialPolyOrder();
+    this.solveLocalProblem();
+
+    this.calculateLocalProblemError();
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    this.solveEnrichedGlobalProblem();
+
+    // SIFs:
+    this.calculateStressIntensityFactorsGlobalModel();
+
+    // Estimated error:
+    this.calculateEnrichedGlobalProblemError();
+
+ // SOLVING THE DUAL PROBLEM:
+
+    if (this.getMode() == 3 && !this.isTracao()) {
+
+      this.setkIErrorEstimation(true);
+      this.setkIIErrorEstimation(false);
+
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // -------------KII
+
+      this.setkIErrorEstimation(false);
+      this.setkIIErrorEstimation(true);
+
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+    } else {
+
+      // MODE I:
+      this.setkIErrorEstimation(true);
+      try {
+        try {
+          this.solveDualEnrichedGlobalProblem();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+
+        // GRATSCH AND BATHE TEST:
+        this.getSifsGratschBathe();
+
+        // Estimated error:
+        this.calculateDualEnrichedGlobalProblemError();
+
+        this.resetPrimalProblemKeys();
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    if (this.isLatexFigures()) {
+      this.printLatexGlobalProblem();
     }
 
     this.resetPrimalProblemKeys();
@@ -919,34 +1259,88 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         this.calculateEnrichedGlobalProblemError();
 
-        // SOLVING THE DUAL PROBLEM:
-        try {
-          this.solveDualEnrichedGlobalProblem();
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
+     // SOLVING THE DUAL PROBLEM:
 
-        this.calculateDualEnrichedGlobalProblemError();
-        this.getSifsGratschBathe();
+        if (this.getMode() == 3 && !this.isTracao()) {
 
-        this.resetPrimalProblemKeys();
+          this.setkIErrorEstimation(true);
+          this.setkIIErrorEstimation(false);
 
-        // CALCULATING THE GOAL ORIENTED ERROR:
-        double goalOrientedError2 = 0.0;
-        try {
-          goalOrientedError2 = this.calculateGoalOrientedEstimatedError();
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
+          try {
+            this.solveDualEnrichedGlobalProblem();
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
 
-        if (this.iskIErrorEstimation()) {
-          System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError2);
+          // GRATSCH AND BATHE TEST:
+          this.getSifsGratschBathe();
+
+          // Estimated error:
+          this.calculateDualEnrichedGlobalProblemError();
+
+          this.resetPrimalProblemKeys();
+          try {
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+          // -------------KII
+
+          this.setkIErrorEstimation(false);
+          this.setkIIErrorEstimation(true);
+
+          try {
+            this.solveDualEnrichedGlobalProblem();
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
+          // GRATSCH AND BATHE TEST:
+          this.getSifsGratschBathe();
+
+          // Estimated error:
+          this.calculateDualEnrichedGlobalProblemError();
+
+          this.resetPrimalProblemKeys();
+          try {
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+
         } else {
-          System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError2);
+          this.setkIErrorEstimation(true);
+          // MODE I:
+          try {
+            try {
+              this.solveDualEnrichedGlobalProblem();
+            } catch (Exception e) {
+              e.printStackTrace();
+            }
+
+            // GRATSCH AND BATHE TEST:
+            this.getSifsGratschBathe();
+
+            // Estimated error:
+            this.calculateDualEnrichedGlobalProblemError();
+
+            this.resetPrimalProblemKeys();
+            double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+            System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
         }
 
         if (this.isWriteOutputFile()) {
           sendMessage();
+        }
+
+        if (this.isLatexFigures()) {
+          this.printLatexGlobalProblem();
         }
 
         this.resetPrimalProblemKeys();
@@ -956,10 +1350,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       } while (this.cycleNumber < this.getNumberOfCycles());
     }
+//    this.printCyclesGoalOriented_Global();
+    this.localProblemAdaptivityOnlyCrackUncoupledLastCycle();
 
-    this.localProblemAdaptivityOnlyCrackUncoupled();
-
-    this.printCyclesGoalOriented_Global();
+   
   }
 
   /**
@@ -2264,67 +2658,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           // GOAL ORIENTED KI:
 
           double goalOrientedKI = this.goalOrientedGlobalKI.get(i);
-          
+
           int ngl = this.nglGlobal.get(i);
           int nglLocal = this.nglLocal.get(i);
           double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-          System.out
-              .println(ngl + " "  + nglLocal + " " +kI + " " + qEKI + " " + kIerror + " "+ relativeExactError+ " " + exactRelativeErrorLocalProblem + " " + thetaGlobal + " " + thetaLocal+ " " + goalOrientedKI);
-//        }
-
-//          // ADAP GLOBAL:
-//          if (this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
-//          }
-//
-//          // SEM ADAP:
-//          else if (!this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            // int nglLocal = this.nglLocal.get(i);
-//            // double exactRelativeErrorLocalProblem =
-//            // this.exactRelativeErrorsLocalProblem.get(i);
-//            // double effectivityIndexLocal =
-//            // this.effectivityIndexesLocalProblem.get(i);
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + effectivityIndexLocal +
-//            // " " + ngl + " " + kI + " " + qEKI + " " + kIerror + " " +
-//            // relativeExactError + " "
-//            // + thetaGlobal + " " + goalOrientedKI);
-//            // System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror
-//            // + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKI);
-//
-//            int nglLocal = this.nglLocal.get(i);
-//            double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-//
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + kI + " " + qEKI + " " +
-//            // kIerror + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKI);
-//
-//            System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
-//          }
-//
-//          // ADAP GLOBAL E LOCAL:
-//          else if (this.isGlobalProblemAdaptivity() && this.isLocalProblemAdaptivity()) {
-            
-//
-//          // ADAP LOCAL:
-//          else if (!this.isGlobalProblemAdaptivity() && this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            int nglLocal = this.nglLocal.get(i);
-//            double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-//            // double effectivityIndexLocal =
-//            // this.effectivityIndexesLocalProblem.get(i);
-//
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + kI + " " + qEKI + " " +
-//            // kIerror + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKI);
-//
-//            System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
-//          }
+          System.out.println(ngl + " " + nglLocal + " " + kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + exactRelativeErrorLocalProblem + " " + thetaGlobal + " " + thetaLocal + " "
+              + goalOrientedKI);
+//          System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKI);
 
         }
 
@@ -2349,70 +2689,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           int ngl = this.nglGlobal.get(i);
           int nglLocal = this.nglLocal.get(i);
           double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-          System.out
-              .println(ngl + " "  + nglLocal + " " +kII + " " + qEKII + " " + kIIerror + " "+ relativeExactError+ " " + exactRelativeErrorLocalProblem + " " + thetaGlobal + " " + thetaLocal+ " " + goalOrientedKII);
-//        }
+          System.out.println(ngl + " " + nglLocal + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + exactRelativeErrorLocalProblem + " " + thetaGlobal + " " + thetaLocal
+              + " " + goalOrientedKII);
 
-//          // ADAP GLOBAL:
-//          if (this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
-//          }
-//
-//          // SEM ADAP:
-//          else if (!this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            // int nglLocal = this.nglLocal.get(i);
-//            // double exactRelativeErrorLocalProblem =
-//            // this.exactRelativeErrorsLocalProblem.get(i);
-//            // double effectivityIndexLocal =
-//            // this.effectivityIndexesLocalProblem.get(i);
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + effectivityIndexLocal +
-//            // " " + ngl + " " + kI + " " + qEKI + " " + kIerror + " " +
-//            // relativeExactError + " "
-//            // + thetaGlobal + " " + goalOrientedKI);
-//            // System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror
-//            // + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKI);
-//
-//            int nglLocal = this.nglLocal.get(i);
-//            double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-//
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + kII + " " + qEKII + " " +
-//            // kIIerror + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKII);
-//            System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
-//          }
-//
-//          // ADAP GLOBAL E LOCAL:
-//          else if (this.isGlobalProblemAdaptivity() && this.isLocalProblemAdaptivity()) {
-//            int ngl = this.nglGlobal.get(i);
-//            int nglLocal = this.nglLocal.get(i);
-//            double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-//            System.out
-//                .println(nglLocal + " " + exactRelativeErrorLocalProblem + " " + ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
-//          }
-//
-//          // ADAP LOCAL:
-//          else if (!this.isGlobalProblemAdaptivity() && this.isLocalProblemAdaptivity()) {
-//
-//            int ngl = this.nglGlobal.get(i);
-//            int nglLocal = this.nglLocal.get(i);
-//            double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(i);
-//            // double effectivityIndexLocal =
-//            // this.effectivityIndexesLocalProblem.get(i);
-//
-//            System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
-//
-//            // System.out.println(nglLocal + " " +
-//            // exactRelativeErrorLocalProblem + " " + kII + " " + qEKII + " " +
-//            // kIIerror + " " + relativeExactError + " " + thetaGlobal + " " +
-//            // goalOrientedKII);
-//          }
+//          System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeExactError + " " + thetaGlobal + " " + goalOrientedKII);
 
         }
+
+//        for (int a = 0; a < this.exactRelativeErrorsLocalProblem.size(); a++) {
+//          double thetaLocal = this.effectivityIndexesLocalProblem.get(a);
+//          double exactRelativeErrorLocalProblem = this.exactRelativeErrorsLocalProblem.get(a);
+//          int nglLocal = this.nglLocal.get(a);
+//
+//          System.out.println(nglLocal + " " + thetaLocal + " " + exactRelativeErrorLocalProblem);
+//        }
 
       }// end of Mode 3
 
@@ -2550,26 +2840,29 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         int ngl = this.nglGlobal.get(i);
 
-        if (this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-          System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError + " " + goalOrientedKI);
+        // if (this.isGlobalProblemAdaptivity() &&
+        // !this.isLocalProblemAdaptivity()) {
+        // System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " "
+        // + relativeEstimatedError + " " + goalOrientedKI);
+        //
+        // } else if (this.isLocalProblemAdaptivity()) {
 
-        } else if (this.isLocalProblemAdaptivity()) {
+        double relativeEstimatedErrorLocal = this.getEstimatedRelativeErrorsLocalProblem().get(i);
+        int nglLocal = this.nglLocal.get(i);
+        System.out.println(ngl + " " + nglLocal + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError + " " + relativeEstimatedErrorLocal + " " + goalOrientedKI);
 
-          double relativeEstimatedErrorLocal = this.getEstimatedRelativeErrorsLocalProblem().get(i);
-          int nglLocal = this.nglLocal.get(i);
-          System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError + " " + " - " + goalOrientedKI);
+        // System.out.println(nglLocal + " " + relativeEstimatedErrorLocal + "
+        // " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError
+        // + " " + goalOrientedKI);
 
-          // System.out.println(nglLocal + " " + relativeEstimatedErrorLocal + "
-          // " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError
-          // + " " + goalOrientedKI);
-
-        } else {
-          System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedError + " " + " - " + goalOrientedKI);
-
-          // System.out.println(nglGlobal + " " + kI + " " + qEKI + " " +
-          // kIerror + " " + relativeEstimatedError + " " + goalOrientedKI);
-
-        }
+        // } else {
+        // System.out.println(ngl + " " + kI + " " + qEKI + " " + kIerror + " "
+        // + relativeEstimatedError + " " + " - " + goalOrientedKI);
+        //
+        // // System.out.println(nglGlobal + " " + kI + " " + qEKI + " " +
+        // // kIerror + " " + relativeEstimatedError + " " + goalOrientedKI);
+        //
+        // }
       }
 
       // PRINTING KII
@@ -2586,26 +2879,29 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         int ngl = this.nglGlobal.get(i);
 
-        if (this.isGlobalProblemAdaptivity() && !this.isLocalProblemAdaptivity()) {
-          System.out.println(nglGlobal + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeEstimatedError + " " + goalOrientedKII);
+        // if (this.isGlobalProblemAdaptivity() &&
+        // !this.isLocalProblemAdaptivity()) {
+        // System.out.println(nglGlobal + " " + kII + " " + qEKII + " " +
+        // kIIerror + " " + relativeEstimatedError + " " + goalOrientedKII);
+        //
+        // } else if (this.isLocalProblemAdaptivity()) {
 
-        } else if (this.isLocalProblemAdaptivity()) {
+        double relativeEstimatedErrorLocal = this.getEstimatedRelativeErrorsLocalProblem().get(i);
+        int nglLocal = this.nglLocal.get(i);
+        System.out.println(ngl + " " + nglLocal + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeEstimatedError + " " + relativeEstimatedErrorLocal + " " + goalOrientedKII);
 
-          double relativeEstimatedErrorLocal = this.getEstimatedRelativeErrorsLocalProblem().get(i);
-          int nglLocal = this.nglLocal.get(i);
-          System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeEstimatedError + " " + " - " + goalOrientedKII);
+        // System.out.println(nglLocal + " " + relativeEstimatedErrorLocal + "
+        // " + kII + " " + qEKII + " " + kIIerror + " " +
+        // relativeEstimatedError + " " + goalOrientedKII);
 
-          // System.out.println(nglLocal + " " + relativeEstimatedErrorLocal + "
-          // " + kII + " " + qEKII + " " + kIIerror + " " +
-          // relativeEstimatedError + " " + goalOrientedKII);
-
-        } else {
-          System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + " " + relativeEstimatedError + " " + " - " + goalOrientedKII);
-
-          // System.out.println(nglGlobal + " " + kII + " " + qEKII + " " +
-          // kIIerror + " " + relativeEstimatedError + " " + goalOrientedKII);
-
-        }
+        // } else {
+        // System.out.println(ngl + " " + kII + " " + qEKII + " " + kIIerror + "
+        // " + relativeEstimatedError + " " + " - " + goalOrientedKII);
+        //
+        // // System.out.println(nglGlobal + " " + kII + " " + qEKII + " " +
+        // // kIIerror + " " + relativeEstimatedError + " " + goalOrientedKII);
+        //
+        // }
 
       }
     } // end of loop cisalhamento
@@ -2626,7 +2922,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         double qEKI = 9.38125832 - kI;
         double kIerror = qEKI / 9.38125832;
 
-        System.out.println(ngl + " " + nglLocal + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedErrorLocal + " " + relativeEstimatedError + " "  + goalOrientedKI);
+        System.out.println(ngl + " " + nglLocal + " " + kI + " " + qEKI + " " + kIerror + " " + relativeEstimatedErrorLocal + " " + relativeEstimatedError + " " + goalOrientedKI);
 
       }
 
@@ -3347,7 +3643,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-    // if (!this.isCoupledAdaptivity()) {
+     if (this.isCoupledAdaptivity()) {
     this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
 
     if (this.isLins2019()) {
@@ -3358,7 +3654,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.estEnergyErrorsLocal.add(this.zz_LocalProblem.getGlobalEstError());
       this.exactEnergyErrorsLocal.add(this.zz_LocalProblem.getGlobalExactError());
     }
-    // }
+     }
 
   }
 
@@ -4341,6 +4637,101 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   }
 
   public void localProblemAdaptivityOnlyCrackUncoupled() {
+//    ((GlobalSetuperGfem) globalSetuper).setStep2();
+//    ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+//    if (this.isStableGlobalLocalEnrichment()) {
+//      ((GlobalSetuperGfem) globalSetuper).eraseNodalStableMultipliers();
+//    }
+
+    System.out.println("\n\n ************** STARTING THE ADAPTIVE PROCEDURE **************");
+
+    Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    this.initEnrichedNodesList();
+
+    int iterMax = this.getIterMax();
+
+    int iter = 0;
+
+    do {
+      iter++;
+      System.out.println("\n\n ********************** ITERATION NUMBER " + iter + " **********************");
+
+      // Cleaning some variables from the previous iteration:
+      if (this.isOneLayerEnrichment()) {
+        this.selectedNodesNumber = 0;
+        for (Node n : this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList()) {
+          n.setEnrichedCurrentIteration(false);
+        }
+
+        this.currentEnrichedNodes.clear();
+      }
+
+      // Searching for nodes to be enriched, with the initial value of v:
+      ArrayList<Node> selectedClouds = this.selectLargerErrorVertices();
+
+      ArrayList<Node> selectedCloudsChecked = new ArrayList<Node>();
+
+      selectedCloudsChecked = selectedClouds;
+
+      // Printing the clouds:
+      System.out.println("\nSelected clouds - largest errors:");
+      for (Node n : selectedCloudsChecked) {
+        System.out.println(n.getLabel());
+      }
+
+      System.out.println("Selecting nodes with crack functions:");
+      ArrayList<Node> newNodeslist = this.addAditionalLayer(selectedCloudsChecked);
+
+      newNodeslist = this.checkCrackFunctionsEnrichment(newNodeslist);
+
+      ArrayList<Node> newNodeslist2 = new ArrayList<Node>();
+      System.out.println("Removing boundary nodes...");
+      ArrayList<Vertex> boundaryNodes = this.getGlobalLocalDataManager().getModelBoundaryVertices(localModel);
+
+      for (Node node : newNodeslist) {
+        int cont = 0;
+        for (Vertex v : boundaryNodes) {
+          if (v.getCoords().isTheSame(node.getPoint())) {
+            cont++;
+            break;
+          }
+        }
+
+        if (cont == 0) {
+          newNodeslist2.add(node);
+        }
+
+      }
+
+      this.enrichWithCrackFunctions(newNodeslist2);
+
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+      this.solveLocalProblem();
+      this.calculateLocalProblemError();
+      
+        this.estimatedRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeEstimatedError());
+
+        if (this.isLins2019()) {
+          this.exactRelativeErrorsLocalProblem.add(zz_LocalProblem.getRelativeExactError());
+
+          this.effectivityIndexesLocalProblem.add(zz_LocalProblem.getEffectivityIndex());
+
+          this.estEnergyErrorsLocal.add(this.zz_LocalProblem.getGlobalEstError());
+          this.exactEnergyErrorsLocal.add(this.zz_LocalProblem.getGlobalExactError());
+        }
+
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+      }
+
+      this.printLatexLocalProblem();
+
+    } while (iter < iterMax);
+
+  }
+
+  public void localProblemAdaptivityOnlyCrackUncoupledLastCycle() {
     ((GlobalSetuperGfem) globalSetuper).setStep2();
     ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
     if (this.isStableGlobalLocalEnrichment()) {
@@ -4424,34 +4815,88 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     this.calculateEnrichedGlobalProblemError();
 
-    // SOLVING THE DUAL PROBLEM:
-    try {
-      this.solveDualEnrichedGlobalProblem();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+ // SOLVING THE DUAL PROBLEM:
 
-    this.calculateDualEnrichedGlobalProblemError();
-    this.getSifsGratschBathe();
+    if (this.getMode() == 3 && !this.isTracao()) {
 
-    this.resetPrimalProblemKeys();
+      this.setkIErrorEstimation(true);
+      this.setkIIErrorEstimation(false);
 
-    // CALCULATING THE GOAL ORIENTED ERROR:
-    double goalOrientedError2 = 0.0;
-    try {
-      goalOrientedError2 = this.calculateGoalOrientedEstimatedError();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
 
-    if (this.iskIErrorEstimation()) {
-      System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError2);
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // -------------KII
+
+      this.setkIErrorEstimation(false);
+      this.setkIIErrorEstimation(true);
+
+      try {
+        this.solveDualEnrichedGlobalProblem();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+      // GRATSCH AND BATHE TEST:
+      this.getSifsGratschBathe();
+
+      // Estimated error:
+      this.calculateDualEnrichedGlobalProblemError();
+
+      this.resetPrimalProblemKeys();
+      try {
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
     } else {
-      System.out.println("\n\nGOAL ORIENTED (KII)= " + goalOrientedError2);
+      this.setkIErrorEstimation(true);
+      // MODE I:
+      try {
+        try {
+          this.solveDualEnrichedGlobalProblem();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+
+        // GRATSCH AND BATHE TEST:
+        this.getSifsGratschBathe();
+
+        // Estimated error:
+        this.calculateDualEnrichedGlobalProblemError();
+
+        this.resetPrimalProblemKeys();
+        double goalOrientedError = this.calculateGoalOrientedEstimatedError();
+        System.out.println("\n\nGOAL ORIENTED (KI)= " + goalOrientedError);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
     }
 
     if (this.isWriteOutputFile()) {
       sendMessage();
+    }
+
+    if (this.isLatexFigures()) {
+      this.printLatexGlobalProblem();
     }
 
     this.resetPrimalProblemKeys();
@@ -7958,22 +8403,21 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double y2Latex = -0.5 + 20.0 * (p2.getY());
       double y3Latex = -0.5 + 20.0 * (p3.getY());
       double y4Latex = -0.5 + 20.0 * (p4.getY());
-      
+
       BigDecimal x1Latexbd = new BigDecimal(x1Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal x2Latexbd = new BigDecimal(x2Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal x3Latexbd = new BigDecimal(x3Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal x4Latexbd = new BigDecimal(x4Latex).setScale(3, RoundingMode.HALF_EVEN);
-      
+
       BigDecimal y1Latexbd = new BigDecimal(y1Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal y2Latexbd = new BigDecimal(y2Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal y3Latexbd = new BigDecimal(y3Latex).setScale(3, RoundingMode.HALF_EVEN);
       BigDecimal y4Latexbd = new BigDecimal(y4Latex).setScale(3, RoundingMode.HALF_EVEN);
 
-
-      System.out.println("\\draw [black](axis cs:" + x1Latexbd.doubleValue() + "," + y1Latexbd.doubleValue() + ") -- (axis cs:" +  x2Latexbd.doubleValue() + "," +  y2Latexbd.doubleValue() + ");");
-      System.out.println("\\draw [black](axis cs:" + x2Latexbd.doubleValue() + "," +  y2Latexbd.doubleValue() + ") -- (axis cs:" + x3Latexbd + "," +  y3Latexbd.doubleValue() + ");");
-      System.out.println("\\draw [black](axis cs:" + x3Latexbd.doubleValue() + "," +  y3Latexbd.doubleValue() + ") -- (axis cs:" + x4Latexbd + "," +  y4Latexbd.doubleValue() + ");");
-      System.out.println("\\draw [black](axis cs:" + x4Latexbd.doubleValue() + "," +  y4Latexbd.doubleValue() + ") -- (axis cs:" + x1Latexbd + "," +  y1Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x1Latexbd.doubleValue() + "," + y1Latexbd.doubleValue() + ") -- (axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ") -- (axis cs:" + x3Latexbd + "," + y3Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x3Latexbd.doubleValue() + "," + y3Latexbd.doubleValue() + ") -- (axis cs:" + x4Latexbd + "," + y4Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x4Latexbd.doubleValue() + "," + y4Latexbd.doubleValue() + ") -- (axis cs:" + x1Latexbd + "," + y1Latexbd.doubleValue() + ");");
     }
 
     //
@@ -8076,7 +8520,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           }
         }
       }
-      //
+      // order=0
       else {
         ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
 
@@ -8087,6 +8531,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
                 System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
               } else {
                 System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              }
+
+            } else if (e.getClass().getSimpleName().equals(DiscontinuousEnrichment.class.getSimpleName())) {
+              if (this.isMesh10()) {
+                System.out.println("\\node[fill= green" + ",circle,scale=0.7] at (axis cs:" + xLatex + "," + yLatex + ") {};");
+              } else {
+                System.out.println("\\node[fill= green" + ",circle,scale=0.3] at (axis cs:" + xLatex + "," + yLatex + ") {};");
               }
 
             }
@@ -8542,7 +8993,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setCycleNumber(int cycleNumber) {
     this.cycleNumber = cycleNumber;
   }
-
 
   // # END METHODS #
 
