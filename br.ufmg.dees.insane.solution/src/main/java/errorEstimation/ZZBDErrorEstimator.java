@@ -13,6 +13,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackErrorEstimation;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchFunctionsEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
@@ -112,7 +114,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   private boolean enrichedGlobalProblem;
 
-
   /**
    * Asymptotic problem from Lins (2019)
    */
@@ -185,7 +186,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.clearErrorDOFS();
     }
     // já ficam armazenados na classe node:
-    this.enrichWithHeavisideFunctions();
+//    this.enrichWithHeavisideFunctions();
     this.enrichWithBranchFunctions();
 
     this.enrichWithPolynomials();
@@ -211,6 +212,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // DUAL PROBLEM:
     // Only the Fd vector needs to be recalculated:
     if (this.isDualProblem()) {
+
+      System.out.println("ZZ-BD DUAL: Assembling Fd...");
       this.assembleFd();
       System.out.println("Calculating nodal parameters...");
       this.calculateNodalParameters();
@@ -224,8 +227,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     else {
       // Measuring the time:
       long startTime = System.currentTimeMillis();
-      System.out.println("\n\n*********** ZZ-BD ERROR ESTIMATOR ***********");
-      System.out.println("*** Starting the error calculation... *** \n");
+      System.out.println("\n*********** ZZ-BD ERROR ESTIMATOR ***********");
+      System.out.println("*** Starting the error calculation... *** ");
 
       // Initializing the equations:
 
@@ -281,7 +284,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       // Relative error:
 
       double relativeError = this.getGlobalEstimatedRelativeError();
-      System.out.println("\nRelative global error (estimated) = " + relativeError);
+      System.out.println("Relative global error (estimated) = " + relativeError);
       this.setRelativeEstimatedError(relativeError);
 
       // Relative exact error:
@@ -3012,24 +3015,27 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     BranchFunctionsEnrichment branchFunctions = new BranchFunctionsEnrichment();
     branchFunctions.setLabel("BranchFunction");
 
-    if (this.isEnrichedGlobalProblem()) {
-      CrackErrorEstimation crack = this.model.getCrackErrorEstimation().get(0);
+    // if (this.isEnrichedGlobalProblem()) {
+    // CrackErrorEstimation crack = this.model.getCrackErrorEstimation().get(0);
+    //
+    //
+    //
+    // branchFunctions.setCrackTip(crack.getLastPoint());
+    // branchFunctions.setTheta0(crack.getLastTheta0());
+    // mode = crack.getFractureMode();
+    //
+    // }
 
-      branchFunctions.setCrackTip(crack.getLastPoint());
-      branchFunctions.setTheta0(crack.getLastTheta0());
-      mode = crack.getFractureMode();
+    // else {
 
-    }
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
+    System.out.println("ZZ-BD: CRACK TIP = " + crack.getLastPoint().getX() + ";  " + crack.getLastPoint().getY());
 
-    else {
+    branchFunctions.setCrackTip(crack.getLastPoint());
+    branchFunctions.setTheta0(crack.getLastTheta0());
+    mode = crack.getFractureMode();
 
-      NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
-
-      branchFunctions.setCrackTip(crack.getLastPoint());
-      branchFunctions.setTheta0(crack.getLastTheta0());
-      mode = crack.getFractureMode();
-
-    }
+    // }
 
     for (Node node : nodesToBeEnriched) {
 
@@ -3069,8 +3075,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     DiscontinuousEnrichment heaviside = new DiscontinuousEnrichment();
     heaviside.setLabel("Heaviside");
 
-
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
 
     heaviside.setDiscontinuity(crack);
     heaviside.setModel(this.getModel());
@@ -3108,11 +3113,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // pegar nós com GL - Nós com GL - nós já enriquecidos com heaviside
     if (this.isEnrichedGlobalProblem()) {
       ArrayList<Node> nodesWithGL = this.getNodesEnrichedWithGL();
-      ArrayList<Node> nodesWithHeaviside = this.selectHeavisideNodes();
+//      ArrayList<Node> nodesWithHeaviside = this.selectHeavisideNodes();
       for (Node n : nodesWithGL) {
-        if (!nodesWithHeaviside.contains(n)) {
+//        if (!nodesWithHeaviside.contains(n)) {
           nodesToBeEnriched.add(n);
-        }
+//        }
 
       }
 
@@ -3121,7 +3126,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     else {
 
       // Nodes enriched with Heaviside or crack funcions:
-      nodesToBeEnriched = this.getNodesEnrichedWithCrackFunctions();
+//      nodesToBeEnriched = this.getNodesEnrichedWithCrackFunctions();
+      nodesToBeEnriched = this.getNodesEnrichedWithCrackAndHeavisideFunctions();
 
     }
     nodesToBeEnriched.trimToSize();
@@ -3151,42 +3157,28 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
 
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+    for (Node node : this.model.getNodesList()) {
+      int cont = 0;
 
-    // The nodes previously enriched with the Heaviside function:
-    ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
-    if (nodesEnrichedWithHeaviside.size() != 0) {
-      for (Node aux1 : nodesEnrichedWithHeaviside) {
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-        if (!nodesToBeEnriched.contains(aux1)) {
-          nodesToBeEnriched.add(aux1);
+      if (!previousEnrichmentType.isEmpty()) {
+
+        for (EnrichmentType enrich : previousEnrichmentType) {
+
+          if (enrich instanceof DiscontinuousEnrichment || enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2) {
+            cont++;
+            break;
+          }
+        }
+      }
+
+      if (cont != 0) {
+        if (!nodesToBeEnriched.contains(node)) {
+          nodesToBeEnriched.add(node);
         }
       }
     }
-
-    // The nodes previously enriched with crack enrichment functions:
-    ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
-
-    if (nodesEnrichedWithCrackEnr.size() != 0) {
-
-      for (Node aux2 : nodesEnrichedWithCrackEnr) {
-        if (!nodesToBeEnriched.contains(aux2)) {
-          nodesToBeEnriched.add(aux2);
-        }
-      }
-    }
-
-    ArrayList<Node> nodesEnrichedWithCrackEnrFirst = crack.getEnrichedNodesByCrackEnrFirstPoint();
-
-    if (nodesEnrichedWithCrackEnrFirst.size() != 0) {
-
-      for (Node aux3 : nodesEnrichedWithCrackEnrFirst) {
-        if (!nodesToBeEnriched.contains(aux3)) {
-          nodesToBeEnriched.add(aux3);
-        }
-      }
-    }
-    nodesToBeEnriched.trimToSize();
 
     return nodesToBeEnriched;
   }
@@ -3201,31 +3193,28 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
 
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+    for (Node node : this.model.getNodesList()) {
+      int cont = 0;
 
-    // The nodes previously enriched with crack enrichment functions:
-    ArrayList<Node> nodesEnrichedWithCrackEnr = crack.getEnrichedNodesByCrackEnrLastPoint();
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-    if (nodesEnrichedWithCrackEnr.size() != 0) {
+      if (!previousEnrichmentType.isEmpty()) {
 
-      for (Node aux2 : nodesEnrichedWithCrackEnr) {
-        if (!nodesToBeEnriched.contains(aux2)) {
-          nodesToBeEnriched.add(aux2);
+        for (EnrichmentType enrich : previousEnrichmentType) {
+
+          if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2) {
+            cont++;
+            break;
+          }
+        }
+      }
+
+      if (cont != 0) {
+        if (!nodesToBeEnriched.contains(node)) {
+          nodesToBeEnriched.add(node);
         }
       }
     }
-
-    ArrayList<Node> nodesEnrichedWithCrackEnrFirst = crack.getEnrichedNodesByCrackEnrFirstPoint();
-
-    if (nodesEnrichedWithCrackEnrFirst.size() != 0) {
-
-      for (Node aux3 : nodesEnrichedWithCrackEnrFirst) {
-        if (!nodesToBeEnriched.contains(aux3)) {
-          nodesToBeEnriched.add(aux3);
-        }
-      }
-    }
-    nodesToBeEnriched.trimToSize();
 
     return nodesToBeEnriched;
   }
@@ -3240,15 +3229,25 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
 
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+    for (Node node : this.model.getNodesList()) {
+      int cont = 0;
 
-    // The nodes previously enriched with the Heaviside function:
-    ArrayList<Node> nodesEnrichedWithHeaviside = crack.getEnrichedNodesByHeaviside();
-    if (nodesEnrichedWithHeaviside.size() != 0) {
-      for (Node aux1 : nodesEnrichedWithHeaviside) {
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-        if (!nodesToBeEnriched.contains(aux1)) {
-          nodesToBeEnriched.add(aux1);
+      if (!previousEnrichmentType.isEmpty()) {
+
+        for (EnrichmentType enrich : previousEnrichmentType) {
+
+          if (enrich instanceof DiscontinuousEnrichment) {
+            cont++;
+            break;
+          }
+        }
+      }
+
+      if (cont != 0) {
+        if (!nodesToBeEnriched.contains(node)) {
+          nodesToBeEnriched.add(node);
         }
       }
     }
@@ -3288,7 +3287,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
 
     ArrayList<Node> nodesToBeEnriched = new ArrayList<Node>();
 
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(0);
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
 
     // if (crack.isLins2019()) {
     //
@@ -3722,12 +3721,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double XcrackTip = 0.0;
     double YcrackTip = 0.0;
 
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
 
-      NewLefmCrackGrowthByGfem crack = this.getModel().getDiscontinuitiesNewLefmCrack().get(0);
-
-      theta0 = crack.getLastTheta0();
-      XcrackTip = crack.getLastPoint().getX();
-      YcrackTip = crack.getLastPoint().getY();
+    theta0 = crack.getLastTheta0();
+    XcrackTip = crack.getLastPoint().getX();
+    YcrackTip = crack.getLastPoint().getY();
 
     double Xp = cartesianCoordinates.getElement(0);
     double Yp = cartesianCoordinates.getElement(1);
@@ -4000,7 +3998,6 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
   public void setEnrichedGlobalProblem(boolean enrichedGlobalProblem) {
     this.enrichedGlobalProblem = enrichedGlobalProblem;
   }
-
 
   public boolean isAsymptoticProblem() {
     return asymptoticProblem;

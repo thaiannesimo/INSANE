@@ -69,6 +69,7 @@ public class NewStressIntensityFactors {
    * The class constructor.
    */
   public NewStressIntensityFactors(IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes, Model model) {
+    System.out.println("New SIFs: - crack tip = " + crackTip.getX());
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
     this.integRadius = integrationRadius;

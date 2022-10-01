@@ -69,12 +69,12 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
-    System.out.println("\nBuilding Local Problem..." + "\n");
-
     HalfEdgeDataStructure localProblemHeds = new HalfEdgeDataStructure();
-    HalfEdgeDataStructure dualLocalProblemHeds = new HalfEdgeDataStructure();
 
-    localProblemHeds = this.getLocalModelTfmHeds();
+    this.getLocalModelTfmHeds();
+
+    System.out.println("\n Building Local Problem...");
+    localProblemHeds = this.simulationManager.getLocalProblemHeds();
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
@@ -85,28 +85,13 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.setUpNumericalIntegrationDataManager(localModel);
     }
 
-    Model dualLocalModel = null;
-
-    if (simulationManager.isGoalOrientedLocal()) {
-      // Dual Local Model:
-      dualLocalModel = LocalProblemParser.translateMeshToModel(dualLocalProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
-          simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-          simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.isKappaCalculation(),
-          simulationManager.isLins2019(), simulationManager.isTransferExactStresses());
-
-      if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
-        this.setUpNumericalIntegrationDataManager((GFemModel) dualLocalModel);
-
-      }
-    }
-
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
 
     localModelsList.trimToSize();
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
-    System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
+    System.out.println("Number of local elements:  " + localModel.getElementsList().size());
 
   }
 
@@ -119,31 +104,29 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void setUpLocalProblem() {
 
-    // Model localModel =
-    // this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
-
-    // for (Node n : localModel.getNodesList()) {
-    // IPoint3d coords = n.getPoint();
-    // if (coords.getX() == 0.5 && coords.getY() == 0.5) {
-    // int dofLabels = n.getNumberOfDegreesOfFreedom();
-
-    // BooleanPointValues newRestraints = new BooleanPointValues();
-    // for (int j = 0; j < dofLabels; j++) {
-    // newRestraints.addPointValue(true);
-    // }
-    // n.setNodeValues(Node.RESTRAINTS, newRestraints);
-    // }
-    // break;
-    // }
-
     // Setting the global element and the boundary information:
     this.setGlobalElementAndBoundaryInfo();
 
-    // this.setGlobalElement();
-    // this.setLocalModelRestraintsDispl();
-
     // Setting the element itself as the local element:
     this.setLocalElementsStage2();
+
+  }
+
+  public void setUpLocalProblemSecondCycle() {
+
+    ((GlobalSetuperGfem) simulationManager.getGlobalSetuper()).eraseInteractionIntegralElementsDualEnrichedGlobalModel();
+    ((GlobalSetuperGfem) simulationManager.getGlobalSetuper()).setStep2();
+    ((GlobalSetuperGfem) simulationManager.getGlobalSetuper()).eraseGlobalLocalDofs();
+    this.removeDegenerations();
+
+    if (this.simulationManager.isStableGlobalLocalEnrichment()) {
+      ((GlobalSetuperGfem) this.simulationManager.getGlobalSetuper()).eraseNodalStableMultipliers();
+    }
+
+    if (this.simulationManager.stepNumber > 0) {
+      // this.simulationManager.setOneCycle(true);
+      ((GlobalLocalCrackPropagationSimulationManager) this.simulationManager).clearLists();
+    }
 
   }
 
@@ -692,21 +675,63 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       // 2.3 GLOBAL ERROR PERCENTAGE
       else if (simulationManager.isAdaptiveLocalDomain()) {
-        globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
+
+        // Sempre calcula no primeiro passo:
+
+        if (this.simulationManager.stepNumber == 0) {
+
+          globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
+           this.simulationManager.setUpdatedLocalProblem(true);
+           System.out.println("***** NEW STEP - UPDATED LOCAL PROBLEM! *****");
+        }
+
+        else {
+
+          // Segundo passo em diante: checar se precisa aumentar
+
+          // Ponta da trinca atualizada:
+          IPoint3d crackTip = this.simulationManager.getCurrentSecondCrackTip();
+
+          ArrayList<Element> globalBoundary = simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements();
+          int cont = 0;
+          for (Element globalBoundaryElement : globalBoundary) {
+
+            ArrayList<IPoint3d> globalVertices = globalBoundaryElement.getVertices2();
+            if (ComputationalGeometry.isPointInPolygon(crackTip, globalVertices)) {
+
+              System.out.println("CRACK TIP (" + crackTip.getX() + " ,  " + crackTip.getY() + ") ON THE BOUNDARY!");
+              globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
+               this.simulationManager.setUpdatedLocalProblem(true);
+              System.out.println("***** UPDATED LOCAL PROBLEM! *****");
+
+              cont++;
+              break;
+
+            }
+          }
+
+          if (cont == 0) {
+            // Mantém-se o mesmo tamanho de problema local:
+            globalElementsForLocalModel = simulationManager.getGlobalLocalDataManager().getLocalDomain();
+
+          }
+
+        }
+
       }
 
     }
 
     // ********** AUTOMATED LEFM:
     else if (simulationManager.isAutomatedLocalModel()) {
-
+      // this.simulationManager.setUpdatedLocalProblem(true);
       globalElementsForLocalModel = this.getGlobalElementsAutomatedLocalModel();
       // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
     }
 
     // ********** PRESCRIBED LOCAL DOMAIN
     else {
-
+      // this.simulationManager.setUpdatedLocalProblem(true);
       ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
       ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
@@ -778,7 +803,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
     // Storing the boundary elements in the data manager:
-    simulationManager.getGlobalLocalDataManager().setBoundaryElements(boundary);
+    simulationManager.getGlobalLocalDataManager().setGlobalBoundaryElements(boundary);
 
     return localDomain;
   }
@@ -791,6 +816,12 @@ public class LocalSetuperGfem extends LocalSetuper {
   public ArrayList<Element> getGlobalElementsAdaptiveTestsA1_A2() {
 
     ArrayList<Element> localDomain = new ArrayList<Element>();
+
+    ArrayList<Element> previousLocalDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();
+    int previousSize = 0;
+    if (previousLocalDomain != null) {
+      previousSize = previousLocalDomain.size();
+    }
 
     ArrayList<Element> enrZone = new ArrayList<Element>();
 
@@ -815,7 +846,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
       // Storing the boundary elements in the data manager:
-      simulationManager.getGlobalLocalDataManager().setBoundaryElements(boundary);
+      simulationManager.getGlobalLocalDataManager().setGlobalBoundaryElements(boundary);
 
     }
     // 2) ENRICHMENT ZONE + 1 LAYER
@@ -845,8 +876,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary2);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary2);
 
     }
     // 3) ENRICHMENT ZONE + 2 LAYERS
@@ -882,8 +913,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary3);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary3);
     }
 
     // 4) ENRICHMENT ZONE + 3 LAYERS
@@ -925,8 +956,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary4);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary4);
     }
 
     // 4) ENRICHMENT ZONE + 4 LAYERS
@@ -974,8 +1005,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary5);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary5);
     }
 
     // ENRICHMENT ZONE + 5 LAYERS
@@ -1029,8 +1060,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary6);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary6);
     }
     // ENRICHMENT ZONE + 6 LAYERS
     else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_6Layers")) {
@@ -1090,8 +1121,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary7);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary7);
     }
 
     // ENRICHMENT ZONE + 7 LAYERS
@@ -1176,8 +1207,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
 
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().clear();
-      simulationManager.getGlobalLocalDataManager().getBoundaryElements().addAll(boundary8);
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(boundary8);
     }
 
     //// Setting the nodes to be enriched with the global-local functions:
@@ -1198,6 +1229,13 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       this.simulationManager.setGlobalEnrichedNodes(enrichedNodes);
 
+    }
+
+    int currentSize = localDomain.size();
+
+    if (currentSize > previousSize) {
+      this.simulationManager.setUpdatedLocalProblem(true);
+      System.out.println("\n\n UPDATED LOCAL DOMAIN!");
     }
 
     return localDomain;
@@ -1245,86 +1283,88 @@ public class LocalSetuperGfem extends LocalSetuper {
       // the
       // data manager:
 
-//      if (this.simulationManager.getGlobalLocalDataManager().getCloudError() == 0.0) {
+      // if (this.simulationManager.getGlobalLocalDataManager().getCloudError()
+      // == 0.0) {
 
-        ArrayList<Element> cloud = new ArrayList<Element>();
-        Element crackElement = this.getCrackTipElement();
+      ArrayList<Element> cloud = new ArrayList<Element>();
+      Element crackElement = this.getCrackTipElement();
 
-        // Crack tip inside an element
-        if (crackElement != null) {
-          cloud.add(crackElement);
+      // Crack tip inside an element
+      if (crackElement != null) {
+        cloud.add(crackElement);
 
-//          for (ElementNode n : crackElement.getIncidence()) {
-//            ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
-//            for (Element auxElem : auxCloud) {
-//              if (!cloud.contains(auxElem)) {
-//                cloud.add(auxElem);
-//
-//              }
-//            }
-//
-//          }
-
-        }
-        // Crack tip lies in a node:
-        else {
-          cloud = this.getCrackNodeCloud();
-
-        }
-        System.out.println("Cloud:");
-        for (Element e : cloud) {
-          System.out.println(e.getLabel());
-        }
-
-        // Simple average: error sum / number of elements
-        cloudError = this.getEstimatedErrorWithoutSquare(cloud);
-
-        cloudError = cloudError / (cloud.size());
-        System.out.println("Cloud error = " + cloudError);
-
-        // if
-        // (this.simulationManager.getGlobalLocalDataManager().getCloudError()
-        // == 0.0) {
-
-        // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+        // for (ElementNode n : crackElement.getIncidence()) {
+        // ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
+        // for (Element auxElem : auxCloud) {
+        // if (!cloud.contains(auxElem)) {
+        // cloud.add(auxElem);
         //
-        // if (this.simulationManager.getMode() == 3) {
-        // this.sortByErrorGoalOrientedMixedMode(enrZoneElements);
-        // } else {
-        // this.sortByErrorGoalOrientedModeI(enrZoneElements);
+        // }
         // }
         //
-        // } else {
-        // this.sortByError(enrZoneElements);
         // }
-        //
-        // Element highestError = enrZoneElements.get(enrZoneElements.size() -
-        // 1);
-        // System.out.println("Maior erro = " + highestError.getLabel());
-        //
-        // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-        //
-        // double cloudError1 = (double)
-        // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
-        // double cloudError2 = (double)
-        // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
-        //
-        // if(cloudError1> cloudError2) {
-        // cloudError = cloudError1;
-        // }else{
-        // cloudError = cloudError2;
-        // }
-        //
-        // else {
-        // cloudError = (double)
-        // highestError.getElementValues(GFemElement.ERROR_ZZBD);
-        // }
-        //
-        // this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
-        // }
-//      } else {
-//        cloudError = this.simulationManager.getGlobalLocalDataManager().getCloudError();
-//      }
+
+      }
+      // Crack tip lies in a node:
+      else {
+        cloud = this.getCrackNodeCloud();
+
+      }
+      System.out.println("Cloud:");
+      for (Element e : cloud) {
+        System.out.println(e.getLabel());
+      }
+
+      // Simple average: error sum / number of elements
+      cloudError = this.getEstimatedErrorWithoutSquare(cloud);
+
+      cloudError = cloudError / (cloud.size());
+      System.out.println("Cloud error = " + cloudError);
+
+      // if
+      // (this.simulationManager.getGlobalLocalDataManager().getCloudError()
+      // == 0.0) {
+
+      // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+      //
+      // if (this.simulationManager.getMode() == 3) {
+      // this.sortByErrorGoalOrientedMixedMode(enrZoneElements);
+      // } else {
+      // this.sortByErrorGoalOrientedModeI(enrZoneElements);
+      // }
+      //
+      // } else {
+      // this.sortByError(enrZoneElements);
+      // }
+      //
+      // Element highestError = enrZoneElements.get(enrZoneElements.size() -
+      // 1);
+      // System.out.println("Maior erro = " + highestError.getLabel());
+      //
+      // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
+      //
+      // double cloudError1 = (double)
+      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
+      // double cloudError2 = (double)
+      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
+      //
+      // if(cloudError1> cloudError2) {
+      // cloudError = cloudError1;
+      // }else{
+      // cloudError = cloudError2;
+      // }
+      //
+      // else {
+      // cloudError = (double)
+      // highestError.getElementValues(GFemElement.ERROR_ZZBD);
+      // }
+      //
+      // this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
+      // }
+      // } else {
+      // cloudError =
+      // this.simulationManager.getGlobalLocalDataManager().getCloudError();
+      // }
 
       // Calculating the tolerance:
 
@@ -1335,6 +1375,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       int step = 0;
 
+      int cont = 0;
       boolean stop = false;
 
       // Loop over the boundary of the enrichment zone:
@@ -1383,8 +1424,10 @@ public class LocalSetuperGfem extends LocalSetuper {
           // Adding the element to the enrichment zone:
 
           enrZoneElements.add(newElement);
-          System.out.println("STEP " + (step + 1));
-          System.out.println("Adding element " + newElement.getLabel() + " error = " + newElementError);
+          cont++;
+          // System.out.println("STEP " + (step + 1));
+          // System.out.println("Adding element " + newElement.getLabel() + "
+          // error = " + newElementError);
 
         } else {
           stop = true;
@@ -1394,7 +1437,14 @@ public class LocalSetuperGfem extends LocalSetuper {
         // tolerance:
       } while (!stop);
 
-      System.out.println("\nNumber of Elements in the enrichment zone: " + enrZoneElements.size());
+      if (cont > 0) {
+        System.out.println("***** UPDATED LOCAL PROBLEM! *****");
+
+      }
+
+      System.out.println("Number of global elements added to the enrichment zone = " + cont);
+
+      System.out.println("Total Number of Elements in the enrichment zone: " + enrZoneElements.size());
 
     }
 
@@ -1594,7 +1644,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.ERROR_ZZBD);
       }
 
-      errorSum += (errorNorm*errorNorm);
+      errorSum += (errorNorm * errorNorm);
     }
 
     return Math.sqrt(errorSum);
@@ -2012,8 +2062,8 @@ public class LocalSetuperGfem extends LocalSetuper {
             else {
               // NEM TODOS OS N�S DENTRO DOS LIMITES: CONTORNO
 
-              if (!simulationManager.getGlobalLocalDataManager().getBoundaryElements().contains(auxElem)) {
-                simulationManager.getGlobalLocalDataManager().getBoundaryElements().add(auxElem);
+              if (!simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().contains(auxElem)) {
+                simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().add(auxElem);
               }
             }
 
@@ -2093,9 +2143,9 @@ public class LocalSetuperGfem extends LocalSetuper {
           if (!globalElementsForLocalModel.contains(auxElement)) {
             globalElementsForLocalModel.add(auxElement);
 
-            if (!simulationManager.getGlobalLocalDataManager().getBoundaryElements().contains(auxElement)
+            if (!simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().contains(auxElement)
                 && !simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().contains(auxElement)) {
-              this.simulationManager.getGlobalLocalDataManager().getBoundaryElements().add(auxElement);
+              this.simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().add(auxElement);
             }
 
           }
@@ -2117,11 +2167,13 @@ public class LocalSetuperGfem extends LocalSetuper {
    * @author Gabriela Fonseca
    * @return localProblemHeds HalfEdgeDataStructure of the local problem.
    */
-  public HalfEdgeDataStructure getLocalModelTfmHeds() {
+  public void getLocalModelTfmHeds() {
 
+    this.simulationManager.setUpdatedLocalProblem(false);
     // GMF Dom�nio local na interface gr�fica
     //
     this.getGlobalElementsForLocalModel();
+
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getLocalDomain();
 
     // System.out.println("Elementos globais selecionados:");
@@ -2144,9 +2196,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
+    this.simulationManager.setLocalProblemHeds(localProblemHeds);
     // System.out.println(localProblemHeds.getSummary());
-
-    return localProblemHeds;
 
   }
 
@@ -2800,7 +2851,6 @@ public class LocalSetuperGfem extends LocalSetuper {
     for (int i = 0; i < listOfCracks.size(); i++) {
 
       NewLefmCrackGrowthByGfem crack = listOfCracks.get(i);
-      ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
       ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
       crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       crack.setEvaluationModel(simulationManager.getEvaluationModel());
@@ -2812,6 +2862,7 @@ public class LocalSetuperGfem extends LocalSetuper {
         if (i == listOfCracks.size() - 1) {
 
           crack.setLastCrack(true);
+          System.out.println("lastCrack = true");
         }
       } else if (((GlobalLocalCrackPropagationSimulationManager) simulationManager).getSingleOrDoubleCrackTip() == 2) {
         if (i == listOfCracks.size() - 1 || i == listOfCracks.size() - 2) {
@@ -2822,8 +2873,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       crack.buildNotch();
     }
 
-    this.setUpElmsWithKinks(listOfCracks);
-    this.enrichingNodesElmsWithKink(listOfCracks);
+    // this.setUpElmsWithKinks(listOfCracks);
+    // this.enrichingNodesElmsWithKink(listOfCracks);
   }
 
   /**
@@ -2935,46 +2986,26 @@ public class LocalSetuperGfem extends LocalSetuper {
    *
    * @author Gabriela Fonseca
    */
+
   public void addInitialNotch() {
 
+    System.out.println("Adding initial notch");
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
-        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), true, simulationManager.getLinsMinimal1Edge(),
+        simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), false, simulationManager.getLinsMinimal1Edge(),
         simulationManager.isStableCrackEnrichmentsStrategy());
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-
-    if (this.simulationManager.isRadiusMesh20()) {
-      firstCrack.setRadiusMesh20(true);
-    }
-
-    if (this.simulationManager.isRadiusMesh40()) {
-      firstCrack.setRadiusMesh40(true);
-    }
 
     if (simulationManager.isAutomatedLocalModel() || simulationManager.isAdaptiveLEFMAnalysis()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
-//      firstCrack.buildNotch();
-
-      // if(this.simulationManager.isAdaptiveGlobalLocalCycles() &&
-      // this.simulationManager.isLocalProblemAdaptivity()) {
-      // ArrayList<Node> enrichedNodes =
-      // firstCrack.getEnrichedNodesByCrackEnrLastPoint();
-      //
-      //// for(Node n: enrichedNodes) {
-      //// String label = n.getLabel();
-      //// int position = Integer.parseInt(label);
-      ////
-      //// ((GlobalLocalCrackPropagationSimulationManager)this.simulationManager).getNodesCrackEnrichment().add(position,
-      // true);
-      //// }
-      // }
+      firstCrack.buildNotch();
 
     } else {
       // firstCrack.setAdaptiveLocalModel(false);
@@ -2982,50 +3013,6 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
   }
-
-  // public void addInitialNotchDualLocalModel() {
-  //
-  // Model dualLocalModel =
-  // simulationManager.getGlobalLocalDataManager().getDualLocalModel();
-  //
-  // NewLefmCrackGrowthByGfem firstCrack = new
-  // NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-  // simulationManager.getInitialSecondPoint(), "D0", dualLocalModel,
-  // simulationManager.getInitialFirstTheta(),
-  // simulationManager.getInitialSecondTheta(),
-  // simulationManager.getFracModes(),
-  // simulationManager.getInteractIntegRadiusMultiplier(),
-  // simulationManager.getSingleOrDoubleCrackTip(),
-  // simulationManager.getCrackIncrement(),
-  // simulationManager.isSubdivisionIntegration(),
-  // simulationManager.isGeometricalEnrichment(),
-  // simulationManager.getEnrichmentRadius(),
-  // simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(),
-  // simulationManager.isGfemAnalysis(),
-  // simulationManager.getLinsMinimal3Edges(),
-  // simulationManager.getLinsMinimal1Edge(),
-  // simulationManager.isStableCrackEnrichmentsStrategy());
-  //
-  // firstCrack.setSmallGeometricalEnrichment(simulationManager.isSmallGeometricalEnrichment());
-  //
-  // ((GFemModel)
-  // dualLocalModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
-  // ((GFemModel)
-  // dualLocalModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-  //
-  // if (simulationManager.isAutomatedLocalModel() ||
-  // simulationManager.isAdaptiveLEFMAnalysis()) {
-  // firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
-  // firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
-  // firstCrack.setLastCrack(true);
-  // firstCrack.setInitialNotch(true);
-  // firstCrack.buildNotch();
-  //
-  // } else {
-  // firstCrack.buildNotch();
-  // }
-  //
-  // }
 
   /**
    * Configuration of the numerical integration data manager for each local
@@ -3447,15 +3434,15 @@ public class LocalSetuperGfem extends LocalSetuper {
 
             if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZoneWith2Buffer") || simulationManager.getLocalDomainStrategy().equals("EnrichmentZoneWith3Buffer")) {
               if (cont == 2) {
-                if (!simulationManager.getGlobalLocalDataManager().getBoundaryElements().contains(cloudElement) && !globalElemList.contains(cloudElement)) {
-                  simulationManager.getGlobalLocalDataManager().getBoundaryElements().add(cloudElement);
+                if (!simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().contains(cloudElement) && !globalElemList.contains(cloudElement)) {
+                  simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().add(cloudElement);
 
                 }
               }
             } else {
 
-              if (!simulationManager.getGlobalLocalDataManager().getBoundaryElements().contains(cloudElement) && !globalElemList.contains(cloudElement)) {
-                simulationManager.getGlobalLocalDataManager().getBoundaryElements().add(cloudElement);
+              if (!simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().contains(cloudElement) && !globalElemList.contains(cloudElement)) {
+                simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().add(cloudElement);
 
               }
 
@@ -4111,34 +4098,34 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // POLYS PARA STABLE
     else {
-//      poly2.setLabel("Poly2");
-//
-//      enrichmentParametersX_2.add(2);
-//      enrichmentParametersX_2.add(0);
-//
-//      enrichmentParametersY_2.add(0);
-//      enrichmentParametersY_2.add(2);
-//
-//      enrichmentParametersZ_2.add(0);
-//      enrichmentParametersZ_2.add(0);
-//
-//      poly3.setLabel("Poly3");
-//      enrichmentParametersX_3.add(2);
-//      enrichmentParametersX_3.add(0);
-//      enrichmentParametersX_3.add(3);
-//      enrichmentParametersX_3.add(0);
-//
-//      enrichmentParametersY_3.add(0);
-//      enrichmentParametersY_3.add(2);
-//      enrichmentParametersY_3.add(0);
-//      enrichmentParametersY_3.add(3);
-//
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-//      enrichmentParametersZ_3.add(0);
-      
-   // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
+      // poly2.setLabel("Poly2");
+      //
+      // enrichmentParametersX_2.add(2);
+      // enrichmentParametersX_2.add(0);
+      //
+      // enrichmentParametersY_2.add(0);
+      // enrichmentParametersY_2.add(2);
+      //
+      // enrichmentParametersZ_2.add(0);
+      // enrichmentParametersZ_2.add(0);
+      //
+      // poly3.setLabel("Poly3");
+      // enrichmentParametersX_3.add(2);
+      // enrichmentParametersX_3.add(0);
+      // enrichmentParametersX_3.add(3);
+      // enrichmentParametersX_3.add(0);
+      //
+      // enrichmentParametersY_3.add(0);
+      // enrichmentParametersY_3.add(2);
+      // enrichmentParametersY_3.add(0);
+      // enrichmentParametersY_3.add(3);
+      //
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+      // enrichmentParametersZ_3.add(0);
+
+      // POLY2 para obter P3 completo: x, y, x2y2, x2, y2
       poly2.setLabel("Poly2");
 
       enrichmentParametersX_2.add(1);

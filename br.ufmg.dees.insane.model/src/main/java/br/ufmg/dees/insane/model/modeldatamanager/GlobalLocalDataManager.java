@@ -55,9 +55,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * A list of global elements corresponding to the boundary of the local
    * domain.
    */
-  private ArrayList<Element> boundaryElements = new ArrayList<Element>();
-
-  private ArrayList<Element> boundaryElements2 = new ArrayList<Element>();
+  private ArrayList<Element> globalBoundaryElements = new ArrayList<Element>();
 
   /**
    * A list of global elements corresponding to the enrichment zone in the
@@ -1015,12 +1013,12 @@ public class GlobalLocalDataManager extends ModelDataManager {
     this.localDomain = localDomain;
   }
 
-  public ArrayList<Element> getBoundaryElements() {
-    return boundaryElements;
+  public ArrayList<Element> getGlobalBoundaryElements() {
+    return globalBoundaryElements;
   }
 
-  public void setBoundaryElements(ArrayList<Element> boundaryElements) {
-    this.boundaryElements = boundaryElements;
+  public void setGlobalBoundaryElements(ArrayList<Element> boundaryElements) {
+    this.globalBoundaryElements = boundaryElements;
   }
 
   public ArrayList<Element> getEnrichmentZoneElements() {
@@ -1039,13 +1037,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
     this.globalProblemEstError = globalProblemEstError;
   }
 
-  public ArrayList<Element> getBoundaryElements2() {
-    return boundaryElements2;
-  }
-
-  public void setBoundaryElements2(ArrayList<Element> boundaryElements2) {
-    this.boundaryElements2 = boundaryElements2;
-  }
 
   public double getCloudError() {
     return cloudError;

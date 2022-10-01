@@ -96,8 +96,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
 
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
-    IPoint3d crackTipPoint = crack.getLastPoint();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size()-1);
+    IPoint3d crackTipPoint = finalCrack.getLastPoint();
 
     double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
     double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
@@ -126,7 +127,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-        ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) element).setElementValues(GFemElement.CRACK, finalCrack);
         ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
 
         int mode = 0;
@@ -163,8 +164,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
 
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack().get(0);
-    IPoint3d crackTipPoint = crack.getLastPoint();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size()-1);
+    IPoint3d crackTipPoint = finalCrack.getLastPoint();
 
     double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
     double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
@@ -193,7 +195,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) dualGlobalElement).setElementValues(GFemElement.CRACK, finalCrack);
         ((GFemElement) dualGlobalElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
 
         int mode = 0;
@@ -222,7 +224,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         for (Element localElement : localElements) {
           ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_E, e);
           ((GFemElement) localElement).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-          ((GFemElement) localElement).setElementValues(GFemElement.CRACK, crack);
+          ((GFemElement) localElement).setElementValues(GFemElement.CRACK, finalCrack);
           ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, radius);
           ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, mode);
 
@@ -259,8 +261,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
 
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(0);
-    IPoint3d crackTipPoint = crack.getLastPoint();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size()-1);
+    IPoint3d crackTipPoint = finalCrack.getLastPoint();
 
     double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
     double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
@@ -292,7 +295,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         // os dados da trinca (precisam estar dentro do elemento):
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
-        ((GFemElement) element).setElementValues(GFemElement.CRACK, crack);
+        ((GFemElement) element).setElementValues(GFemElement.CRACK, finalCrack);
         ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
       }
     }
@@ -2145,8 +2148,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
     // elemento que cont�m a ponta
 
-    NewLefmCrackGrowthByGfem crack = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
-    double radiusMultiplier = crack.getIntegralRadiusMultiplier();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size()-1);
+    double radiusMultiplier = finalCrack.getIntegralRadiusMultiplier();
 
     // Element e = this.getCrackTipElement();
     Element e = this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);

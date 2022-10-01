@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -413,6 +414,28 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   private PrintStream latexLocal;
   private PrintStream latexGlobal;
+  
+  
+  public ArrayList<Double> finalKilist = new ArrayList<Double>();
+  public ArrayList<Double> finalKiilist = new ArrayList<Double>();
+  public ArrayList<Double> finalEstimatedRelativeErrorsLocalProblem = new ArrayList<Double>();
+  public ArrayList<Double> finalEstimatedRelativeErrorsEnrGlobalProblem = new ArrayList<Double>();
+  
+  public ArrayList<Double> finalGoalOrientedGlobalKI = new ArrayList<Double>();
+  public ArrayList<Double> finalGoalOrientedGlobalKII = new ArrayList<Double>();
+  
+  public ArrayList<Integer> finalNglGlobal = new ArrayList<Integer>();
+  public ArrayList<Integer> finalNglLocal = new ArrayList<Integer>();
+  
+  public ArrayList<Double> crackLengths = new ArrayList<Double>();
+  
+  public ArrayList<Double> finalAlist = new ArrayList<Double>();
+  public ArrayList<Double> finalAblist = new ArrayList<Double>();
+  
+  public boolean updatedLocalProblem = false;
+  
+  public HalfEdgeDataStructure localProblemHeds;
+  
   // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
@@ -2075,6 +2098,110 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setLatexGlobal(PrintStream latexGlobal) {
     this.latexGlobal = latexGlobal;
+  }
+
+  public ArrayList<Double> getFinalKilist() {
+    return finalKilist;
+  }
+
+  public void setFinalKilist(ArrayList<Double> finalKilist) {
+    this.finalKilist = finalKilist;
+  }
+
+  public ArrayList<Double> getFinalKiilist() {
+    return finalKiilist;
+  }
+
+  public void setFinalKiilist(ArrayList<Double> finalKiilist) {
+    this.finalKiilist = finalKiilist;
+  }
+
+  public ArrayList<Double> getFinalEstimatedRelativeErrorsLocalProblem() {
+    return finalEstimatedRelativeErrorsLocalProblem;
+  }
+
+  public void setFinalEstimatedRelativeErrorsLocalProblem(ArrayList<Double> finalEstimatedRelativeErrorsLocalProblem) {
+    this.finalEstimatedRelativeErrorsLocalProblem = finalEstimatedRelativeErrorsLocalProblem;
+  }
+
+  public ArrayList<Double> getFnalEstimatedRelativeErrorsEnrGlobalProblem() {
+    return finalEstimatedRelativeErrorsEnrGlobalProblem;
+  }
+
+  public void setFnalEstimatedRelativeErrorsEnrGlobalProblem(ArrayList<Double> fnalEstimatedRelativeErrorsEnrGlobalProblem) {
+    this.finalEstimatedRelativeErrorsEnrGlobalProblem = fnalEstimatedRelativeErrorsEnrGlobalProblem;
+  }
+
+  public ArrayList<Double> getFinalGoalOrientedGlobalKI() {
+    return finalGoalOrientedGlobalKI;
+  }
+
+  public void setFinalGoalOrientedGlobalKI(ArrayList<Double> finalGoalOrientedGlobalKI) {
+    this.finalGoalOrientedGlobalKI = finalGoalOrientedGlobalKI;
+  }
+
+  public ArrayList<Double> getFinalGoalOrientedGlobalKII() {
+    return finalGoalOrientedGlobalKII;
+  }
+
+  public void setFinalGoalOrientedGlobalKII(ArrayList<Double> finalGoalOrientedGlobalKII) {
+    this.finalGoalOrientedGlobalKII = finalGoalOrientedGlobalKII;
+  }
+
+  public ArrayList<Integer> getFinalNglGlobal() {
+    return finalNglGlobal;
+  }
+
+  public void setFinalNglGlobal(ArrayList<Integer> finalNglGlobal) {
+    this.finalNglGlobal = finalNglGlobal;
+  }
+
+  public ArrayList<Integer> getFinalNglLocal() {
+    return finalNglLocal;
+  }
+
+  public void setFinalNglLocal(ArrayList<Integer> finalNglLocal) {
+    this.finalNglLocal = finalNglLocal;
+  }
+
+  public ArrayList<Double> getCrackLengths() {
+    return crackLengths;
+  }
+
+  public void setCrackLengths(ArrayList<Double> crackLengths) {
+    this.crackLengths = crackLengths;
+  }
+
+  public ArrayList<Double> getFinalAlist() {
+    return finalAlist;
+  }
+
+  public void setFinalAlist(ArrayList<Double> finalAlist) {
+    this.finalAlist = finalAlist;
+  }
+
+  public ArrayList<Double> getFinalAblist() {
+    return finalAblist;
+  }
+
+  public void setFinalAblist(ArrayList<Double> finalAblist) {
+    this.finalAblist = finalAblist;
+  }
+
+  public boolean isUpdatedLocalProblem() {
+    return updatedLocalProblem;
+  }
+
+  public void setUpdatedLocalProblem(boolean updatedLocalProblem) {
+    this.updatedLocalProblem = updatedLocalProblem;
+  }
+
+  public HalfEdgeDataStructure getLocalProblemHeds() {
+    return localProblemHeds;
+  }
+
+  public void setLocalProblemHeds(HalfEdgeDataStructure localProblemHeds) {
+    this.localProblemHeds = localProblemHeds;
   }
 
 } // end class
