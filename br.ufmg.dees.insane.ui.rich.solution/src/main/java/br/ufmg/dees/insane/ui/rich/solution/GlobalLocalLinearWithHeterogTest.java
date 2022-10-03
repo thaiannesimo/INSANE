@@ -112,10 +112,10 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setLocalProblemHeight(22);
     simulationManager.setLocalProblemWidth(22);
     simulationManager.setDivisionsNumber(4);
-    simulationManager.setBoundaryInformationNumber(3);
+//    simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
-    simulationManager.setPenaltyParameter(3E10);
+//    simulationManager.setPenaltyParameter(3E10);
 
     // Label
     simulationManager.setLocalLabel(localSetUpType); 

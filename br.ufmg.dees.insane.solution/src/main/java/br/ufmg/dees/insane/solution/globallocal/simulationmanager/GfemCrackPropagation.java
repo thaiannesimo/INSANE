@@ -416,9 +416,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       this.zz_GlobalProblem.setAsymptoticProblem(true);
     }
 
-    if (this.islPanel()) {
-      this.zz_GlobalProblem.setlPanel(true);
-    }
 
     try {
 
@@ -2019,16 +2016,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
           // considerando outra nuvem
           if (minOrder < this.getMaxPolyOrder() && !node.isEnrichedCurrentIteration()) {
 
-            if (this.isStablePoly()) {
-              if (previousOrder == 0) {
-                this.enrichWithStablePolynomials(node, (2));
-              } else {
-                this.enrichWithStablePolynomials(node, (previousOrder + 1));
-              }
-
-            } else {
               this.enrichWithPolynomials(node, (previousOrder + 1));
-            }
 
             node.setEnrichedCurrentIteration(true);
             this.currentEnrichedNodes.add(node);

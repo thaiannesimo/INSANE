@@ -135,10 +135,10 @@ public class SetuperTest {
     glsm.setLocalProblemHeight(5.00);
     glsm.setLocalProblemWidth(5.0);
     glsm.setDivisionsNumber(3);
-    glsm.setBoundaryInformationNumber(3);
+//    glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
     this.glsm.setKappaParameter(0);
-    this.glsm.setPenaltyParameter(1E10);
+//    this.glsm.setPenaltyParameter(1E10);
 
     glsm.setMeshRefinementType("PointBasedMesh");
 

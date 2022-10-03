@@ -103,10 +103,10 @@ public class GlobalLocalTestePersistence {
     simulationManager.setLocalProblemHeight(260);
     simulationManager.setLocalProblemWidth(320);
     simulationManager.setDivisionsNumber(2);
-    simulationManager.setBoundaryInformationNumber(3);
+//    simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(0);
-    simulationManager.setPenaltyParameter(3E10);
+//    simulationManager.setPenaltyParameter(3E10);
     simulationManager.setMeshRefinementType(TransfiniteMapping.class.getSimpleName());
 
     // Label

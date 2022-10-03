@@ -18,7 +18,7 @@ public class LocalSetuperGfem2 extends LocalSetuperGfem {
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElementAndBoundaryInfo();
-    this.setBoundaryInformation();
+//    this.setBoundaryInformation();
     this.setLocalElementsStage2();
   }
 

@@ -86,9 +86,9 @@ public class GlobalLocalLinearTestePersistence {
     simulationManager.setLocalProblemHeight(0.5);
     simulationManager.setLocalProblemWidth(0.5);
     simulationManager.setDivisionsNumber(1);
-    simulationManager.setBoundaryInformationNumber(3);
+//    simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setKappaParameter(1E4);
-    simulationManager.setPenaltyParameter(3E10);
+//    simulationManager.setPenaltyParameter(3E10);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");

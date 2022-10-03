@@ -90,10 +90,10 @@ public class LocalProblemParser {
    */
   public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter,
-      boolean isKappaCalculation, boolean lins2019, boolean transferExactStresses) {
+      boolean isKappaCalculation, boolean lins2019) {
 
     GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, lins2019,
-        isKappaCalculation, transferExactStresses);
+        isKappaCalculation);
 
     localModel.setLabel(localLabel);
 
@@ -151,7 +151,7 @@ public class LocalProblemParser {
    * @return A local Model.
    */
   public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Degeneration localDegeneration,
-      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, boolean lins2019, Boolean isKappaCalculation, Boolean transferExactStresses) {
+      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, boolean lins2019, Boolean isKappaCalculation) {
 
     GFemModel localModel = new GFemModel();
 
@@ -367,7 +367,6 @@ public class LocalProblemParser {
       element.setIncidence(elementNodesList);
 
       if (lins2019) {
-        if (!transferExactStresses) {
 
           // Asymptotic Problem
 
@@ -427,64 +426,6 @@ public class LocalProblemParser {
             // element).setIntegrationOrder(integrationOrderCrack);
           }
 
-        } else if (transferExactStresses) {
-          // System.out.println("Face " + i);
-          // checar se pertence ao contorno local
-
-          LinkedList<Edge> localElementEdges = localHeds.getEdges(localHeds.getFacesList().get(i));
-
-          for (Edge localEdge : localElementEdges) {
-
-            // Select the local edges outside the global boundary:
-
-            Boolean isLocalBoundaryEdge = false;
-            for (int j = 0; j < localEdge.getHalfEdgesList().size(); j++) {
-              HalfEdge hEdge = localEdge.getHalfEdgesList().get(j);
-              Loop loop = hEdge.getLoop();
-              if (loop == null) {
-                isLocalBoundaryEdge = true;
-                break;
-              }
-            }
-
-            if (isLocalBoundaryEdge) {
-              Vertex vStart = localEdge.getVStart();
-              Vertex vEnd = localEdge.getVEnd();
-
-              IPoint3d point1 = vStart.getCoords();
-              IPoint3d point2 = vEnd.getCoords();
-              // System.out.println(point1.getX() + ", " + point1.getY());
-              // System.out.println(point2.getX() + ", " + point2.getY());
-
-              DoublePointValues dpv = new DoublePointValues();
-              dpv.addDoublePointValue(0, 0.0);
-              dpv.addDoublePointValue(1, 0.0);
-
-              PointLoad pLoad1 = new PointLoad();
-              pLoad1.setCoord(point1);
-              pLoad1.addLoad(dpv);
-
-              PointLoad pLoad2 = new PointLoad();
-              pLoad2.setCoord(point2);
-              pLoad2.addLoad(dpv);
-
-              ElementLineLoad elLoad = new ElementLineLoad();
-              // colocar varias ElementLineLoad e setar uma unica
-              // ArrayList<ElementLoad> dualVariables
-              elLoad.setFunction(new L2());
-              elLoad.add(pLoad1);
-              elLoad.add(pLoad2);
-
-              elemDualVariablesList.add(elLoad);
-
-              // System.out.println("1 load");
-            }
-          }
-          element.setElementValues(Element.LINE_DUAL_VARIABLE, elemDualVariablesList);
-          int[] integrationOrderCrack = { 8, 8, 0 };
-          ((ParametricElement) element).setIntegrationOrder(integrationOrderCrack);
-
-        }
       }
 
       // Parametric Element inside GFemElement

@@ -86,7 +86,7 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     simulationManager.setLocalProblemHeight(3.2);
     simulationManager.setLocalProblemWidth(1.2);
     simulationManager.setDivisionsNumber(3);
-    simulationManager.setBoundaryInformationNumber(3);
+//    simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setKappaParameter(1E10);
 //    simulationManager.setPenaltyParameter(3E10);
 

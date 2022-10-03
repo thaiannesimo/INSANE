@@ -1102,19 +1102,19 @@ public class NewLefmCrackGrowthByGfem {
       double ySup = 0.625;
       double yInf = 0.375;
 
-      // if (this.isRadiusMesh20()) {
-      //
-      // xDir = 0.56;
-      // xEsq = 0.44;
-      // ySup = 0.56;
-      // yInf = 0.44;
-      //
-      // } else if (this.isRadiusMesh40()) {
-      // xDir = 0.53;
-      // xEsq = 0.47;
-      // ySup = 0.53;
-      // yInf = 0.47;
-      // }
+       if (this.isRadiusMesh20()) {
+      
+       xDir = 0.56;
+       xEsq = 0.44;
+       ySup = 0.56;
+       yInf = 0.44;
+      
+       } else if (this.isRadiusMesh40()) {
+       xDir = 0.53;
+       xEsq = 0.47;
+       ySup = 0.53;
+       yInf = 0.47;
+       }
 
       for (Node node : this.model.getNodesList()) {
 

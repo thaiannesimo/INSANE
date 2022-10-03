@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetupe
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
+import java.io.File;
 import java.io.PrintStream;
 import java.util.ArrayList;
 
@@ -72,7 +73,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Integer that identifies the type of boundary conditions to be transferred
    * to the adaptive local problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
    */
-  protected int boundaryInformationNumber = 3;
 
   /** AnalysisModel of the local adaptive model . */
   protected AnalysisModel localAnalysisModel;
@@ -104,12 +104,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double kappaParameter;
 
   /**
-   * Penalty parameter for transfer of boundary conditions from the global
-   * model.
-   */
-  protected double penaltyParameter;
-
-  /**
    * True for Lais Benevides's implementation
    */
   protected boolean kappaCalculation;
@@ -125,8 +119,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** Global Nodes to be enriched with the Global-Local enrichment function. */
   protected ArrayList<Node> globalEnrichedNodes;
-
-  protected ArrayList<Node> dualGlobalEnrichedNodes;
 
   /** Local Problem Setuper. */
   protected LocalSetuper localSetuper;
@@ -174,17 +166,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean stableGlobalLocalEnrichment;
 
-  protected boolean irregularMesh;
-
   protected boolean imposeAsymptoticSolution;
 
   protected boolean transferRecovSolution = false;
 
   public boolean transferDiscontinuousStresses = false;
-
-  public boolean transferAverageStresses = false;
-
-  public boolean transferExactStresses = false;
 
   protected boolean geometricalEnrichment;
 
@@ -204,17 +190,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean adaptiveLEFMAnalysis = false;
 
-  protected double enrichmentZoneParameter;
-
-  protected double bufferZoneParameter;
-
-  protected boolean a1Strategy = false;
-
   protected boolean a2Strategy = false;
 
   protected boolean linsMinimal1Edge = false;
-
-  protected boolean includeEnrichmentRadius = false;
 
   // protected boolean testsBC = false;
 
@@ -226,17 +204,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean a2Gupta = false;
 
-  protected boolean lPanel = false;
-
   protected boolean cisalhamento = false;
-  
+
   protected boolean tracao = false;
 
-  protected boolean cisalhamentoInclinada = false;
-
   protected boolean localProblemAdaptivity = false;
-  
-  protected boolean globalProblemAdaptivity = false;
 
   protected double enrichmentController;
 
@@ -251,10 +223,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected StableEnrichmentType stablePoly2;
   protected StableEnrichmentType stablePoly3;
 
-  protected double cyclesErrorTolerance;
-
-  protected boolean stopCyclesCriterion = false;
-
   protected boolean oneLayerEnrichment = false;
 
   protected boolean completePolynomials = false;
@@ -262,12 +230,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean completeShapeFunctions = false;
 
   protected boolean crackFunctionsAdaptivity = false;
-
-  protected boolean coupledAdaptivity = false;
-
-  protected int numberOfCycles = 0;
-
-  protected boolean stablePoly = false;
 
   protected boolean stableCrackEnrichmentsStrategy = false;
 
@@ -277,10 +239,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean maxOrder = false;
 
   protected boolean mixedOrder = false;
-
-  protected boolean interactionElementsTest = false;
-
-  protected boolean sifsGlobalProblem = false;
 
   protected boolean latexFigures = false;
 
@@ -298,11 +256,13 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean kIIErrorEstimation = false;
 
   protected boolean goalOrientedGlobal = false;
-  
+
   protected boolean globalGoAdaptivity = false;
 
-  protected boolean goalOrientedLocal = false;
-
+  
+  protected boolean radiusMesh20=false;
+  protected boolean radiusMesh40=false;
+  
   // BEGIN GMF: DO CRACKPROPAGATION SM:
 
   /** The current step of crack propagation. */
@@ -375,67 +335,68 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** Adaptivity lists: */
   public ArrayList<Integer> localModelDofs = new ArrayList<Integer>();
-  public ArrayList<Integer> selectedNodesList = new ArrayList<Integer>();
-  public ArrayList<Double> vList = new ArrayList<Double>();
-  ArrayList<Double> kI_Adap = new ArrayList<Double>();
-  ArrayList<Double> kII_Adap = new ArrayList<Double>();
-  ArrayList<Double> exactError_Adap = new ArrayList<Double>();
-  ArrayList<Double> estError_Adap = new ArrayList<Double>();
-  ArrayList<Double> ratios = new ArrayList<Double>();
   ArrayList<Double> effectivityIndexesLocalProblem = new ArrayList<Double>();
-  ArrayList<Double> effectivityIndexesAdapLocalProblem = new ArrayList<Double>();
-  ArrayList<Double> effectivityIndexesLocalProblemAdap = new ArrayList<Double>();
 
-  public int selectedNodes = 0;
   public int selectedNodesGlobalProblem = 0;
 
-  ArrayList<Integer> currentNodesPolyOrderLocalModel;
   ArrayList<Integer> currentNodesPolyOrderGlobalModel;
   public ArrayList<Boolean> currentNodesCrackFunctions;
-  
-  public ArrayList<IPoint3d> currentPointsCrackFunctions = new  ArrayList<IPoint3d>();
+
+  public ArrayList<IPoint3d> currentPointsCrackFunctions = new ArrayList<IPoint3d>();
 
   public boolean sprEstimator = false;
 
-  
-  public boolean adaptiveDomainGoalOriented = false;
   public boolean goalOrientedAdaptivity = false;
-  
+
   public boolean onlyCrackAdaptivity = false;
 
-  
-  private boolean radiusMesh20;
-  private boolean radiusMesh40;
-  
   private boolean geometericalLocalDomain;
   private boolean topogicalLocalDomain;
-  
+
   private boolean cNCalculation;
-  
+
   private PrintStream latexLocal;
   private PrintStream latexGlobal;
-  
-  
+
   public ArrayList<Double> finalKilist = new ArrayList<Double>();
   public ArrayList<Double> finalKiilist = new ArrayList<Double>();
   public ArrayList<Double> finalEstimatedRelativeErrorsLocalProblem = new ArrayList<Double>();
   public ArrayList<Double> finalEstimatedRelativeErrorsEnrGlobalProblem = new ArrayList<Double>();
-  
+
   public ArrayList<Double> finalGoalOrientedGlobalKI = new ArrayList<Double>();
   public ArrayList<Double> finalGoalOrientedGlobalKII = new ArrayList<Double>();
-  
+
   public ArrayList<Integer> finalNglGlobal = new ArrayList<Integer>();
   public ArrayList<Integer> finalNglLocal = new ArrayList<Integer>();
-  
+
   public ArrayList<Double> crackLengths = new ArrayList<Double>();
-  
+
   public ArrayList<Double> finalAlist = new ArrayList<Double>();
   public ArrayList<Double> finalAblist = new ArrayList<Double>();
-  
+
   public boolean updatedLocalProblem = false;
-  
+
   public HalfEdgeDataStructure localProblemHeds;
-  
+
+  static final String SUB_PATH = File.separator + "";
+
+  public ArrayList<Double> goalOrientedLocalKI = new ArrayList<Double>();
+  public ArrayList<Double> goalOrientedLocalKII = new ArrayList<Double>();
+
+  public ArrayList<Double> goalOrientedGlobalKI = new ArrayList<Double>();
+  public ArrayList<Double> goalOrientedGlobalKII = new ArrayList<Double>();
+
+  public ArrayList<Double> estEnergyErrors = new ArrayList<Double>();
+  public ArrayList<Double> exactEnergyErrors = new ArrayList<Double>();
+
+  public ArrayList<Double> estEnergyErrorsLocal = new ArrayList<Double>();
+  public ArrayList<Double> exactEnergyErrorsLocal = new ArrayList<Double>();
+
+  public ArrayList<Integer> nglGlobal = new ArrayList<Integer>();
+  public ArrayList<Integer> nglLocal = new ArrayList<Integer>();
+
+  ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
+
   // END GMF DO CRACKPROPAGATION SM:
 
   // END GMF - Crack Propagation
@@ -793,14 +754,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.divisionsNumber = divisionsNumber;
   }
 
-  public int getBoundaryInformationNumber() {
-    return boundaryInformationNumber;
-  }
-
-  public void setBoundaryInformationNumber(int boundaryInformationNumber) {
-    this.boundaryInformationNumber = boundaryInformationNumber;
-  }
-
   public AnalysisModel getLocalAnalysisModel() {
     return localAnalysisModel;
   }
@@ -871,14 +824,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setKappaParameter(double kappaParameter) {
     this.kappaParameter = kappaParameter;
-  }
-
-  public double getPenaltyParameter() {
-    return penaltyParameter;
-  }
-
-  public void setPenaltyParameter(double penaltyParameter) {
-    this.penaltyParameter = penaltyParameter;
   }
 
   public int getLocalSolverType() {
@@ -1027,14 +972,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.stableGlobalLocalEnrichment = stableGlobalLocalEnrichment;
   }
 
-  public boolean isIrregularMesh() {
-    return irregularMesh;
-  }
-
-  public void setIrregularMesh(boolean irregularMesh) {
-    this.irregularMesh = irregularMesh;
-  }
-
   public boolean isAutomatedLocalModel() {
     return isAutomatedLocalModel;
   }
@@ -1156,14 +1093,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.transferDiscontinuousStresses = transferDiscontinuousStresses;
   }
 
-  public boolean isTransferAverageStresses() {
-    return transferAverageStresses;
-  }
-
-  public void setTransferAverageStresses(boolean transferAverageStresses) {
-    this.transferAverageStresses = transferAverageStresses;
-  }
-
   public String getLocalDomainStrategy() {
     return localDomainStrategy;
   }
@@ -1180,46 +1109,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.adaptiveLEFMAnalysis = adaptiveLEFMAnalysis;
   }
 
-  public double getEnrichmentZoneParameter() {
-    return enrichmentZoneParameter;
-  }
-
-  public void setEnrichmentZoneParameter(double enrichmentZoneParameter) {
-    this.enrichmentZoneParameter = enrichmentZoneParameter;
-  }
-
-  public double getBufferZoneParameter() {
-    return bufferZoneParameter;
-  }
-
-  public void setBufferZoneParameter(double bufferZoneParameter) {
-    this.bufferZoneParameter = bufferZoneParameter;
-  }
-
-  // public boolean isAdaptiveTest() {
-  // return adaptiveTest;
-  // }
-  //
-  // public void setAdaptiveTest(boolean adaptiveTest) {
-  // this.adaptiveTest = adaptiveTest;
-  // }
-
-  public boolean isTransferExactStresses() {
-    return transferExactStresses;
-  }
-
-  public void setTransferExactStresses(boolean transferExactStresses) {
-    this.transferExactStresses = transferExactStresses;
-  }
-
-  public boolean isA1Strategy() {
-    return a1Strategy;
-  }
-
-  public void setA1Strategy(boolean a1Strategy) {
-    this.a1Strategy = a1Strategy;
-  }
-
   public boolean isA2Strategy() {
     return a2Strategy;
   }
@@ -1234,14 +1123,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setLinsMinimal1Edge(boolean linsMinimal1Edge) {
     this.linsMinimal1Edge = linsMinimal1Edge;
-  }
-
-  public boolean isIncludeEnrichmentRadius() {
-    return includeEnrichmentRadius;
-  }
-
-  public void setIncludeEnrichmentRadius(boolean includeEnrichmentRadius) {
-    this.includeEnrichmentRadius = includeEnrichmentRadius;
   }
 
   // public boolean isTestsBC() {
@@ -1284,28 +1165,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.a2Gupta = a2Gupta;
   }
 
-  public boolean islPanel() {
-    return lPanel;
-  }
-
-  public void setlPanel(boolean lPanel) {
-    this.lPanel = lPanel;
-  }
-
   public boolean isCisalhamento() {
     return cisalhamento;
   }
 
   public void setCisalhamento(boolean cisalhamento) {
     this.cisalhamento = cisalhamento;
-  }
-
-  public boolean isCisalhamentoInclinada() {
-    return cisalhamentoInclinada;
-  }
-
-  public void setCisalhamentoInclinada(boolean cisalhamentoInclinada) {
-    this.cisalhamentoInclinada = cisalhamentoInclinada;
   }
 
   public double getEnrichmentController() {
@@ -1364,22 +1229,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.localProblemAdaptivity = localProblemAdaptivity;
   }
 
-  public double getCyclesErrorTolerance() {
-    return cyclesErrorTolerance;
-  }
-
-  public void setCyclesErrorTolerance(double cyclesErrorTolerance) {
-    this.cyclesErrorTolerance = cyclesErrorTolerance;
-  }
-
-  public boolean isStopCyclesCriterion() {
-    return stopCyclesCriterion;
-  }
-
-  public void setStopCyclesCriterion(boolean stopCyclesCriterion) {
-    this.stopCyclesCriterion = stopCyclesCriterion;
-  }
-
   public boolean isOneLayerEnrichment() {
     return oneLayerEnrichment;
   }
@@ -1410,30 +1259,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setCrackFunctionsAdaptivity(boolean crackFunctionsAdaptivity) {
     this.crackFunctionsAdaptivity = crackFunctionsAdaptivity;
-  }
-
-  public boolean isCoupledAdaptivity() {
-    return coupledAdaptivity;
-  }
-
-  public void setCoupledAdaptivity(boolean coupledAdaptivity) {
-    this.coupledAdaptivity = coupledAdaptivity;
-  }
-
-  public int getNumberOfCycles() {
-    return numberOfCycles;
-  }
-
-  public void setNumberOfCycles(int numberOfCycles) {
-    this.numberOfCycles = numberOfCycles;
-  }
-
-  public boolean isStablePoly() {
-    return stablePoly;
-  }
-
-  public void setStablePoly(boolean stablePoly) {
-    this.stablePoly = stablePoly;
   }
 
   public StableEnrichmentType getStablePoly2() {
@@ -1482,22 +1307,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setMaxOrder(boolean maxOrder) {
     this.maxOrder = maxOrder;
-  }
-
-  public boolean isInteractionElementsTest() {
-    return interactionElementsTest;
-  }
-
-  public void setInteractionElementsTest(boolean interactionElementsTest) {
-    this.interactionElementsTest = interactionElementsTest;
-  }
-
-  public boolean isSifsGlobalProblem() {
-    return sifsGlobalProblem;
-  }
-
-  public void setSifsGlobalProblem(boolean sifsGlobalProblem) {
-    this.sifsGlobalProblem = sifsGlobalProblem;
   }
 
   public boolean isLatexFigures() {
@@ -1570,14 +1379,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setkIIErrorEstimation(boolean kIIErrorEstimation) {
     this.kIIErrorEstimation = kIIErrorEstimation;
-  }
-
-  public ArrayList<Node> getDualGlobalEnrichedNodes() {
-    return dualGlobalEnrichedNodes;
-  }
-
-  public void setDualGlobalEnrichedNodes(ArrayList<Node> dualGlobalEnrichedNodes) {
-    this.dualGlobalEnrichedNodes = dualGlobalEnrichedNodes;
   }
 
   public LocalSetuper getLocalSetuper() {
@@ -1836,100 +1637,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.localModelDofs = localModelDofs;
   }
 
-  public ArrayList<Integer> getSelectedNodesList() {
-    return selectedNodesList;
-  }
-
-  public void setSelectedNodesList(ArrayList<Integer> selectedNodesList) {
-    this.selectedNodesList = selectedNodesList;
-  }
-
-  public ArrayList<Double> getvList() {
-    return vList;
-  }
-
-  public void setvList(ArrayList<Double> vList) {
-    this.vList = vList;
-  }
-
-  public ArrayList<Double> getkI_Adap() {
-    return kI_Adap;
-  }
-
-  public void setkI_Adap(ArrayList<Double> kI_Adap) {
-    this.kI_Adap = kI_Adap;
-  }
-
-  public ArrayList<Double> getkII_Adap() {
-    return kII_Adap;
-  }
-
-  public void setkII_Adap(ArrayList<Double> kII_Adap) {
-    this.kII_Adap = kII_Adap;
-  }
-
-  public ArrayList<Double> getExactError_Adap() {
-    return exactError_Adap;
-  }
-
-  public void setExactError_Adap(ArrayList<Double> exactError_Adap) {
-    this.exactError_Adap = exactError_Adap;
-  }
-
-  public ArrayList<Double> getEstError_Adap() {
-    return estError_Adap;
-  }
-
-  public void setEstError_Adap(ArrayList<Double> estError_Adap) {
-    this.estError_Adap = estError_Adap;
-  }
-
-  public ArrayList<Double> getRatios() {
-    return ratios;
-  }
-
-  public void setRatios(ArrayList<Double> ratios) {
-    this.ratios = ratios;
-  }
-
   public ArrayList<Double> getEffectivityIndexesLocalProblem() {
     return effectivityIndexesLocalProblem;
   }
 
   public void setEffectivityIndexesLocalProblem(ArrayList<Double> effectivityIndexesLocalProblem) {
     this.effectivityIndexesLocalProblem = effectivityIndexesLocalProblem;
-  }
-
-  public ArrayList<Double> getEffectivityIndexesAdapLocalProblem() {
-    return effectivityIndexesAdapLocalProblem;
-  }
-
-  public void setEffectivityIndexesAdapLocalProblem(ArrayList<Double> effectivityIndexesAdapLocalProblem) {
-    this.effectivityIndexesAdapLocalProblem = effectivityIndexesAdapLocalProblem;
-  }
-
-  public ArrayList<Double> getEffectivityIndexesLocalProblemAdap() {
-    return effectivityIndexesLocalProblemAdap;
-  }
-
-  public void setEffectivityIndexesLocalProblemAdap(ArrayList<Double> effectivityIndexesLocalProblemAdap) {
-    this.effectivityIndexesLocalProblemAdap = effectivityIndexesLocalProblemAdap;
-  }
-
-  public int getSelectedNodes() {
-    return selectedNodes;
-  }
-
-  public void setSelectedNodes(int selectedNodes) {
-    this.selectedNodes = selectedNodes;
-  }
-
-  public ArrayList<Integer> getCurrentNodesPolyOrderLocalModel() {
-    return currentNodesPolyOrderLocalModel;
-  }
-
-  public void setCurrentNodesPolyOrderLocalModel(ArrayList<Integer> currentNodesPolyOrder) {
-    this.currentNodesPolyOrderLocalModel = currentNodesPolyOrder;
   }
 
   public ArrayList<Boolean> getCurrentNodesCrackFunctions() {
@@ -1956,14 +1669,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.goalOrientedGlobal = goalOrientedGlobal;
   }
 
-  public boolean isGoalOrientedLocal() {
-    return goalOrientedLocal;
-  }
-
-  public void setGoalOrientedLocal(boolean goalOrientedLocal) {
-    this.goalOrientedLocal = goalOrientedLocal;
-  }
-
   public boolean isSprEstimator() {
     return sprEstimator;
   }
@@ -1978,14 +1683,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setTracao(boolean tracao) {
     this.tracao = tracao;
-  }
-
-  public boolean isAdaptiveDomainGoalOriented() {
-    return adaptiveDomainGoalOriented;
-  }
-
-  public void setAdaptiveDomainGoalOriented(boolean adaptiveDomainGoalOriented) {
-    this.adaptiveDomainGoalOriented = adaptiveDomainGoalOriented;
   }
 
   public boolean isGoalOrientedAdaptivity() {
@@ -2026,30 +1723,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setGlobalGoAdaptivity(boolean globalGoAdaptivity) {
     this.globalGoAdaptivity = globalGoAdaptivity;
-  }
-
-  public boolean isGlobalProblemAdaptivity() {
-    return globalProblemAdaptivity;
-  }
-
-  public void setGlobalProblemAdaptivity(boolean globalProblemAdaptivity) {
-    this.globalProblemAdaptivity = globalProblemAdaptivity;
-  }
-
-  public boolean isRadiusMesh20() {
-    return radiusMesh20;
-  }
-
-  public void setRadiusMesh20(boolean radiusMesh20) {
-    this.radiusMesh20 = radiusMesh20;
-  }
-
-  public boolean isRadiusMesh40() {
-    return radiusMesh40;
-  }
-
-  public void setRadiusMesh40(boolean radiusMesh40) {
-    this.radiusMesh40 = radiusMesh40;
   }
 
   public boolean isGeometericalLocalDomain() {
@@ -2202,6 +1875,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setLocalProblemHeds(HalfEdgeDataStructure localProblemHeds) {
     this.localProblemHeds = localProblemHeds;
+  }
+
+  public boolean isRadiusMesh40() {
+    return radiusMesh40;
+  }
+
+  public void setRadiusMesh40(boolean radiusMesh40) {
+    this.radiusMesh40 = radiusMesh40;
+  }
+
+  public boolean isRadiusMesh20() {
+    return radiusMesh20;
+  }
+
+  public void setRadiusMesh20(boolean radiusMesh20) {
+    this.radiusMesh20 = radiusMesh20;
   }
 
 } // end class

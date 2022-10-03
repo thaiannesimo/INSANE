@@ -87,16 +87,13 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setKappaParameter(1e10);
 
     simulationManager.setTransferDiscontinuousStresses(true);
-    simulationManager.setTransferAverageStresses(false);
     simulationManager.setTransferRecovSolution(false);
-    simulationManager.setTransferExactStresses(false);
 
     simulationManager.setMeshRefinementType("TransfiniteMapping"); 
 
     // MALHA LOCAL
     simulationManager.setAutomatedLocalModel(false); 
     
-    simulationManager.setlPanel(true);
 
    
 

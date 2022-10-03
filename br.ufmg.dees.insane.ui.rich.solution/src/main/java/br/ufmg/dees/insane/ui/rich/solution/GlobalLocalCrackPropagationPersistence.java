@@ -114,15 +114,15 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setWriteOutputFile(true);
       smTest.simulationManager.setLatexFigures(true);
 
-      smTest.simulationManager.setTopogicalLocalDomain(true);
+//      smTest.simulationManager.setTopogicalLocalDomain(true);
 //       smTest.simulationManager.setGeometericalLocalDomain(true);
 
-      smTest.simulationManager.setA2Strategy(true);
+//      smTest.simulationManager.setA2Strategy(true);
       // smTest.simulationManager.setA2Gupta(true);
 
-//       smTest.simulationManager.setAdaptiveLocalDomain(true);
+       smTest.simulationManager.setAdaptiveLocalDomain(true);
       // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
-//       smTest.simulationManager.setErrorParam(0.5);
+       smTest.simulationManager.setErrorParam(0.5);
 
       // MODEL PROBLEM:
 
@@ -134,20 +134,16 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // GOAL ORIENTED:
       //
-//       smTest.simulationManager.setLocalProblemAdaptivity(true);
+       smTest.simulationManager.setLocalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalGoAdaptivity(true);
       //
       // smTest.simulationManager.setLinsMinimal1Edge(true);
       smTest.simulationManager.setOnlyCrackAdaptivity(true);
-      smTest.simulationManager.setCoupledAdaptivity(true);
-      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
       smTest.simulationManager.setSingleSolve(true);
       smTest.simulationManager.setEnrichmentController(0.5);
       smTest.simulationManager.setIterMax(1);
-      // smTest.simulationManager.setMaxPolyOrder(3);
       smTest.simulationManager.setOneLayerEnrichment(true);
-      // smTest.simulationManager.setCompleteShapeFunctions(true);
 
       // LINS 2019:
       if (smTest.simulationManager.isLins2019()) {
@@ -177,7 +173,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // The STOPPING CRITERION for the global-local cycles:
 
-      smTest.simulationManager.setNumberOfCycles(3);
+      smTest.simulationManager.setGlobalLocalCycles(3);
 
       // -----------------------------------------------------------------------------
 
@@ -364,13 +360,13 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
         // Only OD enrichments
-        smTest.simulationManager.setOnlyODenrichments(true);
+//        smTest.simulationManager.setOnlyODenrichments(true);
         //
         // // Enrichment radius
         double enrichmentRadius = 0.9;
         smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
-         smTest.simulationManager.setGeometricalEnrichment(true);
+//         smTest.simulationManager.setGeometricalEnrichment(true);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
