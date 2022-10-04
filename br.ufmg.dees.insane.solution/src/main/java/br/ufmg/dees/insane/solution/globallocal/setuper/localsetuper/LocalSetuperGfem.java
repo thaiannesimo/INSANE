@@ -572,54 +572,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
-  // public double getRadius_DualLocalModel() {
-  //
-  // // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
-  // // elemento que cont�m a ponta
-  //
-  // NewLefmCrackGrowthByGfem crack = ((GFemModel)
-  // this.simulationManager.getGlobalLocalDataManager().getDualLocalModel()).getDiscontinuitiesNewLefmCrack().get(0);
-  // double radiusMultiplier = crack.getIntegralRadiusMultiplier();
-  //
-  // // Element e = this.getCrackTipElement();
-  // Element e =
-  // this.simulationManager.getGlobalLocalDataManager().getDualLocalModel().getElementsList().get(0);
-  //
-  // ArrayList<ElementLine> elemEdges = e.getShape().getLines(e.getIncidence());
-  //
-  // IMatrix coordsVertices = new IMatrix(elemEdges.size() + 1, 2);
-  //
-  // for (int i = 0; i < elemEdges.size(); i++) {
-  // coordsVertices.addElement(i, 0, elemEdges.get(i).getNodes().get(0).getX());
-  // coordsVertices.addElement(i, 1, elemEdges.get(i).getNodes().get(0).getY());
-  // }
-  //
-  // coordsVertices.addElement(elemEdges.size(), 0,
-  // elemEdges.get(0).getNodes().get(0).getX());
-  //
-  // coordsVertices.addElement(elemEdges.size(), 1,
-  // elemEdges.get(0).getNodes().get(0).getY());
-  //
-  // double principalDiagonal = 0.0;
-  //
-  // double secondaryDiagonal = 0.0;
-  //
-  // for (int i = 0; i < elemEdges.size(); i++) {
-  // principalDiagonal += coordsVertices.getElement(i, 0) *
-  // coordsVertices.getElement(i + 1, 1);
-  // secondaryDiagonal += coordsVertices.getElement(i, 1) *
-  // coordsVertices.getElement(i + 1, 0);
-  // }
-  //
-  // double area = Math.abs(principalDiagonal - secondaryDiagonal) / 2;
-  //
-  // double diameter = Math.sqrt(area);
-  //
-  // double radius = diameter * radiusMultiplier;
-  //
-  // return radius;
-  // }
-
   /**
    * Return the vertices of the adaptive local problem polygon, based on the
    * height, width and center point. These properties are initially informed by
@@ -677,7 +629,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       // 2.3 GLOBAL ERROR PERCENTAGE
       else if (simulationManager.isAdaptiveLocalDomain()) {
 
-        // Sempre calcula no primeiro passo:
+        // Sempre calcula no primeiro passo: 3 ciclos aumentando
 
         if (this.simulationManager.stepNumber == 0) {
 
@@ -688,7 +640,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         else {
 
-          // Segundo passo em diante: checar se precisa aumentar
+          // Segundo passo em diante: checar se precisa aumentar. Fará apenas em
+          // 1 ciclo
 
           // Ponta da trinca atualizada:
           IPoint3d crackTip = this.simulationManager.getCurrentSecondCrackTip();
@@ -1230,100 +1183,24 @@ public class LocalSetuperGfem extends LocalSetuper {
       // Starting with the enrichment zone of the previous global-local cycle:
       enrZoneElements.addAll(previousEnrichmentZone);
 
-      double cloudError = 0.0;
+      double crackElementError = 0.0;
 
       // Calculating the average error in the crack tip - will be stored in
       // the
       // data manager:
 
-      // if (this.simulationManager.getGlobalLocalDataManager().getCloudError()
-      // == 0.0) {
+      Element crackElement = ((GlobalSetuperGfem) this.simulationManager.getGlobalSetuper()).getGlobalCrackTipElement();
 
-      ArrayList<Element> cloud = new ArrayList<Element>();
-      Element crackElement = this.getCrackTipElement();
+      System.out.println("Crack element: " + crackElement.getLabel());
 
-      // Crack tip inside an element
-      if (crackElement != null) {
-        cloud.add(crackElement);
+      crackElementError = (double) ((GFemElement) crackElement).getElementValues(GFemElement.ERROR_ZZBD);
 
-        // for (ElementNode n : crackElement.getIncidence()) {
-        // ArrayList<Element> auxCloud = this.getGlobalNodeCloud(n);
-        // for (Element auxElem : auxCloud) {
-        // if (!cloud.contains(auxElem)) {
-        // cloud.add(auxElem);
-        //
-        // }
-        // }
-        //
-        // }
-
-      }
-      // Crack tip lies in a node:
-      else {
-        cloud = this.getCrackNodeCloud();
-
-      }
-      System.out.println("Cloud:");
-      for (Element e : cloud) {
-        System.out.println(e.getLabel());
-      }
-
-      // Simple average: error sum / number of elements
-      cloudError = this.getEstimatedErrorWithoutSquare(cloud);
-
-      cloudError = cloudError / (cloud.size());
-      System.out.println("Cloud error = " + cloudError);
-
-      // if
-      // (this.simulationManager.getGlobalLocalDataManager().getCloudError()
-      // == 0.0) {
-
-      // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-      //
-      // if (this.simulationManager.getMode() == 3) {
-      // this.sortByErrorGoalOrientedMixedMode(enrZoneElements);
-      // } else {
-      // this.sortByErrorGoalOrientedModeI(enrZoneElements);
-      // }
-      //
-      // } else {
-      // this.sortByError(enrZoneElements);
-      // }
-      //
-      // Element highestError = enrZoneElements.get(enrZoneElements.size() -
-      // 1);
-      // System.out.println("Maior erro = " + highestError.getLabel());
-      //
-      // if (this.simulationManager.isAdaptiveDomainGoalOriented()) {
-      //
-      // double cloudError1 = (double)
-      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KI);
-      // double cloudError2 = (double)
-      // highestError.getElementValues(GFemElement.GOAL_ORIENTED_ERROR_KII);
-      //
-      // if(cloudError1> cloudError2) {
-      // cloudError = cloudError1;
-      // }else{
-      // cloudError = cloudError2;
-      // }
-      //
-      // else {
-      // cloudError = (double)
-      // highestError.getElementValues(GFemElement.ERROR_ZZBD);
-      // }
-      //
-      // this.simulationManager.getGlobalLocalDataManager().setCloudError(cloudError);
-      // }
-      // } else {
-      // cloudError =
-      // this.simulationManager.getGlobalLocalDataManager().getCloudError();
-      // }
+      System.out.println("Crack element error = " + crackElementError);
 
       // Calculating the tolerance:
 
       double errorParam = this.simulationManager.getErrorParam();
-
-      double tol = errorParam * cloudError;
+      double tol = errorParam * crackElementError;
       System.out.println("Tolerance = " + tol);
 
       int step = 0;
@@ -1561,6 +1438,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     GFemModel localModel = (GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     ArrayList<NewLefmCrackGrowthByGfem> allCracks = localModel.getDiscontinuitiesNewLefmCrack();
     NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+
     for (Node node : localModel.getNodesList()) {
 
       ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
@@ -1572,38 +1450,18 @@ public class LocalSetuperGfem extends LocalSetuper {
           if (enrich instanceof CrackEnrichmentMode1) {
 
             ((CrackEnrichmentMode1) enrich).setDiscontinuity(lastCrack, lastCrack.getLastPoint(), 0.3333333, 0.5, lastCrack.getLastTheta0());
+            break;
 
           } else if (enrich instanceof CrackEnrichmentMode2) {
 
             ((CrackEnrichmentMode2) enrich).setDiscontinuity(lastCrack, lastCrack.getLastPoint(), 0.3333333, 0.5, lastCrack.getLastTheta0());
-
+            break;
           }
         }
 
       }
 
     }
-  }
-
-  /**
-   * Returns the sum of the estimated errors in each element of the list.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public double getEstimatedErrorWithoutSquare(ArrayList<Element> elemList) {
-
-    double errorSum = 0.0;
-
-    for (Element e : elemList) {
-      double errorNorm = 0.0;
-
-      errorNorm = (Double) ((GFemElement) e).getElementValues(GFemElement.ERROR_ZZBD);
-
-      errorSum += (errorNorm * errorNorm);
-    }
-
-    return Math.sqrt(errorSum);
-
   }
 
   /**
@@ -2735,34 +2593,6 @@ public class LocalSetuperGfem extends LocalSetuper {
   // }
 
   /**
-   * Returns the global element that contains the crack tip point. This method
-   * uses the second crack tip only.
-   * 
-   * @author Gabriela Fonseca
-   * @return The crack tip element.
-   */
-  public Element getCrackTipElement() {
-
-    Element lastCrackTipElement = null;
-
-    IPoint3d lastCrackTip = simulationManager.getInitialSecondPoint();
-
-    ListIterator<Element> elements = simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element globalElement = elements.next();
-
-      // First crack tip
-      if (ComputationalGeometry.isPointInPolygon(new IPoint3d(lastCrackTip.getX(), lastCrackTip.getY()), globalElement.getVertices())) {
-        lastCrackTipElement = globalElement;
-        break;
-      }
-
-    }
-
-    return lastCrackTipElement;
-  }
-
-  /**
    * Adds the initial notch of a LEFM Crack Propagation analysis.
    *
    * @author Gabriela Fonseca
@@ -2786,6 +2616,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
+      
       firstCrack.buildNotch();
 
     } else {
@@ -3346,30 +3177,6 @@ public class LocalSetuperGfem extends LocalSetuper {
         // Comparing the node coordinates instead of the labels
         IPoint3d nodeCoords = elementNode.getNode().getPoint();
         if (node.getPoint().equals(nodeCoords)) {
-          cloud.add(element);
-
-        }
-      }
-    }
-    return cloud;
-  }
-
-  /**
-   * Returns the cloud of elements containing the crack tip. Works only if the
-   * crack tip lies in a node.
-   * 
-   * @return
-   */
-  public ArrayList<Element> getCrackNodeCloud() {
-    ArrayList<Element> cloud = new ArrayList<Element>();
-
-    IPoint3d crackTip = this.simulationManager.getInitialSecondPoint();
-
-    for (Element element : this.simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-      for (ElementNode elementNode : element.getIncidence()) {
-        // Comparing the node coordinates instead of the labels
-        IPoint3d nodeCoords = elementNode.getNode().getPoint();
-        if (crackTip.equals(nodeCoords)) {
           cloud.add(element);
 
         }

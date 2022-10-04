@@ -342,17 +342,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // dentro do mesmo passo: sempre enriquecer:
       if (this.cycleNumber > 0) {
         ((LocalSetuperGfem) this.localSetuper).addAdaptiveEnrichmentsFromPreviousCycle();
-        this.getCurrentPointsCrackFunctions().clear();
+
+        if (!this.isAdaptiveLocalDomain()) {
+          this.getCurrentPointsCrackFunctions().clear();
+        }
 
       } else if (this.cycleNumber == 0) {
-
+        //
         if (this.isUpdatedLocalProblem()) {
-          // se o dominio foi atualizado, não puxar os nós do ciclo anterior e
+          // se o dominio foi aumentado, não puxar os nós do ciclo anterior e
           // limpar lista
 
           this.getCurrentPointsCrackFunctions().clear();
         } else {
-          // se não for atualizado, pego os enriquecimentos do passo anterior
+          // se não foi aumentado, pego os enriquecimentos do passo anterior
           ((LocalSetuperGfem) this.localSetuper).addAdaptiveEnrichmentsFromPreviousCycle();
           this.getCurrentPointsCrackFunctions().clear();
 
@@ -386,8 +389,17 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       // Saving the current nodes enriched with crack functions:
-      // acho que teria que descomentar para rodar com adap domain sem apagar:
-      // this.saveAlreadyEnrichedNodes();
+      // acho que teria que descomentar para rodar com adap domain sem apagar.
+      // não porque já salvo isso no final de cada passo.
+      // Precisa somente no primeiro passo, quando gero locais maiores em 3
+      // ciclos. Para pegar os adaptativos do primeiro ciclo e jogar no terceiro
+
+       if(this.isAdaptiveLocalDomain() && this.stepNumber==0) {
+       ((LocalSetuperGfem) this.localSetuper).saveAlreadyEnrichedNodes();
+       }
+//      if (this.isAdaptiveLocalDomain()) {
+//        ((LocalSetuperGfem) this.localSetuper).saveAlreadyEnrichedNodes();
+//      }
 
       // ************************************************************************************************
       // ENRICHED GLOBAL PROBLEM
@@ -459,9 +471,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         ((LocalSetuperGfem) localSetuper).setUpLocalProblemSecondCycle();
       }
 
+      ((LocalSetuperGfem) this.localSetuper).updateCrackEnrichments();
+
       this.solveLocalProblem();
 
-      ((GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0)).clearErrorDofsZZBD();
       this.calculateLocalProblemError();
 
       // Printing results:
@@ -2616,46 +2629,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     System.out.println("\n\n\n\n\n");
 
-    // System.out.println("\\begin{figure}\r\n" + " \\begin{center}\r\n" + "
-    // \\begin{tikzpicture}\r\n" + " \\begin{axis}[height=10cm, width=10cm,
-    // grid=none,\r\n"
-    // + " view={0}{90}, \r\n" + " xmin= 0.0, xmax=20.0, \r\n" + " ymin=0.0,
-    // ymax=20.0,\r\n" + " ticks = none,\r\n" + " axis lines = none, \r\n"
-    // + " xticklabels={},\r\n" + " yticklabels={},\r\n" + "
-    // enlargelimits=true,\r\n" + " axis on top,\r\n" + " point meta
-    // min=-4.0,\r\n"
-    // + " point meta max=1.6,\r\n" + " ]\r\n" + "\r\n" + " \r\n" + "
-    // %Crack:\r\n"
-    // + " \\draw [red,thick](axis cs:-0.5,9.5) -- (axis cs:9.5,9.5); \r\n" + "
-    // \r\n" + " %Elements edges:\r\n" + " \r\n"
-    // + "% Linhas verticais: cada uma espa�ada de 1 pt\r\n" + " \\draw
-    // [black](axis cs:-0.5,5.5) -- (axis cs:-0.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:0.5,5.5) -- (axis cs:0.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:1.5,5.5) -- (axis cs:1.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:2.5,5.5) -- (axis cs:2.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:3.5,5.5) -- (axis cs:3.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:4.5,5.5) -- (axis cs:4.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:5.5,5.5) -- (axis cs:5.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:6.5,5.5) -- (axis cs:6.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:7.5,5.5) -- (axis cs:7.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:8.5,5.5) -- (axis cs:8.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:9.5,5.5) -- (axis cs:9.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:10.5,5.5) -- (axis cs:10.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:11.5,5.5) -- (axis cs:11.5,13.5); \r\n"
-    // + " \\draw [black](axis cs:12.5,5.5) -- (axis cs:12.5,13.5); \r\n" + "
-    // \\draw [black](axis cs:13.5,5.5) -- (axis cs:13.5,13.5); \r\n" + "\r\n" +
-    // " \r\n"
-    // + "% Linhas horizontais: cada uma espa�ada de 1 pt \r\n" + "\r\n" + "
-    // \\draw [black](axis cs:-0.5,5.5) -- (axis cs:13.5,5.5); \r\n"
-    // + " \\draw [black](axis cs:-0.5,6.5) -- (axis cs:13.5,6.5); \r\n" + "
-    // \\draw [black](axis cs:-0.5,7.5) -- (axis cs:13.5,7.5); \r\n"
-    // + " \\draw [black](axis cs:-0.5,8.5) -- (axis cs:13.5,8.5); \r\n" + "
-    // \\draw [black](axis cs:-0.5,9.5) -- (axis cs:13.5,9.5); \r\n"
-    // + " \\draw [black](axis cs:-0.5,10.5) -- (axis cs:13.5,10.5); \r\n" + "
-    // \\draw [black](axis cs:-0.5,11.5) -- (axis cs:13.5,11.5); \r\n"
-    // + " \\draw [black](axis cs:-0.5,12.5) -- (axis cs:13.5,12.5); \r\n" + "
-    // \\draw [black](axis cs:-0.5,13.5) -- (axis cs:13.5,13.5); ");
-
     Model localModel = this.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
     Element generalElement = localModel.getElementsList().get(0);
@@ -2715,20 +2688,33 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     double x2Crack = -0.5 + 20.0 * crack.getLastPoint().getX();
     double y2Crack = -0.5 + 20.0 * crack.getLastPoint().getY();
 
-    double height = ySup - yInf;
-    double width = xSup - xInf;
+    double height = 2.0 * (ySup - yInf);
+    double width = 2.0 * (xSup - xInf);
 
     if (this.isLins2019()) {
       height = 10.0 * height;
       width = 10.0 * width;
     }
 
-    System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=" + height + "cm, width=" + width + "cm, grid=none,\n"
-        + "            view={0}{90},   \n" + "           xmin= " + 20.0 * xInf + ", xmax=" + 20.0 * xSup + ",      \n" + "      ymin=" + 20.0 * yInf + ", ymax=" + 20.0 * ySup + ",\n"
-        + "      ticks = none,\n" + "      axis lines = none,  \n" + "      xticklabels={},\n" + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n"
-        + "            point meta min=-4.0,\n" + "            point meta max=1.6,\n" + "                   ]\n"
-        + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n" + "        %Crack:\n" + "            \\draw [red,thick](axis cs:" + x1Crack + ","
-        + y1Crack + ") -- (axis cs:" + x2Crack + "," + y2Crack + "); \n" + "            \n" + "            %Elements edges:\n");
+    BigDecimal heightbd = new BigDecimal(height).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal widthbd = new BigDecimal(width).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal yInfbd = new BigDecimal(yInf).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal ySupbd = new BigDecimal(ySup).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal xInfbd = new BigDecimal(xInf).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal xSupbd = new BigDecimal(xSup).setScale(2, RoundingMode.HALF_EVEN);
+
+    BigDecimal x1Crackbd = new BigDecimal(x1Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal x2Crackbd = new BigDecimal(x2Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal y1Crackbd = new BigDecimal(y1Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal y2Crackbd = new BigDecimal(y2Crack).setScale(2, RoundingMode.HALF_EVEN);
+
+    System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=" + heightbd.doubleValue() + "cm, width="
+        + widthbd.doubleValue() + "cm, grid=none,\n" + "            view={0}{90},   \n" + "           xmin= " + 20.0 * xInfbd.doubleValue() + ", xmax=" + 20.0 * xSupbd.doubleValue() + ",      \n"
+        + "      ymin=" + 20.0 * yInfbd.doubleValue() + ", ymax=" + 20.0 * ySupbd.doubleValue() + ",\n" + "      ticks = none,\n" + "      axis lines = none,  \n" + "      xticklabels={},\n"
+        + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n" + "            point meta max=1.6,\n"
+        + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n" + "        %Crack:\n"
+        + "            \\draw [red,thick](axis cs:" + x1Crackbd.doubleValue() + "," + y1Crackbd.doubleValue() + ") -- (axis cs:" + x2Crackbd.doubleValue() + "," + y2Crackbd.doubleValue() + "); \n"
+        + "            \n" + "            %Elements edges:\n");
 
     for (Element element : localModel.getElementsList()) {
       IPoint3d p1, p2, p3, p4 = new IPoint3d();
@@ -2748,15 +2734,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double y3Latex = -0.5 + 20.0 * (p3.getY());
       double y4Latex = -0.5 + 20.0 * (p4.getY());
 
-      BigDecimal x1Latexbd = new BigDecimal(x1Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal x2Latexbd = new BigDecimal(x2Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal x3Latexbd = new BigDecimal(x3Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal x4Latexbd = new BigDecimal(x4Latex).setScale(3, RoundingMode.HALF_EVEN);
+      BigDecimal x1Latexbd = new BigDecimal(x1Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x2Latexbd = new BigDecimal(x2Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x3Latexbd = new BigDecimal(x3Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x4Latexbd = new BigDecimal(x4Latex).setScale(2, RoundingMode.HALF_EVEN);
 
-      BigDecimal y1Latexbd = new BigDecimal(y1Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal y2Latexbd = new BigDecimal(y2Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal y3Latexbd = new BigDecimal(y3Latex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal y4Latexbd = new BigDecimal(y4Latex).setScale(3, RoundingMode.HALF_EVEN);
+      BigDecimal y1Latexbd = new BigDecimal(y1Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y2Latexbd = new BigDecimal(y2Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y3Latexbd = new BigDecimal(y3Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y4Latexbd = new BigDecimal(y4Latex).setScale(2, RoundingMode.HALF_EVEN);
 
       System.out.println("\\draw [black](axis cs:" + x1Latexbd.doubleValue() + "," + y1Latexbd.doubleValue() + ") -- (axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ");");
       System.out.println("\\draw [black](axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ") -- (axis cs:" + x3Latexbd + "," + y3Latexbd.doubleValue() + ");");
@@ -2764,50 +2750,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\\draw [black](axis cs:" + x4Latexbd.doubleValue() + "," + y4Latexbd.doubleValue() + ") -- (axis cs:" + x1Latexbd + "," + y1Latexbd.doubleValue() + ");");
     }
 
-    //
-    //
-    //
-    // double divXDouble = ((xSup - xInf) / dX);
-    // double divYDouble = ((ySup - yInf) / dY);
-    //
-    // int divX = (int) Math.round(divXDouble);
-    // int divY = (int) Math.round(divYDouble);
-    //
-    // // Linhas verticais:
-    // for (int i = 0; i < (divX + 1); i++) {
-    // double xLatex = -0.5 + 20.0 * (xInf + dX * i);
-    //
-    // double y1 = -0.5 + 20.0 * yInf;
-    // double y2 = -0.5 + 20.0 * ySup;
-    //
-    // BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(3,
-    // RoundingMode.HALF_EVEN);
-    // BigDecimal y1bd = new BigDecimal(y1).setScale(3, RoundingMode.HALF_EVEN);
-    // BigDecimal y2bd = new BigDecimal(y2).setScale(3, RoundingMode.HALF_EVEN);
-    //
-    // System.out.println("\\draw [black](axis cs:" + xLatexbd.doubleValue() +
-    // "," + y1bd.doubleValue() + ") -- (axis cs:" + xLatexbd.doubleValue() +
-    // "," + y2bd.doubleValue() + ");");
-    // }
-    //
-    // // Linhas horizontais:
-    // for (int i = 0; i < (divY + 1); i++) {
-    // double yLatex = -0.5 + 20.0 * (yInf + dY * i);
-    //
-    // double x1 = -0.5 + 20.0 * xInf;
-    // double x2 = -0.5 + 20.0 * xSup;
-    //
-    // BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(3,
-    // RoundingMode.HALF_EVEN);
-    // BigDecimal x1bd = new BigDecimal(x1).setScale(3, RoundingMode.HALF_EVEN);
-    // BigDecimal x2bd = new BigDecimal(x2).setScale(3, RoundingMode.HALF_EVEN);
-    //
-    // // System.out.println("\\\\draw [black](axis cs:-0.5,-0.5) -- (axis
-    // // cs:-0.5,19.5); ");
-    // System.out.println("\\draw [black](axis cs:" + x1bd.doubleValue() + "," +
-    // yLatexbd.doubleValue() + ") -- (axis cs:" + x2bd.doubleValue() + "," +
-    // yLatexbd.doubleValue() + ");");
-    // }
     ArrayList<Node> nodesList = this.getGlobalLocalDataManager().getLocalModelsList().get(0).getNodesList();
 
     for (Node node : nodesList) {
@@ -2819,8 +2761,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double xLatex = -0.5 + 20 * x;
       double yLatex = -0.5 + 20 * y;
 
-      BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(3, RoundingMode.HALF_EVEN);
+      BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(2, RoundingMode.HALF_EVEN);
 
       int order = node.getPolynomialOrder();
 
@@ -2905,8 +2847,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
     //
 
-    System.out.println("\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\caption{STEP NUMBER  " + (this.getStepNumber() + 1) + ", Ciclo "
-        + (this.cycleNumber + 1) + " }");
+    System.out.println(
+        "\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\par{STEP NUMBER " + (this.getStepNumber() + 1) + ", Ciclo " + (this.cycleNumber + 1) + " }");
 
     System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
 
@@ -3010,9 +2952,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double y1 = -0.5 + 20.0 * yInf;
       double y2 = -0.5 + 20.0 * ySup;
 
-      BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal y1bd = new BigDecimal(y1).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal y2bd = new BigDecimal(y2).setScale(3, RoundingMode.HALF_EVEN);
+      BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y1bd = new BigDecimal(y1).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y2bd = new BigDecimal(y2).setScale(2, RoundingMode.HALF_EVEN);
 
       System.out.println("\\draw [black](axis cs:" + xLatexbd.doubleValue() + "," + y1bd.doubleValue() + ") -- (axis cs:" + xLatexbd.doubleValue() + "," + y2bd.doubleValue() + ");");
     }
@@ -3024,9 +2966,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double x1 = -0.5 + 20.0 * xInf;
       double x2 = -0.5 + 20.0 * xSup;
 
-      BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal x1bd = new BigDecimal(x1).setScale(3, RoundingMode.HALF_EVEN);
-      BigDecimal x2bd = new BigDecimal(x2).setScale(3, RoundingMode.HALF_EVEN);
+      BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x1bd = new BigDecimal(x1).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x2bd = new BigDecimal(x2).setScale(2, RoundingMode.HALF_EVEN);
 
       // System.out.println("\\\\draw [black](axis cs:-0.5,-0.5) -- (axis
       // cs:-0.5,19.5); ");

@@ -360,11 +360,11 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
         // Only OD enrichments
-//        smTest.simulationManager.setOnlyODenrichments(true);
+        smTest.simulationManager.setOnlyODenrichments(true);
         //
         // // Enrichment radius
-        double enrichmentRadius = 0.9;
-        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+//        double enrichmentRadius = 0.9;
+//        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
 //         smTest.simulationManager.setGeometricalEnrichment(true);
 

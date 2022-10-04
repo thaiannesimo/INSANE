@@ -979,7 +979,9 @@ public class NewLefmCrackGrowthByGfem {
       if (this.isLastCrack) {
         if (this.isGeometricalEnrichment()) {
 
-          double radius = this.getEnrichmentRadius();
+//          double radius = this.getEnrichmentRadius();
+          
+          double radius = this.getLastPoint().getX()*0.5;
 
           for (Node n : this.model.getNodesList()) {
             double xp = n.getX();
@@ -1067,6 +1069,19 @@ public class NewLefmCrackGrowthByGfem {
       // }
       // }
       // }
+      
+      ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint2 = new ArrayList<Node>();
+      for(Node node: nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+       if(!this.checkCrackOrHeavisideFunctions(node)) {
+         if(!nodesToBeEnrichedWithCrackEnrichmentLastPoint2.contains(node)) {
+           nodesToBeEnrichedWithCrackEnrichmentLastPoint2.add(node);
+         }
+        
+       }
+      }
+      
+      nodesToBeEnrichedWithCrackEnrichmentLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint2;
+      
 
       // Enriching the nodes.
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -3822,6 +3837,45 @@ public class NewLefmCrackGrowthByGfem {
       }
     }
     return cloud;
+  }
+  
+  /**
+   * This method checks if the nodes in the list are already enriched with crack
+   * functions.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public boolean checkCrackOrHeavisideFunctions(Node node) {
+
+    boolean isEnriched = false;
+    int cont = 0;
+
+    ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+    if (!previousEnrichmentType.isEmpty()) {
+
+      for (EnrichmentType enrich : previousEnrichmentType) {
+
+        if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof DiscontinuousEnrichment) {
+          cont++;
+          break;
+        } else if (enrich instanceof StableEnrichmentType) {
+
+          if (((StableEnrichmentType) enrich).getEnrich() instanceof CrackEnrichmentMode1 || ((StableEnrichmentType) enrich).getEnrich() instanceof CrackEnrichmentMode2
+              || ((StableEnrichmentType) enrich).getEnrich() instanceof DiscontinuousEnrichment) {
+            cont++;
+            break;
+          }
+        }
+      }
+    }
+
+    if (cont != 0) {
+      isEnriched = true;
+      // System.out.println("Node " + node.getLabel());
+    }
+
+    return isEnriched;
   }
 
   // ## BEGIN GETTERS AND SETTERS #
