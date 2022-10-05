@@ -793,7 +793,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
     
-    double a = kn.getConditionNumber();
+    double a = kn.getConditionNumber(n/1000, 200, 0, 1e-10);
     System.out.println("CN = " + a);
     
     return a;
