@@ -341,18 +341,40 @@ public class GFemAssemblerSparse extends GFemAssembler {
     }
 
     double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
-    ratio = ratio / (n * n * 8.0) * 100.0;
+    int ns = (int) Math.sqrt(Math.log10(ratio));
+    double rs = Math.pow(1024, ns);
+    String fs="";
+    switch (ns) {
+    	case 0: fs = "B"; break;
+    	case 1: fs = "kB"; break;
+    	case 2: fs = "MB"; break;
+    	case 3: fs = "GB"; break;
+    }
+    
+    double N = (double) n * (double) n;
+    int nn = (int) Math.sqrt(Math.log10(N));
+    double rn = Math.pow(1024, nn);
+    String fn="";
+    switch (nn) {
+    	case 0: fn = "B"; break;
+    	case 1: fn = "kB"; break;
+    	case 2: fn = "MB"; break;
+    	case 3: fn = "GB"; break;
+    }
+    double sr = ratio / N * 12.5;
     System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
     System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
     System.out.printf("%6d\n\n", this.getModel().getNumberOfNodes());
     System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
     System.out.printf("%6d\n\n", n);
-    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-    System.out.printf("%6d\n\n", (n * n));
+    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ*NEQ*8) = "); 
+    System.out.printf("%6.3f %s\n\n", N/rn, fn);
     System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
     System.out.printf("%6d\n\n", nnz);
+    System.out.printf("     SPARSE STORAGE . . . . . . . . . ((NEQ+1)*4+NNZ*12) = "); 
+    System.out.printf("%6.3f %s\n\n", ratio/rs, fs);
     System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-    System.out.printf("%6.1f\n\n", ratio);
+    System.out.printf("%6.3f\n\n", sr);
 
   }
 

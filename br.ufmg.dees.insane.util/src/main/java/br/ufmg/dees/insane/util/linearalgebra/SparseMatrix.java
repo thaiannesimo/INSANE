@@ -355,24 +355,93 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   public double getConditionNumber() {
     // return info[67];
     long startTime = System.currentTimeMillis();
-    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax, n);
     long endTime = System.currentTimeMillis();
     System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
     System.out.flush();
     return condNum;
   }
-
-  /*
+ 
+  /**
+   * Returns the condition number of this matrix, by calling a native library,
+   * namely, Spectra Lib. A copy of this matrix is used inside the native
+   * method.
+   * @param ncv Parameter that controls the convergence speed of the algorithm. Typically
+   * a larger ncv means faster convergence, but it may also result in greater memory use
+   * and more matrix operations in each iteration. This parameter must satisfy nev< ncv ≤n,
+   * and is advised to take ncv ≥ 2⋅nev. nev in this specific implementation is 2 
+   * (the largest and the smallest eigenvalues).
+   * @return the condition number of this matrix.
+   * @author ramon 03/10/2022
+   */
+  public double getConditionNumber(int ncv) {
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax, ncv);
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+    System.out.flush();
+    return condNum;
+  }
+  
+  /**
+   * Returns the condition number of this matrix, by calling a native library,
+   * namely, Spectra Lib. A copy of this matrix is used inside the native
+   * method.
+   * @param ncv Parameter that controls the convergence speed of the algorithm. Typically
+   * a larger ncv means faster convergence, but it may also result in greater memory use
+   * and more matrix operations in each iteration. This parameter must satisfy nev< ncv ≤n,
+   * and is advised to take ncv ≥ 2⋅nev. nev in this specific implementation is 2 
+   * (the largest and the smallest eigenvalues).
+   * @return the condition number of this matrix.
+   * @author ramon 03/10/2022
+   */
+  public double getConditionNumber(int ncv, int nit, double sigma, double tol) {
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumberShift(this.ap, this.ai, this.ax, ncv, nit, sigma, tol);
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\ngetSpectraConditionNumberShift() took %d ms\n", (endTime - startTime));
+    System.out.flush();
+    return condNum;
+  }
+  
+  /**
    * A native solver based on the Spectra library by. It uses the Eigen package.
    * @param ap The column pointer, size n+1.
    * @param ai A vector of integers, size nnz, containing the row pointer within
    * each column.
    * @param ax A vector of doubles, size nnz, containing the value of the sparse
    * matrix at the position specified by ap(j), ai(k).
-   * @return The condition number of this matrix.
+   * @param ncv Parameter that controls the convergence speed of the algorithm. Typically
+   * a larger ncv means faster convergence, but it may also result in greater memory use
+   * and more matrix operations in each iteration. This parameter must satisfy nev< ncv ≤n,
+   * and is advised to take ncv ≥ 2⋅nev. nev in this specific implementation is 2 
+   * (the largest and the smallest eigenvalues).
+   * @return The condition number of the input matrix cond = abs(largest)/abs(smallest).
    */
-  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax, int ncv);
 
+  /**
+   * A native eigenvalue solver based on Spectra library. It uses the Eigen package also.
+   * The shift and inverse mode is employed to evaluate the smallest eigenvalue.
+   * For close to zero eigenvalue, sigma = 0 is used.
+   * @param n  The system size.
+   * @param nnz The number of nonzeros entries.
+   * @param Ap The column pointer, size n+1.
+   * @param Ai A vector of integers, size nnz, containing the row pointer within each column.
+   * @param Ax A vector of doubles, size nnz, containing the value of the sparse matrix at the
+   *           position specified by Ap(j), Ai(k).
+   * @param ncv Parameter that controls the convergence speed of the algorithm. Typically
+   * a larger ncv means faster convergence, but it may also result in greater memory use
+   * and more matrix operations in each iteration. This parameter must satisfy nev< ncv ≤n,
+   * and is advised to take ncv ≥ 2⋅nev. nev, number of eigenvalues to calculate, is 2 in
+   * this specific implementation, (the largest and the smallest eigenvalues).
+   * @param nit The maximum number of iterations.
+   * @param sigma The shift value.
+   * @param tol The tolerance.
+   * @return The condition number of the input matrix cond = abs(largest)/abs(smallest).
+   */
+  native double getSpectraConditionNumberShift(int[] ap, int[] ai, double[] ax, int ncv, int nit, double sigma, double tol);
+  
   static {
     System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
     if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
