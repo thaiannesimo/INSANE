@@ -86,7 +86,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 	private boolean onlyOneCrack = false;
 	
 	private double crackIncrement = 0.0;
-
+	
 	public GFemModelDiscreteCrack() {
 
 	}
@@ -157,8 +157,9 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
 	/**
 	 * Method responsible for evaluating the cracks nucleation phenomenon.
+	 * @throws Exception 
 	 */
-	private void evaluateCracksNucleation() {
+	private void evaluateCracksNucleation() throws Exception {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element elm = elements.next();

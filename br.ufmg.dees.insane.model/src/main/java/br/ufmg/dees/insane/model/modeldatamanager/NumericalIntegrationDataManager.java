@@ -12,13 +12,14 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q9;
 import br.ufmg.dees.insane.model.femmodel.shape.T10;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.femmodel.shape.T6;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -51,8 +52,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
   /**
    * The constructor of this class.
    * 
-   * @param model
-   *          model.
+   * @param model model.
    */
   public NumericalIntegrationDataManager(Model model) {
     this.setModel(model);
@@ -72,6 +72,12 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
+      if (((GFemModelDiscreteCrack) this.getModel()).isWithCrackPropagation()){
+        if (((GFemElementDiscreteCrack) elm).isSplit()) {
+        getSplitRedefinition().setElementToRedefine(elm);
+        getSplitRedefinition().setup();
+        }
+      } else {
       this.setIsCrackTipInside((GFemElementDiscreteCrack) elm);
       if (((GFemElementDiscreteCrack) elm).isFullyDivided()) {
         getSplitRedefinition().setElementToRedefine(elm);
@@ -80,6 +86,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
       if (((GFemElementDiscreteCrack) elm).isCrackTipInside()) {
         getCrackTipRedefinition().setElementToRedefine(elm);
         getCrackTipRedefinition().setup();
+      }
       }
     }
   }
@@ -132,8 +139,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
       if (enrich instanceof StableEnrichmentType) {
         enrich = enrich.getStableEnrichment();
       }
-      if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2
-          || enrich instanceof CohesiveCrackTipEnrichment) {
+      if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof NearTipEnrichment) {
 
         IPoint3d initialPoint = new IPoint3d();
         initialPoint.setX(enrich.getInitialPoint().get(0));

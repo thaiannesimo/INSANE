@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -54,9 +56,11 @@ import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -127,7 +131,50 @@ public class GFemParametric extends SolidMech {
         matrixT.mul(stiffnessMatrix);
         finalStiffnessMatrix.add(matrixT);
       }
+
+      // Teste
+
+      ArrayList<String> keys = new ArrayList<String>();
+      keys.addAll(((GFemElementDiscreteCrack) e).getCracksIntegrationPoints().keySet());
+      for (int i = 0; i < keys.size(); i++) {
+        IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+        IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+        int dominion = e.getAnalysisModel().getDominion();
+
+        IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
+
+        IMatrix lt = l.transpose3();
+
+        gns = ((GFemElementDiscreteCrack) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
+        while (gns.hasNext()) {
+          Degeneration degeneration = gns.next();
+          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+          IVector crackOpening = ((GFemElementDiscreteCrack) e).getCrackOpening(naturalCoords, keys.get(i));
+          Representation representation = degeneration.getRepresentation();
+          IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
+          IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
+
+          IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+          IMatrix nCrack = ((GFemElementDiscreteCrack) e).getStatesVariablesOperatorOnCrack(naturalCoords, keys.get(i));
+
+          IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+          IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, tGlobal.getNumCol());
+          k1.mulTransposeLeft(nCrack, tGlobal);
+          stiffnessMatrix.mul(k1, nCrack);
+          double weight = degeneration.getRepresentation().getWeight(); // Computes
+                                                                        // the
+                                                                        // Jacobian
+                                                                        // transformation
+                                                                        // (detJ).
+          double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+          stiffnessMatrix.setScale(weight * integrationFactor);
+          finalStiffnessMatrix.add(stiffnessMatrix);
+        }
+      }
     }
+
     return (finalStiffnessMatrix);
   }
 

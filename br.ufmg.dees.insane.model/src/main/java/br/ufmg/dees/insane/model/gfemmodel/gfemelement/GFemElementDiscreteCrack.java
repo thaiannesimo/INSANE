@@ -79,6 +79,12 @@ public class GFemElementDiscreteCrack extends GFemElement {
 
 	/** Checker if this element contains a crack tip. */
 	private boolean isCrackTipInside = false;
+	
+	 /**
+   * Variable that stores the intersection point of a crack on an elements edge for numerical integration redefinition.
+   */
+  
+  private IPoint3d crackIntersection = new IPoint3d();
 
 	/**
 	 * Inits this element.
@@ -463,6 +469,15 @@ public class GFemElementDiscreteCrack extends GFemElement {
 		crackTipIntegPointAux.add(pdg);
 		this.setCrackTipIntegPoints(crackTipIntegPointAux);
 	}
+	
+  @Override
+  public double getElmCoefficient() {
+    if (this.isRedefined) {
+      return 1.0;
+    } else {
+    return super.getElmCoefficient();
+    }
+  }
 
 	public String getDiscontinuityType() {
 		return discontinuityType;
@@ -573,6 +588,23 @@ public class GFemElementDiscreteCrack extends GFemElement {
    */
   public void setRedefined(boolean isRedefined) {
     this.isRedefined = isRedefined;
+  }
+  
+  /**
+   * Gets the crack intersection point on propagation
+   * @return crack intersection point
+   */
+
+  public IPoint3d getCrackIntersection() {
+    return crackIntersection;
+  }
+  
+  /**
+   * @param crackIntersection crack intersection point to set
+   */
+
+  public void setCrackIntersection(IPoint3d crackIntersection) {
+    this.crackIntersection = crackIntersection;
   }
 
 
