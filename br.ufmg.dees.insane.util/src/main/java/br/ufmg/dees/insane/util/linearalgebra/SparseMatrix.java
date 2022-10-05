@@ -338,8 +338,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x[i] = ui.getElement(i) * tij[i];
     }
 
-    double a = this.getConditionNumber();
-    System.out.println("CN = " + a);
+    //double a = this.getConditionNumber();
+    //System.out.println("CN = " + a);
 
     return x;
   }
@@ -684,4 +684,52 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
+  
+  //Karla doutorado
+  
+  public double getNormalizedMatrixAndConditionNumber() {
+    
+    SparseMatrix ke = new SparseMatrix(this);
+    int n = this.getNumRow();
+    double[] tij = new double[n];
+    double[] fn = new double[n];
+    int i = 0;
+    double aii = 0;
+
+    // Compute normalized terms
+    try {
+      for (i = 0; i < n; i++) {
+        aii = ke.getElement(i, i);
+        if (aii < 0) {
+          throw new Exception();
+        } else if (aii > 0) {
+          tij[i] = 1.0 / Math.sqrt(aii);
+        } else {
+          tij[i] = 0;
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("babuskaSparseSolver(): element(" + i + "," + i + ")= " + aii);
+      System.exit(-1);
+    }
+
+    // Normalizes this matrix, storing the result into the matrix ke
+    for (int j = 0; j < n; j++) {
+      for (int k = ap[j]; k < ap[j + 1]; k++) {
+        i = ai[k];
+        ke.getAx()[k] *= tij[i] * tij[j];
+      }
+    }
+
+    // Normalized matrix
+    SparseMatrix kn = new SparseMatrix(ke);
+    
+    double a = kn.getConditionNumber();
+    System.out.println("CN = " + a);
+    
+    return a;
+    
+  }
+  
+  //Karla doutorado
 }

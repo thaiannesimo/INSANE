@@ -130,7 +130,9 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    int xDiv = 161;
+    // int xDiv = 17;
+    // int xDiv = 53;
+     int xDiv = 161;
     double xKnot = 0.0;
 
     IVector knotsToBeInsertedX = new IVector(xDiv);
@@ -142,7 +144,9 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    int yDiv = 134;
+    // int yDiv = 14;
+    // int yDiv = 44;
+     int yDiv = 134;
     double yKnot = 0.0;
 
     IVector knotsToBeInsertedY = new IVector(yDiv);
@@ -1382,14 +1386,18 @@ public class LocalSetuperXiga extends LocalSetuper {
     double scale = Math.pow(10, 5);
 
     // R00
+
     double xLimitInf = 0;
-    // double xLimitSup = Math.round((1.0 * 3) * scale) / scale;
-    // double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) *
-    // 1) * scale) / scale;
-    // double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) *
-    // 2) * scale) / scale;
+
+    /*
+     * double xLimitSup = Math.round((1.0 * 3) * scale) / scale; double yLimitInf =
+     * Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 1) * scale) /
+     * scale; double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) /
+     * 3.0) * 2) * scale) / scale;
+     */
 
     // R01
+
     /*
      * double xLimitSup = Math.round((1.0 * 3 + (1.0 / 9) * 3) * scale) / scale;
      * double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9) * 4)
@@ -1398,6 +1406,7 @@ public class LocalSetuperXiga extends LocalSetuper {
      */
 
     // R02
+
     double xLimitSup = Math.round((1.0 * 3 + (1.0 / 27) * 12) * scale) / scale;
     double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 13) * scale) / scale;
     double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 14) * scale) / scale;

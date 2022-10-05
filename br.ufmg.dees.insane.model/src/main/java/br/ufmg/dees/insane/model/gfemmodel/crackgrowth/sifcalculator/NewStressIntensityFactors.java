@@ -772,6 +772,7 @@ public class NewStressIntensityFactors {
       // REF1
 
       // REF2
+
       for (int i = 3420; i < 3447; i++) {
         Element auxElm = this.model.getElementsList().get(i);
         integrationElements.add(auxElm);
@@ -907,6 +908,7 @@ public class NewStressIntensityFactors {
         integrationElements.add(auxElm);
 
       }
+
       // REF2
 
     } else
