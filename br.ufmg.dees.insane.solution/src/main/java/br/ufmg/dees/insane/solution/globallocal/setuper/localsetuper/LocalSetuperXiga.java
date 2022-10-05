@@ -70,67 +70,69 @@ public class LocalSetuperXiga extends LocalSetuper {
       IPoint3d coord = new IPoint3d();
 
       switch (i) {
-        case 0:
+      case 0:
 
-          x = center.getX() - largura / 2;
-          y = center.getY() - altura / 2;
-          coord.setX(x);
-          coord.setY(y);
-          coord.setZ(0);
-          nodeAux.setPoint(coord);
-          ((IgaControlPoint) nodeAux).setControlPointWeight(1);
+        x = center.getX() - largura / 2;
+        y = center.getY() - altura / 2;
+        coord.setX(x);
+        coord.setY(y);
+        coord.setZ(0);
+        nodeAux.setPoint(coord);
+        ((IgaControlPoint) nodeAux).setControlPointWeight(1);
 
-          nodes.add(nodeAux);
-          localModel.add(nodeAux);
+        nodes.add(nodeAux);
+        localModel.add(nodeAux);
 
-          break;
-        case 1:
+        break;
+      case 1:
 
-          x = center.getX() + largura / 2;
-          y = center.getY() - altura / 2;
-          coord.setX(x);
-          coord.setY(y);
-          coord.setZ(0);
-          nodeAux.setPoint(coord);
-          ((IgaControlPoint) nodeAux).setControlPointWeight(1);
+        x = center.getX() + largura / 2;
+        y = center.getY() - altura / 2;
+        coord.setX(x);
+        coord.setY(y);
+        coord.setZ(0);
+        nodeAux.setPoint(coord);
+        ((IgaControlPoint) nodeAux).setControlPointWeight(1);
 
-          nodes.add(nodeAux);
-          localModel.add(nodeAux);
+        nodes.add(nodeAux);
+        localModel.add(nodeAux);
 
-          break;
+        break;
 
-        case 2:
-          x = center.getX() - largura / 2;
-          y = center.getY() + altura / 2;
-          coord.setX(x);
-          coord.setY(y);
-          coord.setZ(0);
-          nodeAux.setPoint(coord);
-          ((IgaControlPoint) nodeAux).setControlPointWeight(1);
+      case 2:
+        x = center.getX() - largura / 2;
+        y = center.getY() + altura / 2;
+        coord.setX(x);
+        coord.setY(y);
+        coord.setZ(0);
+        nodeAux.setPoint(coord);
+        ((IgaControlPoint) nodeAux).setControlPointWeight(1);
 
-          nodes.add(nodeAux);
-          localModel.add(nodeAux);
+        nodes.add(nodeAux);
+        localModel.add(nodeAux);
 
-          break;
+        break;
 
-        case 3:
-          x = center.getX() + largura / 2;
-          y = center.getY() + altura / 2;
-          coord.setX(x);
-          coord.setY(y);
-          coord.setZ(0);
-          nodeAux.setPoint(coord);
-          ((IgaControlPoint) nodeAux).setControlPointWeight(1);
+      case 3:
+        x = center.getX() + largura / 2;
+        y = center.getY() + altura / 2;
+        coord.setX(x);
+        coord.setY(y);
+        coord.setZ(0);
+        nodeAux.setPoint(coord);
+        ((IgaControlPoint) nodeAux).setControlPointWeight(1);
 
-          nodes.add(nodeAux);
-          localModel.add(nodeAux);
-          break;
+        nodes.add(nodeAux);
+        localModel.add(nodeAux);
+        break;
 
       }
 
     }
 
-    int xDiv = 17;
+    // int xDiv = 17;
+    // int xDiv = 53;
+     int xDiv = 161;
     double xKnot = 0.0;
 
     IVector knotsToBeInsertedX = new IVector(xDiv);
@@ -142,7 +144,9 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     }
 
-    int yDiv = 14;
+    // int yDiv = 14;
+    // int yDiv = 44;
+     int yDiv = 134;
     double yKnot = 0.0;
 
     IVector knotsToBeInsertedY = new IVector(yDiv);
@@ -196,9 +200,11 @@ public class LocalSetuperXiga extends LocalSetuper {
     this.fillRefinedModel();
     this.fillIgaElementsList();
 
-    this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getLocalModelsList().get(0).setPenaltyParameter(simulationManager.getPenaltyParameter());
+    this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getLocalModelsList().get(0)
+        .setPenaltyParameter(simulationManager.getPenaltyParameter());
 
-    System.out.println("\nNumber of local elements:  " + simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getNumberOfElements());
+    System.out.println("\nNumber of local elements:  "
+        + simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0).getNumberOfElements());
 
     // , simulationManager.getLocalMaterial(),
     // simulationManager.getLocalDegeneration(),
@@ -443,29 +449,28 @@ public class LocalSetuperXiga extends LocalSetuper {
     nodesToBeEnrichedCrack = this.getNodesToBeEnrichedCrack();
 
     /*
-     * double scale = Math.pow(10, 5); double xLimitInf = Math.round((1.0 * 3 +
-     * 1.0 / 3) * scale) / scale; double xLimitSup = Math.round((1.0 * 3 + 1.0 /
-     * 3 * 2) * scale) / scale; double yLimitInf = Math.round((16.0 / 15.0 * 7.0
-     * + 16.0 / 15.0 / 3.0) * scale) / scale; double yLimitSup =
-     * Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale;
-     * if (((XigaModel) model).getPoly() == 1) { for (int i = 0; i <
-     * ((XigaModel) model).getNodesList().size(); i++) { Node nodeAux =
+     * double scale = Math.pow(10, 5); double xLimitInf = Math.round((1.0 * 3 + 1.0
+     * / 3) * scale) / scale; double xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2)
+     * * scale) / scale; double yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 /
+     * 15.0 / 3.0) * scale) / scale; double yLimitSup = Math.round((16.0 / 15.0 *
+     * 7.0 + 16.0 / 15.0 / 3.0 * 2) * scale) / scale; if (((XigaModel)
+     * model).getPoly() == 1) { for (int i = 0; i < ((XigaModel)
+     * model).getNodesList().size(); i++) { Node nodeAux =
      * model.getNodesList().get(i); double xNodeAux = nodeAux.getPoint().getX();
      * double yNodeAux = nodeAux.getPoint().getY(); // if
-     * (ComputationalGeometry.isPointInOrOnPolygon(pointAux, //
-     * polygonVertices)) { if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup &&
-     * yNodeAux >= yLimitInf && yNodeAux <= yLimitSup) {
-     * nodesToBeEnrichedCrack.add(nodeAux.getLabel()); } } } else {
-     * System.out.println("Tratar nos a serem enriquecidos p>1"); } xLimitInf =
-     * 0; xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) / scale;
-     * yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) * scale) /
-     * scale; yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0 * 2)
-     * * scale) / scale; if (((XigaModel) model).getPoly() == 1) { for (int i =
+     * (ComputationalGeometry.isPointInOrOnPolygon(pointAux, // polygonVertices)) {
+     * if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf
+     * && yNodeAux <= yLimitSup) { nodesToBeEnrichedCrack.add(nodeAux.getLabel()); }
+     * } } else { System.out.println("Tratar nos a serem enriquecidos p>1"); }
+     * xLimitInf = 0; xLimitSup = Math.round((1.0 * 3 + 1.0 / 3 * 2) * scale) /
+     * scale; yLimitInf = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0) *
+     * scale) / scale; yLimitSup = Math.round((16.0 / 15.0 * 7.0 + 16.0 / 15.0 / 3.0
+     * * 2) * scale) / scale; if (((XigaModel) model).getPoly() == 1) { for (int i =
      * 0; i < ((XigaModel) model).getNodesList().size(); i++) { Node nodeAux =
      * model.getNodesList().get(i); double xNodeAux = nodeAux.getPoint().getX();
      * double yNodeAux = nodeAux.getPoint().getY(); if (xNodeAux >= xLimitInf &&
-     * xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup
-     * && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
+     * xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup &&
+     * !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
      * nodesToBeEnrichedHeaviside.add(nodeAux.getLabel()); } } } else {
      * System.out.println("Tratar nos a serem enriquecidos p>1"); }
      * System.out.println("Number of local Nodes Enriched with Heaviside: " +
@@ -789,9 +794,9 @@ public class LocalSetuperXiga extends LocalSetuper {
     }
 
     /*
-     * if (problemDriver instanceof XigaParametric) { Shape oldShape = shape;
-     * Shape newShape = new EnrichedShapeXiga();
-     * newShape.setOriginalShape(oldShape); shape = newShape; }
+     * if (problemDriver instanceof XigaParametric) { Shape oldShape = shape; Shape
+     * newShape = new EnrichedShapeXiga(); newShape.setOriginalShape(oldShape);
+     * shape = newShape; }
      */
 
     int[] integrationOrder = { 4, 4, 0 };
@@ -816,8 +821,8 @@ public class LocalSetuperXiga extends LocalSetuper {
       Element elm;
       elm = Element.createInstance(elmId);
       /*
-       * if(model instanceof IgaModel) { if(model instanceof XigaModel) { }else
-       * { QuadrilateralIga elm = new QuadrilateralIga(); } }
+       * if(model instanceof IgaModel) { if(model instanceof XigaModel) { }else {
+       * QuadrilateralIga elm = new QuadrilateralIga(); } }
        */
 
       if (model.getProblemDriver() instanceof XigaParametric) {
@@ -876,7 +881,8 @@ public class LocalSetuperXiga extends LocalSetuper {
       for (int l = 0; l < model.getElementsList().size(); l++)
 
       {
-        if (model.getElementsList().get(l) instanceof QuadrilateralIga || model.getElementsList().get(l).getParametricElm() instanceof QuadrilateralIga) {
+        if (model.getElementsList().get(l) instanceof QuadrilateralIga
+            || model.getElementsList().get(l).getParametricElm() instanceof QuadrilateralIga) {
           IMatrix cE = new IMatrix();
           cE = ((IgaModel) model).getcEs().get(l);
 
@@ -925,25 +931,25 @@ public class LocalSetuperXiga extends LocalSetuper {
         for (int count = 0; count < 4; count++) {
 
           switch (count) {
-            case 0:
-              degAux[0] = -1;
-              degAux[1] = -1;
-              break;
+          case 0:
+            degAux[0] = -1;
+            degAux[1] = -1;
+            break;
 
-            case 1:
-              degAux[0] = 1;
-              degAux[1] = -1;
-              break;
+          case 1:
+            degAux[0] = 1;
+            degAux[1] = -1;
+            break;
 
-            case 2:
-              degAux[0] = -1;
-              degAux[1] = 1;
-              break;
+          case 2:
+            degAux[0] = -1;
+            degAux[1] = 1;
+            break;
 
-            case 3:
-              degAux[0] = 1;
-              degAux[1] = 1;
-              break;
+          case 3:
+            degAux[0] = 1;
+            degAux[1] = 1;
+            break;
           }
 
           double[] naturalCoords = degAux;
@@ -999,28 +1005,29 @@ public class LocalSetuperXiga extends LocalSetuper {
           IPoint3d nodeAux2 = new IPoint3d();
           switch (i) {
 
-            case 0:
-              nodeAux1 = edgesList.get(0);
-              nodeAux2 = edgesList.get(1);
-              break;
-            case 1:
-              nodeAux1 = edgesList.get(2);
-              nodeAux2 = edgesList.get(3);
-              break;
-            case 2:
-              nodeAux1 = edgesList.get(0);
-              nodeAux2 = edgesList.get(2);
-              break;
-            case 3:
-              nodeAux1 = edgesList.get(1);
-              nodeAux2 = edgesList.get(3);
-              break;
+          case 0:
+            nodeAux1 = edgesList.get(0);
+            nodeAux2 = edgesList.get(1);
+            break;
+          case 1:
+            nodeAux1 = edgesList.get(2);
+            nodeAux2 = edgesList.get(3);
+            break;
+          case 2:
+            nodeAux1 = edgesList.get(0);
+            nodeAux2 = edgesList.get(2);
+            break;
+          case 3:
+            nodeAux1 = edgesList.get(1);
+            nodeAux2 = edgesList.get(3);
+            break;
 
           }
 
           // Inicial
 
-          if (Math.abs(nodeAux1.getX() - 6) < 1e-5 && Math.abs(nodeAux2.getX() - 6) < 1e-5 || Math.abs(nodeAux1.getY() - 5.33333) < 1e-4 && Math.abs(nodeAux2.getY() - 5.33333) < 1e-4
+          if (Math.abs(nodeAux1.getX() - 6) < 1e-5 && Math.abs(nodeAux2.getX() - 6) < 1e-5
+              || Math.abs(nodeAux1.getY() - 5.33333) < 1e-4 && Math.abs(nodeAux2.getY() - 5.33333) < 1e-4
               || Math.abs(nodeAux1.getY() - 10.66667) < 1e-4 && Math.abs(nodeAux2.getY() - 10.66667) < 1e-4) {
             boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
           }
@@ -1028,26 +1035,21 @@ public class LocalSetuperXiga extends LocalSetuper {
           // REF1
 
           /*
-           * if (Math.abs(nodeAux1.getX() - 5.444) < 1e-2 &&
-           * Math.abs(nodeAux2.getX() - 5.444) < 1e-2 ||
-           * Math.abs(nodeAux1.getY() - 5.647) < 1e-5 &&
-           * Math.abs(nodeAux2.getY() - 5.647) < 1e-5 ||
-           * Math.abs(nodeAux1.getY() - 10.353) < 1e-5 &&
-           * Math.abs(nodeAux2.getY() - 10.353) < 1e-5) {
-           * boundaryInformation.add(simulationManager.
-           * getBoundaryInformationNumber()); }
+           * if (Math.abs(nodeAux1.getX() - 5.444) < 1e-2 && Math.abs(nodeAux2.getX() -
+           * 5.444) < 1e-2 || Math.abs(nodeAux1.getY() - 5.647) < 1e-5 &&
+           * Math.abs(nodeAux2.getY() - 5.647) < 1e-5 || Math.abs(nodeAux1.getY() -
+           * 10.353) < 1e-5 && Math.abs(nodeAux2.getY() - 10.353) < 1e-5) {
+           * boundaryInformation.add(simulationManager. getBoundaryInformationNumber()); }
            */
 
           // REF2
 
           /*
-           * if (Math.abs(nodeAux1.getX() - 5.09) < 1e-4 &&
-           * Math.abs(nodeAux2.getX() - 5.09) < 1e-4 || Math.abs(nodeAux1.getY()
-           * - 5.894737) < 1e-4 && Math.abs(nodeAux2.getY() - 5.894737) < 1e-4
-           * || Math.abs(nodeAux1.getY() - 10.105263) < 1e-4 &&
-           * Math.abs(nodeAux2.getY() - 10.105263) < 1e-4) {
-           * boundaryInformation.add(simulationManager.
-           * getBoundaryInformationNumber()); }
+           * if (Math.abs(nodeAux1.getX() - 5.09) < 1e-4 && Math.abs(nodeAux2.getX() -
+           * 5.09) < 1e-4 || Math.abs(nodeAux1.getY() - 5.894737) < 1e-4 &&
+           * Math.abs(nodeAux2.getY() - 5.894737) < 1e-4 || Math.abs(nodeAux1.getY() -
+           * 10.105263) < 1e-4 && Math.abs(nodeAux2.getY() - 10.105263) < 1e-4) {
+           * boundaryInformation.add(simulationManager. getBoundaryInformationNumber()); }
            */
 
           else {
@@ -1056,27 +1058,25 @@ public class LocalSetuperXiga extends LocalSetuper {
         }
 
         /*
-         * ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
-         * int poly = ((IgaModel) localModel).getPoly(); int size = poly * (poly
-         * + 1); int jump = poly + 1; for (int i = 0; i < size; i++) { IPoint3d
-         * nodeAux1 = localElement.getIncidence().get(i).getPoint(); IPoint3d
-         * nodeAux2 = localElement.getIncidence().get(i + 1).getPoint(); if
-         * (nodeAux1.getX() == 6 && nodeAux2.getX() == 6 || nodeAux1.getY() == 8
-         * && nodeAux2.getY() == 8 || nodeAux1.getY() == 12 && nodeAux2.getY()
-         * == 12) { boundaryInformation.add(simulationManager.
-         * getBoundaryInformationNumber()); } else { boundaryInformation.add(0);
-         * } }
+         * ArrayList<Integer> boundaryInformation = new ArrayList<Integer>(); int poly =
+         * ((IgaModel) localModel).getPoly(); int size = poly * (poly + 1); int jump =
+         * poly + 1; for (int i = 0; i < size; i++) { IPoint3d nodeAux1 =
+         * localElement.getIncidence().get(i).getPoint(); IPoint3d nodeAux2 =
+         * localElement.getIncidence().get(i + 1).getPoint(); if (nodeAux1.getX() == 6
+         * && nodeAux2.getX() == 6 || nodeAux1.getY() == 8 && nodeAux2.getY() == 8 ||
+         * nodeAux1.getY() == 12 && nodeAux2.getY() == 12) {
+         * boundaryInformation.add(simulationManager. getBoundaryInformationNumber()); }
+         * else { boundaryInformation.add(0); } }
          */
 
         /*
          * for (int i = 0; i < size; i++) { Node nodeAux1 =
          * localElement.getIncidence().get(i); Node nodeAux2 =
-         * localElement.getIncidence().get(i + jump); if (nodeAux1.getX() == 6
-         * && nodeAux2.getX() == 6 || nodeAux1.getY() == 8 && nodeAux2.getY() ==
-         * 8 || nodeAux1.getY() == 12 && nodeAux2.getY() == 12) {
-         * boundaryInformation.add(simulationManager.
-         * getBoundaryInformationNumber()); } else { boundaryInformation.add(0);
-         * } }
+         * localElement.getIncidence().get(i + jump); if (nodeAux1.getX() == 6 &&
+         * nodeAux2.getX() == 6 || nodeAux1.getY() == 8 && nodeAux2.getY() == 8 ||
+         * nodeAux1.getY() == 12 && nodeAux2.getY() == 12) {
+         * boundaryInformation.add(simulationManager. getBoundaryInformationNumber()); }
+         * else { boundaryInformation.add(0); } }
          */
 
         if (localElement.getLabel().equals("E1")) {
@@ -1105,8 +1105,10 @@ public class LocalSetuperXiga extends LocalSetuper {
 
           IPoint3d centroid = new IPoint3d();
 
-          double x = ((localElementVertices.get(1).getX() - localElementVertices.get(0).getX()) / 2) + localElementVertices.get(0).getX();
-          double y = ((localElementVertices.get(2).getY() - localElementVertices.get(0).getY()) / 2) + localElementVertices.get(0).getY();
+          double x = ((localElementVertices.get(1).getX() - localElementVertices.get(0).getX()) / 2)
+              + localElementVertices.get(0).getX();
+          double y = ((localElementVertices.get(2).getY() - localElementVertices.get(0).getY()) / 2)
+              + localElementVertices.get(0).getY();
 
           centroid.setX(x);
           centroid.setY(y);
@@ -1118,17 +1120,15 @@ public class LocalSetuperXiga extends LocalSetuper {
           }
 
           /*
-           * for (int i = 0; i < localElement.getVerticesXiga2().size(); i++) {
-           * IPoint3d localVertex = localElement.getVerticesXiga2().get(i); //
-           * localElement is not contained in globalElement if at least one //
-           * vertex is outside the polygon defined by the globalElement //
-           * vertices. // if //
+           * for (int i = 0; i < localElement.getVerticesXiga2().size(); i++) { IPoint3d
+           * localVertex = localElement.getVerticesXiga2().get(i); // localElement is not
+           * contained in globalElement if at least one // vertex is outside the polygon
+           * defined by the globalElement // vertices. // if //
            * (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(
            * globalElementVertices, // localVertex)) { if
            * (!ComputationalGeometry.isPointInOrOnPolygon(localVertex,
            * globalElementVertices)) { cont++; } } if (cont == 0) {
-           * localElement.setElementValues("GLOBAL_ELEMENT", globalElement);
-           * break; }
+           * localElement.setElementValues("GLOBAL_ELEMENT", globalElement); break; }
            */
         }
 
@@ -1168,13 +1168,17 @@ public class LocalSetuperXiga extends LocalSetuper {
 
     ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-    IPoint3d v1 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v1 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v2 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v3 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v4 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
 
     polygonVertices.add(v1);
@@ -1191,8 +1195,7 @@ public class LocalSetuperXiga extends LocalSetuper {
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
     /*
-     * if (simulationManager.isAdaptiveLocalModel()) {
-     * globalElementsForLocalModel =
+     * if (simulationManager.isAdaptiveLocalModel()) { globalElementsForLocalModel =
      * this.getGlobalElementsForAdaptiveLocalModel(); } else {
      */
     ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
@@ -1210,25 +1213,25 @@ public class LocalSetuperXiga extends LocalSetuper {
       for (int count = 0; count < 4; count++) {
 
         switch (count) {
-          case 0:
-            degAux[0] = -1;
-            degAux[1] = -1;
-            break;
+        case 0:
+          degAux[0] = -1;
+          degAux[1] = -1;
+          break;
 
-          case 1:
-            degAux[0] = 1;
-            degAux[1] = -1;
-            break;
+        case 1:
+          degAux[0] = 1;
+          degAux[1] = -1;
+          break;
 
-          case 2:
-            degAux[0] = 1;
-            degAux[1] = 1;
-            break;
+        case 2:
+          degAux[0] = 1;
+          degAux[1] = 1;
+          break;
 
-          case 3:
-            degAux[0] = -1;
-            degAux[1] = 1;
-            break;
+        case 3:
+          degAux[0] = -1;
+          degAux[1] = 1;
+          break;
         }
 
         double[] naturalCoords = degAux;
@@ -1273,8 +1276,8 @@ public class LocalSetuperXiga extends LocalSetuper {
       centroid.setY(y);
 
       /*
-       * IPoint3d pointAux = new IPoint3d(); pointAux.setX(cN2.getElement(i,
-       * 0)); pointAux.setY(cN2.getElement(i, 1)); pointAux.setZ(0);
+       * IPoint3d pointAux = new IPoint3d(); pointAux.setX(cN2.getElement(i, 0));
+       * pointAux.setY(cN2.getElement(i, 1)); pointAux.setZ(0);
        */
 
       // Node nodeAux = new Node();
@@ -1359,7 +1362,8 @@ public class LocalSetuperXiga extends LocalSetuper {
         double xNodeAux = nodeAux.getPoint().getX();
         double yNodeAux = nodeAux.getPoint().getY();
 
-        if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
+        if (xNodeAux >= xLimitInf && xNodeAux <= xLimitSup && yNodeAux >= yLimitInf && yNodeAux <= yLimitSup
+            && !nodesToBeEnrichedCrack.contains(nodeAux.getLabel())) {
           nodesToBeEnrichedHeaviside.add(nodeAux.getLabel());
         }
 
@@ -1382,25 +1386,30 @@ public class LocalSetuperXiga extends LocalSetuper {
     double scale = Math.pow(10, 5);
 
     // R00
+
     double xLimitInf = 0;
-    double xLimitSup = Math.round((1.0 * 3) * scale) / scale;
-    double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 1) * scale) / scale;
-    double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 2) * scale) / scale;
+
+    /*
+     * double xLimitSup = Math.round((1.0 * 3) * scale) / scale; double yLimitInf =
+     * Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 3.0) * 1) * scale) /
+     * scale; double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) /
+     * 3.0) * 2) * scale) / scale;
+     */
 
     // R01
-    // double xLimitSup = Math.round((1.0 * 3 + (1.0 / 9) * 3) * scale) / scale;
-    // double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9)
-    // * 4) * scale) / scale;
-    // double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9)
-    // * 5) * scale) / scale;
+
+    /*
+     * double xLimitSup = Math.round((1.0 * 3 + (1.0 / 9) * 3) * scale) / scale;
+     * double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 9) * 4)
+     * * scale) / scale; double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0
+     * / 15.0) / 9) * 5) * scale) / scale;
+     */
 
     // R02
-    // double xLimitSup = Math.round((1.0 * 3 + (1.0 / 27) * 12) * scale) /
-    // scale;
-    // double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27)
-    // * 13) * scale) / scale;
-    // double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27)
-    // * 14) * scale) / scale;
+
+    double xLimitSup = Math.round((1.0 * 3 + (1.0 / 27) * 12) * scale) / scale;
+    double yLimitInf = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 13) * scale) / scale;
+    double yLimitSup = Math.round(((16.0 / 15.0) * 7.0 + ((16.0 / 15.0) / 27) * 14) * scale) / scale;
 
     if (((XigaModel) model).getPoly() == 1) {
 

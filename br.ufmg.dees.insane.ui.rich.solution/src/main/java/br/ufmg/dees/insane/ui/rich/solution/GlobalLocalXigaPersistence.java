@@ -30,7 +30,7 @@ public class GlobalLocalXigaPersistence {
   static String localSetUpType = "LocalSetuperXiga";
 
   // Inicial
-  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalXIGA\\CisalhamentoGabrielaP2";
+  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalXIGA\\ChapaCisalhamentoP2Ref02";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
