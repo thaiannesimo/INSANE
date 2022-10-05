@@ -157,10 +157,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-
+      
       IMatrix originalC = new IMatrix(this.cuu);
       // SparseMatrix originalC = (SparseMatrix) this.cuu;
-
+      
       // this.getXPXQ();
       this.getXpAndXq();
 
