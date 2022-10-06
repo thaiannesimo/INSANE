@@ -176,6 +176,25 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
       // ------------------------------------------------------------------
       boolean isCracked = (boolean) cv.get(SlfCmBrittleCrackFilter.IS_CRACK);
 
+      
+//      Tensor principalStrain = new Tensor(2);
+//
+//      IMatrix ps = am.getActiveInternalVariablesTensor(e);
+//      ps.trim(2, 2);
+//      IEigenvalueDecomposition psvd = new IEigenvalueDecomposition(ps);
+//      IMatrix psvalues = psvd.getD();
+//
+//      principalStrain = new Tensor(2);
+//      principalStrain.setTensor(psvalues);
+//      cv.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, principalStrain);
+//
+//      IMatrix eigenvectors = new IMatrix(3, 3);
+//      eigenvectors = new IMatrix(psvd.getV());
+//      eigenvectors.transpose();
+//      IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
+//      cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
+      
+      
       if (!isCracked) {
         // ------------------------------------------------------------------
         // verificação de nucleação de trinca por tensão principal
