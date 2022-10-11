@@ -83,34 +83,38 @@ public class SlfiCmNonLocalDeVree extends SlfiCmDeVree implements Serializable, 
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-    ArrayList<Object> values = new ArrayList<Object>();
-    ArrayList<Object> weights = new ArrayList<Object>();
-    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-    for (int i = 0; i < degenerations.size(); i++) {
-      Degeneration dg = degenerations.get(i);
-      points.add(i, dg.getRepresentation().getCartesianCoords());
+    if ((ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
+      ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+      ArrayList<Object> values = new ArrayList<Object>();
+      ArrayList<Object> weights = new ArrayList<Object>();
+      ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+      for (int i = 0; i < degenerations.size(); i++) {
+        Degeneration dg = degenerations.get(i);
+        points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmDeVree.EQUIVALENT_STRAIN);
+        double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmDeVree.EQUIVALENT_STRAIN);
 
-      double[] vec = new double[1];
-      vec[0] = eqvStrain;
+        double[] vec = new double[1];
+        vec[0] = eqvStrain;
 
-      IVector localValues = new IVector(vec);
-      values.add(i, localValues);
+        IVector localValues = new IVector(vec);
+        values.add(i, localValues);
 
-      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-      weights.add(i, w * j);
+        double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+        double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+        weights.add(i, w * j);
+      }
+      SpatialAverage nlocal = new SpatialAverage();
+      nlocal.setPoints(points);
+      nlocal.setValues(values);
+      nlocal.setWeight(weights);
+      nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+      nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+      IVector nonLocalValues = nlocal.getSpatialAverageVector();
+      cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    } else {
+      this.updateLocalVariables(e, am, mat, cv, previous);
     }
-    SpatialAverage nlocal = new SpatialAverage();
-    nlocal.setPoints(points);
-    nlocal.setValues(values);
-    nlocal.setWeight(weights);
-    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-    IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
-
+  
 }
