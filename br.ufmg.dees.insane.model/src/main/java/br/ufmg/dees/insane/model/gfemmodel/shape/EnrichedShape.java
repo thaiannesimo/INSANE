@@ -74,11 +74,11 @@ public class EnrichedShape extends Shape implements Serializable {
   public IMatrix getShapeFunction(double[] g, Element e) {
 
     // Quando eu estiver no local calculando grandezas do local, localElement= o
-    // próprio elemento local. Nesse caso, não posso entrar em isStep3 - preciso
+    // prï¿½prio elemento local. Nesse caso, nï¿½o posso entrar em isStep3 - preciso
     // setar step=2
 
     // Quando estiver no local calculando grandezas do global (Rpm e CpmCauchy):
-    // o elemento local chama esse método e preciso passar por isStep3 para
+    // o elemento local chama esse mï¿½todo e preciso passar por isStep3 para
     // conseguir entrar em globalLocalEnr.
 
     Element localElement = e;
@@ -190,7 +190,7 @@ public class EnrichedShape extends Shape implements Serializable {
           // Setting the original shape:
 
           (enrichmentArray.get(contEnrich)).setOriginalShape(localElement.getShape().getOriginalShape());
-          // quem entra aqui em GlobalLocalEnrichment é o elemento local:
+          // quem entra aqui em GlobalLocalEnrichment ï¿½ o elemento local:
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(cartesianCoords, incidence.get(contNode), localElement);
         }
 

@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
 import java.io.FilenameFilter;
@@ -73,13 +74,55 @@ public class GfemPropagationPersistence {
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
         smTest.simulationManager.setGlobalSolverType(201);
 
+//      smTest.simulationManager.setGeometricalEnrichment(true);
+        
+      smTest.simulationManager.setWriteOutputFile(true);
+        IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+        smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+        double firstTheta =2.094;
+
+        smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+        IPoint3d secondPoint = new IPoint3d(1.1951, 7.31, 0.0);
+        smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+        double secondTheta = 5.759;
+        smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+        smTest.simulationManager.setCrackIncrement(0.31);
+        smTest.simulationManager.setFracModes(3);
+
+        int singleOrDoubleCrackTip = 1;
+        smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
+
+        // Integration by Bruna Caroline
+        boolean subdivisionIntegration = true;
+        smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
+
+        // GFEM Analysis
+        boolean gfemAnalysis = false;
+        smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
+        
+        smTest.simulationManager.setInteractIntegRadiusMultiplier(6.0);
+
+        smTest.simulationManager.setEvaluationModel("Local");
+
+        String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+        smTest.simulationManager.setDiscontinuityType(discontinuityType);
+
+        String label = "D1";
+        smTest.simulationManager.setDiscontinuityLabel(label);
+
+        
+        smTest.simulationManager.setCrackPropagationSteps(20);
         // PROBLEMA ASSINT�TICO:
 //        smTest.simulationManager.setLins2019(true);
 //        smTest.simulationManager.setImposeAsymptoticSolution(true);
         smTest.simulationManager.setMode(3);
         
 
-        smTest.simulationManager.setGoalOrientedGlobal(true);
+//        smTest.simulationManager.setGoalOrientedGlobal(true);
 
         //
         // smTest.simulationManager.setCisalhamento(true);
@@ -111,14 +154,9 @@ public class GfemPropagationPersistence {
         
         // smTest.simulationManager.setStablePoly(true);
 
-        if (smTest.global.getElementsList().size() == 100) {
-          smTest.simulationManager.setMesh10(true);
-        } else if (smTest.global.getElementsList().size() == 400) {
-          smTest.simulationManager.setMesh20(true);
-        }
 
 //         smTest.simulationManager.setLatexFigures(true);
-//        smTest.simulationManager.setWriteOutputFile(true);
+
         //
         // Printing informations:
         // if (simulationManager.isImposeAsymptoticSolution()) {
@@ -228,13 +266,15 @@ public class GfemPropagationPersistence {
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
     simulationManager.setGlobalSolverType(201);
+    
+   
 
     // PROBLEMA ASSINT�TICO:
-    simulationManager.setLins2019(true);
-    simulationManager.setImposeAsymptoticSolution(true);
-    simulationManager.setMode(3);
-
-    simulationManager.setkIIErrorEstimation(true);
+//    simulationManager.setLins2019(true);
+//    simulationManager.setImposeAsymptoticSolution(true);
+//    simulationManager.setMode(3);
+//
+//    simulationManager.setkIIErrorEstimation(true);
     // simulationManager.setkIIErrorEstimation(true);
 
     // simulationManager.setEnrichmentController(0.5);

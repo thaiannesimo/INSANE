@@ -676,13 +676,13 @@ public class NewStressIntensityFactors {
     // Deslocamentos nodais do elemento global:
 
     if (((GFemModel) this.getModel()).isDualProblem()) {
-      
+
       if (((GFemElement) elm).isStep3()) {
-        GFemElement globalElement =  ((GFemElement) elm.getElementValues(GFemElement.GLOBAL_ELEMENT));
+        GFemElement globalElement = ((GFemElement) elm.getElementValues(GFemElement.GLOBAL_ELEMENT));
         displ = new IVector(globalElement.getDualElementStateVariables());
 
       } else {
-        displ = new IVector (((GFemElement) elm).getDualElementStateVariables());
+        displ = new IVector(((GFemElement) elm).getDualElementStateVariables());
       }
     } else {
 
@@ -697,6 +697,65 @@ public class NewStressIntensityFactors {
 
     // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
     IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
+
+    // IMatrix rotationMatrix = new IMatrix(2, 2);
+    //
+    // NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem)
+    // ((GFemElement) elm).getElementValues(GFemElement.CRACK);
+    //
+    // double theta = 5.0;
+    //
+    // rotationMatrix.setElement(0, 0, Math.cos(theta));
+    // rotationMatrix.setElement(0, 1, Math.sin(theta));
+    // rotationMatrix.setElement(1, 0, -Math.sin(theta));
+    // rotationMatrix.setElement(1, 1, Math.cos(theta));
+    //
+    // IMatrix dGrot = new IMatrix(dG.getNumRow(), dG.getNumCol());
+    // IMatrix matrixB2 = new IMatrix(4, dG.getNumCol() * 2);
+    // for (int i = 0; i < dG.getNumCol(); i++) {
+    //
+    // double duDx = dG.getElement(0, i);
+    // double dvDx = dG.getElement(1, i);
+    // double duDy = dG.getElement(2, i);
+    // double dvDy = dG.getElement(3, i);
+    //
+    // IVector nU = new IVector(2);
+    // nU.setElement(0, duDx);
+    // nU.setElement(1, duDy);
+    //
+    // IVector nV = new IVector(2);
+    // nV.setElement(0, dvDx);
+    // nV.setElement(1, dvDy);
+    //
+    // IVector nUrot = rotationMatrix.mul(nU);
+    // IVector nVrot = rotationMatrix.mul(nV);
+    //
+    // dGrot.setElement(0, i, nUrot.getElement(0));
+    // dGrot.setElement(1, i, nVrot.getElement(0));
+    // dGrot.setElement(2, i, nUrot.getElement(1));
+    // dGrot.setElement(3, i, nVrot.getElement(1));
+    //
+    // matrixB2.setElement(0, (2 * i), dGrot.getElement(0, i)); // du/dx
+    // matrixB2.setElement(1, ((2 * i) + 1), dGrot.getElement(1, i)); // dv/dx
+    // matrixB2.setElement(2, ((2 * i)), dGrot.getElement(2, i)); // du/dy
+    // matrixB2.setElement(3, ((2 * i) + 1), dGrot.getElement(3, i)); // dy/dy
+    //
+    // }
+    //
+    // IMatrix r = new IMatrix(2*dG.getNumCol(),2* dG.getNumCol());
+    // for (int i = 0; i < dG.getNumCol(); i++) {
+    // r.setElement(2 * i, 2 * i, Math.cos(theta));
+    // r.setElement(2 * i, 2 * i + 1, Math.sin(theta));
+    // r.setElement(2 * i + 1, 2 * i, -Math.sin(theta));
+    // r.setElement(2 * i + 1, 2 * i + 1, Math.cos(theta));
+    // }
+    //
+    // matrixB2.mul(r);
+    //
+    //
+    // IVector x= matrixB2.mul(displ);
+
+    // antigo---------------
 
     IMatrix t = elm.getAnalysisModel().getTransformationMatrix(dG, elm.getCartesianNodalCoordsMatrix());
 
@@ -885,13 +944,14 @@ public class NewStressIntensityFactors {
         // C�lculo de tens�es no problema global enriquecido: chamar usando o
         // elemento filho, com o ponto de gauss do filho:
 
-//        if (((GFemModel) this.getModel()).isDualProblem()) {
-//          sigma = ((GFemElement) element).getPointDualInternalVariablesDualEnriched(naturalCoords);
-//        }
-//
-//        else {
-          sigma = element.getPointDualInternalVariables(naturalCoords);
-//        }
+        // if (((GFemModel) this.getModel()).isDualProblem()) {
+        // sigma = ((GFemElement)
+        // element).getPointDualInternalVariablesDualEnriched(naturalCoords);
+        // }
+        //
+        // else {
+        sigma = element.getPointDualInternalVariables(naturalCoords);
+        // }
 
       } catch (Exception e) {
         e.printStackTrace();

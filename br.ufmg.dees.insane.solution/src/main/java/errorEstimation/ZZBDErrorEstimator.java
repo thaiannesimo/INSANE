@@ -219,8 +219,8 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.calculateNodalParameters();
 
       // Para ter mapa de erro do dual no arquivo de saída, chamar:
-      // double globalNorms[] =
-      // this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
+       double globalNorms[] =
+       this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
     }
 
     // PRIMAL PROBLEM:

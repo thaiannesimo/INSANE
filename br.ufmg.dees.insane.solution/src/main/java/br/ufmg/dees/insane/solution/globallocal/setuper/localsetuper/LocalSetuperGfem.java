@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -639,35 +640,12 @@ public class LocalSetuperGfem extends LocalSetuper {
         }
 
         else {
-
-          // Segundo passo em diante: checar se precisa aumentar. Fará apenas em
-          // 1 ciclo
-
-          // Ponta da trinca atualizada:
-          IPoint3d crackTip = this.simulationManager.getCurrentSecondCrackTip();
-
-          ArrayList<Element> globalBoundary = simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements();
-          int cont = 0;
-          for (Element globalBoundaryElement : globalBoundary) {
-
-            ArrayList<IPoint3d> globalVertices = globalBoundaryElement.getVertices2();
-            if (ComputationalGeometry.isPointInPolygon(crackTip, globalVertices)) {
-
-              System.out.println("CRACK TIP (" + crackTip.getX() + " ,  " + crackTip.getY() + ") ON THE BOUNDARY!");
-              globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
-              this.simulationManager.setUpdatedLocalProblem(true);
-              System.out.println("***** UPDATED LOCAL PROBLEM! *****");
-
-              cont++;
-              break;
-
-            }
-          }
-
-          if (cont == 0) {
+          if (this.increaseLocalDomain()) {
+            globalElementsForLocalModel = this.getLocalDomain_AdaptiveLocalDomain();
+          } else {
             // Mantém-se o mesmo tamanho de problema local:
+            System.out.println("Local domain unchanged!");
             globalElementsForLocalModel = simulationManager.getGlobalLocalDataManager().getLocalDomain();
-
           }
 
         }
@@ -2616,7 +2594,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
-      
+
       firstCrack.buildNotch();
 
     } else {
@@ -4277,6 +4255,42 @@ public class LocalSetuperGfem extends LocalSetuper {
       penultimateCrack.update();
     }
 
+    // double kI =
+    // this.simulationManager.getFinalKilist().get(this.simulationManager.getFinalKilist().size()
+    // - 1);
+    // double kIEstError =
+    // this.simulationManager.getFinalGoalOrientedGlobalKI().get(this.simulationManager.getFinalGoalOrientedGlobalKI().size()
+    // - 1);
+    //
+    // double kII =
+    // this.simulationManager.getFinalKiilist().get(this.simulationManager.getFinalKiilist().size()
+    // - 1);
+    // double kIIEstError =
+    // this.simulationManager.getFinalGoalOrientedGlobalKII().get(this.simulationManager.getFinalGoalOrientedGlobalKII().size()
+    // - 1);
+    //
+    //
+    // double correctedkI = kI + kIEstError;
+    // double correctedkII = kII + kIIEstError;
+    //
+    // double correctedTheta = this.getCorrectedPropagationAngle(correctedkI,
+    // correctedkII, lastCrack);
+    //
+    // lastCrack.setNextLastTheta(correctedTheta);
+    //
+    // IPoint3d correctedNextLastPoint = new
+    // IPoint3d(lastCrack.getLastPoint().getX() +
+    // this.simulationManager.getCrackIncrement() * Math.cos(correctedTheta),
+    // lastCrack.getLastPoint().getY() +
+    // this.simulationManager.getCrackIncrement() * Math.sin(correctedTheta),
+    // 0);
+    //
+    // System.out.println("CORRECTED New secondPoint: (" +
+    // correctedNextLastPoint.getX() + ", " + correctedNextLastPoint.getY() +
+    // ")");
+    //
+    // lastCrack.setNextLastPoint(correctedNextLastPoint);
+
     // Adds the new crack points:
 
     // Single crack tip
@@ -4290,6 +4304,347 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
   }
+
+  public boolean increaseLocalDomain() {
+
+    boolean increaseLocalDomain = false;
+
+    // Updated crack tip:
+    IPoint3d crackTip = this.simulationManager.getCurrentSecondCrackTip();
+
+    ArrayList<Element> globalBoundary = simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements();
+    int cont = 0;
+    for (Element globalBoundaryElement : globalBoundary) {
+
+      ArrayList<IPoint3d> globalVertices = globalBoundaryElement.getVertices2();
+      if (ComputationalGeometry.isPointInPolygon(crackTip, globalVertices)) {
+
+        System.out.println("CRACK TIP (" + crackTip.getX() + " ,  " + crackTip.getY() + ") ON THE BOUNDARY!");
+        this.simulationManager.setUpdatedLocalProblem(true);
+        System.out.println("***** UPDATED LOCAL PROBLEM! *****");
+
+        cont++;
+        break;
+
+      }
+    }
+
+    if (cont != 0) {
+      increaseLocalDomain = true;
+    }
+
+    return increaseLocalDomain;
+
+  }
+
+  /**
+   * Removes the Crack Enrichments and the Heaviside function of the enriched
+   * global problem.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void removeCrackEnrichments() {
+
+    System.out.println("Removing crack and heaviside functions...");
+
+    GFemModel localModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    // Removing the cracks from the global model:
+    localModel.getDiscontinuitiesNewLefmCrack().clear();
+
+    // 1) CrackEnrichments LastPoint
+
+    for (Node localNode : localModel.getNodesList()) {
+
+      // ArrayList<EnrichmentType> enrichmentArray =
+      // localNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+      // for (EnrichmentType enrich : enrichmentArray) {
+
+      // 1 CrackEnrichmentMode1
+
+      // if (enrich instanceof CrackEnrichmentMode1) {
+
+      // int numberOfNodalDofLabels = localNode.getNumberOfDegreesOfFreedom();
+      // DoublePointValues stateVariable = new DoublePointValues();
+      //
+      // StringPointValues newDofLabel = new StringPointValues();
+      //
+      // // Dx
+      // String dof1 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+      // // Dy
+      // String dof2 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+      //
+      // newDofLabel.addPointValue(dof1);
+      // newDofLabel.addPointValue(dof2);
+
+      // for (int k = 2; k < numberOfNodalDofLabels; k++) {
+      //
+      // // Removing only the dof labels related to CrackEnrichmentMode1
+      //
+      //
+      // if
+      // (!localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeILastP")
+      // &&
+      // !localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIFirstP"))
+      // {
+      //
+      // newDofLabel.addPointValue(localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+      // }
+      // }
+      // localNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+      // 1st dof
+      // double stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      // stateVariable.addDoublePointValue(0, stateVar);
+
+      // 2nd dof
+      // stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+      // stateVariable.addDoublePointValue(1, stateVar);
+      ;
+
+      // numberOfNodalDofLabels - 2: CrackEnrichment adds 2 dofs
+      //
+      // for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+      // stateVariable.addDoublePointValue(k,
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+      // }
+
+      // localNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+      //
+      // BooleanPointValues newRestraints = new BooleanPointValues();
+      //
+      // for (int k = 0; k < 2; k++) {
+      // newRestraints.addPointValue(localNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+      // }
+      //
+      // localNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+      // ArrayList<EnrichmentType> enrichmentArray2 =
+      // localNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+      // for (int k = 0; k < enrichmentArray2.size(); k++) {
+      //
+      // EnrichmentType auxEnr = enrichmentArray2.get(k);
+      //
+      // if (!auxEnr.getClass().equals(CrackEnrichmentMode1.class)) {
+      // newEnrichmentArray.add(auxEnr);
+      // }
+      // }
+      localNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+      // IntPointValues equations = new IntPointValues();
+      // localNode.setNodeValues(Node.EQUATIONS, equations);
+
+      // } else
+      //
+      // // 2) CrackEnrichmentMode2
+      //
+      // if (enrich instanceof CrackEnrichmentMode2) {
+      //
+      // int numberOfNodalDofLabels = localNode.getNumberOfDegreesOfFreedom();
+      // DoublePointValues stateVariable = new DoublePointValues();
+      //
+      // StringPointValues newDofLabel = new StringPointValues();
+      //
+      // // Dx
+      // String dof1 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+      // // Dy
+      // String dof2 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+      //
+      // newDofLabel.addPointValue(dof1);
+      // newDofLabel.addPointValue(dof2);
+      //
+      // for (int k = 2; k < numberOfNodalDofLabels; k++) {
+      //
+      // // Removing only the dof labels related to CrackEnrichmentMode2
+      //
+      // if
+      // (!localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIILastP")
+      // &&
+      // !localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIIFirstP"))
+      // {
+      //
+      // newDofLabel.addPointValue(localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+      // }
+      // }
+      // localNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+      //
+      // // 1st dof
+      // double stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      // stateVariable.addDoublePointValue(0, stateVar);
+      //
+      // // 2nd dof
+      // stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+      // stateVariable.addDoublePointValue(1, stateVar);
+      // ;
+      //
+      // // numberOfNodalDofLabels - 2: CrackEnrichment adds 2 dofs
+      //
+      // for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+      // stateVariable.addDoublePointValue(k,
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+      // }
+      //
+      // localNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+      //
+      // BooleanPointValues newRestraints = new BooleanPointValues();
+      //
+      // for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+      // newRestraints.addPointValue(localNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+      // }
+      // localNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+      //
+      // ArrayList<EnrichmentType> enrichmentArray2 =
+      // localNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+      //
+      // ArrayList<EnrichmentType> newEnrichmentArray = new
+      // ArrayList<EnrichmentType>();
+      // for (int k = 0; k < enrichmentArray2.size(); k++) {
+      //
+      // EnrichmentType auxEnr = enrichmentArray2.get(k);
+      //
+      // if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class)) {
+      // newEnrichmentArray.add(auxEnr);
+      // }
+      // }
+      // localNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+      //
+      // }
+      //
+      // else
+      //
+      // // 3) Heaviside function
+      //
+      // if (enrich instanceof DiscontinuousEnrichment) {
+      //
+      // int numberOfNodalDofLabels = localNode.getNumberOfDegreesOfFreedom();
+      // DoublePointValues stateVariable = new DoublePointValues();
+      //
+      // StringPointValues newDofLabel = new StringPointValues();
+      //
+      // // Dx
+      // String dof1 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+      // // Dy
+      // String dof2 =
+      // localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
+      //
+      // newDofLabel.addPointValue(dof1);
+      // newDofLabel.addPointValue(dof2);
+      //
+      // for (int k = 2; k < numberOfNodalDofLabels; k++) {
+      //
+      // // Removing only the dof labels related to CrackEnrichmentModeI and
+      // // ModeII
+      // if
+      // (!localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-discEnr-"))
+      // {
+      // newDofLabel.addPointValue(localNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
+      // }
+      // }
+      // localNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+      //
+      // // 1st dof
+      // double stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      // stateVariable.addDoublePointValue(0, stateVar);
+      //
+      // // 2nd dof
+      // stateVar =
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+      // stateVariable.addDoublePointValue(1, stateVar);
+      // ;
+      //
+      // // numberOfNodalDofLabels - 2: Heaviside function adds 2
+      // // dofs
+      //
+      // for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+      // stateVariable.addDoublePointValue(k,
+      // localNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+      // }
+      //
+      // localNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+      //
+      // BooleanPointValues newRestraints = new BooleanPointValues();
+      //
+      // for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+      // newRestraints.addPointValue(localNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+      // }
+      // localNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+      //
+      // ArrayList<EnrichmentType> enrichmentArray2 =
+      // localNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+      //
+      // ArrayList<EnrichmentType> newEnrichmentArray = new
+      // ArrayList<EnrichmentType>();
+      // for (int k = 0; k < enrichmentArray2.size(); k++) {
+      // EnrichmentType auxEnr = enrichmentArray.get(k);
+      //
+      // if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class)) {
+      // newEnrichmentArray.add(enrichmentArray.get(k));
+      // }
+      // }
+      // localNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+      //
+      // }
+      //
+      // }
+
+    }
+
+  }
+
+  public double getCorrectedPropagationAngle(double correctedkI, double correctedkII, NewLefmCrackGrowthByGfem crack) {
+
+    double theta = 0;
+
+    double deltaThetaLimit = Math.toRadians(15);
+
+    double ratio = correctedkII / correctedkI;
+    double a = -2.0 * (ratio);
+    double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+
+    theta = 2.0 * Math.atan2(a, b);
+    theta = theta + crack.getLastTheta0();
+
+    if (theta > (2 * Math.PI)) {
+      double value = theta % (2 * Math.PI);
+      theta = value * (2 * Math.PI);
+      value = theta % (2 * Math.PI);
+      theta = value * (2 * Math.PI);
+    }
+
+    if (Math.abs(crack.getLastTheta0() - theta) > deltaThetaLimit) {
+      if (crack.getLastTheta0() >= 0) {
+        if (theta > crack.getLastTheta0()) {
+          theta = crack.getLastTheta0() + deltaThetaLimit;
+        } else if (theta < crack.getLastTheta0()) {
+          theta = crack.getLastTheta0() - deltaThetaLimit;
+        }
+      } else {
+        if (theta > crack.getLastTheta0()) {
+          theta = crack.getLastTheta0() + deltaThetaLimit;
+        } else if (theta < crack.getLastTheta0()) {
+          theta = crack.getLastTheta0() - deltaThetaLimit;
+        }
+      }
+    }
+
+    // Updates the first and last crack tips of this class
+
+    return theta;
+  }
+
   // # END LOCAL SETUPER METHODS #
 
 }// end class

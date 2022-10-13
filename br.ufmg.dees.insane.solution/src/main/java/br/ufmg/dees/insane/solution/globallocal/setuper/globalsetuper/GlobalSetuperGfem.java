@@ -77,7 +77,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     Model globalModel = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel());
 
     ((GFemModel) globalModel).setDualProblem(true);
-    this.setInteractionIntegralElements();
+    this.setInteractionIntegralElementsGlobal();
 
     for (Element e : globalModel.getElementsList()) {
       ((GFemElement) e).setElementValues(GFemElement.DUAL_MODEL_ELEMENT, true);
@@ -166,9 +166,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
 
-    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
     NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size() - 1);
     IPoint3d crackTipPoint = finalCrack.getLastPoint();
+    System.out.println("crack dual problem:" + crackTipPoint.getX());
 
     double e = globalModel.getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
     double poisson = globalModel.getMaterialsList().get(0).getMaterialValues(Material.POISSON);
@@ -251,6 +252,16 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       ((GFemElement) dualGlobalElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, false);
 
+      ArrayList<Element> localElements = (ArrayList<Element>) ((GFemElement) dualGlobalElement).getElementValues(GFemElement.LOCAL_ELEMENTS);
+
+      for (Element localElement : localElements) {
+        ((GFemElement) localElement).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, false);
+        ((GFemElement) localElement).setElementValues(GFemElement.CRACK, new NewLefmCrackGrowthByGfem());
+        ((GFemElement) localElement).setElementValues(GFemElement.RADIUS_SIFS, 0.0);
+        ((GFemElement) localElement).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, 0);
+
+      }
+
     }
 
   }
@@ -260,10 +271,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * dual problem.
    */
   public void setInteractionIntegralElementsGlobal() {
+    // voltar para lista do local 10-10
 
     Model globalModel = this.getGlobalLocalSimulationManager().getGlobalLocalDataManager().getGlobalModel();
 
-    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack();
     NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size() - 1);
     IPoint3d crackTipPoint = finalCrack.getLastPoint();
 
@@ -291,14 +303,31 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (cont > 0 && cont != element.getIncidence().size()) {
         // System.out.println(element.getLabel());
 
-        ((GFemElement) element).setElementValues("InteractionIntegral", true);
-
         // Usados no problem driver, para conseguir calcular o vetor Ep usando
         // os dados da trinca (precisam estar dentro do elemento):
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_E, e);
         ((GFemElement) element).setElementValues(GFemElement.MATERIAL_POISSON, poisson);
         ((GFemElement) element).setElementValues(GFemElement.CRACK, finalCrack);
         ((GFemElement) element).setElementValues(GFemElement.RADIUS_SIFS, radius);
+        ((GFemElement) element).setElementValues(GFemElement.DUAL_PROBLEM_INTERACTION_INTEGRAL_ELEMENT, true);
+
+        int mode = 0;
+        if (this.simulationManager.getMode() == 3) {
+          if (this.simulationManager.iskIErrorEstimation()) {
+            mode = 1;
+          } else if (this.simulationManager.iskIIErrorEstimation()) {
+            mode = 2;
+          }
+
+        } else if (this.simulationManager.getMode() == 2) {
+          mode = 2;
+        }
+
+        else {
+          mode = 1;
+        }
+        ((GFemElement) element).setElementValues(GFemElement.FRACTURE_MODE_DUAL_PROBLEM, mode);
+
       }
     }
 
@@ -1416,268 +1445,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Removes the Crack Enrichments and the Heaviside function of the enriched
-   * global problem.
-   * 
-   * @author Gabriela Fonseca
-   */
-  public void removeCrackEnrichments() {
-
-    GFemModel globalModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getGlobalModel();
-
-    // Removing the cracks from the global model:
-    globalModel.getDiscontinuitiesNewLefmCrack().clear();
-
-    // 1) CrackEnrichments LastPoint
-
-    // for (Node enrichedNode : crack.getEnrichedNodesByCrackEnrLastPoint()) {
-
-    for (Node globalNode : simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
-
-      ArrayList<EnrichmentType> enrichmentArray = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-
-      for (EnrichmentType enrich : enrichmentArray) {
-
-        // 1 CrackEnrichmentMode1
-
-        if (enrich instanceof CrackEnrichmentMode1) {
-
-          int numberOfNodalDofLabels = globalNode.getNumberOfDegreesOfFreedom();
-          DoublePointValues stateVariable = new DoublePointValues();
-
-          StringPointValues newDofLabel = new StringPointValues();
-
-          // Dx
-          String dof1 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
-          // Dy
-          String dof2 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
-
-          newDofLabel.addPointValue(dof1);
-          newDofLabel.addPointValue(dof2);
-
-          for (int k = 2; k < numberOfNodalDofLabels; k++) {
-
-            // Removing only the dof labels related to CrackEnrichmentMode1
-
-            // if
-            // (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals(crack.getLabel()
-            // + "-crackEnrModeILastP-" + dof1)
-            // &&
-            // !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals(crack.getLabel()
-            // + "-crackEnrModeILastP-" + dof2)
-            // &&
-            // !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals(crack.getLabel()
-            // + "-crackEnrModeIILastP-" + dof1)
-            // &&
-            // !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals(crack.getLabel()
-            // + "-crackEnrModeIILastP-" + dof2)) {
-
-            if (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeILastP")
-                && !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIFirstP")) {
-
-              newDofLabel.addPointValue(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
-            }
-          }
-          globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-
-          // 1st dof
-          double stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-          stateVariable.addDoublePointValue(0, stateVar);
-
-          // 2nd dof
-          stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-          stateVariable.addDoublePointValue(1, stateVar);
-          ;
-
-          // numberOfNodalDofLabels - 2: CrackEnrichment adds 2 dofs
-
-          for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-            stateVariable.addDoublePointValue(k, globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-          }
-
-          globalNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-
-          BooleanPointValues newRestraints = new BooleanPointValues();
-
-          for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
-            newRestraints.addPointValue(globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
-          }
-
-          globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-
-          ArrayList<EnrichmentType> enrichmentArray2 = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-
-          ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-          for (int k = 0; k < enrichmentArray2.size(); k++) {
-
-            EnrichmentType auxEnr = enrichmentArray2.get(k);
-
-            if (!auxEnr.getClass().equals(CrackEnrichmentMode1.class)) {
-              newEnrichmentArray.add(auxEnr);
-            }
-          }
-          globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-
-          IntPointValues equations = new IntPointValues();
-          globalNode.setNodeValues(Node.EQUATIONS, equations);
-
-        } else
-
-        // 2) CrackEnrichmentMode2
-
-        if (enrich instanceof CrackEnrichmentMode2) {
-
-          int numberOfNodalDofLabels = globalNode.getNumberOfDegreesOfFreedom();
-          DoublePointValues stateVariable = new DoublePointValues();
-
-          StringPointValues newDofLabel = new StringPointValues();
-
-          // Dx
-          String dof1 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
-          // Dy
-          String dof2 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
-
-          newDofLabel.addPointValue(dof1);
-          newDofLabel.addPointValue(dof2);
-
-          for (int k = 2; k < numberOfNodalDofLabels; k++) {
-
-            // Removing only the dof labels related to CrackEnrichmentMode2
-
-            if (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIILastP")
-                && !globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-crackEnrModeIIFirstP")) {
-
-              newDofLabel.addPointValue(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
-            }
-          }
-          globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-
-          // 1st dof
-          double stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-          stateVariable.addDoublePointValue(0, stateVar);
-
-          // 2nd dof
-          stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-          stateVariable.addDoublePointValue(1, stateVar);
-          ;
-
-          // numberOfNodalDofLabels - 2: CrackEnrichment adds 2 dofs
-
-          for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-            stateVariable.addDoublePointValue(k, globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-          }
-
-          globalNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-
-          BooleanPointValues newRestraints = new BooleanPointValues();
-
-          for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
-            newRestraints.addPointValue(globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
-          }
-          globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-
-          ArrayList<EnrichmentType> enrichmentArray2 = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-
-          ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-          for (int k = 0; k < enrichmentArray2.size(); k++) {
-
-            EnrichmentType auxEnr = enrichmentArray2.get(k);
-
-            if (!auxEnr.getClass().equals(CrackEnrichmentMode2.class)) {
-              newEnrichmentArray.add(auxEnr);
-            }
-          }
-          globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-
-        }
-
-        else
-
-        // 3) Heaviside function
-
-        if (enrich instanceof DiscontinuousEnrichment) {
-
-          int numberOfNodalDofLabels = globalNode.getNumberOfDegreesOfFreedom();
-          DoublePointValues stateVariable = new DoublePointValues();
-
-          StringPointValues newDofLabel = new StringPointValues();
-
-          // Dx
-          String dof1 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
-          // Dy
-          String dof2 = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
-
-          newDofLabel.addPointValue(dof1);
-          newDofLabel.addPointValue(dof2);
-
-          for (int k = 2; k < numberOfNodalDofLabels; k++) {
-
-            // Removing only the dof labels related to CrackEnrichmentModeI and
-            // ModeII
-            if (!globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).contains("-discEnr-")) {
-              newDofLabel.addPointValue(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
-            }
-          }
-          globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-
-          // 1st dof
-          double stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-          stateVariable.addDoublePointValue(0, stateVar);
-
-          // 2nd dof
-          stateVar = globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-          stateVariable.addDoublePointValue(1, stateVar);
-          ;
-
-          // numberOfNodalDofLabels - 2: Heaviside function adds 2
-          // dofs
-
-          for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-            stateVariable.addDoublePointValue(k, globalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-          }
-
-          globalNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-
-          BooleanPointValues newRestraints = new BooleanPointValues();
-
-          for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
-            newRestraints.addPointValue(globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
-          }
-          globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-
-          ArrayList<EnrichmentType> enrichmentArray2 = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
-
-          ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-          for (int k = 0; k < enrichmentArray2.size(); k++) {
-            EnrichmentType auxEnr = enrichmentArray.get(k);
-
-            if (!auxEnr.getClass().equals(DiscontinuousEnrichment.class)) {
-              newEnrichmentArray.add(enrichmentArray.get(k));
-            }
-          }
-          globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-
-        }
-
-      }
-
-      // System.out.println("N� " + globalNode.getLabel());
-
-      // for(EnrichmentType e
-      // :globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE)) {
-      // System.out.println(e.getLabel());
-      //
-      // }
-      //
-      //
-      // System.out.println(globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue());
-
-    }
-
-    // # END GLOBAL SETUPER METHODS #
-  }
-
-  /**
    * Returns the elements around the specified element.
    * 
    * @author Gabriela Fonseca
@@ -2012,7 +1779,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // Considerando malha regular - qualquer elemento tem o mesmo tamanho do
     // elemento que cont�m a ponta
 
-    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0)).getDiscontinuitiesNewLefmCrack();
+    ArrayList<NewLefmCrackGrowthByGfem> cracksList = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack();
     NewLefmCrackGrowthByGfem finalCrack = cracksList.get(cracksList.size() - 1);
     double radiusMultiplier = finalCrack.getIntegralRadiusMultiplier();
 
@@ -2137,8 +1904,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * Resets the keys to solve the primal problem again.
    */
   public void resetPrimalProblemKeys() {
-    ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).setDualProblem(false);
+
     Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    ((GFemModel) globalModel).setDualProblem(false);
     for (Element e : globalModel.getElementsList()) {
       ((GFemElement) e).setElementValues(GFemElement.DUAL_MODEL_ELEMENT, false);
     }

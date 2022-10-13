@@ -272,7 +272,7 @@ public class GFemParametric extends SolidMech {
               e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2DualEnriched());
 
               // GFEM:
-//               e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
+              // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues2());
             }
           }
         }
@@ -1436,61 +1436,18 @@ public class GFemParametric extends SolidMech {
         // 2) The terms from the shape functions:
 
         // 2-a) (DB)^T
-
-        // IMatrix shapeFunction = shape.getShapeFunction(naturalCoords,
-        // localElement);
-        // final IMatrix originalDerivedShapeFunction =
-        // shapeSon.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-        // cartesianNodalCoordsMatrix);
-        // IMatrix derivedShapeFunction =
-        // shape.getDerivedShapeFunction(naturalCoords, localElement);
-        // IMatrix secondDerivedShapeFunction =
-        // shape.getSecondDerivedShapeFunction(naturalCoords,
-        // cartesianNodalCoordsMatrix);
-        //
-        // IMatrix matrixB =
-        // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-        // secondDerivedShapeFunction, shapeFunction,
-        // cartesianNodalCoordsMatrix);// matrixB:
-        // // 3x8
-        // matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-
-        // The local element (son) call this methods to calculate the B matrix
-        // of
-        // the global (father) element // GMF
-        IMatrix matrixB;
-        IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(naturalCoords, localElement);
-        IMatrix secondDerivedShapeFunction = localElement.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
-        IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
-        matrixB = ((GFemAnalysisModel) localElement.getAnalysisModel()).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cN);
-        matrixB = localElement.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-
-        IMatrix matrixD = null;
-        try {
-          matrixD = degeneration.mountC();
-        } catch (Exception e3) {
-          // TODO Auto-generated catch block
-          e3.printStackTrace();
-        }
-        IMatrix BTranspD = new IMatrix(matrixB.getNumCol(), matrixD.getNumCol());
-        BTranspD.mulTransposeLeft(matrixB, matrixD);
-        // dBTransp.mul(matrixC, matrixB);
-        // dBTransp.transpose();
+        IMatrix dBTransposed = this.getDbTransposed(localElement, naturalCoords, localElement, degeneration);
 
         // 2-b) LN
-
-        // IMatrix lNtransp = this.getlN(matrixB);
-
-        IMatrix lNtransp2 = this.getlN(localElement, degeneration);
-
-        lNtransp2.transpose();
+        IMatrix lNtransp = this.getlN(localElement, degeneration);
+        lNtransp.transpose();
 
         // 3) Multiplying the terms from the auxiliary field and the shape
         // functions:
 
-        IVector e1 = BTranspD.mul(eps_zero);
+        IVector e1 = dBTransposed.mul(eps_zero);
 
-        IVector e2 = lNtransp2.mul(b);
+        IVector e2 = lNtransp.mul(b);
 
         IVector e = e1.add2(e2);
 
@@ -1517,6 +1474,78 @@ public class GFemParametric extends SolidMech {
     }
 
     return feq;
+  }
+
+  public IMatrix getDbTransposed(Element localElement, double[] naturalCoords, Element globalElement, Degeneration degeneration) {
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+
+    IMatrix dG = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(naturalCoords, localElement);
+
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) globalElement).getElementValues(GFemElement.CRACK);
+
+    double theta = crack.getLastTheta0();
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, Math.cos(theta));
+    rotationMatrix.setElement(0, 1, Math.sin(theta));
+    rotationMatrix.setElement(1, 0, -Math.sin(theta));
+    rotationMatrix.setElement(1, 1, Math.cos(theta));
+
+    IMatrix rotatedDg = new IMatrix(dG.getNumRow(), dG.getNumCol());
+    IMatrix rotatedMatrixB = new IMatrix(4, dG.getNumCol() * 2);
+    for (int i = 0; i < dG.getNumCol(); i++) {
+
+      double duDx = dG.getElement(0, i);
+      double dvDx = dG.getElement(1, i);
+      double duDy = dG.getElement(2, i);
+      double dvDy = dG.getElement(3, i);
+
+      IVector nU = new IVector(2);
+      nU.setElement(0, duDx);
+      nU.setElement(1, duDy);
+
+      IVector nV = new IVector(2);
+      nV.setElement(0, dvDx);
+      nV.setElement(1, dvDy);
+
+      IVector nUrot = rotationMatrix.mul(nU);
+      IVector nVrot = rotationMatrix.mul(nV);
+
+      rotatedDg.setElement(0, i, nUrot.getElement(0));
+      rotatedDg.setElement(1, i, nVrot.getElement(0));
+      rotatedDg.setElement(2, i, nUrot.getElement(1));
+      rotatedDg.setElement(3, i, nVrot.getElement(1));
+    }
+
+    IMatrix secondDerivedShapeFunction = localElement.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
+    IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(naturalCoords, localElement);
+    // só usa dG e o número de colunas de cN:
+    rotatedMatrixB = ((GFemAnalysisModel) localElement.getAnalysisModel()).getInternalVariablesOperator(rotatedDg, secondDerivedShapeFunction, shapeFunction, cN);
+    rotatedMatrixB = localElement.getDegenerations().get(0).internalVariableOperatorModifier(rotatedMatrixB);
+
+    IMatrix matrixD = null;
+    try {
+      matrixD = degeneration.mountC();
+    } catch (Exception e3) {
+      // TODO Auto-generated catch block
+      e3.printStackTrace();
+    }
+    IMatrix dB = new IMatrix(matrixD.getNumRow(), rotatedMatrixB.getNumCol());
+    dB.mul(matrixD, rotatedMatrixB);
+
+    IMatrix rotationMatrix2 = new IMatrix(2 * dG.getNumCol(), 2 * dG.getNumCol());
+    for (int i = 0; i < dG.getNumCol(); i++) {
+      rotationMatrix2.setElement(2 * i, 2 * i, Math.cos(theta));
+      rotationMatrix2.setElement(2 * i, 2 * i + 1, Math.sin(theta));
+      rotationMatrix2.setElement(2 * i + 1, 2 * i, -Math.sin(theta));
+      rotationMatrix2.setElement(2 * i + 1, 2 * i + 1, Math.cos(theta));
+    }
+
+    dB.mul(rotationMatrix2);
+    dB.transpose();
+
+    return dB;
   }
 
   public double getKi(Element element, int fractureMode) {
@@ -1686,18 +1715,57 @@ public class GFemParametric extends SolidMech {
     // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
     IMatrix dG = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords, element);
 
-    // DG matrix (considering enrichment)
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
 
-    int nGl = dG.getNumCol();
+    double theta = crack.getLastTheta0();
 
-    IMatrix matrixB = new IMatrix(4, nGl * 2);
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, Math.cos(theta));
+    rotationMatrix.setElement(0, 1, Math.sin(theta));
+    rotationMatrix.setElement(1, 0, -Math.sin(theta));
+    rotationMatrix.setElement(1, 1, Math.cos(theta));
 
-    for (int i = 0; i < nGl; i++) {
-      matrixB.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
-      matrixB.setElement(1, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
-      matrixB.setElement(2, ((2 * i)), dG.getElement(2, i)); // du/dy
-      matrixB.setElement(3, ((2 * i) + 1), dG.getElement(3, i)); // dy/dy
+    IMatrix dGrot = new IMatrix(dG.getNumRow(), dG.getNumCol());
+    IMatrix matrixB = new IMatrix(4, dG.getNumCol() * 2);
+    for (int i = 0; i < dG.getNumCol(); i++) {
+
+      double duDx = dG.getElement(0, i);
+      double dvDx = dG.getElement(1, i);
+      double duDy = dG.getElement(2, i);
+      double dvDy = dG.getElement(3, i);
+
+      IVector nU = new IVector(2);
+      nU.setElement(0, duDx);
+      nU.setElement(1, duDy);
+
+      IVector nV = new IVector(2);
+      nV.setElement(0, dvDx);
+      nV.setElement(1, dvDy);
+
+      IVector nUrot = rotationMatrix.mul(nU);
+      IVector nVrot = rotationMatrix.mul(nV);
+
+      dGrot.setElement(0, i, nUrot.getElement(0));
+      dGrot.setElement(1, i, nVrot.getElement(0));
+      dGrot.setElement(2, i, nUrot.getElement(1));
+      dGrot.setElement(3, i, nVrot.getElement(1));
+
+      matrixB.setElement(0, (2 * i), dGrot.getElement(0, i)); // du/dx
+      matrixB.setElement(1, ((2 * i) + 1), dGrot.getElement(1, i)); // dv/dx
+      matrixB.setElement(2, ((2 * i)), dGrot.getElement(2, i)); // du/dy
+      matrixB.setElement(3, ((2 * i) + 1), dGrot.getElement(3, i)); // dy/dy
+
     }
+
+    IMatrix r = new IMatrix(2 * dG.getNumCol(), 2 * dG.getNumCol());
+    for (int i = 0; i < dG.getNumCol(); i++) {
+      r.setElement(2 * i, 2 * i, Math.cos(theta));
+      r.setElement(2 * i, 2 * i + 1, Math.sin(theta));
+      r.setElement(2 * i + 1, 2 * i, -Math.sin(theta));
+      r.setElement(2 * i + 1, 2 * i + 1, Math.cos(theta));
+    }
+
+    matrixB.mul(r);
 
     IMatrix lN = new IMatrix(2, matrixB.getNumCol());
     lN.setRow(0, matrixB.getRowInVectorForm(0));

@@ -114,35 +114,42 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setWriteOutputFile(true);
       smTest.simulationManager.setLatexFigures(true);
 
-//      smTest.simulationManager.setTopogicalLocalDomain(true);
+//       smTest.simulationManager.setTopogicalLocalDomain(true);
 //       smTest.simulationManager.setGeometericalLocalDomain(true);
 
-//      smTest.simulationManager.setA2Strategy(true);
+//       smTest.simulationManager.setA2Strategy(true);
       // smTest.simulationManager.setA2Gupta(true);
-
-       smTest.simulationManager.setAdaptiveLocalDomain(true);
+//
+      smTest.simulationManager.setAdaptiveLocalDomain(true);
       // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
-       smTest.simulationManager.setErrorParam(0.5);
+      smTest.simulationManager.setErrorParam(0.5);
 
       // MODEL PROBLEM:
 
-      // smTest.simulationManager.setLins2019(true);
+//       smTest.simulationManager.setLins2019(true);
       // smTest.simulationManager.setCisalhamento(true);
       smTest.simulationManager.setTracao(true);
 
       smTest.simulationManager.setCrackPropagationSteps(10);
 
+      // Only OD enrichments
+//       smTest.simulationManager.setOnlyODenrichments(true);
+      // double enrichmentRadius = 0.9;
+//       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+//       smTest.simulationManager.setGeometricalEnrichment(true);
+
       // GOAL ORIENTED:
       //
-       smTest.simulationManager.setLocalProblemAdaptivity(true);
+      smTest.simulationManager.setLocalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalGoAdaptivity(true);
       //
-      // smTest.simulationManager.setLinsMinimal1Edge(true);
+//       smTest.simulationManager.setLinsMinimal1Edge(true);
       smTest.simulationManager.setOnlyCrackAdaptivity(true);
       smTest.simulationManager.setSingleSolve(true);
-      smTest.simulationManager.setEnrichmentController(0.5);
-      smTest.simulationManager.setIterMax(1);
+      smTest.simulationManager.setEnrichmentController(0.4);
+      smTest.simulationManager.setIterMax(2);
       smTest.simulationManager.setOneLayerEnrichment(true);
 
       // LINS 2019:
@@ -160,7 +167,7 @@ public class GlobalLocalCrackPropagationPersistence {
       //
       // // // TRAÇÃO:
       if (smTest.simulationManager.isTracao()) {
-        smTest.simulationManager.setMode(3);
+        smTest.simulationManager.setMode(1);
       }
 
       // -----------------------------------------------------------------------------
@@ -281,7 +288,7 @@ public class GlobalLocalCrackPropagationPersistence {
           fracModes = 2;
         }
       } else if (smTest.simulationManager.isTracao()) {
-        fracModes = 3;
+        fracModes = 1;
       }
 
       smTest.simulationManager.setFracModes(fracModes);
@@ -323,7 +330,7 @@ public class GlobalLocalCrackPropagationPersistence {
         double enrichmentRadius = 1.75;
         smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
-         smTest.simulationManager.setGeometricalEnrichment(true);
+        smTest.simulationManager.setGeometricalEnrichment(true);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
@@ -348,7 +355,7 @@ public class GlobalLocalCrackPropagationPersistence {
       else if (smTest.simulationManager.isTracao()) {
         IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
         smTest.simulationManager.setInitialFirstPoint(firstPoint);
-
+        
         double firstTheta = 0.0;
 
         smTest.simulationManager.setInitialFirstTheta(firstTheta);
@@ -356,17 +363,18 @@ public class GlobalLocalCrackPropagationPersistence {
         IPoint3d secondPoint = new IPoint3d(1.38, 8.0, 0.0);
         smTest.simulationManager.setInitialSecondPoint(secondPoint);
 
-        double secondTheta = 0.0;
+        double secondTheta = 5.0;
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
-        // Only OD enrichments
-        smTest.simulationManager.setOnlyODenrichments(true);
-        //
-        // // Enrichment radius
-//        double enrichmentRadius = 0.9;
-//        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
-
-//         smTest.simulationManager.setGeometricalEnrichment(true);
+//        double firstTheta = 2.094;
+//
+//        smTest.simulationManager.setInitialFirstTheta(firstTheta);
+//
+//        IPoint3d secondPoint = new IPoint3d(1.1951, 7.31, 0.0);
+//        smTest.simulationManager.setInitialSecondPoint(secondPoint);
+//
+//        double secondTheta = 5.759;
+//        smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
