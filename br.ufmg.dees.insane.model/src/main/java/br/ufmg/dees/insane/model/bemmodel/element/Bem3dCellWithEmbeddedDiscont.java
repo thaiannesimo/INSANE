@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 
 /**
@@ -569,4 +571,60 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
     return (this.getElementMeanLengthOfSides());
   }
 
+
+  public void includeActivableCell(BemModel model) {
+
+    setGeomIncOfDiscontFinalFace();
+    
+    if (model.getCellsList().size() == model.getActivableCellsDiscont().size()) {
+//      return;
+    }
+    // para cada célula do modelo
+    for (BemElement cell : model.getCellsList()) {
+      int count = 0;
+      // para cada nó geometrico da celula
+      for (int i = 0; i < ((Bem3dCellWithEmbeddedDiscont) cell).getGeometricIncidences().size(); i++) {
+        ElementNode eNode = ((Bem3dCellWithEmbeddedDiscont) cell).getGeometricIncidences().get(i);
+        // checa se o nó da vez está na lista de nós da face da celula recem-ativada
+        if (this.getGeomIncOfDiscontFinalFace().contains(eNode)) {
+          count++; 
+        }
+      }
+
+      if ((cell.getLabel().equals(this.getLabel())) || (model.getActivableCellsDiscont().contains(cell))) {
+        count = 0;
+      }
+      boolean isDiscontActive = ((BemDegenerationForCsda) cell.getDegenerations().get(0)).getDiscontActiveStatus();
+      if (count > 3 && !isDiscontActive) {
+        model.getActivableCellsDiscont().add(cell);
+        if (((Bem3dCellWithEmbeddedDiscont) cell).getGeomIncOfDiscontInitialFace().isEmpty()) {
+          setCommonAsGeomIncOfDiscontInitialFace(this,cell);  
+        }
+      }
+      
+    }
+    // retira a célula recem-ativada da lista, já que não é mais ativável.
+    model.getActivableCellsDiscont().remove(this);
+  }
+  
+  
+  
+  /**
+   * Set common nodes as GeomIncOfDiscontInitialFace in the second cell, givem two adjacent cells 
+   */
+  private void setCommonAsGeomIncOfDiscontInitialFace(Bem3dCellWithEmbeddedDiscont current, BemElement newActivable) {
+
+    for (int i = 0; i < current.getGeomIncOfDiscontFinalFace().size(); i++) {
+      ElementNode elNodeCurr = current.getGeomIncOfDiscontFinalFace().get(i);
+      ArrayList<ElementNode> incidNewActivable = ((Bem3dCellWithEmbeddedDiscont) newActivable).getGeometricIncidences();
+      if (incidNewActivable.contains(elNodeCurr)) {
+        ((Bem3dCellWithEmbeddedDiscont) newActivable).getGeomIncOfDiscontInitialFace().add(elNodeCurr);
+      }
+    }
+    
+  }  // end of: setCommonAsGeomIncOfDiscontInitialFace
+  
+  
+  
+  
 }

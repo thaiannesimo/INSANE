@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlanePotential;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.element.Bem3dCellWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.CellGenerationCriteria;
@@ -69,6 +70,7 @@ public class BemModel extends Model implements java.io.Serializable {
   private IMatrix initialElastic;
   
   private ArrayList<BemElement> cellsList = new ArrayList<BemElement>();
+  private ArrayList<BemElement> activableCellsDiscont = new ArrayList<BemElement>();
   
   private ArrayList<String> printNodalResultList = new ArrayList<String>();
 
@@ -165,6 +167,13 @@ public class BemModel extends Model implements java.io.Serializable {
     this.cellsList = cellsList;
   }
 
+  public ArrayList<BemElement> getActivableCellsDiscont() {
+    return activableCellsDiscont;
+  }
+  public void setActivableCellsDiscont(ArrayList<BemElement> activableCellsDiscont) {
+    this.activableCellsDiscont = activableCellsDiscont;
+  }  
+  
   public ArrayList<BemElement> getAlwaysInactiveCellsList() {
     return alwaysInactiveCellsList;
   }
@@ -361,6 +370,23 @@ public class BemModel extends Model implements java.io.Serializable {
     
     setInternalElementsAsCells();
 
+//    this.getActivableCellsDiscont().add(this.getCellsList().get(0));
+
+//    if (this.getActivableCellsDiscont().isEmpty()) {
+//      for (int i = 0; i < this.getCellsList().size(); i++) {
+//        this.getActivableCellsDiscont().add(this.getCellsList().get(i));
+//      }
+//    }
+    
+    for (int i = 0; i < this.getCellsList().size(); i++) {
+      Bem3dCellWithEmbeddedDiscont cell = (Bem3dCellWithEmbeddedDiscont) this.getCellsList().get(i);
+      ArrayList<ElementNode> elemNode = cell.getGeomIncOfDiscontInitialFace();
+//      ArrayList<ElementNode> elemNode = ((BemConstantElement) cell).getGeometricIncidences();
+      if (!elemNode.isEmpty()) {
+        this.getActivableCellsDiscont().add(this.getCellsList().get(i));
+      }
+    }
+    
   }
 
   /**
