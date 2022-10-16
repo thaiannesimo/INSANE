@@ -214,6 +214,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String IS_CLONED = "IS_CLONED"; //new Livia
   
   /**
+   * The key is used to set if a node has already been the crack tip or not (or is product of a cloning process)
+   */
+  public static final String OLD_CRACK_TIP = "OLD_CRACK_TIP"; //new Livia
+  
+  /**
    * The key is used to set a degeneration into a node
    */
   public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
@@ -544,6 +549,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(DOF_LABELS, dofLabels);
     BooleanPointValues isCloned = new BooleanPointValues();
     isCloned.addPointValue(false);
+    BooleanPointValues oldCrackTip = new BooleanPointValues();
+    oldCrackTip.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
     DoublePointValues nodalDamageCrack = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
@@ -560,6 +567,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
       equations.addPointValue(0);
     }
     this.setNodeValues(Node.IS_CLONED, isCloned);
+    this.setNodeValues(Node.OLD_CRACK_TIP, oldCrackTip);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
     this.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
     this.setNodeValues(Node.DAMAGE_AVERAGE, 0.0);
@@ -576,6 +584,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public void assignInitialState() {
 	BooleanPointValues isCloned = new BooleanPointValues();
 	isCloned.addPointValue(false);
+	BooleanPointValues oldCrackTip = new BooleanPointValues();
+	oldCrackTip.addPointValue(false);
     DoublePointValues stateVar = new DoublePointValues();
     DoublePointValues nodalDamageCrack = new DoublePointValues();
     DoublePointValues derivedStateVar = new DoublePointValues();
@@ -588,6 +598,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
       unknowDualVar.addPointValue(0.0);
     }
     this.setNodeValues(Node.IS_CLONED, isCloned);
+    this.setNodeValues(Node.OLD_CRACK_TIP, oldCrackTip);
     this.setNodeValues(Node.STATE_VARIABLE, stateVar);
     this.setNodeValues(Node.NODAL_DAMAGE_CRACK, nodalDamageCrack);
     this.setNodeValues(Node.DAMAGE_AVERAGE, 0.0);

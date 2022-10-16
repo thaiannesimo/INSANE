@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometricproperties.DomainDiscretizedGeometricProperties;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -600,4 +602,13 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
   //END_CHANGE
+  
+  /** This method calculates the strain first invariant of a degeneration 
+   * @return strainAverage
+   */
+  public double degenerationFirstInvariantAverage() {
+    Tensor strainTensor = (Tensor) this.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.STRAIN_TENSOR);
+    double firstInvariant = strainTensor.firstInvariant();
+    return firstInvariant;
+  }
 }

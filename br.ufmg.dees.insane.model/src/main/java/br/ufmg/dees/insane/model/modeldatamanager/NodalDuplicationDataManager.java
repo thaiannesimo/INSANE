@@ -64,6 +64,13 @@ import java.util.ListIterator;
 public class NodalDuplicationDataManager extends ModelDataManager implements Cloneable {
    
   /**
+   * This integer indicates the position of a node inside the crack tip node list 
+   */
+  int nodeListPosition = 0;
+  
+  public Node nodeMaxDegradation;
+  
+  /**
  * This boolean reports whether a node is restricted or not.
  */
   boolean restrainedNode = false;
@@ -77,6 +84,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * List of the original nodes that have been duplicated.
    */
   ArrayList<Node> originalDuplicatedNodeList = new ArrayList<Node>();
+  
+  /**
+   * List of the original element nodes that have been duplicated.
+   */
+  ArrayList<ElementNode> originalDuplicatedElementNodeList = new ArrayList<ElementNode>();
   
   /**
    * List of nodes that are not part of the model anymore.
@@ -128,7 +140,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
   /** This method is responsible to call the processes of nodal duplication and element erosion.
    */
   @Override
-  public void compute() throws Exception { 
+  public void compute() throws Exception {   
     //Verifying the erosion process
     this.checkingErosion();
     //list of all nodes of the model in the end of a step
@@ -149,10 +161,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
           this.isThereDuplication(referenceNode);
         }
       }
-    //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
-    if (this.getModel().getElementsList().get(0) instanceof Triangular) {
-      this.extraDuplication();
     }
+    //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
+    /*if (this.getModel().getElementsList().get(0) instanceof Triangular) {
+      this.extraDuplicationTriangularMesh();
+    }*/
+  //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (because of excessive strain)
+    if(this.getOriginalDuplicatedElementNodeList() != null) {
+      this.secondDuplicationExcessiveStrain(this.getOriginalDuplicatedElementNodeList());
     }
   //call the method that excludes free nodes
   this.removingNodeList();
@@ -422,10 +438,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
              //comments to inform about the duplication process
              System.out.println("Reference node - Label: " + currentElmNode.getLabel());
              System.out.println("New node - Label: " +  newElementNode.getLabel());
+             this.updatingCrackTip(referenceNode);
              //calling the method that evaluates if cohesiveElements will be inserted or not;
              this.elementsCohesive(currentElmNode, newElementNode);
              //calling the method that updates some node lists 
-             this.nodeUpdate(currentElm, referenceNode, newElementNode);                   
+             this.nodeUpdate(currentElm, referenceNode, newElementNode);         
+             if(!this.getOriginalDuplicatedElementNodeList().contains(currentElmNode)) {
+               this.getOriginalDuplicatedElementNodeList().add(currentElmNode);
+             }
            } 
            //if another element contains the reference node and its barycenter is on the right, 
            //this element must use the same duplicated node as the the other element in same situation
@@ -625,6 +645,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     IPoint3d localBarycenter = this.localPoint(currentElm, referenceNode, barycenter, elmNode);
     //if the coordinate X of the local barycenter is on the right of the local reference point
     if(localBarycenter.getX() > localReferencePoint.getX()) { 
+    //if(localBarycenter.getX() > 0.0) { 
       isElementOnTheRight = true;
     }
     //return true if the element is on the right and false if the element is on the left
@@ -658,6 +679,32 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     return localPoint;
   }
   
+  public IPoint3d localPointTEST(Element currentElm, Node referenceNode, IPoint3d globalPoint, ElementNode elmNode) {
+    //calling the rotation matrix
+    IPoint3d localPoint = new IPoint3d();
+    if(((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 0) {
+    localPoint.setX(globalPoint.getX());
+    localPoint.setY(globalPoint.getY());
+    localPoint.setZ(globalPoint.getZ());
+    }
+    else {
+      IMatrix rotationMatrix = this.rotationMatrix(currentElm, elmNode);
+      //converting the global point into a global vector
+      IPoint3d referencePoint = (IPoint3d) referenceNode.getPoint();
+      globalPoint.setX(globalPoint.getX() - referencePoint.getX());
+      globalPoint.setY(globalPoint.getY() - referencePoint.getY());
+      globalPoint.setZ(globalPoint.getZ() - referencePoint.getZ());
+      IVector globalVector = globalPoint.toVector();
+      //rotating the global vector to the local system
+      IVector localIVector = rotationMatrix.mul(globalVector);
+      //converting the local vector into a local point
+      localPoint.setX(localIVector.getElement(0));
+      localPoint.setY(localIVector.getElement(1));
+      localPoint.setZ(localIVector.getElement(2));
+    }    
+    return localPoint;
+  }
+  
   /** This method calculates the rotation matrix related to the angle of the local system
    * it is based on the maximum value in the region of the crack tip of the variable that measure degradation 
    * @param referenceNode current node
@@ -669,8 +716,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     Node nodeMax = new Node();
     //node cloud that contains only the nodes connected to the reference node by an edge
     ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
-    nodeMax = this.getNodeMaxDegradation(nodeCloud);
+    nodeMax = this.getNodeMaxDegradation(crackTipCloud);
     this.setSingleCrackTipNode(nodeMax);
     //calculating sen and cos
     double deltaY = nodeMax.getY() - referenceNode.getY();
@@ -694,29 +742,49 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     return matrixRotZ;
   }
   
+  public ArrayList<Node> getCrackTipCloud(Node referenceNode, ArrayList<Node> nodeCloud){
+    ArrayList<Node> crackTipCloud = new ArrayList<Node>( );
+    ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+    while(nodeCloudIterator.hasNext()) {
+    //current node
+      Node currentNode = nodeCloudIterator.next();
+    //calculating sen and cos
+      double deltaY = currentNode.getY() - referenceNode.getY();
+      double deltaX = currentNode.getX() - referenceNode.getX();
+      double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
+      double senTotal = deltaY / h;
+      if (senTotal > 0.0) {
+        crackTipCloud.add(currentNode);
+      }
+    }
+    return crackTipCloud;
+  }
+  
   /** This method returns the node of the node cloud with the maximum value of degradation
    * @param nodeCloud list of nodes
    * @return nodeMaxDegradation
    */
   public Node getNodeMaxDegradation(ArrayList<Node> nodeCloud) {
     //evaluating all the nodes of the cloud
-    ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
+     ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
     Node nodeMaxDegradation = nodeCloud.get(0);
     double maxDegradation = 0.0;
     while(nodeCloudIterator.hasNext()) {
     //current node
     Node currentNode = nodeCloudIterator.next();
     double currentDegradation = 0.0;
-    //calculating the current degradation based on the crack criteria
-    if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
-      currentDegradation = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-    } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
-      currentDegradation = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
-    }
-    //comparing the current degradation with the maximum degradation
-    if (currentDegradation > maxDegradation) {
-      maxDegradation = currentDegradation;
-      nodeMaxDegradation = currentNode;
+    if(currentNode.getNodeValues(Node.OLD_CRACK_TIP).getBooleanPointValue(0) == false) {
+      //calculating the current degradation based on the crack criteria
+      if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
+        currentDegradation = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+      } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+        currentDegradation = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
+      }
+      //comparing the current degradation with the maximum degradation
+      if (currentDegradation > maxDegradation) {
+        maxDegradation = currentDegradation;
+        nodeMaxDegradation = currentNode;
+      }
     }
     }
     //returning the node with the maximum degradation
@@ -1023,7 +1091,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * and in the  original duplicated node (list that contains nodes that have already been duplicate) 
    * @throws Exception
    */
-  public void extraDuplication() throws Exception {
+  public void extraDuplicationTriangularMesh() throws Exception {
     //auxiliary list that will store the nodes that requires extra duplication
     ArrayList<Node> auxiliaryNodeList = new ArrayList<Node>();
     //if the list of new nodes is not empty
@@ -1065,6 +1133,23 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       this.isThereDuplication(currentAuxNode);
     }
   } 
+  
+  public void secondDuplicationExcessiveStrain(ArrayList<ElementNode> originalDuplicatedNodes) throws Exception {
+    if (this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN) != null) {
+      double criticalStrain = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.CRITICAL_STRAIN);
+      ListIterator<ElementNode> originalDuplicatedNodesList = originalDuplicatedNodes.listIterator();
+      while (originalDuplicatedNodesList.hasNext()) {
+        ElementNode currentOriginalNode = originalDuplicatedNodesList.next();
+        Degeneration currentDegeneration =  (Degeneration) currentOriginalNode.getElementNodeValuesObject(Node.NODAL_DEGENERATION);
+        double strainFirstInvariant = currentDegeneration.degenerationFirstInvariantAverage();
+        if(strainFirstInvariant > criticalStrain) {
+          this.isThereDuplication(currentOriginalNode.getNode());
+          System.out.println("Extra duplication - excessive strain - Node: " + currentOriginalNode.getLabel());
+        }
+      }
+      this.getOriginalDuplicatedElementNodeList().clear();
+    }
+  }
 
   /** 
    * This method created a new node list, including the original list
@@ -1315,6 +1400,33 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       this.tolerance = tolerance;
     }
     
+    public int getNodeListPosition() {
+      return nodeListPosition;
+    }
+
+    public void setNodeListPosition(int nodeListPosition) {
+      this.nodeListPosition = nodeListPosition;
+    }
+
+    public Node getNodeMaxDegradation() {
+      return nodeMaxDegradation;
+    }
+
+    public void setNodeMaxDegradation(Node nodeMaxDegradation) {
+      this.nodeMaxDegradation = nodeMaxDegradation;
+    }
+    
+    
+    public void updatingCrackTip(Node referenceNode) {
+      ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().set(this.getNodeListPosition(), this.getNodeMaxDegradation());
+      BooleanPointValues oldCrackTip = new BooleanPointValues();
+      oldCrackTip.addPointValue(true);
+      referenceNode.setNodeValues(Node.OLD_CRACK_TIP, oldCrackTip);
+      System.out.println("Old node crack tip:" +  referenceNode.getLabel());
+      System.out.println("New node crack tip:" + this.getNodeMaxDegradation().getLabel());
+    }
+
+    
     //***********************************cohesion***********************
     
     public void insertCohesiveElement(ElementNode elmNode, ElementNode newElmNode) {
@@ -1442,6 +1554,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
   public void setSingleCrackTipNode(Node singleCrackTipNode) {
     this.singleCrackTipNode = singleCrackTipNode;
+  }
+
+  public ArrayList<ElementNode> getOriginalDuplicatedElementNodeList() {
+    return originalDuplicatedElementNodeList;
+  }
+
+  public void setOriginalDuplicatedElementNodeList(ArrayList<ElementNode> originalDuplicatedElementNodeList) {
+    this.originalDuplicatedElementNodeList = originalDuplicatedElementNodeList;
   }
   
   

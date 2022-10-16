@@ -74,9 +74,9 @@ public class NodalElementsCloud extends ModelDataManager {
 	//finding the elements that a specific node belong
 	  this.elementCloud();	  
 	  this.nodeCloud( );
-	  if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2 || ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes()!= null) {
+	  //if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion()==2 || ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes()!= null) {
 	    this.nodalDegeneration();
-	  }
+	  //}
     }
   
   public void getNodeLabel() {
@@ -237,7 +237,7 @@ public class NodalElementsCloud extends ModelDataManager {
           degeneration.init(); //testar se cv vai ser preenchida//
           degeneration.getRepresentation().getConstitutiveVariables().put(Degeneration.NODAL_DEGENERATION, true);
           //verificar se está sendo atualizada tbm passo a passo;
-          elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration);; //como colocar as constitutive variables aqui?
+          elmNode.getElementNodeValues().put(Node.NODAL_DEGENERATION, degeneration); //como colocar as constitutive variables aqui?
         //}
         
       }

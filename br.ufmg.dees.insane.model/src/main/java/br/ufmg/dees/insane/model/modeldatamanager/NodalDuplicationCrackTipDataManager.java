@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -11,11 +10,6 @@ import java.util.ListIterator;
 
 public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataManager {
 
-  /**
-   * This integer indicates the position of a node inside the crack tip node list 
-   */
-  int nodeListPosition = 0;
-  
   /**
    * The constructor of this class.
    */
@@ -34,8 +28,9 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
    */
   @Override
   public void compute() throws Exception {  
-    //Verifying the erosion process
+    //setting the node position into the crack tips nodes list
     this.setNodeListPosition(0);
+  //Verifying the erosion process
     this.checkingErosion();
       ListIterator<Node> nodeList = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().listIterator();
       while (nodeList.hasNext()) {
@@ -53,10 +48,13 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         this.setNodeListPosition(this.getNodeListPosition() + 1);
       }
     //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
-    if (this.getModel().getElementsList().get(0) instanceof Triangular) {
-      this.extraDuplication();
+    /*if (this.getModel().getElementsList().get(0) instanceof Triangular) {
+      this.extraDuplicationTriangularMesh();
+    }*/
+    //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (because of excessive strain)
+    if(this.getOriginalDuplicatedElementNodeList() != null) {
+      this.secondDuplicationExcessiveStrain(this.getOriginalDuplicatedElementNodeList());
     }
-
   //call the method that excludes free nodes
   this.removingNodeList();
   //call the method that update the node list of the model
@@ -74,9 +72,10 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     Node nodeMax = new Node();
     //node cloud that contains only the nodes connected to the reference node by an edge
     ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
-    nodeMax = this.getNodeMaxDegradation(nodeCloud);
-    ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().set(this.getNodeListPosition(), nodeMax);
+    nodeMax = this.getNodeMaxDegradation(crackTipCloud);
+    this.setNodeMaxDegradation(nodeMax);
     //calculating sen and cos
     double deltaY = nodeMax.getY() - referenceNode.getY();
     double deltaX = nodeMax.getX() - referenceNode.getX();
@@ -85,7 +84,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     double cosTotal = deltaX / h;
     double sen = - cosTotal;
     double cos = senTotal;
-    if(Math.abs(senTotal) < tolerance) {
+    if(Math.abs(sen) < tolerance) {//test
       sen = 0;
       cos = 1;
     } 
@@ -97,14 +96,6 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     matrixRotZ.setElement(2, 2, 1.0);
 
     return matrixRotZ;
-  }
-
-  public int getNodeListPosition() {
-    return nodeListPosition;
-  }
-
-  public void setNodeListPosition(int nodeListPosition) {
-    this.nodeListPosition = nodeListPosition;
   }
   
 }
