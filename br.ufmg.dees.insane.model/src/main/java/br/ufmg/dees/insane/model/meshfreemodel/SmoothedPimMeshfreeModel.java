@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
@@ -36,6 +39,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -187,15 +191,17 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 			
 			/*
        * Computing the shape functions evaluated at the centre of the 
-       * smoothing domain.
+       * smoothing domain for phase field constitutive models.
        */
-      //Degeneration degeneration = ((SmoothingDomain) integrationDomain).getDg();
-      //IMatrix centralShape = shapeFunction.getShapeFunction(
-         // degeneration.getRepresentation().getCartesianCoords(), 
-          //((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
-
-      //degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
       
+			if (this.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+			  IMatrix centralShape = shapeFunction.getShapeFunction(
+        degeneration.getRepresentation().getCartesianCoords(), 
+          ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+
+        degeneration.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, centralShape);
+			}
+			
 		}
 
 		///////////////////////////////////////////////////////

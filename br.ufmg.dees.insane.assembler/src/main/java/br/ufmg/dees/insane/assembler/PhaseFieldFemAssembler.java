@@ -253,7 +253,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
       modMap.put(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
       
       DoublePointValues dpv = new DoublePointValues();
-      dpv.addPointValue(0.0);
+      dpv=  (DoublePointValues) modMap.get(Node.ADDITIONAL_PRE_STATE_VARIABLE);
       modMap.put(Node.ADDITIONAL_STATE_VARIABLE, dpv);
       
       node.setNodeValues(modMap);
