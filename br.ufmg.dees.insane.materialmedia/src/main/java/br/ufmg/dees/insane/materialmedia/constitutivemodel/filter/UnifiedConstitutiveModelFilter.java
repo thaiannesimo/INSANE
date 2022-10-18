@@ -48,6 +48,9 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   /** The transformation matrix. */
   public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
   
+  /** The transformation matrix. */
+  public static final String DIRECTION_COSINES = "DIRECTION_COSINES";
+  
   /** The strain tensor. */
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
   

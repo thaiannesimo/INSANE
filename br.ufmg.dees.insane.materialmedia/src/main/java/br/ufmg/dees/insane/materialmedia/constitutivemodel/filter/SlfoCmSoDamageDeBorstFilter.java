@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -34,9 +37,6 @@ import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
@@ -53,6 +53,9 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   /** The strain eigenvalues matrix. */
   public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
+  
+//  /** The transformation matrix. */
+//  public static final String DIRECTION_COSINES = "DIRECTION_COSINES";
 
   /** The strain eigenvalues matrix. */
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
@@ -188,6 +191,12 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
       IMatrix ev = new IMatrix(ievd.getV());
       ev.transpose();
       IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+      cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
+      
+      IVector direction = new IVector(2);
+      double[] dc = {ev.getElement(0,0),ev.getElement(0,1)};
+      direction.set(dc);
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, direction);
 
       eqvStrain = this.getEquivalentStrain(strainEigenvalues);
       cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
@@ -199,9 +208,11 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
       if (Math.abs(et) - Math.abs(eqvStrain) < SlfoCmSoDamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
         cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, true);
         previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
+        previous.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, direction);
       }
     } else {
-      cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, previous.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX));
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, previous.get(UnifiedConstitutiveModelFilter.DIRECTION_COSINES));
+      cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, previous.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
       IVector localStrain = ((IMatrix) cv.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(e);
 
       IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
@@ -286,7 +297,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(Degeneration.DAMAGE_VALUES, dam);
     
     double[] consVar = new double[1];
-    consVar[0] = (Double) cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL);
+    consVar[0] = (Double) cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
     
@@ -329,6 +340,9 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
     previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
     previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);
+    
+    previous.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
+    
 
     double k0 = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
@@ -346,6 +360,9 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
 
+    
+    cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
+    
     cv.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, k0);
 
@@ -365,6 +382,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, cv.get(SlfoCmSoDamageDeBorstFilter.TDAMAGE));
     previous.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, cv.get(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION));
     previous.put(SlfoCmSoDamageDeBorstFilter.KAPPA, cv.get(SlfoCmSoDamageDeBorstFilter.KAPPA));
+    previous.put(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES, cv.get(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES));
   }
 
 }
