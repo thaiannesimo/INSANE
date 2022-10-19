@@ -372,6 +372,7 @@ public class DisplayDialog extends JDialog {
     this.state.getElementsPlotContoursViewState().setContourMeshStateOnOff(this.meshContoursStateCheckBox.isSelected());
     this.state.getScaleColorsViewState().setScaleContoursOnOff(this.rangeScaleCheckBox.isSelected());
     this.state.getNodalsPlotContoursViewState().setContourOnOff(this.meshContoursCheckBox.isSelected());
+    this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(this.meshContoursCheckBox.isSelected());
     this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(this.meshContoursStateCheckBox.isSelected());
     this.state.getScaleColorsViewState().setScaleContoursOnOff(this.rangeScaleCheckBox.isSelected());
     this.state.getElementsPlotContoursViewState()

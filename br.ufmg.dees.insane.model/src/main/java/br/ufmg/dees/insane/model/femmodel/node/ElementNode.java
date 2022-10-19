@@ -270,4 +270,9 @@ public class ElementNode extends Node implements java.io.Serializable {
     return this.getDofLables().getSize();
   }
 
+  @Override
+  public String toString() {
+    return "ElementNode [node=" + node + "]";
+  }
+
 }

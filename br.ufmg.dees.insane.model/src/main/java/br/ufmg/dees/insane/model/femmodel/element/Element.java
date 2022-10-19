@@ -2213,4 +2213,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.integrationPointType = integrationPointType;
   }
 
+  @Override
+  public String toString() {
+    return "Element [label=" + label + ", info=" + info + ", incidence=" + incidence + ", analysisModel=" + analysisModel + ", globalAnalysisModel=" + globalAnalysisModel + ", constitutiveModel="
+        + constitutiveModel + ", shape=" + shape + ", problemDriver=" + problemDriver + ", degenerations=" + degenerations + ", elementValues=" + elementValues + ", isSplit=" + isSplit
+        + ", integrationPointType=" + integrationPointType + ", mfShape=" + mfShape + ", sd=" + sd + "]";
+  }
+
 }
