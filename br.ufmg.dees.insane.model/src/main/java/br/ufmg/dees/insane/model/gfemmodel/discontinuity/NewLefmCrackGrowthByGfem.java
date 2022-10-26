@@ -211,6 +211,8 @@ public class NewLefmCrackGrowthByGfem {
   private boolean radiusMesh20;
   private boolean radiusMesh40;
 
+  public boolean modeIPropagation = false;
+
   // ## END ATTRIBUTES #
 
   /**
@@ -2725,7 +2727,7 @@ public class NewLefmCrackGrowthByGfem {
       pointName = "Last CrackTip Point";
     }
 
-    if (this.fractureMode == 1 || this.fractureMode == 2) {
+    if (this.fractureMode == 1 || this.isModeIPropagation()) {
 
       System.out.println("\n \n ----- SIFs evaluated  for discontinuity " + this.getLabel() + " -----");
 
@@ -2735,18 +2737,13 @@ public class NewLefmCrackGrowthByGfem {
         canPropagate = 1;
       }
 
-      if (this.fractureMode == 1) {
-        // Having the same theta for the mode I
-        theta = theta0;
-      } else {
-
-        // Falta completar aqui! -GMF
-      }
+      // Having the same theta for the mode I
+      theta = theta0;
 
       crackPropagationData.add(canPropagate);
       crackPropagationData.add(theta);
 
-    } else if (this.fractureMode == 3) {
+    } else if (this.fractureMode == 3 && !this.isModeIPropagation()) {
       // Modes I and II
 
       System.out.println("\n \n ----- SIFs evaluated for discontinuity " + this.getLabel() + " -----");
@@ -2763,8 +2760,7 @@ public class NewLefmCrackGrowthByGfem {
         double a = -2.0 * (ratio);
         double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
 
-         theta = 2.0 * Math.atan2(a, b);
-//        theta = theta0;
+        theta = 2.0 * Math.atan2(a, b);
 
         if (firstOrLastPoint == 1) {
           theta = theta + this.firstTheta0;
@@ -3143,248 +3139,248 @@ public class NewLefmCrackGrowthByGfem {
 
     for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentFirstPoint.size(); i++) {
 
-      // if (this.getFractureMode() == 1 || this.getFractureMode() == 3) {
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+      if (this.getFractureMode() == 1 || this.getFractureMode() == 3) {
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+          ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+          ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-        for (EnrichmentType enrichmentType : previousEnrichment) {
-          newEnrichment.add(enrichmentType);
+          for (EnrichmentType enrichmentType : previousEnrichment) {
+            newEnrichment.add(enrichmentType);
 
+          }
+          newEnrichment.add(enrichmentCrack1FirstPoint);
+
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+
+        } else {
+          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+          enrich.add(enrichmentCrack1FirstPoint);
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
         }
-        newEnrichment.add(enrichmentCrack1FirstPoint);
 
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-
-      } else {
-        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-        enrich.add(enrichmentCrack1FirstPoint);
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-      }
-
-      // Includes DOFLabels relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIFirstP-" + dofLabels.get(j));
+        // Includes DOFLabels relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIFirstP-" + dofLabels.get(j));
+          }
+        } else {
+          StringPointValues spvDofLabels = new StringPointValues();
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue(dofLabels.get(j));
+          }
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue(label + "-crackEnrModeIFirstP-" + dofLabels.get(j));
+          }
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
         }
-      } else {
-        StringPointValues spvDofLabels = new StringPointValues();
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDofLabels.addPointValue(dofLabels.get(j));
-        }
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDofLabels.addPointValue(label + "-crackEnrModeIFirstP-" + dofLabels.get(j));
-        }
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
-      }
 
-      // Includes restraint relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          // ((BooleanPointValues)
-          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
-              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
-        }
-      }
-
-      // Includes spring relating to Crack Enrichment Mode I, if the node
-      // requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-        }
-      }
-
-      // Includes pre state variable relating to Crack Enrichment Mode I, if
-      // the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes state variable relating to Crack Enrichment Mode I, if the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes derived state variable relating to Crack Enrichment Mode I,
-      // if
-      // the node requires
-      // this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes second derived state variable relating to Crack Enrichment
-      // Mode I, if the node
-      // requires this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes unknown dual variable relating to Crack Enrichment Mode I,
-      // if
-      // the node requires
-      // this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes nodal loads relating to Crack Enrichment Mode I, if the node
-      // requires this
-      // information.
-      for (int j = 0; j < model.getLoadingList().size(); j++) {
-        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i))) {
-          for (int k = 0; k < dofLabels.size(); k++) {
-            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)).addPointValue(0.0);
+        // Includes restraint relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            // ((BooleanPointValues)
+            // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
+                .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
           }
         }
+
+        // Includes spring relating to Crack Enrichment Mode I, if the node
+        // requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+
+        // Includes pre state variable relating to Crack Enrichment Mode I, if
+        // the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes state variable relating to Crack Enrichment Mode I, if the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes derived state variable relating to Crack Enrichment Mode I,
+        // if
+        // the node requires
+        // this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes second derived state variable relating to Crack Enrichment
+        // Mode I, if the node
+        // requires this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes unknown dual variable relating to Crack Enrichment Mode I,
+        // if
+        // the node requires
+        // this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes nodal loads relating to Crack Enrichment Mode I, if the node
+        // requires this
+        // information.
+        for (int j = 0; j < model.getLoadingList().size(); j++) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+        // End of loop over Crack Enrichment Mode I
       }
-      // End of loop over Crack Enrichment Mode I
-      // }
 
       // Assigns Crack Enrichment Mode II
 
       // 3) Crack Enrichment Mode II, first Point
-      // if (this.getFractureMode() == 2 || this.getFractureMode() == 3) {
+      if (this.getFractureMode() == 2 || this.getFractureMode() == 3) {
 
-      // Assigns Crack Enrichment Mode II
+        // Assigns Crack Enrichment Mode II
 
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+          ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+          ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-        for (EnrichmentType enrichmentType : previousEnrichment) {
-          newEnrichment.add(enrichmentType);
+          for (EnrichmentType enrichmentType : previousEnrichment) {
+            newEnrichment.add(enrichmentType);
 
+          }
+          newEnrichment.add(enrichmentCrack2FirstPoint);
+
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+        } else {
+          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+          enrich.add(enrichmentCrack2FirstPoint);
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
         }
-        newEnrichment.add(enrichmentCrack2FirstPoint);
 
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-      } else {
-        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-        enrich.add(enrichmentCrack2FirstPoint);
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-      }
+        // Includes DOFLabels relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIIFirstP-" + dofLabels.get(j));
+          }
+        } else {
+          StringPointValues spvDoFLabels = new StringPointValues();
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDoFLabels.addPointValue(dofLabels.get(j));
+          }
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDoFLabels.addPointValue(label + "-crackEnrModeIIFirstP-" + dofLabels.get(j));
+          }
+          nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDoFLabels);
+        }
 
-      // Includes DOFLabels relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIIFirstP-" + dofLabels.get(j));
-        }
-      } else {
-        StringPointValues spvDoFLabels = new StringPointValues();
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDoFLabels.addPointValue(dofLabels.get(j));
-        }
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDoFLabels.addPointValue(label + "-crackEnrModeIIFirstP-" + dofLabels.get(j));
-        }
-        nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDoFLabels);
-      }
-
-      // Includes restraint relating to Crack Enrichment Mode II
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          // ((BooleanPointValues)
-          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
-              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
-        }
-      }
-
-      // Includes spring relating to Crack Enrichment Mode II, if the node
-      // requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-        }
-      }
-
-      // Includes pre state variable relating to Crack Enrichment Mode II, if
-      // the node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes state variable relating to Crack Enrichment Mode II, if the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes derived state variable relating to Crack Enrichment Mode II,
-      // if the node requires
-      // this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes second derived state variable relating to Crack Enrichment
-      // Mode II, if the node
-      // requires this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes unknown dual variable relating to Crack Enrichment Mode II,
-      // if
-      // the node requires
-      // this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes nodal loads relating to Crack Enrichment Mode II, if the
-      // node
-      // requires this
-      // information.
-      for (int j = 0; j < model.getLoadingList().size(); j++) {
-        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i))) {
-          for (int k = 0; k < dofLabels.size(); k++) {
-            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)).addPointValue(0.0);
+        // Includes restraint relating to Crack Enrichment Mode II
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            // ((BooleanPointValues)
+            // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
+                .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
           }
         }
-      }
-      // End of loop over Crack Enrichment Mode II
 
-      // }
+        // Includes spring relating to Crack Enrichment Mode II, if the node
+        // requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+
+        // Includes pre state variable relating to Crack Enrichment Mode II, if
+        // the node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes state variable relating to Crack Enrichment Mode II, if the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes derived state variable relating to Crack Enrichment Mode II,
+        // if the node requires
+        // this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes second derived state variable relating to Crack Enrichment
+        // Mode II, if the node
+        // requires this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes unknown dual variable relating to Crack Enrichment Mode II,
+        // if
+        // the node requires
+        // this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes nodal loads relating to Crack Enrichment Mode II, if the
+        // node
+        // requires this
+        // information.
+        for (int j = 0; j < model.getLoadingList().size(); j++) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+        // End of loop over Crack Enrichment Mode II
+
+      }
 
     }
 
@@ -3392,251 +3388,251 @@ public class NewLefmCrackGrowthByGfem {
 
     for (int i = 0; i < nodesToBeEnrichedWithCrackEnrichmentLastPoint.size(); i++) {
 
-      // if (this.getFractureMode() == 1 || this.getFractureMode() == 3) {
-      // Assigns Crack Enrichment Mode I
+      if (this.getFractureMode() == 1 || this.getFractureMode() == 3) {
+        // Assigns Crack Enrichment Mode I
 
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+          ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+          ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
 
-        for (EnrichmentType enrichmentType : previousEnrichment) {
-          newEnrichment.add(enrichmentType);
+          for (EnrichmentType enrichmentType : previousEnrichment) {
+            newEnrichment.add(enrichmentType);
 
-        }
-        newEnrichment.add(enrichmentCrack1LastPoint);
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-
-      } else {
-        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-        enrich.add(enrichmentCrack1LastPoint);
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-      }
-
-      // Includes DOFLabels relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeILastP-" + dofLabels.get(j));
-        }
-      } else {
-        StringPointValues spvDOFLabels = new StringPointValues();
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDOFLabels.addPointValue(dofLabels.get(j));
-        }
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDOFLabels.addPointValue(label + "-crackEnrModeILastP-" + dofLabels.get(j));
-        }
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);
-      }
-
-      // Includes restraint relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          // ((BooleanPointValues)
-          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          boolean stop;
-
-          if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getLabel().equals("61")) {
-            stop = true;
           }
-          // ((BooleanPointValues)
-          // nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
-          // .addPointValue(((BooleanPointValues)
-          // nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+          newEnrichment.add(enrichmentCrack1LastPoint);
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
 
-          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+        } else {
+          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+          enrich.add(enrichmentCrack1LastPoint);
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
         }
-      }
 
-      // Includes spring relating to Crack Enrichment Mode I, if the node
-      // requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+        // Includes DOFLabels relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeILastP-" + dofLabels.get(j));
+          }
+        } else {
+          StringPointValues spvDOFLabels = new StringPointValues();
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDOFLabels.addPointValue(dofLabels.get(j));
+          }
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDOFLabels.addPointValue(label + "-crackEnrModeILastP-" + dofLabels.get(j));
+          }
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);
         }
-      }
 
-      // Includes pre state variable relating to Crack Enrichment Mode I, if
-      // the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
+        // Includes restraint relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            // ((BooleanPointValues)
+            // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            boolean stop;
 
-      // Includes state variable relating to Crack Enrichment Mode I, if the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
+            if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getLabel().equals("61")) {
+              stop = true;
+            }
+            // ((BooleanPointValues)
+            // nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
+            // .addPointValue(((BooleanPointValues)
+            // nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
 
-      // Includes derived state variable relating to Crack Enrichment Mode I,
-      // if
-      // the node requires
-      // this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes second derived state variable relating to Crack Enrichment
-      // Mode I, if the node
-      // requires this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes unknown dual variable relating to Crack Enrichment Mode I,
-      // if
-      // the node requires
-      // this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes nodal loads relating to Crack Enrichment Mode I, if the node
-      // requires this
-      // information.
-      for (int j = 0; j < model.getLoadingList().size(); j++) {
-        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
-          for (int k = 0; k < dofLabels.size(); k++) {
-            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
+            ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           }
         }
-      }
-      // End of loop over Crack Enrichment Mode I
-      // }
 
-      // if (this.getFractureMode() == 2 || this.getFractureMode() == 3) {
-
-      // Assigns Crack Enrichment Mode II
-      // 5) Crack Enrichment Mode II, last Point
-
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-
-        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
-
-        for (EnrichmentType enrichmentType : previousEnrichment) {
-          newEnrichment.add(enrichmentType);
-
-        }
-        newEnrichment.add(enrichmentCrack2LastPoint);
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
-      } else {
-        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-        enrich.add(enrichmentCrack2LastPoint);
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-      }
-
-      // Includes DOFLabels relating to Crack Enrichment Mode I
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
-        }
-      } else {
-        StringPointValues spvDofLabels = new StringPointValues();
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDofLabels.addPointValue(dofLabels.get(j));
-        }
-        for (int j = 0; j < dofLabels.size(); j++) {
-          spvDofLabels.addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
-        }
-        nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
-      }
-
-      // Includes restraint relating to Crack Enrichment Mode II
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          // ((BooleanPointValues)
-          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
-              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
-        }
-      }
-
-      // Includes spring relating to Crack Enrichment Mode II, if the node
-      // requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
-        }
-      }
-
-      // Includes pre state variable relating to Crack Enrichment Mode II, if
-      // the node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes state variable relating to Crack Enrichment Mode II, if the
-      // node requires this
-      // information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes derived state variable relating to Crack Enrichment Mode II,
-      // if the node requires
-      // this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes second derived state variable relating to Crack Enrichment
-      // Mode II, if the node
-      // requires this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes unknown dual variable relating to Crack Enrichment Mode II,
-      // if
-      // the node requires
-      // this information.
-      if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        for (int j = 0; j < dofLabels.size(); j++) {
-          ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
-        }
-      }
-
-      // Includes nodal loads relating to Crack Enrichment Mode II, if the
-      // node
-      // requires this
-      // information.
-      for (int j = 0; j < model.getLoadingList().size(); j++) {
-        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
-          for (int k = 0; k < dofLabels.size(); k++) {
-            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
+        // Includes spring relating to Crack Enrichment Mode I, if the node
+        // requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
           }
         }
-      }
-      // End of loop over Crack Enrichment Mode II
 
-      // }
+        // Includes pre state variable relating to Crack Enrichment Mode I, if
+        // the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes state variable relating to Crack Enrichment Mode I, if the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes derived state variable relating to Crack Enrichment Mode I,
+        // if
+        // the node requires
+        // this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes second derived state variable relating to Crack Enrichment
+        // Mode I, if the node
+        // requires this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes unknown dual variable relating to Crack Enrichment Mode I,
+        // if
+        // the node requires
+        // this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes nodal loads relating to Crack Enrichment Mode I, if the node
+        // requires this
+        // information.
+        for (int j = 0; j < model.getLoadingList().size(); j++) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+        // End of loop over Crack Enrichment Mode I
+      }
+
+      if (this.getFractureMode() == 2 || this.getFractureMode() == 3) {
+
+        // Assigns Crack Enrichment Mode II
+        // 5) Crack Enrichment Mode II, last Point
+
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+
+          ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
+
+          ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+          for (EnrichmentType enrichmentType : previousEnrichment) {
+            newEnrichment.add(enrichmentType);
+
+          }
+          newEnrichment.add(enrichmentCrack2LastPoint);
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
+        } else {
+          ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+          enrich.add(enrichmentCrack2LastPoint);
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+        }
+
+        // Includes DOFLabels relating to Crack Enrichment Mode I
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS)).addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
+          }
+        } else {
+          StringPointValues spvDofLabels = new StringPointValues();
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue(dofLabels.get(j));
+          }
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue(label + "-crackEnrModeIILastP-" + dofLabels.get(j));
+          }
+          nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+        }
+
+        // Includes restraint relating to Crack Enrichment Mode II
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            // ((BooleanPointValues)
+            // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
+                .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
+          }
+        }
+
+        // Includes spring relating to Crack Enrichment Mode II, if the node
+        // requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+
+        // Includes pre state variable relating to Crack Enrichment Mode II, if
+        // the node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes state variable relating to Crack Enrichment Mode II, if the
+        // node requires this
+        // information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes derived state variable relating to Crack Enrichment Mode II,
+        // if the node requires
+        // this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes second derived state variable relating to Crack Enrichment
+        // Mode II, if the node
+        // requires this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes unknown dual variable relating to Crack Enrichment Mode II,
+        // if
+        // the node requires
+        // this information.
+        if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+          }
+        }
+
+        // Includes nodal loads relating to Crack Enrichment Mode II, if the
+        // node
+        // requires this
+        // information.
+        for (int j = 0; j < model.getLoadingList().size(); j++) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+        // End of loop over Crack Enrichment Mode II
+
+      }
 
     }
 
@@ -4275,6 +4271,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setBuildNotch(boolean buildNotch) {
     this.buildNotch = buildNotch;
+  }
+
+  public boolean isModeIPropagation() {
+    return modeIPropagation;
+  }
+
+  public void setModeIPropagation(boolean modeIPropagation) {
+    this.modeIPropagation = modeIPropagation;
   }
 
   // ## END GETTERS AND SETTERS #

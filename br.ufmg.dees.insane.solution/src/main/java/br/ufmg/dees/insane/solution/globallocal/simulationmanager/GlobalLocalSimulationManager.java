@@ -208,6 +208,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   protected boolean tracao = false;
 
+  protected boolean inclinada = false;
   protected boolean localProblemAdaptivity = false;
 
   protected double enrichmentController;
@@ -396,6 +397,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public ArrayList<Integer> nglLocal = new ArrayList<Integer>();
 
   ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
+  
+  public boolean correctedPropAngle = false;
 
   // END GMF DO CRACKPROPAGATION SM:
 
@@ -1891,6 +1894,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setRadiusMesh20(boolean radiusMesh20) {
     this.radiusMesh20 = radiusMesh20;
+  }
+
+  public boolean isInclinada() {
+    return inclinada;
+  }
+
+  public void setInclinada(boolean inclinada) {
+    this.inclinada = inclinada;
+  }
+
+  public boolean isCorrectedPropAngle() {
+    return correctedPropAngle;
+  }
+
+  public void setCorrectedPropAngle(boolean correctedPropAngle) {
+    this.correctedPropAngle = correctedPropAngle;
   }
 
 } // end class

@@ -2308,6 +2308,13 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void addAllCracks() {
 
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
+    if (this.simulationManager.getCrackPropagationSteps() > 1) {
+      if (this.simulationManager.getStepNumber() < 2) {
+        simulationManager.setInteractIntegRadiusMultiplier(2.0);
+      } else {
+        simulationManager.setInteractIntegRadiusMultiplier(3.0);
+      }
+    }
 
     for (int i = 0; i < this.simulationManager.getListOfFirstPoints().size(); i++) { // All
                                                                                      // the
@@ -2364,6 +2371,10 @@ public class LocalSetuperGfem extends LocalSetuper {
       ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
       crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       crack.setEvaluationModel(simulationManager.getEvaluationModel());
+
+      if (this.simulationManager.isTracao()) {
+        crack.setModeIPropagation(true);
+      }
 
       // Sets the key to enable the crack enrichment functions (only for the
       // last crack of the list):
@@ -2580,11 +2591,23 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     System.out.println("Adding initial notch");
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    if (this.simulationManager.getCrackPropagationSteps() > 1) {
+      if (this.simulationManager.getStepNumber() < 2) {
+        simulationManager.setInteractIntegRadiusMultiplier(2.0);
+      } else {
+        simulationManager.setInteractIntegRadiusMultiplier(3.0);
+      }
+    }
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
         simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), false, simulationManager.getLinsMinimal1Edge(),
         simulationManager.isStableCrackEnrichmentsStrategy());
+
+    if (this.simulationManager.isTracao()) {
+      firstCrack.setModeIPropagation(true);
+    }
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -4255,41 +4278,27 @@ public class LocalSetuperGfem extends LocalSetuper {
       penultimateCrack.update();
     }
 
-    // double kI =
-    // this.simulationManager.getFinalKilist().get(this.simulationManager.getFinalKilist().size()
-    // - 1);
-    // double kIEstError =
-    // this.simulationManager.getFinalGoalOrientedGlobalKI().get(this.simulationManager.getFinalGoalOrientedGlobalKI().size()
-    // - 1);
-    //
-    // double kII =
-    // this.simulationManager.getFinalKiilist().get(this.simulationManager.getFinalKiilist().size()
-    // - 1);
-    // double kIIEstError =
-    // this.simulationManager.getFinalGoalOrientedGlobalKII().get(this.simulationManager.getFinalGoalOrientedGlobalKII().size()
-    // - 1);
-    //
-    //
-    // double correctedkI = kI + kIEstError;
-    // double correctedkII = kII + kIIEstError;
-    //
-    // double correctedTheta = this.getCorrectedPropagationAngle(correctedkI,
-    // correctedkII, lastCrack);
-    //
-    // lastCrack.setNextLastTheta(correctedTheta);
-    //
-    // IPoint3d correctedNextLastPoint = new
-    // IPoint3d(lastCrack.getLastPoint().getX() +
-    // this.simulationManager.getCrackIncrement() * Math.cos(correctedTheta),
-    // lastCrack.getLastPoint().getY() +
-    // this.simulationManager.getCrackIncrement() * Math.sin(correctedTheta),
-    // 0);
-    //
-    // System.out.println("CORRECTED New secondPoint: (" +
-    // correctedNextLastPoint.getX() + ", " + correctedNextLastPoint.getY() +
-    // ")");
-    //
-    // lastCrack.setNextLastPoint(correctedNextLastPoint);
+    if (this.simulationManager.isCorrectedPropAngle()) {
+      double kI = this.simulationManager.getFinalKilist().get(this.simulationManager.getFinalKilist().size() - 1);
+      double kIEstError = this.simulationManager.getFinalGoalOrientedGlobalKI().get(this.simulationManager.getFinalGoalOrientedGlobalKI().size() - 1);
+
+      double kII = this.simulationManager.getFinalKiilist().get(this.simulationManager.getFinalKiilist().size() - 1);
+      double kIIEstError = this.simulationManager.getFinalGoalOrientedGlobalKII().get(this.simulationManager.getFinalGoalOrientedGlobalKII().size() - 1);
+
+      double correctedkI = kI + kIEstError;
+      double correctedkII = kII + kIIEstError;
+
+      double correctedTheta = this.getCorrectedPropagationAngle(correctedkI, correctedkII, lastCrack);
+
+      lastCrack.setNextLastTheta(correctedTheta);
+
+      IPoint3d correctedNextLastPoint = new IPoint3d(lastCrack.getLastPoint().getX() + this.simulationManager.getCrackIncrement() * Math.cos(correctedTheta),
+          lastCrack.getLastPoint().getY() + this.simulationManager.getCrackIncrement() * Math.sin(correctedTheta), 0);
+
+      System.out.println("CORRECTED New secondPoint: (" + correctedNextLastPoint.getX() + ", " + correctedNextLastPoint.getY() + ")");
+
+      lastCrack.setNextLastPoint(correctedNextLastPoint);
+    }
 
     // Adds the new crack points:
 

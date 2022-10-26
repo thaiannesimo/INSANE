@@ -1436,7 +1436,7 @@ public class GFemParametric extends SolidMech {
         // 2) The terms from the shape functions:
 
         // 2-a) (DB)^T
-        IMatrix dBTransposed = this.getDbTransposed(localElement, naturalCoords, localElement, degeneration);
+        IMatrix dBTransposed = this.getDbTransposed(localElement, naturalCoords, degeneration);
 
         // 2-b) LN
         IMatrix lNtransp = this.getlN(localElement, degeneration);
@@ -1476,9 +1476,18 @@ public class GFemParametric extends SolidMech {
     return feq;
   }
 
-  public IMatrix getDbTransposed(Element localElement, double[] naturalCoords, Element globalElement, Degeneration degeneration) {
+  public IMatrix getDbTransposed(Element localElement, double[] naturalCoords, Degeneration degeneration) {
 
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IMatrix cN = null;
+    Element globalElement = null;
+
+    if (((GFemElement) localElement).isStep3()) {
+      globalElement = (Element) ((GFemElement) localElement).getElementValues(GFemElement.GLOBAL_ELEMENT);
+      cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    } else {
+      cN = localElement.getLocalCartesianNodalCoordsMatrix();
+      globalElement = localElement;
+    }
 
     IMatrix dG = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(naturalCoords, localElement);
 
@@ -1516,6 +1525,7 @@ public class GFemParametric extends SolidMech {
       rotatedDg.setElement(1, i, nVrot.getElement(0));
       rotatedDg.setElement(2, i, nUrot.getElement(1));
       rotatedDg.setElement(3, i, nVrot.getElement(1));
+
     }
 
     IMatrix secondDerivedShapeFunction = localElement.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
@@ -1523,6 +1533,8 @@ public class GFemParametric extends SolidMech {
     // só usa dG e o número de colunas de cN:
     rotatedMatrixB = ((GFemAnalysisModel) localElement.getAnalysisModel()).getInternalVariablesOperator(rotatedDg, secondDerivedShapeFunction, shapeFunction, cN);
     rotatedMatrixB = localElement.getDegenerations().get(0).internalVariableOperatorModifier(rotatedMatrixB);
+
+    // -------------------------------------------
 
     IMatrix matrixD = null;
     try {
@@ -1709,13 +1721,21 @@ public class GFemParametric extends SolidMech {
   }
 
   public IMatrix getlN(Element element, Degeneration deg) {
+    
+    Element globalElement = null;
+
+    if (((GFemElement) element).isStep3()) {
+      globalElement = (Element) ((GFemElement) element).getElementValues(GFemElement.GLOBAL_ELEMENT);
+    } else {
+      globalElement = element;
+    }
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
     // dG: calcular chamando o elemento filho e as coordenadas naturais do filho
     IMatrix dG = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords, element);
 
-    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) element).getElementValues(GFemElement.CRACK);
+    NewLefmCrackGrowthByGfem crack = (NewLefmCrackGrowthByGfem) ((GFemElement) globalElement).getElementValues(GFemElement.CRACK);
 
     double theta = crack.getLastTheta0();
 

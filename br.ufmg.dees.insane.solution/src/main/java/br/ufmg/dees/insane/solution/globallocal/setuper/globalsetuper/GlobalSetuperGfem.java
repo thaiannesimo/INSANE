@@ -1999,4 +1999,34 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     return lastCrackTipElement;
   }
+  
+  public void updateCrackEnrichments() {
+    GFemModel globalModel = (GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = globalModel.getDiscontinuitiesNewLefmCrack();
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+
+    for (Node node : globalModel.getNodesList()) {
+
+      ArrayList<EnrichmentType> previousEnrichmentType = (ArrayList<EnrichmentType>) node.getNodeValues().get(Node.ENRICHMENT_TYPE);
+
+      if (!previousEnrichmentType.isEmpty()) {
+
+        for (EnrichmentType enrich : previousEnrichmentType) {
+
+          if (enrich instanceof CrackEnrichmentMode1) {
+
+            ((CrackEnrichmentMode1) enrich).setDiscontinuity(lastCrack, lastCrack.getLastPoint(), 0.3333333, 0.5, lastCrack.getLastTheta0());
+            break;
+
+          } else if (enrich instanceof CrackEnrichmentMode2) {
+
+            ((CrackEnrichmentMode2) enrich).setDiscontinuity(lastCrack, lastCrack.getLastPoint(), 0.3333333, 0.5, lastCrack.getLastTheta0());
+            break;
+          }
+        }
+
+      }
+
+    }
+  }
 }// end class

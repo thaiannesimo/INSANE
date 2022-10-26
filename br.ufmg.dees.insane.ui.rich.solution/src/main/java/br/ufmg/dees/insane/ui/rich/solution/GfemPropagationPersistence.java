@@ -75,6 +75,7 @@ public class GfemPropagationPersistence {
         smTest.simulationManager.setGlobalSolverType(201);
 
 //      smTest.simulationManager.setGeometricalEnrichment(true);
+//      smTest.simulationManager.setOnlyODenrichments(true);
         
       smTest.simulationManager.setWriteOutputFile(true);
         IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
@@ -90,7 +91,7 @@ public class GfemPropagationPersistence {
         double secondTheta = 5.759;
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
-        smTest.simulationManager.setCrackIncrement(0.31);
+        smTest.simulationManager.setCrackIncrement(0.3);
         smTest.simulationManager.setFracModes(3);
 
         int singleOrDoubleCrackTip = 1;
@@ -104,7 +105,7 @@ public class GfemPropagationPersistence {
         boolean gfemAnalysis = false;
         smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
         
-        smTest.simulationManager.setInteractIntegRadiusMultiplier(6.0);
+        smTest.simulationManager.setInteractIntegRadiusMultiplier(2.0);
 
         smTest.simulationManager.setEvaluationModel("Local");
 
@@ -115,7 +116,10 @@ public class GfemPropagationPersistence {
         smTest.simulationManager.setDiscontinuityLabel(label);
 
         
-        smTest.simulationManager.setCrackPropagationSteps(20);
+        smTest.simulationManager.setCrackPropagationSteps(1);
+        smTest.simulationManager.setCorrectedPropAngle(false);
+
+        
         // PROBLEMA ASSINT�TICO:
 //        smTest.simulationManager.setLins2019(true);
 //        smTest.simulationManager.setImposeAsymptoticSolution(true);
