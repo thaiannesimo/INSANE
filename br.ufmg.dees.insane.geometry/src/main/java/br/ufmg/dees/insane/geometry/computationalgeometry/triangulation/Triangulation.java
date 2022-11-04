@@ -40,12 +40,14 @@ import java.util.LinkedList;
 
 /**
  * Triangulation.
+ * 
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */
 public class Triangulation {
 
-  private NodeD[] pointArray;
+//  private NodeD[] pointArray;
+  private ArrayList<NodeD> pointArray;
   private LinkedList<Edge> edgesList = new LinkedList<Edge>();
   private Delaunay delaunay;
   private HalfEdgeDataStructure halfEdge;
@@ -58,55 +60,54 @@ public class Triangulation {
   public Triangulation(LinkedList<Vertex> vertices) {
     this.halfEdge = new HalfEdgeDataStructure();
     int size = vertices.size();
-    pointArray = new NodeD[size];
-       
-    //Adding vertices in list in three "for" to avoid colinear points
+    //pointArray = new NodeD[size];
+    pointArray = new ArrayList<NodeD>(size);
+
+    // Adding vertices in list in three "for" to avoid colinear points
     int j = 0;
-    for (int i = 0; i < vertices.size(); i+=3) {
+    for (int i = 0; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
-      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(), v.getId());
       node.setValues(v.getValues());
-      pointArray[j] = node;
+      pointArray.add(j, node);
       j++;
     }
-    
-    for (int i = 1; i < vertices.size(); i+=3) {
+
+    for (int i = 1; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
-      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(), v.getId());
       node.setValues(v.getValues());
-      pointArray[j] = node;
+      pointArray.add(j, node);
       j++;
     }
-    
-    for (int i = 2; i < vertices.size(); i+=3) {
+
+    for (int i = 2; i < vertices.size(); i += 3) {
       Vertex v = vertices.get(i);
-      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(),v.getId());
+      NodeD node = new NodeD(v.getCoords().getX(), v.getCoords().getY(), v.getCoords().getZ(), v.getId());
       node.setValues(v.getValues());
-      pointArray[j] = node;
+      pointArray.add(j, node);
       j++;
     }
-    
+
   }
-  
+
   /**
-   * Construct a Delaunay triangulation from the provided vertices list. 
-   * The provided half-edge data structure will be filled with the method 
-   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, 
-   * the provided data structure is filled after the triangulation. This 
-   * has to be used triangulation performed by faces of the original data 
-   * structure.
+   * Construct a Delaunay triangulation from the provided vertices list. The
+   * provided half-edge data structure will be filled with the method
+   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, the
+   * provided data structure is filled after the triangulation. This has to be
+   * used triangulation performed by faces of the original data structure.
    * 
    * @param vertices a vertices list
    * @param heds the original half-edge data structure
    */
   public Triangulation(LinkedList<Vertex> vertices, HalfEdgeDataStructure heds) {
     this.halfEdge = heds;
-    pointArray = new NodeD[vertices.size()];
+    pointArray =  new ArrayList<NodeD>(vertices.size());
     for (int i = 0; i < vertices.size(); i++) {
-      NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(),
-          vertices.get(i).getCoords().getZ(), (vertices.get(i)).getId());
+      NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(), vertices.get(i).getCoords().getZ(), (vertices.get(i)).getId());
       node.setValues(vertices.get(i).getValues());
-      pointArray[i] = node;
+      pointArray.add(i, node);
     }
   }
 
@@ -121,8 +122,15 @@ public class Triangulation {
    * The method compute the Delaunay Triangulation from this PointArray.
    */
   public void compute() {
-    for (int i = 0; i < this.pointArray.length; i++) {
-      delaunay.insert(this.pointArray[i]);
+    ArrayList<NodeD> auxPointArray = new ArrayList<NodeD>();
+    for (int i = 0; i < this.pointArray.size(); i++) {
+      int control = delaunay.insert(this.pointArray.get(i));
+      if (control == -2) {
+        auxPointArray.add(this.pointArray.get(i));
+      }
+    }
+    for (int i = 0; i < auxPointArray.size(); i++) {
+      int control = delaunay.insert(auxPointArray.get(i));
     }
   }
 
@@ -136,14 +144,11 @@ public class Triangulation {
     HalfEdgeDataStructure he = new HalfEdgeDataStructure();
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
-      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), 
-          new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
+      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
       v1.setValues(t.getEdge().getP1().getValues());
-      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
+      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
       v2.setValues(t.getEdge().getNextE().getP1().getValues());
-      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
       v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
       LinkedList<Vertex> vertices = new LinkedList<Vertex>();
       vertices.add(v3);
@@ -171,16 +176,11 @@ public class Triangulation {
     // int cont = 0;
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
-      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
+      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
       v1.setValues(t.getEdge().getP1().getValues());
-      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
-              t.getEdge().getNextE().getP1().getZ()));
+      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
       v2.setValues(t.getEdge().getNextE().getP1().getValues());
-      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
-              t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
       v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
 
       boolean alreadyExists1 = false;
@@ -292,7 +292,7 @@ public class Triangulation {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = hEds.getHalfEdgesToFace(aux);
 
-      String id = ""+contFace;
+      String id = "" + contFace;
       Loop loopAux = new Loop(id);
       loopAux.setHalfEdgeList(heList);
 
@@ -308,13 +308,12 @@ public class Triangulation {
     }
     this.setHalfEdge(hEds);
     hEds.setId("DelaunayHalfEdgeModel");
-    
-    
+
     long et = System.currentTimeMillis();
-    System.out.println(""+(et-st));
+    System.out.println("" + (et - st));
     return hEds;
   }
-  
+
   /**
    * Returns the new points after the triangulation.
    */
@@ -324,10 +323,8 @@ public class Triangulation {
       TriangleD t = this.delaunay.getTris().elementAt(i);
       ArrayList<IPoint3d> triPoints = new ArrayList<IPoint3d>();
       IPoint3d p1 = new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ());
-      IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
-          t.getEdge().getNextE().getP1().getZ());
-      IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
-          t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ());
+      IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ());
+      IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ());
       triPoints.add(p1);
       triPoints.add(p2);
       triPoints.add(p3);
@@ -342,7 +339,7 @@ public class Triangulation {
    * 
    * @return the pointArray
    */
-  public NodeD[] getPointArray() {
+  public ArrayList<NodeD> getPointArray() {
     return pointArray;
   }
 
@@ -351,7 +348,7 @@ public class Triangulation {
    * 
    * @param pointArray the pointArray to set
    */
-  public void setPointArray(NodeD[] pointArray) {
+  public void setPointArray(ArrayList<NodeD> pointArray) {
     this.pointArray = pointArray;
   }
 

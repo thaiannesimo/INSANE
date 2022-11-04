@@ -35,11 +35,11 @@ import java.util.LinkedList;
 import java.util.Vector;
 
 /**
- * Delaunay.java.
- * Adapted from: 2D Delaunay Triangulation Java Applet Author: Luke
- *        Sunder Parige E-Mail: parige@ews.uiuc.edu Date : August 10, 1999
+ * Delaunay.java. Adapted from: 2D Delaunay Triangulation Java Applet Author:
+ * Luke Sunder Parige E-Mail: parige@ews.uiuc.edu Date : August 10, 1999
+ * 
  * @author Penna,S.S. & Pitangueira, Roque
- * @since 19/10/2006 
+ * @since 19/10/2006
  */
 public class Delaunay extends Triangulation {
 
@@ -62,14 +62,13 @@ public class Delaunay extends Triangulation {
     nodes = new Vector<NodeD>();
     edges = new Vector<EdgeD>();
   }
-  
+
   /**
-   * Construct a Delaunay triangulation from the provided vertices list. 
-   * The provided half-edge data structure will be filled with the method 
-   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, 
-   * the provided data structure is filled after the triangulation. This 
-   * has to be used triangulation performed by faces of the original data 
-   * structure.
+   * Construct a Delaunay triangulation from the provided vertices list. The
+   * provided half-edge data structure will be filled with the method
+   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, the
+   * provided data structure is filled after the triangulation. This has to be
+   * used triangulation performed by faces of the original data structure.
    * 
    * @param vertices a vertices list
    * @param heds the original half-edge data structure
@@ -95,6 +94,7 @@ public class Delaunay extends Triangulation {
 
   /**
    * setTolerance.
+   * 
    * @param tolerance The tolerance to be set.
    */
   public void setTolerance(double tolerance) {
@@ -117,14 +117,14 @@ public class Delaunay extends Triangulation {
    * @param py The coordinate y of the point
    * @param pz The coordinate z of the point
    */
-  public void insert(double px, double py, double pz) {
+  public int insert(double px, double py, double pz) {
     int eid;
     NodeD nd = new NodeD(px, py, pz);
     nd.setValues(new HashMap<String, Object>());
     nodes.addElement(nd);
 
     if (nodes.size() < 3) {
-      return;
+      return -1;
     }
 
     if (nodes.size() == 3) { // create the first triangle
@@ -134,7 +134,8 @@ public class Delaunay extends Triangulation {
       EdgeD e1 = new EdgeD(p1, p2, tolerance);
       if (e1.onSide(p3) == 0) {
         nodes.removeElement(nd);
-        return;
+        // nodes.
+        return -2;
       }
       if (e1.onSide(p3) == -1) { // right side
         p1 = nodes.elementAt(1);
@@ -148,7 +149,7 @@ public class Delaunay extends Triangulation {
       e3.setNextH(e1);
       hullStart = e1;
       tris.addElement(new TriangleD(edges, e1, e2, e3));
-      return;
+      return 0;
     }
     actE = edges.elementAt(0);
     if (actE.onSide(nd) == -1) {
@@ -162,14 +163,14 @@ public class Delaunay extends Triangulation {
     }
     if (eid == 0) {
       nodes.removeElement(nd);
-      return;
+      return -2;
     }
     if (eid > 0) {
       expandTri(actE, nd, eid); // nd is inside or on a triangle
     } else {
       expandHull(nd); // nd is outside convex hull
     }
-
+    return 0;
   }
 
   /**
@@ -177,13 +178,13 @@ public class Delaunay extends Triangulation {
    * 
    * @param node The node.
    */
-  public void insert(NodeD node) {
+  public int insert(NodeD node) {
     int eid;
     NodeD nd = node;
     nodes.addElement(nd);
 
     if (nodes.size() < 3) {
-      return;
+      return 0;
     }
 
     if (nodes.size() == 3) { // create the first triangle
@@ -193,7 +194,7 @@ public class Delaunay extends Triangulation {
       EdgeD e1 = new EdgeD(p1, p2, tolerance);
       if (e1.onSide(p3) == 0) {
         nodes.removeElement(nd);
-        return;
+        return -2;
       }
       if (e1.onSide(p3) == -1) { // right side
         p1 = nodes.elementAt(1);
@@ -207,7 +208,7 @@ public class Delaunay extends Triangulation {
       e3.setNextH(e1);
       hullStart = e1;
       tris.addElement(new TriangleD(edges, e1, e2, e3));
-      return;
+      return -1;
     }
     actE = edges.elementAt(0);
     if (actE.onSide(nd) == -1) {
@@ -221,14 +222,14 @@ public class Delaunay extends Triangulation {
     }
     if (eid == 0) {
       nodes.removeElement(nd);
-      return;
+      return -2;
     }
     if (eid > 0) {
       expandTri(actE, nd, eid); // nd is inside or on a triangle
     } else {
       expandHull(nd); // nd is outside convex hull
     }
-
+    return 0;
   }
 
   /**
@@ -367,7 +368,8 @@ public class Delaunay extends Triangulation {
         e10.setNextH(e02);
         e02.setNextH(e1.getNextH());
         hullStart = e02;
-        tris.removeElement(e1.getTri()); // remove oldtriangle, add two new triangles
+        tris.removeElement(e1.getTri()); // remove oldtriangle, add two new
+                                         // triangles
         edges.removeElement(e1);
         edges.addElement(e10);
         edges.addElement(e02);
@@ -386,7 +388,8 @@ public class Delaunay extends Triangulation {
         tris.removeElement(e4.getTri()); // remove old triangle
         e4.getTri().removeEdges(edges);
         EdgeD e5 = e4.getNextE();
-        e5.asIndex(); // because e, e4 removed, reset edge index of node p1 and p2
+        e5.asIndex(); // because e, e4 removed, reset edge index of node p1 and
+                      // p2
         e2.asIndex();
         EdgeD e6 = e5.getNextE();
         NodeD p4 = e6.getP1();
@@ -587,13 +590,7 @@ public class Delaunay extends Triangulation {
    */
   public IPoint3d getTriBaricenter(int i) {
     TriangleD t = this.getTris().elementAt(i);
-    return new IPoint3d(
-        (t.getEdge().getP1().getX() + t.getEdge().getNextE().getP1().getX()
-            + t.getEdge().getNextE().getNextE().getP1().getX()) / 3.0,
-        (t.getEdge().getP1().getY() + t.getEdge().getNextE().getP1().getY()
-            + t.getEdge().getNextE().getNextE().getP1().getY()) / 3.0,
-        (t.getEdge().getP1().getZ() + t.getEdge().getNextE().getP1().getZ()
-            + t.getEdge().getNextE().getNextE().getP1().getZ()) / 3.0);
+    return new IPoint3d((t.getEdge().getP1().getX() + t.getEdge().getNextE().getP1().getX() + t.getEdge().getNextE().getNextE().getP1().getX()) / 3.0, (t.getEdge().getP1().getY() + t.getEdge().getNextE().getP1().getY() + t.getEdge().getNextE().getNextE().getP1().getY()) / 3.0, (t.getEdge().getP1().getZ() + t.getEdge().getNextE().getP1().getZ() + t.getEdge().getNextE().getNextE().getP1().getZ()) / 3.0);
   }
 
   /**
@@ -613,8 +610,7 @@ public class Delaunay extends Triangulation {
       System.out.println("*********** " + dt.tris.size() + " *******************");
       System.out.println(t.getEdge().getP1().getX() + " " + t.getEdge().getP1().getY());
       System.out.println(t.getEdge().getNextE().getP1().getX() + " " + t.getEdge().getNextE().getP1().getY());
-      System.out.println(
-          t.getEdge().getNextE().getNextE().getP1().getX() + " " + t.getEdge().getNextE().getNextE().getP1().getY());
+      System.out.println(t.getEdge().getNextE().getNextE().getP1().getX() + " " + t.getEdge().getNextE().getNextE().getP1().getY());
 
     }
   }
