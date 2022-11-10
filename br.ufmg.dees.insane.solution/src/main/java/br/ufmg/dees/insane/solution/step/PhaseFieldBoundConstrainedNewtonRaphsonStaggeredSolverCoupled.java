@@ -1,7 +1,9 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.assembler.PhaseFieldFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldSmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
@@ -92,6 +94,9 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled exten
         if (this.checkModelChange() && aux2) {
           if (this.addedNewNodesInTheModel()) {
             this.updateEquationsAndResizeVectorsDueNewNodes();
+          } else if (this.assembler instanceof PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) {
+            ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDs();
+            ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDsPf();
           }
           aux1 = true;
           aux2 = false;
@@ -162,6 +167,10 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled exten
         ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getFemAssembler().setSizeOfX(this.assembler.getSizeOfX());
         ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getFemAssembler().setSizeOfXu(this.assembler.getSizeOfXu());
         ((PhaseFieldFemAssemblerSparse) ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getFemAssembler()).setSizeOfXufi(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).getSizeOfXufi());
+      } else {
+        ((PhaseFieldCoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfX(this.assembler.getSizeOfX());
+        ((PhaseFieldCoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler().setSizeOfXu(this.assembler.getSizeOfXu());
+        ((PhaseFieldFemAssembler) ((PhaseFieldCoupledSmoothedMeshfreeFemAssembler) this.assembler).getFemAssembler()).setSizeOfXufi(((PhaseFieldCoupledSmoothedMeshfreeFemAssembler) this.assembler).getSizeOfXufi());
       } 
         
       IVector currentP = this.getProportionalLoad();

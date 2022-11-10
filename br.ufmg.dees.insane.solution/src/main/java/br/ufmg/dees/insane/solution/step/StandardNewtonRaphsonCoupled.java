@@ -164,6 +164,8 @@ public class StandardNewtonRaphsonCoupled extends StandardNewtonRaphson {
         if (this.checkModelChange() && !aux) {
           if (this.addedNewNodesInTheModel()) {
             this.updateEquationsAndResizeVectorsDueNewNodes();
+          } else if (this.assembler instanceof CoupledSmoothedMeshfreeFemAssemblerSparse) {
+            ((CoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDs();
           }
           aux = true;
           currentIteration++;
