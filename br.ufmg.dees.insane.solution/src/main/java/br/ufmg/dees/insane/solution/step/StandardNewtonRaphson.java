@@ -199,8 +199,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
         // Computing condition number in G/XFEM Analysis
 
-//        double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
-//        this.setConditionNumber(scn);
+        double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+        this.setConditionNumber(scn);
 
         // IConsole.println("Step converged after " + currentIteration + "
         // iterations.");
