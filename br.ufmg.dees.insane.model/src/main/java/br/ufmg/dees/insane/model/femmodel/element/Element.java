@@ -401,6 +401,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
   }
 
+  public void setChangeNode(ElementNode originalElmNode, ElementNode newElementNode) {
+    for(int i=0; i< this.incidence.size();i++) {
+      ElementNode aux = this.incidence.get(i);
+      if(originalElmNode.getLabel().equals(aux.getLabel())) {
+        this.incidence.set(i, newElementNode);
+        break;
+      }
+    }
+  }
+  
   /**
    * Adds the specified Node to the incidence.
    * 
@@ -2346,5 +2356,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setElementEdges(ArrayList<Edge> elementEdges) {
    this.elementEdges = elementEdges;
   }
-
+  
+  
 }
