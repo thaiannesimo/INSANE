@@ -260,6 +260,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     cv.put(SlfiCmDeVree.LOADING_FUNCTION, f);
     cv.put(SlfiCmDeVree.SDAMAGE, curSDamage);
     cv.put(SlfiCmDeVree.TDAMAGE, curTDamage);
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);
+    
 
     double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
@@ -326,6 +328,9 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.SDAMAGE, 0.0);
     previous.put(SlfiCmDeVree.TDAMAGE, 0.0);
 
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    
     previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
@@ -360,6 +365,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, cv.get(SlfiCmDeVree.LOADING_FUNCTION));
     previous.put(SlfiCmDeVree.KAPPA, cv.get(SlfiCmDeVree.KAPPA));
     previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 
 }

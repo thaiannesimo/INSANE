@@ -144,9 +144,9 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
     if(this.crackTipsNodesListLabels == null) {
       nodalDuplication = new NodalDuplicationDataManager(this);
     } else {
-      nodalDuplication = new NodalDuplicationCrackTipDataManager(this);
       //setting the crack tip node informed by the user
-      this.startCrackTipsNodes();  
+      this.startCrackTipsNodes(); 
+      nodalDuplication = new NodalDuplicationCrackTipDataManager(this);
     } 
     this.setNodalDuplication(nodalDuplication);// colocar no init
     // calculating the elements barycenter and which node belongs to which elements

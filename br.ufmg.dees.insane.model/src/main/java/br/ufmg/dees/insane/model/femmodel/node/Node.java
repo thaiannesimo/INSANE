@@ -674,4 +674,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
+
+  @Override
+  public String toString() {
+    return "Node [label=" + label + ", point=" + point + ", nodeValues=" + nodeValues + ", angle=" + angle + "]";
+  }
+  
 }
