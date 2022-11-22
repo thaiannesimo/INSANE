@@ -1,11 +1,11 @@
 package br.ufmg.dees.insane.parser.gmeshfilegenerator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.parser.parserRVE.RVE;
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -16,80 +16,49 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 public class GmeshFileGenerator {
+  
+  // Distribution types (grading curve type)
+  public static final String SIGMA_X = "SigmaX";
+  public static final String SIGMA_Y = "SigmaY";
+  public static final String SIGMA_XY = "SigmaXY";
+  public static final String SIGMA_YX = "SigmaYX";
+  
 
   public static void main(String[] args) {
-
-    double minSieveSize = 4.75;
-    double maxSieveSize = 12.5;
+    
+    String path = "D:\\UFMG\\Doutorado Saulo\\Desenvolvimento\\Aquivos de Teste\\";
+    
+    int sizeFator = 10;
+    double minAggregateSize = 4.75;
+    double maxAggregateSize = 12.5;
+    double specimenSize = maxAggregateSize*sizeFator;
 
     double fullerExp = 0.7909;
-    double particleFraction = 0.3;
+    double particleFraction = 0.45;
 
     double distributionFactor = 0.2;
-    String particleType = ParticleGenerator.CIRCULAR;
-
-    double matrixMeshSize = 1.5;
-    double particleMeshSize = 1.5;
-    
+    String particleType = ParticleGenerator.CIRCULAR;    
     String distributionType = ParticleGenerator.CONTINUOUS;
     
-    HalfEdgeDataStructure heds = createHead();
+    RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
+        distributionFactor, particleType, distributionType);
     
-    ParticleGenerator pg = new ParticleGenerator();
-    pg.setMinSieveSize(minSieveSize);
-    pg.setMaxSieveSize(maxSieveSize);
-    pg.setDistributionType(distributionType);
-    pg.setParticleType(particleType);
-    pg.setFullerExp(fullerExp);
-    pg.setDistributionFactor(distributionFactor);
-    pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(heds);
-    
-    pg.init();
-    
-    generateGmeshFile(pg, matrixMeshSize, particleMeshSize, "test");
+    path = path+"test_ssc.geo";
+    double[] p = {-1.0, 1.5e-4};
+    generateGmeshFile(rve, path, GmeshFileGenerator.SIGMA_X, p);
       
+  }
+  
 
-  }
   
-  public static HalfEdgeDataStructure createHead() {
-    double specimenSize = 65.0;
-    LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+  public static void generateGmeshFile(RVE rve, String path, String test, double[] p) {
     
-    // Inserting Points
-    IPoint3d point = new IPoint3d(0.0, 0.0, 0.0);
-    Vertex vertex = new Vertex("1", point);
-    verticesList.add(vertex);
-    
-    point = new IPoint3d(specimenSize, 0.0, 0.0);
-    vertex = new Vertex("2", point);
-    verticesList.add(vertex);
-    
-    point = new IPoint3d(specimenSize, specimenSize, 0.0);
-    vertex = new Vertex("3", point);
-    verticesList.add(vertex);
-    
-    point = new IPoint3d(0.0, specimenSize, 0.0);
-    vertex = new Vertex("4", point);
-    verticesList.add(vertex);
-    
-    point = new IPoint3d(0.0, specimenSize/2, 0.0);
-    vertex = new Vertex("5", point);
-    verticesList.add(vertex);
-    
-    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
-    boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
-    boundary.setVerticesList(verticesList);
-    
-    
-    return boundary;
-  }
-  
-  public static void generateGmeshFile(ParticleGenerator pg, double matrixMeshSize, double particleMeshSize, String fileName) {
     try {
-      String path =  System.getProperty("user.home") + "\\Desktop\\" + fileName +".geo";
+      
       File file = new File(path);
       FileWriter fileWriter = new FileWriter(file);
+      String tagDegAgregate ="Degeneration: " + "Agregation";
+      String tagDegMatrix ="Degeneration: " + "Argamassa";
       
       // Filling head of the file
       SimpleDateFormat formatter= new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
@@ -98,9 +67,13 @@ public class GmeshFileGenerator {
       fileWriter.append(text);
       fileWriter.append("SetFactory(\"OpenCASCADE\");\n");
       
-      insertParticles(pg, fileWriter, particleMeshSize);
-      insertBoundary(pg, fileWriter, matrixMeshSize);
-      insertPhysicalSurfaces(pg, fileWriter);
+      insertParticles(rve, fileWriter);
+      insertBoundary(rve, fileWriter);               
+      insertPhysicalGroupSurface(rve.getAgregatesIdList(),fileWriter, tagDegAgregate);
+      insertPhysicalGroupSurface(Integer.toString(rve.getNumberOfParticles()+1), fileWriter, tagDegMatrix);
+      
+      insertPhysicalGroupBoundaryConditions(fileWriter, rve, test);
+      insertPhysicalGroupEVRLoad(fileWriter, rve, test, p);
       
       // Closing the file writer
       fileWriter.flush();
@@ -112,15 +85,286 @@ public class GmeshFileGenerator {
     }
   }
   
-  private static void insertPhysicalSurfaces(ParticleGenerator pg, FileWriter fileWriter) {
+  public static void insertPhysicalGroupEVRLoad(FileWriter fileWriter, RVE rve, String test, double[] p) {
+    
+    int ref = rve.getNumberOfParticles();
+    String nodeControl = "";
+    String loadTag = "";
+    String controlTag = "";
+    
+    switch (test) {
+      case GmeshFileGenerator.SIGMA_X:
+        nodeControl = Integer.toString(ref + 4);
+        loadTag = "NodeLoad: " + p[0] +" 0.0";
+        controlTag = "NodeControl: x " + p[1];
+        break;
+    }
+    
+    insertPhysicalGroupPoint(nodeControl, fileWriter, loadTag);
+    insertPhysicalGroupPoint(nodeControl, fileWriter, controlTag);
+    
+  }
+  
+  public static void insertPhysicalGroupBoundaryConditions(FileWriter fileWriter, RVE rve, String test) {
+    
+    int ref = rve.getNumberOfParticles();
+    String[] tagRest = new String[2];
+    String[][] idNodes = new String[2][2];
+    String[] idNodesMdof = new String[2];
+    String[][] idCurves = new String[2][2];
+    String masterDofTag= "";
+    
+    switch (test) {
+      
+      case GmeshFileGenerator.SIGMA_X:
+        
+        // Condições de contorno nodal
+        idNodes[0][0] = Integer.toString((ref+1));
+        idNodes[0][1] = Integer.toString((ref+7));
+        idNodes[1][0] = Integer.toString((ref+8));
+        
+        idNodesMdof[0] = Integer.toString((ref+3));
+        idNodesMdof[1] = Integer.toString((ref+5));
+        
+        
+        idCurves[0][0] = Integer.toString(ref+7);
+        idCurves[0][1] = Integer.toString(ref+8);
+        idCurves[1][0] = Integer.toString(ref+3);
+        idCurves[1][1] = Integer.toString(ref+4);
+        
+        tagRest[0] = "Restraints: true false false"; 
+        tagRest[1] = "Restraints: true true false";
+        
+        masterDofTag = "MasterDOFs: " + (ref+4) + " false false";
+        
+        break;
+        
+      case GmeshFileGenerator.SIGMA_Y:
+        
+        // Condições de contorno nodal
+        idNodes[0][0] = Integer.toString((ref+1));
+        idNodes[0][1] = Integer.toString((ref+3));
+        idNodes[1][0] = Integer.toString((ref+2));
+        
+        idNodesMdof[0] = Integer.toString((ref+5));
+        idNodesMdof[1] = Integer.toString((ref+7));
+        
+        
+        idCurves[0][0] = Integer.toString(ref+1);
+        idCurves[0][1] = Integer.toString(ref+2);
+        idCurves[1][0] = Integer.toString(ref+5);
+        idCurves[1][1] = Integer.toString(ref+6);
+        
+        tagRest[0] = "Restraints: false true false"; 
+        tagRest[1] = "Restraints: true true false";
+        
+        masterDofTag = "MasterDOFs: false " + (ref+6) + " false";
+        break;
+      
+      case GmeshFileGenerator.SIGMA_XY:
+        
+        idNodes[0][0] = Integer.toString((ref+5));
+        idNodes[0][1] = Integer.toString((ref+7));
+        idNodes[1][0] = Integer.toString((ref+6));
+        
+        idCurves[0][0] = Integer.toString(ref+5);
+        idCurves[0][1] = Integer.toString(ref+6);
+        
+        tagRest[0] = "Restraints: false true false";
+        
+        insertPhysicalGroupPoint(idNodes[0], fileWriter, tagRest[0]);
+        insertPhysicalGroupPoint(idNodes[1][0], fileWriter, tagRest[0]);
+        insertPhysicalGroupCurve(idCurves[0], fileWriter, tagRest[0]);
+        
+        
+     // Condições de contorno nodal
+        idNodes[0][0] = Integer.toString((ref+1));
+        idNodes[0][1] = Integer.toString((ref+3));
+        idNodes[1][0] = Integer.toString((ref+2));
+        
+        idNodesMdof[0] = Integer.toString((ref+5));
+        idNodesMdof[1] = Integer.toString((ref+7));
+        
+        
+        idCurves[0][0] = Integer.toString(ref+1);
+        idCurves[0][1] = Integer.toString(ref+2);
+        idCurves[1][0] = Integer.toString(ref+5);
+        idCurves[1][1] = Integer.toString(ref+6);
+        
+        tagRest[0] = "Restraints: true true false"; 
+        tagRest[1] = "Restraints: true true false";
+        
+        masterDofTag = "MasterDOFs: " + (ref+6) + " false false";
+        break;
+
+    }
+    
+    insertPhysicalGroupPoint(idNodes[0], fileWriter, tagRest[0]);
+    insertPhysicalGroupPoint(idNodes[1][0], fileWriter, tagRest[1]);
+    insertPhysicalGroupCurve(idCurves[0], fileWriter, tagRest[0]);
+    
+    insertPhysicalGroupPoint(idNodesMdof, fileWriter, masterDofTag);
+    insertPhysicalGroupCurve(idCurves[1], fileWriter, masterDofTag);
+    
+    
+  }
+  /**
+   * This method This method adds a group of points to a PhysicalGroup
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupPoint(String[] id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Point(\"" + tag + "\") = {";
+      
+      for (String i : id) {
+        text += i + ", ";
+      }
+      
+      text = text.substring(0, text.length() - 2);
+      text += "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  } 
+  
+  
+  /**
+   * This method This method add a point to a Physical Group
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupPoint(String id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Point(\"" + tag + "\") = {" + id + "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  }
+  
+  /**
+   * This method This method adds a group of points to a PhysicalGroup
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupCurve(String[] id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Curve(\"" + tag + "\") = {";
+      
+      for (String i : id) {
+        text += i + ", ";
+      }
+      
+      text = text.substring(0, text.length() - 2);
+      
+      text += "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  } 
+  
+  
+  /**
+   * This method This method add a point to a Physical Group
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupCurve(String id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Curve(\"" + tag + "\") = {" + id + "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  } 
+  
+  /**
+   * This method This method adds a group of surfaces to a PhysicalGroup
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupSurface(String[] id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Surface(\"" + tag + "\") = {";
+      
+      for (String i : id) {
+        text += i + ", ";
+      }
+      
+      text = text.substring(0, text.length() - 2);
+      text += "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  } 
+  
+  
+  /**
+   * This method This method add a surfaces to a Physical Group
+   * @param  fileWriter An object from FileWriter class of java.io package. Is used to write data in character form to file.
+   * @param  id An Array containing the identification of the surfaces to be inserted in the group.
+   * @param  tag Identification of the group to be inserted.
+   */
+  public static void insertPhysicalGroupSurface(String id, FileWriter fileWriter, String tag) {
+    
+    try {
+      
+      fileWriter.append("//+ \n");
+      String text = "Physical Surface(\"" + tag + "\") = {" + id + "};\n";
+      fileWriter.append(text);
+      
+    } catch (IOException e) {
+      
+      e.printStackTrace();
+    }
+  } 
+  
+  
+  public static void insertPhysicalSurfaces(ParticleGenerator pg, FileWriter fileWriter) {
     try {
       ArrayList<Particle> particles = pg.getParticleList();
       fileWriter.append("//+ \n");
       String text = "Physical Surface(\"Agregate\") = {";
+      
       for (int i = 0; i<particles.size(); i++) {
         Particle particle = particles.get(i);
         text += particle.getLabel() + ", ";
       }
+      
       text = text.substring(0, text.length()-2);
       text += "};\n";
       fileWriter.append(text);
@@ -133,27 +377,36 @@ public class GmeshFileGenerator {
     }
   }
 
-  public static void insertParticles(ParticleGenerator pg, FileWriter fileWriter, double particleMeshSize) {
+  public static void insertParticles(RVE rve, FileWriter fileWriter) {
+    
     try {
-      ArrayList<Particle> particles = pg.getParticleList();
+      
+      ArrayList<Particle> particles = rve.getParticleList();
+      double particleMeshSize = rve.getParticleMeshSize();
+          
       for (int i = 0; i<particles.size(); i++) {
         Particle particle = particles.get(i);
-          fileWriter.append("//+ \n");
-          int particleLabel = i+1;
-          particle.setLabel(particleLabel);
-          double xc = particle.getPosition().getX();
-          double yc = particle.getPosition().getY();
-          double zc = particle.getPosition().getZ();
-          double radius = particle.getCharacteristicDimension();
-          String text = "Circle(" + particleLabel + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius + ", 0, 2*Pi};\n";
-          fileWriter.append(text);
-          fileWriter.append("//+ \n");
-          text = "Curve Loop(" + particleLabel + ") = {" + particleLabel + "};\n";
-          fileWriter.append(text);
-          fileWriter.append("//+ \n");
-          text = "Plane Surface(" + particleLabel + ") = {" + particleLabel + "};\n";
-          fileWriter.append(text);
+        fileWriter.append("//+ \n");
+        int particleLabel = i+1;
+        particle.setLabel(particleLabel);
+        
+        double xc = particle.getPosition().getX();
+        double yc = particle.getPosition().getY();
+        double zc = particle.getPosition().getZ();
+        double radius = particle.getCharacteristicDimension();
+        
+        String text = "Circle(" + particleLabel + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius + ", 0, 2*Pi};\n";
+        fileWriter.append(text);
+        fileWriter.append("//+ \n");
+        
+        text = "Curve Loop(" + particleLabel + ") = {" + particleLabel + "};\n";
+        fileWriter.append(text);
+        fileWriter.append("//+ \n");
+        
+        text = "Plane Surface(" + particleLabel + ") = {" + particleLabel + "};\n";
+        fileWriter.append(text);
       }
+      
       fileWriter.append("//+ \n");
       String text = "Characteristic Length {";
       for (int i = 0; i<particles.size(); i++) {
@@ -169,15 +422,22 @@ public class GmeshFileGenerator {
     }
   }
   
-  public static void insertBoundary(ParticleGenerator pg, FileWriter fileWriter, double matrixMeshSize) {
-    LinkedList<Vertex> vertexes = pg.getHalfEdgeDataStructure().getVerticesList();
+  public static void insertBoundary(RVE rve, FileWriter fileWriter) {
+    
+    LinkedList<Vertex> vertexes = rve.getVerticesList();
+    ArrayList<Particle> particles = rve.getParticleList();
+    ArrayList<Edge> edges = rve.getBoundaryEdges();
+    double matrixMeshSize = rve.getMatrixMeshSize();
+    
+    int numberOfParticles = rve.getNumberOfParticles();
+    
     try {
       fileWriter.append("// Filling the boundary \n");
     
       // Inserting vertexes
       for (int i = 0; i < vertexes.size(); i++) {
         Vertex vertex = vertexes.get(i);
-        String vertexId = "" + (i + pg.getParticleList().size() + 1);
+        String vertexId = "" + (i + numberOfParticles + 1);
         vertex.setId(vertexId);
           fileWriter.append("//+ \n");
           String text = "Point(" + vertex.getId() + ") = {" + vertex.getCoords().getX() + 
@@ -186,9 +446,9 @@ public class GmeshFileGenerator {
         }
       
       // Inserting lines
-      ArrayList<Edge> edges = pg.getHalfEdgeDataStructure().getBoundaryEdges();
+      
       for (int i = 0; i < edges.size(); i++) {
-        String lineId = "" + (i + pg.getParticleList().size() + 1);
+        String lineId = "" + (i + numberOfParticles+ 1);
         Edge edge = edges.get(i);
         edge.setId(lineId);
         String initialNode = edge.getVStart().getId();
@@ -201,7 +461,7 @@ public class GmeshFileGenerator {
       
       // Curve loop of the boundary
       fileWriter.append("//+ \n");
-      String text = "Curve Loop(" + (pg.getParticleList().size() + 1) + ") = {";
+      String text = "Curve Loop(" + (numberOfParticles + 1) + ") = {";
       fileWriter.append(text);
       text = "";
       for (int i = 0; i < edges.size(); i++) {
@@ -213,13 +473,13 @@ public class GmeshFileGenerator {
       
       // Plane surface of the boundary
       fileWriter.append("//+ \n");
-      text = "Plane Surface(" + (pg.getParticleList().size() + 1) + ") = {";
-      ArrayList<Particle> particles = pg.getParticleList();
+      text = "Plane Surface(" + (numberOfParticles + 1) + ") = {";
+      
       for (int i = 0; i<particles.size(); i++) {
         Particle particle = particles.get(i);
         text += particle.getLabel() + ", ";
       }
-      text += (pg.getParticleList().size() + 1) + "};\n";
+      text += (numberOfParticles + 1) + "};\n";
       fileWriter.append(text);
     
     } catch (IOException e) {
