@@ -111,7 +111,20 @@ public class SlfiCmMicromorphicMazarsLemaitre extends IsotropicConstitutiveModel
      * eq = sqrt(epsilon_ij epsilon_ij + e_ij e_ij + gamma_ijk gamma_ijk)
      */
 
-    Tensor eqvs = new Tensor(generalizedStrainTensor.ijdotij(generalizedStrainTensor));
+//    Tensor eqvs = new Tensor(generalizedStrainTensor.ijdotij(generalizedStrainTensor));
+//    double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
+//    return value;
+    
+    
+    /* 
+     * TEST
+     * eq = sqrt(epsilon_ij epsilon_ij + e_ij e_ij)
+     */
+    int [] initial = {1,1};
+    int [] end = {6,6};
+    Tensor generalizedStrainTensorCropped = generalizedStrainTensor.getSubTensor(initial,end);
+    
+    Tensor eqvs = new Tensor(generalizedStrainTensorCropped.ijdotij(generalizedStrainTensorCropped));
     double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
     return value;
 
