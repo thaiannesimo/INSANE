@@ -752,8 +752,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       double deltaY = currentNode.getY() - referenceNode.getY();
       double deltaX = currentNode.getX() - referenceNode.getX();
       double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
-      double senTotal = deltaY / h;
-      if (senTotal > 0.0) {
+      double cosTotal = deltaX / h;
+      if (cosTotal > 0.0) {
         crackTipCloud.add(currentNode);
       }
     }

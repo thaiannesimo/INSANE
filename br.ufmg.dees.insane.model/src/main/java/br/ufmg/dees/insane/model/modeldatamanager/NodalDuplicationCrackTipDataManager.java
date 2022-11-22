@@ -127,7 +127,9 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     boolean nodeDuplicated = false;
     // possible new node (if the duplication is needed)
 
-   
+    if (referenceNode.getLabel().equals("423")) {
+      int a = 0;
+    }
 
     ElementNode newElementNode = null;
     ElementNode currentElmNode = null;
