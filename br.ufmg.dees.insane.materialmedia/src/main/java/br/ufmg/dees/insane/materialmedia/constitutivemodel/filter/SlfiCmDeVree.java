@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -48,6 +50,12 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
+  
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
 
   /** Constructs this Constitutive Model. */
   public SlfiCmDeVree() {
@@ -193,6 +201,30 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    
+    
+    double damage = (Double) cv.get(SlfiCmDeVree.SDAMAGE);
+    if(damage == 0) {
+      IMatrix aux = am.getActiveInternalVariablesTensor(e);
+      aux.trim(2, 2);
+      IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+      IMatrix values = ievd.getD();
+
+      Tensor strainEigenvalues = new Tensor(2);
+      strainEigenvalues.setTensor(values);
+      cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+      IMatrix ev = new IMatrix(ievd.getV());
+      ev.transpose();
+      
+      IVector direction = new IVector(2);
+      double[] dc = {ev.getElement(0,0),ev.getElement(0,1)};
+      direction.set(dc);
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, direction);
+
+    } else {
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, previous.get(UnifiedConstitutiveModelFilter.DIRECTION_COSINES));
+    }
+    
     Tensor stressTensor = computeStress(am, mat, cv);
     cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
@@ -300,6 +332,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
     double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmDeVree.KAPPA, k0);
+    
+    previous.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
 
     cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfiCmDeVree.SDAMAGE, 0.0);
@@ -311,6 +345,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     cv.put(SlfiCmDeVree.KAPPA, k0);
 
     cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    
+    cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -324,7 +360,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.TDAMAGE, cv.get(SlfiCmDeVree.TDAMAGE));
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, cv.get(SlfiCmDeVree.LOADING_FUNCTION));
     previous.put(SlfiCmDeVree.KAPPA, cv.get(SlfiCmDeVree.KAPPA));
-    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); 
+    previous.put(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES, cv.get(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES));
   }
 
 }

@@ -403,7 +403,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
               double sen = deltaY / h;
               double cos = deltaX / h;
               double angle = this.getAngle(deltaY, deltaX);
-              System.out.println("Nó " + n.getLabel() + " Seno: " + sen + "Cosseno: " + cos + "angle:" + angle);
+              System.out.println("Nó " + n.getLabel() + " Seno: " + sen + "Cosseno: " + cos + " angle:" + angle);
 
               if (Math.abs(cos - cos_ref) < Math.abs(dif_cos)) {
                 if (Math.abs(sen - sen_ref) < Math.abs(dif_sen)) {
@@ -1331,8 +1331,114 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     IVector localCoords = rotation.mul(coordsTranlated);
     return localCoords;
   }
+  
+  
+  @SuppressWarnings("unlikely-arg-type")
+  private ArrayList<ElementNode> getConnectedNodes(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
+    ArrayList<ElementNode> conectedNodes = new ArrayList<ElementNode>();
+    for (int i = 0; i < nodalCloud.size(); i++) {
+      Element elm = nodalCloud.get(i);
+      ArrayList<ElementNode> incidence = elm.getIncidence();
+      int size = incidence.size();
 
+      int indexON = incidence.indexOf(originalElmNode);
+
+      ElementNode prevN = null;
+      ElementNode nextN = null;
+      if (indexON == 0) {
+        prevN = incidence.get(size - 1);
+        nextN = incidence.get(indexON + 1);
+      } else if (indexON == (size - 1)) {
+        prevN = incidence.get(indexON - 1);
+        nextN = incidence.get(0);
+      } else {
+        prevN = incidence.get(indexON - 1);
+        nextN = incidence.get(indexON + 1);
+      }
+
+      if (!conectedNodes.contains(prevN)) {
+        conectedNodes.add(prevN);
+      }
+      if (!conectedNodes.contains(nextN)) {
+        conectedNodes.add(nextN);
+      }
+    }
+
+    return conectedNodes;
+  }
+  
   private ElementNode getMaxDamageElmNode(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
+    System.out.println("Novo Nó da duplicação: " + originalElmNode.getNode().getLabel());
+    double d = 0.0;
+    double aux_angle = 0;
+    ElementNode node_direction = null;
+    ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
+    // Percorre os nós do elemento
+    for (int j = 0; j < conectedNodes.size(); j++) {
+      ElementNode node = conectedNodes.get(j);
+      PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+
+      double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
+      double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
+      // double angle = Math.atan2(deltaY, deltaX);
+      double angle = getAngle(deltaY, deltaX);
+      double deltaAngle = 90.0;
+
+      if (angle > (referenceAngle - deltaAngle) && angle < (referenceAngle + deltaAngle)) {
+
+        double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
+
+        System.out.println("Nó: " + node.getNode().getLabel() + " Dano: " + d_aux);
+
+        // Definição do nó de maior dano
+        if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
+          d = d_aux;
+          node_direction = node;
+          aux_angle = angle;
+        }
+      }
+    }
+
+    if (node_direction == null) {
+      conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
+      // Percorre os nós do elemento
+      for (int j = 0; j < conectedNodes.size(); j++) {
+        ElementNode node = conectedNodes.get(j);
+        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+
+        double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
+        double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
+        double angle = getAngle(deltaY, deltaX);
+        double ref = 30.0;
+
+        // if (angle > (referenceAngle - ref) && angle < (referenceAngle + ref)) {
+        double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
+
+        String label = node.getNode().getLabel();
+        String lb2 = originalElmNode.getNode().getLabel();
+        System.out.println("Nó: " + node.getNode().getLabel() + " Dano: " + d_aux);
+
+        // Definição do nó de maior dano
+        if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
+          d = d_aux;
+          node_direction = node;
+          aux_angle = angle;
+        }
+        // }
+      }
+    }
+
+    referenceAngle = aux_angle;
+
+    System.out.println("\nNó de maior dano: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
+    System.out.println("Delta y: " + (node_direction.getPoint().getY() - originalElmNode.getPoint().getY()));
+    System.out.println("Delta x: " + (node_direction.getPoint().getX() - originalElmNode.getPoint().getX()));
+    System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - originalElmNode.getPoint().getY()) / (node_direction.getPoint().getX() - originalElmNode.getPoint().getX()));
+
+    return node_direction;
+  }
+
+  private ElementNode getMaxDamageElmNode2(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
     System.out.println("Novo Nó da duplicação: " + originalElmNode.getNode().getLabel());
     double d = 0.0;
 
@@ -1434,7 +1540,36 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return angle * 180.0 / Math.PI;
   }
 
-  private ElementNode getMaxStressElmNode(ArrayList<Element> nodalCloud, ElementNode aux) {
+  private ElementNode getMaxStressElmNode(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
+    System.out.println("\nNó duplicado: " + originalElmNode.getNode().getLabel());
+    System.out.println("Nó duplicado: " + originalElmNode.getNode().getLabel());
+    Iterator<Element> it2 = nodalCloud.iterator();
+    ElementNode node_direction = null;
+    double s = 0.0;
+    System.out.println("Elementos da nuvem do nó");
+    ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
+    // Percorre os nós do elemento
+    for (int j = 0; j < conectedNodes.size(); j++) {
+      ElementNode node = conectedNodes.get(j);
+      PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+      double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get("PRINCIPAL_STRESS");
+      String label = node.getNode().getLabel();
+      String lb2 = originalElmNode.getNode().getLabel();
+      System.out.println("Nó: " + node.getNode().getLabel() + " Tensão principal: " + d_aux);
+      // Definição do nó de maior dano
+      if (d_aux > s && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
+        s = d_aux;
+        node_direction = node;
+      }
+    }
+    System.out.println("\nNó de maior tensão: " + node_direction.getNode().getLabel() + "cx:" + node_direction.getPoint().getX() + "cy:" + node_direction.getPoint().getY());
+    System.out.println("Delta y: " + (node_direction.getPoint().getY() - originalElmNode.getPoint().getY()));
+    System.out.println("Delta x: " + (node_direction.getPoint().getX() - originalElmNode.getPoint().getX()));
+    System.out.println("Delta y/deltax: " + (node_direction.getPoint().getY() - originalElmNode.getPoint().getY()) / (node_direction.getPoint().getX() - originalElmNode.getPoint().getX()));
+    return node_direction;
+  }
+  
+  private ElementNode getMaxStressElmNode2(ArrayList<Element> nodalCloud, ElementNode aux) {
     System.out.println("\nNó duplicado: " + aux.getNode().getLabel());
 
     System.out.println("Nó duplicado: " + aux.getNode().getLabel());
