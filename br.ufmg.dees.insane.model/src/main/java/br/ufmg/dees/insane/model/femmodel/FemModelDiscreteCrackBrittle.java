@@ -641,14 +641,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
     }
 
-    // //verifica se após a redefinição da nuvem o nó ficou sem elementos
-    // asoociados a ele.
-    // //neste caso o nó não tem incidencia em elemento nenhum da malha e deve
-    // ser removido do modelo
-    // if (((ArrayList<Element>)
-    // node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
-    // this.getNodesList().remove(node);
-    // }
+     //verifica se após a redefinição da nuvem o nó ficou sem elementos asoociados a ele.
+     //neste caso o nó não tem incidencia em elemento nenhum da malha e deve ser removido do modelo
+     if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+       this.getNodesList().remove(node);
+     }
 
   }
 
