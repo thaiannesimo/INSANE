@@ -24,6 +24,7 @@ public class RVE {
   private double maxAggregateSize;
   private double maxSpacingBetweenAggregates;
   private double minSpacingBetweenAggregates;
+  private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
 
@@ -92,8 +93,8 @@ public class RVE {
     
     pg.init();
     UpdateMaxSpacingBetweenAggregates();
-    matrixMeshSize = this.minSpacingBetweenAggregates/2;
-    particleMeshSize = this.minSpacingBetweenAggregates/2;
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates;
+    particleMeshSize = this.characteristicSpacingBetweenAggregates;
   }
 
 
@@ -114,7 +115,8 @@ public class RVE {
     
     pg.init();
     UpdateMaxSpacingBetweenAggregates();
-    
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates;
+    particleMeshSize = this.characteristicSpacingBetweenAggregates;    
   }
   
   public ArrayList<Edge> getBoundaryEdges(){
@@ -143,12 +145,20 @@ public class RVE {
   };
   
   private void UpdateMaxSpacingBetweenAggregates() {
-        
-    Vertex startVMax;
-    Vertex endVMax;
     
-    Vertex startVMin;
-    Vertex endVMin;
+    double[] sp = this.getDistributionOfSpacesBetweenParticles();
+    Arrays.sort(sp);
+   
+    maxSpacingBetweenAggregates = sp[0];
+    minSpacingBetweenAggregates = sp[sp.length-1];
+    double st = RVE.standardDeviation(sp);
+    double mean = RVE.mean(sp);
+    characteristicSpacingBetweenAggregates = mean -1.65*st;
+  }
+  
+  public double[] getDistributionOfSpacesBetweenParticles() {
+    
+    double r;
     
     // Cria uma lista de vertices com as coordendas das particulas
     LinkedList<Vertex> vertices= new LinkedList<Vertex>();
@@ -160,42 +170,24 @@ public class RVE {
     
     Delaunay tri = new Delaunay(vertices);
     tri.compute();
-    LinkedList<Edge> edgeList = tri.fillHalfEdge().getEdgesList();
     
-    double lenghMax = edgeList.get(0).getLength();
-    double lenghMin = edgeList.get(0).getLength();
+    LinkedList<Edge> edgeList = tri.fillHalfEdge().getEdgesList(); 
     
-    startVMax = edgeList.get(0).getVStart();
-    endVMax = edgeList.get(0).getVEnd();   
-    startVMin = edgeList.get(0).getVEnd();  
-    endVMin = edgeList.get(0).getVEnd();  
-    
-    // Find max and min values
+    int tamanho = edgeList.size();
+    double[] space = new double[tamanho];
+    int i = 0;
     
     for (Edge edge : edgeList) {
-      if (edge.getLength() > lenghMax) {
-        lenghMax = edge.getLength();
-        startVMax = edge.getVStart();
-        endVMax = edge.getVEnd();        
-      };
       
-      if (edge.getLength() < lenghMin) {
-        lenghMin = edge.getLength();
-        startVMin = edge.getVStart();
-        endVMin = edge.getVEnd();        
-      };
-    };
+      r = getParticle(edge.getVStart().getCoords()).getCharacteristicDimension();
+      r+= getParticle(edge.getVEnd().getCoords()).getCharacteristicDimension();
+      space[i] = edge.getLength() - r;
+      i += 1;
+    }
     
-
-    double r = getParticle(startVMax.getCoords()).getCharacteristicDimension();
-    r+= getParticle(endVMax.getCoords()).getCharacteristicDimension();
-    maxSpacingBetweenAggregates = lenghMax - r;
+    return space;
     
-    r = getParticle(startVMin.getCoords()).getCharacteristicDimension();
-    r+= getParticle(endVMin.getCoords()).getCharacteristicDimension();
-    minSpacingBetweenAggregates = lenghMin - r;
-    
-  }
+  };
   
 
   /**
@@ -420,5 +412,32 @@ public class RVE {
     this.particleMeshSize = particleMeshSize;
   }
   
+  public static double mean(double[] m) {
+    
+    double sum = 0;
+    
+    for (int i = 0; i < m.length; i++) {
+        sum += m[i];
+    }
+    return sum / m.length;
+}
+
+  public static double standardDeviation(double[] sd){
+
+    if (sd.length == 0) return 0; // don't divide by zero!
+
+    double sum = 0;
+
+    double mean = mean(sd);
+
+    for (int i = 0; i<sd.length; i++){
+        sum = sum + (sd[i] - mean) * (sd[i] - mean);
+    }
+    
+    double squaredDiffMean = (sum) / (sd.length); 
+    double standardDev = (Math.sqrt(squaredDiffMean)); 
+
+    return standardDev; 
+  }
 }
 
