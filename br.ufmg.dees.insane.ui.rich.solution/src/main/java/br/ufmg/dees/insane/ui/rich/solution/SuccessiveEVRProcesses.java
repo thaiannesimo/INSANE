@@ -60,7 +60,7 @@ public class SuccessiveEVRProcesses {
     XmlWritter writter = new XmlWritter(manager.getInfoFilePath(), manager.getInsaneModel());
     writter.writeXml();
     
-    
+    System.out.println("L0 = " + rve.getCharacteristicSpacingBetweenAggregates());
     
     
     // Lsta de Distribuição dos Grãos

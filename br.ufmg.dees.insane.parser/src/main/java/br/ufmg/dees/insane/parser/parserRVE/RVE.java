@@ -99,6 +99,8 @@ public class RVE {
 
 
 
+ 
+
   public void init() {
     
     pg = new ParticleGenerator();
@@ -441,5 +443,38 @@ public class RVE {
 
     return standardDev; 
   }
+  
+  
+  /**
+   * @return the characteristicSpacingBetweenAggregates
+   */
+  public double getCharacteristicSpacingBetweenAggregates() {
+    return characteristicSpacingBetweenAggregates;
+  }
+
+
+  /**
+   * @param characteristicSpacingBetweenAggregates the characteristicSpacingBetweenAggregates to set
+   */
+  public void setCharacteristicSpacingBetweenAggregates(double characteristicSpacingBetweenAggregates) {
+    this.characteristicSpacingBetweenAggregates = characteristicSpacingBetweenAggregates;
+  }
+
+
+  /**
+   * @param maxSpacingBetweenAggregates the maxSpacingBetweenAggregates to set
+   */
+  public void setMaxSpacingBetweenAggregates(double maxSpacingBetweenAggregates) {
+    this.maxSpacingBetweenAggregates = maxSpacingBetweenAggregates;
+  }
+
+
+  /**
+   * @param minSpacingBetweenAggregates the minSpacingBetweenAggregates to set
+   */
+  public void setMinSpacingBetweenAggregates(double minSpacingBetweenAggregates) {
+    this.minSpacingBetweenAggregates = minSpacingBetweenAggregates;
+  }
+
 }
 
