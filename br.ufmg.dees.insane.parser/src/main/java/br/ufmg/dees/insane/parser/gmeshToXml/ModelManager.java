@@ -25,10 +25,10 @@ public class ModelManager {
 	private InsaneModel insaneModel;
 	private HashMap<Integer, Integer> nodeLabelInInsane = new HashMap<Integer, Integer>();
 
-	public ModelManager(String geoFilePath) {
+	public ModelManager(String geoFilePath, String path_info) {
 		this.geoFilePath = geoFilePath;
 		this.mshFilePath = geoFilePath.replace(".geo", ".msh");
-		this.infoFilePath = geoFilePath.replace(".geo", ".xml-info");
+		this.infoFilePath = path_info;
 		
 	}
 	

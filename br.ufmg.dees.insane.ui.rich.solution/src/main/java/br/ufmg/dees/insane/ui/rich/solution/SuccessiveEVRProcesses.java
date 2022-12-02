@@ -30,14 +30,15 @@ public class SuccessiveEVRProcesses {
     
     // Configuração dos EVRs
     int sizeFator = 5;
-    double minAggregateSize = 4.75;
-    double maxAggregateSize = 12.5;
+    double minAggregateSize = 2.36;
+    double maxAggregateSize = 4.75;
+    
     double specimenSize = maxAggregateSize*sizeFator;
 
     double fullerExp = 0.7909;
     double particleFraction = 0.30;
 
-    double distributionFactor = 0.2;
+    double distributionFactor = 0.05;
     String particleType = ParticleGenerator.CIRCULAR;
     String distributionType = ParticleGenerator.CONTINUOUS;
     
@@ -45,14 +46,13 @@ public class SuccessiveEVRProcesses {
       distributionFactor, particleType, distributionType);
     
     //ajuste da malha
-    rve.setMatrixMeshSize(rve.getMaxSpacingBetweenAggregates());
-    rve.setParticleMeshSize(rve.getMaxSpacingBetweenAggregates());
     
-    path = path+"test_ssc2.geo";
+    String path_geo = path+"test_ssc2.geo";
+    String path_info = path + "setup.xml-info";
     double[] p = {-1.0, 1.5e-4};
-    GmeshFileGenerator.generateGmeshFile(rve, path, GmeshFileGenerator.SIGMA_X, p);
+    GmeshFileGenerator.generateGmeshFile(rve, path_geo, GmeshFileGenerator.SIGMA_X, p);
     
-    ModelManager manager = new ModelManager(path);
+    ModelManager manager = new ModelManager(path_geo, path_info);
     manager.createMshFile();
     manager.fillGmshModel();
     manager.fillInsaneModel();

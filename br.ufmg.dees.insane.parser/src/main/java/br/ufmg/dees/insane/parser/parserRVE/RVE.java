@@ -93,8 +93,8 @@ public class RVE {
     
     pg.init();
     UpdateMaxSpacingBetweenAggregates();
-    matrixMeshSize = this.characteristicSpacingBetweenAggregates;
-    particleMeshSize = this.characteristicSpacingBetweenAggregates;
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
   }
 
 
@@ -149,11 +149,13 @@ public class RVE {
     double[] sp = this.getDistributionOfSpacesBetweenParticles();
     Arrays.sort(sp);
    
-    maxSpacingBetweenAggregates = sp[0];
-    minSpacingBetweenAggregates = sp[sp.length-1];
+    maxSpacingBetweenAggregates = sp[sp.length-1];
+    minSpacingBetweenAggregates = sp[0];
+    
     double st = RVE.standardDeviation(sp);
     double mean = RVE.mean(sp);
-    characteristicSpacingBetweenAggregates = mean -1.65*st;
+    
+    characteristicSpacingBetweenAggregates = mean;
   }
   
   public double[] getDistributionOfSpacesBetweenParticles() {
