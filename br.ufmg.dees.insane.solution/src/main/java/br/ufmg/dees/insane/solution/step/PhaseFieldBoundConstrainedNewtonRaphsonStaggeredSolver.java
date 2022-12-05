@@ -32,7 +32,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   private IVector restrictedFFi;
   protected IVector stageXFi;
   
-  private static final double ZERO = 1E-15;
+  protected static final double ZERO = 1E-15;
     
   
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver() {
@@ -305,7 +305,6 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     inactiveDxFi = sel.getXVector();
   }
 
-
   @Override
   public void setFiConvergence() {
     convResultFi = restrictedFFi.norm() < tolerance;
@@ -317,8 +316,6 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
         ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(restrictedFFi.norm()));
   }
-
-
   
   
     

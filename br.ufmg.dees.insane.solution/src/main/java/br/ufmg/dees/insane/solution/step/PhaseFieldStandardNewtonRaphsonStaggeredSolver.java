@@ -43,7 +43,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 /**
    * This method initializes the variables that will be used in execute method.
    */
-  protected void init() {
+  protected void init() throws Exception{
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -52,7 +52,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
-    //r.add(getConstantLoad());
+    r.add(getConstantLoad());
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());

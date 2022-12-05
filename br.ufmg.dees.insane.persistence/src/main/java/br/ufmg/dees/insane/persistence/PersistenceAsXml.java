@@ -229,6 +229,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
@@ -342,6 +343,7 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
@@ -1248,6 +1250,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfcPhaseFieldStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad")) {
+        	step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks")) {
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
@@ -2161,6 +2165,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           throw new Exception("Invalid ProblemDriver");
         }
         model.setProblemDriver(probDriver);
+        if(text.equals(PhaseFieldPhysicallyNonLinearPressureLoad.class.getSimpleName())) {
+        	OMElement pLoad = xmlElement.getFirstChildWithName(new QName(ns, "PressureLoad"));
+        	text = pLoad.getText().trim();
+        	StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+            	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            }
+        }
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Problem Driver!");
@@ -6583,7 +6596,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 load.addPointLoad(elm, ptLoad);
               } // end of Read each "<PointLoad ...>"
-
+              
+              // Read each "<LineLoad ...>"
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
                 String boundaryElem = "";
                 text = xmlElement.getText().trim();
