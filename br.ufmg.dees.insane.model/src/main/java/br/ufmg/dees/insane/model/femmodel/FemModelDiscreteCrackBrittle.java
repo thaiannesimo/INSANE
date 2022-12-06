@@ -382,16 +382,25 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
       nextNode = null;
 
-      // ArrayList<Element> nodalCloud = (ArrayList<Element>)
-      // newElmNode.getNode().getNodeValues().get(Node.CLOUD);
-      for (int i = 0; i < nodalCloud.size(); i++) {
-        Element elm = nodalCloud.get(i);
-        ArrayList<ElementNode> incidence = elm.getIncidence();
-
-        System.out.println("Elemento: " + elm.getLabel());
-
-        for (int j = 0; j < incidence.size(); j++) {
-          Node n = incidence.get(j).getNode();
+      
+      ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
+      // Percorre os nós do elemento
+      for (int j = 0; j < conectedNodes.size(); j++) {
+//        ElementNode node = conectedNodes.get(j);
+      
+      
+      
+//      // ArrayList<Element> nodalCloud = (ArrayList<Element>)
+//      // newElmNode.getNode().getNodeValues().get(Node.CLOUD);
+//      for (int i = 0; i < nodalCloud.size(); i++) {
+//        Element elm = nodalCloud.get(i);
+//        ArrayList<ElementNode> incidence = elm.getIncidence();
+//
+//        System.out.println("Elemento: " + elm.getLabel());
+//
+//        for (int j = 0; j < incidence.size(); j++) {
+//          Node n = incidence.get(j).getNode();
+        ElementNode n = conectedNodes.get(j);
           String label = n.getLabel();
 
           if (!label.equals(originalElmNode.getLabel())) {
@@ -419,7 +428,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
             }
           }
-        }
+//        }
       }
     } else if (propagDirection == 2 || propagDirection == 3) {
       nextNode = maxDmgElmNode.getNode();
