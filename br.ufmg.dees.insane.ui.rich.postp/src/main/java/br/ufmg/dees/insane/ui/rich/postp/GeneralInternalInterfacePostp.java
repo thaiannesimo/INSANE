@@ -608,7 +608,6 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpViewState) ((PostpView) this.view).getViewState()).getElementLoadVisualizable().setIsOn(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDegenerationVisualizable().setIsOn(false);
-    
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setIsOn(false);
     ((PostpViewState) ((PostpView) this.view).getViewState()).getDiagramViewState().setDiagramOnOff(false);

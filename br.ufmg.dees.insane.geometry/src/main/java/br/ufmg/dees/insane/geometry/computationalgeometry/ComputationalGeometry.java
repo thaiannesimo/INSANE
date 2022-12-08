@@ -1084,7 +1084,6 @@ public final class ComputationalGeometry {
     }
   }
   
-  
   /**
    * Returns the area of a polygon.
    * @param points list of vertices of a polygon

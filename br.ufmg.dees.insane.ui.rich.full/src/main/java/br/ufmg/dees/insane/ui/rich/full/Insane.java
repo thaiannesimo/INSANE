@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXmlCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGmshMeshFileCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportVtkFilesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.AttributesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.NewProcessorCommand;
@@ -114,6 +115,7 @@ public class Insane {
     frame.getItemOpenAttributes().setCommand(new ImportGfemXmlCommand(frame));
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
+    frame.getItemVtkToInsaneFiles().setCommand(new ImportVtkFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
     frame.getItemGmshToInsane().setCommand(new ImportGmshMeshFileCommand(frame));
     frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
@@ -133,7 +135,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-    //settingLibraryPath();
+    // settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
@@ -341,16 +343,14 @@ public class Insane {
 
         if (os.contains("windows") || os.contains("Windows")) {
           if (arq.contains("64")) {
-            System.loadLibrary("libinsaneumfpack_win64"); // para windows 64 bits
-            System.loadLibrary("libinsaneflame_win64");
+            System.loadLibrary("jogl_desktop"); // para windows 64 bits
           }
         }
-        if (os.contains("linux") || os.contains("Linux")) {
-          if (arq.contains("64")) {
-            System.loadLibrary("libinsaneumfpack");
-            System.loadLibrary("libinsaneflame"); // para linux 64 bits
-          }
-        }
+        // if (os.contains("linux") || os.contains("Linux")) {
+        // if (arq.contains("64")) {
+        // System.loadLibrary("libjogl_desktop"); // para linux 64 bits
+        // }
+        // }
 
       } finally {
         field.set(clazz, original);

@@ -33,12 +33,16 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.GeometricallyNonlinearTotalLagrangianSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
@@ -53,7 +57,7 @@ import java.util.ArrayList;
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since May 2005, last modified february 2017
+ * @since May 2005, last modified December 2020
  */
 public abstract class ProblemDriver implements Serializable {
 
@@ -180,6 +184,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public IVector getF(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation's cohesive matrix F.
+   * @param e The element for which the matrix will be mounted
+   * @return a matrix with the F values
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector getCohesiveF(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
@@ -369,6 +383,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation's cohesive incremental matrix C.
+   * @param e The element for which the matrix will be mounted
+   * @return a matrix with the C values
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix getCohesiveIncrementalC(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
@@ -621,8 +645,14 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }
+    if (s.equals(GFemPhysicallyNonLinearForCrackSurface.class.getSimpleName())) {
+      return new GFemPhysicallyNonLinearForCrackSurface();
+    }
     if (s.equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) {
       return new MicromorphicMediaPhysicallyNonLinear();
+    }
+    if (s.equals(PhaseFieldPhysicallyNonLinear.class.getSimpleName())) {
+    return new PhaseFieldPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();
@@ -641,6 +671,18 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(PhysicallyNonlinearMeshfreeSolidMech.class.getSimpleName())) {
       return new PhysicallyNonlinearMeshfreeSolidMech();
+    }    
+    if (s.equals(PhaseFieldPhysicallyNonLinearMeshfree.class.getSimpleName())) {
+      return new PhaseFieldPhysicallyNonLinearMeshfree();
+    }
+    if (s.equals(PhaseFieldPhysicallyNonLinearSmoothedPim.class.getSimpleName())) {
+      return new PhaseFieldPhysicallyNonLinearSmoothedPim();
+    }
+    if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagrangianSmoothedPim();
+    }
+    if (s.equals(GeometricallyNonlinearTotalLagragianSolidPlaneFem.class.getSimpleName())) {
+        return new GeometricallyNonlinearTotalLagragianSolidPlaneFem();
     }
     if (s.equals("FlatShell")) {
       FlatShell probDriver = new FlatShell();

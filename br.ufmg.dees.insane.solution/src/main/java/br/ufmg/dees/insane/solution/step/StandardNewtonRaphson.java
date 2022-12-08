@@ -95,6 +95,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     if (this.solverAdapter == null) {
       this.solverAdapter = new FemSolverAdapter();
     }
+    currentIteration = 1;
   }
 
   /**
@@ -114,6 +115,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     if (this.solverAdapter == null) {
       this.solverAdapter = new FemSolverAdapter();
     }
+    currentIteration = 1;
   }
 
   @Override
@@ -137,7 +139,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
     stepCount++;
 
-    currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
       
       if (toleranceControl.isControled()) {
@@ -170,10 +171,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       }
       
       this.assignStepState(lf);
-
-      this.f = assembler.getFp();
-
-      q.sub(r, this.f);
+      
+      //compute Q
+      this.residue();
       
       setConvergence();
       this.hasChanged();
@@ -184,9 +184,19 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+        currentIteration = 1;
         return;
       }
     }
+    
+  }
+  
+  /**Computes the unbalanced Forces
+   * @throws Exception
+   */
+  public void residue() throws Exception {
+    this.f = assembler.getFp();
+    q.sub(r, this.f);
   }
 
   /**

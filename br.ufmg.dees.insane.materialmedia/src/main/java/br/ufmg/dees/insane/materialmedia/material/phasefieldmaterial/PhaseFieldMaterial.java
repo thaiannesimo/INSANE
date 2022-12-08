@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
@@ -184,8 +185,28 @@ public class PhaseFieldMaterial extends Material implements PhaseFieldGeneralMat
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    // TODO Auto-generated method stub
+    if (constModel instanceof PhaseFieldConstitutiveModel) {
+      return true;
+    } else if (am.getClass().getSimpleName().contains("PhaseField")) {
+      return true;
+    }
     return false;
+  }
+  
+  public EnergeticDegradationFunction getEnergeticDegradationFunction() {
+    return g;
+  }
+  
+  public void setEnergeticDegradationFunction(EnergeticDegradationFunction energDegFunc) {
+    this.g = energDegFunc;
+  }
+  
+  public GeometricCrackFunction getGeometricCrackFunction() {
+    return alpha;
+  }
+  
+  public void setGeometricCrackFunction(GeometricCrackFunction geoCrackFunc) {
+    this.alpha = geoCrackFunc;
   }
 
 }

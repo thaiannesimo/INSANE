@@ -48,7 +48,6 @@ import java.text.NumberFormat;
 
 /**
  * DrawingArea class.
- * 
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
@@ -131,7 +130,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * The constructor method.
-   * 
    * @param v IView
    * @param caps capabilities
    */
@@ -142,7 +140,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets wheel command.
-   * 
    * @param cmd command
    */
   public void setWheelCommand(Command cmd) {
@@ -153,7 +150,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets wheel moved command.
-   * 
    * @param cmd command
    */
   public void setMovedCommand(Command cmd) {
@@ -164,7 +160,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets dragged command.
-   * 
    * @param cmd command
    */
   public void setDraggedCommand(Command cmd) {
@@ -175,7 +170,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets clicked command.
-   * 
    * @param cmd command
    */
   public void setClickedCommand(Command cmd) {
@@ -185,7 +179,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns clicked command.
-   * 
    * @return clicked command
    */
   public Command getClickedCommand() {
@@ -194,7 +187,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets right clicked command.
-   * 
    * @param cmd command
    */
   public void setRightClickedCommand(Command cmd) {
@@ -205,7 +197,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets whell clicked command.
-   * 
    * @param cmd command
    */
   public void setWheelClickedCommand(Command cmd) {
@@ -216,7 +207,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets entered command.
-   * 
    * @param cmd command
    */
   public void setEnteredCommand(Command cmd) {
@@ -227,7 +217,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets exited command.
-   * 
    * @param cmd command
    */
   public void setExitedCommand(Command cmd) {
@@ -238,7 +227,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets pressed command.
-   * 
    * @param cmd command
    */
   public void setPressedCommand(Command cmd) {
@@ -249,7 +237,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets whell mouse pressed command.
-   * 
    * @param cmd command
    */
   public void setWheelMousePressedCommand(Command cmd) {
@@ -260,7 +247,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets released command.
-   * 
    * @param cmd command
    */
   public void setReleasedCommand(Command cmd) {
@@ -291,7 +277,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns mouse released command.
-   * 
    * @return mouse released command
    */
   public Command getMouseReleasedCmd() {
@@ -300,7 +285,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * sets mouse released command.
-   * 
    * @param mouseReleasedCmd command
    */
   public void setMouseReleasedCmd(Command mouseReleasedCmd) {
@@ -309,7 +293,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return mouse dragged command.
-   * 
    * @return mouse dragged command
    */
   public Command getMouseDraggedCmd() {
@@ -318,7 +301,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets mouse dragged command.
-   * 
    * @param mouseDraggedCmd command
    */
   public void setMouseDraggedCmd(Command mouseDraggedCmd) {
@@ -334,7 +316,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets user cursor.
-   * 
    * @param userCursor The integer that represents a user cursor
    */
   public void setUserCursor(Cursor userCursor) {
@@ -356,9 +337,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * Gets the mouse coords, transform and sets the message field on Interface
-   * (The parent) status bar according to that.
-   * 
+   * Gets the mouse coords, transform and sets the message field on Interface (The parent) status bar according to that.
    * @param e The mouse event.
    */
   public void mouseMoved(MouseEvent e) {
@@ -377,9 +356,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseDragged(MouseEvent e) {
@@ -405,7 +382,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the world point.
-   * 
    * @return the world point
    */
   public IPoint3d getWorldPoint() {
@@ -420,7 +396,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * getWorldPoint.
-   * 
    * @param pv the view point.
    * @return the world point.
    */
@@ -432,7 +407,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the world point to compute zoom limits.
-   * 
    * @return the world point to compute zoom limits
    */
   public IPoint3d getZoomCoord() {
@@ -442,7 +416,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the world point to compute zoom limits.
-   * 
    * @return the world point to compute zoom limits
    */
   public IPoint3d getPickCoord() {
@@ -452,7 +425,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * getViewPoint.
-   * 
    * @param p the world point.
    * @return the view point.
    */
@@ -463,9 +435,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseClicked(MouseEvent e) {
@@ -488,9 +458,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseEntered(MouseEvent e) {
@@ -501,9 +469,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseExited(MouseEvent e) {
@@ -514,9 +480,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mousePressed(MouseEvent e) {
@@ -541,9 +505,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseReleased(MouseEvent e) {
@@ -568,9 +530,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
-   * A method necessary from implementation. It must be overwrited by
-   * subclasses.
-   * 
+   * A method necessary from implementation. It must be overwrited by subclasses.
    * @param e The mouse event.
    */
   public void mouseWheelMoved(MouseWheelEvent e) {
@@ -582,7 +542,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns dcx.
-   * 
    * @return dcx
    */
   public int getDcx() {
@@ -591,7 +550,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns dcy.
-   * 
    * @return dcy
    */
   public int getDcy() {
@@ -600,7 +558,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns pcx.
-   * 
    * @return pcx
    */
   public int getPcx() {
@@ -609,7 +566,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns pcy.
-   * 
    * @return pcy
    */
   public int getPcy() {
@@ -618,7 +574,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns rcx.
-   * 
    * @return rcx
    */
   public int getRcx() {
@@ -627,7 +582,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns rcy.
-   * 
    * @return rcy
    */
   public int getRcy() {
@@ -636,7 +590,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets shape.
-   * 
    * @param s shape
    */
   public void setShape(IPoint3d[] s) {
@@ -645,7 +598,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns shape.
-   * 
    * @return shape
    */
   public IPoint3d[] getShape() {
@@ -654,7 +606,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets shape.
-   * 
    * @param s shape
    */
   public void setBox(IPoint3d[] s) {
@@ -663,7 +614,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns shape.
-   * 
    * @return shape
    */
   public IPoint3d[] getBox() {
@@ -672,7 +622,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets shape.
-   * 
    * @param s shape
    */
   public void setZoomBox(IPoint3d[] s) {
@@ -681,7 +630,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns shape.
-   * 
    * @return shape
    */
   public IPoint3d[] getZoomBox() {
@@ -690,7 +638,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseMovedCmd.
-   * 
    * @return the mouseMovedCmd
    */
   public Command getMouseMovedCmd() {
@@ -699,7 +646,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseMovedCmd.
-   * 
    * @param mouseMovedCmd the mouseMovedCmd to set
    */
   public void setMouseMovedCmd(Command mouseMovedCmd) {
@@ -708,7 +654,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseWheelDraggedCmd.
-   * 
    * @return the mouseWheelDraggedCmd
    */
   public Command getMouseWheelDraggedCmd() {
@@ -717,7 +662,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseWheelDraggedCmd.
-   * 
    * @param mouseWheelDraggedCmd the mouseWheelDraggedCmd to set
    */
   public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd) {
@@ -726,7 +670,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return wheel rotation.
-   * 
    * @return wheel rotation
    */
   public int getWheelRotation() {
@@ -735,7 +678,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseRightDraggedCmd.
-   * 
    * @return the mouseRightDraggedCmd
    */
   public Command getMouseRightDraggedCmd() {
@@ -744,7 +686,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseRightDraggedCmd.
-   * 
    * @param mouseRightDraggedCmd the mouseRightDraggedCmd to set
    */
   public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd) {
@@ -753,7 +694,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseClickedCmd.
-   * 
    * @return the mouseClickedCmd
    */
   public Command getMouseClickedCmd() {
@@ -762,7 +702,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseClickedCmd.
-   * 
    * @param mouseClickedCmd the mouseClickedCmd to set
    */
   public void setMouseClickedCmd(Command mouseClickedCmd) {
@@ -771,7 +710,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the wheelMouseClickedCmd.
-   * 
    * @return the wheelMouseClickedCmd
    */
   public Command getWheelMouseClickedCmd() {
@@ -780,7 +718,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the wheelMouseClickedCmd.
-   * 
    * @param wheelMouseClickedCmd the wheelMouseClickedCmd to set
    */
   public void setWheelMouseClickedCmd(Command wheelMouseClickedCmd) {
@@ -789,7 +726,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the rigthMouseClickedCmd.
-   * 
    * @return the rigthMouseClickedCmd
    */
   public Command getRigthMouseClickedCmd() {
@@ -798,7 +734,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the rigthMouseClickedCmd.
-   * 
    * @param rigthMouseClickedCmd the rigthMouseClickedCmd to set
    */
   public void setRigthMouseClickedCmd(Command rigthMouseClickedCmd) {
@@ -807,7 +742,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseEnteredCmd.
-   * 
    * @return the mouseEnteredCmd
    */
   public Command getMouseEnteredCmd() {
@@ -816,7 +750,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseEnteredCmd.
-   * 
    * @param mouseEnteredCmd the mouseEnteredCmd to set
    */
   public void setMouseEnteredCmd(Command mouseEnteredCmd) {
@@ -825,7 +758,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseExitedCmd.
-   * 
    * @return the mouseExitedCmd
    */
   public Command getMouseExitedCmd() {
@@ -834,7 +766,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseExitedCmd.
-   * 
    * @param mouseExitedCmd the mouseExitedCmd to set
    */
   public void setMouseExitedCmd(Command mouseExitedCmd) {
@@ -843,7 +774,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mousePressedCmd.
-   * 
    * @return the mousePressedCmd
    */
   public Command getMousePressedCmd() {
@@ -852,7 +782,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mousePressedCmd.
-   * 
    * @param mousePressedCmd the mousePressedCmd to set
    */
   public void setMousePressedCmd(Command mousePressedCmd) {
@@ -861,7 +790,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the wheelMousePressedCmd.
-   * 
    * @return the wheelMousePressedCmd
    */
   public Command getWheelMousePressedCmd() {
@@ -870,7 +798,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the wheelMousePressedCmd.
-   * 
    * @param wheelMousePressedCmd the wheelMousePressedCmd to set
    */
   public void setWheelMousePressedCmd(Command wheelMousePressedCmd) {
@@ -879,7 +806,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the rigthMousePressedCmd.
-   * 
    * @return the rigthMousePressedCmd
    */
   public Command getRigthMousePressedCmd() {
@@ -888,7 +814,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the rigthMousePressedCmd.
-   * 
    * @param rigthMousePressedCmd the rigthMousePressedCmd to set
    */
   public void setRigthMousePressedCmd(Command rigthMousePressedCmd) {
@@ -897,7 +822,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseWheelReleasedCmd.
-   * 
    * @return the mouseWheelReleasedCmd
    */
   public Command getMouseWheelReleasedCmd() {
@@ -906,7 +830,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseWheelReleasedCmd.
-   * 
    * @param mouseWheelReleasedCmd the mouseWheelReleasedCmd to set
    */
   public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd) {
@@ -915,7 +838,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseRightReleasedCmd.
-   * 
    * @return the mouseRightReleasedCmd
    */
   public Command getMouseRightReleasedCmd() {
@@ -924,7 +846,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseRightReleasedCmd.
-   * 
    * @param mouseRightReleasedCmd the mouseRightReleasedCmd to set
    */
   public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd) {
@@ -933,7 +854,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the mouseWheelMovedCmd.
-   * 
    * @return the mouseWheelMovedCmd
    */
   public Command getMouseWheelMovedCmd() {
@@ -942,7 +862,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the mouseWheelMovedCmd.
-   * 
    * @param mouseWheelMovedCmd the mouseWheelMovedCmd to set
    */
   public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd) {
@@ -995,8 +914,7 @@ public class DrawingArea extends PrintableGridCanvas {
 
     // preparing to rotate the draw
 
-    // moving objects to base point (point around which rotation will occur,
-    // default point is the barycenter)
+    // moving objects to base point (point around which rotation will occur, default point is the barycenter)
     double translationX = -auxBary.getCoords().getX();
     double translationY = -auxBary.getCoords().getY();
     double translationZ = -auxBary.getCoords().getZ();
@@ -1053,7 +971,7 @@ public class DrawingArea extends PrintableGridCanvas {
     }
 
     gl.glPopMatrix();
-    // gl.glFlush();
+    gl.glFlush();
 
     // Capturing and computing new limits for zoom command.
     gl.glPushMatrix();
@@ -1077,7 +995,7 @@ public class DrawingArea extends PrintableGridCanvas {
     }
     gl.glPopMatrix();
 
-    // gl.glFlush();
+    gl.glFlush();
   }
 
   public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
@@ -1103,8 +1021,7 @@ public class DrawingArea extends PrintableGridCanvas {
     bg.getRGBColorComponents(bcf);
     gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-    // initializing the matrices of viewport (view), modelView (world),
-    // projection (model).
+    // initializing the matrices of viewport (view), modelView (world), projection (model).
     gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
     gl.glMatrixMode(GL2.GL_PROJECTION);
     gl.glLoadIdentity();
@@ -1151,7 +1068,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Capturing view and world coords.
-   * 
    * @param gl the current gl.
    * @param glu the current glu.
    */
@@ -1189,7 +1105,7 @@ public class DrawingArea extends PrintableGridCanvas {
     int[] viewport = new int[4];
     double[] mvmatrix = new double[16];
     double[] projmatrix = new double[16];
-
+    
     gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
     gl.glGetDoublev(GL2.GL_MODELVIEW_MATRIX, mvmatrix, 0);
     gl.glGetDoublev(GL2.GL_PROJECTION_MATRIX, projmatrix, 0);
@@ -1209,10 +1125,8 @@ public class DrawingArea extends PrintableGridCanvas {
     glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
     glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 
-    // Codigo usado para transformar coordenadas da vista para coordenadas do
-    // mundo
-    // Por equanto, ficara desativado para teste de captura de coordenadas do
-    // mundo corretamente
+    // Codigo usado para transformar coordenadas da vista para coordenadas do mundo
+    // Por equanto, ficara desativado para teste de captura de coordenadas do mundo corretamente
 
     double[] auxWc = new double[4];
     glu.gluUnProject((double) inputVPoint.x, (double) viewport[3] - (int) inputVPoint.y, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, auxWc, 0);
@@ -1227,7 +1141,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * picking method.
-   * 
    * @param gl graphic library
    * @param glu utilities
    * @param dr drawable
@@ -1305,7 +1218,7 @@ public class DrawingArea extends PrintableGridCanvas {
     gl.glMultMatrixf(matrix, 0);
 
     gl.glPopMatrix();
-    // gl.glFlush();
+    gl.glFlush();
 
     int[] selectBuf = new int[4];
     gl.glRenderMode(GL2.GL_RENDER);
@@ -1329,7 +1242,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * processHits method.
-   * 
    * @param hits hits
    * @param buffer buffer
    */
@@ -1369,7 +1281,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Capturing view and world coords.
-   * 
    * @param gl the current gl.
    * @param glu the current glu.
    */
@@ -1406,7 +1317,7 @@ public class DrawingArea extends PrintableGridCanvas {
     int[] viewport = new int[4];
     double[] mvmatrix = new double[16];
     double[] projmatrix = new double[16];
-
+    
     gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
     gl.glGetDoublev(GL2.GL_MODELVIEW_MATRIX, mvmatrix, 0);
     gl.glGetDoublev(GL2.GL_PROJECTION_MATRIX, projmatrix, 0);
@@ -1430,7 +1341,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set up the lights.
-   * 
    * @param gl gl.
    */
   private void ligthting(GL2 gl) {
@@ -1465,7 +1375,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * getThisRot method.
-   * 
    * @return the current rotation matrix
    */
   public Matrix4f getThisRot() {
@@ -1474,7 +1383,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * setThisRot method.
-   * 
    * @param thisRot sets the current rotation matrix
    */
   public void setThisRot(Matrix4f thisRot) {
@@ -1483,7 +1391,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the fixed rotation matrix.
-   * 
    * @return the fixed rotation matrix
    */
   public Object getMatrixLock() {
@@ -1492,7 +1399,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the rotation matrix.
-   * 
    * @return the rotation matrix
    */
   public float[] getMatrix() {
@@ -1501,7 +1407,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the rotation matrix.
-   * 
    * @param matrix set the rotation matrix
    */
   public void setMatrix(float[] matrix) {
@@ -1520,7 +1425,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * startDrag method.
-   * 
    * @param mousePt the starting point to drag
    */
   public void startDrag(Point mousePt) {
@@ -1533,7 +1437,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * drag method.
-   * 
    * @param mousePt the drag operation.
    */
   public void drag(Point mousePt) {
@@ -1550,7 +1453,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseMoved the MouseEvent.
    */
   public MouseEvent getEventMouseMoved() {
@@ -1559,7 +1461,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseMoved.
-   * 
    * @param eventMouseMoved the eventMouseMoved to set
    */
   public void setEventMouseMoved(MouseEvent eventMouseMoved) {
@@ -1568,7 +1469,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseDragged the MouseEvent.
    */
   public MouseEvent getEventMouseDragged() {
@@ -1577,7 +1477,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseDragged.
-   * 
    * @param eventMouseDragged the eventMouseDragged to set
    */
   public void setEventMouseDragged(MouseEvent eventMouseDragged) {
@@ -1586,7 +1485,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseClicked the MouseEvent.
    */
   public MouseEvent getEventMouseClicked() {
@@ -1595,7 +1493,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseClicked.
-   * 
    * @param eventMouseClicked the eventMouseClicked to set
    */
   public void setEventMouseClicked(MouseEvent eventMouseClicked) {
@@ -1604,7 +1501,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseEntered the MouseEvent.
    */
   public MouseEvent getEventMouseEntered() {
@@ -1613,7 +1509,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseEntered.
-   * 
    * @param eventMouseEntered the eventMouseEntered to set
    */
   public void setEventMouseEntered(MouseEvent eventMouseEntered) {
@@ -1622,7 +1517,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseExited the MouseEvent.
    */
   public MouseEvent getEventMouseExited() {
@@ -1631,7 +1525,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseExited.
-   * 
    * @param eventMouseExited the eventMouseExited to set
    */
   public void setEventMouseExited(MouseEvent eventMouseExited) {
@@ -1640,7 +1533,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMousePressed the MouseEvent.
    */
   public MouseEvent getEventMousePressed() {
@@ -1649,7 +1541,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMousePressed.
-   * 
    * @param eventMousePressed the eventMousePressed to set
    */
   public void setEventMousePressed(MouseEvent eventMousePressed) {
@@ -1658,7 +1549,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the MouseEvent.
-   * 
    * @return the eventMouseReleased the MouseEvent.
    */
   public MouseEvent getEventMouseReleased() {
@@ -1667,7 +1557,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the MouseEvent to eventMouseReleased.
-   * 
    * @param eventMouseReleased the eventMouseReleased to set
    */
   public void setEventMouseReleased(MouseEvent eventMouseReleased) {
@@ -1676,7 +1565,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Returns the translationMatrix.
-   * 
    * @return the translationMatrix
    */
   public float[] getTranslationMatrix() {
@@ -1685,7 +1573,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Sets the translationMatrix.
-   * 
    * @param translationMatrix the translationMatrix to set
    */
   public void setTranslationMatrix(float[] translationMatrix) {
@@ -1694,7 +1581,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Return the boolean.
-   * 
    * @return the pick the boolean.
    */
   public boolean isPick() {
@@ -1703,7 +1589,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * Set the boolean to pick.
-   * 
    * @param pick the pick to set
    */
   public void setPick(boolean pick) {
@@ -1712,7 +1597,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
   /**
    * (non-Javadoc).
-   * 
    * @see com.jogamp.opengl.GLEventListener#dispose(com.jogamp.opengl.GLAutoDrawable)
    * @param arg0 arg0
    */
