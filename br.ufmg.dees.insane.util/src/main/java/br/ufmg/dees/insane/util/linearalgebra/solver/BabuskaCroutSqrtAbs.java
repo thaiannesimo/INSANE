@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.util.linearalgebra.solver;
 
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -58,6 +59,8 @@ public class BabuskaCroutSqrtAbs extends Solver {
 		IVector ei = (IVector) e0.clone();
 
 		double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
+		
+		double iteration = 1;
 
 		while (Math.abs(var) > babuskaTol) {
 			ri.sub(kn.mul(ei));
@@ -67,7 +70,10 @@ public class BabuskaCroutSqrtAbs extends Solver {
 			ui.add(ei);
 			var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
 			System.out.println(" Babuska= " + Math.abs(var));
+			iteration += 1;
+			
 		}
+		IConsole.println("Solved system in " + iteration + " Babuska iterations.");
 		IVector x = tij.vecDotVec(ui);
 		return x;
 	}
