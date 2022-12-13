@@ -63,6 +63,12 @@ import java.util.ListIterator;
 
 public class NodalDuplicationDataManager extends ModelDataManager implements Cloneable {
    
+  private ArrayList<Node> nucleationNode = new ArrayList<Node>();
+  private ArrayList<Node> previousNode = new ArrayList<Node>();
+  private ArrayList<Node> currentNode = new ArrayList<Node>();
+  private ArrayList<Node> nextNode = new ArrayList<Node>();
+  
+  
   /**
    * This integer indicates the position of a node inside the crack tip node list 
    */
@@ -605,7 +611,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        * @param damageList list with the values of damage in the node neighborhood
        * @return damageAverage
        */
-      public double damageAverage(DoublePointValues damageList) {
+      public double damageAverage(DoublePointValues damageList) {//pensar em talvez pegar o maior
         int size = damageList.getSize();
         double damageAverage = 0.0;
         for(int i=0; i<size; i++) {
@@ -751,13 +757,40 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //calculating sen and cos
       double deltaY = currentNode.getY() - referenceNode.getY();
       double deltaX = currentNode.getX() - referenceNode.getX();
-      double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
+      double previousDeltaY = referenceNode.getY() - this.getPreviousNode().get(this.getNodeListPosition()).getY();
+      double previousDeltaX = referenceNode.getX() - this.getPreviousNode().get(this.getNodeListPosition()).getX();
+      /*double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
       double cosTotal = deltaX / h;
       if (cosTotal > 0.0) {
+        crackTipCloud.add(currentNode);
+      }*/
+      double angle = this.getAngle(deltaY, deltaX);
+      double previousAngle = this.getAngle(previousDeltaY, previousDeltaX);
+      if (previousDeltaX == 0.0) {
+        double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
+        double senTotal = deltaY / h;
+        if (senTotal > 0.0) {
+          crackTipCloud.add(currentNode);
+        }
+      } else if (Math.abs(angle - previousAngle) <= 90.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
         crackTipCloud.add(currentNode);
       }
     }
     return crackTipCloud;
+  }
+  
+  public double getAngle(double deltaY, double deltaX) {
+    double angle = 0.0;
+    if (deltaX >= 0 && deltaY >= 0) {
+      angle = Math.atan(deltaY / deltaX);
+    } else if (deltaX <= 0 && deltaY >= 0) {
+      angle = Math.PI - Math.abs(Math.atan(deltaY / deltaX));
+    } else if (deltaX <= 0 && deltaY <= 0) {
+      angle = Math.abs(Math.atan(deltaY / deltaX)) + Math.PI;
+    } else if (deltaX >= 0 && deltaY <= 0) {
+      angle = Math.atan(deltaY / deltaX);
+    }
+    return angle * 180.0 / Math.PI;
   }
   
   /** This method returns the node of the node cloud with the maximum value of degradation
@@ -780,6 +813,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
         currentDegradation = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
       }
+      
+      //PRECISO DE UM NOVO CRITÉRIO PARA 
+      
+      /* CRACKCRITERION == 1 + DIRECTIONPROPAGATION ==4
+        */
+      
       //comparing the current degradation with the maximum degradation
       if (currentDegradation > maxDegradation) {
         maxDegradation = currentDegradation;
@@ -849,9 +888,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    public IMatrix rotationMatrixTransformation(ElementNode elmNode) { 
    IMatrix rotationMatrix = new IMatrix (3,3);
    PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-   IMatrix transformation = (IMatrix) dg.getRepresentation().getConstitutiveVariables().get("TRANSFORMATION_MATRIX");
-   double sen = Math.sqrt(transformation.getElement(0, 1));
-   double cos = Math.sqrt(transformation.getElement(0, 0));
+   IVector directionCosinos = (IVector) dg.getRepresentation().getConstitutiveVariables().get("DIRECTION_COSINES");
+   
+   double cos = Math.sqrt(directionCosinos.getElement(0));
+   double sen = Math.sqrt(directionCosinos.getElement(1));
+   
      if (Math.abs(sen) < 0.0000000000001) {
        sen = 0.0; 
        cos = 1.0;
@@ -1562,6 +1603,38 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
   public void setOriginalDuplicatedElementNodeList(ArrayList<ElementNode> originalDuplicatedElementNodeList) {
     this.originalDuplicatedElementNodeList = originalDuplicatedElementNodeList;
+  }
+
+  public ArrayList<Node> getNucleationNode() {
+    return nucleationNode;
+  }
+
+  public void setNucleationNode(ArrayList<Node> nucleationNode) {
+    this.nucleationNode = nucleationNode;
+  }
+
+  public ArrayList<Node> getPreviousNode() {
+    return previousNode;
+  }
+
+  public void setPreviousNode(ArrayList<Node> previousNode) {
+    this.previousNode = previousNode;
+  }
+
+  public ArrayList<Node> getCurrentNode() {
+    return currentNode;
+  }
+
+  public void setCurrentNode(ArrayList<Node> currentNode) {
+    this.currentNode = currentNode;
+  }
+
+  public ArrayList<Node> getNextNode() {
+    return nextNode;
+  }
+
+  public void setNextNode(ArrayList<Node> nextNode) {
+    this.nextNode = nextNode;
   }
   
   

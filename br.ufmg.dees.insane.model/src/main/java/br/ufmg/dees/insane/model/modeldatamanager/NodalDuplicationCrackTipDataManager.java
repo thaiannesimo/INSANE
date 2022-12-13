@@ -7,23 +7,14 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
 
 public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataManager {
-
   
-  private String[] nucleatioNode;
-  private Node[] previousNode;
-  private Node[] currentNode;
-  private Node[] nextNode;
-  
-  
-  
-  
+  //int aux_cont = 0;
   /**
    * The constructor of this class.
    */
@@ -37,8 +28,8 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
   public NodalDuplicationCrackTipDataManager(Model model) {
     this.setModel(model);
     
-    int size = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().size();
-    nucleatioNode = new String [size];
+    //int size = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().size();
+    /*nucleatioNode = new String [size];
     int cont = 0;
     ListIterator<Node> nodeList = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().listIterator();
     while (nodeList.hasNext()) {
@@ -46,15 +37,33 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
       Node referenceNode = nodeList.next();
       nucleatioNode[cont] = referenceNode.getLabel();
       cont+=1;
-    }
-    
-    previousNode = new Node[nucleatioNode.length];
+    }*/
+       
+    /*previousNode = new Node[nucleatioNode.length];
     currentNode = new Node[nucleatioNode.length];
-    nextNode = new Node[nucleatioNode.length];
+    nextNode = new Node[nucleatioNode.length];*/
+    
+    
+    ArrayList<Node> aux = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes();
+    //Node[] auxNode = new Node[aux.size()];
+    this.setNucleationNode(new ArrayList<Node>(aux.size()));
+    this.setPreviousNode(new ArrayList<Node>(aux.size()));    
+    this.setCurrentNode(new ArrayList<Node>(aux.size()));
+    this.setNextNode(new ArrayList<Node>(aux.size()));
+    
+    ListIterator<Node> auxIterator = aux.listIterator();
+    
+    int count = 0;
+    while (auxIterator.hasNext()) {
+      Node currentNode = auxIterator.next();
+      this.getNucleationNode().add(count, currentNode);
+      this.getPreviousNode().add(count, currentNode);
+      this.getCurrentNode().add(count, currentNode);
+      this.getNextNode().add(count, currentNode);
+      count = count + 1;
+    }
   }
-  
-  
-  int aux_cont = 0;
+
   /** This method is responsible to call the processes of nodal duplication and element erosion.
    */
   @Override
@@ -75,12 +84,10 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
 //    currentNode = new Node[nucleatioNode.length];
 //    nextNode = new Node[nucleatioNode.length];
     
-    
-    
     //setting the node position into the crack tips nodes list
       this.setNodeListPosition(0);
   //Verifying the erosion process
-   // this.checkingErosion();
+    this.checkingErosion();
       ListIterator<Node> nodeList = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().listIterator();
       while (nodeList.hasNext()) {
         //current node
@@ -94,11 +101,11 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
           //Evaluating the duplication process  
          // aux_cont = 0;
           this.isThereDuplication(referenceNode);
-          aux_cont += 1;
+          //aux_cont += 1;
         }
         this.setNodeListPosition(this.getNodeListPosition() + 1);
       }
-      aux_cont = 0;
+      //aux_cont = 0;
     //call the method that analyzes if some nodes that have already been duplicate will pass for another duplication (just for triangular meshes?)
     /*if (this.getModel().getElementsList().get(0) instanceof Triangular) {
       this.extraDuplicationTriangularMesh();
@@ -126,10 +133,6 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     // this boolean marks that the reference node was not duplicated yet
     boolean nodeDuplicated = false;
     // possible new node (if the duplication is needed)
-
-    if (referenceNode.getLabel().equals("423")) {
-      int a = 0;
-    }
 
     ElementNode newElementNode = null;
     ElementNode currentElmNode = null;
@@ -164,9 +167,11 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
 
        
         if (newElementNode != null) {
-          currentNode[aux_cont] = currentElmNode;
+          this.getCurrentNode().set(this.getNodeListPosition(), currentElmNode);
+          //currentNode[aux_cont] = currentElmNode;
           nextNodecrackTip = this.nextNode(referenceNode);
-          
+          System.out.println("Current node crack tip: " + referenceNode.getLabel());
+          System.out.println("Next node crack tip: " + nextNodecrackTip.getLabel());
           
           
         }
@@ -227,12 +232,14 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         double coordX_node = nodeCoordsRot.getElement(0);
         double coordY_node = nodeCoordsRot.getElement(1);
 
+        Node previousCrakcTip = this.getPreviousNode().get(this.getNodeListPosition());
+        Node currentCrakcTip = this.getCurrentNode().get(this.getNodeListPosition());
         
-        Node previousCrakcTip = this.previousNode[aux_cont];
-        Node curretCrakcTip = this.currentNode[aux_cont];
+        /*Node previousCrakcTip = this.previousNode[aux_cont];
+        Node curretCrakcTip = this.currentNode[aux_cont];*/
         
         if (cx_rot < coordX_node && previousCrakcTip!=null) {
-          centroidCoordsRot = getRotatedCoordinates(newElementNode.getNode().getPoint().toVector(), centroidCoords, getRotationMatrix(previousCrakcTip, curretCrakcTip));
+          centroidCoordsRot = getRotatedCoordinates(newElementNode.getNode().getPoint().toVector(), centroidCoords, getRotationMatrix(previousCrakcTip, currentCrakcTip));
          cx_rot = centroidCoordsRot.getElement(0);
          cy_rot = centroidCoordsRot.getElement(1);
          } else {
@@ -247,17 +254,21 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         // nodalNewCloudRedefinition.add(element);
          referenceElementCloudUpdated.add(currentElm);
          }
-
+         /*this.getPreviousNode().set(this.getNodeListPosition(), currentElmNode);
+         this.getCurrentNode().set(this.getNodeListPosition(), this.getNextNode().get(this.getNodeListPosition()));*/
       }
       
     //updating the element list of the reference node and the new node
       this.elementListUpdate(referenceElementCloud, referenceElementCloudUpdated, newElementNode, referenceNode); 
+      
     }
     
-  
-    
-    this.previousNode[aux_cont] = currentElmNode;
-    this.currentNode[aux_cont] = this.nextNode[aux_cont];
+    if(currentElmNode != null) {
+    this.getPreviousNode().set(this.getNodeListPosition(), currentElmNode.getNode());
+    this.getCurrentNode().set(this.getNodeListPosition(), this.getNextNode().get(this.getNodeListPosition()));
+    }
+    /*this.previousNode[aux_cont] = currentElmNode;
+    this.currentNode[aux_cont] = this.nextNode[aux_cont];*/
     
    
   
@@ -314,7 +325,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     return localCoords;
   }
   
-  private double getAngle(double deltaY, double deltaX) {
+  /*private double getAngle(double deltaY, double deltaX) {
     double angle = 0.0;
     if (deltaX >= 0 && deltaY >= 0) {
       angle = Math.atan(deltaY / deltaX);
@@ -326,7 +337,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
       angle = Math.atan(deltaY / deltaX);
     }
     return angle * 180.0 / Math.PI;
-  }
+  }*/
   
   
   public Node nextNode(Node referenceNode) {
@@ -339,16 +350,18 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     Node  newCrackTipNode = this.getNodeMaxDegradation(crackTipCloud);
     
     int cont = 0;
-    for (int i = 0; i < nucleatioNode.length; i++) {
-      if (nucleatioNode[i].equals(referenceNode.getLabel())) {
+    for (int i = 0; i < this.getNucleationNode().size(); i++) {
+      if (this.getNucleationNode().get(i).getLabel().equals(referenceNode.getLabel())) {
         cont = i;
         ((ContinuousDiscontinuousApproach)this.getModel()).getCrackTipsNodes().set(cont, newCrackTipNode);
         
       }
     }
 
-    nucleatioNode[cont] = newCrackTipNode.getLabel();
-    this.nextNode[cont] = newCrackTipNode;
+    this.getNucleationNode().set(cont, newCrackTipNode);
+    this.getNextNode().set(cont, newCrackTipNode);
+    /*nucleatioNode[cont] = newCrackTipNode.getLabel();
+    this.nextNode[cont] = newCrackTipNode;*/
     
     return newCrackTipNode;
   }
