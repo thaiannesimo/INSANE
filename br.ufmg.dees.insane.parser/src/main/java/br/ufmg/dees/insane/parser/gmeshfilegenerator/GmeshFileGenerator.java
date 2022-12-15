@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.parser.gmeshfilegenerator;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
 import br.ufmg.dees.insane.parser.parserRVE.RVE;
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
@@ -45,20 +46,20 @@ public class GmeshFileGenerator {
     
     path = path+"test_ssc.geo";
     double[] p = {-1.0, 1.5e-4};
-    generateGmeshFile(rve, path, GmeshFileGenerator.SIGMA_X, p);
+  
       
   }
   
 
   
-  public static void generateGmeshFile(RVE rve, String path, String test, double[] p) {
+  public static void generateGmeshFile(RVE rve, SetUpXMLFile setup, String path, String test, double[] p) {
     
     try {
       
       File file = new File(path);
       FileWriter fileWriter = new FileWriter(file);
-      String tagDegAgregate ="Degeneration: " + "Agregation";
-      String tagDegMatrix ="Degeneration: " + "Argamassa";
+      String tagDegAgregate ="Degeneration: " + setup.getAgregateDegLabel();
+      String tagDegMatrix ="Degeneration: " + setup.getMatrixDegLabel();
       
       // Filling head of the file
       SimpleDateFormat formatter= new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
@@ -108,11 +109,12 @@ public class GmeshFileGenerator {
   public static void insertPhysicalGroupBoundaryConditions(FileWriter fileWriter, RVE rve, String test) {
     
     int ref = rve.getNumberOfParticles();
-    String[] tagRest = new String[2];
+    String[] tagRest = new String[3];
     String[][] idNodes = new String[2][2];
     String[] idNodesMdof = new String[2];
     String[][] idCurves = new String[2][2];
     String masterDofTag= "";
+    tagRest[2] = "Restraints: false false true";
     
     switch (test) {
       
@@ -132,8 +134,8 @@ public class GmeshFileGenerator {
         idCurves[1][0] = Integer.toString(ref+3);
         idCurves[1][1] = Integer.toString(ref+4);
         
-        tagRest[0] = "Restraints: true false false"; 
-        tagRest[1] = "Restraints: true true false";
+        tagRest[0] = "Restraints: true false true"; 
+        tagRest[1] = "Restraints: true true true";
         
         masterDofTag = "MasterDOFs: " + (ref+4) + " false false";
         
@@ -155,8 +157,8 @@ public class GmeshFileGenerator {
         idCurves[1][0] = Integer.toString(ref+5);
         idCurves[1][1] = Integer.toString(ref+6);
         
-        tagRest[0] = "Restraints: false true false"; 
-        tagRest[1] = "Restraints: true true false";
+        tagRest[0] = "Restraints: false true true"; 
+        tagRest[1] = "Restraints: true true true";
         
         masterDofTag = "MasterDOFs: false " + (ref+6) + " false";
         break;
@@ -170,7 +172,7 @@ public class GmeshFileGenerator {
         idCurves[0][0] = Integer.toString(ref+5);
         idCurves[0][1] = Integer.toString(ref+6);
         
-        tagRest[0] = "Restraints: false true false";
+        tagRest[0] = "Restraints: false true true";
         
         insertPhysicalGroupPoint(idNodes[0], fileWriter, tagRest[0]);
         insertPhysicalGroupPoint(idNodes[1][0], fileWriter, tagRest[0]);
@@ -191,8 +193,8 @@ public class GmeshFileGenerator {
         idCurves[1][0] = Integer.toString(ref+5);
         idCurves[1][1] = Integer.toString(ref+6);
         
-        tagRest[0] = "Restraints: true true false"; 
-        tagRest[1] = "Restraints: true true false";
+        tagRest[0] = "Restraints: true true true"; 
+        tagRest[1] = "Restraints: true true true";
         
         masterDofTag = "MasterDOFs: " + (ref+6) + " false false";
         break;
@@ -201,7 +203,10 @@ public class GmeshFileGenerator {
     
     insertPhysicalGroupPoint(idNodes[0], fileWriter, tagRest[0]);
     insertPhysicalGroupPoint(idNodes[1][0], fileWriter, tagRest[1]);
+    insertPhysicalGroupPoint(idNodesMdof, fileWriter, tagRest[2]);
+    
     insertPhysicalGroupCurve(idCurves[0], fileWriter, tagRest[0]);
+    insertPhysicalGroupCurve(idCurves[1], fileWriter, tagRest[2]);
     
     insertPhysicalGroupPoint(idNodesMdof, fileWriter, masterDofTag);
     insertPhysicalGroupCurve(idCurves[1], fileWriter, masterDofTag);

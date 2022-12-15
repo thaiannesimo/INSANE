@@ -1,25 +1,117 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+
+import java.util.ArrayList;
+import java.util.StringTokenizer;
 
 public class InsaneElement {
+  
+  Element elm;
+  Shape shp;
+  ConstitutiveModel cm;
+  
 	int label;
 	InsaneNode[] incidence;
-	ConstitutiveModel constitutiveModel;
-	AnalysisModel analysisModel;
+	ConstitutiveModelH constitutiveModelH;
+	AnalysisModelH analysisModelH;
 	ElementType elementType;
 	String integrationOrder;
 	String degeneration;
+	String elmId;
+	String shapeId;
 	
-	public InsaneElement(int label, GmshElement gmshElement, ConstitutiveModel constitutiveModel, AnalysisModel analysisModel) throws Exception{
+	
+	
+	public InsaneElement(int label, GmshElement gmshElement, ConstitutiveModelH constitutiveModelH, AnalysisModelH analysisModelH) throws Exception{
 		this.label = label;
-		this.constitutiveModel = constitutiveModel;
-		this.analysisModel = analysisModel;
+		this.elmId = "ParametricElement.Triangular";
+		shapeId = "T3";
+		
+		this.constitutiveModelH = constitutiveModelH;
+		this.analysisModelH = analysisModelH;
 		this.integrationOrder = gmshElement.getEntity().getElementType().getIntegrationOrder();
 		this.elementType = gmshElement.getEntity().getElementType();
 		setElementDegeneration(gmshElement);
+		
+		String anlModel = analysisModelH.getInsaneName();
+		String cModel = constitutiveModelH.getInsaneName();
+		elm = Element.createInstance(this.elmId);
+		elm.setShape(new T3());
+		elm.setLabel(Integer.toString(label));
+		
+    elm.setAnalysisModel(AnalysisModel.createInstance(anlModel));
+    
+    cm = ConstitutiveModel.createInstance(cModel, anlModel);
+    elm.setConstitutiveModel(cm); 
 	}
 	
+	 public InsaneElement(int label, GmshElement gmshElement, ConstitutiveModelH constitutiveModelH,
+	     AnalysisModelH analysisModelH, ArrayList<Degeneration> Degenerations) throws Exception{
+	   
+	   
+	    this.label = label;
+	    this.elmId = "ParametricElement.Triangular";
+	    shapeId = "T3";
+	    
+	     
+	    this.constitutiveModelH = constitutiveModelH;
+	    this.analysisModelH = analysisModelH;
+	    this.integrationOrder = gmshElement.getEntity().getElementType().getIntegrationOrder();
+	    this.elementType = gmshElement.getEntity().getElementType();
+	    String degeneration = "";
+	    
+	    PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
+	    boolean find = false;
+	    for(int i = 0; i < pnList.length; i++) {
+	      degeneration = pnList[i].getName();
+	      if(degeneration.startsWith(Dictionary.DEGENERATION) && !find) {
+	        find = true;
+	        int initialIndex = degeneration.indexOf(":");
+	        degeneration = degeneration.substring(initialIndex + 1).trim();
+	        this.degeneration = degeneration;      
+	      } else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
+	        throw new Exception();
+	      }
+	    }
+	    
+	    String anlModel = analysisModelH.getInsaneName();
+	    String cModel = constitutiveModelH.getInsaneName();
+	    elm = Element.createInstance(this.elmId);
+	    elm.setShape(new T3());
+	    elm.setLabel(Integer.toString(label));
+	    
+	    elm.setAnalysisModel(AnalysisModel.createInstance(anlModel));
+	    
+	    cm = ConstitutiveModel.createInstance(cModel, anlModel);
+	    elm.setConstitutiveModel(cm); 
+	    
+	    for (Degeneration deg : Degenerations) {
+        if (deg.getOriginalLabel().equals(degeneration)) {
+          elm.addDegeneration(deg);
+        }
+      }
+	    
+	    String text = this.integrationOrder;
+      StringTokenizer stk = new StringTokenizer(text, " ");
+      int[] io = new int[stk.countTokens()];
+      int i = 0;
+      while (stk.hasMoreTokens()) {
+        io[i] = Integer.parseInt(stk.nextToken());
+        i++;
+      }
+	    ((ParametricElement) elm).setIntegrationOrder(io);
+
+	  }
+	
 	private void setElementDegeneration(GmshElement gmshElement) throws Exception {
+	  
 		PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
 		boolean find = false;
 		for(int i = 0; i < pnList.length; i++) {
@@ -28,7 +120,8 @@ public class InsaneElement {
 				find = true;
 				int initialIndex = degeneration.indexOf(":");
 				degeneration = degeneration.substring(initialIndex + 1).trim();
-				this.degeneration = degeneration;
+				this.degeneration = degeneration;	
+				
 			} else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
 				throw new Exception();
 			}
@@ -53,7 +146,7 @@ public class InsaneElement {
 	}
 	
 	public String getInsaneAnalysisModel() {
-		return analysisModel.getInsaneName();
+		return analysisModelH.getInsaneName();
 	}
 	
 	public String getIntegrationOrder() {
@@ -61,7 +154,7 @@ public class InsaneElement {
 	}
 	
 	public String getInsaneConstitutiveModel() {
-		return constitutiveModel.getInsaneName();
+		return constitutiveModelH.getInsaneName();
 	}
 	
 	public String getDegeneration() {
@@ -71,6 +164,11 @@ public class InsaneElement {
 	public void setIncidence(InsaneNode[] incidence) {
 		this.incidence = incidence;
 	}
+
+  public Element getElement() {
+    // TODO Auto-generated method stub
+    return elm;
+  }
 	
 	
 	

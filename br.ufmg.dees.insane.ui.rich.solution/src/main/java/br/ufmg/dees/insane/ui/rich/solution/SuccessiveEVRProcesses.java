@@ -2,14 +2,29 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Concrete;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.Wu2017LinearEnergeticFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.WuXiCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.parser.gmeshToXml.InsaneModel;
 import br.ufmg.dees.insane.parser.gmeshToXml.ModelManager;
+import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
 import br.ufmg.dees.insane.parser.gmeshToXml.XmlWritter;
 import br.ufmg.dees.insane.parser.gmeshfilegenerator.GmeshFileGenerator;
 import br.ufmg.dees.insane.parser.parserRVE.RVE;
+import br.ufmg.dees.insane.persistence.GmeshFileToXml;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Set;
@@ -26,7 +41,91 @@ public class SuccessiveEVRProcesses {
     
     // TODO Auto-generated method stub
     
-    String path = "D:\\UFMG\\Doutorado Saulo\\Desenvolvimento\\Aquivos de Teste\\";
+    String path = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\";
+    String resultFile = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\Cabeçalho.xml";
+    
+    SetUpXMLFile setup = new SetUpXMLFile();
+    setup.setPath(resultFile);
+    setup.setAgregateDegLabel("Aggregate");
+    setup.setMatrixDegLabel("Matrix");
+    
+    GmeshFileToXml handlerFile = new GmeshFileToXml();
+    handlerFile.setSetup(setup);
+    handlerFile.init();
+    
+    // Configuração do modelo numerico
+    setup.setSolution("PhaseFieldStaticEquilibriumPath");
+    setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
+    
+    // Definição dos materiais
+    
+    ArrayList<Material> materials = new ArrayList<Material>();
+    HashMap<String, Double> parametersGCF = new HashMap<>();
+    HashMap<String, Double> agregParametersEDF = new HashMap<>();
+    HashMap<String, Double> matrixParametersEDF = new HashMap<>();
+    
+    // Configuração do Parâmetro GeometricCrackFunction
+    parametersGCF.put(WuXiCrackFunction.XI, 2.0);
+    
+    // Configuração do Parâmetro EnergeticDegradationFunction
+    agregParametersEDF.put(Concrete.F_T, 16.0);
+    matrixParametersEDF.put(Concrete.F_T, 3.48);
+    
+    // Definição do material que representa o agregado
+    
+    double elasticity = 100000.0;
+    double poisson = 0.2;
+    double l0 = 18.75;
+    double gf = 0.13;
+    
+    PhaseFieldMaterial particle = new PhaseFieldMaterial(elasticity, poisson, l0, gf);
+    GeometricCrackFunction particleGCF = new WuXiCrackFunction();
+    EnergeticDegradationFunction particleEDF = new Wu2017LinearEnergeticFunction();
+    
+    particleGCF.setGeoCrackFuncValues(parametersGCF);
+    particleEDF.setEnergDegFuncValues(agregParametersEDF);
+    
+    particle.setLabel(setup.getAgregateDegLabel());
+    particle.setGeometricCrackFunction(particleGCF);
+    particle.setEnergeticDegradationFunction(particleEDF);
+    materials.add(particle);
+    
+    // definição do material que representa a Matriz
+    elasticity = 21876.0;
+    poisson = 0.18;
+    l0 = 2;
+    gf = 0.018;
+    
+    PhaseFieldMaterial matrix = new PhaseFieldMaterial(elasticity, poisson, l0, gf);
+    GeometricCrackFunction matrixGCF = new WuXiCrackFunction();
+    EnergeticDegradationFunction matrixEDF = new Wu2017LinearEnergeticFunction();
+    
+    matrixGCF.setGeoCrackFuncValues(parametersGCF);
+    matrixEDF.setEnergDegFuncValues(matrixParametersEDF);
+    
+    
+    matrix.setLabel(setup.getMatrixDegLabel());
+    matrix.setGeometricCrackFunction(matrixGCF);
+    matrix.setEnergeticDegradationFunction(matrixEDF);
+    materials.add(matrix);
+    
+    setup.setMaterials(materials);
+    
+    // Definição das degenerações
+    ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+    PhaseFieldPrescribedDegeneration dg_particle = new PhaseFieldPrescribedDegeneration();
+    PhaseFieldPrescribedDegeneration dg_matrix = new PhaseFieldPrescribedDegeneration();
+    
+    dg_particle.setOriginalLabel(setup.getAgregateDegLabel());
+    dg_particle.setMaterial(particle);
+    
+    dg_matrix.setOriginalLabel(setup.getMatrixDegLabel());
+    dg_matrix.setMaterial(matrix);
+    
+    degenerations.add(dg_particle);
+    degenerations.add(dg_matrix);
+  
+    setup.setDegenerations(degenerations);
     
     // Configuração dos EVRs
     int sizeFator = 5;
@@ -49,18 +148,27 @@ public class SuccessiveEVRProcesses {
     
     String path_geo = path+"test_ssc2.geo";
     String path_info = path + "setup.xml-info";
-    double[] p = {-1.0, 1.5e-4};
-    GmeshFileGenerator.generateGmeshFile(rve, path_geo, GmeshFileGenerator.SIGMA_X, p);
+    double[] p = {1.0, 1.5e-4};
+    GmeshFileGenerator.generateGmeshFile(rve, setup,path_geo, GmeshFileGenerator.SIGMA_X, p);
     
     ModelManager manager = new ModelManager(path_geo, path_info);
+    
     manager.createMshFile();
     manager.fillGmshModel();
+    manager.getInsaneModel().setDegenerations(degenerations);
     manager.fillInsaneModel();
+    InsaneModel model =  manager.getInsaneModel();
+    
+    
+    setup.setModelInsane(model);
+    handlerFile.fillInsaneXmlHeader();
+    
     
     XmlWritter writter = new XmlWritter(manager.getInfoFilePath(), manager.getInsaneModel());
     writter.writeXml();
     
     System.out.println("L0 = " + rve.getCharacteristicSpacingBetweenAggregates());
+    
     
     
     // Lsta de Distribuição dos Grãos

@@ -1,16 +1,25 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
 
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 public class InsaneModel {
 	private ArrayList<InsaneNode> nodeList = new ArrayList<>();
+	private ArrayList<Node> insane_nodeList = new ArrayList<>();
+	private ArrayList<Element> insane_elementList = new ArrayList<>();
+	private ArrayList<Degeneration> Degenerations = new ArrayList<Degeneration>();
+	
 	private ArrayList<InsaneElement> elementList = new ArrayList<>();
 	private ArrayList<NodeLoad> loadList = new ArrayList<>();
 	private IterativeStrategy iterativeStrategy;
 	
-	private AnalysisModel analysisModel;
-	private ConstitutiveModel constitutiveModel;
+	private AnalysisModelH analysisModelH;
+	private ConstitutiveModelH constitutiveModel;
 	
 	public InsaneModel() {
 		
@@ -33,19 +42,19 @@ public class InsaneModel {
 		this.elementList = elementList;
 	}
 
-	public AnalysisModel getAnalysisModel() {
-		return analysisModel;
+	public AnalysisModelH getAnalysisModel() {
+		return analysisModelH;
 	}
 
-	public void setAnalysisModel(AnalysisModel analysisModel) {
-		this.analysisModel = analysisModel;
+	public void setAnalysisModel(AnalysisModelH analysisModelH) {
+		this.analysisModelH = analysisModelH;
 	}
 
-	public ConstitutiveModel getConstitutiveModel() {
+	public ConstitutiveModelH getConstitutiveModel() {
 		return constitutiveModel;
 	}
 
-	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+	public void setConstitutiveModel(ConstitutiveModelH constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
 	}
 
@@ -62,8 +71,47 @@ public class InsaneModel {
 	public void setIterativeStrategy(IterativeStrategy iterativeStrategy) {
 		this.iterativeStrategy = iterativeStrategy;
 	}
+
+
+  public ArrayList<Node> getInsaneNodeList() {
+    // TODO Auto-generated method stub
+    return this.insane_nodeList;
+  }
+
+
+  public ArrayList<Element> getInaneElementList() {
+    // TODO Auto-generated method stub
+    return insane_elementList;
+  }
 	
-	
+  public Node getNode(String a) {
+
+      Node node;
+      ListIterator<Node> nds = insane_nodeList.listIterator();
+      while (nds.hasNext()) {
+        node = nds.next();
+        if (node.getLabel().equals(a)) {
+          return (node);
+        }
+      }
+
+    return (null);
+  }
+
+  /**
+   * @return the degenerations
+   */
+  public ArrayList<Degeneration> getDegenerations() {
+    return Degenerations;
+  }
+
+
+  /**
+   * @param degenerations the degenerations to set
+   */
+  public void setDegenerations(ArrayList<Degeneration> degenerations) {
+    Degenerations = degenerations;
+  }
 	
 	
 	

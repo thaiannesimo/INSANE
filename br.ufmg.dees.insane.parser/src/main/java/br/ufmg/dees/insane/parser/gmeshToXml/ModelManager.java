@@ -1,11 +1,15 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -29,7 +33,7 @@ public class ModelManager {
 		this.geoFilePath = geoFilePath;
 		this.mshFilePath = geoFilePath.replace(".geo", ".msh");
 		this.infoFilePath = path_info;
-		
+		insaneModel = new InsaneModel();
 	}
 	
 	public void createMshFile() {
@@ -60,14 +64,13 @@ public class ModelManager {
 	}
 
 	public void fillInsaneModel() {
-		insaneModel = new InsaneModel();
 		this.fillConstitutiveAndAnalysisModel();
 		this.fillInsaneNodeList();
 		this.fillInsaneElementList();
 		this.fillInsaneLoadList();
 		this.fillIterativeStrategy();
 	}
-
+	
 	/**
 	 * Fills the PhysicalName of GmshModel list from msh file.
 	 * 
@@ -276,13 +279,18 @@ public class ModelManager {
 		try {
 
 			Reader.findLineThatStartsWith(br, "$Elements");
+			
 			String[] split = br.readLine().split(" ");
+			
 			int numEntityBlocks = Integer.parseInt(split[0]);
 			int numElements = Integer.parseInt(split[1]);
+			
 			gmshModel.setElements(new GmshElement[numElements]);
+			
 			// int minElementTag = Integer.parseInt(split[2]);
 			// int maxElementTag = Integer.parseInt(split[3]);
 			for (int i = 0; i < numEntityBlocks; i++) {
+			  
 				split = br.readLine().split(" ");
 				int entityDim = Integer.parseInt(split[0]);
 				int entityTag = Integer.parseInt(split[1]);
@@ -320,6 +328,7 @@ public class ModelManager {
 				int nodeLabel = insaneModel.getNodeList().size() + 1;
 				InsaneNode node = new InsaneNode(nodeLabel, gmshNode, insaneModel.getAnalysisModel());
 				insaneModel.getNodeList().add(node);
+				insaneModel.getInsaneNodeList().add(node.getNode());
 				fillNodesMap(nodeLabel, gmshNode.getTag());
 			}
 
@@ -328,33 +337,45 @@ public class ModelManager {
 		}
 	}
 
-	private void fillInsaneElementList() {
-		try {
+	
+	 private void fillInsaneElementList() {
+	    try {
 
-			GmshElement[] gmshElms = gmshModel.getElements();
-			for (int i = 0; i < gmshElms.length; i++) {
-				GmshElement gmshElm = gmshElms[i];
-				if (!gmshElm.getEntity().getElementType().getInsaneElement().isEmpty()) {
-					int elementLabel = insaneModel.getElementList().size() + 1;
-					InsaneElement insaneElm = new InsaneElement(elementLabel, gmshElm,
-							insaneModel.getConstitutiveModel(), insaneModel.getAnalysisModel());
-					setElementIncidence(insaneElm, gmshElm);
-					insaneModel.getElementList().add(insaneElm);
-				}
-			}
+	      GmshElement[] gmshElms = gmshModel.getElements();
+	      ArrayList<Degeneration> Degenerations = insaneModel.getDegenerations();
+	      
+	      for (int i = 0; i < gmshElms.length; i++) {
+	        
+	        GmshElement gmshElm = gmshElms[i];
+	        
+	        if (!gmshElm.getEntity().getElementType().getInsaneElement().isEmpty()) {
+	          int elementLabel = insaneModel.getElementList().size() + 1;
+	          
+	          InsaneElement insaneElm = new InsaneElement(elementLabel, gmshElm,
+	              insaneModel.getConstitutiveModel(), insaneModel.getAnalysisModel(), Degenerations);
+	          
+	          setElementIncidence(insaneElm, gmshElm);
+	          
+	          insaneModel.getElementList().add(insaneElm);
+	          insaneModel.getInaneElementList().add(insaneElm.getElement());
+	        }
+	      }
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+	    } catch (Exception e) {
+	      e.printStackTrace();
+	    }
+	  }
 
 	private void setElementIncidence(InsaneElement insaneElement, GmshElement gmshElement) {
+	  
 		GmshNode[] gmshIncidence = gmshElement.getNodes();
 		InsaneNode[] insaneIncidence = new InsaneNode[gmshIncidence.length];
+		
 		for (int i = 0; i < insaneIncidence.length; i++) {
 			int gmshIncidenceTag = gmshIncidence[i].getTag();
 			int insaneIncidenceTag = getInsaneNodeLabel(gmshIncidenceTag);
 			insaneIncidence[i] = insaneModel.getNodeList().get(insaneIncidenceTag - 1);
+			insaneElement.getElement().addNode(insaneModel.getNode(insaneIncidence[i].getLabelToString()));
 		}
 		insaneElement.setIncidence(insaneIncidence);
 	}
@@ -366,9 +387,9 @@ public class ModelManager {
 		DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
 		Document part = docBuilder.parse(new File(infoFilePath));
 		String amLabel = part.getElementsByTagName("GlobalAnalysisModel").item(0).getTextContent();
-		this.insaneModel.setAnalysisModel(AnalysisModel.BY_INSANE_NAME.get(amLabel));
+		this.insaneModel.setAnalysisModel(AnalysisModelH.BY_INSANE_NAME.get(amLabel));
 		String cmLabel = part.getElementsByTagName("GlobalConstitutiveModel").item(0).getTextContent();
-		this.insaneModel.setConstitutiveModel(ConstitutiveModel.BY_INSANE_NAME.get(cmLabel));
+		this.insaneModel.setConstitutiveModel(ConstitutiveModelH.BY_INSANE_NAME.get(cmLabel));
 		
 		} catch (ParserConfigurationException | SAXException | IOException e) {
 			e.printStackTrace();
