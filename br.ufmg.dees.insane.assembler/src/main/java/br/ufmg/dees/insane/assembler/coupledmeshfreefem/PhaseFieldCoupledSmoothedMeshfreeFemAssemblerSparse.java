@@ -352,5 +352,13 @@ public class PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse extends PhaseFi
     this.femAssembler = femAssembler;
   }
   
+  public IVector getPressureLoad() throws Exception {
+    IVector pressureLoad = this.femAssembler.getPressureLoad();
+    pressureLoad.add(super.getPressureLoad());
+       
+    //IVector pressureLoad = super.getPressureLoad();
+    return pressureLoad;
+  }
+  
 
 }

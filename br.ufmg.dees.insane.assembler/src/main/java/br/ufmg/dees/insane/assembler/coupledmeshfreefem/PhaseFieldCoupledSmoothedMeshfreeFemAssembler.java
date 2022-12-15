@@ -61,6 +61,15 @@ public class PhaseFieldCoupledSmoothedMeshfreeFemAssembler extends PhaseFieldSmo
     return pFfp;
   }
   
+  
+  public IVector getPressureLoad() throws Exception {
+    IVector pressureLoad = this.femAssembler.getPressureLoad();
+    pressureLoad.add(super.getPressureLoad());
+       
+    //IVector pressureLoad = super.getPressureLoad();
+    return pressureLoad;
+  }
+  
   @Override
   public void init() {
     super.init();

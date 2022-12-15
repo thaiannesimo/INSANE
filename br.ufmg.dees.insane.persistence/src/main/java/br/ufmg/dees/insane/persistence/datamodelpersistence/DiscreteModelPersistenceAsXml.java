@@ -125,6 +125,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -142,6 +143,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
@@ -668,17 +670,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           
         }
       } //End of <SupportNodesStrategiesList>
-
-      //Read the <ProblemDriver>
-      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
-        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
+      
+    //Read the <ProblemDriver>
+      OMElement xmlProblemDriver = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+      if (!(xmlProblemDriver == null)) {
+        text = xmlProblemDriver.getText().trim();
         ProblemDriver pbd = ProblemDriver.createInstance(text);
+        if(text.equals(PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad.class.getSimpleName())) {
+          OMElement pLoad = xmlProblemDriver.getFirstChildWithName(new QName(ns, "PressureLoad"));
+          text = pLoad.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+              ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) pbd).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            } 
+        }    
         if (pbd == null) {
           throw new Exception("Invalid ProblemDriver");
         }
         //Adding the problem driver to the discrete model
         this.discreteModel.setProblemDriver(pbd);
-
       } //End of <ProblemDriver>
 
       //Read the <GlobalAnalysisModel>

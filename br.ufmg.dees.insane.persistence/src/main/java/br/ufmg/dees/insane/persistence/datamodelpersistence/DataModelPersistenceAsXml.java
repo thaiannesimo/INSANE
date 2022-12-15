@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
@@ -192,15 +193,27 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 			//Setting the data model into the data manager
 			this.dataManager.setDataModel(this.dataModel);
-
-			//Reading <ProblemDriver>
-			if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
-				String pdLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
-				ProblemDriver pd = ProblemDriver.createInstance(pdLabel);
-				this.dataModel.addDiscreteModelParameters(DataModel.PROBLEM_DRIVER, pd);
-			} else {
-				throw new Exception("Invalid Problem Driver");
-			}
+		      
+    //Read the <ProblemDriver>
+      OMElement xmlProblemDriver = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+      if (!(xmlProblemDriver == null)) {
+        text = xmlProblemDriver.getText().trim();
+        ProblemDriver pbd = ProblemDriver.createInstance(text);
+        if(text.equals(PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad.class.getSimpleName())) {
+          OMElement pLoad = xmlProblemDriver.getFirstChildWithName(new QName(ns, "PressureLoad"));
+          text = pLoad.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+              ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) pbd).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            } 
+        }    
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
+        //Adding the problem driver to the discrete model
+        this.dataModel.addDiscreteModelParameters(DataModel.PROBLEM_DRIVER, pbd);
+      } //End of <ProblemDriver>
 
 			//Reading <GlobalAnalysisModel>
 			if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {

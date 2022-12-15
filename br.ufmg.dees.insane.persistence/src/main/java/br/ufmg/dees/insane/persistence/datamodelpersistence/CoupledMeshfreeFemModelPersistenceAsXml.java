@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -56,6 +57,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dVoronoiStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
@@ -462,6 +464,17 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         if (!(xmlElement == null)) {
           text = xmlElement.getText().trim();
           ProblemDriver pr = ProblemDriver.createInstance(text);
+          
+          if(text.equals(PhaseFieldPhysicallyNonLinearPressureLoad.class.getSimpleName())) {
+            OMElement pLoad = xmlElement.getFirstChildWithName(new QName(ns, "PressureLoad"));
+            text = pLoad.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                ((PhaseFieldPhysicallyNonLinearPressureLoad) pr).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+              } 
+          }
+          
           elm.setMyProblemDriver(pr);
         } // end of Read "<ProblemDriver>"
 
@@ -628,9 +641,19 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 //      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
       OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
       //Read the <ProblemDriver>
-      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
-        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
+      OMElement xmlProblemDriver = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+      if (!(xmlProblemDriver == null)) {
+        text = xmlProblemDriver.getText().trim();
         ProblemDriver pbd = ProblemDriver.createInstance(text);
+        if(text.equals(PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad.class.getSimpleName())) {
+          OMElement pLoad = xmlProblemDriver.getFirstChildWithName(new QName(ns, "PressureLoad"));
+          text = pLoad.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+              ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) pbd).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            } 
+        }    
         if (pbd == null) {
           throw new Exception("Invalid ProblemDriver");
         }

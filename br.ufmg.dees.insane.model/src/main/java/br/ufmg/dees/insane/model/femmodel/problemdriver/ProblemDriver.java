@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.GeometricallyNonlin
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
@@ -680,6 +681,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(PhaseFieldPhysicallyNonLinearSmoothedPim.class.getSimpleName())) {
       return new PhaseFieldPhysicallyNonLinearSmoothedPim();
+    }
+    if (s.equals(PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad.class.getSimpleName())) {
+      return new PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad();
     }
     if (s.equals(GeometricallyNonlinearTotalLagrangianSmoothedPim.class.getSimpleName())) {
         return new GeometricallyNonlinearTotalLagrangianSmoothedPim();

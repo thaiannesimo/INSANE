@@ -184,7 +184,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfDeformations(SmoothingDomain smoothDom) throws Exception {
+  protected IVector calculatesPfDeformations(SmoothingDomain smoothDom) throws Exception {
     
     //The general support domain of the smoothing domain
     SupportDomain sd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
@@ -240,6 +240,23 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     }
     
     return (elmNodeStateVariables);
+  }
+  
+  /**
+   * Returns the reduced phase-field gradient (nabla phi) to be used in 
+   * the method getPfF.
+   * @param am The analysis model.
+   * @param e The vector obtained with calculatesPfGradients method. This vector
+   * is composed by [phi phi_x phi_y] for a 2D analysis.
+   * @return The reduced phase field gradient [phi_x phi_y] 
+   */
+  public IVector getReducedPhaseFieldDeformations(AnalysisModel am, IVector e) {
+    int dim = am.getDominion();
+    IVector nablaPhi = new IVector(dim);
+    for (int i=0; i<dim; i++) {
+      nablaPhi.setElement(i, e.getElement(i+1));
+    }
+    return nablaPhi;
   }
   
 

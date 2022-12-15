@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -91,19 +92,25 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       Assembler a = null;
       if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
-        if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
+        if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) {
           if (dmP.getSolution().getSolverType().getIndex() == 200) {
             a = new PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse();
           } else {
             a = new PhaseFieldCoupledSmoothedMeshfreeFemAssembler();
           }
-        } else {
+        } else if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse();
+          } else {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssembler();
+          }
+        } else {        
           if (dmP.getSolution().getSolverType().getIndex() == 200) {
             a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
           } else {
             a = new CoupledSmoothedMeshfreeFemAssembler();
           }         
-        }
+        }       
       } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
           if (dmP.getSolution().getSolverType().getIndex() == 200) {

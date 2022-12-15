@@ -1,9 +1,12 @@
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -318,8 +321,29 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
       pv.addPointValue((int) value);
     }
   }
-
-
   
+  
+  public IVector getPressureLoad() throws Exception {
+    IVector pressureLoad = new IVector(this.getSizeOfXu());
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    
+    //ArrayList <Element> eWithPressure = new ArrayList<Element>();
+    while (elements.hasNext()) {
+      Element e = elements.next();
+      int[] redEquations = this.getElementEquations(e);
+      IVector ePressureLoad = ((PhaseFieldPhysicallyNonLinearPressureLoad) e.getProblemDriver()).getPressureLoad(e);
+      
+      e.setElementValues("PressureLoad", ePressureLoad);      
+      for (int i = 0; i < e.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          pressureLoad.setElement(a - 1, pressureLoad.getElement(a - 1) + ePressureLoad.getElement(i));
+        }
+      }
+    }
+    
+    return pressureLoad;
+  }
+
 
 }

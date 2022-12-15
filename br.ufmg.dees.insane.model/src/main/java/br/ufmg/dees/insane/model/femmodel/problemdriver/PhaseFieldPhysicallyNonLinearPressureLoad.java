@@ -119,7 +119,7 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 				aux4.mul(matrixBred.transpose3(), displacement);
 				aux3.mul(aux4, shapeFunction);
 				
-				//aux3.scale(-1.0);  //positive or negative PF residual sign   
+				aux3.scale(-1.0);  //positive or negative PF residual sign   
 				aux3.scale(this.pLoad); 
 				      
 				aux.add(aux3); //only Elements where we previously added PressureLoad
@@ -135,5 +135,47 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		}
 		return res;
 	}
+	
+  public IVector getPressureLoad(Element e) throws Exception {
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    Shape shape = e.getShape();
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    IVector ePressureLoad = new IVector(e.getNumberOfDegreesOfFreedom());
+    
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
+      IVector nablaPhi = this.getReducedPhaseFieldGradient(analysisModel, def);
+      
+      double norm = nablaPhi.norm();
+      if (!(norm == 0)) {
+        nablaPhi.scale(1 / norm);
+      }
+      
+      IVector dirX = shapeFunction.scale2(nablaPhi.getElement(0));
+      IVector dirY = shapeFunction.scale2(nablaPhi.getElement(1));
+      IVector dirXY = new IVector(dirX.getSize() + dirY.getSize());
+      
+      for (int i = 0; i < shapeFunction.getSize(); i++) {
+        dirXY.setElement(2*i, dirX.getElement(i));
+        dirXY.setElement(2*i+1, dirY.getElement(i));
+      }
+      
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      dirXY.scale(intFactor * weight * jac * coeff);
+      ePressureLoad.add(dirXY);
+    }
+    
+    ePressureLoad.scale(this.getPressureLoadValue());//Pressure
+    ePressureLoad.scale(-1.0);
+    return ePressureLoad;   
+  }
 	
 }
