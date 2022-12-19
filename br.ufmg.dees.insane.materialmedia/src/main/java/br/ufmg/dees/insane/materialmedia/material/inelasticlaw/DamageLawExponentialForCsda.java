@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+
 import java.io.Serializable;
 
 /**
@@ -420,6 +422,14 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
     double w = 0.0;
 
     if (eps >= rsd) {
+
+//      try {
+//        Thread.sleep(10000);  // 10seg
+//      } catch (InterruptedException e) {
+//        // TODO Auto-generated catch block
+//        e.printStackTrace();
+//      }
+      System.out.println("   >>>>  transitioned to strong discont. regime  <<<<");
       setStrongDiscontRegime(true);
       return getDamageForStrongDiscontRegime(eps);
     }
@@ -595,14 +605,16 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    */
   public void setBifurcation(double hcrit, double eps) {
-    double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);
+    double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);     // "A", from Oliver et al.(1990); l = characteristic lenght
     double q = ro * Math.exp(c * (1.0 - (eps / ro)));
     this.setRb(eps);
+    
     this.setQb(q);
     this.setBifurcationRegime(true);
-    double intrinsicH = -1.0 * ro * q / gf;
+    double intrinsicH = -1.0 * ro * q / gf;            // intrinsicH = H*(qB) ; hcrit = H
     if (Math.abs(hcrit / intrinsicH) > k) {
       // weak discontinuity regime:
+      System.out.println("  >>>> weak discontinuity regime");
       this.setHb(Math.abs(hcrit / intrinsicH));
       this.setQsd(beta * q);
       double ratio = (hb - k) / (qb - qsd);
@@ -612,11 +624,38 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
     } else {
       // strong discontinuity regime:
       this.setStrongDiscontRegime(true);
+      System.out.println("  >>>> direct in Strong discont. regime ....");
       this.setHb(k);
       this.setQsd(q);
       this.setRsd(eps);
     }
     this.setH(hb);
   }
+  
+  
+  
+  /**
+   * Sets bifurcation and store relevant values of bifurcation time.
+   * @param hcrit A double with the critical hardening modulus from bifurcation analysis.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   */
+  public void setBifurcation(double eps) {
+    double r = eps;
+    double hcrit = 0;
+
+//    double cptA = 1.0 / ((gf / (ro * ro * l)) - 0.5);             // "A", from Oliver et al.(1990); l = characteristic lenght
+//    hcrit = 2.0 * l * r * Math.exp(cptA * (1.0 - (r / ro)));      // H = q'(r)
+//    hcrit = hcrit * (4.0*ro*gf + l*r*r*r - 6.0*gf*r) / Math.pow((l*r*r - 2.0*gf), 2.0);
+    
+    double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);     // "A", from Oliver et al.(1990); l = characteristic lenght
+    double q = ro * Math.exp(c * (1.0 - (eps / ro)));
+    double intrinsicH = -1.0 * ro * q / gf;            // intrinsicH = H*(qB)
+//    hcrit = (0.1 * l) * intrinsicH;                   // hcrit = H = h.H* ; arbitrado h = 0.1*l
+    hcrit = (0.5 * l) * intrinsicH;                   // hcrit = H = h.H* ; arbitrado h = 0.5*l
+    
+    this.setBifurcation(hcrit, r);
+    
+  }
+  
 
 }

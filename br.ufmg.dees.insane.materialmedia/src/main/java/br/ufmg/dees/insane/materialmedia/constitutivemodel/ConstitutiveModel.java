@@ -197,6 +197,23 @@ public abstract class ConstitutiveModel {
   }
 
   /**
+   * Mounts the tangent constitutive tensor for the informed internal variable.
+   * 
+   * @param am The analysis model of the constitutiveModel owner.
+   * @param mat The material of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
+   * @return The tangent constitutive tensor for the informed internal variable.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
+   */
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+  
+  
+  /**
    * Mounts the tangent constitutive matrix for the informed internal variable.
    * 
    * @param cpm The continuous point model of the constitutiveModel owner.

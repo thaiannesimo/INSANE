@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.io.IOException;
+
 /**
  * A class representing the cartesian parametrization technique for strain localization analysis.
  * @author Lucas Fioresi
@@ -65,6 +67,11 @@ public class CartesianParametrization extends AcousticTensorBased {
     boolean incipientWeakDiscontinuity;
     incipientWeakDiscontinuity = this.checkFaceWithXConstant(ct);
     if (incipientWeakDiscontinuity) {
+//      try {
+//        System.in.read();
+//      } catch (IOException e) {
+//        e.printStackTrace();
+//      }
       double y = auxDirection.getElement(0);
       double z = auxDirection.getElement(1);
       surfaceDirection.setElement(0, 1);

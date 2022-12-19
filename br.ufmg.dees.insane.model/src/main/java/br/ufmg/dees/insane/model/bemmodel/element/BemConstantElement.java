@@ -348,6 +348,32 @@ public class BemConstantElement extends BemElement {
 
   }
 
+  
+  public double getElementMeanLengthOfSidesHexahedral() {
+
+    double meanLength = 0.0;
+    meanLength = meanLength + geometricIncidences.get(0).getNode().getPoint().distance(geometricIncidences.get(1).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(1).getNode().getPoint().distance(geometricIncidences.get(2).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(2).getNode().getPoint().distance(geometricIncidences.get(3).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(3).getNode().getPoint().distance(geometricIncidences.get(0).getNode().getPoint());
+    
+    meanLength = meanLength + geometricIncidences.get(4).getNode().getPoint().distance(geometricIncidences.get(5).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(5).getNode().getPoint().distance(geometricIncidences.get(6).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(6).getNode().getPoint().distance(geometricIncidences.get(7).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(7).getNode().getPoint().distance(geometricIncidences.get(4).getNode().getPoint());
+
+    meanLength = meanLength + geometricIncidences.get(0).getNode().getPoint().distance(geometricIncidences.get(4).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(1).getNode().getPoint().distance(geometricIncidences.get(5).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(2).getNode().getPoint().distance(geometricIncidences.get(6).getNode().getPoint());
+    meanLength = meanLength + geometricIncidences.get(3).getNode().getPoint().distance(geometricIncidences.get(7).getNode().getPoint());
+
+    meanLength = meanLength / 12.0;
+
+    return meanLength;
+  }
+  
+  
+  
   @Override
   public double getMinDistanceToAnIncidenceOrBoundaryPoint(IPoint3d point) {
 

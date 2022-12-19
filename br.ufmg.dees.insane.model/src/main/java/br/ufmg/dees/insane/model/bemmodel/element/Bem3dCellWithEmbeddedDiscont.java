@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -243,10 +245,30 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
       BemDegenerationForCsda dgn = new BemDegenerationForCsda();
       dgn.setOriginalLabel("BEMDegenerationForCSDA");
       Representation rep = new Representation(cm, am);
-      dgn.setMaterial(mat);
+
+//---------------------------------------------------------      
+      Material mater = null;
+      String label = mat.getLabel();
+      mater = Material.createInstance(label);
+      InelasticLaw dgLaw = new DamageLawExponentialForCsda();
+      mater.setMaterialValues(mat.getMaterialValues());
+      mater.setDamageLaw(dgLaw);
+      double beta = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getBeta();
+      double gf = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getGf();
+      double k = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getK();
+      double ro = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getRo();
+      ((DamageLawExponentialForCsda) mater.getDamageLaw()).setBeta(beta);
+      ((DamageLawExponentialForCsda) mater.getDamageLaw()).setGf(gf);
+      ((DamageLawExponentialForCsda) mater.getDamageLaw()).setK(k);
+      ((DamageLawExponentialForCsda) mater.getDamageLaw()).setRo(ro);
+      dgn.setMaterial(mater);
+//---------------------------------------------------------
+      
+//      dgn.setMaterial(mat);
       rep.setCartesianCoords(this.getIncidence().get(0).getNode().getPoint());
       dgn.setRepresentation(rep);
       dgn.init(this.getInitialLocBandwidth());
+      dgn.specificDamageVariablesInit();          // added dez22
 
       ((BemNode) this.getIncidence().get(0).getNode()).setDgn(dgn);
 
@@ -568,7 +590,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
    * @return A double.
    */
   public double getInitialLocBandwidth() {
-    return (this.getElementMeanLengthOfSides());
+    return (this.getElementMeanLengthOfSidesHexahedral());
   }
 
 
@@ -577,7 +599,7 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
     setGeomIncOfDiscontFinalFace();
     
     if (model.getCellsList().size() == model.getActivableCellsDiscont().size()) {
-//      return;
+      return;
     }
     // para cada célula do modelo
     for (BemElement cell : model.getCellsList()) {
