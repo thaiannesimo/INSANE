@@ -835,8 +835,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
 
 
-
-
 //// ********************************************************************************************
 //// linha 565            
 //// Temporário, apenas para o modelo de viga simples. Fixa direção da normal à descontinuidade. 
