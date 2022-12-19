@@ -386,20 +386,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
       // Percorre os nós do elemento
       for (int j = 0; j < conectedNodes.size(); j++) {
-//        ElementNode node = conectedNodes.get(j);
-      
-      
-      
-//      // ArrayList<Element> nodalCloud = (ArrayList<Element>)
-//      // newElmNode.getNode().getNodeValues().get(Node.CLOUD);
-//      for (int i = 0; i < nodalCloud.size(); i++) {
-//        Element elm = nodalCloud.get(i);
-//        ArrayList<ElementNode> incidence = elm.getIncidence();
-//
-//        System.out.println("Elemento: " + elm.getLabel());
-//
-//        for (int j = 0; j < incidence.size(); j++) {
-//          Node n = incidence.get(j).getNode();
         ElementNode n = conectedNodes.get(j);
           String label = n.getLabel();
 
@@ -428,7 +414,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
             }
           }
-//        }
+
       }
     } else if (propagDirection == 2 || propagDirection == 3) {
       nextNode = maxDmgElmNode.getNode();
@@ -650,7 +636,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
     }
 
-     //verifica se após a redefinição da nuvem o nó ficou sem elementos asoociados a ele.
+     //verifica se após a redefinição da nuvem o nó ficou sem elementos associados a ele.
      //neste caso o nó não tem incidencia em elemento nenhum da malha e deve ser removido do modelo
      if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
        this.getNodesList().remove(node);
@@ -1390,7 +1376,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       double angle = getAngle(deltaY, deltaX);
       double deltaAngle = 90.0;
 
-      if (angle > (referenceAngle - deltaAngle) && angle < (referenceAngle + deltaAngle)) {
+      if (angle >= (referenceAngle - deltaAngle) && angle <= (referenceAngle + deltaAngle)) {
 
         double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
 
