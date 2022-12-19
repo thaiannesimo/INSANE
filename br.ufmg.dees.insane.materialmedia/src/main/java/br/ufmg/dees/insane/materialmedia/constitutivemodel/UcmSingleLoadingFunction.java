@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.BemSolidElasticity;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
@@ -153,7 +154,9 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
   @Override
   public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
-    secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
+    if (!(am instanceof BemSolidElasticity)) {
+      secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
+    }
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);

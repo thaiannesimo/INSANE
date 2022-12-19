@@ -925,15 +925,15 @@ public class BemImplicit extends BemAssembler {
           }
           //*********************************
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-          Boolean activable = false;
-          if (model.getActivableCellsDiscont().contains(nodeElements.get(0))) {
-            activable = true;
-          }
+//          Boolean activable = false;
+//          if (model.getActivableCellsDiscont().contains(nodeElements.get(0))) {
+//            activable = true;
+//          }
                    
-//          if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
-//              || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
           if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
-              || (activable && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+              || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+//          if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
+//              || (activable && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
 
             ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
             
@@ -962,7 +962,7 @@ public class BemImplicit extends BemAssembler {
                 }
                 ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
 //                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
-                ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);  
+//                ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);  
               }
             }
           }
@@ -1068,18 +1068,19 @@ public class BemImplicit extends BemAssembler {
           final int bLimit = n * nodesPerThread;
           final int uLimit;
           if (n == numberOfThreads - 1) {
-            uLimit = bLimit + nodesPerThread + remainder - 1;
+            uLimit = bLimit + nodesPerThread + remainder;
           } else {
-            uLimit = bLimit + nodesPerThread - 1;
+            uLimit = bLimit + nodesPerThread;
           }
           
           threads[n] = new Thread() {
             public void run() {
-              int check = 0;
-              int iter = 1;
-              for (BemNode bn : functionalNodesList) {
-                
-                if (bLimit <= check && check <= uLimit) {
+              //int check = 0;
+              //int iter = 1;
+              for (int i = bLimit; i < uLimit; i++) {
+              //for (BemNode bn : functionalNodesList) {
+                BemNode bn = functionalNodesList.get(i);
+                //if (bLimit <= check && check <= uLimit) {
                   IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
                   IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
                   IVector nodalS = nodalE; //. inicializa
@@ -1103,14 +1104,14 @@ public class BemImplicit extends BemAssembler {
                   }
                   // ------------------
                   ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-                  Boolean activable = false;
-                  if (model.getActivableCellsDiscont().contains(nodeElements.get(0))) {
-                    activable = true;
-                  }
-//                  if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
-//                      || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+//                  Boolean activable = false;
+//                  if (model.getActivableCellsDiscont().contains(nodeElements.get(0))) {
+//                    activable = true;
+//                  }
                   if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
-                      || (activable && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+                      || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
+//                  if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
+//                      || (activable && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
                     try {
                       ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
                     } catch (Exception e) {
@@ -1132,15 +1133,15 @@ public class BemImplicit extends BemAssembler {
                         }
                         ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
 //                        setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
-                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);
+//                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);
                       }
                     }
                   }
                   // ------------------
                   vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-                }          
-                check++;
-                iter++;
+//                } // end if (bLimit <= check && check <= uLimit)         
+//                check++;
+//                iter++;
               } //. end loop for
             } //. end run
           }; //. new Thread
