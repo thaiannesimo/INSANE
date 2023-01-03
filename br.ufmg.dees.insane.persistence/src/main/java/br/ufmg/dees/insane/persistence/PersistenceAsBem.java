@@ -598,24 +598,26 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
 
           
           if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
-            out.write("   Geometric Incidences:\n");
+//            out.write("   Geometric Incidences:\n");
+//            for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
+//              if (j == 0) {
+//                out.write(" \t [" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
+//              } else {
+//                out.write("-[" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
+//              }
+//            }
+//            out.write(")\n");
+            
+            out.write("   Geometric Incidences: ");
             for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
-//              out.write("     " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")   ");
-//              j++;
-//              out.write(" \t" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ", "
-//                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getZ() + ")\n");
               if (j == 0) {
-                out.write(" \t [" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
+                out.write("( " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel());
               } else {
-                out.write("-[" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + "]");
+                out.write("|" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel());
               }
             }
-            out.write(")\n");
+            out.write(" )\n");
+            
           }
 
           out.write("   Discontinuity activated =   >>>  "
@@ -705,11 +707,11 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
               for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
                 out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
               }  
-            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-              out.write("\n   Affected incidences =");
-              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
-              }
+//            } else if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
+//              out.write("\n   Affected incidences =");
+//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+//                out.write("  " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+//              }
             }
 
             out.write("\n   Geometric Grad vector = "
@@ -775,18 +777,21 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
 
         if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
           double dam = (double) elem.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
-          if (dam != 0.0) {
+          if (dam != 0.0 && !((DamageLawExponentialForCsda) ((BemModel) model).getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime()) {
             // damage != 0 => inelastic or weak or strong disc.
-
+            ((DamageLawExponentialForCsda) ((BemModel) model).getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
             if (((DamageLawExponentialForCsda) ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getMaterial().getDamageLaw()).getStrongDiscontRegime()) {
-              out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Bifurcation achieved >>> Strong Discont. Regime");
+              out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Bifurcation achieved >>> Strong Discont. Regime  |");
             } else if (((DamageLawExponentialForCsda) ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getMaterial().getDamageLaw()).getBifurcationRegime()) {
-              out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Bifurcation achieved >>> Weak Discont. Regime");
+              out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Bifurcation achieved >>> Weak Discont. Regime  |");
             } else {
               IVector damg = (IVector) elem.getDegenerations().get(0).getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES);
               out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Inelastic Regime,  damage =" + fmt.format(damg.getElement(0)) + "\n");
             }
-          }              
+          }
+          if (dam != 0.0 && ((DamageLawExponentialForCsda) ((BemModel) model).getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime()) {
+            out.write("\n  ****** CELL:  " + elem.getLabel() + " -> Direct Strong Discont. Regime  |");            
+          }
         }
         
         if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus() && elem instanceof Bem3dCellWithEmbeddedDiscont) {
@@ -809,12 +814,12 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
 //              }
 //            }
 //            out.write(")\n");
-            out.write("   Geometric Incidences:  ");
+            out.write("   Geometric Incidences: ");
             for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
               if (j == 0) {
                 out.write("( " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel());
               } else {
-                out.write(" - " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel());
+                out.write("|" + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel());
               }
             }
             out.write(" )\n");
