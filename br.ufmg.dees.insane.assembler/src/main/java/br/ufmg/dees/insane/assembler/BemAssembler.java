@@ -304,79 +304,61 @@ public abstract class BemAssembler implements Assembler {
     if (matObj.exists()) {
       assemble = false;
     }
-
+    
     if (assemble) {
       final HashMap<String, IMatrix> matrices = initMatrices();
       BemModel model = ((BemModel) getModel());
       int numCollocationNodes = getNumberOfCollocationNodes();
-
       if (numberOfThreads == 1 || numCollocationNodes < numberOfThreads) {
-
         // (* Only one thread for all collocation nodes. *)
-
         for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
           final BemNode ccp = (BemNode) nl.next();
           if (getCollocationPointCondition(ccp)) {
-
             assembleMatricesRowsForGivenNode(matrices, ccp);
             print("CP: " + ccp.getLabel() + " ...[ok] \n");
-
           }
         }
-
       } else {
-
         // (* Multiple threads. *)
-
         int nodesPerThread = numCollocationNodes / numberOfThreads;
         int remainder = numCollocationNodes % numberOfThreads;
-
         Thread[] threads = new Thread[numberOfThreads];
-
         for (int n = 0; n < numberOfThreads; n++) {
-
           final int bLimit = n * nodesPerThread;
-
           final int uLimit;
           if (n == numberOfThreads - 1) {
-            uLimit = bLimit + nodesPerThread + remainder - 1;
+            uLimit = bLimit + nodesPerThread + remainder;// - 1;
           } else {
-            uLimit = bLimit + nodesPerThread - 1;
+            uLimit = bLimit + nodesPerThread;// - 1;
           }
-
           threads[n] = new Thread() {
-
-            public void run() {
-              int check = 0;
-              int iter = 1;
-              for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
-                final BemNode ccp = (BemNode) nl.next();
-
-                if (BemAssembler.this.getCollocationPointCondition(ccp)) {
-
-                  if (bLimit <= check && check <= uLimit) {
-
-                    BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
-                    //                  BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
-                    BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
-
-                    if (iter <= nodesPerThread) {
-                      int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
-                      BemAssembler.this.print(" <=> +-" + a + "% of 1st thread\n");
-                    } else {
-                      BemAssembler.this.print("\n");
-                    }
-
-                  }
-
-                  check++;
-                  iter++;
-                }
+          public void run() {
+            //int check = 0;
+            //int iter = 1;
+            ArrayList<Node> nl = BemAssembler.this.getModel().getNodesList();
+            for (int node = bLimit; node < uLimit; node++) {
+              //for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
+              //final BemNode ccp = (BemNode) nl.next();
+              final BemNode ccp = (BemNode) nl.get(node);
+              if (BemAssembler.this.getCollocationPointCondition(ccp)) {
+                //if (bLimit <= check && check <= uLimit) {
+                BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
+                //BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
+                BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
+//              if (iter <= nodesPerThread) {
+//                //int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
+//                int a = 100 - (100 * (uLimit - iter) / (nodesPerThread));
+//                BemAssembler.this.print(" <=> +-" + a + "% of 1st thread\n");
+//              } else {
+//                BemAssembler.this.print("\n");
+//              }
+//              }
+//              check++;
+//              iter++;
               }
             }
-
+          }
           };
-
         }
 
         try {
