@@ -257,10 +257,12 @@ public class Bem3dCellWithEmbeddedDiscont extends BemConstantElement {
       double gf = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getGf();
       double k = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getK();
       double ro = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getRo();
+      boolean directStrgReg = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getDirectStrongDiscontRegime();
       ((DamageLawExponentialForCsda) mater.getDamageLaw()).setBeta(beta);
       ((DamageLawExponentialForCsda) mater.getDamageLaw()).setGf(gf);
       ((DamageLawExponentialForCsda) mater.getDamageLaw()).setK(k);
       ((DamageLawExponentialForCsda) mater.getDamageLaw()).setRo(ro);
+      ((DamageLawExponentialForCsda) mater.getDamageLaw()).setDirectStrongDiscontRegime(directStrgReg);
       dgn.setMaterial(mater);
 //---------------------------------------------------------
       
