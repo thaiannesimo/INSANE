@@ -544,9 +544,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception An Exception can be thrown
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
+    
     elementRoot = readXmlFile(fileName);
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
+    
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
@@ -575,9 +577,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillMfreeNodesListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
     }
+    
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
     fillElementsListFromFile(fileName);
+    
     if (model instanceof XFemModel) {
       fillGeometryDescriptionFromFile(fileName);
       fillGeometryEntityListFromFile(fileName);

@@ -24,35 +24,8 @@ public class GmeshFileGenerator {
   public static final String SIGMA_XY = "SigmaXY";
   public static final String SIGMA_YX = "SigmaYX";
   
-
-  public static void main(String[] args) {
-    
-    String path = "D:\\UFMG\\Doutorado Saulo\\Desenvolvimento\\Aquivos de Teste\\";
-    
-    int sizeFator = 10;
-    double minAggregateSize = 4.75;
-    double maxAggregateSize = 12.5;
-    double specimenSize = maxAggregateSize*sizeFator;
-
-    double fullerExp = 0.7909;
-    double particleFraction = 0.45;
-
-    double distributionFactor = 0.2;
-    String particleType = ParticleGenerator.CIRCULAR;    
-    String distributionType = ParticleGenerator.CONTINUOUS;
-    
-    RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
-        distributionFactor, particleType, distributionType);
-    
-    path = path+"test_ssc.geo";
-    double[] p = {-1.0, 1.5e-4};
-  
-      
-  }
-  
-
-  
-  public static void generateGmeshFile(RVE rve, SetUpXMLFile setup, String path, String test, double[] p) {
+ 
+  public static void generateGmeshFile(RVE rve, SetUpXMLFile setup, String path, String test) {
     
     try {
       
@@ -74,7 +47,7 @@ public class GmeshFileGenerator {
       insertPhysicalGroupSurface(Integer.toString(rve.getNumberOfParticles()+1), fileWriter, tagDegMatrix);
       
       insertPhysicalGroupBoundaryConditions(fileWriter, rve, test);
-      insertPhysicalGroupEVRLoad(fileWriter, rve, test, p);
+      insertPhysicalGroupEVRLoad(fileWriter, rve, test, setup);
       
       // Closing the file writer
       fileWriter.flush();
@@ -86,7 +59,7 @@ public class GmeshFileGenerator {
     }
   }
   
-  public static void insertPhysicalGroupEVRLoad(FileWriter fileWriter, RVE rve, String test, double[] p) {
+  public static void insertPhysicalGroupEVRLoad(FileWriter fileWriter, RVE rve, String test, SetUpXMLFile setup) {
     
     int ref = rve.getNumberOfParticles();
     String nodeControl = "";
@@ -96,8 +69,8 @@ public class GmeshFileGenerator {
     switch (test) {
       case GmeshFileGenerator.SIGMA_X:
         nodeControl = Integer.toString(ref + 4);
-        loadTag = "NodeLoad: " + p[0] +" 0.0";
-        controlTag = "NodeControl: x " + p[1];
+        loadTag = "NodeLoad: " + setup.getNodeLoad() + " 0.0";
+        controlTag = "NodeControl: x " + setup.getLoadFactor();
         break;
     }
     

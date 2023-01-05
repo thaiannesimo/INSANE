@@ -1,10 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
-
-import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
@@ -12,15 +9,11 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackF
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.Wu2017LinearEnergeticFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.WuXiCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
-import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
-import br.ufmg.dees.insane.parser.gmeshToXml.InsaneModel;
 import br.ufmg.dees.insane.parser.gmeshToXml.ModelManager;
 import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
-import br.ufmg.dees.insane.parser.gmeshToXml.XmlWritter;
 import br.ufmg.dees.insane.parser.gmeshfilegenerator.GmeshFileGenerator;
 import br.ufmg.dees.insane.parser.parserRVE.RVE;
-import br.ufmg.dees.insane.persistence.GmeshFileToXml;
-
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
@@ -37,28 +30,49 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class SuccessiveEVRProcesses {
 
+  
   public static void main(String[] args) {
     
-    // TODO Auto-generated method stub
-    
+    // Endereços
     String path = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\";
     String resultFile = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\Cabeçalho.xml";
+    String path_geo = path+"test_ssc2.geo";
+    String file = path +"teste_05_01_23.xml";
     
-    SetUpXMLFile setup = new SetUpXMLFile();
+    // Configuração dos EVRs
+    int sizeFator = 5;
+    double minAggregateSize = 2.36;
+    double maxAggregateSize = 4.75;
+    double specimenSize = maxAggregateSize*sizeFator;
+    
+    // Configuração da curva de distribuição
+    double fullerExp = 0.7909;
+    double particleFraction = 0.30;
+    double distributionFactor = 0.05;
+    String particleType = ParticleGenerator.CIRCULAR;
+    String distributionType = ParticleGenerator.CONTINUOUS;
+    
+    //Gera o EVR
+    RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
+        distributionFactor, particleType, distributionType);
+    double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
+    System.out.println(l0_matrix);
+    
+    // Configura o MOdelo MEF    
+    SetUpXMLFile setup = new SetUpXMLFile();    
     setup.setPath(resultFile);
+    setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
+    setup.setGlobalAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
     setup.setAgregateDegLabel("Aggregate");
     setup.setMatrixDegLabel("Matrix");
-    
-    GmeshFileToXml handlerFile = new GmeshFileToXml();
-    handlerFile.setSetup(setup);
-    handlerFile.init();
-    
-    // Configuração do modelo numerico
     setup.setSolution("PhaseFieldStaticEquilibriumPath");
     setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
-    
+    setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
+    setup.setConstitutiveModel("StgPfIsotropicConstModel");
+    setup.setLoadFactor(1.3e-4);
+    setup.setNodeLoad(1.0);
+
     // Definição dos materiais
-    
     ArrayList<Material> materials = new ArrayList<Material>();
     HashMap<String, Double> parametersGCF = new HashMap<>();
     HashMap<String, Double> agregParametersEDF = new HashMap<>();
@@ -72,7 +86,6 @@ public class SuccessiveEVRProcesses {
     matrixParametersEDF.put(Concrete.F_T, 3.48);
     
     // Definição do material que representa o agregado
-    
     double elasticity = 100000.0;
     double poisson = 0.2;
     double l0 = 18.75;
@@ -93,7 +106,7 @@ public class SuccessiveEVRProcesses {
     // definição do material que representa a Matriz
     elasticity = 21876.0;
     poisson = 0.18;
-    l0 = 2;
+    l0 = l0_matrix;
     gf = 0.018;
     
     PhaseFieldMaterial matrix = new PhaseFieldMaterial(elasticity, poisson, l0, gf);
@@ -126,88 +139,40 @@ public class SuccessiveEVRProcesses {
     degenerations.add(dg_matrix);
   
     setup.setDegenerations(degenerations);
-    
-    // Configuração dos EVRs
-    int sizeFator = 5;
-    double minAggregateSize = 2.36;
-    double maxAggregateSize = 4.75;
-    
-    double specimenSize = maxAggregateSize*sizeFator;
-
-    double fullerExp = 0.7909;
-    double particleFraction = 0.30;
-
-    double distributionFactor = 0.05;
-    String particleType = ParticleGenerator.CIRCULAR;
-    String distributionType = ParticleGenerator.CONTINUOUS;
-    
-    RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
-      distributionFactor, particleType, distributionType);
-    
+       
     //ajuste da malha
-    
-    String path_geo = path+"test_ssc2.geo";
-    String path_info = path + "setup.xml-info";
-    double[] p = {1.0, 1.5e-4};
-    GmeshFileGenerator.generateGmeshFile(rve, setup,path_geo, GmeshFileGenerator.SIGMA_X, p);
-    
-    ModelManager manager = new ModelManager(path_geo, path_info);
-    
-    manager.createMshFile();
-    manager.fillGmshModel();
-    manager.getInsaneModel().setDegenerations(degenerations);
-    manager.fillInsaneModel();
-    InsaneModel model =  manager.getInsaneModel();
-    
-    
-    setup.setModelInsane(model);
-    handlerFile.fillInsaneXmlHeader();
-    
-    
-    XmlWritter writter = new XmlWritter(manager.getInfoFilePath(), manager.getInsaneModel());
-    writter.writeXml();
-    
-    System.out.println("L0 = " + rve.getCharacteristicSpacingBetweenAggregates());
-    
-    
-    
-    // Lsta de Distribuição dos Grãos
-    //LinkedList<double[]> distrib= new LinkedList<double[]>();
-    
-    // Blank workbook
-    //XSSFWorkbook workbook = new XSSFWorkbook();
-    // Creating a blank Excel sheet
-    //XSSFSheet sheet = workbook.createSheet("EVR");
-    //int cellnum = -1;
-    
-    //for (int i = 0; i < 5; i++) {
-      //RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
-          //distributionFactor, particleType, distributionType);
-      
-      //distrib.add(rve.getDistributionOfSpacesBetweenParticles());
-      
-      //};
-      
-      //persistEVRStatistics(distrib, path +"Statistica.xlsx");
 
+    GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, GmeshFileGenerator.SIGMA_X);
+    ModelManager manager = new ModelManager(path_geo, setup);
     
-    //RVE rve = new RVE(specimenSize, minAggregateSize, maxAggregateSize, fullerExp, particleFraction,
-    //    distributionFactor, particleType, distributionType);
+    manager.setInsaneMaterialList(materials);
+    manager.setInsaneDegenerationList(degenerations);    
+    generateFEMModel(manager);
+    persistEVRModel(manager, file);
     
-    //path = path+"test_ssc2.geo";
-    //double[] p = {-1.0, 1.5e-4};
-    //GmeshFileGenerator.generateGmeshFile(rve, path, GmeshFileGenerator.SIGMA_X, p);
-    
-    //ModelManager manager = new ModelManager(path);
-    //manager.createMshFile();
-    //manager.fillGmshModel();
-    //manager.fillInsaneModel();
-    
-    //XmlWritter writter = new XmlWritter(manager.getInfoFilePath(), manager.getInsaneModel());
-    //writter.writeXml();
-
     };
     
+    
+    
+  public static void generateFEMModel(ModelManager manager) {
+    manager.createMshFile();
+    manager.fillGmshModel();
+    manager.fillInsaneModel();
+  }
+    
+  public static void persistEVRModel(ModelManager manager, String file) {
+    
+    PersistenceAsXml persistance = new PersistenceAsXml();
+    persistance.setModel(manager.getInsaneModel());
+    
+    persistance.setSolution(manager.getSolution());
+    persistance.init();
+    persistance.fillFileFromModelInputData();
+    persistance.serializeTreeIntoXmlDocument(file);
+    
+  }
+
+  
   public static void persistEVRStatistics(LinkedList<double[]> distrib, String path) {
       
     // Blank workbook

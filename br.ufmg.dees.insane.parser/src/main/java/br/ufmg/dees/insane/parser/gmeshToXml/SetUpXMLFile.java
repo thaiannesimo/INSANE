@@ -36,8 +36,15 @@ public class SetUpXMLFile {
   private ArrayList<Node> nodes;
   private String agregateDegLabel = "";
   private String matrixDegLabel = "";
+  private String analysisModel;
+  private String constitutiveModel;
+  private String globalAnalysisModel;
+  private Double nodeLoad;
   
   
+
+
+
   public SetUpXMLFile() {
     super();
     this.solverType = 200;
@@ -55,9 +62,26 @@ public class SetUpXMLFile {
     this.problemDriver = "PhaseFieldPhysicallyNonLinear";
     this.materials = new ArrayList<Material>();
     this.degenerations = new ArrayList<Degeneration>();
+    this.constitutiveModel="StgPfIsotropicConstModel";
   }
   
  
+  /**
+   * @return the constitutiveModel
+   */
+  public String getConstitutiveModel() {
+    return constitutiveModel;
+  }
+
+
+  /**
+   * @param constitutiveModel the constitutiveModel to set
+   */
+  public void setConstitutiveModel(String constitutiveModel) {
+    this.constitutiveModel = constitutiveModel;
+  }
+
+
   /**
    * @return the solverType
    */
@@ -407,6 +431,49 @@ public class SetUpXMLFile {
     this.agregateDegLabel = agregateDegLabel;
   }
 
+
+  public void setAnalysisModel(String analysisModel) {
+    // TODO Auto-generated method stub
+    this.analysisModel = analysisModel;
+  }
   
+
+  /**
+   * @return the analysisModel
+   */
+  public String getAnalysisModel() {
+    return analysisModel;
+  }
+
+
+  /**
+   * @return the globalAnalysisModel
+   */
+  public String getGlobalAnalysisModel() {
+    return globalAnalysisModel;
+  }
+
+
+  /**
+   * @param globalAnalysisModel the globalAnalysisModel to set
+   */
+  public void setGlobalAnalysisModel(String globalAnalysisModel) {
+    this.globalAnalysisModel = globalAnalysisModel;
+  }
+
+  /**
+   * @return the nodeLoad
+   */
+  public Double getNodeLoad() {
+    return nodeLoad;
+  }
+
+  /**
+   * @param nodeLoad the nodeLoad to set
+   */
+  public void setNodeLoad(double nodeLoad) {
+    this.nodeLoad = nodeLoad;
+  }
+
 
 }

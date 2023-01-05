@@ -30,20 +30,16 @@ import org.xml.sax.SAXException;
 public class XmlWritter {
 	
 	private String xmlFilePath;
-	private String infoFilePath;
 	private InsaneModel model;
 	
-	public XmlWritter(String infoFilePath, InsaneModel model) {
+	public XmlWritter(InsaneModel model) {
 		this.model = model;
-		this.infoFilePath = infoFilePath;
-		this.xmlFilePath = infoFilePath.replace(".xml-info", ".xml");
 	}
 
 	public void writeXml() {
 		try {
 			DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
 			DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
-			Document part = docBuilder.parse(new File(infoFilePath));
 			Document doc = docBuilder.newDocument();
 			doc.setXmlVersion("1.1");
 			doc.setXmlStandalone(true);
@@ -54,14 +50,14 @@ public class XmlWritter {
 			insaneSchema.setAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd");
 			doc.appendChild(insaneSchema);
 
-			this.setFromSourceToDestination(part, doc,"Solution");
-			this.setFromSourceToDestination(part, doc,"Model");
+			//this.setFromSourceToDestination(part, doc,"Solution");
+			//this.setFromSourceToDestination(part, doc,"Model");
 			this.setIterativeStrategy(doc);
 			this.setNodesList(doc);
 			this.setElementsList(doc);
-			this.setFromSourceToDestination(part, doc, "LoadingList");
-			this.setFromSourceToDestination(part, doc, "ScalarFunctions");
-			this.setFromSourceToDestination(part, doc, "LoadCombinations");
+			//this.setFromSourceToDestination(part, doc, "LoadingList");
+			//this.setFromSourceToDestination(part, doc, "ScalarFunctions");
+			//this.setFromSourceToDestination(part, doc, "LoadCombinations");
 			this.fillLoading(doc);
 
 
@@ -97,9 +93,10 @@ public class XmlWritter {
 			e.printStackTrace();
 		} catch (TransformerException e) {
 			e.printStackTrace();
-		} catch (SAXException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
+		} //catch (SAXException e) {
+			//e.printStackTrace();
+		//}
+		catch (IOException e) {
 			e.printStackTrace();
 		}
 

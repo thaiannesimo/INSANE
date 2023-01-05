@@ -1,7 +1,41 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -11,7 +45,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.StringTokenizer;
 
+import javax.xml.namespace.QName;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -23,17 +59,21 @@ import org.xml.sax.SAXException;
 public class ModelManager {
 	private String geoFilePath;
 	private String mshFilePath;
-	private String infoFilePath;
 	
 	private GmshModel gmshModel;
 	private InsaneModel insaneModel;
-	private HashMap<Integer, Integer> nodeLabelInInsane = new HashMap<Integer, Integer>();
+  private Model model = new FemModel();
+  private Solution solution;
+  private ArrayList<Degeneration> degenerations;
+  private HashMap<Integer, Integer> nodeLabelInInsane = new HashMap<Integer, Integer>();
+  private ArrayList<Material> materials;
+  private SetUpXMLFile setup;
 
-	public ModelManager(String geoFilePath, String path_info) {
+	public ModelManager(String geoFilePath, SetUpXMLFile setup) {
 		this.geoFilePath = geoFilePath;
 		this.mshFilePath = geoFilePath.replace(".geo", ".msh");
-		this.infoFilePath = path_info;
 		insaneModel = new InsaneModel();
+		this.setup = setup;
 	}
 	
 	public void createMshFile() {
@@ -64,14 +104,25 @@ public class ModelManager {
 	}
 
 	public void fillInsaneModel() {
-		this.fillConstitutiveAndAnalysisModel();
+	  this.fillProblemDriver();
+	  this.fillGlobalAnalysisModel();
+	  this.fillInsaneModelMaterials();
+	  this.fillInsaneModelDegeneration();
 		this.fillInsaneNodeList();
 		this.fillInsaneElementList();
 		this.fillInsaneLoadList();
 		this.fillIterativeStrategy();
+		
 	}
 	
-	/**
+
+
+  private void fillGlobalAnalysisModel() {
+
+    model.setGlobalAnalysisModel(AnalysisModel.createInstance(setup.getGlobalAnalysisModel()));
+  }
+
+  /**
 	 * Fills the PhysicalName of GmshModel list from msh file.
 	 * 
 	 * @param br The buffered reader of the msh file.
@@ -323,41 +374,152 @@ public class ModelManager {
 		try {
 
 			GmshNode[] gmshNodes = gmshModel.getNodes();
+			int nodeLabel = 1;
 			for (int i = 0; i < gmshNodes.length; i++) {
-				GmshNode gmshNode = gmshNodes[i];
-				int nodeLabel = insaneModel.getNodeList().size() + 1;
-				InsaneNode node = new InsaneNode(nodeLabel, gmshNode, insaneModel.getAnalysisModel());
-				insaneModel.getNodeList().add(node);
-				insaneModel.getInsaneNodeList().add(node.getNode());
+				
+			  GmshNode gmshNode = gmshNodes[i];
+				model.add(getInsaneNode(nodeLabel, gmshNode));
 				fillNodesMap(nodeLabel, gmshNode.getTag());
+				nodeLabel += 1;
+				
+				// Apagar		 		
+				// InsaneNode node = new InsaneNode(nodeLabel, gmshNode, insaneModel.getAnalysisModel());
+				// insaneModel.getNodeList().add(node);
+				// insaneModel.getInsaneNodeList().add(node.getNode());
+				// model.add(node.getNode());
 			}
 
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
+	
+	private Node getInsaneNode(int label, GmshNode gmshNode) throws Exception {
+	  
+	  Node node = new Node();  
+    node.setLabel(Integer.toString(label));
+    
+    IPoint3d coord = new IPoint3d();
+    coord.setX(gmshNode.getX());
+    coord.setY(gmshNode.getY());
+    coord.setZ(gmshNode.getZ());
+    node.setPoint(coord);
+           
+    // Restrições Nodais
+    String text = getNodeRestraints(gmshNode);
+    
+    BooleanPointValues bpv = new BooleanPointValues();
+    StringTokenizer stk = new StringTokenizer(text, " ");
+    
+    int cont = stk.countTokens();
+    for (int i = 0; i < cont; i++) {
+      if (stk.nextToken().toLowerCase().equals("true")) {
+        bpv.addPointValue(true);
+      } else {
+        bpv.addPointValue(false);
+      }
+    }
+    
+    node.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    text = getNodeMasterDofs(gmshNode);
+    
+    if (!(text == null)) {
 
+      StringPointValues spv = new StringPointValues();
+      stk = new StringTokenizer(text, " ");
+      cont = stk.countTokens();
+      String tokenValue;
+      for (int i = 0; i < cont; i++) {
+        tokenValue = stk.nextToken();
+        spv.addPointValue(tokenValue);
+      }
+      node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
+    } // end of Read "<MasterDOFs ...>"
+	  
+
+	    int DOFLabels = 1;
+	    
+	    text = "Dx Dy PF";
+	    StringPointValues spv = new StringPointValues();
+	    stk = new StringTokenizer(text, " ");
+	    
+	    cont = stk.countTokens();
+	    for (int i = 0; i < cont; i++) {
+	      String s = stk.nextToken();
+	      spv.addPointValue(s);
+	    }
+	    node.setNodeValues(Node.DOF_LABELS, spv);
+	  
+    return node;
+	  
+	}
+	
+	 private String getNodeRestraints(GmshNode gmshNode) throws Exception {
+	   
+	    PhysicalName[] pnList = gmshNode.getEntity().getPhysicalNames();
+	    String restraints="";
+	    
+	    boolean find = false;
+	    
+	    for(int i = 0; i < pnList.length; i++) {
+	      
+	      String restraint = pnList[i].getName();
+	      
+	      if(restraint.startsWith(Dictionary.RESTRAINTS) && !find) {
+	        find = true;
+	        int initialIndex = restraint.indexOf(":");
+	        restraint = restraint.substring(initialIndex + 1).trim();
+	        restraints = restraint;
+	      } else if (restraint.startsWith(Dictionary.RESTRAINTS) && find) {
+	        throw new Exception();
+	      }
+	    }
+	    if(!find) {
+	      restraints = "false false false";
+	    }
+	    return restraints; 
+	  }
+	 
+	  private String getNodeMasterDofs(GmshNode gmshNode) throws Exception {
+	    
+	    PhysicalName[] pnList = gmshNode.getEntity().getPhysicalNames();
+	    String mDofs  = null;
+	    
+	    boolean find = false;
+	    
+	    for(int i = 0; i < pnList.length; i++) {
+	      
+	      String masterDofs = pnList[i].getName();
+	      if(masterDofs.startsWith(Dictionary.MASTER_DOFS) && !find) {
+	        find = true;
+	        int initialIndex = masterDofs.indexOf(":");
+	        masterDofs = masterDofs.substring(initialIndex + 1).trim();
+	        mDofs = masterDofs;
+	      } else if (masterDofs.startsWith(Dictionary.MASTER_DOFS) && find) {
+	        throw new Exception();
+	      }
+	    }
+	    return mDofs;
+	  }
 	
 	 private void fillInsaneElementList() {
+	   
 	    try {
 
 	      GmshElement[] gmshElms = gmshModel.getElements();
-	      ArrayList<Degeneration> Degenerations = insaneModel.getDegenerations();
+	      int cont = 1;
 	      
 	      for (int i = 0; i < gmshElms.length; i++) {
 	        
 	        GmshElement gmshElm = gmshElms[i];
 	        
 	        if (!gmshElm.getEntity().getElementType().getInsaneElement().isEmpty()) {
-	          int elementLabel = insaneModel.getElementList().size() + 1;
+	                 
+	          Element el = getInsaneElement(Integer.toString(cont), gmshElm);
+	          model.add(el);
+	          cont+=1;
 	          
-	          InsaneElement insaneElm = new InsaneElement(elementLabel, gmshElm,
-	              insaneModel.getConstitutiveModel(), insaneModel.getAnalysisModel(), Degenerations);
-	          
-	          setElementIncidence(insaneElm, gmshElm);
-	          
-	          insaneModel.getElementList().add(insaneElm);
-	          insaneModel.getInaneElementList().add(insaneElm.getElement());
 	        }
 	      }
 
@@ -366,76 +528,223 @@ public class ModelManager {
 	    }
 	  }
 
-	private void setElementIncidence(InsaneElement insaneElement, GmshElement gmshElement) {
+	private Element getInsaneElement(String label, GmshElement gmshElm) throws Exception {
+	  
+	  ConstitutiveModel cm;
+	  Element el = Element.createInstance("ParametricElement.Triangular");
+	  Shape shp;
+	  
+	  String anlModel =setup.getAnalysisModel();
+	  String shapeId = "T3";
+	  
+    if (model.getShape(shapeId) == null) {
+      shp = Shape.createInstance(shapeId);
+      model.add(shp);
+    }
+    
+    el.setLabel(label);
+    el.setShape(model.getShape(shapeId));
+    el.setMyProblemDriver(model.getProblemDriver());
+    el.setAnalysisModel(model.getGlobalAnalysisModel());
+    
+    cm = model.getConstitutiveModel(setup.getConstitutiveModel());
+    
+    if (cm != null) {
+      el.setConstitutiveModel(cm);
+    } else {
+      cm = ConstitutiveModel.createInstance(setup.getConstitutiveModel(), anlModel);
+      model.add(cm);
+      el.setConstitutiveModel(cm);
+    }
+    
+    setElementIntegrationOrder(el, gmshElm);
+    setElementIncidence(el, gmshElm);
+    setElementDegeneration(el, gmshElm);
+    
+	  return el;
+	}
+	
+	
+	private void setElementIntegrationOrder(Element el, GmshElement gmshElement) {
+	  
+	  String text  = gmshElement.getEntity().getElementType().getIntegrationOrder();
+    StringTokenizer stk = new StringTokenizer(text, " ");
+    int[] io = new int[stk.countTokens()];
+    int i = 0;
+    while (stk.hasMoreTokens()) {
+      io[i] = Integer.parseInt(stk.nextToken());
+      i++;
+    }
+    ((ParametricElement) el).setIntegrationOrder(io);
+	}
+	
+	
+	private void setElementIncidence(Element el, GmshElement gmshElement) {
 	  
 		GmshNode[] gmshIncidence = gmshElement.getNodes();
-		InsaneNode[] insaneIncidence = new InsaneNode[gmshIncidence.length];
 		
-		for (int i = 0; i < insaneIncidence.length; i++) {
+		for (int i = 0; i < gmshIncidence.length; i++) {
 			int gmshIncidenceTag = gmshIncidence[i].getTag();
-			int insaneIncidenceTag = getInsaneNodeLabel(gmshIncidenceTag);
-			insaneIncidence[i] = insaneModel.getNodeList().get(insaneIncidenceTag - 1);
-			insaneElement.getElement().addNode(insaneModel.getNode(insaneIncidence[i].getLabelToString()));
-		}
-		insaneElement.setIncidence(insaneIncidence);
-	}
-	
-	private void fillConstitutiveAndAnalysisModel() {
-		try {
-			
-		DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
-		DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
-		Document part = docBuilder.parse(new File(infoFilePath));
-		String amLabel = part.getElementsByTagName("GlobalAnalysisModel").item(0).getTextContent();
-		this.insaneModel.setAnalysisModel(AnalysisModelH.BY_INSANE_NAME.get(amLabel));
-		String cmLabel = part.getElementsByTagName("GlobalConstitutiveModel").item(0).getTextContent();
-		this.insaneModel.setConstitutiveModel(ConstitutiveModelH.BY_INSANE_NAME.get(cmLabel));
-		
-		} catch (ParserConfigurationException | SAXException | IOException e) {
-			e.printStackTrace();
+			el.addNode(model.getNode(Integer.toString(getInsaneNodeLabel(gmshIncidenceTag))));
 		}
 	}
 	
+	private void setElementDegeneration(Element el, GmshElement gmshElement) throws Exception {
+	  
+    String degeneration = "";
+    
+    PhysicalName[] pnList = gmshElement.getEntity().getPhysicalNames();
+    boolean find = false;
+    for(int i = 0; i < pnList.length; i++) {
+      degeneration = pnList[i].getName();
+      if(degeneration.startsWith(Dictionary.DEGENERATION) && !find) {
+        find = true;
+        int initialIndex = degeneration.indexOf(":");
+        degeneration = degeneration.substring(initialIndex + 1).trim();  
+        el.addDegeneration(model.getDegeneration(degeneration));
+      } else if (degeneration.startsWith(Dictionary.DEGENERATION) && find) {
+        throw new Exception();
+      }
+    }
+	}
+	 private void fillProblemDriver() {
+	    // TODO Auto-generated method stub
+	    model.setProblemDriver(ProblemDriver.createInstance(setup.getProblemDriver()));
+	  }
+	 
 	private void fillInsaneLoadList() {
+	  
 		GmshPoint[] pointList = gmshModel.getPoints();
+		FemLoading load;
+    Node node;
+    Element elm;
+    LoadCombination loadComb;
+    ScalarFunction scalarFunction;
+    LoadCase loadCas;
+    PointLoad ptLoad;
+    ElementLoad elmLoad;
+
 		for (int i = 0; i < pointList.length; i++) {
+		  
 			GmshPoint point = pointList[i];
 			PhysicalName[] pn = point.getPhysicalNames();
+			
 			for (int j = 0; j < pn.length; j++) {
+			  
 				String name = pn[j].getName();
 				boolean find = false;
+				
 				if(name.startsWith(Dictionary.NODE_LOAD) && !find) {
+				  
+          int initialIndex = name.indexOf(":");
+          String loadG = name.substring(initialIndex + 1).trim();
+				  int insaneNodeLabel = this.getInsaneNodeLabel(point.getTag());
 					find = true;
-					int initialIndex = name.indexOf(":");
-					String load = name.substring(initialIndex + 1).trim();
-					int insaneNodeLabel = this.getInsaneNodeLabel(point.getTag());
-					NodeLoad nodeLoad = new NodeLoad(load, this.insaneModel.getNodeList().get(insaneNodeLabel - 1));
-					this.insaneModel.getLoadList().add(nodeLoad);
+					load = new FemLoading();
+					load.setLabel("Loanding1");
+					node = model.getNode(Integer.toString(insaneNodeLabel));
+					
+          StringTokenizer stk = new StringTokenizer(loadG, " ");
+          DoublePointValues dpv = new DoublePointValues();
+          int cont = stk.countTokens();
+          for (int k = 0; k < cont; k++) {
+            dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+          }
+					
+					load.setNodalValues(node, dpv);
+					model.add(load);
 				}
 			}
 		}
+		
+		scalarFunction = new ConstantFunction();
+		scalarFunction.setLabel("Function-1.0");
+		scalarFunction.setAmplitude(1.0);
+		model.add(scalarFunction);
+		
+		loadComb = new LoadCombination();
+		loadComb.setLabel("LoadCombination1");
+		loadCas = new LoadCase();
+		loadCas.setLabel("Loanding1");
+    loadCas.setIsIncremental(true);
+    loadCas.setScalarFunction(model.getScalarFunction("Function-1.0"));
+    loadComb.add(loadCas);
+    model.add(loadComb);
+		
 	}
 	
 	private void fillIterativeStrategy() {
-		GmshPoint[] pointList = gmshModel.getPoints();
-		for (int i = 0; i < pointList.length; i++) {
-			GmshPoint point = pointList[i];
-			PhysicalName[] pn = point.getPhysicalNames();
-			for (int j = 0; j < pn.length; j++) {
-				String name = pn[j].getName();
-				boolean find = false;
-				if(name.startsWith(Dictionary.NODE_CONTROL) && !find) {
-					find = true;
-					int initialIndex = name.indexOf(":");
-					String values = name.substring(initialIndex + 1).trim();
-					String split[] = values.split(" ");
-					int insaneNodeLabel = this.getInsaneNodeLabel(point.getTag());
-					InsaneNode insaneNode = this.insaneModel.getNodeList().get(insaneNodeLabel - 1);
-					IterativeStrategy is = new IterativeStrategy(split[0], insaneNode, Double.parseDouble(split[1]));
-					this.insaneModel.setIterativeStrategy(is);
-				}
-			}
-		}
+	  
+	  GmshPoint[] pointList = gmshModel.getPoints();
+    Step step;
+    IterativeStrategy is;
+    int insaneNodeLabel=1;
+    double loadFactor=1;
+    int directionControl=1;
+    // Encontrando o nó de controle
+    for (int i = 0; i < pointList.length; i++) {
+      
+      GmshPoint point = pointList[i];
+      PhysicalName[] pn = point.getPhysicalNames();
+      
+      for (int j = 0; j < pn.length; j++) {
+        
+        String name = pn[j].getName();
+        boolean find = false;
+        if(name.startsWith(Dictionary.NODE_CONTROL) && !find) {
+          
+          find = true;
+          int initialIndex = name.indexOf(":");
+          String values = name.substring(initialIndex + 1).trim();
+          String split[] = values.split(" ");
+          
+          insaneNodeLabel = this.getInsaneNodeLabel(point.getTag());
+          loadFactor = Double.parseDouble(split[1]);
+          
+          if (split[0].equals("x")) {
+            directionControl=1;
+          } else {
+            directionControl=2;
+          }
+            
+        }
+      }
+    }
+         
+   // Definindo o Solucionador
+   try {
+     
+     solution = SolutionFactory.createInstance(setup.getSolution());
+    
+    // Configurando número de passos
+    ((EquilibriumPath) solution).setNumMaxSteps(setup.getNumMaxSteps());
+    
+    // Configurando o tipo de solver
+    SolverType solverType = Solver.getSolverType(setup.getSolverType());
+    solution.setSolverType(solverType);
+    
+    // Configurando o "Step"
+    step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
+    step.setSolverAdapter(new FemSolverAdapter());
+    step.setNumMaxIterations(setup.getNumMaxIterations());
+    step.setTolerance(setup.getGlobalTolerance());
+    step.setConvType(Byte.parseByte(Integer.toString(setup.getIntConvergenceType())));
+    step.setEquilibriumType(Byte.parseByte(Integer.toString(setup.getEquilibriumType())));
+    ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(setup.getGlobalTolerance());
+    ((StaticEquilibriumPath) solution).setStep(step);
+    
+    // Iterative Strategy
+    is = new DisplacementControl();
+    ((DisplacementControl) is).setNodeControl(Integer.toString(insaneNodeLabel));
+    ((DisplacementControl) is).setDirectionControl(directionControl);
+    is.setLoadFactor(loadFactor);
+    IterativeStrategy[] isVector = {is};
+    ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
+
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
 	}
 
 	private void fillNodesMap(int insaneLabel, int gmshTag) {
@@ -446,17 +755,14 @@ public class ModelManager {
 		return this.nodeLabelInInsane.get(gmshLabel);
 	}
 
-	public InsaneModel getInsaneModel() {
-		return insaneModel;
+	public Model getInsaneModel() {
+		return model;
 	}
 
 	public String getGeoFilePath() {
 		return geoFilePath;
 	}
 
-	public String getInfoFilePath() {
-		return infoFilePath;
-	}
 	
 	public String getMshFilePath() {
 		return mshFilePath;
@@ -466,6 +772,37 @@ public class ModelManager {
 		return gmshModel;
 	}
 	
-	
+	public void setInsaneDegenerationList(ArrayList<Degeneration> degenerations) {
+	  this.degenerations = degenerations;
+  }
 
+  public void fillInsaneModelDegeneration() {
+    for (Degeneration degeneration : degenerations) {
+      model.add(degeneration);
+    }
+  }
+  
+  public void fillInsaneModelMaterials() {
+    for (Material material : materials) {
+      model.add(material);
+    }
+  }
+
+  public void setInsaneMaterialList(ArrayList<Material> materials) {
+    this.materials = materials;
+  }
+
+  /**
+   * @return the materials
+   */
+  public ArrayList<Material> getMaterials() {
+    return materials;
+  }
+	
+  //Return the Solution 
+  public Solution getSolution() {
+    return solution;
+  }
+    
+ 
 }
