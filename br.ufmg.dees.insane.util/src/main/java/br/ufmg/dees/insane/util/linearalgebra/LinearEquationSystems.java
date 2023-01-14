@@ -561,6 +561,7 @@ public class LinearEquationSystems implements Serializable {
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
+    System.out.println("Condition number is: " + k.cond2norm());
     IMatrix kn = (IMatrix) k.clone();
     kn.sqrt();
 
@@ -574,7 +575,7 @@ public class LinearEquationSystems implements Serializable {
     kn.set(ke);
     System.out.println("Condition number is: " + kn.cond2norm());
 //
-    babuskaPerturb = 1e-10;
+    babuskaPerturb = 1e-8;
     ke.addPerturbDiag(babuskaPerturb);
 
     IVector u0 = preconditionedConjugateGradientsSolver(ke, fn);

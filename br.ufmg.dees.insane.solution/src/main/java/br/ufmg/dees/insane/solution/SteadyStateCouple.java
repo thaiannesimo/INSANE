@@ -182,6 +182,17 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         reducedCoef = this.iterationMfn(reducedCuu);          
       }
       
+      //setando valor diretamente
+//      double[][] teste = {{0.125, 0.0, 0.015625}, {0.0, 0.054688, 0.0}, {0.41666667, 0.0, 0.0468}, {0.0, 0.265625, 0.0}, {0.25, 0.0, 0.01875}, {0.0, 0.265625, 0.0}, {0.0, 0.0, -0.03125}, {0.0, 0.3125, 0.0}, {0.25, 0.0, 0.0}, {0.0, 0.359375, 0.0}, {0.0, 0.0, -0.03125}, {0.0, 0.0, 0.0}, {0.25, 0.0, -0.01875}, {0.0, 0.265625, 0.0}, {0.0, 0.0, -0.03125}, {0.0, -0.3125, 0.0}, {0.125, 0.0, -0.01563}, {0.0, 0.054688, 0.0}, {-0.416666667, 0.0, 0.046875}, {0.0, -0.26563, 0.0}}; //4 elementos interface enriq em y
+//      double[][] teste = {{0.125, 0.0, 0.015625}, {0.0, 0.054688, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.41666667, 0.0, 0.0468}, {0.0, 0.265625, 0.0}, {0.25, 0.0, 0.01875}, {0.0, 0.265625, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, -0.03125}, {0.0, 0.3125, 0.0}, {0.25, 0.0, 0.0}, {0.0, 0.359375, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, -0.03125}, {0.0, 0.0, 0.0}, {0.25, 0.0, -0.01875}, {0.0, 0.265625, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, -0.03125}, {0.0, -0.3125, 0.0}, {0.125, 0.0, -0.01563}, {0.0, 0.054688, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {-0.416666667, 0.0, 0.046875}, {0.0, -0.26563, 0.0}};
+ //     double[][] teste = {{0.125, 0.0, 0.015625}, {0.0, 0.054688, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.25, 0.0, 0.01875}, {0.0, 0.266, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.25, 0.0, 0.0}, {0.0, 0.359, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.25, 0.0, -0.01875}, {0.0, 0.266, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.125, 0.0, -0.0156}, {0.0, 0.054, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}};
+ //   double[][] teste = {{0.25, 0.0, 0.025}, {0.0, 0.1875, 0.0}, {1.66666667, 0.0, 0.125}, {0.0, 1.75, 0.0}, {0.5, 0.0, 0.0}, {0.0, 0.625, 0.0}, {0.0, 0.0, -0.25}, {0.0, 0.0, 0.0}, {0.25, 0.0, -0.025}, {0.0, 0.1875, 0.0}, {-1.66666667, 0.0, 0.125}, {0.0, -1.75, 0.0}}; //dois elementos interface enriq em y
+//    double[][] teste = {{0.25, 0.0, 0.025}, {0.0, 0.1875, 0.0}, {0.5, 0.0, 0.0}, {0.0, 0.625, 0.0}, {0.25, 0.0, -0.025}, {0.0, 0.1875, 0.0}};
+    
+//      reducedCoef = new IMatrix(teste);
+//      reducedCoef.setMatrix(teste);
+      //finalizando
+      //setando os coef nos nós (a matriz C é construída a partir dos coef setado nos nós)
       this.setcoefDofs(reducedCoef);
 
            
@@ -254,7 +265,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         solverName = "SuiteSparse/umfpack (Babuska)";
 
       } else {
-        sel.croutSolver(cuu, sel.getBVector());
+        sel.croutSolver(sel.getAMatrix(), sel.getBVector());
         solverName = "Default (Crout)";
       }
       System.out.println("\nSolver type: " + solverName);
@@ -321,6 +332,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
   public IMatrix iterationMfn(IMatrix reducedCuu) throws Exception {
     IMatrix firstCoef = this.firstIteration(reducedCuu);
     IMatrix reduCoef = this.othersIteration(firstCoef, reducedCuu);
+//    return firstCoef;
     return reduCoef;
   }
   
@@ -381,8 +393,10 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
             for (int j = 0; j < nodeList2.size(); j++) {
               Node nodeTest2 = nodeList2.get(j);
-              if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
+//              if (nodeTest2.getX() == 100.0 || nodeTest2.getX() == 150.0) {
+              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
                 // se o nó tem coord 30 ele está no meio
+//                if (nodeTest2.getX() == 150.0) {
                 if (nodeTest2.getX() == 30.0) {
                   if (!middleNodes.contains(nodeTest2) && countCol == 0) {
                     middleNodes.add(nodeTest2);
@@ -467,6 +481,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           for (int k = 0; k < nodeList1.size(); k++) {
             Node nodeInterface = nodeList1.get(k);
             if (nodeInterface.getX() == 60.0 && nodeInterface.getY() == nodeMiddle.getY()) {
+//            if (nodeInterface.getX() == 300.0 && nodeInterface.getY() == nodeMiddle.getY()) {
               for (int n = 0; n < nodeInterface.getNumberOfDegreesOfFreedom(); n++) {
                 double coefi = firstCoef.getElement(count, i);
                 int eq = nodeInterface.getNodeValues(Node.EQUATIONS).getIntPointValue(n);
@@ -480,6 +495,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         
         // aplicar as forças e resolver o problema
         selMFN.setBVector(force);
+ //       selMFN.babuskaSolverWithPccgDiag(selMFN.getAMatrix(), selMFN.getBVector());
+//        selMFN.choleskySolver(selMFN.getAMatrix(), selMFN.getBVector());
         selMFN.croutSolver(selMFN.getAMatrix(), selMFN.getBVector());
         nodalForceAssembler.setXu(selMFN.getXVector());
         
@@ -490,7 +507,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
         for (int j = 0; j < nodeList2.size(); j++) {
           Node nodeTest2 = nodeList2.get(j);
-          if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
+          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+//          if (nodeTest2.getX() == 100.0 || nodeTest2.getX() == 150.0) {
             for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
               displ.setElement(countRow, i, nodeTest2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               countRow++;  
@@ -551,6 +569,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           
           int count1 = 0;         
           for (int k = 0; k < reduCoef.getNumCol(); k++) {
+          //  for (int a = 0; a < 2; a ++) {
             for (int a = 0; a < nodei.getNumberOfDegreesOfFreedom(); a ++) {
               nodei.getNodeValues(Node.MASTER_DOF_CONST).setPointValueAsDouble(count1, reduCoef.getElement(count + a, k));
               count1++;
@@ -558,7 +577,10 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           }
         }
       }
-      count += 2;
+      count += 2; //FEM
+      //para GFEM
+     // count += 6; //GFEM enriquecimento 4 graus a mais
+//      count += 4; //GFEM enriquecimento 2 graus a mais
     }
   }
   
@@ -646,6 +668,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
    for (int i = 0; i < nodesCoefMatrix.size(); i++) {
      Node nodeTest2 = nodesCoefMatrix.get(i);
      if (nodeTest2.getX() == 30.0) {
+//     if (nodeTest2.getX() == 150.0) {
        for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
          for (int j = 0; j < coef.getNumCol(); j++) {
            coefReduced.setElement(count2, j, coef.getElement(count1, j));
@@ -827,6 +850,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         ElementNode node = nodeList.get(j);
         double coordX = node.getX();
         if (coordX == 200.0 && nodeList.size() == 4) {
+ //       if (coordX == 100.0 && nodeList.size() == 4) {
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
           }
