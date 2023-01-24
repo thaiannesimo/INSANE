@@ -71,15 +71,16 @@ public class BemModel extends Model implements java.io.Serializable {
   
   private ArrayList<BemElement> cellsList = new ArrayList<BemElement>();
   private ArrayList<BemElement> activableCellsDiscont = new ArrayList<BemElement>();
-  
-  private ArrayList<String> printNodalResultList = new ArrayList<String>();
-
   private ArrayList<BemElement> alwaysInactiveCellsList = new ArrayList<BemElement>();
   
+  private ArrayList<BemElement> newActivatedDiscontCellsList = new ArrayList<BemElement>();
+
   private boolean newCellDiscontActivated = false;
   
   private boolean  ImposeDiscontSurfaceDirections = false;
-  
+
+  private ArrayList<String> printNodalResultList = new ArrayList<String>();
+
   public IMatrix getInitialElastic() {
     return initialElastic;
   }
@@ -181,6 +182,14 @@ public class BemModel extends Model implements java.io.Serializable {
     this.alwaysInactiveCellsList = alwaysInactiveCellsList;
   }
     
+  public ArrayList<BemElement> getNewActivatedDiscontCellsList() {
+    return newActivatedDiscontCellsList;
+  }
+  public void setNewActivatedDiscontCellsList(ArrayList<BemElement> newActivatedDiscontCellsList) {
+    this.newActivatedDiscontCellsList = newActivatedDiscontCellsList;
+  }
+  
+   
   
   @Override
   public void init() {
@@ -370,6 +379,8 @@ public class BemModel extends Model implements java.io.Serializable {
     
     setInternalElementsAsCells();
 
+    changesForProgressiveCellActivationOption();
+    
 //    this.getActivableCellsDiscont().add(this.getCellsList().get(0));
 
 //    if (this.getActivableCellsDiscont().isEmpty()) {
@@ -439,7 +450,7 @@ public class BemModel extends Model implements java.io.Serializable {
     }
   }
   
- 
+  
   /** Checks and adds element incidences in model as nodes. */
   public void addBoundaryElementsIncidencesAsModelNodes() {
 
@@ -1142,6 +1153,36 @@ public class BemModel extends Model implements java.io.Serializable {
     this.setCellsList(cells);
   }
     
+  
+  /**
+   * For progressive cells activation option, deactivate the cells that are not part of the surface
+   * where the discontinuity arises. The progressive cell activation option is considered true if 
+   * there are any cells with geomIncOfDiscontInitialFace initially set.
+   */
+  public void changesForProgressiveCellActivationOption() {
+    boolean progressiveCellActivation = false;
+    
+    for (int i = 0; i < this.getCellsList().size(); i++) {
+      Bem3dCellWithEmbeddedDiscont cell = (Bem3dCellWithEmbeddedDiscont) this.getCellsList().get(i);
+      if (!cell.getGeomIncOfDiscontInitialFace().isEmpty()) {
+        progressiveCellActivation = true;
+        i = this.getCellsList().size();
+      }
+    }
+
+    if (progressiveCellActivation) {
+      for (int i = 0; i < this.getCellsList().size(); i++) {
+        Bem3dCellWithEmbeddedDiscont cell = (Bem3dCellWithEmbeddedDiscont) this.getCellsList().get(i);
+        if (cell.getGeomIncOfDiscontInitialFace().isEmpty()) {
+          cell.setActive(false);
+          ((BemNode) cell.getIncidence().get(0).getNode()).setActive(false);
+        }
+      }
+    }
+    
+  }
+  
+  
   
   // ------------------------------------------------------------------------------------
   // ------------------------------------------------------------------------------------

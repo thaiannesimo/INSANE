@@ -944,6 +944,7 @@ public class BemImplicit extends BemAssembler {
             
             if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               model.setNewCellDiscontActivated(true);
+              model.getNewActivatedDiscontCellsList().add(nodeElements.get(0));
               System.out.println(" *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *** (singleThread)");
 
 //              if (bn.getLabel().equals("NC132")) {
@@ -970,82 +971,6 @@ public class BemImplicit extends BemAssembler {
           vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
         } //. end loop for
       } //. one thread
-      
-//      if (numberOfThreads < functionalNodesList.size()) {
-//        // processamento para multiplas threads---------------------------------------------
-//        int nodesPerThread = functionalNodesList.size() / this.getNumberOfThreads();
-//        int remainder = functionalNodesList.size() % this.getNumberOfThreads();
-//
-//        Thread[] threads = new Thread[numberOfThreads];
-//        for (int n = 0; n < numberOfThreads; n++) {
-//          final int bLimit = n * nodesPerThread;
-//          final int uLimit;
-//          if (n == numberOfThreads - 1) {
-//            uLimit = bLimit + nodesPerThread + remainder - 1;
-//          } else {
-//            uLimit = bLimit + nodesPerThread - 1;
-//          }
-//          
-//          threads[n] = new Thread() {
-//            public void run() {
-//              int check = 0;
-//              int iter = 1;
-//              for (BemNode bn : functionalNodesList) {
-//                
-//                if (bLimit <= check && check <= uLimit) {
-//                  IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-//                  IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-//                  IVector nodalS = nodalE; //. inicializa
-//                  try {
-//                    nodalS = (bn.getDgn().mountDualInternalVariableVector(nodalE));
-//                  } catch (Exception e1) {
-//                    // TODO Auto-generated catch block
-//                    e1.printStackTrace();
-//                  }
-//
-//                  // ------------------
-//                  ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-//                  if ((nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())
-//                      || (nodeElements.size() == 1 && nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus())) {
-//                    try {
-//                      ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
-//                    } catch (Exception e) {
-//                      // TODO Auto-generated catch block
-//                      e.printStackTrace();
-//                    }
-//                    if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
-//                      System.out.println(" *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *-* (multiThread)");
-//                      model.setNewCellDiscontActivated(true);
-//                      if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
-//                        ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
-//                        ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-//                      } else if (nodeElements.get(0) instanceof Bem3dCellWithEmbeddedDiscont) {
-//                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
-//                        ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-//                      }
-//                    }
-//                  }
-//                  // ------------------
-//                  vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-//                }          
-//                check++;
-//                iter++;
-//              } //. end loop for
-//            } //. end run
-//          }; //. new Thread
-//        } //. end loop for numberOfThreads
-//        try {
-//          for (int i = 0; i < numberOfThreads; i++) {
-//            threads[i].start();
-//          }
-//          for (int i = 0; i < numberOfThreads; i++) {
-//            threads[i].join();
-//          }
-//        } catch (Exception e) {
-//          e.printStackTrace();
-//        }
-//
-//      } //.  end if multiple-thread
       
       
       if (numberOfThreads > 1) {
@@ -1121,6 +1046,7 @@ public class BemImplicit extends BemAssembler {
                     if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
                       System.out.println(" *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " *-* (multiThread)");
                       model.setNewCellDiscontActivated(true);
+                      model.getNewActivatedDiscontCellsList().add(nodeElements.get(0));
                       if (nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont) {
                         ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector());
                         ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
@@ -2476,7 +2402,7 @@ public class BemImplicit extends BemAssembler {
 
     BemModel model = ((BemModel) getModel());
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
-
+    System.out.println("   Evaluating new coeficients for expansion of matrices [A], [B], [Q] ..............");
     for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
       final BemNode ccp = (BemNode) nl.next();
       if (getCollocationPointCondition(ccp)) {
@@ -2618,7 +2544,7 @@ public class BemImplicit extends BemAssembler {
 
       iSubCnodesOld = getmCinv();
       IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
-      startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
+      startSecondTimer("   Evaluating [C-1] submatrix for new nodes... (IVAR as init. field)");
       iSubCnodesNew = subCnodesNew.inverse();
       endSecondTimer();
 
@@ -2653,7 +2579,7 @@ public class BemImplicit extends BemAssembler {
 
     if (getiAddNumExpEqElementNodesDoF() != 0) {
 
-      startSecondTimer("\nUpdating boundary values' Nx matrix...");
+      startSecondTimer("\n   Updating boundary values' Nx matrix...");
       int bInitCol = mBdisp.getNumCol() - getiAddNumExpEqElementNodesDoF();
       IMatrix b = mBdisp.getMatrix(0, bInitCol, mBdisp.getNumRow(), mBdisp.getNumCol());
       IMatrix mNx = getmNx();
@@ -2663,7 +2589,7 @@ public class BemImplicit extends BemAssembler {
 
     }
 
-    startSecondTimer("Updating second BIE variables' Ns matrix...");
+    startSecondTimer("   Updating second BIE variables' Ns matrix...");
     int asInitRow = mAs.getNumRow() - getiAddsizeOfS();
     IMatrix as = mAs.getMatrix(asInitRow, 0, mAs.getNumRow(), mAs.getNumCol());
     IMatrix mAux = as.mul2(ai);
@@ -2675,7 +2601,7 @@ public class BemImplicit extends BemAssembler {
     setmNs(mNs);
     endSecondTimer();
     
-    startSecondTimer("Updating second BIE variables' Ms matrix...");
+    startSecondTimer("   Updating second BIE variables' Ms matrix...");
     int qInitCol = mQdisp.getNumCol() - getiAddsizeOfS();
     IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);
     IMatrix msR = mAux.mul2(mQdispOld);
@@ -2737,7 +2663,7 @@ public class BemImplicit extends BemAssembler {
     setmMs(mMs);
     endSecondTimer();
 
-    startSecondTimer("\nUpdating boundary values' Mx matrix...");
+    startSecondTimer("   Updating boundary values' Mx matrix........");
     IMatrix mx = ai.mul2(q);
     IMatrix mMx = ai.mul2(mQdispOld);
     // --------------
@@ -2754,7 +2680,7 @@ public class BemImplicit extends BemAssembler {
     setmMx(mMx);
     endSecondTimer();
 
-    startSecondTimer("Updating internal displacements' Nui matrix...");
+    startSecondTimer("   Updating internal displacem.' Nui matrix...");
     int auInitRow = mAidisp.getNumRow() - getiAddNumOfEqInternalDoF();
     IMatrix au = mAidisp.getMatrix(auInitRow, 0, mAidisp.getNumRow(), mAidisp.getNumCol());
     mAux = au.mul2(ai);
@@ -2766,7 +2692,7 @@ public class BemImplicit extends BemAssembler {
     setmNui(mNui);
     endSecondTimer();
 
-    startSecondTimer("Updating internal displacements' Mui matrix...");
+    startSecondTimer("   Updating internal displacem.' Mui matrix...");
     IMatrix muiR = mAux.mul2(mQdispOld);
     int quRInitRow = mQidisp.getNumRow() - getiAddNumOfEqInternalDoF();
     int quCInitCol = mQidisp.getNumCol() - getiAddsizeOfS();

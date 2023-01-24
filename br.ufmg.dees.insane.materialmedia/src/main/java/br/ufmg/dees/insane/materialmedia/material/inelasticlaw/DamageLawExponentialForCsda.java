@@ -652,6 +652,7 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
     double intrinsicH = -1.0 * ro * q / gf;            // intrinsicH = H*(qB)
 //    hcrit = (0.1 * l) * intrinsicH;                   // hcrit = H = h.H* ; arbitrado h = 0.1*l
     hcrit = (0.5 * l) * intrinsicH;                   // hcrit = H = h.H* ; arbitrado h = 0.5*l
+//    hcrit = (0.05 * l) * intrinsicH;                   // hcrit = H = h.H* ; arbitrado h = 0.05*l
     
     this.setBifurcation(hcrit, r);
     

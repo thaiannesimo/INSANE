@@ -53,20 +53,27 @@ public class CellActivatorCriteria extends CellGenerationCriteria {
   public ArrayList<BemElement> check(BemModel model) {
 
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
+    ArrayList<BemNode> elNodes = new ArrayList<BemNode>();
 
-    ArrayList<BemNode> elNodes = getEligibleNodesList(model);
+    if (model.getGlobalAnalysisModel().getDominion() == 2) {
+      
+      elNodes = getEligibleNodesList(model);
 
-    for (BemNode node : elNodes) {
-
-      if (checkNode(node)) {
-        ArrayList<BemElement> aiie = getAdjacentInactiveInternalElements(model, node);
-        for (BemElement be : aiie) {
-          if (!newbes.contains(be)) {
-            newbes.add(be);
+      for (BemNode node : elNodes) {
+        if (checkNode(node)) {
+          ArrayList<BemElement> aiie = getAdjacentInactiveInternalElements(model, node);
+          for (BemElement be : aiie) {
+            if (!newbes.contains(be)) {
+              newbes.add(be);
+            }
           }
         }
       }
-
+     
+    } else if (model.getGlobalAnalysisModel().getDominion() == 3) {
+      
+      newbes = getNewCellsList(model);
+    
     }
 
     return newbes;
@@ -289,5 +296,82 @@ public class CellActivatorCriteria extends CellGenerationCriteria {
     return aiiElems;
 
   }
+  
+  
+  /**
+   * Returns a list of eligible nodes: nodes to be verified for activate an adjacent internal element.
+   * @param model A bemmodel.
+   * @return a list of eligible nodes.
+   */
+  public static ArrayList<BemElement> getNewCellsList(BemModel model) {
+
+    ArrayList<BemElement> newCells = new ArrayList<BemElement>();
+    ArrayList<BemElement> activeCells = new ArrayList<BemElement>();
+    ArrayList<BemElement> inactiveCells = new ArrayList<BemElement>();
+    
+    for (BemElement aCell : model.getCellsList()) {
+      if (aCell.isActive()) {
+        activeCells.add(aCell);
+      } else {
+        inactiveCells.add(aCell);
+      }
+    }
+   
+    for (BemElement aCell : model.getNewActivatedDiscontCellsList()) {    // cada nova célula com descontinuidade ativada
+
+      BemElement neighboorCell = searchNeighborCell(model, aCell, inactiveCells);
+      
+      if (neighboorCell.getIncidence().size() == 1) {
+        newCells.add(neighboorCell);
+      }
+    }
+    
+    model.getNewActivatedDiscontCellsList().clear();    // limpa a lista de novas células ativadas
+    return newCells;
+    
+  }
+  
+  
+  /**
+   * Return an inactive cell which is neighboring a referenced cell
+   * @param model
+   * @param oneCell : the reference cell
+   * @param inactiveCells : a list of inactive cells of the model
+   * @return
+   */
+  private static BemElement searchNeighborCell(BemModel model, BemElement oneCell, ArrayList<BemElement> inactiveCells) {
+
+    Bem3dCellWithEmbeddedDiscont cell = (Bem3dCellWithEmbeddedDiscont) oneCell;
+    BemElement searchedCell = new BemElement();
+
+    ArrayList<ElementNode> nodesOnInitialDiscontFace = cell.getGeomIncOfDiscontInitialFace();
+    ArrayList<ElementNode> nodesOutOfInitialDiscontFace = new ArrayList<ElementNode>();
+    for (ElementNode affectedNode : cell.getGeometricIncidences()) {
+       if (!(nodesOnInitialDiscontFace.contains(affectedNode))) {
+         nodesOutOfInitialDiscontFace.add(affectedNode);
+       }
+    }
+    
+    for (int k = 0; k < inactiveCells.size(); k++) {
+      int numNodes = 0;      
+      BemElement aCell = inactiveCells.get(k);
+      for (int i = 0; i < 8; i++) {    // only the 8 vertex nodes of an hexahedron
+        for (int j = 0; j < nodesOutOfInitialDiscontFace.size(); j++) {
+          if (((Bem3dCellWithEmbeddedDiscont) aCell).getGeometricIncidences().get(i).getNode().getLabel() == nodesOutOfInitialDiscontFace.get(j).getNode().getLabel()) {
+            numNodes++;   // soma 1, se o nó "i" é um nó "afetado" pelo salto
+            j = nodesOutOfInitialDiscontFace.size();
+          }
+        }   //  loop: nós "afetados" pelo salto
+      }     // loop: até 8 vertices de cada célula testada
+      
+      if (numNodes == 4) {    // 4 vertices comuns => celula vizinha
+        searchedCell = aCell;
+        k = inactiveCells.size();
+      }
+    }   // cada célula inativa do modelo
+    
+    return searchedCell;
+  }
+ 
 
 }
