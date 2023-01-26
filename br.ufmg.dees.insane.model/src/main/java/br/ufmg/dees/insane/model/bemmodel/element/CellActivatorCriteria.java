@@ -79,34 +79,6 @@ public class CellActivatorCriteria extends CellGenerationCriteria {
     return newbes;
   }
 
-//    ArrayList<BemElement> newbes = new ArrayList<BemElement>();
-//    ArrayList<BemElement> activeCells = new ArrayList<BemElement>();
-//    ArrayList<BemElement> inactivCells = new ArrayList<BemElement>();
-//    ArrayList<ElementNode> elNodes = new ArrayList<ElementNode>();
-//    
-//    for (int i = 0; i < model.getCellsList().size(); i++) {
-//      BemElement cell = model.getCellsList().get(i);
-//      if (cell.isActive()) {
-//        activeCells.add(cell);
-//      } else {
-//        inactivCells.add(cell);
-//      }
-//    }
-//    for (BemElement active : activeCells) {
-//      for (int i = 0; i < active.getIncidence().size(); i++) {
-//        elNodes.add(active.getNode(i));
-//      }
-//    }
-//    for (BemElement inactive : inactivCells) {
-//      for (int i = 0; i < inactive.getIncidence().size(); i++) {
-//        if (elNodes.contains(inactive.getNode(i))) {
-//          newbes.add(inactive);
-//        }
-//      }
-//    }
-//    return newbes;    
-//  }
-
 
   /**
    * Checks if a given node is in the non-linear regime.
