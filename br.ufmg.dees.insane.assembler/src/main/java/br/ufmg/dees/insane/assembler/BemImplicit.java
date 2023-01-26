@@ -3055,7 +3055,7 @@ public class BemImplicit extends BemAssembler {
   public IMatrix specialMatrixReducedMultiplicationFullByDiagonal(IMatrix full, IMatrix diagonal, int blockSize) {
 
     IMatrix toReturn = new IMatrix(full.getNumRow(), diagonal.getNumCol());
-    // IMatrix toReturn = new FlameMatrix(full.getNumRow(), diagonal.getNumCol());
+    // IMatrix toReturn = new FlameMatrix(full.getNumRow(), diagonal.getNumCol());  
 
     for (int i1 = 0; i1 < full.getNumRow(); i1++) {
       for (int n = 0; n < diagonal.getNumRow() / blockSize; n++) {

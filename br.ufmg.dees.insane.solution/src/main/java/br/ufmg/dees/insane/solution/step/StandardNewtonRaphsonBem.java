@@ -77,7 +77,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
   @Override
   public void execute() throws Exception {
   //print = true;
-    
+
     BemModel bm = (BemModel) assembler.getModel();
     int tempCount = 1;
 
@@ -101,7 +101,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
     stepCount++;
 
     currentIteration = 1;
-        
+
     for (int j = 0; j < numMaxIterations; j++) {
 //      if (j != 0 && j % 100 == 0) {System.out.print(j+"\n");}
 //      if (j % 1 == 0) {System.out.print(".");}
@@ -277,23 +277,23 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
   public void setConvergence() {
     Convergence conv = new Convergence(tolerance);
     
-    if (print) {
-    
-      if (currentIteration % 1 == 0) {
-        System.out.println("                 q                      r             iter=" + currentIteration);
-        for (int i = 0; i < q.getSize(); i++) {
-          System.out.format("  %25.19f  %25.19f\n", q.getElement(i), r.getElement(i));
-        }
-        System.out.println();
-        
-        System.out.println("                dx                     x             iter=" + currentIteration);
-        for (int i = 0; i < dx.getSize(); i++) {
-          System.out.format("  %25.19f  %25.19f\n", dx.getElement(i), x.getElement(i));
-        }
-        System.out.println();
-      }
-
-    }
+//    if (print) {
+//    
+//      if (currentIteration % 1 == 0) {
+//        System.out.println("                 q                      r             iter=" + currentIteration);
+//        for (int i = 0; i < q.getSize(); i++) {
+//          System.out.format("  %25.19f  %25.19f\n", q.getElement(i), r.getElement(i));
+//        }
+//        System.out.println();
+//        
+//        System.out.println("                dx                     x             iter=" + currentIteration);
+//        for (int i = 0; i < dx.getSize(); i++) {
+//          System.out.format("  %25.19f  %25.19f\n", dx.getElement(i), x.getElement(i));
+//        }
+//        System.out.println();
+//      }
+//
+//    }
     
     
     if (convType == FORCE) {
