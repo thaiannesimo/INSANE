@@ -756,8 +756,10 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
     DecimalFormat fmt4 = new DecimalFormat("0.0000");
     fmt4.setDecimalFormatSymbols(fsym);    
     
+    String name = this.persistence.getSubPath();
+    
     try {
-      File file = new File(newdir3 + fsep, "CellsDiscontActivated.txt");
+      File file = new File(newdir3 + fsep, name + ".txt");
       if (file.exists() && currentStep == 0) {
         file.delete();
       }

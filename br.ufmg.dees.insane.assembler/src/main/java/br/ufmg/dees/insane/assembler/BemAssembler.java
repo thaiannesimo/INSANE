@@ -298,7 +298,8 @@ public abstract class BemAssembler implements Assembler {
 //    final String filepath = "/home/ramonpsilva/insane/matrices.obj";  // google cloud
 //    final String filepath = "/home/ramon/Documents/peixoto/insane/matrices.obj";
 //    final String filepath = "/home/ramon/Documents/insane/alisson/matrices.obj";
-    final String filepath = "C:/Insane/files/matrices.obj";
+//    final String filepath = "C:/Insane/files/matrices.obj";
+    final String filepath = "./matrices.obj";
     boolean assemble = true;
     File matObj = new File(filepath);
     if (matObj.exists()) {
@@ -344,7 +345,7 @@ public abstract class BemAssembler implements Assembler {
                 //if (bLimit <= check && check <= uLimit) {
                 BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
                 //BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok]");
-                BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")");
+                BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] (" + Thread.currentThread().getName() + ")\n");
 //              if (iter <= nodesPerThread) {
 //                //int a = 100 - (100 * (uLimit + 1 - iter) / (nodesPerThread));
 //                int a = 100 - (100 * (uLimit - iter) / (nodesPerThread));
