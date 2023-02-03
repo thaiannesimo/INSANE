@@ -43,7 +43,7 @@ public class SuccessiveEVRProcesses {
     //double fullerExp = 0.7909;
     
     double particleFraction = 0.30;
-    double distributionFactor = 0.05;
+    double distributionFactor = 0.2;
     
     ArrayList<Double> sieves = new ArrayList<Double>();
     ArrayList<Double> passingPercentage = new ArrayList<Double>();
