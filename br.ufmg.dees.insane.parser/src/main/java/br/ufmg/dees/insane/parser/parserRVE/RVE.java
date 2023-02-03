@@ -98,7 +98,52 @@ public class RVE {
   }
 
 
+  /**
+   * @param size
+   * @param minAggregateSize
+   * @param maxAggregateSize
+   * @param fullerExp
+   * @param particleFraction
+   * @param distributionFactor
+   * @param particleType
+   * @param distributionType
+   */
 
+  public RVE(double size, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
+      double particleFraction, double distributionFactor, String particleType) {
+    
+    super();
+    this.size = size;
+    this.minAggregateSize = sieves.get(0);
+    this.particleFraction = particleFraction;
+    this.distributionFactor = distributionFactor;
+    this.particleType = ParticleGenerator.CIRCULAR;
+    this.distributionType = ParticleGenerator.PRESCRIBED;;
+    this.aggregateDegeneration = "Aggregate";
+    this.matrixDegeneration = "Matrix";
+    
+    pg = new ParticleGenerator();
+    heds =this.getHead(size);
+    
+    //pg.setMinSieveSize(minAggregateSize);
+    //pg.setMaxSieveSize(maxAggregateSize);
+    
+    pg.setDistributionType(distributionType);
+    pg.setParticleType(particleType);
+    //pg.setFullerExp(fullerExp);
+    
+    pg.setSizes(sieves);
+    pg.setPrescribedPercentage(passingPercentage);
+    
+    pg.setDistributionFactor(distributionFactor);
+    pg.setParticleFraction(particleFraction);
+    pg.setHalfEdgeDataStructure(heds);
+    
+    pg.init();
+    UpdateMaxSpacingBetweenAggregates();
+    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
+  }
  
 
   public void init() {

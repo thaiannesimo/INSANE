@@ -193,6 +193,7 @@ public class ParticleGenerator {
           // Computing the area of particles to be generated in the grading
           // segment
           double segmentArea = 0.0;
+          
           switch (distributionType) { 
             case ParticleGenerator.CONTINUOUS:
 
