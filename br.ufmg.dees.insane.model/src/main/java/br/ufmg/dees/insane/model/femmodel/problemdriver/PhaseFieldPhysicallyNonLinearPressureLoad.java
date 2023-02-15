@@ -33,7 +33,7 @@ import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
 
 /**
- * This class overrides the getPfF to account for the portion related to pressure load in the phase-field residual formula
+ * This class is responsible for calculations related to the phase field problem with pressure load in the crack domain.
  * @author Eduarda Ferreira
  * @since July, 2022
  */
@@ -51,6 +51,10 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 	}
 
 	@Override
+	/**
+	 * This method overrides the getPfF to account for the portion related to pressure load in the 
+	 * phase-field residual formula
+ 	*/
 	public IVector getPfF(Element e) throws Exception {
 		int sizeOfResidualVector = e.getIncidence().size();
 		IVector res = new IVector (sizeOfResidualVector);
@@ -90,10 +94,10 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 			aux.add(aux2);
 			aux.scale(-1.0);
 			
+			// Here begins the calculation of the integral related to the pressure load in the crack domain
 			IVector test = new IVector (e.getNumberOfDegreesOfFreedom());
 			test = (IVector) e.getElementValues("PressureLoad");    
 			
-			//if (e.elementValuesContainsKey("PressureLoad")) {
 			if(!(test.norm()==0)) {
 				IVector aux3 = new IVector(res.getSize());
 				IMatrix displacement = new IMatrix(e.getNumberOfDegreesOfFreedom()/e.getIncidence().size(),e.getIncidence().size());
@@ -119,13 +123,14 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 				aux4.mul(matrixBred.transpose3(), displacement);
 				aux3.mul(aux4, shapeFunction);
 				
-				//aux3.scale(-1.0);  //positive or negative PF residual sign   
+				aux3.scale(-1.0);  //positive or negative PF residual sign (NEGATIVE due to the latest findings)   
 				aux3.scale(this.pLoad); 
-				      
-				aux.add(aux3); //only Elements where we previously added PressureLoad
+				
+				//addition of residue due to pressure load only for the elements in which this load 
+				//was added at the beginning of the load step:
+				aux.add(aux3); 
 			}
-			
-			      
+			    
 			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -136,4 +141,107 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		return res;
 	}
 	
+	
+	/**
+	 * This method calculates the nodal pressure load for each element 
+	 * of the mesh in which a phase field gradient is identified 
+	 */
+	public IVector getElementPressureLoad(Element e) throws Exception {
+		
+		AnalysisModel analysisModel = e.getAnalysisModel();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		Shape shape = e.getShape();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		IVector ePressureLoad = new IVector(e.getNumberOfDegreesOfFreedom());
+		
+//		double[] PfTest = new double[e.getIncidence().size()];
+//		PfTest = this.getAdditionalStateVariables(e);
+//		IVector Copia = new IVector(PfTest);
+//		if (Copia.getMax()>0.1) {	
+		
+		while (gns.hasNext()) {
+
+			Degeneration degeneration = gns.next();
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IVector def = calculatesPfGradients(e, degeneration, analysisModel);
+			IVector nablaPhi = getReducedPhaseFieldGradient(analysisModel, def);
+			
+			double norm = nablaPhi.norm();
+			if (!(norm==0)) {
+				nablaPhi.scale(1/norm);
+			}
+			
+			IVector dirX = shapeFunction.scale2(nablaPhi.getElement(0));
+			IVector dirY = shapeFunction.scale2(nablaPhi.getElement(1));
+			IVector dirXY = new IVector(dirX.getSize() + dirY.getSize());
+			
+			for (int i = 0; i < shapeFunction.getSize(); i++) {
+				 dirXY.setElement(2*i, dirX.getElement(i));
+				 dirXY.setElement(2*i+1, dirY.getElement(i));
+			}
+			
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+		    double weight = degeneration.getRepresentation().getWeight();
+		    double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		    double coeff = e.getElmCoefficient();
+		    dirXY.scale(intFactor * weight * jac * coeff);
+			ePressureLoad.add(dirXY);
+		}
+//		}
+		ePressureLoad.scale(getPressureLoadValue());//Pressure
+		ePressureLoad.scale(-1.0);
+		return ePressureLoad;
+	}
+	
+	public double calculateElementCrackLength(Element e) throws Exception{
+		
+		//nodal phase-field variable
+		IMatrix phi = new IMatrix(1,e.getIncidence().size());
+
+		double[] phaseField = new double[e.getIncidence().size()];
+		phaseField = this.getAdditionalStateVariables(e);
+		phi.setRow(0, phaseField);
+		
+		double elementCrackLength=0.0;
+		
+		//calculation of crack length
+		
+		AnalysisModel analysisModel = e.getAnalysisModel();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		Shape shape = e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		
+		while (gns.hasNext()) {
+			Degeneration degeneration = gns.next();
+			Material mat = degeneration.getMaterial();
+			IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
+			IVector nablaPhi = this.getReducedPhaseFieldGradient(analysisModel, def);
+			GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+			
+			double crackLengthPartial=0.0;
+			
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			double l0 = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+			double C0 = alpha.getC0();
+			
+			IVector aux = new IVector(1);
+			aux.mul(phi,shapeFunction);
+			crackLengthPartial = (aux.getElement(0)*aux.getElement(0))/(C0*l0)+(l0*(nablaPhi.normSquared())/C0);
+			//crackLengthPartial = (2*aux.getElement(0)+(1-2)*aux.getElement(0)*aux.getElement(0))/(C0*l0)+(l0*(nablaPhi.normSquared())/C0);
+			
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double weight = degeneration.getRepresentation().getWeight();
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double coeff = e.getElmCoefficient();
+			
+			elementCrackLength = elementCrackLength + crackLengthPartial* intFactor * weight * jac * coeff;
+			
+		}
+		
+		return elementCrackLength;
+	}
 }
