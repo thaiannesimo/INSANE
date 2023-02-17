@@ -169,7 +169,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         if (newElementNode != null) {
           this.getCurrentNode().set(this.getNodeListPosition(), currentElmNode);
           //currentNode[aux_cont] = currentElmNode;
-          nextNodecrackTip = this.nextNode(referenceNode);
+          nextNodecrackTip = this.nextNode(currentElmNode, newElementNode);
           System.out.println("Current node crack tip: " + referenceNode.getLabel());
           System.out.println("Next node crack tip: " + nextNodecrackTip.getLabel());
           
@@ -340,18 +340,18 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
   }*/
   
   
-  public Node nextNode(Node referenceNode) {
-  
+  public Node nextNode(ElementNode referenceElmNode, ElementNode newElementNode) {
+    this.connectedNodes(referenceElmNode.getNode());  
     //node cloud that contains only the nodes connected to the reference node by an edge
-    ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
-    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceNode, nodeCloud);
+    ArrayList<Node> nodeCloud = referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
    
-    Node  newCrackTipNode = this.getNodeMaxDegradation(crackTipCloud);
+    Node  newCrackTipNode = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
     
     int cont = 0;
     for (int i = 0; i < this.getNucleationNode().size(); i++) {
-      if (this.getNucleationNode().get(i).getLabel().equals(referenceNode.getLabel())) {
+      if (this.getNucleationNode().get(i).getLabel().equals(referenceElmNode.getLabel())) {
         cont = i;
         ((ContinuousDiscontinuousApproach)this.getModel()).getCrackTipsNodes().set(cont, newCrackTipNode);
         
@@ -372,19 +372,19 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
    * @param referenceNode current node
    * @return rotation matrix
    */
-  public IMatrix rotationMatrixMaxDegradationValue(Node referenceNode) {
+  public IMatrix rotationMatrixMaxDegradationValue(ElementNode referenceElmNode) {
     // new matriz 3x3
     IMatrix matrixRotZ = new IMatrix(3,3);
     Node nodeMax = new Node();
     //node cloud that contains only the nodes connected to the reference node by an edge
-    ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
-    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceNode, nodeCloud);
+    ArrayList<Node> nodeCloud = referenceElmNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
-    nodeMax = this.getNodeMaxDegradation(crackTipCloud);
+    nodeMax = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
     this.setNodeMaxDegradation(nodeMax);
     //calculating sen and cos
-    double deltaY = nodeMax.getY() - referenceNode.getY();
-    double deltaX = nodeMax.getX() - referenceNode.getX();
+    double deltaY = nodeMax.getY() - referenceElmNode.getY();
+    double deltaX = nodeMax.getX() - referenceElmNode.getX();
     double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
     double senTotal = deltaY / h;
     double cosTotal = deltaX / h;

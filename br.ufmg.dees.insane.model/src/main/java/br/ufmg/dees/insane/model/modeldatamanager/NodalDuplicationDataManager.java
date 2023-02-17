@@ -716,19 +716,19 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param referenceNode current node
    * @return rotation matrix
    */
-  public IMatrix rotationMatrixMaxDegradationValue(Node referenceNode) {
+  public IMatrix rotationMatrixMaxDegradationValue(ElementNode referenceElmNode) {
     // new matriz 3x3
     IMatrix matrixRotZ = new IMatrix(3,3);
     Node nodeMax = new Node();
     //node cloud that contains only the nodes connected to the reference node by an edge
-    ArrayList<Node> nodeCloud = referenceNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
-    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceNode, nodeCloud);
+    ArrayList<Node> nodeCloud = referenceElmNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
-    nodeMax = this.getNodeMaxDegradation(crackTipCloud);
+    nodeMax = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
     this.setSingleCrackTipNode(nodeMax);
     //calculating sen and cos
-    double deltaY = nodeMax.getY() - referenceNode.getY();
-    double deltaX = nodeMax.getX() - referenceNode.getX();
+    double deltaY = nodeMax.getY() - referenceElmNode.getY();
+    double deltaX = nodeMax.getX() - referenceElmNode.getX();
     double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
     double senTotal = deltaY / h;
     double cosTotal = deltaX / h;
@@ -772,7 +772,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
         if (senTotal > 0.0) {
           crackTipCloud.add(currentNode);
         }
-      } else if (Math.abs(angle - previousAngle) <= 90.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
+      } else if (Math.abs(angle - previousAngle) <= 45.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
         crackTipCloud.add(currentNode);
       }
     }
@@ -797,7 +797,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param nodeCloud list of nodes
    * @return nodeMaxDegradation
    */
-  public Node getNodeMaxDegradation(ArrayList<Node> nodeCloud) {
+  public Node getNodeMaxDegradation(ArrayList<Node> nodeCloud, ElementNode referenceElmNode) {//verificar se fica melhor comparando o angulo que as diferenças de sen e cos
     //evaluating all the nodes of the cloud
      ListIterator<Node> nodeCloudIterator = nodeCloud.listIterator();
     Node nodeMaxDegradation = nodeCloud.get(0);
@@ -807,28 +807,70 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     Node currentNode = nodeCloudIterator.next();
     double currentDegradation = 0.0;
     if(currentNode.getNodeValues(Node.OLD_CRACK_TIP).getBooleanPointValue(0) == false) {
+      
       //calculating the current degradation based on the crack criteria
-      if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
-        currentDegradation = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
-      } else if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
-        currentDegradation = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
+      if ((((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4)) {
+        if ((((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1)) {
+          currentDegradation = (Double) currentNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+        } else if ((((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2)) {
+          currentDegradation = (Double) currentNode.getNodeValuesObject(Node.DAMAGE_AVERAGE);
       }
-      
-      //PRECISO DE UM NOVO CRITÉRIO PARA 
-      
-      /* CRACKCRITERION == 1 + DIRECTIONPROPAGATION ==4
-        */
-      
-      //comparing the current degradation with the maximum degradation
+   //comparing the current degradation with the maximum degradation
       if (currentDegradation > maxDegradation) {
         maxDegradation = currentDegradation;
         nodeMaxDegradation = currentNode;
       }
-    }
-    }
+      
+      //calculation based on transformation matrix direction - PENSAR MELHOR
+    } else if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
+        IMatrix rotationMatrix = this.rotationMatrixTransformation(referenceElmNode);
+        double cosInitial = rotationMatrix.getElement(0, 0);
+        double senInitial = rotationMatrix.getElement(0, 1);
+        //this is the cos and sen related to the crack opening direction
+        //since we want to find the cos and sen related to the crack tip, we have to do a transformation:
+        double senRef = cosInitial;
+        double cosRef = -senInitial;
+        double angleRef = this.getAngle(senRef, cosRef);
+        System.out.println("Sin: " + senRef + "; Cos: " + cosRef +  "; Angle: " + angleRef);
+
+        double dif_sen = 1.0;
+        double dif_cos = 1.0;
+        double dif_angle = 360.0; //nao seria 90/?
+        
+       /* ArrayList<Node> conectedNodes =  referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+        // Percorre os nós do elemento
+        for (int j = 0; j < conectedNodes.size(); j++) {
+          Node n = conectedNodes.get(j);*/
+            //String label = currentNode.getLabel();
+
+                double deltaX = currentNode.getX() - referenceElmNode.getX();
+                double deltaY = currentNode.getY() - referenceElmNode.getY();
+                double h = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
+                double sen = deltaY / h;
+                double cos = deltaX / h;
+                double angle = this.getAngle(deltaY, deltaX);
+                System.out.println("Node " + currentNode.getLabel() + " Sin: " + sen + "; Cos: " + cos + "; Angle:" + angle);
+
+                if (Math.abs(cos - cosRef) < Math.abs(dif_cos)) {
+                  if (Math.abs(sen - senRef) < Math.abs(dif_sen)) {
+                    if (Math.abs(angle - angleRef) < Math.abs(dif_angle)) {
+                      nodeMaxDegradation = currentNode;
+                      dif_sen = sen - senRef;
+                      dif_cos = cos - cosRef;
+                      dif_angle = angle - angleRef;
+                      System.out.println("dif_sen: " + dif_sen + " dif_cos: " + dif_cos + " dif_angle: " + dif_angle);
+                    }
+                  }
+                }
+
+              }
+            }
+
+        }
     //returning the node with the maximum degradation
     return nodeMaxDegradation;
-} 
+      }
+
   
   /** Alternative method to obtain the rotation matrix of an element degeneration
    * @param currentElement
@@ -841,7 +883,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    */
    public IMatrix rotationMatrix(Element currentElement, ElementNode elmNode) {
      IMatrix rotationMatrix = new IMatrix(4, 4);
-
+     //colocar aqui o critério 0 - matriz identidade
      //rotation matrix based on the transformation matrix
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
        rotationMatrix = this.rotationMatrixTransformation(elmNode); 
@@ -856,7 +898,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      }
      //rotation matrix in the direction of the maximum value of degradation
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4) {
-       rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode.getNode());
+       rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode);
      }
      
        return rotationMatrix;
