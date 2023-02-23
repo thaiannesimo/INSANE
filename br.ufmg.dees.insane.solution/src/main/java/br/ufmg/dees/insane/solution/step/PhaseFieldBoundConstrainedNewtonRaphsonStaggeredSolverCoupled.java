@@ -42,11 +42,9 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled exten
     this.setPredictorState();
     currentGlobalIteration = 1;
       
-    boolean aux1 = false;
-    boolean aux2 = false;
     for (int i = 0; i < numMaxIterations; i++) { 
       
-    //Store the GlobalIteration value of Xfi, in order to define the lower bound
+      //Store the GlobalIteration value of Xfi, in order to define the lower bound
       stageXFi = ((PhaseFieldAssembler) assembler).getXufi();
     
       //Converge displacement
@@ -72,40 +70,22 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled exten
         currentGlobalIteration++;
       } else {
     
-        // verify if model will be changed. This verification is performed one time in the step
-        if (!this.checkModelChange() && !aux1) {
-          ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).updateCoupledSmoothedModel();
-          aux2 = true;
-        }
-        
-        // verify if need a new refinement
-        if (aux1) {
-          // verification
-          // metodo que analisa se irá precisar de um novo refinamento retorna variavel booleana true
-          boolean refine = true;
-          
-          if (refine) {
-            ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).updateCoupledSmoothedModel();
-            aux2 = true;
-          }
-        }
-    
-        // update nodes equations and resizes vectors if new nodes are added
-        if (this.checkModelChange() && aux2) {
+        // Verify if model will be changed. This verification is performed in all global convergence.
+        ((CoupledSmoothedPimMeshfreeFemModel) this.assembler.getModel()).updateCoupledSmoothedModel();
+         
+        // Update nodes equations and resizes vectors if new nodes are added
+        if (this.checkModelChange()) {
           if (this.addedNewNodesInTheModel()) {
             this.updateEquationsAndResizeVectorsDueNewNodes();
           } else if (this.assembler instanceof PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) {
             ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDs();
             ((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) this.assembler).setSparseDsPf();
           }
-          aux1 = true;
-          aux2 = false;
           currentGlobalIteration++;
           this.convResult = false;
           this.adjustingConstitutiveVariables();
         } else {
           convResult = true;
-          currentGlobalIteration = 1;
           return;
         }
       }

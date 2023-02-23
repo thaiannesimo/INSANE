@@ -84,6 +84,11 @@ public class MeshfreeSolverClass implements Runnable {
 
   @Override
   public void run() {
+    
+    System.out.println("----------------------------------------------------");
+    System.out.println("Total time of processing.");
+    System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
 
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
 
@@ -174,6 +179,10 @@ public class MeshfreeSolverClass implements Runnable {
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
+    
+    long endTimeTot = System.currentTimeMillis();
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
 
   }
 
