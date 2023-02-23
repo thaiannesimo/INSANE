@@ -2000,7 +2000,8 @@ public class DiscontinuityByGfem {
             if (currentElement.getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
               directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
             } else {
-              directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement, lastPoint);
+//              directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement, lastPoint);
+              directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, firstPoint, lastPoint);
             }
             double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX() + directionVector.getY() * directionVector.getY() + directionVector.getZ() * directionVector.getZ());
             directionVector.scale(norm);
@@ -2767,6 +2768,7 @@ public class DiscontinuityByGfem {
 
       gf = f.dot(d) / (t * length);
     }
+    gf = 0.12;
 
     double dinit;
     if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -2782,10 +2784,11 @@ public class DiscontinuityByGfem {
         bth = 0.05;
       }
       dinit = bth * g / (length);
-      // dinit = 0.0;
+//      dinit = 0.0;
     }
+    dinit = 1.0;
 
-    double ft = 0.0;
+    double ft = 3.4;
     if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
       ft = material.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
     } else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
