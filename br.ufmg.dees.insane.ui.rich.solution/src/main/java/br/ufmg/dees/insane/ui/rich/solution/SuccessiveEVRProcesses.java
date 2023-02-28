@@ -26,8 +26,10 @@ public class SuccessiveEVRProcesses {
   
   public static void main(String[] args) throws SQLException {
     
-   
-    String url = "jdbc:sqlite:C:\\Users\\saull\\Desktop\\ExperimentesTable.db";
+    // Endereço do banco de dados. Alterar apenas o texto após jdbc:sqlite:
+    String url = "jdbc:sqlite:C:\\Users\\saull\\Desktop\\ExperimentesTableJulio.db";
+    
+    // Endereço dos arquivos a serem executados
     String path = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\";
     
     /**
@@ -65,28 +67,14 @@ public class SuccessiveEVRProcesses {
     setup.setNodeLoad(1.0);
     
     // Setup of the granulometric curve of the aggregates 
-    double distributionFactor = 0.4;
-    double[] particleFractions = {0.20, 0.30, 0.40};
-    int numberTestPerFraction = 5;
-    String class_cg = "NBRa";
+    double distributionFactor = 0.2;
     
-    ArrayList<Double> sieves = new ArrayList<Double>();
-    ArrayList<Double> passingPercentage = new ArrayList<Double>();    
-
-    sieves.add(12.5);
-    passingPercentage.add(1.00);
+    double[] particleFractions = {0.30};
+    int numberTestPerFraction = 1;
+    String class_cg = "NBRbI";
     
-    sieves.add(9.5);
-    passingPercentage.add(0.98);
-    
-    sieves.add(6.3);
-    passingPercentage.add(0.60);  
-    
-    sieves.add(4.75);
-    passingPercentage.add(0.20);  
-    
-    sieves.add(2.36);
-    passingPercentage.add(0.05);  
+    ArrayList<Double> sieves = getSieves(class_cg);
+    ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);    
     
     /**
      * ========================================================================================================
@@ -216,24 +204,75 @@ public class SuccessiveEVRProcesses {
     
   };
   
-  public static void getSieves(String gradingCurve) {
+  public static ArrayList<Double> getSieves(String gradingCurve) {
+    
+    ArrayList<Double> sieves = new ArrayList<Double>();
+    //75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3, 
+    //4.75, 2.36, 1.18, 0.60, 0.30, 0.15
     switch (gradingCurve) {
       case "NBRaI":
-        System.out.println("Monday");
+        sieves.add(12.5);        
+        sieves.add(9.5);
+        sieves.add(6.3);
+        sieves.add(4.75);
+        sieves.add(2.36); 
+        
         break;
       case "NBRbI":
-        System.out.println("Tuesday");
+        sieves.add(25.0); 
+        sieves.add(19.0); 
+        sieves.add(12.5);        
+        sieves.add(9.5);
+        sieves.add(6.3);
+        sieves.add(4.75);
+        
         break;
       case "NBRcI":
-        System.out.println("Wednesday");
+        
         break;
       case "NBRdI":
-        System.out.println("Thursday");
+        
         break;
       case "NBReI":
-        System.out.println("Friday");
+        
         break;
     }
+    return sieves;
+  }
+  
+  public static ArrayList<Double> getPassingPercentage (String gradingCurve) {
+    
+    ArrayList<Double> passingPercentage = new ArrayList<Double>();
+    
+    switch (gradingCurve) {
+      
+      case "NBRaI":
+        passingPercentage.add(1.00);
+        passingPercentage.add(0.98);
+        passingPercentage.add(0.60);  
+        passingPercentage.add(0.20);  
+        passingPercentage.add(0.05);  
+        break;
+        
+      case "NBRbI":
+        passingPercentage.add(1.00);
+        passingPercentage.add(0.98);
+        passingPercentage.add(0.60);  
+        passingPercentage.add(0.20);  
+        passingPercentage.add(0.08); 
+        passingPercentage.add(0.05);
+        break;
+      case "NBRcI":
+        
+        break;
+      case "NBRdI":
+        
+        break;
+      case "NBReI":
+        
+        break;
+    }
+    return passingPercentage;
   }
 
   
