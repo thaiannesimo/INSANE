@@ -33,7 +33,6 @@ public class SetUpXMLFile {
   private ArrayList<Material> materials;
   private ArrayList<Degeneration> degenerations;
   private InsaneModel modelInsane;
-  private ArrayList<Node> nodes;
   private String agregateDegLabel = "";
   private String matrixDegLabel = "";
   private String analysisModel;
@@ -155,16 +154,6 @@ public class SetUpXMLFile {
     this.equilibriumType = intEquilibriumType;
   }
 
-  private  ArrayList<Node> getInsaneNodesList() {
-    
-    Iterator<InsaneNode> ite = modelInsane.getNodeList().iterator();
-    while (ite.hasNext()) {
-      InsaneNode node_gmesh = ite.next();
-
-    }
-    return null;
-  }
-  
   
   public String getPath() {
     return path;

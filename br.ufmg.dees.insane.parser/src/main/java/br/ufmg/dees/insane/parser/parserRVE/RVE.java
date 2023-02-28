@@ -11,6 +11,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.stream.IntStream;
 
@@ -27,7 +30,7 @@ public class RVE {
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
-
+  private HashMap<String, Double> sp;
   
  
 
@@ -115,6 +118,7 @@ public class RVE {
     super();
     this.size = size;
     this.minAggregateSize = sieves.get(0);
+    this.maxAggregateSize = sieves.get(sieves.size()-1);
     this.particleFraction = particleFraction;
     this.distributionFactor = distributionFactor;
     this.particleType = ParticleGenerator.CIRCULAR;
@@ -193,21 +197,30 @@ public class RVE {
   
   private void UpdateMaxSpacingBetweenAggregates() {
     
-    double[] sp = this.getDistributionOfSpacesBetweenParticles();
-    Arrays.sort(sp);
-   
-    maxSpacingBetweenAggregates = sp[sp.length-1];
-    minSpacingBetweenAggregates = sp[0];
+    this.sp = this.getDistributionOfSpacesBetweenParticles();
     
-    double st = RVE.standardDeviation(sp);
-    double mean = RVE.mean(sp);
+    double[] values= new double[sp.values().size()];
+    int i = 0;
+    
+    for (Iterator<Double> iterator = sp.values().iterator(); iterator.hasNext();) {
+      values[i] = (double) iterator.next();
+      i += 1;
+    }
+    
+   
+    maxSpacingBetweenAggregates = Collections.max(sp.values());
+    minSpacingBetweenAggregates = Collections.min(sp.values());
+    
+    double st = RVE.standardDeviation(values);
+    double mean = RVE.mean(values);
     
     characteristicSpacingBetweenAggregates = mean;
   }
   
-  public double[] getDistributionOfSpacesBetweenParticles() {
+  public HashMap<String, Double> getDistributionOfSpacesBetweenParticles() {
     
     double r;
+    HashMap<String, Double> spacing = new HashMap<String, Double>();
     
     // Cria uma lista de vertices com as coordendas das particulas
     LinkedList<Vertex> vertices= new LinkedList<Vertex>();
@@ -215,6 +228,13 @@ public class RVE {
     
     for (Particle particle : particleList) {
       vertices.add(new Vertex(Integer.toString(particle.getLabel()), particle.getPosition()));
+      
+      if (particle.getCharacteristicDimension() > this.maxAggregateSize) {
+        this.maxAggregateSize = particle.getCharacteristicDimension()*2;
+      }
+      if (particle.getCharacteristicDimension() < this.minAggregateSize) {
+        this.minAggregateSize = particle.getCharacteristicDimension()*2;
+      }
     }
     
     Delaunay tri = new Delaunay(vertices);
@@ -223,18 +243,31 @@ public class RVE {
     LinkedList<Edge> edgeList = tri.fillHalfEdge().getEdgesList(); 
     
     int tamanho = edgeList.size();
-    double[] space = new double[tamanho];
-    int i = 0;
     
     for (Edge edge : edgeList) {
+
+      Particle pI = getParticle(edge.getVStart().getCoords());
+      Particle pJ= getParticle(edge.getVEnd().getCoords());
+      String id = pI.getLabel() +"-"+ pJ.getLabel();
+      String id_inverse = pJ.getLabel() +"-"+ pI.getLabel();
+      boolean isKeyPresent = spacing.containsKey(id_inverse);
+      int j = 0;
+          
+      if (isKeyPresent) {
+        j+=1;
+        System.out.print(j);
+      }
       
-      r = getParticle(edge.getVStart().getCoords()).getCharacteristicDimension();
-      r+= getParticle(edge.getVEnd().getCoords()).getCharacteristicDimension();
-      space[i] = edge.getLength() - r;
-      i += 1;
+      if (!isKeyPresent) {
+        r = getParticle(edge.getVStart().getCoords()).getCharacteristicDimension();
+        r+= getParticle(edge.getVEnd().getCoords()).getCharacteristicDimension();
+        double s = edge.getLength() - r;
+        spacing.put(id, s);
+      }
+      
     }
     
-    return space;
+    return spacing;
     
   };
   
@@ -520,6 +553,12 @@ public class RVE {
   public void setMinSpacingBetweenAggregates(double minSpacingBetweenAggregates) {
     this.minSpacingBetweenAggregates = minSpacingBetweenAggregates;
   }
-
+  
+  /**
+   * @return the sp
+   */
+  public HashMap<String, Double> getSp() {
+    return sp;
+  }
 }
 
