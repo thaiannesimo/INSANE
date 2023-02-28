@@ -1,10 +1,8 @@
 package br.ufmg.dees.insane.persistence;
 
-import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
+
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.BondLaw;
-import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
@@ -12,78 +10,39 @@ import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
-import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Ottosen;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.VonMisesPhaseField;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicromorphicMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
-import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.parser.gmeshToXml.InsaneModel;
 import br.ufmg.dees.insane.parser.gmeshToXml.NodeLoad;
 import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
-import br.ufmg.dees.insane.solution.EquilibriumPath;
-import br.ufmg.dees.insane.solution.PhaseFieldStaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
-import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
-import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
-import com.itextpdf.text.List;
-
 import java.io.FileOutputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -91,7 +50,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.StringTokenizer;
-
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
 
@@ -113,13 +71,9 @@ public class GmeshFileToXml {
    /** Creating root element "Model". */
    protected static OMElement elmModel;
 
-
-   
-   
    /** The OMElement (root xml element=insane) which will be serialized. */
    protected static OMElement docOutput;
-   
-  
+
   public GmeshFileToXml() {
     super();
     // TODO Auto-generated constructor stub

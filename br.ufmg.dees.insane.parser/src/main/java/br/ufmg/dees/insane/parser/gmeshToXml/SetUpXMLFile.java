@@ -1,16 +1,8 @@
 package br.ufmg.dees.insane.parser.gmeshToXml;
-
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.ListIterator;
 
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
 
 public class SetUpXMLFile {
   

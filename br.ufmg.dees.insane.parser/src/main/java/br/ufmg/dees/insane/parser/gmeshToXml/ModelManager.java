@@ -8,13 +8,10 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -30,15 +27,12 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -47,21 +41,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.StringTokenizer;
 
-import javax.xml.namespace.QName;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.w3c.dom.Document;
-import org.xml.sax.SAXException;
-
 
 public class ModelManager {
 	private String geoFilePath;
 	private String mshFilePath;
 	
 	private GmshModel gmshModel;
-	private InsaneModel insaneModel;
+	//private InsaneModel insaneModel;
   private Model model = new FemModel();
   private Solution solution;
   private ArrayList<Degeneration> degenerations;
@@ -72,7 +58,7 @@ public class ModelManager {
 	public ModelManager(String geoFilePath, SetUpXMLFile setup) {
 		this.geoFilePath = geoFilePath;
 		this.mshFilePath = geoFilePath.replace(".geo", ".msh");
-		insaneModel = new InsaneModel();
+		//insaneModel = new InsaneModel();
 		this.setup = setup;
 	}
 	
@@ -436,10 +422,7 @@ public class ModelManager {
       }
       node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
     } // end of Read "<MasterDOFs ...>"
-	  
-
-	    int DOFLabels = 1;
-	    
+	  	    
 	    text = "Dx Dy PF";
 	    StringPointValues spv = new StringPointValues();
 	    stk = new StringTokenizer(text, " ");
@@ -617,12 +600,9 @@ public class ModelManager {
 		GmshPoint[] pointList = gmshModel.getPoints();
 		FemLoading load;
     Node node;
-    Element elm;
     LoadCombination loadComb;
     ScalarFunction scalarFunction;
     LoadCase loadCas;
-    PointLoad ptLoad;
-    ElementLoad elmLoad;
 
 		for (int i = 0; i < pointList.length; i++) {
 		  

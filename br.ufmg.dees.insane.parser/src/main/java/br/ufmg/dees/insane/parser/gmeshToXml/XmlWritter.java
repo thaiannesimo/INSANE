@@ -25,7 +25,7 @@ import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
-import org.xml.sax.SAXException;
+
 
 public class XmlWritter {
 	
@@ -100,13 +100,6 @@ public class XmlWritter {
 			e.printStackTrace();
 		}
 
-	}
-
-	private void setFromSourceToDestination(Document source, Document destination, String tagName) {
-		Node insaneSchema = destination.getElementsByTagName("Insane").item(0);
-		Node solSrc = source.getElementsByTagName(tagName).item(0);
-		Node solDest = destination.importNode(solSrc, true);
-		insaneSchema.appendChild(solDest);
 	}
 	
 	private void setNodesList(Document doc) {
