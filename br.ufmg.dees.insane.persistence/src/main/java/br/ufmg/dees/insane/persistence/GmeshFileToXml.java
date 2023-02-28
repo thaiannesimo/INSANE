@@ -1,6 +1,5 @@
 package br.ufmg.dees.insane.persistence;
 
-
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
@@ -30,7 +29,6 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegrad
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
-import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -291,8 +289,6 @@ public class GmeshFileToXml {
       fmt.setDecimalFormatSymbols(fsym);
 
       // All the objects which will be serializes are referenced here
-
-      MaterialPoint degenerationPoint;
       Degeneration dg;
 
       // ***DEGENERATIONS TREE***
@@ -310,10 +306,6 @@ public class GmeshFileToXml {
         elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
         elmDegeneration.addAttribute("label", "" + dg.getOriginalLabel(), null);
         elmDegenerationList.addChild(elmDegeneration);
-
-        // Creating elements "DegenerationPoint"
-        ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
-        int k = 1;
 
         // Creating elements "Height"
         if (((PrescribedDegeneration) dg).getHeight() != 0) {
