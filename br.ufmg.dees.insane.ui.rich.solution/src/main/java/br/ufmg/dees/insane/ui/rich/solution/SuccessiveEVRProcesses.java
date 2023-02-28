@@ -209,6 +209,7 @@ public class SuccessiveEVRProcesses {
     ArrayList<Double> sieves = new ArrayList<Double>();
     //75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3, 
     //4.75, 2.36, 1.18, 0.60, 0.30, 0.15
+    
     switch (gradingCurve) {
       case "NBRaI":
         sieves.add(12.5);        
