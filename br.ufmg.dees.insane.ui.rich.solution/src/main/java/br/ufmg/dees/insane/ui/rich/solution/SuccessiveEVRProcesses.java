@@ -37,7 +37,7 @@ public class SuccessiveEVRProcesses {
      */
     HashMap<String, Double> mortarMaterial = new HashMap<>();
     
-    mortarMaterial.put("ft", 3.79);
+    mortarMaterial.put("ft", 3.78);
     mortarMaterial.put("elasticity", 3.78);
     mortarMaterial.put("poisson", 0.18);
     mortarMaterial.put("gf", 0.018);
