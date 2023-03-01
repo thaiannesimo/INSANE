@@ -28,22 +28,6 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
   public NodalDuplicationCrackTipDataManager(Model model) {
     this.setModel(model);
     
-    //int size = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().size();
-    /*nucleatioNode = new String [size];
-    int cont = 0;
-    ListIterator<Node> nodeList = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().listIterator();
-    while (nodeList.hasNext()) {
-      //current node
-      Node referenceNode = nodeList.next();
-      nucleatioNode[cont] = referenceNode.getLabel();
-      cont+=1;
-    }*/
-       
-    /*previousNode = new Node[nucleatioNode.length];
-    currentNode = new Node[nucleatioNode.length];
-    nextNode = new Node[nucleatioNode.length];*/
-    
-    
     ArrayList<Node> aux = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes();
     //Node[] auxNode = new Node[aux.size()];
     this.setNucleationNode(new ArrayList<Node>(aux.size()));
@@ -68,22 +52,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
    */
   @Override
   public void compute() throws Exception {  
-    
-//    int size = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().size();
-//    nucleatioNode = new String [size];
-//    int cont = 0;
-//    ListIterator<Node> nodeList1 = ((ContinuousDiscontinuousApproach) this.getModel()).getCrackTipsNodes().listIterator();
-//    while (nodeList1.hasNext()) {
-//      //current node
-//      Node referenceNode = nodeList1.next();
-//      nucleatioNode[cont] = referenceNode.getLabel();
-//      cont+=1;
-//    }
-//    
-//    previousNode = new Node[nucleatioNode.length];
-//    currentNode = new Node[nucleatioNode.length];
-//    nextNode = new Node[nucleatioNode.length];
-    
+      
     //setting the node position into the crack tips nodes list
       this.setNodeListPosition(0);
   //Verifying the erosion process
@@ -120,16 +89,12 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
   this.newNodeList();
   }
   
-  
-  
-
-  
   /**
    * This method conducts the required tests to inform if a node will be duplicate or not
    * @param referenceNode current node
    * @throws Exception
    */
-  public void isThereDuplication(Node referenceNode) throws Exception {
+  public void isThereDuplication(Node referenceNode) throws Exception { //tentar entender melhor
     // this boolean marks that the reference node was not duplicated yet
     boolean nodeDuplicated = false;
     // possible new node (if the duplication is needed)
@@ -156,7 +121,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         
         if (nodeDuplicated == false) {
           nodeDuplicated = true;
-//          this.settingIsCloned(referenceNode);
+        //this.settingIsCloned(referenceNode);
           int i = this.getIncidencePosition(currentElm, referenceNode); // to use the transformation matrix
           currentElmNode = currentElm.getIncidence().get(i); // to use the transformation matrix
           newElementNode = this.duplicator(currentElmNode, currentElm);
@@ -238,7 +203,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
         /*Node previousCrakcTip = this.previousNode[aux_cont];
         Node curretCrakcTip = this.currentNode[aux_cont];*/
         
-        if (cx_rot < coordX_node && previousCrakcTip!=null) {
+        if (cx_rot < coordX_node && previousCrakcTip!=null) { //tentar entender melhor
           centroidCoordsRot = getRotatedCoordinates(newElementNode.getNode().getPoint().toVector(), centroidCoords, getRotationMatrix(previousCrakcTip, currentCrakcTip));
          cx_rot = centroidCoordsRot.getElement(0);
          cy_rot = centroidCoordsRot.getElement(1);
@@ -269,9 +234,6 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     }
     /*this.previousNode[aux_cont] = currentElmNode;
     this.currentNode[aux_cont] = this.nextNode[aux_cont];*/
-    
-   
-  
     
     // cleaning the values inside the key NODAL_DAMAGE_CRACK
     referenceNode.setNodeValues(Node.NODAL_DAMAGE_CRACK, new DoublePointValues());
@@ -338,8 +300,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     }
     return angle * 180.0 / Math.PI;
   }*/
-  
-  
+    
   public Node nextNode(ElementNode referenceElmNode, ElementNode newElementNode) {
     this.connectedNodes(referenceElmNode.getNode());  
     //node cloud that contains only the nodes connected to the reference node by an edge
@@ -365,14 +326,13 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     
     return newCrackTipNode;
   }
-  
-    
+      
   /** This method calculates the rotation matrix related to the angle of the local system
    * it is based on the maximum value in the region of the crack tip of the variable that measure degradation 
    * @param referenceNode current node
    * @return rotation matrix
    */
-  public IMatrix rotationMatrixMaxDegradationValue(ElementNode referenceElmNode) {
+  /*public IMatrix rotationMatrixMaxDegradationValue(ElementNode referenceElmNode) {
     // new matriz 3x3
     IMatrix matrixRotZ = new IMatrix(3,3);
     Node nodeMax = new Node();
@@ -390,7 +350,7 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     double cosTotal = deltaX / h;
     double sen = - cosTotal;
     double cos = senTotal;
-    if(Math.abs(sen) < tolerance) {//test
+    if(Math.abs(sen) < tolerance) {
       sen = 0;
       cos = 1;
     } 
@@ -402,6 +362,6 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     matrixRotZ.setElement(2, 2, 1.0);
 
     return matrixRotZ;
-  }
+  }*/
   
 }
