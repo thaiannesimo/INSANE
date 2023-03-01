@@ -582,7 +582,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param elementCloud the elements that have this node in their incidence
    * @throws Exception
    */
-  public void updateElementNodeDamage(ArrayList<Element> elementCloud) throws Exception {
+  public void updateElementNodeDamage(ArrayList<Element> elementCloud) throws Exception {//revisar esse método para ver se o nó tem sempre o mesmo valor de dano (ou é melhor fazer a média de dano no elemento?)
     if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
      // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
      //super.updateLocalVariables();
@@ -870,8 +870,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //returning the node with the maximum degradation
     return nodeMaxDegradation;
       }
-
-  
+    
   /** Alternative method to obtain the rotation matrix of an element degeneration
    * @param currentElement
    * @return rotationMatrix 
@@ -899,8 +898,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      //rotation matrix in the direction of the maximum value of degradation
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4) {
        rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode);
-     }
-     
+     }    
        return rotationMatrix;
    }
  
