@@ -1217,4 +1217,118 @@ public class IVector implements Serializable, Cloneable {
       System.out.println();
     }
   }
+  
+  /**
+   * Informs the cos of the angle between 2 vectors.
+   * 
+   * @param vec current vector.
+   */
+  public double cosAngle2vectors(IVector vec2) {
+    
+    double cos = this.dot(vec2);
+    cos = cos / this.norm();
+    cos = cos / vec2.norm();
+    
+    return cos;
+  }
+  
+  /**
+   * Informs the cos of the angle between a vector and the axis X.
+   * 
+   * @param vec current vector.
+   */
+  public double cosAngleWithX() {
+    
+    IVector axisX = new IVector(3);
+    axisX.setElement(0, 1.0);
+    axisX.setElement(1, 0.0);
+    axisX.setElement(2, 0.0);
+    double cos = this.dot(axisX);
+    cos = cos / this.norm();
+    
+    return cos;
+  }
+  
+  /**
+   * Informs the cos of the angle between a vector and the axis Y.
+   * 
+   * @param vec current vector.
+   */
+  public double cosAngleWithY() {
+    
+    IVector axisY = new IVector(3);
+    axisY.setElement(0, 0.0);
+    axisY.setElement(1, 1.0);
+    axisY.setElement(2, 0.0);
+    double cos = this.dot(axisY);
+    cos = cos / this.norm();
+    
+    return cos;
+  }
+  
+  /**
+   * Informs the angle (in degrees) between the axis X and the current vector.
+   * from axis X counterclockwise. 
+   * @param vec current vector.
+   */
+  public double angleWithX() {
+    
+    double angle = 0.0;
+
+    double cosX = this.cosAngleWithX();
+    double cosY = this.cosAngleWithY();
+       
+    double acosX = Math.acos(cosX);
+    acosX = Math.toDegrees(acosX);
+    
+    if(cosY >= 0.0 ) {
+      angle = acosX;
+    } else {
+      angle = 360.0 - acosX;
+    } 
+    
+    return angle;
+  }
+  
+  /**
+   * Informs the angle (in degrees) between the axis Y and the current vector. 
+   * from axis Y counterclockwise.
+   * @param vec current vector.
+   */
+  public double angleWithY() {
+    
+    double angle = 0.0;
+
+    double cosX = this.cosAngleWithX();
+    double cosY = this.cosAngleWithY();
+       
+    double acosY = Math.acos(cosY);
+    acosY = Math.toDegrees(acosY);
+    
+    if(cosX < 0.0 ) {
+      angle = acosY;
+    } else {
+      angle = 360.0 - acosY;
+    } 
+    
+    return angle;
+  }
+  
+  /**
+   * Informs the minor angle (in degrees) between two vectors. 
+   * 
+   * @param vec vec2 two vectors.
+   */
+  public double angleBetween2Vectors(IVector vec2) {
+    
+    double cos = this.dot(vec2);
+    cos = cos / this.norm();
+    cos = cos / vec2.norm();
+    double angle = Math.acos(cos);
+    angle = Math.toDegrees(angle);
+    
+    return angle;
+  }
+  
+  
 }
