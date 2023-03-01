@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
@@ -42,6 +44,7 @@ import java.util.ListIterator;
 public class NonLocalDataManager extends ModelDataManager {
 
   private double dimL;
+  private double dimLNode = dimL;
 
   /**
    * The constructor of this class..
@@ -90,6 +93,55 @@ public class NonLocalDataManager extends ModelDataManager {
         current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, current.getRepresentation().getCartesianCoords());
       }
     }
+    if(this.getModel() instanceof ContinuousDiscontinuousApproach) {
+      if(((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 5)
+      this.initNodeNonLocalDomain();
+    }
+  }
+  
+  public void initNodeNonLocalDomain() { //Domain of degenerations
+ // computing the nonlocal domain of each node.
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      IPoint3d nodePoint = node.getPoint();
+      ArrayList<Degeneration> nonLocalNodeDomain = new ArrayList<Degeneration>();
+      ListIterator<Element> elmNode = this.getModel().getElementsList().listIterator();
+      while (elmNode.hasNext()) {
+        Element currentElm = elmNode.next();
+        ListIterator<Degeneration> elmDegenerations = currentElm.getDegenerations().listIterator();
+        while(elmDegenerations.hasNext()) {
+          Degeneration currentDegeneration = elmDegenerations.next();
+          IPoint3d degenerationPoint = currentDegeneration.getRepresentation().getCartesianCoords();
+          double dist = nodePoint.distance(degenerationPoint);
+          if (dist < dimLNode) {
+            nonLocalNodeDomain.add(currentDegeneration);
+          }
+        }
+      }
+      node.setNodeValues(Node.NODAL_DOMAIN, nonLocalNodeDomain);
+    }
+  }
+  
+  public void initNodeNonLocalDomain2() { // Domain of nodes
+ // computing the nonlocal domain of each node.
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      IPoint3d nodePoint = node.getPoint();
+      ArrayList<Node> nonLocalNodeDomain = new ArrayList<Node>();
+      ListIterator<Node> nodesDomain = this.getModel().getNodesList().listIterator();
+      while (nodesDomain.hasNext()) {
+        Node currentNode = nodesDomain.next();
+          IPoint3d currentNodePoint = currentNode.getPoint();
+          double dist = nodePoint.distance(currentNodePoint);
+          if (dist <= dimLNode) {
+            nonLocalNodeDomain.add(currentNode);
+          }
+        
+      }
+      node.setNodeValues(Node.NODAL_DOMAIN, nonLocalNodeDomain);
+    }
   }
 
   /**
@@ -106,6 +158,22 @@ public class NonLocalDataManager extends ModelDataManager {
    */
   public void setDimL(double dimL) {
     this.dimL = dimL;
+  }
+  
+  /**
+   * Returns the dimLNode.
+   * @return the dimLNode
+   */
+  public double getDimLNode() {
+    return dimLNode;
+  }
+
+  /**
+   * Sets the dimLNode.
+   * @param dimL the dimLNode to set
+   */
+  public void setDimLNode(double dimLNode) {
+    this.dimLNode = dimLNode;
   }
 
 }
