@@ -26,14 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.node;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ListIterator;
-
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
@@ -45,6 +38,14 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ListIterator;
 
 /**
  * A class representing a node.
@@ -224,9 +225,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
   
   /**
-   * The key is used to set a degeneration into a node
+   * The key is used to set a degeneration/node domain into a node
    */
   public static final String NODAL_DOMAIN = "NODAL_DOMAIN"; //new Livia
+  
+  /**
+   * The key is used to store a nonlocal degradation direction of a node
+   */
+  public static final String NODAL_NONLOCAL_DIRECTION = "NODAL_NONLOCAL_DIRECTION"; //new Livia
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -402,6 +408,16 @@ public class Node extends IPoint3d implements java.io.Serializable {
   @SuppressWarnings("unchecked")
   public ArrayList<Element> getArrayNodeElementCloud(String key) { //new Livia
     return (ArrayList<Element>) this.nodeValues.get(key);
+  }
+  
+  /**
+   * Gets a degeneration list of Node Values.
+   * @param key The key to set the point values.
+   * @return ArrayNodeValues
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<Degeneration> getArrayNodeDomainDg(String key) { //new Livia
+    return (ArrayList<Degeneration>) this.nodeValues.get(key);
   }
   
   /**
