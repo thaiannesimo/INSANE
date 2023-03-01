@@ -882,7 +882,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    */
    public IMatrix rotationMatrix(Element currentElement, ElementNode elmNode) {
      IMatrix rotationMatrix = new IMatrix(4, 4);
-     //colocar aqui o critério 0 - matriz identidade
+     //rotation matrix = identity
+     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 0) {
+       rotationMatrix.setIdentity();
+     }
      //rotation matrix based on the transformation matrix
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
        rotationMatrix = this.rotationMatrixTransformation(elmNode); 
