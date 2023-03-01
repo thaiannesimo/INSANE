@@ -222,6 +222,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key is used to set a degeneration into a node
    */
   public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
+  
+  /**
+   * The key is used to set a degeneration into a node
+   */
+  public static final String NODAL_DOMAIN = "NODAL_DOMAIN"; //new Livia
 
   /**
    * The angle between the local X axis and the global X axis.
