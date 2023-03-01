@@ -32,13 +32,13 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimen
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import  br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -726,6 +727,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     //node of the cloud with the maximum value of degradation 
     nodeMax = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
     this.setSingleCrackTipNode(nodeMax);
+    this.setNodeMaxDegradation(nodeMax);
     //calculating sen and cos
     double deltaY = nodeMax.getY() - referenceElmNode.getY();
     double deltaX = nodeMax.getX() - referenceElmNode.getX();
@@ -734,7 +736,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     double cosTotal = deltaX / h;
     double sen = - cosTotal;
     double cos = senTotal;
-    if(Math.abs(senTotal) < tolerance) {
+    if(Math.abs(sen) < tolerance) {
       sen = 0;
       cos = 1;
     } 
@@ -879,6 +881,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * 2 - the propagation direction is based on the strain eigenvectors
    * 3 - the propagation direction is based on the strain eigenvalues
    * 4 - the propagation direction is based on the node in the neighborhood with maximum degradation
+   * 5 - the propagation direction is defined based on the nonlocal degradation accumulation
    */
    public IMatrix rotationMatrix(Element currentElement, ElementNode elmNode) {
      IMatrix rotationMatrix = new IMatrix(4, 4);
@@ -902,7 +905,96 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4) {
        rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode);
      }    
+   //rotation matrix in the direction of the maximum value of NONLOCAL degradation
+     if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 5) {
+       rotationMatrix = this.rotationMatrixNonlocalDegradationValue(elmNode);
+     } 
        return rotationMatrix;
+   }
+   
+   public IMatrix rotationMatrixNonlocalDegradationValue(ElementNode referenceElmNode) {
+     IMatrix matrixRotZ = new IMatrix(3,3);
+     Node closestNode = this.getClosestNode(referenceElmNode);
+   //calculating sen and cos
+     double deltaY = closestNode.getY() - referenceElmNode.getY();
+     double deltaX = closestNode.getX() - referenceElmNode.getX();
+     double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
+     double senTotal = deltaY / h;
+     double cosTotal = deltaX / h;
+     double sen = - cosTotal;
+     double cos = senTotal;
+     if(Math.abs(sen) < tolerance) {
+       sen = 0;
+       cos = 1;
+     } 
+     //setting the matrix values
+     matrixRotZ.setElement(0, 0, cos);
+     matrixRotZ.setElement(0, 1, sen);
+     matrixRotZ.setElement(1, 0, -sen);
+     matrixRotZ.setElement(1, 1, cos);
+     matrixRotZ.setElement(2, 2, 1.0);
+     
+     return matrixRotZ;
+   }
+   
+   public Node getClosestNode(ElementNode referenceElmNode) {
+     Node closestNode = new Node();
+     double minAngle = 90.0;
+     IVector nonLocalDirectionVector = this.getNonLocalDirectionVector(referenceElmNode);
+     ArrayList<Node> nodeCloud = referenceElmNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+     ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
+     while(crackTipCloud.listIterator().hasNext()){
+       Node currentCrackTipNode = crackTipCloud.listIterator().next();
+       IVector currentVector = new IVector(3);
+       currentVector.setElement(0, currentCrackTipNode.getX() - referenceElmNode.getNode().getX());
+       currentVector.setElement(1, currentCrackTipNode.getY() - referenceElmNode.getNode().getY());
+       currentVector.setElement(2, currentCrackTipNode.getZ() - referenceElmNode.getNode().getZ());
+       double currentAngle = nonLocalDirectionVector.angleBetween2Vectors(currentVector);
+       if (Math.abs(currentAngle) < minAngle) {
+         minAngle = currentAngle;
+         closestNode = currentCrackTipNode;
+       }
+     }
+     return closestNode;
+   }
+   
+   
+   public IVector getNonLocalDirectionVector(ElementNode referenceElmNode) {
+     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+     ArrayList<Object> values = new ArrayList<Object>();
+     ArrayList<Object> weights = new ArrayList<Object>();
+     IPoint3d pointNode = referenceElmNode.getNode().getPoint();
+     ArrayList<Degeneration> nonLocalNodeDomainDg = referenceElmNode.getNode().getArrayNodeDomainDg(Node.NODAL_DOMAIN);
+     int i = 0;
+     while(nonLocalNodeDomainDg.listIterator().hasNext()) {
+       Degeneration currentDg = nonLocalNodeDomainDg.listIterator().next();
+       IPoint3d pointDg = currentDg.getRepresentation().getCartesianCoords();
+       points.add(i, pointDg);
+       double w = (Double) currentDg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+       double j = (Double) currentDg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+       weights.add(i, w * j);
+       double localValues = (Double) currentDg.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);  //AQUI PODERIA SER PHASE-FIELD TAMBÉM
+       IVector dVector = new IVector(3);
+       double d1 = pointDg.getX() - pointNode.getX();
+       double d2 = pointDg.getY() - pointNode.getY();
+       double d3 = pointDg.getZ() - pointNode.getZ();
+       dVector.setElement(0, d1);
+       dVector.setElement(1, d2);
+       dVector.setElement(2, d3); // di
+       dVector.normalize(); // di/norm di
+       dVector.scale(localValues); // damage (or PF) * (di/norm di) 
+       values.add(i, dVector); 
+     i = i + 1;
+     }
+     SpatialAverage nlocal = new SpatialAverage();
+     nlocal.setPoints(points);
+     nlocal.setValues(values);
+     nlocal.setWeight(weights);
+     nlocal.setOrigin(pointNode);//é isso mesmo???
+     nlocal.setDistributionFunction(((NonLocalFemModel) this.getModel()).getDistributionFunction());
+     IVector nonLocalDirectionVector = nlocal.getSpatialAverageVector();
+     referenceElmNode.getNode().setNodeValues(Node.NODAL_NONLOCAL_DIRECTION, nonLocalDirectionVector);
+     return nonLocalDirectionVector;
    }
  
    /** This method is responsible to obtain the rotation angle of an element degeneration
