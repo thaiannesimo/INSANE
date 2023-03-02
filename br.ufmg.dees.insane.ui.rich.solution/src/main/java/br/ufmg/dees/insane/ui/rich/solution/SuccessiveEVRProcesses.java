@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
@@ -14,11 +15,15 @@ import br.ufmg.dees.insane.parser.gmeshToXml.ModelManager;
 import br.ufmg.dees.insane.parser.gmeshToXml.SetUpXMLFile;
 import br.ufmg.dees.insane.parser.gmeshfilegenerator.GmeshFileGenerator;
 import br.ufmg.dees.insane.parser.parserRVE.RVE;
+import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.SQLiteManager;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 
 public class SuccessiveEVRProcesses {
@@ -27,10 +32,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Endereço do banco de dados. Alterar apenas o texto após jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\saull\\Desktop\\ExperimentesTableJulio.db";
+    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\ExperimentesTable02_03_23.db";
     
     // Endereço dos arquivos a serem executados
-    String path = "C:\\Users\\saull\\Desktop\\Aquivos de Teste\\";
+    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\";
     
     /**
      * ========================================================================================================
@@ -39,8 +44,8 @@ public class SuccessiveEVRProcesses {
      */
     HashMap<String, Double> mortarMaterial = new HashMap<>();
     
-    mortarMaterial.put("ft", 3.78);
-    mortarMaterial.put("elasticity", 3.78);
+    mortarMaterial.put("ft", 3.48);
+    mortarMaterial.put("elasticity", 21876.0);
     mortarMaterial.put("poisson", 0.18);
     mortarMaterial.put("gf", 0.018);
     
@@ -54,6 +59,9 @@ public class SuccessiveEVRProcesses {
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
     SetUpXMLFile setup = new SetUpXMLFile();
+
+    setup.setNumMaxSteps(4000);
+    setup.setNumMaxIterations(400);
     
     setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
     setup.setGlobalAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
@@ -69,8 +77,8 @@ public class SuccessiveEVRProcesses {
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = 0.2;
     
-    double[] particleFractions = {0.30};
-    int numberTestPerFraction = 1;
+    double[] particleFractions = {0.20, 0.30, 0.40};
+    int numberTestPerFraction = 5;
     String class_cg = "NBRbI";
     
     ArrayList<Double> sieves = getSieves(class_cg);
@@ -167,11 +175,12 @@ public class SuccessiveEVRProcesses {
         SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
         SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList());
         SQLiteManager.fillSpacingDistributionTable(url, rve.getSp());
-        SQLiteManager.insertEVRExperiment(url, typeTest, mortarMaterial, mortarMaterial, particleFraction);
+        SQLiteManager.insertEVRExperiment(url, typeTest, mortarMaterial, aggregateMaterial, particleFraction);
         
         //Mesh Setup ========================================================================================================================
-
-        String file = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
+        
+        String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
+        String file = path +  name;
         String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
         GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, typeTest);
         ModelManager manager = new ModelManager(path_geo, setup);
@@ -180,12 +189,60 @@ public class SuccessiveEVRProcesses {
         manager.setInsaneDegenerationList(degenerations);    
         generateFEMModel(manager);
         persistEVRModel(manager, file);
+        runAsCsv(path, name);
       }    
     }
+    System.exit(0);
   };
     
     
+  public static void runAsCsv(String parentPath, String name) {
     
+    String path = parentPath + name;
+    
+    final long startTimeAnalysis = System.currentTimeMillis();
+
+    PersistenceAsXml persistance = new PersistenceAsCsv();
+    int i = name.lastIndexOf('.');
+    name = name.substring(0, i);
+    
+    try {
+      persistance.setPath(parentPath);
+      persistance.setFileName(name);
+      persistance.fillInsaneFromFile(path);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    Assembler a = Assembler.AssemblerFactory.createInstance(persistance.getModel(), persistance.getSolution().getSolverType(), persistance.getSolution().getClass().getSimpleName());
+    
+    ArrayList<Assembler> al = new ArrayList<Assembler>();
+
+    persistance.setId("Main");
+    persistance.init();
+    a.setModel(persistance.getModel());
+    persistance.getModel().addObserver(persistance);
+    persistance.getSolution().setAssembler(a);
+    Iterator<LoadCombination> it = persistance.getModel().getLoadCombinationsList().iterator();
+    ((PersistenceAsCsv) persistance).initVtkWriter();
+    while (it.hasNext()) {
+      LoadCombination loadCombination = it.next();
+      persistance.getSolution().setLoadCombination(loadCombination);
+      try {
+        persistance.getSolution().execute();
+        
+        long endTimeAnalysis = System.currentTimeMillis();
+        System.out.println("Total time of the analysis:");
+        System.out.println(endTimeAnalysis - startTimeAnalysis + " ms");
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }
+
+  
+  }
+  
   public static void generateFEMModel(ModelManager manager) {
     manager.createMshFile();
     manager.fillGmshModel();
