@@ -78,10 +78,11 @@ public class SQLiteManager {
     createNewDatabase(url);
     String [] tables = new String[7];
    
-    
+
     // Table to persist information regarding the evr experiments
     tables[0] = "CREATE TABLE IF NOT EXISTS evr_tests (\n"
         + " id CHAR PRIMARY KEY,\n"
+        + " length REAL NOT NULL,\n"
         + " type_test CHAR NOT NULL,\n"
         + " mortar_features CHAR NOT NULL,\n"
         + " aggregate_rock_features CHAR NOT NULL,\n"
@@ -311,12 +312,12 @@ public class SQLiteManager {
    * @param aggregateRockFeatures Dictionary with the mechanical characteristics of the rock used as aggregate.
    * @param aggregatePercentage Fraction of aggregates used in concrete 
    */
-  public static void insertEVRExperiment(String url, String type_test,HashMap<String, Double> morarFeatures, 
+  public static void insertEVRExperiment(String url, double length, String type_test,HashMap<String, Double> morarFeatures, 
       HashMap<String, Double> aggregate_rock_features, double aggregate_percentage) {
     
     int i;  
     String sql = "INSERT INTO evr_tests(id, type_test, mortar_features, aggregate_rock_features, grading_curve, "
-        + "aggregate_percentage) VALUES(?,?,?,?,?,?)";
+        + "aggregate_percentage, length) VALUES(?,?,?,?,?,?)";
     
     String [] featuresTest = new String[5];
     
@@ -351,6 +352,8 @@ public class SQLiteManager {
       }
         
       pst.setDouble(i, aggregate_percentage);
+      i += 1;
+      pst.setDouble(i, length);
       pst.executeUpdate();
         
     }catch (SQLException e) {

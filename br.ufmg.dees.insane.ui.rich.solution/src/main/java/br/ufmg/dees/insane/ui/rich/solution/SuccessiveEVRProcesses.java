@@ -20,10 +20,13 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.SQLiteManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Random;
 
 
 public class SuccessiveEVRProcesses {
@@ -76,6 +79,7 @@ public class SuccessiveEVRProcesses {
     
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = 0.2;
+    Random rand = new Random(); 
     
     double[] particleFractions = {0.20, 0.30, 0.40};
     int numberTestPerFraction = 5;
@@ -89,7 +93,10 @@ public class SuccessiveEVRProcesses {
      * Tests processing
      * ========================================================================================================
      */
-    for (Double particleFraction :particleFractions) {
+    for (Double particleFractionBase :particleFractions) {
+      
+      Double particleFraction = particleFractionBase + round(rand.nextDouble()*0.1,2);
+      
       for (int i = 0; i < numberTestPerFraction; i++) {
         
         // Setup persistence XML
@@ -175,7 +182,7 @@ public class SuccessiveEVRProcesses {
         SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
         SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList());
         SQLiteManager.fillSpacingDistributionTable(url, rve.getSp());
-        SQLiteManager.insertEVRExperiment(url, typeTest, mortarMaterial, aggregateMaterial, particleFraction);
+        SQLiteManager.insertEVRExperiment(url, specimenSize, typeTest, mortarMaterial, aggregateMaterial, particleFraction);
         
         //Mesh Setup ========================================================================================================================
         
@@ -350,6 +357,22 @@ public class SuccessiveEVRProcesses {
   }
   return passingPercentage;
 }
+
+  /**
+   * Function to round values of a double or float.
+   * 
+   * @param value The value to be rounded.
+   * @param place The number of decimals.
+   *
+   * @return rounded value
+   */
+  private static double round(double value, int places) {
+    
+    if (places < 0) throw new IllegalArgumentException();
+    BigDecimal bd = new BigDecimal(Double.toString(value));
+    bd = bd.setScale(places, RoundingMode.HALF_UP);
+    return bd.doubleValue();
+  }
 
 
 }
