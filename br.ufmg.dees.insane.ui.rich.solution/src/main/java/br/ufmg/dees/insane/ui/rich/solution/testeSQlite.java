@@ -355,8 +355,7 @@ public class testeSQlite {
     mortarMaterial.put("gf", 0.018);
     mortarMaterial.put("l0", 1.0);
 
-    SQLiteManager.createEvrExperimentsDB(url);
-    SQLiteManager.insertEVRExperiment(url, "Traction", mortarMaterial, mortarMaterial, 30);
+
   
   }
 }

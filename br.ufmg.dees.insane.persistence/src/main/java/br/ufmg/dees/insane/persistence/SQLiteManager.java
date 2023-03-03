@@ -317,7 +317,7 @@ public class SQLiteManager {
     
     int i;  
     String sql = "INSERT INTO evr_tests(id, type_test, mortar_features, aggregate_rock_features, grading_curve, "
-        + "aggregate_percentage, length) VALUES(?,?,?,?,?,?)";
+        + "aggregate_percentage, length) VALUES(?,?,?,?,?,?,?)";
     
     String [] featuresTest = new String[5];
     
