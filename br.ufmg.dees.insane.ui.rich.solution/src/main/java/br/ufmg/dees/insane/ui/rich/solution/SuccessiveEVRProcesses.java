@@ -31,10 +31,10 @@ public class SuccessiveEVRProcesses {
   
   public static void main(String[] args) throws SQLException {
     
-    // Endereço do banco de dados. Alterar apenas o texto após jdbc:sqlite:
+    // Endereï¿½o do banco de dados. Alterar apenas o texto apï¿½s jdbc:sqlite:
     String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\ExperimentesTable02_03_23.db";
     
-    // Endereço dos arquivos a serem executados
+    // Endereï¿½o dos arquivos a serem executados
     String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\";
     
     /**
@@ -268,70 +268,88 @@ public class SuccessiveEVRProcesses {
     //4.75, 2.36, 1.18, 0.60, 0.30, 0.15
     
     switch (gradingCurve) {
-      case "NBRaI":
-        sieves.add(12.5);        
+    case "NBRaI":
+  	  sieves.add(12.5);        
         sieves.add(9.5);
         sieves.add(6.3);
         sieves.add(4.75);
         sieves.add(2.36); 
-        
         break;
-      case "NBRbI":
-        sieves.add(25.0); 
+    case "NBRbI":
+  	  sieves.add(25.0); 
         sieves.add(19.0); 
         sieves.add(12.5);        
         sieves.add(9.5);
         sieves.add(6.3);
         sieves.add(4.75);
-        
         break;
-      case "NBRcI":
-        
+    case "NBRcI":
+  	  sieves.add(31.5); 
+        sieves.add(19.0); 
+        sieves.add(12.5);        
+        sieves.add(9.5);
         break;
-      case "NBRdI":
-        
+    case "NBRdI":
+  	  sieves.add(50.0); 
+        sieves.add(37.5); 
+    	  sieves.add(31.5); 
+        sieves.add(19.0);
         break;
-      case "NBReI":
-        
-        break;
-    }
-    return sieves;
+    case "NBReI":
+  	  sieves.add(75.0);
+    	  sieves.add(63.0);
+    	  sieves.add(50.0); 
+        sieves.add(37.5); 
+     	  sieves.add(31.5);  
+     	  break;
   }
+  return sieves;
+}
   
   public static ArrayList<Double> getPassingPercentage (String gradingCurve) {
     
     ArrayList<Double> passingPercentage = new ArrayList<Double>();
     
     switch (gradingCurve) {
-      
-      case "NBRaI":
-        passingPercentage.add(1.00);
+    case "NBRaI":
+  	  passingPercentage.add(1.00);
         passingPercentage.add(0.98);
         passingPercentage.add(0.60);  
         passingPercentage.add(0.20);  
-        passingPercentage.add(0.05);  
+        passingPercentage.add(0.05); 
         break;
-        
-      case "NBRbI":
-        passingPercentage.add(1.00);
+    case "NBRbI":
+  	  passingPercentage.add(1.00);
         passingPercentage.add(0.98);
         passingPercentage.add(0.60);  
         passingPercentage.add(0.20);  
         passingPercentage.add(0.08); 
         passingPercentage.add(0.05);
         break;
-      case "NBRcI":
-        
+    case "NBRcI":
+  	  passingPercentage.add(1.00);
+        passingPercentage.add(0.95);
+        passingPercentage.add(0.35);    
+        passingPercentage.add(0.08); 
+        passingPercentage.add(0.05);
         break;
-      case "NBRdI":
-        
+    case "NBRdI":
+  	  passingPercentage.add(1.00);
+        passingPercentage.add(0.95);
+        passingPercentage.add(0.25);    
+        passingPercentage.add(0.13); 
+        passingPercentage.add(0.05);
         break;
-      case "NBReI":
-        
+    case "NBReI":
+  	  passingPercentage.add(1.00);
+        passingPercentage.add(0.95);
+        passingPercentage.add(0.25);    
+        passingPercentage.add(0.10); 
+        passingPercentage.add(0.05);
         break;
-    }
-    return passingPercentage;
   }
+  return passingPercentage;
+}
 
-  
+
 }
