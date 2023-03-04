@@ -774,7 +774,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
         if (senTotal > 0.0) {
           crackTipCloud.add(currentNode);
         }
-      } else if (Math.abs(angle - previousAngle) <= 45.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
+      } else if (Math.abs(angle - previousAngle) <= 90.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
         crackTipCloud.add(currentNode);
       }
     }
@@ -941,10 +941,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      Node closestNode = new Node();
      double minAngle = 90.0;
      IVector nonLocalDirectionVector = this.getNonLocalDirectionVector(referenceElmNode);
-     ArrayList<Node> nodeCloud = referenceElmNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
+     this.connectedNodes(referenceElmNode.getNode());
+     ArrayList<Node> nodeCloud = referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
      ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
-     while(crackTipCloud.listIterator().hasNext()){
-       Node currentCrackTipNode = crackTipCloud.listIterator().next();
+     ListIterator<Node> crackTipCloudList = crackTipCloud.listIterator();
+     while(crackTipCloudList.hasNext()){
+       Node currentCrackTipNode = crackTipCloudList.next();
        IVector currentVector = new IVector(3);
        currentVector.setElement(0, currentCrackTipNode.getX() - referenceElmNode.getNode().getX());
        currentVector.setElement(1, currentCrackTipNode.getY() - referenceElmNode.getNode().getY());
@@ -965,9 +967,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      ArrayList<Object> weights = new ArrayList<Object>();
      IPoint3d pointNode = referenceElmNode.getNode().getPoint();
      ArrayList<Degeneration> nonLocalNodeDomainDg = referenceElmNode.getNode().getArrayNodeDomainDg(Node.NODAL_DOMAIN);
+     ListIterator<Degeneration> nonLocalNodeDomainDgList = nonLocalNodeDomainDg.listIterator();
      int i = 0;
-     while(nonLocalNodeDomainDg.listIterator().hasNext()) {
-       Degeneration currentDg = nonLocalNodeDomainDg.listIterator().next();
+     while(nonLocalNodeDomainDgList.hasNext()) {
+       Degeneration currentDg = nonLocalNodeDomainDgList.next();
        IPoint3d pointDg = currentDg.getRepresentation().getCartesianCoords();
        points.add(i, pointDg);
        double w = (Double) currentDg.getRepresentation().getConstitutiveVariables(Degeneration.W);
@@ -981,7 +984,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        dVector.setElement(0, d1);
        dVector.setElement(1, d2);
        dVector.setElement(2, d3); // di
-       dVector.normalize(); // di/norm di
+       //dVector.normalize(); // di/norm di
+       double aux = dVector.norm();
+       aux = 1.0 / aux;
+       dVector.scale( aux); // di/norm di
        dVector.scale(localValues); // damage (or PF) * (di/norm di) 
        values.add(i, dVector); 
      i = i + 1;
