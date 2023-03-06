@@ -2,6 +2,9 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -183,6 +186,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       }
     }
   }
+
   
   @Override
   public void execute() throws Exception {
@@ -191,7 +195,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     
     for (int i = 0; i < numMaxIterations; i++) {
-      //Covnerge displacement
+      //Converge displacement
       this.convergeDisplacements();
       if (!convResultDisp) {
         convResult = false;

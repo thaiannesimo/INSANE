@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -15,6 +16,8 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -257,6 +260,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
       
       DoublePointValues dpv = new DoublePointValues();
       dpv=  (DoublePointValues) modMap.get(Node.ADDITIONAL_PRE_STATE_VARIABLE);
+//      dpv.addPointValue(0.0);
       modMap.put(Node.ADDITIONAL_STATE_VARIABLE, dpv);
       
       node.setNodeValues(modMap);
@@ -322,16 +326,19 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     }
   }
   
-  
+  /**
+   * This method organizes the PressureLoad that is used in phase field model with pressure load in the
+   * fracture domain. The nodal pressure load values for each element are calculated in the specific 
+   * problem driver for that problem
+   */
   public IVector getPressureLoad() throws Exception {
     IVector pressureLoad = new IVector(this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     
-    //ArrayList <Element> eWithPressure = new ArrayList<Element>();
     while (elements.hasNext()) {
       Element e = elements.next();
       int[] redEquations = this.getElementEquations(e);
-      IVector ePressureLoad = ((PhaseFieldPhysicallyNonLinearPressureLoad) e.getProblemDriver()).getPressureLoad(e);
+      IVector ePressureLoad = ((PhaseFieldPhysicallyNonLinearPressureLoad) e.getProblemDriver()).getElementPressureLoad(e);
       
       e.setElementValues("PressureLoad", ePressureLoad);      
       for (int i = 0; i < e.getNumberOfDegreesOfFreedom(); i++) {
@@ -345,5 +352,23 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     return pressureLoad;
   }
 
+
+	public void calculateCrackLength() throws Exception{
+		Model model = this.getModel();
+		ListIterator<Element> elements = model.getElementsList().listIterator();
+		double crackLength=0.0;
+		
+		while (elements.hasNext()){
+			Element e = elements.next();
+			crackLength = crackLength + ((PhaseFieldPhysicallyNonLinearPressureLoad)e.getProblemDriver()).calculateElementCrackLength(e);
+
+		}
+	    DecimalFormat fmt = new DecimalFormat();
+	    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	    fsym.setDecimalSeparator('.');
+	    fmt.setDecimalFormatSymbols(fsym);
+	    fmt.applyPattern("0.0000E00");
+	    System.out.println("CrackLength = " + fmt.format(crackLength));
+	}
 
 }

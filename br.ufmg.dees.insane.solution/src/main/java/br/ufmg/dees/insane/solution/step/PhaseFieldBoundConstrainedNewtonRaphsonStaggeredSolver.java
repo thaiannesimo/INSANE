@@ -316,7 +316,5 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
         ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(restrictedFFi.norm()));
   }
-  
-  
-    
+ 
 }

@@ -1,6 +1,9 @@
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressureLoad extends PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled {
@@ -8,6 +11,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
   private static final long serialVersionUID = 1L;
   protected IVector aux;
   protected IVector initialLoad;
+  protected double initialPressure;
+  protected IVector auxPressure;
   
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressureLoad() {
     super();
@@ -21,8 +26,18 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
       dxp = new IVector(x.getSize());
       dxq = new IVector(x.getSize());
       
+      ProblemDriver probDriver = assembler.getModel().getElement("1").getProblemDriver();
+      
       if (this.stepCount==0) {
         initialLoad = getProportionalLoad();
+        
+    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
+    	
+    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
+    	auxPressure = new IVector(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse)assembler).getPressureLoad());
+    	this.convergePhaseField();
+    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
+        
         r = new IVector(initialLoad);
       } else {
         r = new IVector(x.getSize());

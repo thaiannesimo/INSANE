@@ -251,8 +251,8 @@ public class PhaseFieldAssemblerTest {
   @Test
   public void testGetXufi() {
     IVector Xufi = assembler.getXufi();
-    assertEquals(0.0, Xufi.getElement(0), 0.0);
-    assertEquals(0.0, Xufi.getElement(1), 0.0);
+    assertEquals(0.42, Xufi.getElement(0), 0.0);
+    assertEquals(-0.2, Xufi.getElement(1), 0.0);
   }
   
   /**

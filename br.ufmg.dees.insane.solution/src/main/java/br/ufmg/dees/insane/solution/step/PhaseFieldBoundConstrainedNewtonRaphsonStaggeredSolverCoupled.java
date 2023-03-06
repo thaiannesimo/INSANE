@@ -37,7 +37,9 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled exten
   
   @Override
   public void execute() throws Exception {
-    
+	  if(this.stepCount==0) {
+	  stageXFi = ((PhaseFieldAssembler) assembler).getXufi();
+	  }
     this.init();
     this.setPredictorState();
     currentGlobalIteration = 1;
