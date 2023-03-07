@@ -142,6 +142,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double initialFirstTheta;
   protected IPoint3d initialSecondPoint;
   protected double initialSecondTheta;
+  
+  protected IPoint3d initialThirdPoint;
+  protected double initialThirdTheta;
+  
+  
   protected int fracModes;
   protected double interactIntegRadiusMultiplier;
   protected int singleOrDoubleCrackTip;
@@ -150,6 +155,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected String evaluationModel;
   protected boolean isAdaptiveLocalModel = true;
   protected boolean convergencekII = false;
+  protected String localDomainStrategy = " ";
 
   /**
    * The type of mesh refinement of the local model - Transfinite Mapping or
@@ -769,6 +775,30 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setConvergencekII(boolean convergencekII) {
     this.convergencekII = convergencekII;
+  }
+
+  public String getLocalDomainStrategy() {
+    return localDomainStrategy;
+  }
+
+  public void setLocalDomainStrategy(String localDomainStrategy) {
+    this.localDomainStrategy = localDomainStrategy;
+  }
+
+  public IPoint3d getInitialThirdPoint() {
+    return initialThirdPoint;
+  }
+
+  public void setInitialThirdPoint(IPoint3d initialThirdPoint) {
+    this.initialThirdPoint = initialThirdPoint;
+  }
+
+  public double getInitialThirdTheta() {
+    return initialThirdTheta;
+  }
+
+  public void setInitialThirdTheta(double initialThirdTheta) {
+    this.initialThirdTheta = initialThirdTheta;
   }
 
 } // end class

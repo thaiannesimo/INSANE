@@ -60,11 +60,18 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("---------------------------------------------");
 
       if (this.stepNumber == 0) {
-        this.addInitialNotch();
+        if(this.getInitialThirdPoint() == null) {
+          this.addInitialNotch();
+        }else {
+          this.addInitialNotches();
+        }
+        
       }
 
       this.solveGlobalProblem();
       sendMessage();
+      
+      
 
       NewLefmCrackGrowthByGfem crack = ((GFemModel) this.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0);
 //      crack.calculateStressIntensityFactors();
@@ -134,6 +141,38 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     firstCrack.setAdaptiveLocalModel(false);
     firstCrack.buildNotch();
+  }
+  
+  
+  /**
+   * Adds the initial notch of a LEFM Crack Propagation analysis.
+   *
+   * @author Gabriela Fonseca
+   */
+  public void addInitialNotches() {
+
+    Model model = this.getGlobalLocalDataManager().getGlobalModel();
+    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", model, this.getInitialFirstTheta(),
+        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement());
+
+    ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(firstCrack);
+    ((GFemModel) model).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+    firstCrack.setAdaptiveLocalModel(false);
+    firstCrack.setLastCrack(false);
+    firstCrack.buildNotch();
+    
+    
+    NewLefmCrackGrowthByGfem secondCrack = new NewLefmCrackGrowthByGfem(this.getInitialSecondPoint(), this.getInitialThirdPoint(), "D0", model, this.getInitialSecondTheta(),
+        this.getInitialThirdTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement());
+
+    ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(secondCrack);
+
+    secondCrack.setAdaptiveLocalModel(false);
+    secondCrack.setLastCrack(true);
+    secondCrack.buildNotch();
+
+
   }
 
   @Override

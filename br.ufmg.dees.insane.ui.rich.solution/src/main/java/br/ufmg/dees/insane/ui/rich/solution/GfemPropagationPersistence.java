@@ -15,8 +15,7 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink GfemPropagation NUMINT";
-
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -90,6 +89,12 @@ public class GfemPropagationPersistence {
 
     double secondTheta = 3.14159265358;
     this.simulationManager.setInitialSecondTheta(secondTheta);
+    
+    IPoint3d thirdPoint = new IPoint3d(6.1, 7.8, 0.0);
+    this.simulationManager.setInitialThirdPoint(thirdPoint);
+
+    double thirdTheta = 3.14;
+    this.simulationManager.setInitialThirdTheta(thirdTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);

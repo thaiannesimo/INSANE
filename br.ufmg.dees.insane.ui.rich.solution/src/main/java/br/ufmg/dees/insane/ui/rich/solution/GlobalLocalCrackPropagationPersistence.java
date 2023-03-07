@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink NUMINT";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -88,6 +88,8 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
+    
+//    simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
 
     // MALHA LOCAL 
     simulationManager.setAdaptiveLocalModel(true);
@@ -173,6 +175,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     double secondTheta = 3.14159265358;
     this.simulationManager.setInitialSecondTheta(secondTheta);
+    
+    IPoint3d thirdPoint = new IPoint3d(5.1, 7.8, 0.0);
+    this.simulationManager.setInitialThirdPoint(thirdPoint);
+
+    double thirdTheta = 3.12;
+    this.simulationManager.setInitialThirdTheta(thirdTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);

@@ -91,9 +91,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Defines the initial crack tip(s) used to build the first local problem:
 
-      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-      this.listOfLastPoints.add(this.getInitialSecondPoint());
+      if(this.getInitialThirdPoint() == null) {
+        this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+        this.listOfLastPoints.add(this.getInitialSecondPoint());
 
+      }else {
+        this.setCurrentSecondCrackTip(this.getInitialThirdPoint());
+        this.listOfLastPoints.add(this.getInitialThirdPoint());
+
+      }
+      
       this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
       this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
@@ -162,7 +169,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Adds the initial notch for the first crack propagation step:
     if (this.stepNumber == 0) {
-      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+      
+      if(this.getInitialThirdPoint() ==null){
+        ((LocalSetuperGfem) localSetuper).addInitialNotch();
+      }
+      else {
+        ((LocalSetuperGfem) localSetuper).addInitialNotches();
+      }
 
     } else if (this.stepNumber != 0) {
       // Adds all the crack segments for the current propagation step:
