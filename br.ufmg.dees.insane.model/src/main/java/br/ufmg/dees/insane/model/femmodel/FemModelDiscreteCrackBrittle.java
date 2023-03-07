@@ -98,7 +98,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private IVector currentDirection;
   private IVector previousDirection;
   
-  private double referenceAngle = 90.0;
+  private double[] referenceAngle = {90.0};
+  private boolean[] first = {true}; // variável de controle para inicialização do referenceAngle
   
   private double currentAngle = 0.0;
   private double previousAngle = 0.0;
@@ -114,9 +115,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     // semelhante ao super.init() com alteração apenas na vinculação do modelo
     // com o elemento
     this.initKeys();
-    ListIterator<Node> i = this.getNodesList().listIterator();
-    while (i.hasNext()) {
-      Node node = i.next();
+    ListIterator<Node> it = this.getNodesList().listIterator();
+    while (it.hasNext()) {
+      Node node = it.next();
       node.clearDofLables();
     }
     ListIterator<Element> j = this.getElementsList().listIterator();
@@ -139,6 +140,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     previousNode = new Node[nucleatioNode.length];
     currentNode = new Node[nucleatioNode.length];
     nextNode = new Node[nucleatioNode.length];
+    
+    referenceAngle = new double[nucleatioNode.length];
+    first  = new boolean[nucleatioNode.length]; 
+   for(int i=0;i<first.length;i++) {
+     first[i] = true;
+   }
     
   }
 
@@ -284,7 +291,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
               if(currentNode[aux_cont].getLabel().equals("141")) {
                 int a=0;
               }
-              nextNodeDuplicate(newElmNode, originalElmNode);
+              nextNodeDuplicate(newElmNode, originalElmNode, aux_cont);
             }
             
 
@@ -318,7 +325,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           if (!node.nodeValuesContainsKey("Duplicated2")) {
             incidenceRedefinition(element, newElmNode, originalElmNode,  this.previousNode[aux_cont], this.currentNode[aux_cont]);
           } else {
-            incidenceRedefinition2(element, newElmNode, originalElmNode);
+            incidenceRedefinition2(element, newElmNode, originalElmNode, aux_cont);
           }
           // elmcloudredef.add(element);
           // cloudRedefinition(newElmNode, element);
@@ -353,7 +360,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   // identifica o próximo nó a ser duplicado
   @SuppressWarnings("unchecked")
-  public void nextNodeDuplicate(ElementNode newElmNode, ElementNode originalElmNode) {
+  public void nextNodeDuplicate(ElementNode newElmNode, ElementNode originalElmNode, int index) {
     ArrayList<Element> nodalCloud = (ArrayList<Element>) newElmNode.getNode().getNodeValues().get(Node.CLOUD);
 
     // definindo a matriz de transformação
@@ -365,7 +372,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     }
     // direção de propagação do dano com base no nó vizinho de maior dano
     else if (propagDirection == 2) {
-      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode);
+      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
     }
     // direção de propagação do dano com base no nó vizinho de maior tensão
     // principal
@@ -598,7 +605,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return rotation;
   }
   
-  private void incidenceRedefinition2(Element element, ElementNode newElmNode, ElementNode originalElmNode) {
+  private void incidenceRedefinition2(Element element, ElementNode newElmNode, ElementNode originalElmNode, int index) {
     ArrayList<ElementNode> incidence = element.getIncidence();
 
     // Redefinindo a incidencia apos a duplicação
@@ -632,7 +639,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     }
     // direção de propagação do dano com base no nó vizinho de maior dano
     else if (propagDirection == 2) {
-      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode);
+      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
     }
     // direção de propagação do dano com base no nó vizinho de maior tensão
     // principal
@@ -870,7 +877,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         }
         // direção de propagação do dano com base no nó vizinho de maior dano
         else if (propagDirection == 2) {
-          rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, aux);
+          rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, aux, 0);
         }
         // direção de propagação do dano com base no nó vizinho de maior tensão
         // principal
@@ -1205,9 +1212,9 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   
   // calcula a matriz de rotação para propagação da trinca segundo a
   // matriz de transformação (modelo constitutivo)
-  private IMatrix getPropagationDirectionByMaxDamage(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
+  private IMatrix getPropagationDirectionByMaxDamage(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
     IMatrix rotationMatrix = new IMatrix(3, 3);
-    maxDmgElmNode = getMaxDamageElmNode(nodalCloud, originalElmNode);
+    maxDmgElmNode = getMaxDamageElmNode(nodalCloud, originalElmNode, index);
 
     double deltaX = maxDmgElmNode.getNode().getX() - originalElmNode.getNode().getX();
     double deltaY = maxDmgElmNode.getNode().getY() - originalElmNode.getNode().getY();
@@ -1365,7 +1372,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return localCoords;
   }
 
-  private ElementNode getMaxDamageElmNode(ArrayList<Element> nodalCloud, ElementNode originalElmNode) {
+  private ElementNode getMaxDamageElmNode(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
     System.out.println("Ponta da trinca: " + originalElmNode.getNode().getLabel());
     double d = 0.0;
 
@@ -1390,7 +1397,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       for (int j = 0; j < connectedNodes.size(); j++) {
         ElementNode node = connectedNodes.get(j);
       
-      
         PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
        
         double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
@@ -1399,12 +1405,19 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         double angle = getAngle(deltaY, deltaX);
         double deltaAngle = 90.0;
         
-        if (angle > (referenceAngle - deltaAngle) && angle < (referenceAngle + deltaAngle)) {
-          
+        if(first[index]) {
+          if (angle != 180 && angle != 0) {
+            referenceAngle[index] = angle;
+          } else {
+            referenceAngle[index] = 89;
+          }
+          first[index] = false;
+        }
+        
+        if (angle > (referenceAngle[index] - deltaAngle) && angle < (referenceAngle[index] + deltaAngle)) {
           //double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
           double d_aux = this.getNodalDamageAverage(node);
-             
-          
+
           String label = node.getNode().getLabel();
           String lb2 = originalElmNode.getNode().getLabel();
           System.out.println("Nó: " + node.getNode().getLabel() + " Dano: " + d_aux);
@@ -1420,7 +1433,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 //    }
     
 //    if(node_direction==null) {
-//    
 //      for (int i = 0; i < nodalCloud.size(); i++) {
 //        Element elm = nodalCloud.get(i);
 //
@@ -1435,11 +1447,17 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 //          double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
 //          // double angle = Math.atan2(deltaY, deltaX);
 //          double angle = getAngle(deltaY, deltaX);
-//          double ref = 30.0;
+//          double ref = 120.0;
 //          
-////          if (angle > (referenceAngle - ref) && angle < (referenceAngle + ref)) {
+//          if(first[index]) {
+//            referenceAngle[index] = angle;
+//            first[index] = false;
+//          }
+//          
+//          if (angle > (referenceAngle[index] - ref) && angle < (referenceAngle[index] + ref)) {
 //            
-//            double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
+//          //double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
+//            double d_aux = this.getNodalDamageAverage(node);
 //            
 //            String label = node.getNode().getLabel();
 //            String lb2 = originalElmNode.getNode().getLabel();
@@ -1451,12 +1469,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 //              node_direction = node;
 //              aux_angle = angle;
 //            }
-////          }
+//          }
 //        }
 //      }
 //    }
     
-    referenceAngle = aux_angle;
+    referenceAngle[index] = aux_angle;
     
     System.out.println("\nNó de maior dano: " + node_direction.getNode().getLabel() + " coord_x:" + node_direction.getPoint().getX() + " coord_y:" + node_direction.getPoint().getY());
     System.out.println("Delta y: " + (node_direction.getPoint().getY() - originalElmNode.getPoint().getY()));
