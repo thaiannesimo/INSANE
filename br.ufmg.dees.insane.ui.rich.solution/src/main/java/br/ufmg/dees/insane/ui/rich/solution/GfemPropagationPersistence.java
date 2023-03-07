@@ -9,7 +9,9 @@ import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSim
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FilenameFilter;
+import java.io.PrintStream;
 import java.util.ArrayList;
 
 public class GfemPropagationPersistence {
@@ -45,25 +47,25 @@ public class GfemPropagationPersistence {
    * @throws Exception
    */
   public static void main(String[] args) throws Exception {
-    
-//    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
-//    this.simulationManager.setInitialFirstPoint(firstPoint);
-//
-//    double firstTheta = 2.356194;
-//
-//    this.simulationManager.setInitialFirstTheta(firstTheta);
-//
-//    IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
-//    this.simulationManager.setInitialSecondPoint(secondPoint);
-//
-//    double secondTheta = 5.497787;
-//    this.simulationManager.setInitialSecondTheta(secondTheta);
+
+    // IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
+    // this.simulationManager.setInitialFirstPoint(firstPoint);
+    //
+    // double firstTheta = 2.356194;
+    //
+    // this.simulationManager.setInitialFirstTheta(firstTheta);
+    //
+    // IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
+    // this.simulationManager.setInitialSecondPoint(secondPoint);
+    //
+    // double secondTheta = 5.497787;
+    // this.simulationManager.setInitialSecondTheta(secondTheta);
 
     GfemPropagationPersistence smTest = new GfemPropagationPersistence();
 
     int numberOfGlobalModels = smTest.getNumberOfGlobalModelFiles();
 
-    for (int i = 0; i < numberOfGlobalModels; i++) {
+    for (Integer i = 0; i < numberOfGlobalModels; i++) {
 
       for (int b = 0; b < 1; b++) {
         // Fill global model
@@ -73,25 +75,63 @@ public class GfemPropagationPersistence {
         smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
         smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
         smTest.simulationManager.setGlobalSolverType(201);
-
-//      smTest.simulationManager.setGeometricalEnrichment(true);
-//      smTest.simulationManager.setOnlyODenrichments(true);
         
-      smTest.simulationManager.setWriteOutputFile(true);
-        IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+        String aux = "LatexGfem" + i.toString();
+
+
+        String rootLocal = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada\\" + aux + ".txt";
+        PrintStream o = null;
+        try {
+          o = new PrintStream(new File(rootLocal));
+
+        } catch (FileNotFoundException e1) {
+          // TODO Auto-generated catch block
+          e1.printStackTrace();
+        }
+
+        // Creating a File object that
+        // represents the disk file
+        PrintStream o2 = null;
+        try {
+          o2 = new PrintStream(new File(rootLocal));
+
+        } catch (FileNotFoundException e1) {
+          // TODO Auto-generated catch block
+          e1.printStackTrace();
+        }
+
+        smTest.simulationManager.setLatexGlobal(o2);
+
+        // smTest.simulationManager.setGeometricalEnrichment(true);
+        // smTest.simulationManager.setOnlyODenrichments(true);
+
+        smTest.simulationManager.setWriteOutputFile(true);
+        // IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+        // smTest.simulationManager.setInitialFirstPoint(firstPoint);
+        //
+        // double firstTheta =2.094;
+        //
+        // smTest.simulationManager.setInitialFirstTheta(firstTheta);
+        //
+        // IPoint3d secondPoint = new IPoint3d(1.1951, 7.31, 0.0);
+        // smTest.simulationManager.setInitialSecondPoint(secondPoint);
+        //
+        // double secondTheta = 5.759;
+        // smTest.simulationManager.setInitialSecondTheta(secondTheta);
+        IPoint3d firstPoint = new IPoint3d(0.0, 0.5, 0.0);
         smTest.simulationManager.setInitialFirstPoint(firstPoint);
 
-        double firstTheta =2.094;
+        double firstTheta = 0.0;
 
         smTest.simulationManager.setInitialFirstTheta(firstTheta);
 
-        IPoint3d secondPoint = new IPoint3d(1.1951, 7.31, 0.0);
+        IPoint3d secondPoint = new IPoint3d(0.5, 0.5, 0.0);
         smTest.simulationManager.setInitialSecondPoint(secondPoint);
 
-        double secondTheta = 5.759;
+        double secondTheta = 0.0;
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
-        smTest.simulationManager.setCrackIncrement(0.3);
+        // smTest.simulationManager.setCrackIncrement(0.3);
         smTest.simulationManager.setFracModes(3);
 
         int singleOrDoubleCrackTip = 1;
@@ -104,8 +144,32 @@ public class GfemPropagationPersistence {
         // GFEM Analysis
         boolean gfemAnalysis = false;
         smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
-        
-        smTest.simulationManager.setInteractIntegRadiusMultiplier(2.0);
+
+        double interactIntegRadiusMultiplier = 2.0;
+
+        // 10X10
+//        if (smTest.global.getElementsList().size() == 100) {
+//          interactIntegRadiusMultiplier = 3.0;
+//        }
+//        // 20X20
+//        else if (smTest.global.getElementsList().size() == 400) {
+//          interactIntegRadiusMultiplier = 6.0;
+//        }
+//
+//        // 40X40
+//        else if (smTest.global.getElementsList().size() == 1600) {
+//          interactIntegRadiusMultiplier = 12.0;
+//
+//        }
+//        
+//     // 80X80
+//        else if (smTest.global.getElementsList().size() == 6400) {
+//          interactIntegRadiusMultiplier = 24.0;
+//
+//        }
+
+        smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
+        System.out.println("\n Radius mult = " + interactIntegRadiusMultiplier);
 
         smTest.simulationManager.setEvaluationModel("Local");
 
@@ -115,24 +179,21 @@ public class GfemPropagationPersistence {
         String label = "D1";
         smTest.simulationManager.setDiscontinuityLabel(label);
 
-        
         smTest.simulationManager.setCrackPropagationSteps(1);
         smTest.simulationManager.setCorrectedPropAngle(false);
 
-        
         // PROBLEMA ASSINT�TICO:
-//        smTest.simulationManager.setLins2019(true);
-//        smTest.simulationManager.setImposeAsymptoticSolution(true);
+        smTest.simulationManager.setLins2019(true);
+        smTest.simulationManager.setImposeAsymptoticSolution(true);
         smTest.simulationManager.setMode(3);
-        
 
-//        smTest.simulationManager.setGoalOrientedGlobal(true);
+        smTest.simulationManager.setGoalOrientedGlobal(true);
 
         //
         // smTest.simulationManager.setCisalhamento(true);
         //
-//         smTest.simulationManager.setkIErrorEstimation(true);
-//        smTest.simulationManager.setkIIErrorEstimation(true);
+        // smTest.simulationManager.setkIErrorEstimation(true);
+        // smTest.simulationManager.setkIIErrorEstimation(true);
 
         // if (b == 0) {
         // smTest.simulationManager.setSprEstimator(true);
@@ -140,26 +201,25 @@ public class GfemPropagationPersistence {
 
         // smTest.simulationManager.setSprEstimator(true);
 
-//         smTest.simulationManager.setGoalOrientedAdaptivity(true);
-//         smTest.simulationManager.setEnrichmentController(0.8);
-//         smTest.simulationManager.setIterMax(5);
-//         smTest.simulationManager.setGlobalErrorTolerance(0.000002);
-//         smTest.simulationManager.setMaxPolyOrder(3);
-//        
-//         smTest.simulationManager.setOneLayerEnrichment(true);
-//         // smTest.simulationManager.setTwoLayersEnrichment(true);
-//         // smTest.simulationManager.setMaxOrder(true);
-//         smTest.simulationManager.setMinOrder(true);
-//         // smTest.simulationManager.setMixedOrder(true);
-//         // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
-//        // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-//         smTest.simulationManager.setCompleteShapeFunctions(true);
-//         // smTest.simulationManager.setCompletePolynomials(true);
-        
+        // smTest.simulationManager.setGoalOrientedAdaptivity(true);
+        // smTest.simulationManager.setEnrichmentController(0.8);
+        // smTest.simulationManager.setIterMax(5);
+        // smTest.simulationManager.setGlobalErrorTolerance(0.000002);
+        // smTest.simulationManager.setMaxPolyOrder(3);
+        //
+        // smTest.simulationManager.setOneLayerEnrichment(true);
+        // // smTest.simulationManager.setTwoLayersEnrichment(true);
+        // // smTest.simulationManager.setMaxOrder(true);
+        // smTest.simulationManager.setMinOrder(true);
+        // // smTest.simulationManager.setMixedOrder(true);
+        // // smTest.simulationManager.setStableCrackEnrichmentsStrategy(true);
+        // // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
+        // smTest.simulationManager.setCompleteShapeFunctions(true);
+        // // smTest.simulationManager.setCompletePolynomials(true);
+
         // smTest.simulationManager.setStablePoly(true);
 
-
-//         smTest.simulationManager.setLatexFigures(true);
+        smTest.simulationManager.setLatexFigures(true);
 
         //
         // Printing informations:
@@ -178,6 +238,11 @@ public class GfemPropagationPersistence {
 
         // Running tests
         smTest.testGlobalLocal();
+        
+        // Creating a File object that
+        // represents the disk file
+
+        
 
       }
     }
@@ -270,15 +335,13 @@ public class GfemPropagationPersistence {
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
     simulationManager.setGlobalSolverType(201);
-    
-   
 
     // PROBLEMA ASSINT�TICO:
-//    simulationManager.setLins2019(true);
-//    simulationManager.setImposeAsymptoticSolution(true);
-//    simulationManager.setMode(3);
-//
-//    simulationManager.setkIIErrorEstimation(true);
+    // simulationManager.setLins2019(true);
+    // simulationManager.setImposeAsymptoticSolution(true);
+    // simulationManager.setMode(3);
+    //
+    // simulationManager.setkIIErrorEstimation(true);
     // simulationManager.setkIIErrorEstimation(true);
 
     // simulationManager.setEnrichmentController(0.5);

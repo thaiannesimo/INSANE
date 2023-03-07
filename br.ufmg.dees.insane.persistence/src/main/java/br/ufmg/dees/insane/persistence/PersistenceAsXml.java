@@ -7356,9 +7356,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 stableEnrichmentStrategy = Boolean.parseBoolean(text);
               }
 
-              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement,
-                      subdivisionIntegration, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, linsMinimal1Edge, stableEnrichmentStrategy)); // sem
+              ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0, fracModes, integRadiusMult,
+                  singleOrDoubleCrackTip, crackIncrement, subdivisionIntegration, geometricalEnrichment, enrichmentRadius, onlyOD, lins2019, gfemAnalysis, linsMinimal1Edge, stableEnrichmentStrategy)); // sem
               ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
@@ -12519,19 +12518,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             elmInternalValues.addChild(errorLabels);
           }
-          
-       // Creating elements "DualErrorLabels"
-          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
-            OMElement errorLabels = fac.createOMElement("DualErrorLabels", omNs);
-            String[] errorLabels2 = new String[1];
-            errorLabels2[0] = "ZZ_BD_DUAL";
-            for (int i = 0; i < errorLabels2.length; i++) {
-              errorLabels.addChild(fac.createOMText(errorLabels2[i]));
+
+          // Creating elements "DualErrorLabels"
+          if (model instanceof GFemModel && ((GFemModel) model).isGoalOrientedErrorEstimation()) {
+            OMElement dualerrorLabels = fac.createOMElement("DualErrorLabels", omNs);
+            String[] dualerrorLabels2 = new String[1];
+            dualerrorLabels2[0] = "ZZ_BD_DUAL";
+            for (int i = 0; i < dualerrorLabels2.length; i++) {
+              dualerrorLabels.addChild(fac.createOMText(dualerrorLabels2[i]));
             }
-            elmInternalValues.addChild(errorLabels);
+            elmInternalValues.addChild(dualerrorLabels);
           }
 
-          if (model instanceof GFemModel && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+          if (model instanceof GFemModel && ((GFemModel) model).isGoalOrientedErrorEstimation()) {
+
             OMElement goalOrientedErrorLabels = fac.createOMElement("GoalOrientedErrorLabels", omNs);
             String[] goalOrientedErrorLabels2 = new String[1];
             goalOrientedErrorLabels2[0] = "GOAL_ORIENTED";
@@ -13445,26 +13445,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   elmNode.addChild(elmNodalError);
                 }
 
-                
-                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation()) {
-                  if(elm.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
-                    if((Boolean) elm.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
-                      if(en.elementNodeValuesContainsKey(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM)) {
-                        
-                      // Creating elements "NodalErrorEnergyNorm"
-                      OMElement dualElmNodalError = fac.createOMElement("NodalErrorEnergyNormDualProblem", omNs);
-                      fmt.applyPattern("0.000000000E00"); // rps
+                if (elm instanceof GFemElement && ((GFemModel) model).isGoalOrientedErrorEstimation()) {
 
-                      ArrayList<Double> error = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM).getDoublePointValue();
-                      dualElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
-                      elmNode.addChild(dualElmNodalError);
-                      
-                    }}
+                  if (en.elementNodeValuesContainsKey(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM)) {
+
+                    // Creating elements "NodalErrorEnergyNorm"
+                    OMElement dualElmNodalError = fac.createOMElement("NodalErrorEnergyNormDualProblem", omNs);
+                    fmt.applyPattern("0.000000000E00"); // rps
+
+                    ArrayList<Double> error = en.getElementNodeValues(ElementNode.ERROR_ENERGY_NORM_DUAL_PROBLEM).getDoublePointValue();
+                    dualElmNodalError.addChild(fac.createOMText(String.valueOf(fmt.format(error.get(0)))));
+                    elmNode.addChild(dualElmNodalError);
+
                   }
-                
+
                 }
-                
-                
+
                 if (elm instanceof GFemElement && en.elementNodeValuesContainsKey(ElementNode.LOCAL_DOMAIN)) {
                   // // Creating elements "NodalLocalEffectivityIndex"
                   OMElement nodalLocalDomain = fac.createOMElement("NodalLocalDomain", omNs);
@@ -13475,7 +13471,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   elmNode.addChild(nodalLocalDomain);
                 }
 
-                if (elm instanceof GFemElement && ((GFemModel) model).isEnergyNormErrorEstimation() && ((GFemModel) model).isDualProblem()) {
+                if (elm instanceof GFemElement && ((GFemModel) model).isGoalOrientedErrorEstimation()) {
                   // Creating elements "NodalErrorEnergyNorm"
                   OMElement elmGoalNodalError = fac.createOMElement("NodalErrorGoalOriented", omNs);
                   fmt.applyPattern("0.000000000E00"); // rps

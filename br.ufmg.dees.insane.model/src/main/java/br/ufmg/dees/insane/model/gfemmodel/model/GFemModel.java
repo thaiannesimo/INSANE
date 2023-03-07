@@ -102,6 +102,8 @@ public class GFemModel extends FemModel {
    * True to estimate the error in energy norm /GMF.
    */
   private boolean energyNormErrorEstimation;
+  
+  private boolean goalOrientedErrorEstimation;
 
   /**
    * True for the asymptotic problem GMF
@@ -639,6 +641,14 @@ public class GFemModel extends FemModel {
 
   public void setDualkII(double dualkII) {
     this.dualkII = dualkII;
+  }
+
+  public boolean isGoalOrientedErrorEstimation() {
+    return goalOrientedErrorEstimation;
+  }
+
+  public void setGoalOrientedErrorEstimation(boolean goalOrientedErrorEstimation) {
+    this.goalOrientedErrorEstimation = goalOrientedErrorEstimation;
   }
 
 }

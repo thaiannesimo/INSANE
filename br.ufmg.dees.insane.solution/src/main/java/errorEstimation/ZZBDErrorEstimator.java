@@ -273,6 +273,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         double theta = globalNorms[0] / globalExactNorms[0];
         System.out.println("EFFECTIVITY INDEX (ZZ-BD) = " + theta);
         this.setEffectivityIndex(theta);
+        
+//        double recovStressesError = this.getGlobalRecovSolutionError();
+//        System.out.println("ERROR OF THE RECOVERED SOLUTION = " + recovStressesError);
 
         // Local effectivity index:
         // this.calculateDIndex();

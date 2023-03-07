@@ -111,43 +111,34 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // // smTest.simulationManager.setcNCalculation(true);
       //
-//      smTest.simulationManager.setWriteOutputFile(true);
-//      smTest.simulationManager.setLatexFigures(true);
+      smTest.simulationManager.setWriteOutputFile(true);
+      smTest.simulationManager.setLatexFigures(true);
 
-       smTest.simulationManager.setTopogicalLocalDomain(true);
+//      smTest.simulationManager.setTopogicalLocalDomain(true);
 //       smTest.simulationManager.setGeometericalLocalDomain(true);
 
-       smTest.simulationManager.setA2Strategy(true);
+//      smTest.simulationManager.setA2Strategy(true);
       // smTest.simulationManager.setA2Gupta(true);
-//
-//      smTest.simulationManager.setAdaptiveLocalDomain(true);
+
+       smTest.simulationManager.setAdaptiveLocalDomain(true);
       // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
-//      smTest.simulationManager.setErrorParam(0.5);
+       smTest.simulationManager.setErrorParam(0.5);
 
       // MODEL PROBLEM:
 
-//       smTest.simulationManager.setLins2019(true);
+      // smTest.simulationManager.setLins2019(true);
       // smTest.simulationManager.setCisalhamento(true);
       smTest.simulationManager.setTracao(true);
-//      smTest.simulationManager.setInclinada(true);
 
       smTest.simulationManager.setCrackPropagationSteps(10);
-      smTest.simulationManager.setCorrectedPropAngle(false);
-
-      // Only OD enrichments
-//       smTest.simulationManager.setOnlyODenrichments(true);
-      // double enrichmentRadius = 0.9;
-//       smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
-
-//       smTest.simulationManager.setGeometricalEnrichment(true);
 
       // GOAL ORIENTED:
       //
-//      smTest.simulationManager.setLocalProblemAdaptivity(true);
+       smTest.simulationManager.setLocalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalGoAdaptivity(true);
       //
-//       smTest.simulationManager.setLinsMinimal1Edge(true);
+      // smTest.simulationManager.setLinsMinimal1Edge(true);
       smTest.simulationManager.setOnlyCrackAdaptivity(true);
       smTest.simulationManager.setSingleSolve(true);
       smTest.simulationManager.setEnrichmentController(0.4);
@@ -171,10 +162,6 @@ public class GlobalLocalCrackPropagationPersistence {
       if (smTest.simulationManager.isTracao()) {
         smTest.simulationManager.setMode(3);
       }
-      
-      if (smTest.simulationManager.isInclinada()) {
-        smTest.simulationManager.setMode(3);
-      }
 
       // -----------------------------------------------------------------------------
 
@@ -186,7 +173,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // The STOPPING CRITERION for the global-local cycles:
 
-      smTest.simulationManager.setGlobalLocalCycles(3);
+      smTest.simulationManager.setGlobalLocalCycles(2);
 
       // -----------------------------------------------------------------------------
 
@@ -202,7 +189,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // -----------------------------------------------------------------------------
 
-      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao() || smTest.simulationManager.isInclinada()) {
+      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
         smTest.simulationManager.setDivisionsNumber(3);
       } else {
         smTest.simulationManager.setDivisionsNumber(2);
@@ -214,7 +201,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
 
-      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao() || smTest.simulationManager.isInclinada()) {
+      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
 
         if (smTest.global.getElementsList().size() == 55) {
           interactIntegRadiusMultiplier = 1.5;
@@ -293,7 +280,9 @@ public class GlobalLocalCrackPropagationPersistence {
         } else if (smTest.simulationManager.getMode() == 2) {
           fracModes = 2;
         }
-      } 
+      } else if (smTest.simulationManager.isTracao()) {
+        fracModes = 3;
+      }
 
       smTest.simulationManager.setFracModes(fracModes);
 
@@ -334,7 +323,7 @@ public class GlobalLocalCrackPropagationPersistence {
         double enrichmentRadius = 1.75;
         smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
-        smTest.simulationManager.setGeometricalEnrichment(true);
+         smTest.simulationManager.setGeometricalEnrichment(true);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
@@ -370,26 +359,16 @@ public class GlobalLocalCrackPropagationPersistence {
         double secondTheta = 0.0;
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
+        // Only OD enrichments
+//        smTest.simulationManager.setOnlyODenrichments(true);
+        
+        // // Enrichment radius
+//        double enrichmentRadius = 0.9;
+//        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+//         smTest.simulationManager.setGeometricalEnrichment(true);
+
         smTest.simulationManager.setCrackIncrement(0.21);
-
-      }
-      
-      // INCLINADA:
-      else if (smTest.simulationManager.isInclinada()) {
-        IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
-        smTest.simulationManager.setInitialFirstPoint(firstPoint);
-
-        double firstTheta = 2.094;
-
-        smTest.simulationManager.setInitialFirstTheta(firstTheta);
-
-        IPoint3d secondPoint = new IPoint3d(1.1951, 7.31, 0.0);
-        smTest.simulationManager.setInitialSecondPoint(secondPoint);
-
-        double secondTheta = 5.759;
-        smTest.simulationManager.setInitialSecondTheta(secondTheta);
-
-        smTest.simulationManager.setCrackIncrement(0.3);
 
       }
       // -----------------------------------------------------------------------------

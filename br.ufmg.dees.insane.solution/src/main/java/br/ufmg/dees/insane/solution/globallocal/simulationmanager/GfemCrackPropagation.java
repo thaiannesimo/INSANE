@@ -38,6 +38,9 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.io.PrintStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -608,13 +611,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("---- Crack Propagation Step Number " + (step + 1) + " ----");
       System.out.println("---------------------------------------------");
 
-      if (step < 3) {
-        this.setInteractIntegRadiusMultiplier(3.0);
-      } else {
-        this.setInteractIntegRadiusMultiplier(6.0);
-      }
+//      if (step < 3) {
+//        this.setInteractIntegRadiusMultiplier(3.0);
+//      } else {
+//        this.setInteractIntegRadiusMultiplier(6.0);
+//      }
       if (step == 0) {
-        this.addInitialNotch();
+//        this.addInitialNotch();
       }
 
       if (step > 0) {
@@ -637,6 +640,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       // SOLVING THE PRIMAL PROBLEM:
 
       this.solveGlobalProblem();
+      this.printLatex();
       globalModelDofs.add(((SteadyState) globalSolution).getNgl());
 
       ArrayList<Double> sifs = this.getStressIntensityFactors();
@@ -702,6 +706,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         sendMessage();
       }
       this.resetPrimalProblemKeys();
+      
+     
 
       GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
       ArrayList<NewLefmCrackGrowthByGfem> allCracks = globalModel.getDiscontinuitiesNewLefmCrack();
@@ -4057,7 +4063,243 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
     }
   }
+  public void printLatex() {
 
+    // Store current System.out
+    // before assigning a new value
+    PrintStream console = System.out;
+
+    System.setOut(this.getLatexGlobal());
+
+    System.out.println("\n\n\n\n\n");
+
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    Element generalElement = globalModel.getElementsList().get(0);
+    double dX = generalElement.getIncidence().get(0).getX() - generalElement.getIncidence().get(2).getX();
+
+    double dY = generalElement.getIncidence().get(0).getY() - generalElement.getIncidence().get(2).getY();
+
+    dX = Math.abs(dX);
+    dY = Math.abs(dY);
+
+    // Getting the external edges:
+
+    ArrayList<Vertex> boundaryNodes = this.getGlobalLocalDataManager().getModelBoundaryVertices(globalModel);
+
+    double xInf = 0.0;
+    double xSup = 0.0;
+    double yInf = 0.0;
+    double ySup = 0.0;
+
+    int cont = 0;
+    for (Vertex v : boundaryNodes) {
+
+      double x = v.getCoords().getX();
+      double y = v.getCoords().getY();
+
+      if (cont == 0) {
+        // apenas para não iniciar com zeros:
+        xInf = x;
+        xSup = x;
+        yInf = y;
+        ySup = y;
+        cont++;
+      } else {
+        if (x < xInf) {
+          xInf = x;
+        }
+
+        if (x > xSup) {
+          xSup = x;
+        }
+
+        if (y < yInf) {
+          yInf = y;
+        }
+
+        if (y > ySup) {
+          ySup = y;
+        }
+      }
+
+    }
+
+    NewLefmCrackGrowthByGfem crack = ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().get(((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().size() - 1);
+    double x1Crack = -0.5 + 20.0 * this.getInitialFirstPoint().getX();
+    double y1Crack = -0.5 + 20.0 * this.getInitialFirstPoint().getY();
+
+    double x2Crack = -0.5 + 20.0 * crack.getLastPoint().getX();
+    double y2Crack = -0.5 + 20.0 * crack.getLastPoint().getY();
+
+    double height = 2.0 * (ySup - yInf);
+    double width = 2.0 * (xSup - xInf);
+
+    if (this.isLins2019()) {
+      height = 10.0 * height;
+      width = 10.0 * width;
+    }
+
+    BigDecimal heightbd = new BigDecimal(height).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal widthbd = new BigDecimal(width).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal yInfbd = new BigDecimal(yInf).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal ySupbd = new BigDecimal(ySup).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal xInfbd = new BigDecimal(xInf).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal xSupbd = new BigDecimal(xSup).setScale(2, RoundingMode.HALF_EVEN);
+
+    BigDecimal x1Crackbd = new BigDecimal(x1Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal x2Crackbd = new BigDecimal(x2Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal y1Crackbd = new BigDecimal(y1Crack).setScale(2, RoundingMode.HALF_EVEN);
+    BigDecimal y2Crackbd = new BigDecimal(y2Crack).setScale(2, RoundingMode.HALF_EVEN);
+
+    System.out.println("\\begin{figure}\n" + "       \\begin{center}\n" + "    \\begin{tikzpicture}\n" + "         \\begin{axis}[height=" + heightbd.doubleValue() + "cm, width="
+        + widthbd.doubleValue() + "cm, grid=none,\n" + "            view={0}{90},   \n" + "           xmin= " + 20.0 * xInfbd.doubleValue() + ", xmax=" + 20.0 * xSupbd.doubleValue() + ",      \n"
+        + "      ymin=" + 20.0 * yInfbd.doubleValue() + ", ymax=" + 20.0 * ySupbd.doubleValue() + ",\n" + "      ticks = none,\n" + "      axis lines = none,  \n" + "      xticklabels={},\n"
+        + "      yticklabels={},\n" + "                    enlargelimits=true,\n" + "            axis on top,\n" + "            point meta min=-4.0,\n" + "            point meta max=1.6,\n"
+        + "                   ]\n" + "%        \\addplot [matrix plot*,point meta=explicit] file [meta=index 2] {temp2.dat};\n" + "        \n" + "        %Crack:\n"
+        + "            \\draw [red,thick](axis cs:" + x1Crackbd.doubleValue() + "," + y1Crackbd.doubleValue() + ") -- (axis cs:" + x2Crackbd.doubleValue() + "," + y2Crackbd.doubleValue() + "); \n"
+        + "            \n" + "            %Elements edges:\n");
+
+    for (Element element : globalModel.getElementsList()) {
+      IPoint3d p1, p2, p3, p4 = new IPoint3d();
+
+      p1 = element.getIncidence().get(0).getPoint();
+      p2 = element.getIncidence().get(1).getPoint();
+      p3 = element.getIncidence().get(2).getPoint();
+      p4 = element.getIncidence().get(3).getPoint();
+
+      double x1Latex = -0.5 + 20.0 * (p1.getX());
+      double x2Latex = -0.5 + 20.0 * (p2.getX());
+      double x3Latex = -0.5 + 20.0 * (p3.getX());
+      double x4Latex = -0.5 + 20.0 * (p4.getX());
+
+      double y1Latex = -0.5 + 20.0 * (p1.getY());
+      double y2Latex = -0.5 + 20.0 * (p2.getY());
+      double y3Latex = -0.5 + 20.0 * (p3.getY());
+      double y4Latex = -0.5 + 20.0 * (p4.getY());
+
+      BigDecimal x1Latexbd = new BigDecimal(x1Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x2Latexbd = new BigDecimal(x2Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x3Latexbd = new BigDecimal(x3Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal x4Latexbd = new BigDecimal(x4Latex).setScale(2, RoundingMode.HALF_EVEN);
+
+      BigDecimal y1Latexbd = new BigDecimal(y1Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y2Latexbd = new BigDecimal(y2Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y3Latexbd = new BigDecimal(y3Latex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal y4Latexbd = new BigDecimal(y4Latex).setScale(2, RoundingMode.HALF_EVEN);
+
+      System.out.println("\\draw [black](axis cs:" + x1Latexbd.doubleValue() + "," + y1Latexbd.doubleValue() + ") -- (axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x2Latexbd.doubleValue() + "," + y2Latexbd.doubleValue() + ") -- (axis cs:" + x3Latexbd + "," + y3Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x3Latexbd.doubleValue() + "," + y3Latexbd.doubleValue() + ") -- (axis cs:" + x4Latexbd + "," + y4Latexbd.doubleValue() + ");");
+      System.out.println("\\draw [black](axis cs:" + x4Latexbd.doubleValue() + "," + y4Latexbd.doubleValue() + ") -- (axis cs:" + x1Latexbd + "," + y1Latexbd.doubleValue() + ");");
+    }
+
+    ArrayList<Node> nodesList = globalModel.getNodesList();
+
+    for (Node node : nodesList) {
+
+      IPoint3d point = node.getPoint();
+      double x = point.getX();
+      double y = point.getY();
+
+      double xLatex = -0.5 + 20 * x;
+      double yLatex = -0.5 + 20 * y;
+
+      BigDecimal xLatexbd = new BigDecimal(xLatex).setScale(2, RoundingMode.HALF_EVEN);
+      BigDecimal yLatexbd = new BigDecimal(yLatex).setScale(2, RoundingMode.HALF_EVEN);
+
+      int order = node.getPolynomialOrder();
+
+      String color = null;
+
+      if (order > 0) {
+        if (order == 1) {
+          color = "azul";
+        } else if (order == 2) {
+          color = "verde";
+        } else if (order == 3) {
+          color = "laranja";
+        }
+
+        if (this.isMesh10()) {
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+        } else {
+          System.out.println("\\node[fill=" + color + ",circle,scale=0.4] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+        }
+
+        ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+        if (!enrich.isEmpty()) {
+          for (EnrichmentType e : enrich) {
+            if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+              if (this.isMesh10()) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              } else {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              }
+
+            }
+
+            else if (e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+              if (((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                if (this.isMesh10()) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.1] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+                } else {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.1] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+                }
+              }
+
+            }
+          }
+        }
+      }
+      // order=0
+      else {
+        ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
+
+        if (!enrich.isEmpty()) {
+          for (EnrichmentType e : enrich) {
+            if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+              if (this.isMesh10()) {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              } else {
+                System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              }
+
+            } else if (e.getClass().getSimpleName().equals(DiscontinuousEnrichment.class.getSimpleName())) {
+              if (this.isMesh10()) {
+                System.out.println("\\node[fill= green" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              } else {
+                System.out.println("\\node[fill= green" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              }
+
+            }
+
+            else if (e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
+              if (((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
+                if (this.isMesh10()) {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+                } else {
+                  System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+                }
+              }
+
+            }
+          }
+        }
+      }
+    }
+    //
+
+    System.out.println(
+        "\\end{axis}\n" + "      \\end{tikzpicture}\n" + "    \n" + "     \\label{energyGFEM}\n" + " \\par{STEP NUMBER " + (this.getStepNumber() + 1) + ", Ciclo " + (this.cycleNumber + 1) + " }");
+
+    System.out.println(" \\end{center}\n" + "  \\end{figure}\n");
+
+    // Use stored value for output stream
+    System.setOut(console);
+
+  }
   public void printLatex(int iter) {
 
     if (iter == 1) {
