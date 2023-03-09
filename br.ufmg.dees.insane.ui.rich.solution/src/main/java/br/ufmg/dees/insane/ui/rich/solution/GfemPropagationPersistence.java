@@ -65,7 +65,7 @@ public class GfemPropagationPersistence {
     // SimulationManager
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setGlobalSolverType(201);
 
     // Crack Propagation
 
@@ -74,29 +74,36 @@ public class GfemPropagationPersistence {
     String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
     this.simulationManager.setDiscontinuityType(discontinuityType);
 
-    String label = "D1";
+    String label = "D0";
     this.simulationManager.setDiscontinuityLabel(label);
+    
+//    INÍCIO ------ ALTERAR AQUI:
 
-    IPoint3d firstPoint = new IPoint3d(7.0, 8.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 3.14159265358;
+    double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(5.0, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.14159265358;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     
-    IPoint3d thirdPoint = new IPoint3d(6.1, 7.8, 0.0);
+    IPoint3d thirdPoint = new IPoint3d(2.5, 3.5, 0.0);
     this.simulationManager.setInitialThirdPoint(thirdPoint);
 
-    double thirdTheta = 3.14;
+    double thirdTheta = 0.22;
     this.simulationManager.setInitialThirdTheta(thirdTheta);
 
-    int fracModes = 4;
+//    /    FIM ------ 
+    
+    this.simulationManager.setOnlyOD(true);
+    this.simulationManager.setSubdivisionIntegration(true);
+    
+    int fracModes = 3;
     this.simulationManager.setFracModes(fracModes);
 
     double interactIntegRadiusMultiplier = 2.0;

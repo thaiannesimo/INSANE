@@ -626,7 +626,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
       crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       crack.setEvaluationModel(simulationManager.getEvaluationModel());
-      crack.setAdaptiveLocalModel(true);
 
       // Sets the key to enable the crack enrichment functions (only for the
       // last crack of the list):
@@ -781,7 +780,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), true, false, 0.0, false, false, false,
+        false, false);
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -789,13 +789,11 @@ public class LocalSetuperGfem extends LocalSetuper {
     if (simulationManager.isAdaptiveLocalModel()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
-      firstCrack.setAdaptiveLocalModel(true);
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
 
     } else {
-      firstCrack.setAdaptiveLocalModel(false);
       firstCrack.buildNotch();
     }
 
@@ -811,27 +809,27 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), true, false, 0.0, false, false, false,
+        false, false);
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
-      firstCrack.setAdaptiveLocalModel(true);
 //      firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
       
       NewLefmCrackGrowthByGfem secondCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialSecondPoint(), simulationManager.getInitialThirdPoint(), "D1", localModel,
           simulationManager.getInitialSecondTheta(), simulationManager.getInitialThirdTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-          simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+          simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), true, false, 0.0, false, false, false,
+          false, false);
 
       ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(secondCrack);
 
       secondCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       secondCrack.setEvaluationModel(simulationManager.getEvaluationModel());
-      secondCrack.setAdaptiveLocalModel(true);
       secondCrack.setLastCrack(true);
       secondCrack.buildNotch();
 

@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -155,6 +156,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected String evaluationModel;
   protected boolean isAdaptiveLocalModel = true;
   protected boolean convergencekII = false;
+  
+  protected boolean onlyOD = false;
+  protected boolean subdivisionIntegration = false;
   protected String localDomainStrategy = " ";
 
   /**
@@ -254,7 +258,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      globalAssembler = new GFemAssembler();
+      globalAssembler = new GFemAssemblerSparse();
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem2.class.getSimpleName())) {
@@ -799,6 +803,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setInitialThirdTheta(double initialThirdTheta) {
     this.initialThirdTheta = initialThirdTheta;
+  }
+
+  public boolean isOnlyOD() {
+    return onlyOD;
+  }
+
+  public void setOnlyOD(boolean onlyOD) {
+    this.onlyOD = onlyOD;
+  }
+
+  public boolean isSubdivisionIntegration() {
+    return subdivisionIntegration;
+  }
+
+  public void setSubdivisionIntegration(boolean subdivisionIntegraion) {
+    this.subdivisionIntegration = subdivisionIntegraion;
   }
 
 } // end class
