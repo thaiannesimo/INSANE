@@ -217,11 +217,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
         solverName = "babuskaSolverWithPCCGDiag";
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
-        sel.babuskaSolverWithCrout(cuu, sel.getBVector());
+        sel.babuskaSolverWithCrout(sel.getAMatrix(), sel.getBVector());
         solverName = "babuskaSolverWithCrout";
 
       } else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
-        sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+        sel.babuskaSolverWithCholesky(sel.getAMatrix(), sel.getBVector());
         solverName = "babuskaSolverWithCholesky";
 
       } else if (this.getSolverType() == 4) { // Babuska Method with with

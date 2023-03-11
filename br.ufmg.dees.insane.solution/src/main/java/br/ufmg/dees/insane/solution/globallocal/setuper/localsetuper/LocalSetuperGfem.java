@@ -131,12 +131,243 @@ public class LocalSetuperGfem extends LocalSetuper {
   public ArrayList<Element> getGlobalElementsForLocalModel() {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
+    ArrayList<Element> enrZone = new ArrayList<Element>();
 
     if (simulationManager.isAdaptiveLocalModel()) {
 
-      globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+      if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_1Layer")) {
 
-    } else {
+        enrZone = this.getCrackedElements();
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+        globalElementsForLocalModel.addAll(aux1);
+        globalElementsForLocalModel.addAll(boundary2);
+
+      }
+      // 3) ENRICHMENT ZONE + 2 LAYERS
+      else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_2Layers")) {
+
+        enrZone = this.getCrackedElements();
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+        ArrayList<Element> aux2 = new ArrayList<Element>();
+        aux2.addAll(aux1);
+        aux2.addAll(boundary2);
+
+        ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+        globalElementsForLocalModel.addAll(aux2);
+        globalElementsForLocalModel.addAll(boundary3);
+
+      }
+
+      // 4) ENRICHMENT ZONE + 3 LAYERS
+      else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_3Layers")) {
+
+        enrZone = this.getCrackedElements();
+
+        // Storing the enrichment zone in the data manager:
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+        ArrayList<Element> aux2 = new ArrayList<Element>();
+        aux2.addAll(aux1);
+        aux2.addAll(boundary2);
+
+        ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+        ArrayList<Element> aux3 = new ArrayList<Element>();
+        aux3.addAll(aux2);
+        aux3.addAll(boundary3);
+
+        ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+        globalElementsForLocalModel.addAll(aux3);
+        globalElementsForLocalModel.addAll(boundary4);
+
+      }
+
+      // 4) ENRICHMENT ZONE + 4 LAYERS
+      else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_4Layers")) {
+
+        enrZone = this.getCrackedElements();
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+        ArrayList<Element> aux2 = new ArrayList<Element>();
+        aux2.addAll(aux1);
+        aux2.addAll(boundary2);
+
+        ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+        ArrayList<Element> aux3 = new ArrayList<Element>();
+        aux3.addAll(aux2);
+        aux3.addAll(boundary3);
+
+        ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+        ArrayList<Element> aux4 = new ArrayList<Element>();
+        aux4.addAll(aux3);
+        aux4.addAll(boundary4);
+
+        ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+        globalElementsForLocalModel.addAll(aux4);
+        globalElementsForLocalModel.addAll(boundary5);
+
+      }
+
+      // ENRICHMENT ZONE + 5 LAYERS
+      else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_5Layers")) {
+
+        enrZone = this.getCrackedElements();
+
+        // Storing the enrichment zone in the data manager:
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+        ArrayList<Element> aux2 = new ArrayList<Element>();
+        aux2.addAll(aux1);
+        aux2.addAll(boundary2);
+
+        ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+        ArrayList<Element> aux3 = new ArrayList<Element>();
+        aux3.addAll(aux2);
+        aux3.addAll(boundary3);
+
+        ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+        ArrayList<Element> aux4 = new ArrayList<Element>();
+        aux4.addAll(aux3);
+        aux4.addAll(boundary4);
+
+        ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+        ArrayList<Element> aux5 = new ArrayList<Element>();
+        aux5.addAll(aux4);
+        aux5.addAll(boundary5);
+
+        ArrayList<Element> boundary6 = this.getBoundaryLayer(aux5);
+
+        globalElementsForLocalModel.addAll(aux5);
+        globalElementsForLocalModel.addAll(boundary6);
+
+      }
+      // ENRICHMENT ZONE + 6 LAYERS
+      else if (simulationManager.getLocalDomainStrategy().equals("EnrichmentZone_6Layers")) {
+
+        enrZone = this.getCrackedElements();
+
+        ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+
+        ArrayList<Element> aux1 = new ArrayList<Element>();
+        aux1.addAll(enrZone);
+        aux1.addAll(boundary);
+
+        ArrayList<Element> boundary2 = this.getBoundaryLayer(aux1);
+
+        ArrayList<Element> aux2 = new ArrayList<Element>();
+        aux2.addAll(aux1);
+        aux2.addAll(boundary2);
+
+        ArrayList<Element> boundary3 = this.getBoundaryLayer(aux2);
+
+        ArrayList<Element> aux3 = new ArrayList<Element>();
+        aux3.addAll(aux2);
+        aux3.addAll(boundary3);
+
+        ArrayList<Element> boundary4 = this.getBoundaryLayer(aux3);
+
+        ArrayList<Element> aux4 = new ArrayList<Element>();
+        aux4.addAll(aux3);
+        aux4.addAll(boundary4);
+
+        ArrayList<Element> boundary5 = this.getBoundaryLayer(aux4);
+
+        ArrayList<Element> aux5 = new ArrayList<Element>();
+        aux5.addAll(aux4);
+        aux5.addAll(boundary5);
+
+        ArrayList<Element> boundary6 = this.getBoundaryLayer(aux5);
+
+        ArrayList<Element> aux6 = new ArrayList<Element>();
+        aux6.addAll(aux5);
+        aux6.addAll(boundary6);
+
+        ArrayList<Element> boundary7 = this.getBoundaryLayer(aux6);
+
+        globalElementsForLocalModel.addAll(aux6);
+        globalElementsForLocalModel.addAll(boundary7);
+
+      }
+      
+      
+
+      else {
+
+        // NO EXTRA LAYERS:
+        globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
+
+      }
+      
+      ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+
+      Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+      ArrayList<Node> nodesList = globalModel.getNodesList();
+
+      for (Node globalNode : nodesList) {
+        int cont = 0;
+
+        ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
+
+        int numberOfCloudElements = cloud.size();
+
+        for (Element cloudElement : cloud) {
+          if (globalElementsForLocalModel.contains(cloudElement)) {
+            cont++;
+          }
+        }
+
+        if (cont == numberOfCloudElements) {
+          globalEnrichedNodes.add(globalNode);
+        }
+      }
+
+      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+
+    }
+
+    // NOT ADAPTIVE LOCAL MODEL:
+    else {
 
       ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
@@ -157,7 +388,6 @@ public class LocalSetuperGfem extends LocalSetuper {
         }
       }
     }
-
     this.simulationManager.getGlobalLocalDataManager().setLocalDomain(globalElementsForLocalModel);
     return globalElementsForLocalModel;
 
@@ -1030,5 +1260,98 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   // # END LOCAL SETUPER METHODS #
+  
+  //INICIO - Métodos para construir local com trinca maior
+  /**
+   * Selects the elements and nodes intersecting the crack segment.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getCrackedElements() {
+
+    ArrayList<Element> crackElements = new ArrayList<Element>();
+
+    ArrayList<IPoint3d> allFirstPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints();
+
+    ArrayList<IPoint3d> allLastPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints();
+
+    for (int i = 0; i < allFirstPoints.size(); i++) {
+      IPoint3d auxFirstPoint = allFirstPoints.get(i);
+      IPoint3d auxLastPoint = allLastPoints.get(i);
+
+      for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+        boolean crackTipInsideElement = false;
+        boolean crackSegmentIntersectsElement = false;
+
+        ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
+
+        if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+          crackTipInsideElement = true;
+        }
+
+        if (!crackTipInsideElement) {
+          ArrayList<ElementNode> incidence = globalElement.getIncidence();
+
+          for (int j = 0; j < incidence.size(); j++) {
+            if (j != incidence.size() - 1) {
+
+              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
+                crackSegmentIntersectsElement = true;
+                break;
+              }
+            } else {
+              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+                crackSegmentIntersectsElement = true;
+                break;
+              }
+            }
+          }
+        }
+
+        if (crackTipInsideElement || crackSegmentIntersectsElement) {
+          if (!crackElements.contains(globalElement)) {
+            crackElements.add(globalElement);
+
+          }
+
+        }
+      }
+
+    }
+    return crackElements;
+  }
+
+  /**
+   * This method returns the layer adjacent to the list of global elements
+   * provided.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public ArrayList<Element> getBoundaryLayer(ArrayList<Element> globalElemList) {
+
+    ArrayList<Element> newLayer = new ArrayList<Element>();
+
+    for (Element globalElement : globalElemList) {
+
+      for (ElementNode elemNode : globalElement.getIncidence()) {
+        Node globalNode = elemNode.getNode();
+
+        // Getting the cloud of all the nodes belonging to globalElemList:
+        ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+
+        for (Element cloudElement : cloud) {
+          if (!newLayer.contains(cloudElement) && !globalElemList.contains(cloudElement)) {
+            newLayer.add(cloudElement);
+
+          }
+        }
+      }
+    }
+
+    return newLayer;
+
+  }
+  //END - Métodos para construir local com trinca maior
 
 }// end class

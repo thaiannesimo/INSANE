@@ -561,7 +561,7 @@ public class LinearEquationSystems implements Serializable {
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
-    System.out.println("Condition number is: " + k.cond2norm());
+    System.out.println("Condition number normal is: " + k.cond2norm());
     IMatrix kn = (IMatrix) k.clone();
     kn.sqrt();
 
@@ -575,8 +575,9 @@ public class LinearEquationSystems implements Serializable {
     kn.set(ke);
     System.out.println("Condition number is: " + kn.cond2norm());
 //
-    babuskaPerturb = 1e-8;
+    babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
+    System.out.println("Condition number pertubation is: " + kn.cond2norm());
 
     IVector u0 = preconditionedConjugateGradientsSolver(ke, fn);
 
@@ -692,11 +693,15 @@ public class LinearEquationSystems implements Serializable {
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
+    System.out.println("Condition number is: " + kn.cond2norm());
+
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
 
     IMatrix lu = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.choleskyD(lu);
+    
+    System.out.println("Condition number pertubation is: " + ke.cond2norm());
 
     IVector u0 = choleskySolver(ke, fn, lu);
 
@@ -746,6 +751,7 @@ public class LinearEquationSystems implements Serializable {
     IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
+    System.out.println("Condition number is: " + kn.cond2norm());
 
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
@@ -753,6 +759,8 @@ public class LinearEquationSystems implements Serializable {
     IMatrix lu = (IMatrix) k.clone();
     IVector permutation = new IVector(k.getNumRow());
     ke.lud(lu, permutation);
+
+    System.out.println("Condition number after permutation is: " + kn.cond2norm());
 
     IVector u0 = new IVector(f.getSize());
     u0 = croutSolver(ke, fn, lu, permutation);

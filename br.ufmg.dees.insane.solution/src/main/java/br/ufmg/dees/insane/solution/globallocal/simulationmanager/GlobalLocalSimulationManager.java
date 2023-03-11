@@ -186,6 +186,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected String globalPath;
 
   // END GMF - Crack Propagation
+  
+  //Begin - modelo local maior
+  protected String localDomainStrategy = " ";
+  
+  //End - modelo local maior
 
   // # END ATTRIBUTES #
 
@@ -273,8 +278,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      globalAssembler = new GFemAssembler();
-   //   globalAssembler = new GFemAssemblerSparse();
+//      globalAssembler = new GFemAssembler();
+      globalAssembler = new GFemAssemblerSparse();
 
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
@@ -897,6 +902,25 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    */
   public void setGlobalPath(String globalPath) {
     this.globalPath = globalPath;
+     
   }
+  
+  /**
+   * Returns the Local Domain Strategy.
+   * @return Local Domain Strategy
+   */
+  public String getLocalDomainStrategy() {
+    return localDomainStrategy;
+  }
+
+  /**
+   * Sets the Local Domain Strategy.
+   * @param Local Domain Strategy
+   */
+  public void setLocalDomainStrategy(String localDomainStrategy) {
+    this.localDomainStrategy = localDomainStrategy;
+  }
+
+  
 
 } // end class

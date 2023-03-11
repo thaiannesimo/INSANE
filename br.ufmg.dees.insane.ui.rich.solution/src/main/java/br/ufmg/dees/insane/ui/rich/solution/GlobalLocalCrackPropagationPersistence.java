@@ -33,7 +33,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1\\ModeloRefinadoPlacaQ4TrincaPoliBranchGabiGeoOff";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiEnriquecimentoPolinomialPlaca\\ProblemaMisto2ArquivosAproximacaoP1Completoh1";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloTrincaEstaticaSemEnrPoliTamanhoLocal\\Chapa10elementoComprimento\\Trinca5\\LocalDomainStrategySemLayer";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -104,7 +104,7 @@ public class GlobalLocalCrackPropagationPersistence {
     // Save file
     simulationManager.setWriteOutputFile(true);
 
-    // MALHA LOCAL
+    // MALHA LOCAL Solution considering a fixed local problem:
     simulationManager.setAdaptiveLocalModel(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
@@ -197,15 +197,16 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setFracModes(fracModes);
 
     double interactIntegRadiusMultiplier = 2.0;
+    //double interactIntegRadiusMultiplier = 10.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 3.3333;
+    double crackIncrement = 0.0;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 5;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
     // Integration by Bruna Caroline
@@ -223,6 +224,9 @@ public class GlobalLocalCrackPropagationPersistence {
     // Only OD enrichments
     boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
+    
+    //Local com trinca maior
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layer");
 
   } // end setUp
 
@@ -319,8 +323,8 @@ public class GlobalLocalCrackPropagationPersistence {
     }
     
 
-//    Assembler currentLocalAssembler= new FemAssembler();
-    Assembler currentLocalAssembler = new GFemAssembler();
+    Assembler currentLocalAssembler= new FemAssembler();
+//    Assembler currentLocalAssembler = new GFemAssembler();
 
     pl.init();
     currentLocalAssembler.setModel(pl.getModel());

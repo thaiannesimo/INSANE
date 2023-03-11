@@ -59,8 +59,8 @@ import java.util.LinkedList;
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  */
-public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyclesSimulationManager {
-//public class CoupleGlobalLocalSimulationManager extends  GlobalLocalCrackPropagationSimulationManager {
+//public class CoupleGlobalLocalSimulationManager extends GlobalLocalLinearWithCyclesSimulationManager {
+public class CoupleGlobalLocalSimulationManager extends  GlobalLocalCrackPropagationSimulationManager {
 
   // # BEGIN METHODS #
   
