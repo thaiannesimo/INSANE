@@ -445,7 +445,9 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
              //comments to inform about the duplication process
              System.out.println("Reference node - Label: " + currentElmNode.getLabel());
              System.out.println("New node - Label: " +  newElementNode.getLabel());
-             this.updatingCrackTip(referenceNode);
+             if(((ContinuousDiscontinuousApproach) this.getModel()).isSingleCrack() == true) {
+               this.updatingCrackTip(referenceNode);
+             }             
              //calling the method that evaluates if cohesiveElements will be inserted or not;
              this.elementsCohesive(currentElmNode, newElementNode);
              //calling the method that updates some node lists 
@@ -732,10 +734,10 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     double deltaY = nodeMax.getY() - referenceElmNode.getY();
     double deltaX = nodeMax.getX() - referenceElmNode.getX();
     double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
-    double senTotal = deltaY / h;
-    double cosTotal = deltaX / h;
-    double sen = - cosTotal;
-    double cos = senTotal;
+    double sen = deltaY / h;
+    double cos = deltaX / h;
+    /*double sen = - cosTotal;
+    double cos = senTotal;*/
     if(Math.abs(sen) < tolerance) {
       sen = 0;
       cos = 1;
@@ -768,31 +770,57 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       }*/
       double angle = this.getAngle(deltaY, deltaX);
       double previousAngle = this.getAngle(previousDeltaY, previousDeltaX);
+      double deltaAngle = Math.abs(Math.abs(angle) - Math.abs(previousAngle));
       if (previousDeltaX == 0.0) {
         double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
         double senTotal = deltaY / h;
         if (senTotal > 0.0) {
           crackTipCloud.add(currentNode);
         }
-      } else if (Math.abs(angle - previousAngle) <= 90.0) {//conferir se seria Math.abs(angle)-Math.abs(angle)
+      } 
+      if(previousAngle <= 90.0 && (angle <= (previousAngle + 90.0) 
+          || ((270.0 + previousAngle) <= angle && angle <= 360.0 ))) {
+        //previous at the first quarter
+        crackTipCloud.add(currentNode);
+      } else if(previousAngle > 90.0 && previousAngle <= 270.0 && deltaAngle <= 90.0) {
+        ////previous at the second and the third quarter
+        crackTipCloud.add(currentNode);
+      } else if(previousAngle > 270.0 && (angle <= (previousAngle - 270.0) 
+          || ((previousAngle - 90.0) <= angle && angle <= 360.0 ))) {
+        //previous at the first quarter
         crackTipCloud.add(currentNode);
       }
+      
+      /*else if (deltaAngle <= 90.0) {
+        crackTipCloud.add(currentNode);
+      }
+      else if (deltaAngle > 180.0) {
+        double complementary = 360.0 - deltaAngle;
+        if (complementary <= 90.0)
+        crackTipCloud.add(currentNode);
+      }*/
     }
     return crackTipCloud;
   }
-  
-  public double getAngle(double deltaY, double deltaX) {
+ 
+  /**Informes the angle between 0 and 360 degrees according to deltaX and delta Y
+   * @param deltaY
+   * @param deltaX
+   * @return
+   */
+  public double getAngle(double deltaY, double deltaX) { // conferir aqui
     double angle = 0.0;
-    if (deltaX >= 0 && deltaY >= 0) {
+    if (deltaX >= 0 && deltaY >= 0) { //first quarter
       angle = Math.atan(deltaY / deltaX);
-    } else if (deltaX <= 0 && deltaY >= 0) {
-      angle = Math.PI - Math.abs(Math.atan(deltaY / deltaX));
-    } else if (deltaX <= 0 && deltaY <= 0) {
-      angle = Math.abs(Math.atan(deltaY / deltaX)) + Math.PI;
-    } else if (deltaX >= 0 && deltaY <= 0) {
-      angle = Math.atan(deltaY / deltaX);
+    } else if (deltaX <= 0 && deltaY >= 0) { //second quarter
+      angle = Math.atan(deltaY / deltaX) + Math.PI;
+    } else if (deltaX <= 0 && deltaY <= 0) { // third quarter
+      angle = Math.atan(deltaY / deltaX) + Math.PI;
+    } else if (deltaX >= 0 && deltaY <= 0) { // forth quarter
+      angle = Math.atan(deltaY / deltaX) + 2.0 * Math.PI;
     }
-    return angle * 180.0 / Math.PI;
+    angle = angle * 180.0 / Math.PI;
+    return angle;
   }
   
   /** This method returns the node of the node cloud with the maximum value of degradation
@@ -918,11 +946,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    //calculating sen and cos
      double deltaY = closestNode.getY() - referenceElmNode.getY();
      double deltaX = closestNode.getX() - referenceElmNode.getX();
+     //adicionar uma nova linha para aarmazer o nextCrackTip
      double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);
-     double senTotal = deltaY / h;
-     double cosTotal = deltaX / h;
-     double sen = - cosTotal;
-     double cos = senTotal;
+     double sen = deltaY / h;
+     double cos = deltaX / h;
+    // double sen = - cosTotal; // isso só é para matriz de transformaçãoo // trinca se propaga a  +90 de do sist transf
+    // double cos = senTotal; // remover tambem no maxDegradation
      if(Math.abs(sen) < tolerance) {
        sen = 0;
        cos = 1;
@@ -939,11 +968,14 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    
    public Node getClosestNode(ElementNode referenceElmNode) {
      Node closestNode = new Node();
-     double minAngle = 90.0;
+     double minAngle = 360.0; //it was 90
      IVector nonLocalDirectionVector = this.getNonLocalDirectionVector(referenceElmNode);
      this.connectedNodes(referenceElmNode.getNode());
      ArrayList<Node> nodeCloud = referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
-     ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
+     ArrayList<Node> crackTipCloud = nodeCloud;
+     if(this.getPreviousNode().size()>=1){
+       crackTipCloud = this.getCrackTipCloud(referenceElmNode.getNode(), nodeCloud);
+     }
      ListIterator<Node> crackTipCloudList = crackTipCloud.listIterator();
      while(crackTipCloudList.hasNext()){
        Node currentCrackTipNode = crackTipCloudList.next();
@@ -951,8 +983,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        currentVector.setElement(0, currentCrackTipNode.getX() - referenceElmNode.getNode().getX());
        currentVector.setElement(1, currentCrackTipNode.getY() - referenceElmNode.getNode().getY());
        currentVector.setElement(2, currentCrackTipNode.getZ() - referenceElmNode.getNode().getZ());
-       double currentAngle = nonLocalDirectionVector.angleBetween2Vectors(currentVector);
-       if (Math.abs(currentAngle) < minAngle) {
+       double currentAngle = nonLocalDirectionVector.angleBetween2Vectors(currentVector); //esse método está certo? verificar!!
+       if (Math.abs(currentAngle) < minAngle) { 
          minAngle = currentAngle;
          closestNode = currentCrackTipNode;
        }
