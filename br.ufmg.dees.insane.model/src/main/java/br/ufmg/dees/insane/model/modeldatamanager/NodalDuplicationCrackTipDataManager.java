@@ -308,7 +308,16 @@ public class NodalDuplicationCrackTipDataManager extends NodalDuplicationDataMan
     ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
     //node of the cloud with the maximum value of degradation 
    
-    Node  newCrackTipNode = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
+    Node  newCrackTipNode = new Node();
+  //rotation matrix in the direction of the maximum value of degradation
+    if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 4) {
+    newCrackTipNode = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
+    }
+    //rotation matrix in the direction of the maximum value of NONLOCAL degradation
+    if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 5) {
+      newCrackTipNode = this.getClosestNode(referenceElmNode);
+    } 
+    
     
     int cont = 0;
     for (int i = 0; i < this.getNucleationNode().size(); i++) {
