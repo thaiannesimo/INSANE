@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
@@ -148,7 +149,17 @@ public class GFemElementDiscreteCrack extends GFemElement {
 				}
 			}
 			return false;
-		} else {
+		} else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
+		  while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        double damage = ((IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES)).getElement(0); 
+        double dcrit = 0.5;
+        if (damage > dcrit) {
+          return true;
+        }
+		  }
+		  return false;
+		 }	else {
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				try {
@@ -176,10 +187,10 @@ public class GFemElementDiscreteCrack extends GFemElement {
 	 * @return True if the strain localization phenomenon occurs in any Gauss point.
 	 */
 	public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
+	  ListIterator<Degeneration> mps = degenerations.listIterator();
 		if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
 //			double ft = 3.4;
 			double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-			ListIterator<Degeneration> mps = degenerations.listIterator();
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				IVector stress = null;
@@ -199,8 +210,17 @@ public class GFemElementDiscreteCrack extends GFemElement {
 				}
 			}
 			return false;
-		} else {
-			ListIterator<Degeneration> mps = degenerations.listIterator();
+    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        double damage = ((IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES)).getElement(0); 
+        double dcrit = 0.5;
+        if (damage > dcrit) {
+          return true;
+        }
+      }
+      return false;
+     } else {
 			while (mps.hasNext()) {
 				Degeneration degeneration = mps.next();
 				try {
