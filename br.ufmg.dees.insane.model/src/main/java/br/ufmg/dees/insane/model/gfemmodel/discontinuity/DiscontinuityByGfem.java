@@ -2761,7 +2761,7 @@ public class DiscontinuityByGfem {
 
       gf = f.dot(d) / (t * length);
     }
-    gf = 0.08;
+    gf = 0.0775;
 
     double dinit;
     if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -2782,7 +2782,7 @@ public class DiscontinuityByGfem {
     dinit = 0.0;
 
 
-    double ft = 2.0;
+    double ft = 2.7;
     if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
       ft = material.getMaterialValues(FractureMechanicsBasedMaterials.F_T);
     } else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
