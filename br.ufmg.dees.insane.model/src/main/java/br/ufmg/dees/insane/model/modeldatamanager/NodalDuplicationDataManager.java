@@ -29,8 +29,10 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.analysismodel.Line2DCohesive;
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import  br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
@@ -585,6 +587,42 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * @param elementCloud the elements that have this node in their incidence
    * @throws Exception
    */
+  public void updateElementNodeDamagetest(ArrayList<Element> elementCloud) throws Exception {//revisar esse método para ver se o nó tem sempre o mesmo valor de dano (ou é melhor fazer a média de dano no elemento?)
+    if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+     // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
+     //super.updateLocalVariables();
+    //percorrendo agora as degenerações nodais.
+     ListIterator<Element> elementCloudIterator = elementCloud.listIterator();
+     while (elementCloudIterator.hasNext()) {
+     Element element = elementCloudIterator.next();
+       if(!(element instanceof UnidimensionalCohesiveElement)) {
+           Iterator<ElementNode> incidence = element.getIncidence().iterator();
+           while (incidence.hasNext()) {
+             ElementNode elmNode = incidence.next();
+             Node node = elmNode.getNode();             
+             ArrayList<Element> elementList = node.getArrayNodeElementCloud(Node.ELEMENTS_CLOUD);
+             double average = 0.0;
+             int count = 0;
+             for(int i = 0; i <elementList.size(); i++) {
+               Element elm = elementList.get(i);
+               ElementNode nodeAux = elm.getNode(node.getLabel());
+               Degeneration dgn = (PrescribedDegeneration)nodeAux.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+               double damageCrack = (Double) dgn.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+               average = average + damageCrack;
+               count = count + 1;
+             }
+             average = average / ((double) (count));
+             node.setNodeValues(Node.DAMAGE_AVERAGE, average);
+          }
+       } 
+    }
+   }
+  }
+  
+  /** This method updates the damage variable of an specific element node
+   * @param elementCloud the elements that have this node in their incidence
+   * @throws Exception
+   */
   public void updateElementNodeDamage(ArrayList<Element> elementCloud) throws Exception {//revisar esse método para ver se o nó tem sempre o mesmo valor de dano (ou é melhor fazer a média de dano no elemento?)
     if (((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
      // atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
@@ -865,26 +903,28 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
 
         double dif_sen = 1.0;
         double dif_cos = 1.0;
-        double dif_angle = 360.0; //nao seria 90/?
+        double dif_angle = 360.0; 
         
-       /* ArrayList<Node> conectedNodes =  referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+        ArrayList<Node> conectedNodes =  referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
         // Percorre os nós do elemento
         for (int j = 0; j < conectedNodes.size(); j++) {
-          Node n = conectedNodes.get(j);*/
-            //String label = currentNode.getLabel();
+          Node n = conectedNodes.get(j);
+          String label = n.getLabel();
+          
+          if(!label.equals(referenceElmNode.getLabel())) {
 
-                double deltaX = currentNode.getX() - referenceElmNode.getX();
-                double deltaY = currentNode.getY() - referenceElmNode.getY();
+                double deltaX = n.getX() - referenceElmNode.getX();
+                double deltaY = n.getY() - referenceElmNode.getY();
                 double h = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
                 double sen = deltaY / h;
                 double cos = deltaX / h;
                 double angle = this.getAngle(deltaY, deltaX);
-                System.out.println("Node " + currentNode.getLabel() + " Sin: " + sen + "; Cos: " + cos + "; Angle:" + angle);
+                System.out.println("Node " + n.getLabel() + " Sin: " + sen + "; Cos: " + cos + "; Angle:" + angle);
 
                 if (Math.abs(cos - cosRef) < Math.abs(dif_cos)) {
                   if (Math.abs(sen - senRef) < Math.abs(dif_sen)) {
                     if (Math.abs(angle - angleRef) < Math.abs(dif_angle)) {
-                      nodeMaxDegradation = currentNode;
+                      nodeMaxDegradation = n;
                       dif_sen = sen - senRef;
                       dif_cos = cos - cosRef;
                       dif_angle = angle - angleRef;
@@ -893,6 +933,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
                   }
                 }
 
+            }
+            }
               }
             }
 
@@ -919,7 +961,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
      }
      //rotation matrix based on the transformation matrix
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 1) {
-       rotationMatrix = this.rotationMatrixTransformation(elmNode); 
+       rotationMatrix = this.rotationMatrixMaxDegradationValue(elmNode); 
      }
      //rotation matrix based on the strain eigenvectors
      if (((ContinuousDiscontinuousApproach) this.getModel()).getPropagationCriterion() == 2) {
@@ -1008,7 +1050,12 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
        double w = (Double) currentDg.getRepresentation().getConstitutiveVariables(Degeneration.W);
        double j = (Double) currentDg.getRepresentation().getConstitutiveVariables(Degeneration.J);
        weights.add(i, w * j);
-       double localValues = (Double) currentDg.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);  //AQUI PODERIA SER PHASE-FIELD TAMBÉM
+       double localValues = 0.0;
+       if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 1) {
+         localValues = (Double) currentDg.getRepresentation().getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI); 
+       } else if(((ContinuousDiscontinuousApproach) this.getModel()).getCrackCriterion() == 2) {
+         localValues = (Double) currentDg.getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK); 
+       }
        IVector dVector = new IVector(3);
        double d1 = pointDg.getX() - pointNode.getX();
        double d2 = pointDg.getY() - pointNode.getY();
@@ -1063,8 +1110,8 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
    IVector directionCosinos = (IVector) dg.getRepresentation().getConstitutiveVariables().get("DIRECTION_COSINES");
    
-   double cos = Math.sqrt(directionCosinos.getElement(0));
-   double sen = Math.sqrt(directionCosinos.getElement(1));
+   double cos = directionCosinos.getElement(0);
+   double sen = directionCosinos.getElement(1);
    
      if (Math.abs(sen) < 0.0000000000001) {
        sen = 0.0; 
