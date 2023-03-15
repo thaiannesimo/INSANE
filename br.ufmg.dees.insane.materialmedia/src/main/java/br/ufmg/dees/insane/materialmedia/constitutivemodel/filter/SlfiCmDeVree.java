@@ -85,8 +85,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
       }
     }
 
-    // ao considerar je = eij eij e n�o 0.5 eij eij, e apenas as componentes de deformacao
-    // energeticamente ativas, o equil�brio tangente fica mais estavel.
+    // ao considerar je = eij eij e nao 0.5 eij eij, e apenas as componentes de deformacao
+    // energeticamente ativas, o equilibrio tangente fica mais estavel.
     // double je = e.ijDOTij(e).getValue();
     double je = 0.5 * e.ijdotij(e).getValue();
 
@@ -161,8 +161,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     double k = ((DeVreeMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
     double v = ((DeVreeMaterial) mat).getMaterialValues(Material.POISSON);
     
-    // ao considerar je = eij eij e n�o 0.5 eij eij, e apenas as componentes de deformacao
-    // energeticamente ativas, o equil�brio tangente fica mais estavel.
+    // ao considerar je = eij eij e nao 0.5 eij eij, e apenas as componentes de deformacao
+    // energeticamente ativas, o equilibrio tangente fica mais estavel.
     // double je = e.ijDOTij(e).getValue();
     
     double je = 0.5 * e.ijdotij(e).getValue();
