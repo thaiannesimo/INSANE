@@ -62,14 +62,13 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
-  private ArrayList<String> nodalCloudUpdateList = new ArrayList<String>();
 
   private int nodalCont = 0;
   private int elementCont = 0;
-  private ArrayList<Node> crackNodes = new ArrayList();
-  private ArrayList<ElementNode> newNodes = new ArrayList();
+  private ArrayList<Node> crackNodes = new ArrayList<Node>();
+  private ArrayList<ElementNode> newNodes = new ArrayList<ElementNode>();
 
-  private ArrayList<Node> crackNodesPath = new ArrayList();
+  private ArrayList<Node> crackNodesPath = new ArrayList<Node>();
 
   private ArrayList<Node> newNodelsList = new ArrayList<Node>();
 
@@ -88,21 +87,13 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private boolean cohesion = false;
   private double maxStrainErosion = 0.0;
 
-  
-
   private ArrayList<Element> nodalCloudRedefinition = new ArrayList<Element>();
   private ArrayList<Element> nodalNewCloudRedefinition = new ArrayList<Element>();
   
   private IMatrix transformation;
 
-  private IVector currentDirection;
-  private IVector previousDirection;
-  
   private double[] referenceAngle = {90.0};
   private boolean[] first = {true}; // variável de controle para inicialização do referenceAngle
-  
-  private double currentAngle = 0.0;
-  private double previousAngle = 0.0;
   
   private Node[] previousNode;
   private Node[] currentNode;
@@ -110,9 +101,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   
   @Override
   public void init() {
-    // super.init();
-
-    // semelhante ao super.init() com alteração apenas na vinculação do modelo
+    // semelhante ao init() do FemModel com alteração apenas na vinculação do modelo
     // com o elemento
     this.initKeys();
     ListIterator<Node> it = this.getNodesList().listIterator();
@@ -125,47 +114,36 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       Element elem = j.next();
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
-
       if (elem instanceof TriangularDiscreteCrack) {
         ((TriangularDiscreteCrack) elem).setModel(this);
       } else if (elem instanceof QuadrilateralDiscreteCrack) {
         ((QuadrilateralDiscreteCrack) elem).setModel(this);
       }
-
     }
 
     nodalCont = this.getNodesList().size();
     elementCont = this.getElementsList().size();
-    
+
     previousNode = new Node[nucleatioNode.length];
     currentNode = new Node[nucleatioNode.length];
     nextNode = new Node[nucleatioNode.length];
-    
+
     referenceAngle = new double[nucleatioNode.length];
-    first  = new boolean[nucleatioNode.length]; 
-   for(int i=0;i<first.length;i++) {
-     first[i] = true;
-   }
-    
+    first = new boolean[nucleatioNode.length];
+    for (int i = 0; i < first.length; i++) {
+      first[i] = true;
+    }
+
   }
 
   public void update() throws Exception {
     super.update();
-
-//     if (singleCrack) {
-//     // verificação com 1 frente de trinca
-//     crackNodes = new ArrayList();
-//     this.nucleation();
-//     this.nodalDuplication(crackNodes);
-//   
-//     }
 
     if (singleCrack) {
       // verificação com 1 frente de trinca
       crackNodes = new ArrayList();
       boolean isCracked = this.nucleation();
       if (isCracked) {
-        // this.nodalDuplication(crackNodes);
         nodalDuplicationA(crackNodes);
       }
     } else {
@@ -173,9 +151,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       this.crackNodes = this.nodalCrackDefinition();
       this.nodalDuplication(crackNodes);
     }
-
-    // ArrayList<Node> crackNodes2 = this.nodalCrackDefinition2(crackNodes);
-    // this.nodalDuplication2(crackNodes2);
 
     if (isMaxDamageErosion) {
       // erosão de elementos baseado no dano máximo
@@ -221,34 +196,32 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           if (crack) {
             if (!crackNodes.contains(node)) {
               this.crackNodes.add(node);
-              // isCrack = true;
-              // break;
             }
           }
         }
       }
     }
 
-    for (int k = 0; k < secondDuplicationList.size(); k++) {
-      Node node = secondDuplicationList.get(k);
-      String nucleationNodeLabel = node.getLabel();
-      @SuppressWarnings("unchecked")
-      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
-      for (int i = 0; i < nodalCloud.size(); i++) {
-        Element e = nodalCloud.get(i);
-        ElementNode elmNode = e.getNode(nucleationNodeLabel);
-        if (elmNode != null) {
-          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-          boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SECOND_DUPLICATION);
-          if (crack) {
-            if (!crackNodes.contains(node)) {
-              crackNodes.add(node);
-              node.getNodeValues().put("Duplicated2", false);
-            }
-          }
-        }
-      }
-    }
+//    for (int k = 0; k < secondDuplicationList.size(); k++) {
+//      Node node = secondDuplicationList.get(k);
+//      String nucleationNodeLabel = node.getLabel();
+//      @SuppressWarnings("unchecked")
+//      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
+//      for (int i = 0; i < nodalCloud.size(); i++) {
+//        Element e = nodalCloud.get(i);
+//        ElementNode elmNode = e.getNode(nucleationNodeLabel);
+//        if (elmNode != null) {
+//          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+//          boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SECOND_DUPLICATION);
+//          if (crack) {
+//            if (!crackNodes.contains(node)) {
+//              crackNodes.add(node);
+//              node.getNodeValues().put("Duplicated2", false);
+//            }
+//          }
+//        }
+//      }
+//    }
 
     if (!crackNodes.isEmpty()) {
       isCrack = true;
@@ -307,8 +280,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
               String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
               insertCohesiveElm(newElmNode, originalElmNode, labelCohesiveElm);
             }
-            // System.out.println("Duplicando o nó: " + aux.getNode().getLabel()
-            // + " Novo nó: " + newElmnode.getNode().getLabel());
             crackNodesPath.add(originalElmNode.getNode());
             crackNodesPath.add(newElmNode.getNode());
           } else if (node.nodeValuesContainsKey("Duplicated2") && !(boolean) node.getNodeValues().get("Duplicated2")) {
@@ -321,19 +292,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
             originalElmNode.getNode().getNodeValues().put("Duplicated", true);
           }
         }
+        
         if (newElmNode != null) {
           if (!node.nodeValuesContainsKey("Duplicated2")) {
-            incidenceRedefinition(element, newElmNode, originalElmNode,  this.previousNode[aux_cont], this.currentNode[aux_cont]);
+            incidenceRedefinition(element, newElmNode, originalElmNode,  this.previousNode[aux_cont], this.currentNode[aux_cont], this.nextNode[aux_cont]);
           } else {
             incidenceRedefinition2(element, newElmNode, originalElmNode, aux_cont);
           }
-          // elmcloudredef.add(element);
-          // cloudRedefinition(newElmNode, element);
         }
-
-//        if (newElmNode != null && !originalElmNode.getNodeValues().containsKey("Duplicated2")) {
-//          nextNodeDuplicate(newElmNode, originalElmNode);
-//        }
 
         // adicionando o elemento para a lista de verificação da erosão
         if (!elementErosionVerificationList.contains(element)) {
@@ -355,7 +321,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       aux_cont += 1;
 
     }
-    // nodesListRedefinition();
+     nodesListRedefinition();
   }
 
   // identifica o próximo nó a ser duplicado
@@ -509,7 +475,7 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     return conectedNodes;
   } 
   
-  private void incidenceRedefinition(Element element, ElementNode newElmNode, ElementNode originalElmNode, Node previousCrakcTip, Node curretCrakcTip) {
+  private void incidenceRedefinition(Element element, ElementNode newElmNode, ElementNode originalElmNode, Node previousCrakcTip, Node curretCrakcTip, Node nextCrakcTip) {
     ArrayList<ElementNode> incidence = element.getIncidence();
 
     // Redefinindo a incidencia apos a duplicação
@@ -558,15 +524,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       nodalNewCloudRedefinition.add(element);
     }
     
-    
-//    if (cx_rot > coordX_node) {
-//      // remove da incidencia do elemento o nó original e adiciona o novo nó
-//      element.setChangeNode(originalElmNode, newElmNode);
-//      nodalCloudRedefinition.add(element);
-//    } else {
-//      nodalNewCloudRedefinition.add(element);
-//    }
-
   }
 
   private IMatrix getRotationMatrix(double angle) {
@@ -682,15 +639,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       }
     }
 
-    // //verifica se após a redefinição da nuvem o nó ficou sem elementos
-    // asoociados a ele.
-    // //neste caso o nó não tem incidencia em elemento nenhum da malha e deve
-    // ser removido do modelo
-    // if (((ArrayList<Element>)
-    // node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
-    // this.getNodesList().remove(node);
-    // }
-
+    // verifica se após a redefinição da nuvem o nó ficou sem elementos asoociados a ele.
+    // neste caso o nó não tem incidencia em elemento nenhum da malha e deve ser removido do modelo
+    if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+      this.getNodesList().remove(node);
+    }
   }
 
   @SuppressWarnings("unchecked")
@@ -727,6 +680,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         this.getNodesList().remove(node);
       }
     }
+    
+//    for (int i = 0; i < crackNodesPath.size(); i++) {
+//      Node node = crackNodesPath.get(i);
+//      if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+//        this.getNodesList().remove(node);
+//      }
+//    }
+    
 
   }
 
@@ -760,9 +721,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           if (elmNode.getNode() == node) {
             PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
             isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
-            // isCrack = (Boolean)
-            // dg.getRepresentation().getConstitutiveVariables().get(BrittleCrackConstModel.IS_CRACK);
-
             boolean isRestricted = false;
             for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
               if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(m) == true) {
@@ -919,7 +877,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       // fim: percorre os elementos da nuvem do nó
 
       if (singleCrack && !nextNodeDefined) {
-//        this.nextNodeDuplicate(newElmnode, node);
         nextNodeDefined = true;
       }
       newNodes.add(newElmnode);
@@ -947,9 +904,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
           }
         }
       }
-
-      // this.nextNodeDuplicate2(newElmnode, node);
-
     }
 
     // adicionando os novos nós no modelo
@@ -1223,11 +1177,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     double senAux = deltaY / h;
     double cosAux = deltaX / h;
 
-    double sen = -cosAux;
-    double cos = senAux;
+//    double sen = -cosAux;
+//    double cos = senAux;
 
-    // double sen = cosAux;
-    // double cos = senAux;
+     double sen = senAux;
+     double cos = cosAux;
 
     if (Math.abs(sen) < 0.0000000000001) {
       sen = 0;
@@ -1259,8 +1213,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     double senAux = deltaY / h;
     double cosAux = deltaX / h;
 
-    double sen = -cosAux;
-    double cos = senAux;
+    double sen = senAux;
+    double cos = cosAux;
 
     if (Math.abs(sen) < 0.0000000000001) {
       sen = 0;
@@ -1287,9 +1241,12 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     IMatrix rotationMatrix = new IMatrix(3, 3);
     IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
 
-    double sen = principalD.getElement(0);
-    double cos = principalD.getElement(1);
+    double senAux = principalD.getElement(0);
+    double cosAux = principalD.getElement(1);
 
+  double sen = -cosAux;
+  double cos = senAux;
+    
     if (Math.abs(sen) < 0.0000000000001) {
       sen = 0;
       cos = 1;
@@ -1316,17 +1273,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
     double sen = direction.getElement(1);
     double cos = direction.getElement(0);
-
+    
     if (Math.abs(sen) < 0.0000000000001) {
       sen = 0;
       cos = 1;
     }
-
-    // sen = 0.5;
-    // cos = 0.86602540378;
-    //
-//    sen = -1.0;
-//    cos = 0.0;
 
     System.out.println("\nSeno: " + sen + " Coseno: " + cos);
 
@@ -1375,47 +1326,51 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   private ElementNode getMaxDamageElmNode(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
     System.out.println("Ponta da trinca: " + originalElmNode.getNode().getLabel());
     double d = 0.0;
-
     double aux_angle = 0;
-
     ElementNode node_direction = null;
-
+    
     Iterator<Element> it2 = nodalCloud.iterator();
-    // Percorre a nuvem de elementos do nó
-//    for (int i = 0; i < nodalCloud.size(); i++) {
-//      Element elm = it2.next();
-
-//      System.out.println("Elementos da nuvem do nó");
-//      System.out.println("Elemento: " + elm.getLabel());
-
-      ArrayList<ElementNode> connectedNodes = this.getConnectedNodes(nodalCloud, originalElmNode);
-      
-//      // Percorre os nós do elemento
-//      for (int j = 0; j < elm.getIncidence().size(); j++) {
-//        ElementNode node = elm.getIncidence().get(j);
-      
-      for (int j = 0; j < connectedNodes.size(); j++) {
+    ArrayList<ElementNode> connectedNodes = this.getConnectedNodes(nodalCloud, originalElmNode);
+    for (int j = 0; j < connectedNodes.size(); j++) {
         ElementNode node = connectedNodes.get(j);
-      
-        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
        
         double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
         double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
-        // double angle = Math.atan2(deltaY, deltaX);
         double angle = getAngle(deltaY, deltaX);
         double deltaAngle = 90.0;
         
-        if(first[index]) {
-          if (angle != 180 && angle != 0) {
-            referenceAngle[index] = angle;
-          } else {
-            referenceAngle[index] = 89;
-          }
+//        if (first[index]) {
+//          if (angle == 180 && angle == 0) {
+//            referenceAngle[index] = angle;
+//          }
+//
+//          
+//          //1o quadrante ou 4o quadrante
+//          if(angle > 0 && angle < 90) {
+//            referenceAngle[index] = angle;
+//          } else if(angle > 270 && angle <360) {
+//            referenceAngle[index] = angle;
+//          }
+//          
+//          
+//          if (angle < 90 && angle > 270) {
+//            referenceAngle[index] = 0;
+//          }
+//          
+//          if (angle > 90 && angle < 270) {
+//            referenceAngle[index] = 180;
+//          }
+//
+//          // first[index] = false;
+//        }
+
+        if (first[index]) {
+          referenceAngle[index] = angle;
           first[index] = false;
         }
         
-        if (angle > (referenceAngle[index] - deltaAngle) && angle < (referenceAngle[index] + deltaAngle)) {
-          //double d_aux = (double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE);
+        
+        if ((angle > (referenceAngle[index] - deltaAngle) && angle < (referenceAngle[index] + deltaAngle))) {
           double d_aux = this.getNodalDamageAverage(node);
 
           String label = node.getNode().getLabel();
@@ -1427,9 +1382,13 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
             d = d_aux;
             node_direction = node;
             aux_angle = angle;
-          }
+           
+          } 
         }
       }
+      
+
+      
 //    }
     
 //    if(node_direction==null) {
