@@ -6,9 +6,10 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
@@ -69,14 +70,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
 
       this.solveGlobalProblem();
-      
+
       NewLefmCrackGrowthByGfem lastCrack = ((GFemModel) this.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(1);
       lastCrack.calculateStressIntensityFactors();
       System.out.println("KI = " + lastCrack.getSifsSecondCrackTip().get(0));
       System.out.println("KII = " + lastCrack.getSifsSecondCrackTip().get(1));
-      sendMessage();
 
-      
+      sendMessage();
 
       // crack.update();
 
@@ -119,7 +119,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       globalSolution.execute();
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
-
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -134,8 +133,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     Model model = this.getGlobalLocalDataManager().getGlobalModel();
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", model, this.getInitialFirstTheta(),
-        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), true, false, 0.0, this.isOnlyOD(), false, false,
-        false, false);
+        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), true, false, 0.0, this.isOnlyOD(),
+        false, false, false, false);
 
     ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) model).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -153,24 +152,36 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     Model model = this.getGlobalLocalDataManager().getGlobalModel();
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", model, this.getInitialFirstTheta(),
-        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), true, false, 0.0,  this.isOnlyOD(), false, false,
-        false, false);
+        this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(), false,
+        0.0, this.isOnlyOD(), false, false, false, false);
+
+    firstCrack.setLastCrack(false);
+
+    // Correcting the crack tip:
+    ArrayList<Double> thirdPointDouble = new ArrayList<Double>(3);
+    thirdPointDouble.add(this.getInitialThirdPoint().getX());
+    thirdPointDouble.add(this.getInitialThirdPoint().getY());
+    thirdPointDouble.add(this.getInitialThirdPoint().getZ());
+
+    CrackEnrichmentMode1 crakEnrichmentModeI = firstCrack.getEnrichmentCrack1LastPoint();
+    crakEnrichmentModeI.setInitialPoint(thirdPointDouble);
+    crakEnrichmentModeI.setTheta0(this.getInitialThirdTheta());
+
+    CrackEnrichmentMode2 crakEnrichmentModeII = firstCrack.getEnrichmentCrack2LastPoint();
+    crakEnrichmentModeII.setInitialPoint(thirdPointDouble);
+    crakEnrichmentModeII.setTheta0(this.getInitialThirdTheta());
 
     ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) model).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
-    firstCrack.setThirdPoint(this.getInitialThirdPoint());
-    firstCrack.setThirdTheta(this.getInitialThirdTheta());
 
-    firstCrack.setLastCrack(false);
     firstCrack.buildNotch();
 
     NewLefmCrackGrowthByGfem secondCrack = new NewLefmCrackGrowthByGfem(this.getInitialSecondPoint(), this.getInitialThirdPoint(), "D1", model, this.getInitialSecondTheta(),
-        this.getInitialThirdTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), true, false, 0.0,  this.isOnlyOD(), false, false,
-        false, false);
-
-    ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(secondCrack);
+        this.getInitialThirdTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(), false,
+        0.0, this.isOnlyOD(), false, false, false, false);
 
     secondCrack.setLastCrack(true);
+    ((GFemModel) model).getDiscontinuitiesNewLefmCrack().add(secondCrack);
     secondCrack.buildNotch();
 
   }

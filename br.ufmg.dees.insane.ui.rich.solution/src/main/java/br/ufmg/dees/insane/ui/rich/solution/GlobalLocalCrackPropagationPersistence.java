@@ -79,20 +79,22 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(1);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setGlobalSolverType(201);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
     
-//    simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+    simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
 
     // MALHA LOCAL 
     simulationManager.setAdaptiveLocalModel(true);
+    
+    simulationManager.setMinimalGlEnrichment(true);
     // simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 10.0,
     // 0.0));
     // simulationManager.setLocalProblemHeight(1.6);
@@ -170,17 +172,17 @@ public class GlobalLocalCrackPropagationPersistence {
     
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(5.0, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(5.0, 8.2, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 3.14159265358;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     
-    IPoint3d thirdPoint = new IPoint3d(5.1, 7.8, 0.0);
-    this.simulationManager.setInitialThirdPoint(thirdPoint);
-
-    double thirdTheta = 3.12;
-    this.simulationManager.setInitialThirdTheta(thirdTheta);
+//    IPoint3d thirdPoint = new IPoint3d(5.1, 7.8, 0.0);
+//    this.simulationManager.setInitialThirdPoint(thirdPoint);
+//
+//    double thirdTheta = 3.12;
+//    this.simulationManager.setInitialThirdTheta(thirdTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);

@@ -93,14 +93,16 @@ public class GfemPropagationPersistence {
     this.simulationManager.setInitialSecondTheta(secondTheta);
     
     IPoint3d thirdPoint = new IPoint3d(2.5, 3.5, 0.0);
+//    IPoint3d thirdPoint = new IPoint3d(2.5, 4.0, 0.0);
     this.simulationManager.setInitialThirdPoint(thirdPoint);
 
-    double thirdTheta = 0.22;
+    double thirdTheta = 5.49779;
+//    double thirdTheta = 0.0;
     this.simulationManager.setInitialThirdTheta(thirdTheta);
 
 //    /    FIM ------ 
     
-    this.simulationManager.setOnlyOD(true);
+//    this.simulationManager.setOnlyOD(true);
     this.simulationManager.setSubdivisionIntegration(true);
     
     int fracModes = 3;

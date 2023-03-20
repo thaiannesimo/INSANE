@@ -184,17 +184,18 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    sendMessage();
+//    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
-    this.allkI.add(sifsFirstCycle.get(0));
-    this.allkII.add(sifsFirstCycle.get(1));
+//    this.allkI.add(sifsFirstCycle.get(0));
+//    this.allkII.add(sifsFirstCycle.get(1));
     System.out.println("kI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(1));
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
-    sendMessage();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+//    sendMessage();
 
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
@@ -311,7 +312,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+//      System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -346,7 +347,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+//      System.out.println("\nDisplacements: \n" + displacements);
 
       IVector forc = localAssembler.getFp();
       double strainEnergy = (displacements.dot(forc)) / 2;
@@ -385,7 +386,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double strainEnergy = ((SteadyState) globalSolution).getStrainEnergy();
       this.allStrainEnergy.add(strainEnergy);
       IVector displacements = globalAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
+//      System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();

@@ -170,6 +170,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean stableGlobalLocalEnrichment;
 
   protected boolean irregularMesh;
+  
+  protected boolean minimalGlEnrichment;
 
   // END GMF - Crack Propagation
 
@@ -270,7 +272,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
-      localAssembler = new GFemAssembler();
+      localAssembler = new GFemAssemblerSparse();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
@@ -819,6 +821,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setSubdivisionIntegration(boolean subdivisionIntegraion) {
     this.subdivisionIntegration = subdivisionIntegraion;
+  }
+
+  public boolean isMinimalGlEnrichment() {
+    return minimalGlEnrichment;
+  }
+
+  public void setMinimalGlEnrichment(boolean minimalGlEnrichment) {
+    this.minimalGlEnrichment = minimalGlEnrichment;
   }
 
 } // end class
