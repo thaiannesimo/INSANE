@@ -34,11 +34,11 @@ public class SuccessiveEVRProcesses {
   
   public static void main(String[] args) throws SQLException {
     
-    // Endere�o do banco de dados. Alterar apenas o texto ap�s jdbc:sqlite:
-    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\ExperimentesTable02_03_23.db";
+    // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
+    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Ensaios_23_03_23\\ExperimentesTable_23_03_23.db";
     
-    // Endere�o dos arquivos a serem executados
-    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_02_02_23\\";
+    // caminho dos arquivos a serem executados
+    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Ensaios_23_03_23\\";
     
     /**
      * ========================================================================================================
@@ -63,8 +63,8 @@ public class SuccessiveEVRProcesses {
     String typeTest = GmeshFileGenerator.SIGMA_X;
     SetUpXMLFile setup = new SetUpXMLFile();
 
-    setup.setNumMaxSteps(4000);
-    setup.setNumMaxIterations(400);
+    setup.setNumMaxSteps(500);
+    setup.setNumMaxIterations(200);
     
     setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
     setup.setGlobalAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
@@ -74,132 +74,144 @@ public class SuccessiveEVRProcesses {
     setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
     setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
     setup.setConstitutiveModel("StgPfIsotropicConstModel");
-    setup.setLoadFactor(1.3e-4);
+    setup.setLoadFactor(5.0e-5);
     setup.setNodeLoad(1.0);
     
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = 0.2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.20, 0.30, 0.40};
+    double[] particleFractions = {0.50, 0.60, 0.70};
     int numberTestPerFraction = 5;
-    String class_cg = "NBRbI";
+    //String class_cg = "NBRbI";
+    //,"NBRbI","NBRcI", "NBRdI", "NBReI"
+    String[] class_cg_list = {"NBRaI", "NBRbI", "NBRcI", "NBRI"};
     
-    ArrayList<Double> sieves = getSieves(class_cg);
-    ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);    
+    //Double particleFraction = 0.30;
+    //ArrayList<Double> sieves = getSieves(class_cg);
+    //ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);    
     
     /**
      * ========================================================================================================
      * Tests processing
      * ========================================================================================================
      */
-    for (Double particleFractionBase :particleFractions) {
+    for (String class_cg :class_cg_list) {
       
-      Double particleFraction = particleFractionBase + round(rand.nextDouble()*0.1,2);
+      for (Double particleFractionBase :particleFractions) {
       
-      for (int i = 0; i < numberTestPerFraction; i++) {
-        
-        // Setup persistence XML
-       // setup.setPath(resultFile);
-
-        // EVR setup.
-        double beta = passingPercentage.get(0) - passingPercentage.get(1);
-        int sizeFator = (int) Math.ceil(Math.sqrt(Math.PI*0.25/(particleFraction*beta)));
-        double maxAggregateSize = sieves.get(0);
-        double specimenSize = maxAggregateSize*sizeFator;  
-        RVE rve = new RVE(specimenSize, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
-        double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
-        aggregateMaterial.put("l0", rve.getMinAggregateSize()*0.1);
-        mortarMaterial.put("l0", l0_matrix);
-        
-        // Setup Materials
-        ArrayList<Material> materials = new ArrayList<Material>();
-        
-        // Setup Geometric Crack Function
-        HashMap<String, Double> parametersGCF = new HashMap<>();
-        parametersGCF.put(WuXiCrackFunction.XI, 2.0);
-        
-        // Material setup for aggregates====================================================================================================
-        // Setup Energetic Degradation Function
-        HashMap<String, Double> agregParametersEDF = new HashMap<>();
-        agregParametersEDF.put(Concrete.F_T, aggregateMaterial.get("ft"));
-        
-        PhaseFieldMaterial particle = new PhaseFieldMaterial(aggregateMaterial.get("elasticity"), aggregateMaterial.get("poisson") ,
-            aggregateMaterial.get("l0"), aggregateMaterial.get("gf"));
-        GeometricCrackFunction particleGCF = new WuXiCrackFunction();
-        EnergeticDegradationFunction particleEDF = new Wu2017LinearEnergeticFunction();
-        
-        particleGCF.setGeoCrackFuncValues(parametersGCF);
-        particleEDF.setEnergDegFuncValues(agregParametersEDF);
-        particle.setLabel(setup.getAgregateDegLabel());
-        particle.setGeometricCrackFunction(particleGCF);
-        particle.setEnergeticDegradationFunction(particleEDF);
-        materials.add(particle);
-        
-        // Material setup for aggregates====================================================================================================
-        
-        // Material setup for Mortar========================================================================================================
-        
-        // Setup Energetic Degradation Function
-        HashMap<String, Double> matrixParametersEDF = new HashMap<>();
-        matrixParametersEDF.put(Concrete.F_T, mortarMaterial.get("ft"));
-        
-        mortarMaterial.put("l0", l0_matrix);
-        PhaseFieldMaterial matrix = new PhaseFieldMaterial(mortarMaterial.get("elasticity"), mortarMaterial.get("poisson") ,
-            mortarMaterial.get("l0"), mortarMaterial.get("gf"));
-        
-        GeometricCrackFunction matrixGCF = new WuXiCrackFunction();
-        EnergeticDegradationFunction matrixEDF = new Wu2017LinearEnergeticFunction();
-        
-        matrixGCF.setGeoCrackFuncValues(parametersGCF);
-        matrixEDF.setEnergDegFuncValues(matrixParametersEDF);        
-        matrix.setLabel(setup.getMatrixDegLabel());
-        matrix.setGeometricCrackFunction(matrixGCF);
-        matrix.setEnergeticDegradationFunction(matrixEDF);
-        materials.add(matrix);
-        
-        setup.setMaterials(materials);
-        
-        // Degeneration setup=================================================================================================================
-        ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-        PhaseFieldPrescribedDegeneration dg_particle = new PhaseFieldPrescribedDegeneration();
-        PhaseFieldPrescribedDegeneration dg_matrix = new PhaseFieldPrescribedDegeneration();
-        
-        // Aggregations
-        dg_particle.setOriginalLabel(setup.getAgregateDegLabel());
-        dg_particle.setMaterial(particle);
-        degenerations.add(dg_particle);
-        
-        // Mortar
-        dg_matrix.setOriginalLabel(setup.getMatrixDegLabel());
-        dg_matrix.setMaterial(matrix);
-        degenerations.add(dg_matrix);
+        Double particleFraction = particleFractionBase + round(rand.nextDouble()*0.05, 2);
       
-        setup.setDegenerations(degenerations);
-               
-        // Persisting test information======================================================================================================
-        SQLiteManager.createEvrExperimentsDB(url);
-        SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
-        SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList());
-        SQLiteManager.fillSpacingDistributionTable(url, rve.getSp());
-        SQLiteManager.insertEVRExperiment(url, specimenSize, typeTest, mortarMaterial, aggregateMaterial, particleFraction);
+        ArrayList<Double> sieves = getSieves(class_cg);
+        ArrayList<Double> passingPercentage = getPassingPercentage (class_cg);
+      
+        for (int i = 0; i < numberTestPerFraction; i++) {
+          
+          // Setup persistence XML
+         // setup.setPath(resultFile);
+  
+          // EVR setup.
+          double beta = passingPercentage.get(0) - passingPercentage.get(1);
+          int sizeFator = (int) Math.ceil(Math.sqrt(Math.PI*0.25/(particleFraction*beta)));
+          int evrSizeFactor = 5;
+          double maxAggregateSize = sieves.get(0);
+          double specimenSize = maxAggregateSize*sizeFator;
+  
+          RVE rve = new RVE(specimenSize, evrSizeFactor, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+          double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
+          aggregateMaterial.put("l0", l0_matrix);
+          mortarMaterial.put("l0", l0_matrix);
+          
+          // Setup Materials
+          ArrayList<Material> materials = new ArrayList<Material>();
+          
+          // Setup Geometric Crack Function
+          HashMap<String, Double> parametersGCF = new HashMap<>();
+          parametersGCF.put(WuXiCrackFunction.XI, 2.0);
+          
+          // Material setup for aggregates====================================================================================================
+          // Setup Energetic Degradation Function
+          HashMap<String, Double> agregParametersEDF = new HashMap<>();
+          agregParametersEDF.put(Concrete.F_T, aggregateMaterial.get("ft"));
+          
+          PhaseFieldMaterial particle = new PhaseFieldMaterial(aggregateMaterial.get("elasticity"), aggregateMaterial.get("poisson") ,
+              aggregateMaterial.get("l0"), aggregateMaterial.get("gf"));
+          GeometricCrackFunction particleGCF = new WuXiCrackFunction();
+          EnergeticDegradationFunction particleEDF = new Wu2017LinearEnergeticFunction();
+          
+          particleGCF.setGeoCrackFuncValues(parametersGCF);
+          particleEDF.setEnergDegFuncValues(agregParametersEDF);
+          particle.setLabel(setup.getAgregateDegLabel());
+          particle.setGeometricCrackFunction(particleGCF);
+          particle.setEnergeticDegradationFunction(particleEDF);
+          materials.add(particle);
+          
+          // Material setup for aggregates====================================================================================================
+          
+          // Material setup for Mortar========================================================================================================
+          
+          // Setup Energetic Degradation Function
+          HashMap<String, Double> matrixParametersEDF = new HashMap<>();
+          matrixParametersEDF.put(Concrete.F_T, mortarMaterial.get("ft"));
+          
+          mortarMaterial.put("l0", l0_matrix);
+          PhaseFieldMaterial matrix = new PhaseFieldMaterial(mortarMaterial.get("elasticity"), mortarMaterial.get("poisson") ,
+              mortarMaterial.get("l0"), mortarMaterial.get("gf"));
+          
+          GeometricCrackFunction matrixGCF = new WuXiCrackFunction();
+          EnergeticDegradationFunction matrixEDF = new Wu2017LinearEnergeticFunction();
+          
+          matrixGCF.setGeoCrackFuncValues(parametersGCF);
+          matrixEDF.setEnergDegFuncValues(matrixParametersEDF);        
+          matrix.setLabel(setup.getMatrixDegLabel());
+          matrix.setGeometricCrackFunction(matrixGCF);
+          matrix.setEnergeticDegradationFunction(matrixEDF);
+          materials.add(matrix);
+          
+          setup.setMaterials(materials);
+          
+          // Degeneration setup=================================================================================================================
+          ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+          PhaseFieldPrescribedDegeneration dg_particle = new PhaseFieldPrescribedDegeneration();
+          PhaseFieldPrescribedDegeneration dg_matrix = new PhaseFieldPrescribedDegeneration();
+          
+          // Aggregations
+          dg_particle.setOriginalLabel(setup.getAgregateDegLabel());
+          dg_particle.setMaterial(particle);
+          degenerations.add(dg_particle);
+          
+          // Mortar
+          dg_matrix.setOriginalLabel(setup.getMatrixDegLabel());
+          dg_matrix.setMaterial(matrix);
+          degenerations.add(dg_matrix);
         
-        //Mesh Setup ========================================================================================================================
-        
-        String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
-        String file = path +  name;
-        String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
-        GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, typeTest);
-        ModelManager manager = new ModelManager(path_geo, setup);
-        
-        manager.setInsaneMaterialList(materials);
-        manager.setInsaneDegenerationList(degenerations);    
-        generateFEMModel(manager);
-        persistEVRModel(manager, file);
-        runAsCsv(path, name);
-      }    
-    }
-    System.exit(0);
+          setup.setDegenerations(degenerations);
+                 
+          // Persisting test information======================================================================================================
+          SQLiteManager.createEvrExperimentsDB(url);
+          SQLiteManager.fillGradingCurveOfAggregateTable(url, class_cg, rve.getMaxAggregateSize(),rve.getMinAggregateSize());
+          SQLiteManager.fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
+          SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
+          SQLiteManager.fillSpacingDistributionTable(url, rve.getSp());
+          SQLiteManager.insertEVRExperiment(url, specimenSize, rve.getEvr_size(),rve.getEvr_xcg(),rve.getEvr_yxg(),typeTest, mortarMaterial, aggregateMaterial, particleFraction);
+  
+          //Mesh Setup ========================================================================================================================
+          
+          String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
+          String file = path +  name;
+          String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
+          GmeshFileGenerator.generateGmeshFile(rve, setup, path_geo, typeTest);
+          ModelManager manager = new ModelManager(path_geo, setup);
+          
+          manager.setInsaneMaterialList(materials);
+          manager.setInsaneDegenerationList(degenerations);    
+          generateFEMModel(manager);
+          persistEVRModel(manager, file);
+          runAsCsv(path, name);
+        }    
+      }
+   }
+   System.exit(0);
   };
     
     

@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.stream.IntStream;
+import java.util.Random;
 
 public class RVE {
   
@@ -30,6 +31,7 @@ public class RVE {
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
+  private int evrSizeFactor;
   private HashMap<String, Double> sp;
   
  
@@ -44,6 +46,12 @@ public class RVE {
   
   private ParticleGenerator pg;
   private HalfEdgeDataStructure heds;
+  
+  private ParticleGenerator pgSample;
+  private HalfEdgeDataStructure hedsSample;
+  private double evr_size;
+  private double evr_xcg;
+  private double evr_yxg;
   
   /**
    * The Constructor method for this class.
@@ -112,11 +120,12 @@ public class RVE {
    * @param distributionType
    */
 
-  public RVE(double size, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
+  public RVE(double size, int evrSizeFactor, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
       double particleFraction, double distributionFactor, String particleType) {
     
     super();
     this.size = size;
+    this.evrSizeFactor = evrSizeFactor;
     this.minAggregateSize = sieves.get(0);
     this.maxAggregateSize = sieves.get(sieves.size()-1);
     this.particleFraction = particleFraction;
@@ -126,15 +135,30 @@ public class RVE {
     this.aggregateDegeneration = "Aggregate";
     this.matrixDegeneration = "Matrix";
     
-    pg = new ParticleGenerator();
-    heds =this.getHead(size);
+    // creating sample
+    pgSample = new ParticleGenerator();
+    hedsSample = this.getHead(size);
+        
+    pgSample.setDistributionType(distributionType);
+    pgSample.setParticleType(particleType);
     
-    //pg.setMinSieveSize(minAggregateSize);
-    //pg.setMaxSieveSize(maxAggregateSize);
+    pgSample.setSizes(sieves);
+    pgSample.setPrescribedPercentage(passingPercentage);
     
+    pgSample.setDistributionFactor(distributionFactor);
+    pgSample.setParticleFraction(particleFraction);
+    pgSample.setHalfEdgeDataStructure(hedsSample);
+    
+    pgSample.init();
+
+    this.evr_size = pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2;
+
+    
+    // Generating EVR
+    this.pg = new ParticleGenerator();
+    this.heds = this.getHeadEVR(size, this.evr_size);
     pg.setDistributionType(distributionType);
     pg.setParticleType(particleType);
-    //pg.setFullerExp(fullerExp);
     
     pg.setSizes(sieves);
     pg.setPrescribedPercentage(passingPercentage);
@@ -143,13 +167,28 @@ public class RVE {
     pg.setParticleFraction(particleFraction);
     pg.setHalfEdgeDataStructure(heds);
     
-    pg.init();
+    initEVR();
     UpdateMaxSpacingBetweenAggregates();
+    
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    
   }
  
+  private void initEVR() {
+    
+    ArrayList<Particle> particleList = pgSample.getParticleList();
+    ArrayList<Edge> boundaryEdges = this.pg.getHalfEdgeDataStructure().getBoundaryEdges();
 
+    for (Particle particle : particleList) {
+      boolean isParticleInside = this.pg.isParticleInside(particle, boundaryEdges, this.distributionFactor);
+      if (isParticleInside) {
+        this.pg.getParticleList().add(particle);
+        }
+    }
+    
+  }
+  
   public void init() {
     
     pg = new ParticleGenerator();
@@ -180,6 +219,10 @@ public class RVE {
   
   public ArrayList<Particle> getParticleList(){
     return pg.getParticleList();
+  };
+  
+  public ArrayList<Particle> getSampleParticleList(){
+    return pgSample.getParticleList();
   };
   
   public LinkedList<Vertex> getVerticesList(){
@@ -213,8 +256,7 @@ public class RVE {
     
     double st = RVE.standardDeviation(values);
     double mean = RVE.mean(values);
-    
-    characteristicSpacingBetweenAggregates = mean;
+    characteristicSpacingBetweenAggregates = RVE.getMedian(values);
   }
   
   public HashMap<String, Double> getDistributionOfSpacesBetweenParticles() {
@@ -322,6 +364,38 @@ public class RVE {
     return boundary;
   }
   
+  /**
+   * Documentar: gera o contorno do elemento
+   */
+  private HalfEdgeDataStructure getHeadEVR(double specimenSize, double evrSize) {
+    
+    double delta = specimenSize-evrSize;
+    Random rand = new Random(); 
+    
+    double r = rand.nextDouble();
+    this.evr_xcg = evrSize*0.5 + r*delta;;
+    
+    r = rand.nextDouble();
+    this.evr_yxg= evrSize*0.5 + r*delta;
+    
+    LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+   
+    double[] multX = {-0.5, 0.0, 0.5, 0.5, 0.5, 0.0, -0.5, -0.5};
+    double[] multY = {-0.5, -0.5, -0.5, 0.0, 0.5, 0.5, 0.5, 0.0};
+    String id;
+    
+    for (int i = 0; i < multX.length; i++) {
+      id = Integer.toString(i+1);
+      verticesList.add(new Vertex(id, new IPoint3d(evr_xcg  + multX[i]*evrSize, evr_yxg + multY[i]*evrSize, 0.0)));
+    }
+        
+    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+    boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
+    boundary.setVerticesList(verticesList);
+    
+
+    return boundary;
+  }
   
   /**
    * @return the aggregateDegeneration
@@ -503,6 +577,17 @@ public class RVE {
     }
     return sum / m.length;
 }
+  
+  public static double getMedian(double[] numArray) {
+    Arrays.sort(numArray);
+    double median;
+    if (numArray.length % 2 == 0)
+        median = ((double)numArray[numArray.length/2] + (double)numArray[numArray.length/2 - 1])/2;
+    else
+        median = (double) numArray[numArray.length/2];
+    
+    return median;
+  }
 
   public static double standardDeviation(double[] sd){
 
@@ -559,6 +644,86 @@ public class RVE {
    */
   public HashMap<String, Double> getSp() {
     return sp;
+  }
+
+
+  /**
+   * @return the evrSizeFactor
+   */
+  public int getEvrSizeFactor() {
+    return evrSizeFactor;
+  }
+
+
+  /**
+   * @param evrSizeFactor the evrSizeFactor to set
+   */
+  public void setEvrSizeFactor(int evrSizeFactor) {
+    this.evrSizeFactor = evrSizeFactor;
+  }
+
+
+  /**
+   * @return the pgSample
+   */
+  public ParticleGenerator getPgSample() {
+    return pgSample;
+  }
+
+
+  /**
+   * @param pgSample the pgSample to set
+   */
+  public void setPgSample(ParticleGenerator pgSample) {
+    this.pgSample = pgSample;
+  }
+
+
+  /**
+   * @return the evr_size
+   */
+  public double getEvr_size() {
+    return evr_size;
+  }
+
+
+  /**
+   * @param evr_size the evr_size to set
+   */
+  public void setEvr_size(double evr_size) {
+    this.evr_size = evr_size;
+  }
+
+
+  /**
+   * @return the evr_xcg
+   */
+  public double getEvr_xcg() {
+    return evr_xcg;
+  }
+
+
+  /**
+   * @param evr_xcg the evr_xcg to set
+   */
+  public void setEvr_xcg(double evr_xcg) {
+    this.evr_xcg = evr_xcg;
+  }
+
+
+  /**
+   * @return the evr_yxg
+   */
+  public double getEvr_yxg() {
+    return evr_yxg;
+  }
+
+
+  /**
+   * @param evr_yxg the evr_yxg to set
+   */
+  public void setEvr_yxg(double evr_yxg) {
+    this.evr_yxg = evr_yxg;
   }
 }
 

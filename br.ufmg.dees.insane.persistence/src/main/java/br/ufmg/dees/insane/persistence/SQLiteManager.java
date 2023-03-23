@@ -76,13 +76,16 @@ public class SQLiteManager {
   public static void createEvrExperimentsDB(String url) {
     
     createNewDatabase(url);
-    String [] tables = new String[7];
+    String [] tables = new String[8];
    
 
     // Table to persist information regarding the evr experiments
     tables[0] = "CREATE TABLE IF NOT EXISTS evr_tests (\n"
         + " id CHAR PRIMARY KEY,\n"
-        + " length REAL NOT NULL,\n"
+        + " sample_size REAL NOT NULL,\n"
+        + " EVR_size REAL NOT NULL,\n"
+        + " EVR_xcg REAL NOT NULL,\n"
+        + " EVR_ycg REAL NOT NULL,\n"
         + " type_test CHAR NOT NULL,\n"
         + " mortar_features CHAR NOT NULL,\n"
         + " aggregate_rock_features CHAR NOT NULL,\n"
@@ -122,7 +125,7 @@ public class SQLiteManager {
         + ");";
     
     // Table to persist information regarding the distribution of aggregates
-    tables[4] = "CREATE TABLE IF NOT EXISTS distribution_aggregates (\n"
+    tables[4] = "CREATE TABLE IF NOT EXISTS sample_distribution_aggregates (\n"
       + " id CHAR PRIMARY KEY,\n"
       + " grading_curve,\n"  
       + " x REAL NOT NULL,\n"
@@ -132,7 +135,17 @@ public class SQLiteManager {
       + ");";   
     
     // Table to persist information regarding the distribution of aggregates
-    tables[5] = "CREATE TABLE IF NOT EXISTS spacing_between_aggregates (\n"
+    tables[5] = "CREATE TABLE IF NOT EXISTS evr_distribution_aggregates (\n"
+      + " id CHAR PRIMARY KEY,\n"
+      + " grading_curve,\n"  
+      + " x REAL NOT NULL,\n"
+      + " y REAL NOT NULL, \n"
+      + " d REAL NOT NULL, \n"
+      + " area REAL NOT NULL\n"
+      + ");";  
+    
+    // Table to persist information regarding the distribution of aggregates
+    tables[6] = "CREATE TABLE IF NOT EXISTS evr_spacing_between_aggregates (\n"
       + " id CHAR PRIMARY KEY,\n"
       + " grading_curve,\n" 
       + " aggregate_i CHAR NOT NULL,\n"
@@ -141,7 +154,7 @@ public class SQLiteManager {
       + ");";
     
     // Table to persist information regarding the evr experiments
-    tables[6] = "CREATE TABLE IF NOT EXISTS stress_strain_curves (\n"
+    tables[7] = "CREATE TABLE IF NOT EXISTS stress_strain_curves (\n"
         + " id CHAR PRIMARY KEY,\n"
         + " curve_id CHAR NOT NULL,\n"
         + " step INT NOT NULL, \n"
@@ -312,12 +325,12 @@ public class SQLiteManager {
    * @param aggregateRockFeatures Dictionary with the mechanical characteristics of the rock used as aggregate.
    * @param aggregatePercentage Fraction of aggregates used in concrete 
    */
-  public static void insertEVRExperiment(String url, double length, String type_test,HashMap<String, Double> morarFeatures, 
+  public static void insertEVRExperiment(String url, double length, double EVR_size, double EVR_xcg, double EVR_ycg, String type_test,HashMap<String, Double> morarFeatures, 
       HashMap<String, Double> aggregate_rock_features, double aggregate_percentage) {
     
     int i;  
     String sql = "INSERT INTO evr_tests(id, type_test, mortar_features, aggregate_rock_features, grading_curve, "
-        + "aggregate_percentage, length) VALUES(?,?,?,?,?,?,?)";
+        + "aggregate_percentage, sample_size, EVR_size, EVR_xcg, EVR_ycg) VALUES(?,?,?,?,?,?,?,?,?,?)";
     
     String [] featuresTest = new String[5];
     
@@ -354,6 +367,13 @@ public class SQLiteManager {
       pst.setDouble(i, aggregate_percentage);
       i += 1;
       pst.setDouble(i, length);
+      i += 1;
+      pst.setDouble(i, EVR_size);
+      i += 1;
+      pst.setDouble(i, EVR_xcg);
+      i += 1;
+      pst.setDouble(i, EVR_ycg);
+      
       pst.executeUpdate();
         
     }catch (SQLException e) {
@@ -456,10 +476,10 @@ public class SQLiteManager {
     }
   }
    
-  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList) throws SQLException {
+  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String idT) throws SQLException {
  
     String id_gc = getLastValue(url, "grading_curves", "id");
-    fillDistributionAggregatesTable(url, particleList, id_gc);
+    fillDistributionAggregatesTable(url, particleList, idT, id_gc);
 
   }
   
@@ -471,9 +491,9 @@ public class SQLiteManager {
    * @param particleList
    * @throws SQLException 
    */
-  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String id_gc) {
+  public static void fillDistributionAggregatesTable(String url, ArrayList<Particle> particleList, String idT,String id_gc) {
     
-    String sql = "INSERT INTO distribution_aggregates(id, grading_curve, x, y, d, area) VALUES(?,?,?,?,?,?)";
+    String sql = "INSERT INTO "+ idT +"_distribution_aggregates(id, grading_curve, x, y, d, area) VALUES(?,?,?,?,?,?)";
   
     try (Connection conn = SQLiteManager.getConnection(url);
         PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -509,7 +529,7 @@ public class SQLiteManager {
 
   public static void fillSpacingDistributionTable(String url, HashMap<String, Double> spacing, String prefix_c) throws SQLException {
     
-    String sql = "INSERT INTO spacing_between_aggregates(id, grading_curve, aggregate_i, aggregate_j, spacing) VALUES(?,?,?,?,?)";
+    String sql = "INSERT INTO evr_spacing_between_aggregates(id, grading_curve, aggregate_i, aggregate_j, spacing) VALUES(?,?,?,?,?)";
     
     try (Connection conn = SQLiteManager.getConnection(url);
         PreparedStatement pst = conn.prepareStatement(sql)) {
