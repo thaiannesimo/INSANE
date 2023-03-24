@@ -256,7 +256,8 @@ public class RVE {
     
     double st = RVE.standardDeviation(values);
     double mean = RVE.mean(values);
-    characteristicSpacingBetweenAggregates = RVE.getMedian(values);
+    double median = RVE.getMedian(values);
+    characteristicSpacingBetweenAggregates = Math.min(mean, median);
   }
   
   public HashMap<String, Double> getDistributionOfSpacesBetweenParticles() {
