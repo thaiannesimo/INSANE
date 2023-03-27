@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Ensaios_23_03_23\\ExperimentesTable_23_03_23.db";
+    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\teste\\teste.db";
     
     // caminho dos arquivos a serem executados
-    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Ensaios_23_03_23\\";
+    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\teste\\";
     
     /**
      * ========================================================================================================
@@ -81,11 +81,11 @@ public class SuccessiveEVRProcesses {
     double distributionFactor = 0.2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.50, 0.60, 0.70};
-    int numberTestPerFraction = 5;
+    double[] particleFractions = {0.50};
+    int numberTestPerFraction = 1;
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] class_cg_list = {"NBRaI", "NBRbI", "NBRcI", "NBRI"};
+    String[] class_cg_list = {"NBRaI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);

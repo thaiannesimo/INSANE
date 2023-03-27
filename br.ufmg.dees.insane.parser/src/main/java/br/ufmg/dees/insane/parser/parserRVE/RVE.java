@@ -4,10 +4,14 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.particlegenerator.CircularParticle;
 import br.ufmg.dees.insane.geometry.particlegenerator.Particle;
 import br.ufmg.dees.insane.geometry.particlegenerator.ParticleGenerator;
+import br.ufmg.dees.insane.geometry.particlegenerator.PolygonalParticle;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,6 +19,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.stream.IntStream;
 import java.util.Random;
 
@@ -179,15 +184,199 @@ public class RVE {
     
     ArrayList<Particle> particleList = pgSample.getParticleList();
     ArrayList<Edge> boundaryEdges = this.pg.getHalfEdgeDataStructure().getBoundaryEdges();
-
-    for (Particle particle : particleList) {
-      boolean isParticleInside = this.pg.isParticleInside(particle, boundaryEdges, this.distributionFactor);
-      if (isParticleInside) {
-        this.pg.getParticleList().add(particle);
-        }
-    }
+    HashMap<Double, Particle> particles_evr = new HashMap<Double, Particle>();
+    ArrayList<Double> sizes_order = new ArrayList<Double>();
     
+    for (Particle particle : particleList) {
+      
+      boolean isParticleInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, particle.getPosition());
+      
+      if (isParticleInside) {
+        particles_evr.put(particle.getCharacteristicDimension(), particle);
+        sizes_order.add(particle.getCharacteristicDimension());
+      }
+    }
+    Collections.sort(sizes_order, Collections.reverseOrder());   
+    takeAndPlace(particles_evr, sizes_order);
   }
+  
+  
+  
+  /**
+   * This method generates and places random size and position particles inside
+   * the domain of the model. It uses a heuristic-stochastic algorithm
+   * (take-and-place algorithm) to place the random particles one by one.
+   * 
+   * <p>Three conditions are necessary:
+   * 
+   * <p>(1) The random particle position must lie inside the domain;
+   * 
+   * <p>(2) The distances particle-to-particle and particle-to-boundary must
+   * respect a minimum width;
+   * 
+   * <p>(3) The particles cannot overlap.
+   * 
+   * <p>Condition (1) is verified by a 'point-in-polygon'-like algorithm.
+   * Conditions (2) and (3) are checked by enlarging the size of the current
+   * particle by a factor (1 + distributionFactor) which represents a distance
+   * limiter. Smaller factor values lead to more packed distributions.
+   * 
+   * <p>Attention should be paid to the values of particleFraction and
+   * distributionFactor. Larger particleFraction(s) demand smaller
+   * distributionFactor(s). In general, bad prescribed grading curves, i.e.,
+   * open and gap gradations, cause problems in the placement process.
+   * 
+   * <p>(see Wang, Z., Kwan, A. and Chan, H. (1999); Wriggers, P. and Moftah, S.
+   * (2006))
+   * 
+   */
+  public void takeAndPlace(HashMap<Double, Particle> particles, ArrayList<Double>sizes_order) {
+    
+    // 
+    
+    // EVR particle list
+    ArrayList<Particle> evrParticleList = this.pg.getParticleList();
+
+    // Picking the domain
+    ArrayList<Edge> boundaryEdges = this.heds.getBoundaryEdges();
+    ArrayList<Vertex> boundaryVertices = new ArrayList<>(this.heds.getVerticesList(boundaryEdges));
+
+    // Getting the domain bounding box
+    double[] boundBox = ComputationalGeometry.getAxisAlignedBoundingBox(boundaryVertices);
+    double minX = boundBox[0];
+    double maxX = boundBox[1];
+    double minY = boundBox[2];
+    double maxY = boundBox[3];
+
+    // Getting the domain area
+    ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>();
+    for (Vertex boundVert : boundaryVertices) {
+      // Changing Vertex to IPoint3d
+      IPoint3d boundPoint = boundVert.getCoords();
+      boundaryPoints.add(boundPoint);
+    }
+    double domainArea = ComputationalGeometry.getPolygonArea(boundaryPoints);
+    double aggregateArea = 0;
+    
+    System.out.println("Número de particulas: " + sizes_order.size());
+    int i = 0;
+    
+    for (double size : sizes_order) {
+      i+= 1;
+      Particle particle =  particles.get(size);
+      boolean positioned = false; 
+      int cont = 0;
+      placeLoop: while(!positioned) {
+        cont += 1;
+        // Generating a random position inside the domain bounding box
+        double randX = Math.random();
+        double randY = Math.random();
+  
+        // Random coordinates for the position of the particle
+        double coordX = minX + randX * (maxX - minX);
+        double coordY = minY + randY * (maxY - minY);
+        IPoint3d position = new IPoint3d(coordX, coordY, 0);
+  
+        // Checking if the generated coordinates are inside the original
+        // domain
+        boolean isPointInside = ComputationalGeometry.isPointInPolygonByRayCast(boundaryEdges, position);
+  
+        if (isPointInside) {
+  
+          // put the part in the position
+          particle.setPosition(position);
+          //particleArea = particle.getArea();
+              
+          /*
+           * Checking if the generated particle is completely inside the
+           * domain; verifies a minimum distance between particle and
+           * boundary.
+           */
+          boolean isParticleInside = isParticleInside(particle, boundaryEdges, this.distributionFactor);
+
+          if (isParticleInside) {
+
+            // First particle (just add it to the list and start again)
+            if (evrParticleList.size() == 0) {
+              this.pg.getParticleList().add(particle);
+              System.out.println("positioned particle : " + particle.getLabel());
+              aggregateArea += particle.getArea();
+              positioned = true;
+              continue placeLoop;
+            }
+  
+            // For the other particles, check the overlapping
+            ListIterator<Particle> particleListIter = evrParticleList.listIterator();
+            while (particleListIter.hasNext()) {
+  
+              // Checking if there is overlapping
+              Particle particleFromList = particleListIter.next();
+              boolean overlap = pg.checkOverlap(particle, particleFromList);
+  
+              /*
+               * If the current particle overlap any already placed particle
+               * in the list, break this inner loop
+               */
+              if (overlap) {
+                continue placeLoop;
+                // TODO Verify: resize the particles
+              } // end if overlap check
+            } // end while particlListIterator (overlapLoop)
+  
+            /*
+             * Add the particle to the list and subtract the particle area
+             * from the remaining area
+             */
+            evrParticleList.add(particle);
+            aggregateArea += particle.getArea();
+            System.out.println("positioned particle : " + particle.getLabel());
+            positioned = true;
+          } else {
+            continue placeLoop;
+          } // end if isParticleInside
+
+        } else {
+          if (cont > 100) {
+            System.out.println("unpositioned particle : " + particle.getLabel());
+            positioned = true;
+          } 
+          continue placeLoop;
+        } // end if isPointInside
+      } // end while placeLoop
+    }
+    this.particleFraction = aggregateArea/domainArea;
+    System.out.println("Particle Fraction : " + this.particleFraction);
+  };
+  
+  /**
+   * Verifies whether a particle is inside a domain or not.
+   * 
+   * @param particle The particle in case.
+   * @param boundaryEdges The boundary of the domain.
+   * @param minDistLimiter A minimum distance limiter.
+   * @return <code>true</code> if it is inside; <code>false</code> otherwise.
+   */
+  public boolean isParticleInside(Particle particle, ArrayList<Edge> boundaryEdges, double minDistLimiter) {
+    boolean isParticleInside = false;
+  
+    if (particle instanceof CircularParticle) {
+      // Triggering the computational geometry method to perform the check
+      isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(particle.getPosition(),
+          particle.getCharacteristicDimension(), boundaryEdges, minDistLimiter);
+    }
+  
+    if (particle instanceof PolygonalParticle) {
+      // Extracting the shape of the particle
+      ArrayList<IPoint3d> points = ((IPolygon) particle.getShape()).getPointsList();
+  
+      // Triggering the computational geometry method to perform the check
+      isParticleInside = ComputationalGeometry.checkPolygonInsidePolygon(points, boundaryEdges, minDistLimiter,
+          particle.getCharacteristicDimension());
+    }
+  
+    return isParticleInside;
+  }
+  
   
   public void init() {
     
