@@ -301,6 +301,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       cloudRedefinition(nodalCloudRedefinition, node);
       cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());
 
+      
+      
+      
+      
       nodalCloudRedefinition = new ArrayList<Element>();
       nodalNewCloudRedefinition = new ArrayList<Element>();
 
@@ -609,6 +613,13 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
     if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
       this.getNodesList().remove(node);
     }
+    
+    if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
+      //this.getNodesList().remove(node);
+      this.remove(node);
+      
+    }
+    
   }
 
   @SuppressWarnings("unchecked")
@@ -1282,7 +1293,14 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
         // }
 
         if (first[index]) {
-          referenceAngle[index] = angle - 180;
+          if(angle <= 180 ) {
+            referenceAngle[index] = angle +180;
+          } else if(angle > 180 && angle < 180) {
+            referenceAngle[index] = angle -180;
+          } else  {
+            referenceAngle[index] = angle;
+          } 
+          referenceAngle[index] = angle;
           first[index] = false;
         }
 
@@ -1298,7 +1316,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
             d = d_aux;
             node_direction = node;
             aux_angle = angle;
-
           }
         }
       }
