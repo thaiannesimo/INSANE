@@ -318,6 +318,10 @@ public class RVE {
                * in the list, break this inner loop
                */
               if (overlap) {
+                if (cont > 100) {
+                  System.out.println("unpositioned particle : " + particle.getLabel());
+                  positioned = true;
+                } 
                 continue placeLoop;
                 // TODO Verify: resize the particles
               } // end if overlap check
@@ -332,6 +336,10 @@ public class RVE {
             System.out.println("positioned particle : " + particle.getLabel());
             positioned = true;
           } else {
+            if (cont > 100) {
+              System.out.println("unpositioned particle : " + particle.getLabel());
+              positioned = true;
+            } 
             continue placeLoop;
           } // end if isParticleInside
 

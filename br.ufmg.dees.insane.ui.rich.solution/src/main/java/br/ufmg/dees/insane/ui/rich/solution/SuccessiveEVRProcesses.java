@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_28_03_23_CB_T\\Teste_evrSizeFactor_28_03_23_CB_T.db";
+    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_Curva_C_28_03_23_CC_T\\Teste_evrSizeFactor_Curva_C_28_03_23_CC_T.db";
     
     // caminho dos arquivos a serem executados
-    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_28_03_23_CB_T\\";
+    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_Curva_C_28_03_23_CC_T\\";
     
     /**
      * ========================================================================================================
@@ -74,7 +74,7 @@ public class SuccessiveEVRProcesses {
     setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
     setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
     setup.setConstitutiveModel("StgPfIsotropicConstModel");
-    setup.setLoadFactor(1.25e-5);
+    setup.setLoadFactor(2.5e-5);
     setup.setNodeLoad(1.0);
     
     // Setup of the granulometric curve of the aggregates 
@@ -85,7 +85,7 @@ public class SuccessiveEVRProcesses {
     int numberTestPerFraction = 5;
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] class_cg_list = {"NBRbI"};
+    String[] class_cg_list = {"NBRcI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
