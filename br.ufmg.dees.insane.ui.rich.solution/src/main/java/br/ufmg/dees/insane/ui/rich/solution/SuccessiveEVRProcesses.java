@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\teste\\teste.db";
+    String url = "jdbc:sqlite:D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_28_03_23_CB_T\\Teste_evrSizeFactor_28_03_23_CB_T.db";
     
     // caminho dos arquivos a serem executados
-    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\teste\\";
+    String path = "D:\\UFMG\\Doutorado Saulo\\Doc_Experimentos_ML\\RVE_study\\Teste_evrSizeFactor_28_03_23_CB_T\\";
     
     /**
      * ========================================================================================================
@@ -57,13 +57,13 @@ public class SuccessiveEVRProcesses {
     aggregateMaterial.put("elasticity", 100000.0);
     aggregateMaterial.put("poisson", 0.2);
     aggregateMaterial.put("gf", 0.13);
-    
+    double[] evrSizeFactorList = {2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5};
     
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
     SetUpXMLFile setup = new SetUpXMLFile();
 
-    setup.setNumMaxSteps(500);
+    setup.setNumMaxSteps(1000);
     setup.setNumMaxIterations(200);
     
     setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
@@ -74,18 +74,18 @@ public class SuccessiveEVRProcesses {
     setup.setStepClass("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver");
     setup.setAnalysisModel("PlaneStressPhaseFieldStaggeredSolver");
     setup.setConstitutiveModel("StgPfIsotropicConstModel");
-    setup.setLoadFactor(5.0e-5);
+    setup.setLoadFactor(1.25e-5);
     setup.setNodeLoad(1.0);
     
     // Setup of the granulometric curve of the aggregates 
     double distributionFactor = 0.2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.50};
-    int numberTestPerFraction = 1;
+    double[] particleFractions = {0.40};
+    int numberTestPerFraction = 5;
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] class_cg_list = {"NBRaI"};
+    String[] class_cg_list = {"NBRbI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -96,6 +96,7 @@ public class SuccessiveEVRProcesses {
      * Tests processing
      * ========================================================================================================
      */
+    for (double evrSizeFactor: evrSizeFactorList) {
     for (String class_cg :class_cg_list) {
       
       for (Double particleFractionBase :particleFractions) {
@@ -113,7 +114,6 @@ public class SuccessiveEVRProcesses {
           // EVR setup.
           double beta = passingPercentage.get(0) - passingPercentage.get(1);
           int sizeFator = (int) Math.ceil(Math.sqrt(Math.PI*0.25/(particleFraction*beta)));
-          int evrSizeFactor = 5;
           double maxAggregateSize = sieves.get(0);
           double specimenSize = maxAggregateSize*sizeFator;
   
@@ -212,7 +212,7 @@ public class SuccessiveEVRProcesses {
       }
    }
    System.exit(0);
-  };
+  }};
     
     
   public static void runAsCsv(String parentPath, String name) {

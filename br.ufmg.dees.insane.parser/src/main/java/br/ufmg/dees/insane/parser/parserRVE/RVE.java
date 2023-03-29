@@ -36,7 +36,7 @@ public class RVE {
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
-  private int evrSizeFactor;
+  private double evrSizeFactor;
   private HashMap<String, Double> sp;
   
  
@@ -125,7 +125,7 @@ public class RVE {
    * @param distributionType
    */
 
-  public RVE(double size, int evrSizeFactor, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
+  public RVE(double size, double evrSizeFactor, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
       double particleFraction, double distributionFactor, String particleType) {
     
     super();
@@ -840,7 +840,7 @@ public class RVE {
   /**
    * @return the evrSizeFactor
    */
-  public int getEvrSizeFactor() {
+  public double getEvrSizeFactor() {
     return evrSizeFactor;
   }
 
