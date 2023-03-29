@@ -193,7 +193,7 @@ public class SuccessiveEVRProcesses {
           SQLiteManager.fillDistributionAggregatesTable(url, rve.getSampleParticleList(), "sample");
           SQLiteManager.fillDistributionAggregatesTable(url, rve.getParticleList(), "evr");
           SQLiteManager.fillSpacingDistributionTable(url, rve.getSp());
-          SQLiteManager.insertEVRExperiment(url, specimenSize, rve.getEvr_size(),rve.getEvr_xcg(),rve.getEvr_yxg(),typeTest, mortarMaterial, aggregateMaterial, particleFraction);
+          SQLiteManager.insertEVRExperiment(url, specimenSize, rve.getEvr_size(),rve.getEvr_xcg(),rve.getEvr_yxg(),typeTest, mortarMaterial, aggregateMaterial, rve.getParticleFraction());
   
           //Mesh Setup ========================================================================================================================
           
