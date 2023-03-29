@@ -364,7 +364,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.TDAMAGE, cv.get(SlfiCmDeVree.TDAMAGE));
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, cv.get(SlfiCmDeVree.LOADING_FUNCTION));
     previous.put(SlfiCmDeVree.KAPPA, cv.get(SlfiCmDeVree.KAPPA));
-    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL)); ///////
     previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 
