@@ -18,7 +18,7 @@ public interface ContinuousDiscontinuousApproach {
 	
 	public ArrayList<Node> getCrackTipsNodes();
 	
-	public void setCrackTipsNodes(Node crackTipsNodes);
+	public void setCrackTipsNodes(ArrayList<Node> crackTipsNodes);
 	
 	public void setCrackTipsNodesList(ArrayList<Node> crackTipsNodesList);
 	

@@ -144,6 +144,10 @@ private int propagationCriterion = 0;
     //initializing the nodal duplication data manager
     if(this.crackTipsNodesListLabels == null) {
       nodalDuplication = new NodalDuplicationDataManager(this);
+      if(this.isSingleCrack()) {
+        ArrayList<Node> crackTipNode = new ArrayList<Node>(0);
+        this.setCrackTipsNodes(crackTipNode);
+      }
     } else {
       //setting the crack tip node informed by the user
       this.startCrackTipsNodes();  
@@ -280,9 +284,9 @@ private int propagationCriterion = 0;
     return crackTipsNodes;
   }
 
-  public void setCrackTipsNodes(Node crackTipNode) {
-      this.getCrackTipsNodes().add(crackTipNode);
-  }
+  public void setCrackTipsNodes(ArrayList<Node> crackTipNode) {
+    this.crackTipsNodes = crackTipNode;
+}
   
   public void setCrackTipsNodesList(ArrayList<Node> crackTipNodeList) {
     this.crackTipsNodes = crackTipNodeList;
