@@ -57,7 +57,8 @@ public class SlfiCmNonLocalModifiedDeVree extends SlfiCmModifiedDeVree implement
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    //strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     cv.put(SlfiCmModifiedDeVree.STRAIN_TENSOR, strainTensor);
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
@@ -67,29 +68,30 @@ public class SlfiCmNonLocalModifiedDeVree extends SlfiCmModifiedDeVree implement
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
-    
+
     Tensor strainTensor = new Tensor(2);
-    //strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     cv.put(SlfiCmModifiedDeVree.STRAIN_TENSOR, strainTensor);
-    
+
     double eqvStrain = (Double) cv.get(SlfiCmModifiedDeVree.EQUIVALENT_STRAIN);
     double eqvs = eqvStrain;
     double fInvariant = this.getFirstInvariant(strainTensor);
-    
-    if(fInvariant >= 0) {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_T);
-    	if (preMaxStrain <= eqvs) {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, eqvs);
-    	} else {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_T, preMaxStrain);
-    	}
-    }else {
-    	double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_C);
-    	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(eqvs));
-    	} else {
-    		cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(preMaxStrain));
-    	}
+
+    if (fInvariant >= 0) {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_T);
+      if (preMaxStrain <= eqvs) {
+        cv.put(SlfiCmModifiedDeVree.KAPPA_T, eqvs);
+      } else {
+        cv.put(SlfiCmModifiedDeVree.KAPPA_T, preMaxStrain);
+      }
+    } else {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedDeVree.KAPPA_C);
+      if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+        cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(eqvs));
+      } else {
+        cv.put(SlfiCmModifiedDeVree.KAPPA_C, Math.abs(preMaxStrain));
+      }
     }
 
     this.unLoadLaw(e, am, mat, cv, previous, fInvariant);

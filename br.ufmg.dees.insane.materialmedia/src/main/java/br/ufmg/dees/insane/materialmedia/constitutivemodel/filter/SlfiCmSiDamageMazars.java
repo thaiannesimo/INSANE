@@ -40,8 +40,8 @@ import java.util.HashMap;
 
 /**
  * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent strain.<br>
- * See article: A unified framework for concrete damage and fractuire models including size effects by Rene de Borst and
- * Miguel A. Gutierrez, in International Journal of Fracture, vol 95, pp 261-277, 1999.
+ * See article: A unified framework for concrete damage and fractuire models including size effects by Rene de Borst and Miguel A. Gutierrez, in
+ * International Journal of Fracture, vol 95, pp 261-277, 1999.
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
@@ -56,11 +56,11 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
-  
+
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
   private double tol = 0.000000001;
-  
+
   /** Constructs this Constitutive Model. */
   public SlfiCmSiDamageMazars() {
 
@@ -139,7 +139,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     cv.put(SlfiCmSiDamageMazars.STRAIN_TENSOR, strainTensor);
 
     Tensor strainEigenvalues = new Tensor(2);
@@ -155,7 +156,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
     double hspot = aux.getValue();
     cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, hspot);
-    
+
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazars.KAPPA);
     if (preMaxStrain <= eqvs) {
@@ -207,7 +208,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      //System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
+      // System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
     }
@@ -266,7 +267,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
     cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSiDamageMazars.KAPPA, k0);
-    
+
     cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

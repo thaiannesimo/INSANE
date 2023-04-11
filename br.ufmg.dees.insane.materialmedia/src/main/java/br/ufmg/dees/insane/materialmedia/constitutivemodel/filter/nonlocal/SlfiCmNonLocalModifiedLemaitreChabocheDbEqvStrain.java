@@ -43,8 +43,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a non local modified isotropic damage Lemaitre and Chaboche
- * constitutive model. '
+ * This class represents a non local modified isotropic damage Lemaitre and Chaboche constitutive model. '
  * 
  * @author Guilherme Ribeiro Caetano, Samuel Silva Penna
  * @since 15/08/2015
@@ -59,71 +58,69 @@ public class SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain extends SlfiCmMod
   }
 
   @Override
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // super.updateConstitutivesVariables(e, am, mat, cv, previous);
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 
     double fInvariant = this.getFirstInvariant(strainTensor);
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.F_INVARIANT, fInvariant);
-    
+
     Tensor strainEigenvalues = ((Tensor) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES));
-    
+
     double eqvs = 0.0;
-    if(fInvariant >= 0) {
-    	eqvs = this.getPositiveEquivalentStrain(strainEigenvalues, am, mat);
-    }else {
-    	eqvs = this.getNegativeEquivalentStrain(strainEigenvalues, am, mat);
+    if (fInvariant >= 0) {
+      eqvs = this.getPositiveEquivalentStrain(strainEigenvalues, am, mat);
+    } else {
+      eqvs = this.getNegativeEquivalentStrain(strainEigenvalues, am, mat);
     }
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
-    
+
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     double eqvs = (Double) cv.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN);
     double fInvariant = this.getFirstInvariant(strainTensor);
-    
+
     Tensor strainEigenvalues = new Tensor(2);
     IMatrix acv = am.getActiveInternalVariablesTensor(e);
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVALUES, strainEigenvalues);
-    
+
     IMatrix eigenvectors = new IMatrix(3, 3);
     eigenvectors = new IMatrix(r3.getV());
     eigenvectors.transpose();
     cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.STRAIN_EIGENVECTORS, eigenvectors);
-    
+
     // Computing the historical variable.
-       if(fInvariant >= 0) {
-       	double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T);
-       	if (preMaxStrain <= eqvs) {
-       		cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T, eqvs);
-       	} else {
-       		cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T, preMaxStrain);
-       	}
-       }else {
-       	double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C);
-       	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-       		cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C, Math.abs(eqvs));
-       	} else {
-       		cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C, Math.abs(preMaxStrain));
-       	}
-       }
+    if (fInvariant >= 0) {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T);
+      if (preMaxStrain <= eqvs) {
+        cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T, eqvs);
+      } else {
+        cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_T, preMaxStrain);
+      }
+    } else {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C);
+      if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+        cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C, Math.abs(eqvs));
+      } else {
+        cv.put(SlfiCmModifiedLemaitreChabocheDbEqvStrain.KAPPA_C, Math.abs(preMaxStrain));
+      }
+    }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
   @SuppressWarnings("unchecked")
   @Override
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -132,8 +129,7 @@ public class SlfiCmNonLocalModifiedLemaitreChabocheDbEqvStrain extends SlfiCmMod
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation()
-          .getConstitutiveVariables(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmModifiedLemaitreChabocheDbEqvStrain.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;

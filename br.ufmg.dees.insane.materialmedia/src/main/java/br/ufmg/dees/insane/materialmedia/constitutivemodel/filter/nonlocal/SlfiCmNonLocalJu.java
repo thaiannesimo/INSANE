@@ -57,17 +57,16 @@ public class SlfiCmNonLocalJu extends SlfiCmJu implements NonLocalApproach, Seri
   }
 
   @Override
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
     cv.put(SlfiCmJu.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
     double eqvStrain = (Double) cv.get(SlfiCmJu.EQUIVALENT_STRAIN);
@@ -83,8 +82,7 @@ public class SlfiCmNonLocalJu extends SlfiCmJu implements NonLocalApproach, Seri
 
   @SuppressWarnings("unchecked")
   @Override
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();

@@ -44,8 +44,8 @@ import java.util.HashMap;
 
 /**
  * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent strain.<br>
- * See article: A unified framework for concrete damage and fracture models including size effects by Rene de Borst and
- * Miguek A. Gutierrez, in International Journal of Fracture, vol 95, pp 261-277, 1999.
+ * See article: A unified framework for concrete damage and fracture models including size effects by Rene de Borst and Miguek A. Gutierrez, in
+ * International Journal of Fracture, vol 95, pp 261-277, 1999.
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
@@ -62,7 +62,8 @@ public class SlfiCmNonLocalSiDamageMazars extends SlfiCmSiDamageMazars implement
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // super.updateConstitutivesVariables(e, am, mat, cv, previous);
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
     // cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
 
     Tensor strainEigenvalues = new Tensor(2);

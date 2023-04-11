@@ -66,11 +66,11 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   public static final String D_ALPHA_T = "ALPHA_T_T";
 
   public static final String D_ALPHA_C = "ALPHA_T_C";
-  
+
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
   private double tol = 0.000000001;
-  
+
   /** Constructs this Constitutive Model. */
   public SlfiCmMazars() {
 
@@ -292,8 +292,8 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
-    //IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); Pq é diferente do simplificado?
-    IMatrix acv = am.getActiveInternalVariablesTensor(e); //tentativa
+    IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+    // IMatrix acv = am.getActiveInternalVariablesTensor(e);
     strainTensor.setTensor(acv);
     cv.put(SlfiCmMazars.STRAIN_TENSOR, strainTensor);
 
@@ -432,75 +432,40 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
-  
-  /*  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double curEqvStrain = (Double) cv.get(SlfiCmMazars.EQUIVALENT_STRAIN);
-    double curSDamage = (Double) cv.get(SlfiCmMazars.SDAMAGE);
-    double curTDamage = (Double) cv.get(SlfiCmMazars.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmMazars.SDAMAGE);
 
-    double dSt = 0.0;
-    double dSc = 0.0;
-    double dTt = 0.0;
-    double dTc = 0.0;
-    double alphaTs = (Double) cv.get(SlfiCmMazars.ALPHA_T);
-    double alphaCs = (Double) cv.get(SlfiCmMazars.ALPHA_C);
-
-    double aT = mat.getMaterialValues(MazarsDamage.ALPHA_T);
-    double aC = mat.getMaterialValues(MazarsDamage.ALPHA_C);
-    double bT = mat.getMaterialValues(MazarsDamage.BETHA_T);
-    double bC = mat.getMaterialValues(MazarsDamage.BETHA_C);
-    double koT = mat.getMaterialValues(MazarsDamage.KAPPA_0);
-    double koC = koT;
-
-    double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
-    double kcur = (Double) cv.get(SlfiCmMazars.KAPPA);
-    double kprev = (Double) previous.get(SlfiCmMazars.KAPPA);
-
-    double f = curEqvStrain - kcur;
-    double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SlfiCmMazars.LOADING_FUNCTION));
-
-    if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-      // Elastic behavior
-      curSDamage = 0.0;
-      curTDamage = 0.0;
-    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-      // Loading with damage
-      dSt = ((MazarsDamage) mat).getDamageS(curEqvStrain, aT, bT, koT);
-      dSc = ((MazarsDamage) mat).getDamageS(curEqvStrain, aC, bC, koC);
-      dTt = ((MazarsDamage) mat).getDamageT(curEqvStrain, aT, bT, koT);
-      dTc = ((MazarsDamage) mat).getDamageT(curEqvStrain, aC, bC, koC);
-      curSDamage = alphaTs * dSt + alphaCs * dSc;
-      curTDamage = alphaTs * dTt + alphaCs * dTc; // (ver Alvares,1993 pag.52-diss. mestrado USP Sao Carlos)
-    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-      // Unloading
-      curSDamage = prevSDamage;
-      curTDamage = prevSDamage;
-    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-      // Reloading
-      curSDamage = prevSDamage;
-      curTDamage = prevSDamage;
-    } else {
-      dSt = ((MazarsDamage) mat).getDamageS(curEqvStrain, aT, bT, koT);
-      dSc = ((MazarsDamage) mat).getDamageS(curEqvStrain, aC, bC, koC);
-      dTt = ((MazarsDamage) mat).getDamageT(curEqvStrain, aT, bT, koT);
-      dTc = ((MazarsDamage) mat).getDamageT(curEqvStrain, aC, bC, koC);
-      curSDamage = alphaTs * dSt + alphaCs * dSc;
-      curTDamage = alphaTs * dTt + alphaCs * dTc; // (ver Alvares,1993 pag.52-diss. mestrado USP Sao Carlos)
-    }
-
-    cv.put(SlfiCmMazars.LOADING_FUNCTION, f);
-    cv.put(SlfiCmMazars.SDAMAGE, curSDamage);
-    cv.put(SlfiCmMazars.TDAMAGE, curTDamage);
-
-    double[] consVar = new double[3];
-    consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
-    consVar[2] = (Double) cv.get(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL);
-    IVector aux = new IVector(consVar);
-    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-  }*/
+  /*
+   * protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) { double
+   * curEqvStrain = (Double) cv.get(SlfiCmMazars.EQUIVALENT_STRAIN); double curSDamage = (Double) cv.get(SlfiCmMazars.SDAMAGE); double curTDamage =
+   * (Double) cv.get(SlfiCmMazars.TDAMAGE); double prevSDamage = (Double) previous.get(SlfiCmMazars.SDAMAGE);
+   * 
+   * double dSt = 0.0; double dSc = 0.0; double dTt = 0.0; double dTc = 0.0; double alphaTs = (Double) cv.get(SlfiCmMazars.ALPHA_T); double alphaCs =
+   * (Double) cv.get(SlfiCmMazars.ALPHA_C);
+   * 
+   * double aT = mat.getMaterialValues(MazarsDamage.ALPHA_T); double aC = mat.getMaterialValues(MazarsDamage.ALPHA_C); double bT =
+   * mat.getMaterialValues(MazarsDamage.BETHA_T); double bC = mat.getMaterialValues(MazarsDamage.BETHA_C); double koT =
+   * mat.getMaterialValues(MazarsDamage.KAPPA_0); double koC = koT;
+   * 
+   * double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0); double kcur = (Double) cv.get(SlfiCmMazars.KAPPA); double kprev =
+   * (Double) previous.get(SlfiCmMazars.KAPPA);
+   * 
+   * double f = curEqvStrain - kcur; double kp = kcur - kprev; double fp = f - ((Double) previous.get(SlfiCmMazars.LOADING_FUNCTION));
+   * 
+   * if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) { // Elastic behavior curSDamage = 0.0; curTDamage = 0.0; } else if (f == 0.0 && kp >= 0.0
+   * && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) { // Loading with damage dSt = ((MazarsDamage) mat).getDamageS(curEqvStrain, aT, bT, koT); dSc
+   * = ((MazarsDamage) mat).getDamageS(curEqvStrain, aC, bC, koC); dTt = ((MazarsDamage) mat).getDamageT(curEqvStrain, aT, bT, koT); dTc =
+   * ((MazarsDamage) mat).getDamageT(curEqvStrain, aC, bC, koC); curSDamage = alphaTs * dSt + alphaCs * dSc; curTDamage = alphaTs * dTt + alphaCs *
+   * dTc; // (ver Alvares,1993 pag.52-diss. mestrado USP Sao Carlos) } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) { // Unloading curSDamage =
+   * prevSDamage; curTDamage = prevSDamage; } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) { // Reloading curSDamage = prevSDamage;
+   * curTDamage = prevSDamage; } else { dSt = ((MazarsDamage) mat).getDamageS(curEqvStrain, aT, bT, koT); dSc = ((MazarsDamage)
+   * mat).getDamageS(curEqvStrain, aC, bC, koC); dTt = ((MazarsDamage) mat).getDamageT(curEqvStrain, aT, bT, koT); dTc = ((MazarsDamage)
+   * mat).getDamageT(curEqvStrain, aC, bC, koC); curSDamage = alphaTs * dSt + alphaCs * dSc; curTDamage = alphaTs * dTt + alphaCs * dTc; // (ver
+   * Alvares,1993 pag.52-diss. mestrado USP Sao Carlos) }
+   * 
+   * cv.put(SlfiCmMazars.LOADING_FUNCTION, f); cv.put(SlfiCmMazars.SDAMAGE, curSDamage); cv.put(SlfiCmMazars.TDAMAGE, curTDamage);
+   * 
+   * double[] consVar = new double[3]; consVar[0] = curEqvStrain; consVar[1] = curSDamage; consVar[2] = (Double)
+   * cv.get(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL); IVector aux = new IVector(consVar); cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux); }
+   */
 
   @Override
   public int getNumberOfPreviousVariables() {
@@ -533,7 +498,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
     previous.put(SlfiCmMazars.KAPPA, k0);
-    
+
     previous.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
@@ -553,7 +518,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
 
     cv.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMazars.KAPPA, k0);
-    
+
     cv.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));

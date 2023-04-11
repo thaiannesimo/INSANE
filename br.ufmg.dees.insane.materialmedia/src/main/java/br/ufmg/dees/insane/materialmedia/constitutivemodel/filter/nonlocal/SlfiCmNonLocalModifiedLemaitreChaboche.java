@@ -42,8 +42,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This class represents a non local modified isotropic damage Lemaitre and Chaboche
- * constitutive model. '
+ * This class represents a non local modified isotropic damage Lemaitre and Chaboche constitutive model. '
  * 
  * @author Guilherme Ribeiro Caetano, Samuel Silva Penna
  * @since 15/08/2015
@@ -58,49 +57,47 @@ public class SlfiCmNonLocalModifiedLemaitreChaboche extends SlfiCmModifiedLemait
   }
 
   @Override
-  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // super.updateConstitutivesVariables(e, am, mat, cv, previous);
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
     cv.put(SlfiCmModifiedLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
-    
+
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     double eqvs = (Double) cv.get(SlfiCmModifiedLemaitreChaboche.EQUIVALENT_STRAIN);
     double fInvariant = this.getFirstInvariant(strainTensor);
-    
+
     // Computing the historical variable.
-       if(fInvariant >= 0) {
-       	double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChaboche.KAPPA_T);
-       	if (preMaxStrain <= eqvs) {
-       		cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_T, eqvs);
-       	} else {
-       		cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_T, preMaxStrain);
-       	}
-       }else {
-       	double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChaboche.KAPPA_C);
-       	if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-       		cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_C, Math.abs(eqvs));
-       	} else {
-       		cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_C, Math.abs(preMaxStrain));
-       	}
-       }
+    if (fInvariant >= 0) {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChaboche.KAPPA_T);
+      if (preMaxStrain <= eqvs) {
+        cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_T, eqvs);
+      } else {
+        cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_T, preMaxStrain);
+      }
+    } else {
+      double preMaxStrain = (Double) previous.get(SlfiCmModifiedLemaitreChaboche.KAPPA_C);
+      if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+        cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_C, Math.abs(eqvs));
+      } else {
+        cv.put(SlfiCmModifiedLemaitreChaboche.KAPPA_C, Math.abs(preMaxStrain));
+      }
+    }
     this.unLoadLaw(e, am, mat, cv, previous, fInvariant);
   }
 
   @SuppressWarnings("unchecked")
   @Override
-  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
@@ -109,8 +106,7 @@ public class SlfiCmNonLocalModifiedLemaitreChaboche extends SlfiCmModifiedLemait
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation()
-          .getConstitutiveVariables(SlfiCmModifiedLemaitreChaboche.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmModifiedLemaitreChaboche.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;

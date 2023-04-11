@@ -59,7 +59,8 @@ public class SlfiCmNonLocalMazarsLemaitre extends SlfiCmMazarsLemaitre implement
     // super.updateConstitutivesVariables(e, am, mat, cv, previous);
 
     Tensor strainTensor = new Tensor(2);
-    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    // strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 
     double eqvs = this.getEquivalentStrain(strainTensor);
     cv.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
