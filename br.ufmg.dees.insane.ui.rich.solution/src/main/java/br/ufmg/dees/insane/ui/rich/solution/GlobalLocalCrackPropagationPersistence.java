@@ -33,7 +33,8 @@ public class GlobalLocalCrackPropagationPersistence {
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Lorena\\PropagacaoTrinca\\TrincaInicial5Steps15Incremento1\\ModeloRefinadoPlacaQ4TrincaPoliBranchGabiGeoOff";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloTrincaEstaticaSemEnrPoliTamanhoLocal\\Chapa10elementoComprimento\\Trinca5\\LocalDomainStrategySemLayer";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiDiferentesTamanhosChapa11elem\\TrincaSoLocal\\5elementosChapaMFNmenorRadius1_5";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\PlacaCompRefinadoSoLocalSGFEMTamanho3Radius3";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -177,7 +178,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setDiscontinuityLabel(label);
 
     //IPoint3d firstPoint = new IPoint3d(0.0, 4.0, 0.0);
-    IPoint3d firstPoint = new IPoint3d(155.0, 40.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(150.0, 40.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     //double firstTheta = 0.0;
@@ -186,7 +187,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
     //IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
-    IPoint3d secondPoint = new IPoint3d(155.0, 35.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(150.0, 25.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     //double secondTheta = 0.0;
@@ -196,8 +197,8 @@ public class GlobalLocalCrackPropagationPersistence {
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
 
-    double interactIntegRadiusMultiplier = 2.0;
-    //double interactIntegRadiusMultiplier = 10.0;
+    //double interactIntegRadiusMultiplier = 2.0;
+    double interactIntegRadiusMultiplier = 1.5;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
     int singleOrDoubleCrackTip = 1;
@@ -227,7 +228,7 @@ public class GlobalLocalCrackPropagationPersistence {
     
     //Local com trinca maior
     this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layer");
-
+    this.simulationManager.setMinimalGlEnrichment(true); //enriquecer glogal com menos nós
   } // end setUp
 
   /**

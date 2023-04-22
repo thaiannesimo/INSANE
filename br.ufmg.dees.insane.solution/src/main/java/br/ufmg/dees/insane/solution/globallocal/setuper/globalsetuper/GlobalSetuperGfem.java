@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -1242,6 +1243,48 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       }
     }
+  }
+  
+  /**
+   * Returns the SIFs of the last crack segment of the local model.
+   * 
+   * @author Gabriela Fonseca
+   * @return ArrayList(Double)The first term is kI and the second is kII
+   */
+  public void calculateStressIntensityFactorsGlobalModel() {
+
+    ArrayList<Double> sifs = new ArrayList<Double>();
+
+    GFemModel localModel = (GFemModel) this.simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = localModel.getDiscontinuitiesNewLefmCrack();
+
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+    lastCrack.setGlobalModel(globalModel);
+    lastCrack.setEvaluationModel("Global");
+
+    lastCrack.setIntegralRadiusMultiplier(this.simulationManager.getInteractIntegRadiusMultiplier());
+    lastCrack.calculateStressIntensityFactors();
+
+    // For simplicity, the sifs of the second crack tip will be used for the
+    // convergence analysis
+    // (even for double crack tip):
+    sifs = lastCrack.getSifsSecondCrackTip();
+
+    // If the crack has two tips - the SIFs of the penultimate crack segment
+    // needs
+    // to be calculated
+    if (this.simulationManager.getSingleOrDoubleCrackTip() == 2) {
+      NewLefmCrackGrowthByGfem penultimateCrack = allCracks.get(allCracks.size() - 2);
+      penultimateCrack.calculateStressIntensityFactors();
+    }
+
+    System.out.println("\nSIFs calculated in the enriched global problem:");
+    System.out
+        .println("kI (Global Model)" + ") = " + sifs.get(0) + "\n\"kII (Global Model)" + ") = " + sifs.get(1));
+
   }
 
   // # END GLOBAL SETUPER METHODS #

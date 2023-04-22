@@ -113,6 +113,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         if (stepNumber == 0) {
 
           this.solveGlobalProblem();
+     //     ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
           if (this.isWriteOutputFile()) {
             sendMessage();
 
@@ -227,6 +228,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE ENRICHED GLOBAL PROBLEM
       this.solveEnrichedGlobalProblem();
+      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
       if (this.isWriteOutputFile()) {
         sendMessage();
 

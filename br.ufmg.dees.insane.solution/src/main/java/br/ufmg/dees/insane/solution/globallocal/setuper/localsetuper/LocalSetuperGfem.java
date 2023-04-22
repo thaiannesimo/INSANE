@@ -339,26 +339,39 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
       
       ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
-
       Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
-
       ArrayList<Node> nodesList = globalModel.getNodesList();
+      
+      
+      if(!this.simulationManager.getMinimalGlEnrichment()) {
+        for (Node globalNode : nodesList) {
+          int cont = 0;
 
-      for (Node globalNode : nodesList) {
-        int cont = 0;
+          ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
 
-        ArrayList<Element> cloud = this.simulationManager.getGlobalLocalDataManager().getNodeCloud(globalNode, globalModel);
+          int numberOfCloudElements = cloud.size();
 
-        int numberOfCloudElements = cloud.size();
+          for (Element cloudElement : cloud) {
+            if (globalElementsForLocalModel.contains(cloudElement)) {
+              cont++;
+            }
+          }
 
-        for (Element cloudElement : cloud) {
-          if (globalElementsForLocalModel.contains(cloudElement)) {
-            cont++;
+          if (cont == numberOfCloudElements) {
+            globalEnrichedNodes.add(globalNode);
           }
         }
-
-        if (cont == numberOfCloudElements) {
-          globalEnrichedNodes.add(globalNode);
+      }
+      
+      else {
+        for(Element globalElement:this.getCrackedElements() ) {
+          for(ElementNode elmNode: globalElement.getIncidence()) {
+            Node node = elmNode.getNode();
+            if(!globalEnrichedNodes.contains(node)) {
+              globalEnrichedNodes.add(node);
+            }
+          }
+          
         }
       }
 

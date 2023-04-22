@@ -43,8 +43,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
 // static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\ModeloCompletoPlacaGFEMQ4EnrXeYNosOndeSeriaInterface";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ8\\ProblemaMisto2ArquivosQ8";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaEnrYnaInterfaceProcessoIterativo";
-  
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsqEngaste2Lados";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiDiferentesTamanhosChapa11elem\\SemTrinca\\5elementosChapaMFNmenor";
+
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -104,7 +105,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // Alterar aqui:
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(5);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3); // manter=3
     simulationManager.setLocalSolverType(201); // manter = 201
     simulationManager.setGlobalSolverType(1); // manter = 201
@@ -119,9 +120,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Polígono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(155.0, 20.0, 0.0));
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(150.0, 20.0, 0.0));
     simulationManager.setLocalProblemHeight(35.0);
-    simulationManager.setLocalProblemWidth(50.0);
+    simulationManager.setLocalProblemWidth(20.0);
 
     // NÃºmero de ciclos:
 
@@ -243,8 +244,8 @@ public class GlobalLocalLinearWithCyclesPersistence {
     }
     
 
-//    Assembler currentLocalAssembler= new FemAssembler();
-    Assembler currentLocalAssembler = new GFemAssembler();
+    Assembler currentLocalAssembler= new FemAssembler();
+//    Assembler currentLocalAssembler = new GFemAssembler();
 
     pl.init();
     currentLocalAssembler.setModel(pl.getModel());

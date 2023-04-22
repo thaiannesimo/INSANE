@@ -185,16 +185,16 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       
         //inicio do processo de criação do Modelo de forças nodais 
         IMatrix reducedCuu = this.reducedCuu(cuu);   
-//        IMatrix reducedCuu = this.reducedCuu(nodalForceAssembler.getCuu());
+//        IMatrix reducedCuu = this.reducedCuu(nodalForceAssembler.getCuu()); //interface MFN
         
-        //imprimir matriz Cuu reduzida
-//        PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaEnrYnaInterfaceProcessoIterativo\\matrizes\\saidaCuuReduzidaGrande.txt"));
+//        imprimir matriz Cuu reduzida
+//        PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsq\\matrizes\\saidaCuuReduzidaGrande.txt"));
 //        for (int r=0; r<reducedCuu.getNumRow(); r++) {
 //          for (int c=0; c<reducedCuu.getNumCol(); c++) {
 //            out.printf("%20.8f", reducedCuu.getElement(r, c));
 //          } out.println();
 //        } out.close();
-        
+//        
         // processo iterativo para o modelo de forças nodais
         reducedCoef = this.iterationMfn(reducedCuu);          
       }    
@@ -363,7 +363,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
   public IMatrix iterationMfn(IMatrix reducedCuu) throws Exception {
     IMatrix firstCoef = this.firstIteration(reducedCuu);
     IMatrix reduCoef = this.othersIteration(firstCoef, reducedCuu);
-//    return firstCoef;
+ //   return firstCoef;
     return reduCoef;
   }
   
@@ -424,12 +424,14 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
             for (int j = 0; j < nodeList2.size(); j++) {
               Node nodeTest2 = nodeList2.get(j);
-//              if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {
-              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) { //Q4
+//              if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {//chapa 5x5
+//              if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {//interface lado esquerdo
+//              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) { //Q4 padrão
+              if (nodeTest2.getX() == 18.181818 || nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa
 //              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) { //Q8
                 // se o nó tem coord 30 ele está no meio
-//                if (nodeTest2.getX() == 3.0) {
-                if (nodeTest2.getX() == 30.0) {
+                if (nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa
+//                if (nodeTest2.getX() == 30.0) { //padrão
                   if (!middleNodes.contains(nodeTest2) && countCol == 0) {
                     middleNodes.add(nodeTest2);
                   }
@@ -448,6 +450,14 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         }
       }
     }
+    
+    //  imprimir matriz Cuu reduzida
+//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsq\\matrizes\\saidaDisp1Iteracao.txt"));
+//      for (int r=0; r<displ.getNumRow(); r++) {
+//        for (int c=0; c<displ.getNumCol(); c++) {
+//          out.printf("%20.15f", displ.getElement(r, c));
+//        } out.println();
+//      } out.close();
 
     // encontrar a matriz de coeficientes
     IMatrix coef = new IMatrix(reducedCuu.getNumRow(), displ.getNumCol());
@@ -513,8 +523,9 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           ArrayList<Node> nodeList1 = nodalForceAssembler.getModel().getNodesList();
           for (int k = 0; k < nodeList1.size(); k++) {
             Node nodeInterface = nodeList1.get(k);
-            if (nodeInterface.getX() == 60.0 && nodeInterface.getY() == nodeMiddle.getY()) {
-//            if (nodeInterface.getX() == 0.0 && nodeInterface.getY() == nodeMiddle.getY()) { \\interface lado esquerdo
+ //           if (nodeInterface.getX() == 60.0 && nodeInterface.getY() == nodeMiddle.getY()) {//padrão
+            if (nodeInterface.getX() == 54.545455 && nodeInterface.getY() == nodeMiddle.getY()) { //chapa com 11 elementos
+  //          if (nodeInterface.getX() == 0.0 && nodeInterface.getY() == nodeMiddle.getY()) { //interface lado esquerdo
               for (int n = 0; n < nodeInterface.getNumberOfDegreesOfFreedom(); n++) {
                 double coefi = firstCoef.getElement(count, i);
                 int eq = nodeInterface.getNodeValues(Node.EQUATIONS).getIntPointValue(n);
@@ -541,8 +552,10 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         for (int j = 0; j < nodeList2.size(); j++) {
           Node nodeTest2 = nodeList2.get(j);
 //          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
-//          if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {
-          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {
+//          if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {//chapa 5x5
+//          if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {//interface lado esquerdo
+          if (nodeTest2.getX() == 18.181818 || nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa diminui
+//          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) {//padrão
             for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
               displ.setElement(countRow, i, nodeTest2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               countRow++;  
@@ -649,7 +662,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     ArrayList<Node> nodeList = nodalForceAssembler.getModel().getNodesList();
     for (int i = 0; i < nodeList.size(); i++) {
       Node nodei = nodeList.get(i);
-//      if (nodei.getX() == 60.0) {//interface lado esquerdo
+ //     if (nodei.getX() == 60.0) {//interface lado esquerdo
       if (nodei.getX() == 0.0) {
 //        for (int j = 0; j < 2; j++) {//livre nós relacionados ao enriquecimento 
         for (int j = 0; j < nodei.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); j++) {
@@ -716,8 +729,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
    
    for (int i = 0; i < nodesCoefMatrix.size(); i++) {
      Node nodeTest2 = nodesCoefMatrix.get(i);
-     if (nodeTest2.getX() == 30.0) {
-//     if (nodeTest2.getX() == 3.0) {
+//     if (nodeTest2.getX() == 30.0) { // padrão
+     if (nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa
        for (int k = 0; k < nodeTest2.getNumberOfDegreesOfFreedom(); k++) {
          for (int j = 0; j < coef.getNumCol(); j++) {
            coefReduced.setElement(count2, j, coef.getElement(count1, j));
@@ -890,7 +903,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     LinkedList<Element> elementsInterface = new LinkedList<Element>();
     
    ArrayList<Element> elementList = assembler.getModel().getElementsList();
-//    ArrayList<Element> elementList = nodalForceAssembler.getModel().getElementsList();
+//    ArrayList<Element> elementList = nodalForceAssembler.getModel().getElementsList();//interface lado esquerdo MFN
     
     for (int i = 0; i < elementList.size(); i++) {
       Element elementTest = elementList.get(i);
@@ -898,9 +911,11 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       for (int j = 0; j < nodeList.size(); j++) {
         ElementNode node = nodeList.get(j);
         double coordX = node.getX();
- //       if (coordX == 60.0 && nodeList.size() == 4) {
- //         if (coordX == 200.0 && nodeList.size() == 8) {
-        if (coordX == 200.0 && nodeList.size() == 4) {
+ //       if (coordX == 100.0 && nodeList.size() == 4) {//interface lado esquerdo
+ //       if (coordX == 60.0 && nodeList.size() == 4) {//interface lado esquerdo MFN
+ //         if (coordX == 200.0 && nodeList.size() == 8) {         
+        if (coordX == 172.727273 && nodeList.size() == 4) { //Modelo com 11 elem chapa
+ //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
           }

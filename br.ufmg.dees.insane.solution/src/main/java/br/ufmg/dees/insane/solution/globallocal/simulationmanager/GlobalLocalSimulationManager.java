@@ -189,6 +189,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   
   //Begin - modelo local maior
   protected String localDomainStrategy = " ";
+  protected boolean minimalGlEnrichment =  false; //sem enriqquecer todo
   
   //End - modelo local maior
 
@@ -919,6 +920,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    */
   public void setLocalDomainStrategy(String localDomainStrategy) {
     this.localDomainStrategy = localDomainStrategy;
+  }
+
+  /**
+   * Gets the Minimal GL Enrichment.
+   * @param Minimal GL Enrichment
+   */
+  public boolean getMinimalGlEnrichment() {
+    return minimalGlEnrichment;
+  }
+
+  /**
+   * Sets the Minimal GL Enrichment.
+   * @param Minimal GL Enrichment
+   */
+  public void setMinimalGlEnrichment(boolean minimalGlEnrichment) {
+    this.minimalGlEnrichment = minimalGlEnrichment;
   }
 
   

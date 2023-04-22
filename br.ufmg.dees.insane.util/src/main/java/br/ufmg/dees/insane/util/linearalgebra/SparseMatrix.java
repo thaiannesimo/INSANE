@@ -269,6 +269,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     // Perturbed matrix
     double babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
+ //   System.out.println("Condition number Cuu is: " + ke.cond2norm());
 
     // Setup
     x = ke.sparseSolver(fn, x); // x = ke^-1 fn

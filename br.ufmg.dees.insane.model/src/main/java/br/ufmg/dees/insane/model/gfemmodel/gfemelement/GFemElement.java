@@ -151,11 +151,23 @@ public class GFemElement extends ParametricElement {
    * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables(double[] a) {
-    IMatrix c = this.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+    // The local element (son) calls this method //GMF
+    GFemElement e = null;
+    if (((GFemElement) this).isStep3()) {
+      GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+      e = elementFather;
+    } else {
+      e = this;
+    }
+
+    IMatrix c = e.getCartesianNodalCoordsMatrix();
+
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
+    // The local element (son) call this methods to calculate the B matrix of
+    // the global (father) element // GMF
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
@@ -163,9 +175,18 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-    IVector displ = new IVector(this.getStateVariables());
+    // Displacements of the global element:
+    IVector displ = new IVector(e.getStateVariables());
+
+//    if (e.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+//      if ((Boolean) e.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
+//        displ = new IVector(e.getDualElementStateVariables());
+//      }
+//    }
+
     return (matrixB.mul(t.mul(displ)));
   }
+
 
   /**
    * Return the Internal Variables in a provided point.
