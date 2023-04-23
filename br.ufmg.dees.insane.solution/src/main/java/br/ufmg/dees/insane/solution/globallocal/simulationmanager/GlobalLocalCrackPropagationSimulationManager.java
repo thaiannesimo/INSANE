@@ -185,6 +185,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
+    
+ // SIFs:
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+
+    
     if (this.isWriteOutputFile()) {
       sendMessage();
 

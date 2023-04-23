@@ -35,15 +35,15 @@ import java.util.Iterator;
 
 public class GlobalLocalLinearWithCyclesPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-//  static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
-  static String glsmType = "CoupleGlobalLocalSimulationManager";
+  static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
+//  static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMisto2Arquivos";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
-// static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\ModeloCompletoPlacaGFEMQ4EnrXeYNosOndeSeriaInterface";
+ static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\CompletoChapaTamanho5";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ8\\ProblemaMisto2ArquivosQ8";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsqEngaste2Lados";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsqEngaste2Lados";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiDiferentesTamanhosChapa11elem\\SemTrinca\\5elementosChapaMFNmenor";
 
 
@@ -108,7 +108,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3); // manter=3
     simulationManager.setLocalSolverType(201); // manter = 201
-    simulationManager.setGlobalSolverType(1); // manter = 201
+    simulationManager.setGlobalSolverType(201); // manter = 201
 
     simulationManager.setPenaltyParameter(1E10); //  Dirichlet
 //    simulationManager.setKappaParameter(0.0); //Manter = 0
@@ -120,8 +120,8 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Polígono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(150.0, 20.0, 0.0));
-    simulationManager.setLocalProblemHeight(35.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(25.0, 280.0, 0.0));
+    simulationManager.setLocalProblemHeight(20.0);
     simulationManager.setLocalProblemWidth(20.0);
 
     // NÃºmero de ciclos:
