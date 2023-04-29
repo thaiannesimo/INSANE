@@ -147,7 +147,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
     cv.put(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
-
+       
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
     cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
 

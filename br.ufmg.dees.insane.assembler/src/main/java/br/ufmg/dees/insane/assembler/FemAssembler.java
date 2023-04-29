@@ -982,6 +982,8 @@ public class FemAssembler implements Assembler, Serializable {
   @Override
   public void addLoading(LoadCombination lc, double time) {
     this.initLoading();
+//  this.initLoading();//Natalia
+
     Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
     while (iterator.hasNext()) {
       LoadCase lcase = iterator.next();
@@ -1193,6 +1195,8 @@ public class FemAssembler implements Assembler, Serializable {
   @Override
   public void setLoading(LoadCase lcase, double time) {
     this.initLoading();
+    //this.initLoading(); //Natalia
+
     // Setting nodal loads
     HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
     Set<Node> keys = lmap.keySet();
@@ -1202,6 +1206,8 @@ public class FemAssembler implements Assembler, Serializable {
       DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
       dpv.scale(lcase.getValue(time));
       node.initNodeValues(Node.DUAL_VARIABLE, dpv);
+      //node.addNodeValues(Node.DUAL_VARIABLE, dpv); //Natalia
+
     }
     // Setting initial equivalent nodal loads
     ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
@@ -1469,6 +1475,8 @@ public class FemAssembler implements Assembler, Serializable {
       if (lcase.isIncremental()) {
         this.setLoading(lcase, 0.0);
         efv = this.getEp();
+        //efv.add(this.getEp());//Natalia
+
         IVector aux = new IVector(this.getSizeOfXu());
         //aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be fixed to perform non linear analysis with prescribed displacements
         aux.sub(this.getNp(), new IVector(this.getSizeOfXu())); 
@@ -1513,6 +1521,8 @@ public class FemAssembler implements Assembler, Serializable {
       if (!lcase.isIncremental()) {
         this.setLoading(lcase, time);
         efv = this.getEp();
+        //efv.add(this.getEp()); //Natalia
+
         IVector aux = new IVector(this.getSizeOfXu());
         aux.sub(this.getNp(), this.getCupXp());
         efv.add(aux);

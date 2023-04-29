@@ -80,6 +80,10 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
   public static final String TDAMAGE = "TDAMAGE";
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
+  
+  public static final String IS_CRACK = "IS_CRACK";
+  
+  public static final String PRINCIPAL_STRESS = "PRINCIPAL_STRESS";
 
   public static final double ZERO = 0.00000000001;
 

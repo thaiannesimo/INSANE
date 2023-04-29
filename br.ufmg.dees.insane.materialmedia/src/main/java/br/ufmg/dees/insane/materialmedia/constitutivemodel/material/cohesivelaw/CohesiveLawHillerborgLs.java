@@ -1,7 +1,6 @@
 /*
 * INSANE - Interactive Structural Analysis Environment
- *
- * Copyright (C) 2003-2007
+ * * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas

@@ -29,13 +29,16 @@ package br.ufmg.dees.insane.util.pointvalues;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * Class representing StringPointValues.
  * 
- * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
- * @since August 2005, last modified October 2007
+ * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca,
+ * Samuel Silva Penna
+ * @since August 2005, last modified December 2020
  */
-public class StringPointValues extends PointValues implements Serializable {
+public class StringPointValues extends PointValues implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
 
@@ -171,6 +174,24 @@ public class StringPointValues extends PointValues implements Serializable {
   @Override
   public int getSize() {
     return this.stringPointValue.size();
+  }
+  
+  @Override
+  public Object clone() {
+    ArrayList<String> array = new ArrayList<String>();
+    for(int i=0;i<this.stringPointValue.size();i++) {
+      array.add(i, this.stringPointValue.get(i));
+    }
+
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+    
+    StringPointValues ndpv = new StringPointValues();
+    ndpv.setPoint(point);
+    ndpv.setPointValueAsString(array);
+    return ndpv;
   }
 
 }

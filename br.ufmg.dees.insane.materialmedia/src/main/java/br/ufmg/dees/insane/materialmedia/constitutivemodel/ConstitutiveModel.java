@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.compoundfilter.UnifiedConstitutiveModelCompoundFilter;
@@ -38,6 +35,12 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.D
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirectionsAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorVoyiadjis;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.equivalentstrain.DeVreeEquivalentStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.equivalentstrain.MazarsEquivalentStrain;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.PrincipalStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.RankineCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.TrescaCriterion;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.VonMisesCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
@@ -61,6 +64,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensoria
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfCmBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
@@ -144,6 +148,9 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -478,6 +485,40 @@ public abstract class ConstitutiveModel {
     if (LinearElasticConstModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearElasticConstModel();
     }
+    if (constModel.equals("CohesiveCrackUnidimensionalConstitutiveModel")) {
+      cm = new CohesiveCrackUnidimensionalConstitutiveModel();
+      ((CohesiveCrackUnidimensionalConstitutiveModel) cm).setLabel("CohesiveCrackUnidimensionalConstitutiveModel");
+    }
+    if (constModel.equals("BrittleCrackConstModel_PrincipalStress")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_PrincipalStress");
+      ((BrittleCrackConstModel) cm).setCriterion(new PrincipalStress());
+    }
+    if (constModel.equals("BrittleCrackConstModel_VonMises")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_VonMises");
+      ((BrittleCrackConstModel) cm).setCriterion(new VonMisesCriterion());
+    }
+    if (constModel.equals("BrittleCrackConstModel_Tresca")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_Tresca");
+      ((BrittleCrackConstModel) cm).setCriterion(new TrescaCriterion());
+    }
+    if (constModel.equals("BrittleCrackConstModel_Rankine")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_Rankine");
+      ((BrittleCrackConstModel) cm).setCriterion(new RankineCriterion());
+    }
+    if (constModel.equals("BrittleCrackConstModel_DeVree")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_DeVree");
+      ((BrittleCrackConstModel) cm).setCriterion(new DeVreeEquivalentStrain());
+    }
+    if (constModel.equals("BrittleCrackConstModel_Mazars")) {
+      cm = new BrittleCrackConstModel();
+      ((BrittleCrackConstModel) cm).setLabel("BrittleCrackConstModel_Mazars");
+      ((BrittleCrackConstModel) cm).setCriterion(new MazarsEquivalentStrain());
+    }
     if (LinearHeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearHeatTransferConstitutiveModel();
     }
@@ -517,6 +558,11 @@ public abstract class ConstitutiveModel {
     if (SiDamage.class.getSimpleName().equals(constModel)) {
       cm = new SiDamage();
     }
+
+    if (SiDamage2.class.getSimpleName().equals(constModel)) {
+      cm = new SiDamage2();
+    }
+
     if (StgPfIsotropicConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfIsotropicConstModel();
     }
@@ -553,8 +599,30 @@ public abstract class ConstitutiveModel {
     if (StgPfWu2018ConstModel.class.getSimpleName().equals(constModel)) {
       cm = new StgPfWu2018ConstModel();
     }
+
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
+    }
+    
+    
+    if (constModel.equals("SlfCmBrittleCrack_NL_SODamage_DeBorst")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_SODamage_DeBorst");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfoCmNonLocalSoDamageDeBorstFilter filter2 = new SlfoCmNonLocalSoDamageDeBorstFilter();
+      filter.setDamageFilter(filter2);
+     
+    }
+    if (constModel.equals("SlfCmBrittleCrack_NL_SIDamage_Mazars")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_SIDamage_Mazars");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmNonLocalSiDamageMazars filter2 = new SlfiCmNonLocalSiDamageMazars();
+      filter.setDamageFilter(filter2);
     }
     if (NeoHookeanConstModel.class.getSimpleName().equals(constModel)) {
       cm = new NeoHookeanConstModel();
@@ -1008,6 +1076,27 @@ public abstract class ConstitutiveModel {
     compositeFilter.setFilterPf(filterPhaseField);
   }
     
+    if (constModel.equals("SlfCmBrittleCrack_NL_deVree")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_deVree");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmDeVree filter2 = new SlfiCmNonLocalDeVree();
+      filter.setDamageFilter(filter2);
+    }
+    
+    if (constModel.equals("SlfCmBrittleCrack_NL_Mazars")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfCmBrittleCrack_NL_Mazars");
+      
+      SlfCmBrittleCrackFilter filter = new SlfCmBrittleCrackFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      SlfiCmMazars filter2 = new SlfiCmNonLocalMazars();
+      filter.setDamageFilter(filter2);
+    }
+    
+    
     // SLFICM: Single Loading Function Isotropic Constitutive Model
     // SLFGICM: Single Loading Function Generali Isotropic Constitutive Model
     // MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
@@ -1055,11 +1144,11 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_SIDamage_DeVree_Cyclic")) {
-        cm = new UcmSingleLoadingFunction();
-        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree_Cyclic");
-        SlfiCmDeVreeCyclic filter = new SlfiCmDeVreeCyclic();
-        ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      }
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree_Cyclic");
+      SlfiCmDeVreeCyclic filter = new SlfiCmDeVreeCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_DeVree")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_DeVree");
@@ -1085,7 +1174,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     // BRUNA BEGIN
-    if(constModel.equals("SLFICM_SIDamage_LemaitreChaboche_Cyclic")) {
+    if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche_Cyclic")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche_Cyclic");
       SlfiCmLemaitreChabocheCyclic filter = new SlfiCmLemaitreChabocheCyclic();
@@ -1242,7 +1331,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars_CrackCSDA");
       SlfiCmSiDamageMazarsCrackCsda filter = new SlfiCmSiDamageMazarsCrackCsda();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-    }    
+    }
     if (constModel.equals("SLFICM_SIDamage_Micropolar_Mazars_A")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_Mazars_A");
@@ -1273,6 +1362,26 @@ public abstract class ConstitutiveModel {
       SlfoCmNonLocalSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+//    if (SlfoCmSoDamageDeBorstBrittleCrackFilter.class.getSimpleName().equals(constModel)) {
+//      cm = new UcmSingleLoadingFunction();
+//      ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
+//      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstBrittleCrackFilter();
+//      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+//    }
+//    if (constModel.equals("SlfoCmSoDamageDeBorstBrittleCrackFilter_PrincipalStress")) {
+//      cm = new UcmSingleLoadingFunction();
+//      ((UnifiedConstitutiveModel) cm).setLabel("SlfoCmSoDamageDeBorstBrittleCrackFilter_PrincipalStress");
+//      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmSoDamageDeBorstBrittleCrackFilter();
+//      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+//      ((SlfoCmSoDamageDeBorstBrittleCrackFilter) filter).setCriterion(new PrincipalStress());
+//
+//    }
+//    if (SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName().equals(constModel)) {
+//      cm = new UcmSingleLoadingFunction();
+//      ((UnifiedConstitutiveModel) cm).setLabel(SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter.class.getSimpleName());
+//      SlfoCmSoDamageDeBorstFilter filter = new SlfoCmNonLocalSoDamageDeBorstBrittleCrackFilter();
+//      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+//    }
     if (constModel.equals("SLFOCM_OrthotropicDamage_Micropolar_A")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_OrthotropicDamage_Micropolar_A");
@@ -1414,9 +1523,8 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMeshfree") 
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStress")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMeshfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStress")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MlfoCmFixedScPlaneStressFilter filter = new MlfoCmFixedScPlaneStressFilter();
@@ -1429,8 +1537,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStrain")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_MicromorphicMediaPlaneStrain")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MlfoCmFixedScPlaneStrainFilter filter = new MlfoCmFixedScPlaneStrainFilter();
@@ -1449,8 +1556,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStress")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStress")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
       MlfoCmRotationalScPlaneStressFilter filter = new MlfoCmRotationalScPlaneStressFilter();
@@ -1463,8 +1569,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStrain")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_MicromorphicMediaPlaneStrain")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
       MlfoCmRotationalScPlaneStrainFilter filter = new MlfoCmRotationalScPlaneStrainFilter();
@@ -1482,144 +1587,144 @@ public abstract class ConstitutiveModel {
       MlfoCmRotationalScSolidFilter filter = new MlfoCmRotationalScSolidFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    
+
     // *************************************************************
     // Initializing Constitutive models using damage effect tensors.
     // *************************************************************
     if ((constModel).equals("MLFOCMTDE_SCM_PD")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCracking();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirections();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_PD_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Cyclic");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingCyclic();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirections();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_ROT_PD")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_PD");
-      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCracking();
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new MlfoCmTensorialDamageFilterRotationalSmearedCracking();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirections();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_PD_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Alternative");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirectionsAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_PD_Alternative_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Alternative_Cyclic");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirectionsAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_ROT_PD_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_PD_Alternative");
-      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirectionsAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_Alternative");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPitangueiraAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_Alternative_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_Alternative_Cyclic");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPitangueiraAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pitangueira_ROT_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pitangueira_ROT_Alternative");
-      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPitangueiraAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_Alternative");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorDarwinPecknoldAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorDarwinPecknoldAlternative();
       filter.setDamageEffect(det);
     }
-    
+
     if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_ROT_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_ROT_Alternative");
-      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorDarwinPecknoldAlternative();
       filter.setDamageEffect(det);
     }
-    
-    if ((constModel).equals("MLFOCMTDE_SCM_Voyiadjis")) { //nao funciona
+
+    if ((constModel).equals("MLFOCMTDE_SCM_Voyiadjis")) { // nao funciona
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Voyiadjis");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new MlfoCmTensorialDamageFilterSmearedCracking();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorVoyiadjis();
       filter.setDamageEffect(det);
     }
-    
-    if ((constModel).equals("MLFOCMTDE_SCM_ROT_Voyiadjis")) { //nao funciona
+
+    if ((constModel).equals("MLFOCMTDE_SCM_ROT_Voyiadjis")) { // nao funciona
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_Voyiadjis");
-      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorVoyiadjis();

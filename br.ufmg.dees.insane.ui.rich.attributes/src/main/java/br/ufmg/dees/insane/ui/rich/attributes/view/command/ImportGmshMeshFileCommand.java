@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NewAnalysisModelDialog;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;

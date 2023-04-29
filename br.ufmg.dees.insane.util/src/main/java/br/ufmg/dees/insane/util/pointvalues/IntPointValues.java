@@ -29,14 +29,16 @@ package br.ufmg.dees.insane.util.pointvalues;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * Class representing DoublePointValues.
  * 
  * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos
- *         Fonseca
- * @since August 2005, last modified October 2007
+ *         FonsecaSamuel Silva Penna
+ * @since August 2005, last modified December 2020
  */
-public class IntPointValues extends PointValues implements Serializable {
+public class IntPointValues extends PointValues implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
 
@@ -182,4 +184,22 @@ public class IntPointValues extends PointValues implements Serializable {
     return this.intPointValue.size();
   }
 
+  @Override
+  public Object clone() {
+    ArrayList<Integer> array = new ArrayList<Integer>();
+    for(int i=0;i<this.intPointValue.size();i++) {
+      array.add(i, this.intPointValue.get(i));
+    }
+
+    double x = this.getPoint().getX();
+    double y = this.getPoint().getY();
+    double z = this.getPoint().getZ();
+    IPoint3d point = new IPoint3d(x, y, z);
+    
+    IntPointValues ndpv = new IntPointValues();
+    ndpv.setPoint(point);
+    ndpv.setPointValueAsInt(array);
+    return ndpv;
+  }
+  
 }

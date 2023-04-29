@@ -1,5 +1,4 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
 import java.util.HashSet;

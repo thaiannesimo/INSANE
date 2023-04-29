@@ -476,13 +476,16 @@ public abstract class Model extends Observable {
    */
   public void remove(Node a) {
     Node node;
+    int index = 0;
     ListIterator<Node> nds = nodes.listIterator();
     while (nds.hasNext()) {
+      index++;
       node = nds.next();
       if (node.getLabel().equals(a.getLabel())) {
-        nodes.remove(node);
+        break;
       }
     }
+    nodes.remove(index);
   }
 
   /**

@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.GmshAttributesAssistantDialog;

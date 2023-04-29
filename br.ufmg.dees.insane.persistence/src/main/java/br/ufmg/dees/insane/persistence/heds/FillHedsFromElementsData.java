@@ -110,6 +110,7 @@ public class FillHedsFromElementsData {
           solid = new Solid(label);
           if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
             if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4")
@@ -188,6 +189,7 @@ public class FillHedsFromElementsData {
               }
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8")
@@ -204,6 +206,7 @@ public class FillHedsFromElementsData {
               }
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q12")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q12")
@@ -262,6 +265,7 @@ public class FillHedsFromElementsData {
               }
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q9")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ9")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9")
@@ -283,6 +287,7 @@ public class FillHedsFromElementsData {
 
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q16")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q16")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ16")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ16")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q16")
@@ -333,6 +338,7 @@ public class FillHedsFromElementsData {
 
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q12")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ12")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q12")
@@ -348,6 +354,7 @@ public class FillHedsFromElementsData {
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralDiscreteCrack.Q4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Mzc")) {
               solid.setValue("Shape", "MZC");
@@ -575,6 +582,8 @@ public class FillHedsFromElementsData {
               }
               heModel.fillModelFromAFace(vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.TriangularDiscreteCrack.T3")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.TriangularDiscreteCrack.T6")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularCell.T3")) {
               solid.setValue("Shape", "T3");

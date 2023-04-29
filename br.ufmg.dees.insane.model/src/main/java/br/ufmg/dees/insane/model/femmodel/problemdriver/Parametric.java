@@ -70,7 +70,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;

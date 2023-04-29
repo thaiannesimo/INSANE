@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.EligehausenBondLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import junit.framework.TestCase;
 
 /**

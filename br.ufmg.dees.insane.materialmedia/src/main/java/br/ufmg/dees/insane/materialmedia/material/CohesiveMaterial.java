@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.materialmedia.material;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw.CohesiveLaw;

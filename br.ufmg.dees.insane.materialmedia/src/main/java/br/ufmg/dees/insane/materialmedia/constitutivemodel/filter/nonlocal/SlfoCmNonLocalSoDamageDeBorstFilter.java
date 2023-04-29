@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunc
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
 /**
  * This class represents a seared constitutive model.
  * @author Samuel Silva Penna

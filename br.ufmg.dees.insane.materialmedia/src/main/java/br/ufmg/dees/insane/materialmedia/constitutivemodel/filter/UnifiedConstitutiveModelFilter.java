@@ -54,6 +54,9 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   /** The transformation matrix. */
   public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
   
+  /** The transformation matrix. */
+  public static final String DIRECTION_COSINES = "DIRECTION_COSINES";
+  
   /** The strain tensor. */
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
   
@@ -63,8 +66,6 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   /** The stress tensor. */
   public static final String DAMAGE_CRACK = "DAMAGE_CRACK";
   
-  public static final String DIRECTION_COSINES = "DIRECTION_COSINES";
-
   public static final double ZERO = 0.000000001;
   
   private boolean isSymmetrized = false;

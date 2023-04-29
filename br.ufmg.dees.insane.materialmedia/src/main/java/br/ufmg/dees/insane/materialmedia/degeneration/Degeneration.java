@@ -232,6 +232,7 @@ public abstract class Degeneration implements Serializable {
   public void remove(int i) {
     this.materialPoints.remove(i);
   }
+  
 
   /**
    * Returns the number of material points of this Degeneration.

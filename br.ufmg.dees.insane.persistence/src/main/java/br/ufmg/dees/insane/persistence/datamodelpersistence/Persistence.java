@@ -194,7 +194,6 @@ import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;

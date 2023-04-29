@@ -48,6 +48,7 @@ import java.util.HashMap;
  * Miguek A. Gutierrez, in International Journal of Fracture, vol 95, pp 261-277, 1999.
  * @author Samuel Silva Penna
  * @since 25/05/2010
+ * 
  */
 public class SlfiCmNonLocalSiDamageMazars extends SlfiCmSiDamageMazars implements NonLocalApproach, Serializable {
 

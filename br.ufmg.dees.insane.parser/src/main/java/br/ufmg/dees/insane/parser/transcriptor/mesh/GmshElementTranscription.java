@@ -1,5 +1,4 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
-
 public interface GmshElementTranscription {
 
   /**

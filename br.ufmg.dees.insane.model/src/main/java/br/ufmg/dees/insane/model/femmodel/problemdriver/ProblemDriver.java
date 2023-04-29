@@ -642,6 +642,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("FsPhysicallyNonLinear")) {
       return new FsPhysicallyNonLinear();
     }
+    if (s.equals("PhysicallyNonLinearDiscreteCrack")) {
+      return new PhysicallyNonLinearDiscreteCrack();
+    }
     if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }

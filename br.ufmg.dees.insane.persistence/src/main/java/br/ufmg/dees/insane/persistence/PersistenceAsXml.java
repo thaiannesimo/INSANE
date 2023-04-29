@@ -25,7 +25,6 @@
  */
 
 package br.ufmg.dees.insane.persistence;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -66,6 +65,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfCmBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.DoerrBondLaw;
@@ -99,6 +99,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -196,6 +197,9 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
+import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
@@ -207,9 +211,11 @@ import br.ufmg.dees.insane.model.femmodel.element.Layer;
 import br.ufmg.dees.insane.model.femmodel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femmodel.element.TriangularCell;
+import br.ufmg.dees.insane.model.femmodel.element.TriangularDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
@@ -423,10 +429,12 @@ import org.apache.axiom.om.OMXMLParserWrapper;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
- * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The Class ValidateSAXStream,
- * validates the xml file against the Insane XML Schema
+ * A class representing PersistenceAiosXML using XML Schema for validation and
+ * Axiom (Axis2) to handle xml files. The Class ValidateSAXStream, validates the
+ * xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
+ *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
  */
 public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
@@ -478,7 +486,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
   /**
-   * Variable used to determine whether the data to be written in the XML document relate to the input data.
+   * Variable used to determine whether the data to be written in the XML
+   * document relate to the input data.
    */
   private boolean inputData = false;
 
@@ -500,6 +509,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double qCrack;
   private double theta0;
   private double lambda;
+
+  /**
+   * Required parameters for crack propagation by nodal duplication Reading in
+   * Model and filling in ConstitutiveModel
+   */
+  private boolean isMaxDamage;
+  private double maxDamageLimit;
+  private boolean isMaxDamageErosion;
+  private double maxDamageErosion;
+  private boolean isMaxStress;
+  private double maxStressLimit;
+  private boolean isMaxStrain;
+  private double maxStrainLimit;
+  private boolean isMaxStrainErosion;
+  private double maxStrainErosion;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
@@ -528,7 +552,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
+   * used to handle the reading of the xml
    * 
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
@@ -543,6 +568,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillContinuousDiscontinuousParametersFromFile(fileName);
       }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillNonLocalBrittleParametersFromFile(fileName);
+      fillCrackPropagationCriterion(fileName);
+    }
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
@@ -604,7 +633,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal Distribution.
+   * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
+   * False: Manual Nodal Distribution.
    * 
    * @param fileName the with data.
    */
@@ -624,7 +654,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the external domain limits vertices. If nodal distribution type is manual, also identifies and fills the external nodes, which is necessary
+   * Fills the external domain limits vertices. If nodal distribution type is
+   * manual, also identifies and fills the external nodes, which is necessary
    * when creating the Voronoi cells.
    * 
    * @param fileName the with data.
@@ -719,8 +750,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the necessary information to create the automatic node distribution. Finally creates instances of the first Node, first mFreeNode and first
-   * Element at its respectively lists. So the original lists are cleaned and filled with the new created objects.
+   * Fills the necessary information to create the automatic node distribution.
+   * Finally creates instances of the first Node, first mFreeNode and first
+   * Element at its respectively lists. So the original lists are cleaned and
+   * filled with the new created objects.
    * 
    * @param fileName the with data.
    */
@@ -884,7 +917,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method calculates the Voronoi vertices for each node. This method is originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
+   * This method calculates the Voronoi vertices for each node. This method is
+   * originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
    * Nodal Integration) by Breno Faria, 2013.
    * 
    * @param fileName the with data.
@@ -933,8 +967,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method computes and fills a list of T3 triangle elements based on a set of nodes. This method is only necessary when using MFree with SCNI
-   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed results.
+   * This method computes and fills a list of T3 triangle elements based on a
+   * set of nodes. This method is only necessary when using MFree with SCNI
+   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed
+   * results.
    * 
    * @param elements the list to create the list of triangles elements
    */
@@ -986,8 +1022,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a String that identifies the constraint imposition method of the model, like Lagrange Multipliers or Penalty Method, if any is
-   * used.
+   * This method fills a String that identifies the constraint imposition method
+   * of the model, like Lagrange Multipliers or Penalty Method, if any is used.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
@@ -1878,6 +1914,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
             model = new NonLocalFemModelContinuousDiscontinuousApproach(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackCohesive")) {
+          model = new FemModelDiscreteCrackCohesive();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackBrittle")) {
+          model = new FemModelDiscreteCrackBrittle();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelNonLocalBrittle")) {
+          model = new FemModelNonLocalBrittle();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
@@ -1991,6 +2033,219 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     } catch (Exception e) {
       IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
       IConsole.println("Exception:\n" + e.getMessage());
+    }
+  }
+  
+  public void fillCrackPropagationCriterion(String fileName) throws Exception {
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<CrackPropagationCriterion ...>"
+      OMElement cpcElement = modelElement.getFirstChildWithName(new QName(ns, "CrackPropagationCriterion"));
+
+      // Read "<NodalCrack ...>"
+      OMElement nodalcrackElement = cpcElement.getFirstChildWithName(new QName(ns, "NodalCrack"));
+      if (!(nodalcrackElement == null)) {
+
+        OMElement singlecrackElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
+        if (!(singlecrackElement == null)) {
+          text = singlecrackElement.getText().trim();
+
+          boolean isSingle = Boolean.parseBoolean(text);
+          ((FemModelDiscreteCrackBrittle) this.model).setSingleCrack(isSingle);
+        }
+
+        OMElement nucleationNodeElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationNode"));
+        if (!(nucleationNodeElement == null)) {
+          text = nucleationNodeElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          int cont = stk.countTokens();
+          String[] nucleantionNodes = new String[cont];
+          for (int i = 0; i < cont; i++) {
+            String s = stk.nextToken();
+            nucleantionNodes[i] = s.trim();
+          }
+          ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleantionNodes);
+        }
+
+        OMElement maxDamageElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
+        if (!(maxDamageElement == null)) {
+          text = maxDamageElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxDamage = (Boolean.parseBoolean(stk.nextToken()));
+          maxDamageLimit = (Double.parseDouble(stk.nextToken()));
+        }
+
+        OMElement maxStressElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxStress"));
+        if (!(maxStressElement == null)) {
+          text = maxStressElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStress = (Boolean.parseBoolean(stk.nextToken()));
+          maxStressLimit = (Double.parseDouble(stk.nextToken()));
+        }
+
+        OMElement maxStrainElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
+        if (!(maxStrainElement == null)) {
+          text = maxStrainElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStrain = (Boolean.parseBoolean(stk.nextToken()));
+          maxStrainLimit = (Double.parseDouble(stk.nextToken()));
+        }
+
+      }
+
+      // Read "<ElementErosion ...>"
+      OMElement elmErosionElement = cpcElement.getFirstChildWithName(new QName(ns, "ElementErosion"));
+      if (!(elmErosionElement == null)) {
+
+        OMElement damageErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
+        if (!(damageErosionElement == null)) {
+          text = damageErosionElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxDamageErosion = (Boolean.parseBoolean(stk.nextToken()));
+          maxDamageErosion = (Double.parseDouble(stk.nextToken()));
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxDamageErosion(isMaxDamageErosion);
+        }
+
+        OMElement strainErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
+        if (!(strainErosionElement == null)) {
+          text = strainErosionElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxStrainErosion = (Boolean.parseBoolean(stk.nextToken()));
+          maxStrainErosion = (Double.parseDouble(stk.nextToken()));
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(isMaxStrainErosion);
+          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(maxStrainErosion);
+        }
+
+        OMElement erosion2Element = elmErosionElement.getFirstChildWithName(new QName(ns, "Erosion2"));
+        if (!(erosion2Element == null)) {
+          text = erosion2Element.getText().trim();
+
+          boolean isErosion2 = Boolean.parseBoolean(text);
+          ((FemModelDiscreteCrackBrittle) this.model).setErosion2(isErosion2);
+        }
+
+      }
+
+      // Read "<PropagationDirection ...>"
+      OMElement propagDirectionElement = cpcElement.getFirstChildWithName(new QName(ns, "PropagationDirection"));
+      if (!(propagDirectionElement == null)) {
+        text = propagDirectionElement.getText().trim();
+        int propagDirection = Integer.parseInt(text);
+        ((FemModelDiscreteCrackBrittle) this.model).setPropagDirection(propagDirection);
+        ;
+      }
+
+      // Read "<Cohesion ...>"
+      OMElement cohesionElement = cpcElement.getFirstChildWithName(new QName(ns, "Cohesion"));
+      if (!(cohesionElement == null)) {
+        text = cohesionElement.getText().trim();
+        Boolean cohesion = Boolean.parseBoolean(text);
+        ((FemModelDiscreteCrackBrittle) this.model).setCohesion(cohesion);
+      }
+
+    } catch (Exception e) {
+      System.out.println("Invalid Crack Propagation Criterion");
+    }
+
+  }
+
+  
+  /**
+   * This method fill the nonlocal model parameters.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillNonLocalBrittleParametersFromFile(String fileName) throws Exception {
+    DistributionFunction alpha;
+    FemModelNonLocalBrittle nonlocalModel = (FemModelNonLocalBrittle) this.getModel();
+
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<NonLocalParameters ...>"
+      OMElement nlpElement = modelElement.getFirstChildWithName(new QName(ns, "NonLocalParameters"));
+      if (!(nlpElement == null)) {
+        // Read "<DistributionFunction ...>"
+        OMElement dfElement = nlpElement.getFirstChildWithName(new QName(ns, "DistributionFunction"));
+
+        if (!(dfElement == null)) {
+          if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("GaussianDistribution")) {
+            alpha = new GaussianDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("BellDistribution")) {
+            alpha = new BellDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("StepDistribution")) {
+            alpha = new StepDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setConstant(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearDistribution")) {
+            alpha = new LinearDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          } else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("ConstantDistribution")) {
+            alpha = new ConstantDistribution();
+            xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              alpha.setDiml(Double.parseDouble(text));
+            }
+            nonlocalModel.setDistributionFunction(alpha);
+          }
+        } else {
+          throw new Exception("Invalid Nonlocal Parameters Class");
+        }
+      } else {
+        throw new Exception("Invalid Model Class");
+      }
+
+    } catch (Exception e) {
+      System.out.println("Error fill nonlocal Parameters");
     }
   }
 
@@ -2119,7 +2374,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              continuousDiscontinuousModel.setCrackLimit(Double.parseDouble(text));
 	            }
             // Read "<SingleCrack ...>"
-            OMElement scElement = dcpElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
+            OMElement scElement = dcpElement.getFirstChildWithName(new QName(ns, "isSingleCrack"));
               if (!(scElement == null)) {
                   text = scElement.getText().trim();
                   continuousDiscontinuousModel.setSingleCrack(Boolean.parseBoolean(text));
@@ -2360,11 +2615,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Read "<MasterDOFs ...>"
                 /*
-                 * String for the assignment of master-slave relation between degrees of freedom. The number of input values is the same of the
-                 * restraints. A false value means that no master-slave relation exists for the considered DOF. Otherwise, the name of the master node
-                 * related to this one must be informed. Ex: <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no master-slave
-                 * relation, while the second dof is related to the same of the node "3". Works only for linear and homogeneous relations, with no
-                 * multiple slave relations.
+                 * String for the assignment of master-slave relation between
+                 * degrees of freedom. The number of input values is the same of
+                 * the restraints. A false value means that no master-slave
+                 * relation exists for the considered DOF. Otherwise, the name
+                 * of the master node related to this one must be informed. Ex:
+                 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
+                 * has no master-slave relation, while the second dof is related
+                 * to the same of the node "3". Works only for linear and
+                 * homogeneous relations, with no multiple slave relations.
                  */
                 // TODO eventually generalize the approach
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
@@ -3243,7 +3502,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+
+              if (mat instanceof Concrete) {
+                mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              } else if (mat instanceof FractureMechanicsBasedMaterials) {
+                mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              } else if (mat instanceof ExponentialDamage) {
+                mat.setMaterialValues(ExponentialDamage.F_T, Double.parseDouble(text));
+              } else if (mat instanceof BrittleMaterial) {
+                mat.setMaterialValues(BrittleMaterial.F_T, Double.parseDouble(text));
+              }
             }
             // Read "<Ftr1 ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
@@ -3575,7 +3843,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+              if (mat instanceof ExponentialDamage) {
+                mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+              } else if (mat instanceof BrittleMaterial) {
+                mat.setMaterialValues(BrittleMaterial.KAPPA_0, Double.parseDouble(text));
+              }
+              // mat.setMaterialValues(ExponentialDamage.KAPPA_0,
+              // Double.parseDouble(text));
             }
             // Read "<KAPPA_F ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
@@ -3605,7 +3879,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kr"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
+              if (mat instanceof DeVreeMaterial) {
+                mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
+              } else if (mat instanceof BrittleMaterial) {
+                mat.setMaterialValues(BrittleMaterial.K_R, Double.parseDouble(text));
+              }
+              // mat.setMaterialValues(DeVreeMaterial.K_R,
+              // Double.parseDouble(text));
             }
             // Read "<K ...>" - MazarsMisesDruckerPrager Materials Parameter
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K"));
@@ -6338,7 +6618,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
                   ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
                 }
+
+                if (((UnifiedConstitutiveModel) cm).getFilter() instanceof SlfCmBrittleCrackFilter) {
+                  // SlfCmBrittleCrackFilter filter = (SlfCmBrittleCrackFilter)
+                  // ((UnifiedConstitutiveModel) cm).getFilter();
+                  SlfCmBrittleCrackFilter.MAX_DAMAGE = maxDamageLimit;
+                  SlfCmBrittleCrackFilter.IS_MAX_DAMAGE = isMaxDamage;
+                  SlfCmBrittleCrackFilter.IS_MAX_DAMAGE_EROSION = isMaxDamageErosion;
+                  SlfCmBrittleCrackFilter.MAX_DAMAGE_EROSION = maxDamageErosion;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRESS = isMaxStress;
+                  SlfCmBrittleCrackFilter.MAX_STRESS = maxStressLimit;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRAIN = isMaxStrain;
+                  SlfCmBrittleCrackFilter.MAX_STRAIN = maxStrainLimit;
+                  SlfCmBrittleCrackFilter.IS_MAX_STRAIN_EROSION = isMaxStrainErosion;
+                  SlfCmBrittleCrackFilter.MAX_STRAIN_EROSION = maxStrainErosion;
+                }
+
               }
+
               if (cm != null) {
                 model.add(cm);
               } else {
@@ -8727,6 +9024,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillFileFromContinuousDiscontinuousParameters();
     }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillFileFromNonLocalBrittleParameters();
+    }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
@@ -8756,7 +9056,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
@@ -8766,6 +9067,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillFileFromContinuousDiscontinuousParameters();
+    }
+    if (model instanceof FemModelNonLocalBrittle) {
+      fillFileFromNonLocalBrittleParameters();
     }
     fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
@@ -9326,6 +9630,53 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmDistFunc.addAttribute("label", "" + "alpha", null);
 
       DistributionFunction distFunc = ((NonLocalFemModel) model).getDistributionFunction();
+
+      // Creating element "DimL"
+      OMElement elmDimL = fac.createOMElement("DimL", omNs);
+      elmDimL.addChild(fac.createOMText(String.valueOf(distFunc.getDimL())));
+      elmDistFunc.addChild(elmDimL);
+
+      // Creating element "Constant"
+      OMElement elmCons = fac.createOMElement("Constant", omNs);
+
+      if (distFunc instanceof GaussianDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof BellDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof StepDistribution) {
+        elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+        elmDistFunc.addChild(elmCons);
+      } else if (distFunc instanceof LinearDistribution) {
+        // TODO
+      } else if (distFunc instanceof ConstantDistribution) {
+        // TODO
+      }
+
+      // Creating element "NonLocalParameters"
+      OMElement elmNonLocalParameters = fac.createOMElement("NonLocalParameters", omNs);
+      elmNonLocalParameters.addChild(elmDistFunc);
+
+      elmModel.addChild(elmNonLocalParameters);
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
+  
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromNonLocalBrittleParameters() {
+    try {
+      OMElement elmDistFunc = fac.createOMElement("DistributionFunction", omNs);
+      elmDistFunc.addAttribute("class", "" + ((FemModelNonLocalBrittle) model).getDistributionFunction().getClass().getSimpleName(), null);
+      elmDistFunc.addAttribute("label", "" + "alpha", null);
+
+      DistributionFunction distFunc = ((FemModelNonLocalBrittle) model).getDistributionFunction();
 
       // Creating element "DimL"
       OMElement elmDimL = fac.createOMElement("DimL", omNs);
@@ -13462,7 +13813,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               auxShape = auxElm;
               auxElm = elm.getClass().getSuperclass().getSimpleName();
             }
-            String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+
+            String s = "";
+            if (elm instanceof QuadrilateralDiscreteCrack || elm instanceof TriangularDiscreteCrack) {
+              s = elm.getClass().getSuperclass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+            } else {
+              s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+            }
+
             if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
               s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
             }
@@ -15182,7 +15540,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
+   * This method is actioned by Observable class when any insane parameters
+   * changes. The "newdir" indicates the full path to the result file.
    * 
    * @param o observable
    * @param arg object
@@ -15191,8 +15550,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.init();
 
     // Fill csv files from output data
-//    this.fillCsvNodesListFromOutputData();
-//    this.fillCsvIntegrationPointsListFromOutputData();
+    // this.fillCsvNodesListFromOutputData();
+    // this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");

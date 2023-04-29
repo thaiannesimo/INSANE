@@ -172,6 +172,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   @Override
   public void setLabel(String a) {
+    super.setLabel(a);
     this.getNode().setLabel(a);
   }
 
@@ -275,6 +276,11 @@ public class ElementNode extends Node implements java.io.Serializable {
    */
   public int getNumberOfOnlyFemDofs() {
     return this.getDofLables().getSize();
+  }
+
+  @Override
+  public String toString() {
+    return "ElementNode [node=" + node + "]";
   }
 
 }

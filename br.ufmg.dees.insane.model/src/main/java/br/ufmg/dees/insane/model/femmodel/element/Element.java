@@ -400,15 +400,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
       incidence.add(a);
     }
   }
+  
+  public void setNewNode(ElementNode a, int b) {
+    incidence.remove(b);
+    incidence.add(b, a);
+  }
 
-  public void setChangeNode(ElementNode originalElmNode, ElementNode newElementNode) {
-    for(int i=0; i< this.incidence.size();i++) {
-      ElementNode aux = this.incidence.get(i);
-      if(originalElmNode.getLabel().equals(aux.getLabel())) {
-        this.incidence.set(i, newElementNode);
-        break;
-      }
-    }
+   /** This method change a node of the incidence of the element
+   * @param originalElmNode
+   * @param newElmNode
+   */
+  public void setChangeNode(ElementNode originalElmNode, ElementNode newElmNode) {
+    int index = incidence.indexOf(originalElmNode);
+    incidence.remove(index);
+    incidence.add(index, newElmNode);
   }
   
   /**
@@ -1748,6 +1753,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
     if (s.equals("ParametricElement.Quadrilateral")) {
       return new Quadrilateral();
     }
+    
+    if (s.equals("ParametricElement.QuadrilateralDiscreteCrack")) {
+      return new QuadrilateralDiscreteCrack();
+    }
 
     if (s.equals("SubParametricElement.Quadrilateral")) {
       return new Quadrilateral();
@@ -1774,6 +1783,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
     if (s.equals("Triangular.TriangularInterfaceElement")) {
       return new TriangularInterfaceElement();
+    }
+    if (s.equals("ParametricElement.TriangularDiscreteCrack")) {
+      return new TriangularDiscreteCrack();
     }
     if (s.equals("ParametricElement.Triangular")) {
       return new Triangular();
@@ -2358,4 +2370,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
   
   
+  @Override
+  public String toString() {
+    return "Element [label=" + label + ", info=" + info + ", incidence=" + incidence + ", analysisModel=" + analysisModel + ", globalAnalysisModel=" + globalAnalysisModel + ", constitutiveModel="
+        + constitutiveModel + ", shape=" + shape + ", problemDriver=" + problemDriver + ", degenerations=" + degenerations + ", elementValues=" + elementValues + ", isSplit=" + isSplit
+        + ", integrationPointType=" + integrationPointType + ", mfShape=" + mfShape + ", sd=" + sd + "]";
+  }
+
 }

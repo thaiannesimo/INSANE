@@ -65,6 +65,7 @@ public class VerticesStateComposer implements Composable {
   private LinkedList<Vertex> vertices;
   private VertexStateVisualizable vertexStateVisualizable;
   private VertexVisualizable vertexVisualizable;
+  private boolean isLabelOn;
   private MeshVisualizable meshVisualizable;
   private GLUT glut = new GLUT();
 
@@ -109,7 +110,7 @@ public class VerticesStateComposer implements Composable {
     String keyX = meshVisualizable.getXKey();
     String keyY = meshVisualizable.getYKey();
     String keyZ = meshVisualizable.getZKey();
-
+    
     verticesStateDraw = new ArrayList<Draw>();
     for (int i = 0; i < vertices.size(); i++) {
       Vertex vertex = this.vertices.get(i);
@@ -214,14 +215,12 @@ public class VerticesStateComposer implements Composable {
         pD.draw(gl);
       }
 
-      if (vertexVisualizable.isLabelOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX()), (float) (v.getCoords().getY()),
-            (float) (v.getCoords().getZ()));
+      if (this.getVisualizable().isLabelOn()) {
+        gl.glRasterPos3f((float) (v.getCoords().getX()), (float) (v.getCoords().getY()), (float) (v.getCoords().getZ()));
         glut.glutBitmapString(vertexVisualizable.getFontOpenGl(), ((Vertex) pD.getRepresents()).getId());
       }
 
-      if (((VertexVisualizable) vertexVisualizable).isCoordsOn()) {
-        
+      if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
         float x = (float) (v.getCoords().getX());
         float y = (float) (v.getCoords().getY());
         float z = (float) (v.getCoords().getZ());
@@ -229,7 +228,7 @@ public class VerticesStateComposer implements Composable {
         NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
         numberFormat.setMaximumFractionDigits(3);
 
-        gl.glRasterPos3f((float) (x ), (float) (y ), (float) z);
+        gl.glRasterPos3f((float) (x), (float) (y), (float) z);
         glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
             "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }

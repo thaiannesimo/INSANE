@@ -159,7 +159,6 @@ import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.text.DecimalFormat;

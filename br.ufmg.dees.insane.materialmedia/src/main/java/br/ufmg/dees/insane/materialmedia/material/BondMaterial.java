@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.Bond
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.EligehausenBondLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -762,8 +762,11 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
     IMatrix matrixRotZ = new IMatrix(3,3);
     Node nodeMax = new Node();
     //node cloud that contains only the nodes connected to the reference node by an edge
-    ArrayList<Node> nodeCloud = referenceElmNode.getArrayConnectedNodesList(Node.CONNECTED_NODES);
-    ArrayList<Node> crackTipCloud = this.getCrackTipCloud(referenceElmNode, nodeCloud);
+    ArrayList<Node> nodeCloud = referenceElmNode.getNode().getArrayConnectedNodesList(Node.CONNECTED_NODES);
+    ArrayList<Node> crackTipCloud = nodeCloud;
+    if(this.getPreviousNode().size()>=1){
+      crackTipCloud = this.getCrackTipCloud(referenceElmNode.getNode(), nodeCloud);
+    }
     //node of the cloud with the maximum value of degradation 
     nodeMax = this.getNodeMaxDegradation(crackTipCloud, referenceElmNode);
     this.setSingleCrackTipNode(nodeMax);
@@ -798,7 +801,7 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
       Node currentNode = nodeCloudIterator.next();
     //calculating sen and cos
       double deltaY = currentNode.getY() - referenceNode.getY();
-      double deltaX = currentNode.getX() - referenceNode.getX();
+      double deltaX = currentNode.getX() - referenceNode.getX();    
       double previousDeltaY = referenceNode.getY() - this.getPreviousNode().get(this.getNodeListPosition()).getY();
       double previousDeltaX = referenceNode.getX() - this.getPreviousNode().get(this.getNodeListPosition()).getX();
       /*double h = Math.sqrt(deltaX*deltaX + deltaY*deltaY);

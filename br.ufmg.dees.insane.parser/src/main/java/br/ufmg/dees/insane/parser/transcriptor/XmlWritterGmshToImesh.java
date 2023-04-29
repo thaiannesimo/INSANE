@@ -1,5 +1,4 @@
 package br.ufmg.dees.insane.parser.transcriptor;
-
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEdgeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshMeshTranscription;

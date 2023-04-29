@@ -297,6 +297,9 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
     strainTensor.setTensor(acv);
     cv.put(SlfiCmMazars.STRAIN_TENSOR, strainTensor);
 
+    
+    acv.trim(am.getNumberOfInternalVariables()-1, am.getNumberOfInternalVariables()-1);
+    
     Tensor strainEigenvalues = new Tensor(2);
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
     IMatrix values = r3.getD();

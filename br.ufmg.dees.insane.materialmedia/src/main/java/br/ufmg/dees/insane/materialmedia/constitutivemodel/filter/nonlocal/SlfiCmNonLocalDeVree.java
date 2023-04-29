@@ -91,6 +91,9 @@ public class SlfiCmNonLocalDeVree extends SlfiCmDeVree implements Serializable, 
     for (int i = 0; i < degenerations.size(); i++) {
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
+      
+      
+      
 
       double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmDeVree.EQUIVALENT_STRAIN);
 

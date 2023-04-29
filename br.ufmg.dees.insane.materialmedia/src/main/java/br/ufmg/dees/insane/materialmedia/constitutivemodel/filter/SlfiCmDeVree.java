@@ -50,6 +50,12 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
+  
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+
+  /** The strain eigenvalues matrix. */
+  public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
 
   /** Constructs this Constitutive Model. */
   public SlfiCmDeVree() {
@@ -336,6 +342,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
     double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmDeVree.KAPPA, k0);
+    
+    previous.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
 
     cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
     cv.put(SlfiCmDeVree.SDAMAGE, 0.0);
@@ -347,6 +355,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     cv.put(SlfiCmDeVree.KAPPA, k0);
 
     cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    
+    cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, new IVector(2));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -366,6 +376,10 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.KAPPA, cv.get(SlfiCmDeVree.KAPPA));
     previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL)); ///////
     previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
+    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); 
+    previous.put(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES, cv.get(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES));
+    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); 
+    previous.put(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES, cv.get(SlfoCmSoDamageDeBorstFilter.DIRECTION_COSINES));
   }
 
 }

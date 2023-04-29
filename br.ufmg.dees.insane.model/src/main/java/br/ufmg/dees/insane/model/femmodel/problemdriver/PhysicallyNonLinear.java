@@ -57,7 +57,7 @@ public class PhysicallyNonLinear extends Parametric {
 
   @Override
   public String getLabel() {
-    return "PhysicallyNonLinear";
+    return this.getClass().getSimpleName();
   }
 
   @Override

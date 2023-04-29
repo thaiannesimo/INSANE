@@ -26,12 +26,13 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
+import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
+import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -46,6 +47,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+import java.util.ArrayList;
 
 /**
  * Assembler is the class responsible for assembling the matrix.
@@ -878,7 +881,28 @@ public interface Assembler {
         } else {
           return new BemImplicit();
         }
-      } else if (m instanceof FemModel) {
+      } else if (m instanceof FemModelDiscreteCrackCohesive) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new FemAssemblerSparseDiscreteCrack();
+          default:
+            return new FemAssemblerDiscreteCrack();
+        }
+      } else if (m instanceof FemModelNonLocalBrittle) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new NonLocalFemAssemblerSparseDiscreteCrack();
+          default:
+            return new FemAssemblerDiscreteCrack();
+        }
+      } else if (m instanceof FemModelDiscreteCrackBrittle) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new FemAssemblerSparseDiscreteCrack();
+          default:
+            return new FemAssemblerDiscreteCrack();
+        }
+      }  else if (m instanceof FemModel && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelDiscreteCrackCohesive) && !(m instanceof FemModelNonLocalBrittle)) {
         switch (solverType) {
           case SkylineLdlt:
             return new FemAssemblerSkyline();

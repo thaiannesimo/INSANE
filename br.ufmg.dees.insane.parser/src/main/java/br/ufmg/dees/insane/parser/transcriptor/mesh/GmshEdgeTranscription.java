@@ -1,5 +1,4 @@
 package br.ufmg.dees.insane.parser.transcriptor.mesh;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

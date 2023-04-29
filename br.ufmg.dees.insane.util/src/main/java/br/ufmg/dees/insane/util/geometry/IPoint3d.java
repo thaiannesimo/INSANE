@@ -247,23 +247,13 @@ public class IPoint3d implements Serializable, Cloneable {
     return (this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
   }
 
- // @Override 
-  /*public int hashCode() {
-    int hash = 7;
-    hash = 31 * hash + (int) this.getX();
-    hash = 31 * hash + (int) this.getY();
-    hash = 31 * hash + (int) this.getZ();
-    return hash;
-  }*/
-
   @Override
   public Object clone() {
-    try {
-      IPoint3d newP3d = (IPoint3d) super.clone();
+      double x = this.getX();
+      double y = this.getY();
+      double z = this.getZ();
+      IPoint3d newP3d = new IPoint3d(x,y,z);
       return newP3d;
-    } catch (CloneNotSupportedException e) {
-      throw new Error("Clonning ERROR - This should never happen!");
-    }
   }
 
   /**

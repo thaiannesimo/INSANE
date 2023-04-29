@@ -262,6 +262,7 @@
         <xs:element minOccurs="0" ref="StepFlag" />
         <xs:element minOccurs="0" ref="NonLocalParameters" />
         <xs:element minOccurs="0" ref="ContinuousDiscontinuousParameters" />
+        <xs:element minOccurs="0" ref="CrackPropagationCriterion" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
@@ -367,7 +368,7 @@
       <xs:sequence>
         <xs:element minOccurs="1" ref="CrackCriterion" />
         <xs:element minOccurs="1" ref="CrackLimit" />
-        <xs:element minOccurs="0" ref="SingleCrack" />
+        <xs:element minOccurs="0" ref="isSingleCrack" />
         <xs:element minOccurs="0" ref="CrackTipsNodes" />
         <xs:element minOccurs="1" ref="PropagationCriterion" />
         <xs:element minOccurs="0" ref="ElementsErosion" />
@@ -379,12 +380,62 @@
   
   <xs:element name="CrackCriterion" type="xs:int" />
   <xs:element name="CrackLimit" type="xs:double" />
-  <xs:element name="SingleCrack" type="xs:boolean" />
+  <xs:element name="isSingleCrack" type="xs:boolean" />
   <xs:element name="CrackTipsNodes" type="xs:string" />
     <xs:element name="PropagationCriterion" type="xs:int" />
   <xs:element name="ElementsErosion" type="xs:boolean" />
   <xs:element name="ErosionLimit" type="xs:double" />
   <xs:element name="ElementsCohesive" type="xs:boolean" />
+
+
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for Crack Propagation Criterion -->
+  <!-- ************************************************************************************************************************** -->
+ <xs:element name="CrackPropagationCriterion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="NodalCrack" />
+        <xs:element maxOccurs="unbounded" ref="ElementErosion" />
+        <xs:element maxOccurs="unbounded" ref="PropagationDirection" />
+        <xs:element maxOccurs="unbounded" ref="Cohesion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+ <xs:element name="NodalCrack">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SingleCrack" />
+        <xs:element maxOccurs="unbounded" ref="NucleationNode" />
+        <xs:element maxOccurs="unbounded" ref="MaxDamage" />
+        <xs:element maxOccurs="unbounded" ref="MaxStress" />
+        <xs:element maxOccurs="unbounded" ref="MaxStrain" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+ <xs:element name="SingleCrack" type="xs:string" />
+ <xs:element name="NucleationNode" type="xs:string" />
+ <xs:element name="MaxDamage" type="xs:string" />
+ <xs:element name="MaxStress" type="xs:string" />
+ <xs:element name="MaxStrain" type="xs:string" />
+
+ <xs:element name="ElementErosion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="MaxDamage" />
+        <xs:element maxOccurs="unbounded" ref="MaxStrain" />
+        <xs:element maxOccurs="unbounded" ref="Erosion2" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+ 
+<xs:element name="Erosion2" type="xs:string" />  
+
+<xs:element name="PropagationDirection" type="xs:string" />
+
+<xs:element name="Cohesion" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for LOCALIZATION_ANALYSIS -->

@@ -1,5 +1,4 @@
 package br.ufmg.dees.insane.parser.transcriptor;
-
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshMeshTranscription;
 import java.io.BufferedReader;
 import java.io.FileReader;
