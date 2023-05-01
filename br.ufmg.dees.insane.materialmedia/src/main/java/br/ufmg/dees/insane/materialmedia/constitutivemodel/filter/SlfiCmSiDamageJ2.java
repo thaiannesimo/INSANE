@@ -3,7 +3,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -55,6 +55,7 @@ public class SlfiCmSiDamageJ2 extends IsotropicConstitutiveModelFilter implement
   }
 
   double je = 0.5 * e.ijdotij(e).getValue();
+  
 
   Tensor dJeDe = e.scale(2.0);
   Tensor depsDeps = delta.ikvecjl(delta).add2(delta.ilvecjk(delta)).scale2(0.5);
@@ -156,7 +157,7 @@ public class SlfiCmSiDamageJ2 extends IsotropicConstitutiveModelFilter implement
     double curTDamage = (Double) cv.get(SlfiCmSiDamageJ2.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmSiDamageJ2.SDAMAGE);
 
-    double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmSiDamageJ2.KAPPA);
     double kprev = (Double) previous.get(SlfiCmSiDamageJ2.KAPPA);
 
@@ -168,13 +169,13 @@ public class SlfiCmSiDamageJ2 extends IsotropicConstitutiveModelFilter implement
 
     if (f <= 0.0 && Math.abs(kp) < tol && fp >= 0.0 && Math.abs(kcur - k0) <= tol) {
       // Elastic behavior
-      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
       System.out.println("elastic");
     } else if (Math.abs(f) < tol && kp >= 0.0 && Math.abs(fp) < tol || Math.abs(f) < tol && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
       System.out.println("loading with damage");
     } else if (f <= 0.0 && Math.abs(kp) < tol && fp < 0.0) {
       // Unloading
@@ -187,8 +188,8 @@ public class SlfiCmSiDamageJ2 extends IsotropicConstitutiveModelFilter implement
       curTDamage = prevSDamage;
       System.out.println("reload");
     } else {
-      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
       System.out.println("other");
     }
 
@@ -235,7 +236,7 @@ public class SlfiCmSiDamageJ2 extends IsotropicConstitutiveModelFilter implement
     previous.put(SlfiCmSiDamageJ2.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     previous.put(SlfiCmSiDamageJ2.LOADING_FUNCTION, 0.0);
-    double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmSiDamageJ2.KAPPA, k0);
 
     cv.put(SlfiCmSiDamageJ2.EQUIVALENT_STRAIN, 0.0);
