@@ -981,8 +981,8 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public void addLoading(LoadCombination lc, double time) {
-    this.initLoading();
-//  this.initLoading();//Natalia
+    
+//  this.initLoading();//Livia
 
     Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
     while (iterator.hasNext()) {
@@ -1194,8 +1194,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public void setLoading(LoadCase lcase, double time) {
-    this.initLoading();
-    //this.initLoading(); //Natalia
+    //this.initLoading(); Livia
 
     // Setting nodal loads
     HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
@@ -1205,8 +1204,8 @@ public class FemAssembler implements Assembler, Serializable {
       Node node = iter.next();
       DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
       dpv.scale(lcase.getValue(time));
-      node.initNodeValues(Node.DUAL_VARIABLE, dpv);
-      //node.addNodeValues(Node.DUAL_VARIABLE, dpv); //Natalia
+      //node.initNodeValues(Node.DUAL_VARIABLE, dpv); //livia
+      node.addNodeValues(Node.DUAL_VARIABLE, dpv); //Natalia
 
     }
     // Setting initial equivalent nodal loads
@@ -1474,8 +1473,8 @@ public class FemAssembler implements Assembler, Serializable {
       LoadCase lcase = ite.next();
       if (lcase.isIncremental()) {
         this.setLoading(lcase, 0.0);
-        efv = this.getEp();
-        //efv.add(this.getEp());//Natalia
+       // efv = this.getEp(); //livia
+        efv.add(this.getEp());//Natalia
 
         IVector aux = new IVector(this.getSizeOfXu());
         //aux.sub(this.getNp(), new IVector(this. getCupXp()));//need to be fixed to perform non linear analysis with prescribed displacements
@@ -1520,8 +1519,8 @@ public class FemAssembler implements Assembler, Serializable {
       LoadCase lcase = ite.next();
       if (!lcase.isIncremental()) {
         this.setLoading(lcase, time);
-        efv = this.getEp();
-        //efv.add(this.getEp()); //Natalia
+        //efv = this.getEp(); //livia
+        efv.add(this.getEp()); //Natalia
 
         IVector aux = new IVector(this.getSizeOfXu());
         aux.sub(this.getNp(), this.getCupXp());

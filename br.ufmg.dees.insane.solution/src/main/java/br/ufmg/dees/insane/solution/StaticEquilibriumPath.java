@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -46,20 +47,13 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousApproach;
-import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousApproachSparse;
-import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousPfApproach;
-import br.ufmg.dees.insane.assembler.FemAssemblerContinuousDiscontinuousPfApproachSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousApproach;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousApproachSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproach;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -135,7 +129,8 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     step.update();
     step.getAssembler().update();
     this.setCurrentStep(1);
-
+    
+    step.getAssembler().initLoading();
     step.getAssembler().addLoading(loadCombination);
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -154,7 +149,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     	  this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.step.setConstantLoad(this.getAssembler().setConstantLoad()); 
           //testing push
-      }
+      } else {
+          this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+          IVector constatLoad = this.getAssembler().setConstantLoad();
+          this.step.setConstantLoad(constatLoad);
+        }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
       if(this.getCurrentStep() == 10) {

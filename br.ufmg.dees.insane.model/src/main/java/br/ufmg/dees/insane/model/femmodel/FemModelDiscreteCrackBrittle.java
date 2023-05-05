@@ -1257,13 +1257,6 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
       double teta = 0.0;
 
       if (first[index]) {
-        PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-        IVector direction = (IVector) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DIRECTION_COSINES);
-
-        double senAux = direction.getElement(1);
-        double cosAux = direction.getElement(0);
-        angle = getAngle(senAux, cosAux);
-        
         referenceAngle[index] = angle;
         teta = referenceAngle[index];
       } else {

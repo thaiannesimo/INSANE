@@ -73,6 +73,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
     step.getAssembler().update();
     this.setCurrentStep(1);
 
+    step.getAssembler().initLoading();
     step.getAssembler().addLoading(loadCombination);
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());

@@ -216,6 +216,19 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    
+    double damage = (Double) cv.get(SlfiCmDeVree.SDAMAGE);
+    if(damage == 0) {
+     
+      IVector direction = new IVector(2);
+      double[] dc = {ev.getElement(0,0),ev.getElement(0,1)};
+      direction.set(dc);
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, direction);
+
+    } else {
+      cv.put(UnifiedConstitutiveModelFilter.DIRECTION_COSINES, previous.get(UnifiedConstitutiveModelFilter.DIRECTION_COSINES));
+    }
+    
     Tensor stressTensor = computeStress(am, mat, cv);
     cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
