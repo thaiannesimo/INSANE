@@ -920,7 +920,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
  //       if (coordX == 100.0 && nodeList.size() == 4) {//interface lado esquerdo
  //       if (coordX == 60.0 && nodeList.size() == 4) {//interface lado esquerdo MFN
  //         if (coordX == 200.0 && nodeList.size() == 8) {         
-        if (coordX == 165.0 && nodeList.size() == 4) { //Modelo com chapa global reduzindo
+        if (coordX == 180.0 && nodeList.size() == 4) { //Modelo com chapa global reduzindo
  //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);

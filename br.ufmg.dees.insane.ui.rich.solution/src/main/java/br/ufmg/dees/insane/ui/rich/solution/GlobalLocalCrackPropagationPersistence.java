@@ -27,14 +27,14 @@ import java.util.ArrayList;
 
 public class GlobalLocalCrackPropagationPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
-//  static String glsmType = "CoupleGlobalLocalSimulationManager";
+//  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
+  static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   //static final String ROOT_PATH = "C:\\Users\\loren\\Documents\\DEES\\Doutorado\\Testes\\ModeloTrinca\\Gabi\\Global";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoChapaGlobal\\5elementosChapa";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\CompletoChapaTamanho25TrincaInclinada75";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\PlacaCompRefinadoSoLocalSGFEMTamanho3Radius2_teste";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoChapaGlobal\\12elementosChapa";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\CompletoChapaTamanho25TrincaInclinada25";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E15);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -177,30 +177,30 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
- //   IPoint3d firstPoint = new IPoint3d(152.5, 40.0, 0.0);
-    IPoint3d firstPoint = new IPoint3d(30.0, 270.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(152.5, 40.0, 0.0); //viga
+//    IPoint3d firstPoint = new IPoint3d(30.0, 270.0, 0.0); //Portico
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = -1.24904;
-//    double firstTheta = 1.570796327;
+//    double firstTheta = -0.3217506;//Portico
+    double firstTheta = 1.570796327;//viga
 //    double firstTheta = 5.49778714378214;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
- //   IPoint3d secondPoint = new IPoint3d(152.5, 23.5, 0.0);
-    IPoint3d secondPoint = new IPoint3d(27.6667, 277.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(152.5, 24.0, 0.0);//viga
+//    IPoint3d secondPoint = new IPoint3d(22.0, 272.666667, 0.0);//Portico
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     //double secondTheta = 0.0;
-//    double secondTheta = 4.71238898038;
-    double secondTheta = 1.89254;
+    double secondTheta = 4.71238898038;//viga
+//    double secondTheta = 2.819842;//Portico
  //   double secondTheta = 2.64765;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
 
-    double interactIntegRadiusMultiplier = 2.0;
+    double interactIntegRadiusMultiplier = 1.0;
     //double interactIntegRadiusMultiplier = 1.5;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
@@ -230,7 +230,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setOnlyODenrichments(onlyOD);
     
     //Local com trinca maior
-    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layer");
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layer");
     this.simulationManager.setMinimalGlEnrichment(true); //enriquecer glogal com menos nós
   } // end setUp
 
