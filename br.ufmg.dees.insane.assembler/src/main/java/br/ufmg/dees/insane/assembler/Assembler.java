@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -35,6 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
@@ -47,8 +50,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-
-import java.util.ArrayList;
 
 /**
  * Assembler is the class responsible for assembling the matrix.
@@ -772,6 +773,26 @@ public interface Assembler {
      * @throws Exception exception in case 
      */
     public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
+    	
+        if ((m instanceof NonLocalFemModelContinuousDiscontinuousDiscreteCrack) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse();
+              default:
+                return new NonLocalFemAssemblerContinuousDiscontinuousPfApproachSparse(); 
+            }
+                    
+          } //test 16/05/2023
+        
+        if ((m instanceof NonLocalFemModelContinuousDiscontinuousDiscreteCrack) && (m.getProblemDriver() instanceof PhysicallyNonLinear)) {
+            switch (solverType) {
+              case SuiteSparse:
+                return new NonLocalFemAssemblerContinuousDiscontinuousApproachSparse();
+              default:
+                return new NonLocalFemAssemblerContinuousDiscontinuousApproach(); 
+            }
+                    
+          } //test 12/05/2023
     	
         if ((m instanceof NonLocalFemModelContinuousDiscontinuousApproach) && (m.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear)) {
             switch (solverType) {

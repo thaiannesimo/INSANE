@@ -48,11 +48,27 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class FemModelDiscreteCrackCohesive extends FemModel {
+public class FemModelDiscreteCrackCohesive extends FemModel implements DiscreteCrack {
 
-  /**
-   * 
-   */
+	   /**
+	   * This parameter informs the limit value that informs a crack nucleation
+	   */
+	  private double crackLimitValue;
+	  
+	  /**
+	   * This integer informs the crack nucleation criteria
+	   * 1 - damage
+	   * 2 - phase-field
+	   */
+	  private int nucleationCriteria;
+	  
+	  /**
+	   * This integer informs the degradation calculus method   
+	   * 1 - maximum value
+	   * 2 - average 
+	   */
+	  private int degradationCalculus;
+	  
   private static final long serialVersionUID = 1L;
 
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
@@ -567,5 +583,109 @@ public class FemModelDiscreteCrackCohesive extends FemModel {
     }
 
   }
+
+@Override
+public void setMaxDamageErosion(boolean isMaxDamageErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setMaxStrainErosion(double maxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setErosion2(boolean isErosion2) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setPropagDirection(int propagDirection) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setNucleatioNode(String[] nucleantionNodes) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setSingleCrack(boolean isSingle) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setMaxStrainErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setCohesion(Boolean cohesion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public String[] getNucleatioNode() {
+	// TODO Auto-generated method stub
+	return null;
+}
+
+@Override
+public int getPropagDirection() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+/** This methods sets the integer that informs the nucleation criteria into the model
+ * 1 - damage
+ * 2 - phase-field
+ * @param nucleationCriteria
+ */
+public void setNucleationCriteria(int nucleationCriteria) {
+	this.nucleationCriteria = nucleationCriteria;
+}
+
+/** This method return the model crack nucleation criteria
+ * 1 - damage
+ * 2 - phase-field
+ * @return nucleationCriteria
+ */
+public int getNucleationCriteria() {
+	return this.nucleationCriteria;
+}
+
+/** This methods sets the way the degradation variable will be calculate
+ * 1 - maximum value
+ * 2 - average
+ * @param degradationCalculus
+ */
+public void setDegradationCalculus(int degradationCalculus) {
+	this.degradationCalculus = degradationCalculus;
+}
+
+/** This method return the degradation calculus selected
+ * 1 - maximum value
+ * 2 - average
+ * @return degradationCalculus
+ */
+public int getDegradationCalculus() {
+	return this.degradationCalculus;
+}
+
+public double getCrackLimitValue() {
+	return crackLimitValue;
+}
+
+public void setCrackLimitValue(double crackLimitValue) {
+	this.crackLimitValue = crackLimitValue;
+}
 
 }

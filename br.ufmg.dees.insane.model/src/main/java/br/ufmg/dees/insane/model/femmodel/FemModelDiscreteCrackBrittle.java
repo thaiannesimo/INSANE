@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-public class FemModelDiscreteCrackBrittle extends FemModel {
+public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCrack {
 
   /**
    * 
@@ -62,8 +62,28 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
 
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
+  
+  /**
+   * This integer informs the crack nucleation criteria
+   * 1 - damage
+   * 2 - phase-field
+   */
+  private int nucleationCriteria;
+  
+  /**
+   * This integer informs the degradation calculus method   
+   * 1 - maximum value
+   * 2 - average 
+   */
+  private int degradationCalculus;
+  
+  
+   /**
+   * This parameter informs the limit value that informs a crack nucleation
+   */
+  private double crackLimitValue;
 
-  private int nodalCont = 0;
+private int nodalCont = 0;
   private int elementCont = 0;
   private ArrayList<Node> crackNodes = new ArrayList<Node>();
   private ArrayList<ElementNode> newNodes = new ArrayList<ElementNode>();
@@ -1920,5 +1940,55 @@ public class FemModelDiscreteCrackBrittle extends FemModel {
   public void setMaxStrainErosion(double maxStrainErosion) {
     this.maxStrainErosion = maxStrainErosion;
   }
+
+@Override
+public void setCohesion(Boolean cohesion) {
+	// TODO Auto-generated method stub
+	
+}
+
+/** This methods sets the integer that informs the nucleation criteria into the model
+ * 1 - damage
+ * 2 - phase-field
+ * @param nucleationCriteria
+ */
+public void setNucleationCriteria(int nucleationCriteria) {
+	this.nucleationCriteria = nucleationCriteria;
+}
+
+/** This method return the model crack nucleation criteria
+ * 1 - damage
+ * 2 - phase-field
+ * @return nucleationCriteria
+ */
+public int getNucleationCriteria() {
+	return this.nucleationCriteria;
+}
+
+/** This methods sets the way the degradation variable will be calculate
+ * 1 - maximum value
+ * 2 - average
+ * @param degradationCalculus
+ */
+public void setDegradationCalculus(int degradationCalculus) {
+	this.degradationCalculus = degradationCalculus;
+}
+
+/** This method return the degradation calculus selected
+ * 1 - maximum value
+ * 2 - average
+ * @return degradationCalculus
+ */
+public int getDegradationCalculus() {
+	return this.degradationCalculus;
+}
+
+public double getCrackLimitValue() {
+	return crackLimitValue;
+}
+
+public void setCrackLimitValue(double crackLimitValue) {
+	this.crackLimitValue = crackLimitValue;
+}
 
 }

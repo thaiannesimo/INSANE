@@ -25,6 +25,39 @@
  */
 
 package br.ufmg.dees.insane.persistence;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -195,13 +228,14 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.DiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproach;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousApproach;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -392,40 +426,6 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -567,6 +567,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillContinuousDiscontinuousParametersFromFile(fileName);
+      }
+    if (model instanceof NonLocalFemModelContinuousDiscontinuousDiscreteCrack) {
+        fillCrackPropagationCriterion(fileName);
       }
     if (model instanceof FemModelNonLocalBrittle) {
       fillNonLocalBrittleParametersFromFile(fileName);
@@ -1913,7 +1916,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
-            model = new NonLocalFemModelContinuousDiscontinuousApproach(); 
+            model = new NonLocalFemModelContinuousDiscontinuousDiscreteCrack(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousDiscreteCrack")) {
+            model = new NonLocalFemModelContinuousDiscontinuousDiscreteCrack(); 
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackCohesive")) {
           model = new FemModelDiscreteCrackCohesive();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelDiscreteCrackBrittle")) {
@@ -2051,13 +2056,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<NodalCrack ...>"
       OMElement nodalcrackElement = cpcElement.getFirstChildWithName(new QName(ns, "NodalCrack"));
       if (!(nodalcrackElement == null)) {
+    	  
+	  // Read "<NucleationCriteria ...>"
+	  OMElement nucleationElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationCriteria"));
+      if (!(nucleationElement == null)) {
+	    text = nucleationElement.getText().trim();
+	    ((DiscreteCrack) this.model).setNucleationCriteria(Integer.parseInt(text));
+	  }
+      
+	  // Read "<NucleationCriteria ...>"
+	  OMElement degradationCalculusElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "DegradationCalculus"));
+      if (!(degradationCalculusElement == null)) {
+	    text = degradationCalculusElement.getText().trim();
+	    ((DiscreteCrack) this.model).setDegradationCalculus(Integer.parseInt(text));
+	  }
 
         OMElement singlecrackElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
         if (!(singlecrackElement == null)) {
           text = singlecrackElement.getText().trim();
 
           boolean isSingle = Boolean.parseBoolean(text);
-          ((FemModelDiscreteCrackBrittle) this.model).setSingleCrack(isSingle);
+          ((DiscreteCrack) this.model).setSingleCrack(isSingle);
         }
 
         OMElement nucleationNodeElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationNode"));
@@ -2070,7 +2089,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String s = stk.nextToken();
             nucleantionNodes[i] = s.trim();
           }
-          ((FemModelDiscreteCrackBrittle) this.model).setNucleatioNode(nucleantionNodes);
+          ((DiscreteCrack) this.model).setNucleatioNode(nucleantionNodes);
+        }
+        
+        OMElement crackLimitElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "CrackLimitValue"));
+        if (!(crackLimitElement == null)) {
+          text = crackLimitElement.getText().trim();
+
+          double crackLimitValue = Double.parseDouble(text);
+          ((DiscreteCrack) this.model).setCrackLimitValue(crackLimitValue);
         }
 
         OMElement maxDamageElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "MaxDamage"));
@@ -2109,7 +2136,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
           isMaxDamageErosion = (Boolean.parseBoolean(stk.nextToken()));
           maxDamageErosion = (Double.parseDouble(stk.nextToken()));
-          ((FemModelDiscreteCrackBrittle) this.model).setMaxDamageErosion(isMaxDamageErosion);
+          ((DiscreteCrack) this.model).setMaxDamageErosion(isMaxDamageErosion);
         }
 
         OMElement strainErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
@@ -2118,8 +2145,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
           isMaxStrainErosion = (Boolean.parseBoolean(stk.nextToken()));
           maxStrainErosion = (Double.parseDouble(stk.nextToken()));
-          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(isMaxStrainErosion);
-          ((FemModelDiscreteCrackBrittle) this.model).setMaxStrainErosion(maxStrainErosion);
+          ((DiscreteCrack) this.model).setMaxStrainErosion(isMaxStrainErosion);
+          ((DiscreteCrack) this.model).setMaxStrainErosion(maxStrainErosion);
         }
 
         OMElement erosion2Element = elmErosionElement.getFirstChildWithName(new QName(ns, "Erosion2"));
@@ -2127,7 +2154,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           text = erosion2Element.getText().trim();
 
           boolean isErosion2 = Boolean.parseBoolean(text);
-          ((FemModelDiscreteCrackBrittle) this.model).setErosion2(isErosion2);
+          ((DiscreteCrack) this.model).setErosion2(isErosion2);
         }
 
       }
@@ -2137,7 +2164,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(propagDirectionElement == null)) {
         text = propagDirectionElement.getText().trim();
         int propagDirection = Integer.parseInt(text);
-        ((FemModelDiscreteCrackBrittle) this.model).setPropagDirection(propagDirection);
+        ((DiscreteCrack) this.model).setPropagDirection(propagDirection);
         ;
       }
 
@@ -2146,7 +2173,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(cohesionElement == null)) {
         text = cohesionElement.getText().trim();
         Boolean cohesion = Boolean.parseBoolean(text);
-        ((FemModelDiscreteCrackBrittle) this.model).setCohesion(cohesion);
+        ((DiscreteCrack) this.model).setCohesion(cohesion);
       }
 
     } catch (Exception e) {
