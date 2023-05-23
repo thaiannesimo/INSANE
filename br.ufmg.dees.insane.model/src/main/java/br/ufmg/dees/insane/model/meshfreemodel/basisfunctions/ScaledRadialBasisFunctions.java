@@ -116,6 +116,7 @@ public abstract class ScaledRadialBasisFunctions extends RadialBasisFunctions {
 
 		//Evaluation of the scaling parameter
 		double minRadius = this.getMinNodalDistance();
+		//double maxRadius = this.getMaxNodalDistance();
 
 		//Evaluation of the radial functions
 		ListIterator<MeshfreeNode> centralpoints = this.getCenters().listIterator();

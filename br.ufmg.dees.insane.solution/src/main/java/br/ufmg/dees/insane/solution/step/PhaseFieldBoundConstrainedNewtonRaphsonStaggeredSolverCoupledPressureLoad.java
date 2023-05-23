@@ -26,18 +26,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
       dxp = new IVector(x.getSize());
       dxq = new IVector(x.getSize());
       
-      ProblemDriver probDriver = assembler.getModel().getElement("1").getProblemDriver();
-      
       if (this.stepCount==0) {
-        initialLoad = getProportionalLoad();
-        
-    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
-    	
-    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
-    	auxPressure = new IVector(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse)assembler).getPressureLoad());
-    	this.convergePhaseField();
-    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
-        
+        initialLoad = getProportionalLoad();         
         r = new IVector(initialLoad);
       } else {
         r = new IVector(x.getSize());
@@ -45,10 +35,9 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
       
       //r = new IVector(initialLoad);
       r.add(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-      aux = new IVector(x.getSize()); //apply PressureLoad as ProportionalLoad
-      //aux.add(initialLoad,((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-      aux.add(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-      this.setProportionalLoad(aux); //apply PressureLoad as ProportionalLoad
+      aux = new IVector(x.getSize()); 
+      aux.add(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse) assembler).getPressureLoad()); 
+      this.setProportionalLoad(aux); 
       
       r.scale(loadFactorTotal);
       

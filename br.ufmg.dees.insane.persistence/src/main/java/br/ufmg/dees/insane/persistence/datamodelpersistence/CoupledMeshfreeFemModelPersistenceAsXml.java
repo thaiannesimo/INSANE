@@ -967,6 +967,13 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
                 if (factorDecayRate != null) {
                   ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setFactorDecayRate(Double.parseDouble(factorDecayRate));
                 }
+                
+                String ratiol0h = meshfreeArea.getAttributeValue(new QName(null, "ratiol0h")).trim();
+                if (ratiol0h != null) {
+                  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setRatiol0h(Integer.valueOf(ratiol0h));
+                } else {
+                  ((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).setRatiol0h(0);
+                }
               }
             }
           }

@@ -59,6 +59,7 @@ public class ScaledRadialBasisFunctions2D extends ScaledRadialBasisFunctions {
 
 		//Evaluation of the scaling parameter
 		double minRadius = this.getMinNodalDistance();
+		//double maxRadius = this.getMaxNodalDistance();
 
 		//Initialization of the matrix of derivatives
 		IMatrix df = new IMatrix(this.getCenters().size(), 2);
