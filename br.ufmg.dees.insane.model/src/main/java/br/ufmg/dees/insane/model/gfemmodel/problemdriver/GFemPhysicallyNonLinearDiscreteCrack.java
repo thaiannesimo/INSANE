@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -129,8 +130,10 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector crackOpening = ((GFemElementDiscreteCrack) e).getCrackOpening(naturalCoords, keys.get(i));
 	        Representation representation = degeneration.getRepresentation();
-	        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
-	            degeneration.getMaterial(), representation.getConstitutiveVariables());
+//	        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
+//	            degeneration.getMaterial(), representation.getConstitutiveVariables());
+	         IMatrix tLocal = ((CrackingConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
+	              degeneration.getMaterial(), representation.getConstitutiveVariables());
 	        IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
 
 	        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords,
@@ -214,8 +217,10 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
 	        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 	        IVector crackOpening = ((GFemElementDiscreteCrack) e).getCrackOpening(naturalCoords, keys.get(i));
 	        Representation representation = degeneration.getRepresentation();
-	        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
-	            degeneration.getMaterial(), representation.getConstitutiveVariables());
+//	        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
+//	            degeneration.getMaterial(), representation.getConstitutiveVariables());
+	         IMatrix tLocal = ((CrackingConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
+	              degeneration.getMaterial(), representation.getConstitutiveVariables());
 	        IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
 
 	        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords,
