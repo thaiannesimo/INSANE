@@ -45,290 +45,297 @@ import java.util.ListIterator;
  */
 public class GFemModelDiscreteCrack extends GFemModel {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private DataManagerElementNeighborhood manager;
+  private DataManagerElementNeighborhood manager;
 
-	/** This FemModel's discontinuity by GFEM list. */
-	private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-	private final ArrayList<LefmCrackGrowthByGfem> discontinuities1 = new ArrayList<LefmCrackGrowthByGfem>();
+  /** This FemModel's discontinuity by GFEM list. */
+  private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
+  private final ArrayList<LefmCrackGrowthByGfem> discontinuities1 = new ArrayList<LefmCrackGrowthByGfem>();
 
-	/** DiscontinuityType. */
-	private String discontinuityType;
-	
+  /** DiscontinuityType. */
+  private String discontinuityType;
+
   /** This Model's NumericalIntegrationDataManager. */
   private NumericalIntegrationDataManager NumericalIntegrationDataManager;
 
-	/**
-	 * Variable that sets if nucleation phenomena, introduction and propagation of
-	 * cracks must be evaluated during the analysis.
-	 */
-	private boolean withCrackPropagation = false;
+  /**
+   * Variable that sets if nucleation phenomena, introduction and propagation of
+   * cracks must be evaluated during the analysis.
+   */
+  private boolean withCrackPropagation = false;
 
-	/**
-	 * Determines if the simulation of a cohesive crack is made under GFEM approach
-	 * or SGFEMs
-	 */
+  /**
+   * Determines if the simulation of a cohesive crack is made under GFEM
+   * approach or SGFEMs
+   */
 
-	private String cohesiveCrackMethodApproach;
+  private String cohesiveCrackMethodApproach;
 
-	/**
-	 * Determines if the Standard or Linear Heaviside function is used for
-	 * simulating a cohesive crack
-	 */
+  /**
+   * Determines if the Standard or Linear Heaviside function is used for
+   * simulating a cohesive crack
+   */
 
-	private String cohesiveCrackHeavisideApproach;
+  private String cohesiveCrackHeavisideApproach;
 
-	/**
-	 * Variable that sets, in the case of nucleation and crack propagation, if only
-	 * one crack will be nucleated.
-	 */
-	private boolean onlyOneCrack = false;
-	
-	private double crackIncrement = 0.0;
-	
-	public GFemModelDiscreteCrack() {
+  /**
+   * Variable that sets, in the case of nucleation and crack propagation, if
+   * only one crack will be nucleated.
+   */
+  private boolean onlyOneCrack = false;
 
-	}
+  /**
+   * Defines the crack increment size
+   */
 
-	/**
-	 * This method evaluate a crack propagation. Since in a generic case a crack can
-	 * propagate through both tips, there are some cases to consider after the call
-	 * of the method update. If the discontinuity that is propagating is the first
-	 * crack segment, both tips are checked and two new crack segments are
-	 * initialized with a constructor from DiscontinuityByGfem. Otherwise, the
-	 * method checks if the propagation occurs in the last or in the first point,
-	 * and creates as well a new object DiscontinuityByGfem. Those objects are added
-	 * to the model's discontinuities list.
-	 * @throws Exception 
-	 */
+  private double crackIncrement = 0.0;
 
-	private void evaluateCracksPropagation() throws Exception {
-		boolean isFirstCrackSeg;
-		boolean isLastCrackSeg;
-		for (int i = 0; i < discontinuities.size(); i++) {
-//			discontinuities.get(i).update();
-			if (discontinuities.get(i).isThisTheFirstCrackSegment()
-					|| discontinuities.get(i).isThisTheLastCrackSegment()) {
-				isFirstCrackSeg = discontinuities.get(i).isThisTheFirstCrackSegment();
-				isLastCrackSeg = discontinuities.get(i).isThisTheLastCrackSegment();
-				discontinuities.get(i).update();
-				if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg
-						&& discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
-					IPoint3d firstPoint1 = discontinuities.get(i).getNextFirstPoint();
-					IPoint3d lastPoint1 = discontinuities.get(i).getFirstPoint();
-					IPoint3d firstPoint2 = discontinuities.get(i).getLastPoint();
-					IPoint3d lastPoint2 = discontinuities.get(i).getNextLastPoint();
-					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
-							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-							firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
-							discontinuities.get(i).getNextFirstTheta0(), 0.0,
-							discontinuities.get(i).getNextFirstReferenceElement()));
-					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
-							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-							firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-							discontinuities.get(i).getNextLastTheta0(),
-							discontinuities.get(i).getNextLastReferenceElement()));
+  /**
+   * Promotes coupling with cohesive law through the considerations: actual ft =
+   * ft * (1 - D); actual Gf = Gf * (1 - D); where D is the current damage at an
+   * element where the nucleation or the propagation is accused.
+   */
 
-				} else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
-					IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
-					IPoint3d lastPoint = discontinuities.get(i).getFirstPoint();
-					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
-							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
-							discontinuities.get(i).getNextFirstTheta0(), 0.0,
-							discontinuities.get(i).getNextFirstReferenceElement()));
-				} else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
-					IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
-					IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
-					discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(),
-							discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-							firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach,
-							discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-							discontinuities.get(i).getNextLastTheta0(),
-							discontinuities.get(i).getNextLastReferenceElement()));
-				}
-			}
-		}
-	}
+  private double currentDamageForCohesiveLaw = 0.0;
+  
+  /**
+   * For transition of C-D models
+   */
 
-	/**
-	 * Method responsible for evaluating the cracks nucleation phenomenon.
-	 * @throws Exception 
-	 */
-	private void evaluateCracksNucleation() throws Exception {
-		ListIterator<Element> elements = this.getElementsList().listIterator();
-		while (elements.hasNext()) {
-			Element elm = elements.next();
-			if (!((GFemElementDiscreteCrack) elm).isSplit()) {
-				if (((GFemElementDiscreteCrack) elm).checksStrainLocalization()) {
-					this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm,
-							cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach));
-					if (onlyOneCrack) {
-						break;
-					}
-				}
-			}
-		}
-	}
+  private double criticalEquivalentStrain = 0.0;
 
-	public String getDiscontinuityType() {
-		return discontinuityType;
-	}
+  public GFemModelDiscreteCrack() {
 
-	public void setDiscontinuityType(String discontinuityType) {
-		this.discontinuityType = discontinuityType;
-		// this.element.setDiscontinuityType(discontinuityType);
-	}
+  }
 
-	/**
-	 * Returns the discontinuities.
-	 * 
-	 * @return the discontinuities
-	 */
-	public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
-		return discontinuities;
-	}
+  /**
+   * This method evaluate a crack propagation. Since in a generic case a crack
+   * can propagate through both tips, there are some cases to consider after the
+   * call of the method update. If the discontinuity that is propagating is the
+   * first crack segment, both tips are checked and two new crack segments are
+   * initialized with a constructor from DiscontinuityByGfem. Otherwise, the
+   * method checks if the propagation occurs in the last or in the first point,
+   * and creates as well a new object DiscontinuityByGfem. Those objects are
+   * added to the model's discontinuities list.
+   * @throws Exception
+   */
 
-	/**
-	 * Returns the discontinuities1.
-	 * 
-	 * @return the discontinuities1
-	 */
-	public ArrayList<LefmCrackGrowthByGfem> getDiscontinuities1() {
-		return discontinuities1;
-	}
+  private void evaluateCracksPropagation() throws Exception {
+    boolean isFirstCrackSeg;
+    boolean isLastCrackSeg;
+    for (int i = 0; i < discontinuities.size(); i++) {
+      // discontinuities.get(i).update();
+      if (discontinuities.get(i).isThisTheFirstCrackSegment() || discontinuities.get(i).isThisTheLastCrackSegment()) {
+        isFirstCrackSeg = discontinuities.get(i).isThisTheFirstCrackSegment();
+        isLastCrackSeg = discontinuities.get(i).isThisTheLastCrackSegment();
+        discontinuities.get(i).update();
+        if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg && discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
+          IPoint3d firstPoint1 = discontinuities.get(i).getNextFirstPoint();
+          IPoint3d lastPoint1 = discontinuities.get(i).getFirstPoint();
+          IPoint3d firstPoint2 = discontinuities.get(i).getLastPoint();
+          IPoint3d lastPoint2 = discontinuities.get(i).getNextLastPoint();
+          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+              firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+              discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
+          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+              firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+              discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
 
-	/**
-	 * setWithCrackPropagation.
-	 * 
-	 * @param withCrackPropagation the withCrackPropagation to set
-	 */
-	public void setWithCrackPropagation(boolean withCrackPropagation) {
-		this.withCrackPropagation = withCrackPropagation;
-	}
+        } else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
+          IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
+          IPoint3d lastPoint = discontinuities.get(i).getFirstPoint();
+          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1), firstPoint,
+              lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+              discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
+        } else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
+          IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
+          IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
+          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1), firstPoint,
+              lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+              discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
+        }
+      }
+    }
+  }
 
-	/**
-	 * isWithCrackPropagation.
-	 * 
-	 * @return the withCrackPropagation
-	 */
-	public boolean isWithCrackPropagation() {
-		return withCrackPropagation;
-	}
+  /**
+   * Method responsible for evaluating the cracks nucleation phenomenon.
+   * @throws Exception
+   */
+  private void evaluateCracksNucleation() throws Exception {
+    ListIterator<Element> elements = this.getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element elm = elements.next();
+      if (!((GFemElementDiscreteCrack) elm).isSplit()) {
+        if (((GFemElementDiscreteCrack) elm).checksStrainLocalization()) {
+          this.currentDamageForCohesiveLaw = ((GFemElementDiscreteCrack) elm).getCurrentDamageForCohesiveLaw();
+          this.criticalEquivalentStrain = ((GFemElementDiscreteCrack) elm).getCriticalEquivalentStrain();
+          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach));
+          if (onlyOneCrack) {
+            break;
+          }
+        }
+      }
+    }
+  }
 
-	/**
-	 * setOnlyOneCrack.
-	 * 
-	 * @param onlyOneCrack the onlyOneCrack to set
-	 */
-	public void setOnlyOneCrack(boolean onlyOneCrack) {
-		this.onlyOneCrack = onlyOneCrack;
-	}
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
 
-	/**
-	 * isOnlyOneCrack.
-	 * 
-	 * @return the onlyOneCrack
-	 */
-	public boolean isOnlyOneCrack() {
-		return onlyOneCrack;
-	}
-	
-	/**
-	 * @return string that identifies the method used to simulate cohesive crack
-	 *         model (GFEM or SGFEM)
-	 */
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+    // this.element.setDiscontinuityType(discontinuityType);
+  }
 
-	public String getCohesiveCrackMethodApproach() {
-		return cohesiveCrackMethodApproach;
-	}
+  /**
+   * Returns the discontinuities.
+   * 
+   * @return the discontinuities
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
+    return discontinuities;
+  }
 
-	/**
-	 * Sets the method used to simulate cohesive crack model (GFEM or SGFEM)
-	 * 
-	 * @param cohesiveCrackMethodApproach string that identifies one of the methods
-	 */
+  /**
+   * Returns the discontinuities1.
+   * 
+   * @return the discontinuities1
+   */
+  public ArrayList<LefmCrackGrowthByGfem> getDiscontinuities1() {
+    return discontinuities1;
+  }
 
-	public void setCohesiveCrackMethodApproach(String cohesiveCrackMethodApproach) {
-		this.cohesiveCrackMethodApproach = cohesiveCrackMethodApproach;
-	}
+  /**
+   * setWithCrackPropagation.
+   * 
+   * @param withCrackPropagation the withCrackPropagation to set
+   */
+  public void setWithCrackPropagation(boolean withCrackPropagation) {
+    this.withCrackPropagation = withCrackPropagation;
+  }
 
-	/**
-	 * @return string that identifies the Heaviside function used to simulate
-	 *         cohesive crack model (Standard or linear)
-	 */
+  /**
+   * isWithCrackPropagation.
+   * 
+   * @return the withCrackPropagation
+   */
+  public boolean isWithCrackPropagation() {
+    return withCrackPropagation;
+  }
 
-	public String getCohesiveCrackHeavisideApproach() {
-		return cohesiveCrackHeavisideApproach;
-	}
+  /**
+   * setOnlyOneCrack.
+   * 
+   * @param onlyOneCrack the onlyOneCrack to set
+   */
+  public void setOnlyOneCrack(boolean onlyOneCrack) {
+    this.onlyOneCrack = onlyOneCrack;
+  }
 
-	/**
-	 * Sets the Heaviside function used to simulate cohesive crack model (Standard
-	 * or Linear)
-	 * 
-	 * @param cohesiveCrackHeavisideApproach string that identifies Heaviside
-	 *                                       function approach
-	 */
+  /**
+   * isOnlyOneCrack.
+   * 
+   * @return the onlyOneCrack
+   */
+  public boolean isOnlyOneCrack() {
+    return onlyOneCrack;
+  }
 
-	public void setCohesiveCrackHeavisideApproach(String cohesiveCrackHeavisideApproach) {
-		this.cohesiveCrackHeavisideApproach = cohesiveCrackHeavisideApproach;
-	}
+  /**
+   * @return string that identifies the method used to simulate cohesive crack
+   * model (GFEM or SGFEM)
+   */
 
-	public void init() {
-	    super.init();
-	    
-	    manager = new DataManagerElementNeighborhood(this);
-	    manager.init();
-	    
-	 // initializing data manager for numerical integration
-	    if (this.getNumericalIntegrationDataManager() != null) {
-	      this.getNumericalIntegrationDataManager().init();
-	    }
-	    
+  public String getCohesiveCrackMethodApproach() {
+    return cohesiveCrackMethodApproach;
+  }
 
-	}
+  /**
+   * Sets the method used to simulate cohesive crack model (GFEM or SGFEM)
+   * 
+   * @param cohesiveCrackMethodApproach string that identifies one of the
+   * methods
+   */
 
-	public void update() throws Exception {
-		super.update();
-		if (withCrackPropagation) {
-			this.evaluateCracksPropagation();
-			if (this.getNumericalIntegrationDataManager() != null) {
+  public void setCohesiveCrackMethodApproach(String cohesiveCrackMethodApproach) {
+    this.cohesiveCrackMethodApproach = cohesiveCrackMethodApproach;
+  }
+
+  /**
+   * @return string that identifies the Heaviside function used to simulate
+   * cohesive crack model (Standard or linear)
+   */
+
+  public String getCohesiveCrackHeavisideApproach() {
+    return cohesiveCrackHeavisideApproach;
+  }
+
+  /**
+   * Sets the Heaviside function used to simulate cohesive crack model (Standard
+   * or Linear)
+   * 
+   * @param cohesiveCrackHeavisideApproach string that identifies Heaviside
+   * function approach
+   */
+
+  public void setCohesiveCrackHeavisideApproach(String cohesiveCrackHeavisideApproach) {
+    this.cohesiveCrackHeavisideApproach = cohesiveCrackHeavisideApproach;
+  }
+
+  public void init() {
+    super.init();
+
+    manager = new DataManagerElementNeighborhood(this);
+    manager.init();
+
+    // initializing data manager for numerical integration
+    if (this.getNumericalIntegrationDataManager() != null) {
+      this.getNumericalIntegrationDataManager().init();
+    }
+
+  }
+
+  public void update() throws Exception {
+    super.update();
+    ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
+//    ((GFemElementDiscreteCrack) this.getElement("504")).setConverged(true);
+    if (withCrackPropagation) {
+      this.evaluateCracksPropagation();
+      if (this.getNumericalIntegrationDataManager() != null) {
         this.getNumericalIntegrationDataManager().compute();
       }
-			if (!onlyOneCrack) {
-				this.evaluateCracksNucleation();
-				if (this.getNumericalIntegrationDataManager() != null) {
-	        this.getNumericalIntegrationDataManager().compute();
-	      }
-			} else if (this.discontinuities.size() == 0) {
-				this.evaluateCracksNucleation();
-				if (this.getNumericalIntegrationDataManager() != null) {
-	        this.getNumericalIntegrationDataManager().compute();
-	      }
-			}
-		}
-	}
-	
-	/**
-	 * @return crackIncrement provided by user
-	 */
+      if (!onlyOneCrack) {
+        this.evaluateCracksNucleation();
+        if (this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();
+        }
+      } else if (this.discontinuities.size() == 0) {
+        this.evaluateCracksNucleation();
+        if (this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();
+        }
+      }
+    }
+  }
 
-	public double getCrackIncrement() {
-		return crackIncrement;
-	}
-	
-	/**
-	 * @param crackIncrement provided by user
-	 */
+  /**
+   * @return crackIncrement provided by user
+   */
 
-	public void setCrackIncrement(double crackIncrement) {
-		this.crackIncrement = crackIncrement;
-	}
-	
+  public double getCrackIncrement() {
+    return crackIncrement;
+  }
+
+  /**
+   * @param crackIncrement provided by user
+   */
+
+  public void setCrackIncrement(double crackIncrement) {
+    this.crackIncrement = crackIncrement;
+  }
+
   /**
    * Gets the numerical integration data manager.
    * 
@@ -339,11 +346,31 @@ public class GFemModelDiscreteCrack extends GFemModel {
   }
 
   /**
-   * @param numericalIntegrationDataManager
-   *          The numerical integration data manager to set
+   * @param numericalIntegrationDataManager The numerical integration data
+   * manager to set
    */
   public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
     NumericalIntegrationDataManager = numericalIntegrationDataManager;
   }
+
+  public double getCurrentDamageForCohesiveLaw() {
+    return currentDamageForCohesiveLaw;
+  }
+
+  public void setCurrentDamageForCohesiveLaw(double currentDamageForCohesiveLaw) {
+    this.currentDamageForCohesiveLaw = currentDamageForCohesiveLaw;
+  }
+
+  public double getCriticalEquivalentStrain() {
+    return criticalEquivalentStrain;
+  }
+
+  public void setCriticalEquivalentStrain(double criticalEquivalentStrain) {
+    this.criticalEquivalentStrain = criticalEquivalentStrain;
+  }
+  
+  
+  
+  
 
 }

@@ -26,27 +26,32 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.gfemelement;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.ListIterator;
-
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.ListIterator;
 
 /**
  * A class representing a generalized finite element method.
@@ -56,537 +61,770 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  */
 public class GFemElementDiscreteCrack extends GFemElement {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private ArrayList<Element> neighborhood = new ArrayList<Element>();
+  private ArrayList<Element> neighborhood = new ArrayList<Element>();
 
-	private LinkedHashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new LinkedHashMap<String, ArrayList<Degeneration>>();
+  private LinkedHashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new LinkedHashMap<String, ArrayList<Degeneration>>();
 
-	private ArrayList<Degeneration> crackTipIntegPoints = new ArrayList<Degeneration>();
+  private ArrayList<Degeneration> crackTipIntegPoints = new ArrayList<Degeneration>();
 
-	private ArrayList<DiscontinuityByGfem> listOfCracks = new ArrayList<DiscontinuityByGfem>();
-	
-	 /** Check if this element has its numerical integration redefined. */
+  private ArrayList<DiscontinuityByGfem> listOfCracks = new ArrayList<DiscontinuityByGfem>();
+
+  /** Check if this element has its numerical integration redefined. */
   private boolean isRedefined = false;
-	
-	/** DiscontinuityType. */
-	private String discontinuityType;
-	
-	/** Checker if this element is divided by a crack. */
-	private boolean isSplit = false;
 
-	/** Checker if the element is fully divided by a crack. */
-	private boolean isFullyDivided = false;
+  /** DiscontinuityType. */
+  private String discontinuityType;
 
-	/** Checker if this element contains a crack tip. */
-	private boolean isCrackTipInside = false;
-	
-	 /**
-   * Variable that stores the intersection point of a crack on an elements edge for numerical integration redefinition.
+  /** Checker if this element is divided by a crack. */
+  private boolean isSplit = false;
+
+  /** Checker if the element is fully divided by a crack. */
+  private boolean isFullyDivided = false;
+
+  /** Checker if this element contains a crack tip. */
+  private boolean isCrackTipInside = false;
+
+  /**
+   * Variable that stores the intersection point of a crack on an elements edge
+   * for numerical integration redefinition.
    */
-  
+
   private IPoint3d crackIntersection = new IPoint3d();
 
-	/**
-	 * Inits this element.
-	 */
-	public void init() {
-		super.init();
-		this.initCrackTipDegeneration();
-	}
+  /**
+   * Promotes coupling with cohesive law through the considerations: actual ft =
+   * ft * (1 - D); where D is the current damage at an element where the
+   * nucleation or the propagation is accused.
+   */
 
-	@Override
-	public void update() {
-		super.update();
-		ArrayList<String> keys = new ArrayList<String>();
-		keys.addAll(cracksIntegrationPoints.keySet());
-		for (int i = 0; i < keys.size(); i++) {
-			ListIterator<Degeneration> mps = cracksIntegrationPoints.get(keys.get(i)).listIterator();
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				degeneration.update();
-			}
-		}
-	}
+  private double currentDamageForCohesiveLaw = 0.0;
 
-	/**
-	 * Returns the cracksIntegrationPoints.
-	 * 
-	 * @return the cracksIntegrationPoints
-	 */
-	public LinkedHashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
-		return cracksIntegrationPoints;
-	}
-	
-	/**
-	 * Checks, by singularity of acoustical tensor, if the strain localization
-	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
-	 * (ConcreteCohesiveCrack), checks by tensile strength.
-	 * 
-	 * @return True if the strain localization phenomenon occurs in any Gauss point.
-	 */
-	public boolean checksStrainLocalization() {
-		ListIterator<Degeneration> mps = getDegenerations().listIterator();
-		if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
-			double ft = this.getDegenerations().get(0).getMaterial()
-					.getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-//		double ft = 3.4;
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				IVector stress = null;
-				try {
-					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-				IMatrix eigenvalues = ievd.getD();
-				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-						return true;
-					}
-				}
-			}
-			return false;
-		} else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
-		  while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        double damage = ((IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES)).getElement(0); 
-        double dcrit = 0.5;
-        if (damage > dcrit) {
-          return true;
-        }
-		  }
-		  return false;
-		 }	else {
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				try {
-					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
-						return true;
-					}
-				} catch (Exception e) {
-					e.printStackTrace();
-					return false;
-				}
-			}
-			return false;
-		}
-	}
+  /**
+   * For transition of C-D models
+   */
 
+  private double criticalEquivalentStrain = 0.0;
 
-	/**
-	 * Checks, by singularity of acoustical tensor, if the strain localization
-	 * phenomenon occurs in any Gauss point. Note: If the medium is linear isotropic
-	 * (ConcreteCohesiveCrack), checks by tensile strength.
-	 * 
-	 * @param degenerations ArrayList of degenerations where the localization
-	 *                      phenomenon should be investigated
-	 * 
-	 * @return True if the strain localization phenomenon occurs in any Gauss point.
-	 */
-	public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
-	  ListIterator<Degeneration> mps = degenerations.listIterator();
-		if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
-//			double ft = 3.4;
-			double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				IVector stress = null;
-				try {
-					stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-				stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
-				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-				IMatrix eigenvalues = ievd.getD();
-				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-					if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-						return true;
-					}
-				}
-			}
-			return false;
-    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
+  /**
+   * Provisory implementation for enabling CMSD computation
+   */
+
+  public boolean isConverged = false;
+
+  /**
+   * Inits this element.
+   */
+  public void init() {
+    super.init();
+    this.initCrackTipDegeneration();
+  }
+
+  @Override
+  public void update() {
+    super.update();
+    ArrayList<String> keys = new ArrayList<String>();
+    keys.addAll(cracksIntegrationPoints.keySet());
+    for (int i = 0; i < keys.size(); i++) {
+      ListIterator<Degeneration> mps = cracksIntegrationPoints.get(keys.get(i)).listIterator();
       while (mps.hasNext()) {
         Degeneration degeneration = mps.next();
-        double damage = ((IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DAMAGE_VALUES)).getElement(0); 
-        double dcrit = 0.5;
+        degeneration.update();
+      }
+    }
+    if ((this.getLabel().equals("1778")) && isConverged) {
+//      // if ((this.getLabel().equals("504")) && isConverged) {
+      IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
+      IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
+      IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
+      IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
+      double cMSD = statesVariable1.getElement(1, 1) - statesVariable2.getElement(1, 1);
+      IConsole.println("CMSD is " + cMSD);
+      isConverged = false;
+    }
+  }
+
+  /**
+   * Returns the cracksIntegrationPoints.
+   * 
+   * @return the cracksIntegrationPoints
+   */
+  public LinkedHashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
+    return cracksIntegrationPoints;
+  }
+
+  /**
+   * Checks, by singularity of acoustical tensor, if the strain localization
+   * phenomenon occurs in any Gauss point. Note: If the medium is linear
+   * isotropic (ConcreteCohesiveCrack), checks by tensile strength.
+   * 
+   * @return True if the strain localization phenomenon occurs in any Gauss
+   * point.
+   */
+  public boolean checksStrainLocalization() {
+    ListIterator<Degeneration> mps = getDegenerations().listIterator();
+    if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
+      double ft = this.getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+      // double ft = 3.4;
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        IVector stress = null;
+        try {
+          stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+        IMatrix eigenvalues = ievd.getD();
+        for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+          if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
+      double sumDamage = 0.0;
+      double dcrit = 0.5;
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        double damage = 0.0;
+        damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
+        // sumDamage += damage;
+        // }
+        // if (sumDamage / this.getDegenerations().size() > dcrit) {
         if (damage > dcrit) {
+          this.currentDamageForCohesiveLaw = dcrit;
+          // this.criticalEquivalentStrain = (double)
+          // degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+          // this.criticalEquivalentStrain = 0.00028519697;
+          // this.criticalEquivalentStrain = 0.000307723355742402;
+          this.criticalEquivalentStrain = ((DamageableMaterial) this.getDegenerations().get(0).getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+          // this.criticalEquivalentStrain = 0.000302015548072136;
+          return true;
+
+        }
+      }
+      return false;
+    } else {
+      while (mps.hasNext()) {
+
+        Degeneration degeneration = mps.next();
+        try {
+          if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+            return true;
+          }
+        } catch (Exception e) {
+          e.printStackTrace();
+          return false;
+        }
+      }
+      return false;
+    }
+  }
+
+  /**
+   * Checks, by singularity of acoustical tensor, if the strain localization
+   * phenomenon occurs in any Gauss point. Note: If the medium is linear
+   * isotropic (ConcreteCohesiveCrack), checks by tensile strength.
+   * 
+   * @param degenerations ArrayList of degenerations where the localization
+   * phenomenon should be investigated
+   * 
+   * @return True if the strain localization phenomenon occurs in any Gauss
+   * point.
+   */
+  public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations) {
+    ListIterator<Degeneration> mps = degenerations.listIterator();
+    if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack && !(degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+      // double ft = 3.4;
+      double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        IVector stress = null;
+        try {
+          stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+        stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
+        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+        IMatrix eigenvalues = ievd.getD();
+        for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+          if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+      // int cont = 0;
+      double dcrit = 0.5;
+      // Degeneration dgAux = new PrescribedDegeneration();
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
+        if (damage > dcrit) {
+          // cont++;
+          // dgAux = degeneration;
+          // }
+          // }
+          // if (cont > 3 * degenerations.size()/4) {
+          this.currentDamageForCohesiveLaw = dcrit;
+          // this.criticalEquivalentStrain = (double)
+          // degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+          // this.criticalEquivalentStrain = 0.00028519697;
+          // this.criticalEquivalentStrain = 0.000307723355742402;
+          this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+          // this.criticalEquivalentStrain = 0.000302015548072136;
+          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+            this.changeElmMaterialForCohesivePropagation();
+          }
           return true;
         }
       }
       return false;
-     } else {
-			while (mps.hasNext()) {
-				Degeneration degeneration = mps.next();
-				try {
-					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
-						return true;
-					}
-				} catch (Exception e) {
-					e.printStackTrace();
-					return false;
-				}
-			}
-			return false;
-		}
-	}
-	
-	/**
-	 * Mounts states variables operator matrix for representing the jump produced by
-	 * the crack in a cohesive model of a 2-D problem. This method is limited to one
-	 * cohesive enrichment per node (i. e. it is not possible to use, par example,
-	 * trigonometric and Heaviside enrichment functions simultaneously for the same
-	 * node). It does not treat, as well, fracture crossing.
-	 * 
-	 * @param crackNaturalCoords integration point on crack
-	 * @param keys               arrayList containing the keys for crack enrichment
-	 * @param i                  integer used to determine position in the loop of
-	 *                           arrayList keys
-	 * @return nCrack states variables operator matrix representing the jump on
-	 *         crack
-	 * @by Thaianne Oliveira
-	 */
+    } else {
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        try {
+          if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+            return true;
+          }
+        } catch (Exception e) {
+          e.printStackTrace();
+          return false;
+        }
+      }
+      return false;
+    }
+  }
 
-	public IMatrix getStatesVariablesOperatorOnCrack(double[] crackNaturalCoords, String key) {
-		IMatrix nCrack = new IMatrix(2, this.getNumberOfDegreesOfFreedom());
-		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IVector naturalCoordsInGlobalCoords = this.getCartesianPointCoords(crackNaturalCoords);
-		IVector shapeFunction = ((EnrichedShape) this.getShape()).getOriginalShape()
-				.getShapeFunction(crackNaturalCoords, cartesianNodalCoordsMatrix);
-		PointValues dofLabels;
-		ArrayList<EnrichmentType> enrichmentArray;
-		EnrichmentType enrich;
-		ArrayList<Double> jumpFunction = new ArrayList<Double>();
-		String aux = this.getListOfCracks().get(0).getReferenceCrackLabel();
-		if (key.contains(aux)) {
-			key = aux;
-		}
-		int column = 0;
-		for (int j = 0; j < this.getIncidence().size(); j++) {
-			dofLabels = this.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
-			enrichmentArray = this.getIncidence().get(j).getNode().getArrayNodeValues(Node.ENRICHMENT_TYPE);
-			int contEnrichArray = enrichmentArray.size();
-			ArrayList<Double> finalJumpFunction = new ArrayList<Double>();
-			for (int n = 0; n < contEnrichArray; n++) {
-				enrich = enrichmentArray.get(n);
-				if (enrich.isThisACohesiveCrackEnrichment()) {
-					jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords,
-							this.getIncidence().get(j));
-					for (int l = 0; l < jumpFunction.size(); l++) {
-						finalJumpFunction.add(jumpFunction.get(l));
-					}
-				}
-			}
-			finalJumpFunction.trimToSize();
-			int m = 0;
-			for (int k = 0; k < dofLabels.getSize(); k++) {
-				if (dofLabels.getStringPointValue(k).contains("-" + key + "-")) {
-					if (k % 2 == 0) {
-						nCrack.setElement(0, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
-					} else {
-						nCrack.setElement(1, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
-					}
-					m++;
-				}
-				column++;
-			}
-		}
-		return nCrack;
-	}
+  /**
+   * Checks, by singularity of acoustical tensor, if the strain localization
+   * phenomenon occurs in any Gauss point. Note: If the medium is linear
+   * isotropic (ConcreteCohesiveCrack), checks by tensile strength.
+   * 
+   * Testing an average for damage models
+   * 
+   * @param degenerations ArrayList of degenerations where the localization
+   * phenomenon should be investigated
+   * 
+   * @return True if the strain localization phenomenon occurs in any Gauss
+   * point.
+   */
+  public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations, IPoint3d tip) {
+    ListIterator<Degeneration> mps = degenerations.listIterator();
+    if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack && !(degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+      // double ft = 3.4;
+      double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        IVector stress = null;
+        try {
+          stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+        IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+        stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
+        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+        IMatrix eigenvalues = ievd.getD();
+        for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+          if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+      double dcrit = 0.5;
+      IPoint3d p;
+      double r = 0.0;
+      ArrayList<Double> weights = new ArrayList<Double>();
+      double elementArea = ComputationalGeometry.getPolygonArea(this.getVertices(), this.getVertices().size());
+      double lc = Math.sqrt(elementArea);
+      double l = 1.5 * lc;
+      double averageDamageSum = 0.0;
+      Degeneration dgAux = new PrescribedDegeneration();
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        p = new IPoint3d(this.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
+        r = tip.distance(p);
+        weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+      }
+      double sumW = 0.0;
+      for (int i = 0; i < weights.size(); i++) {
+        sumW += weights.get(i);
+      }
+      mps = degenerations.listIterator();
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
+        averageDamageSum += damage * weights.get(mps.previousIndex());
+        if (damage > dcrit) {
+          dgAux = degeneration;
+        }
+      }
+      if (averageDamageSum / sumW > dcrit) {
+        this.currentDamageForCohesiveLaw = dcrit;
+        this.criticalEquivalentStrain = ((DamageableMaterial) dgAux.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+        if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+          this.changeElmMaterialForCohesivePropagation();
+        }
+        return true;
+      } else {
 
-	/**
-	 * Returns the normal and tangential displacements associated with separation of
-	 * the surfaces of the crack in analysis at provided point. Note: The normal and
-	 * tangential displacements are computed in a local system coordinates relative
-	 * to normal and tangential direction, respectively, of the crack surface.
-	 * 
-	 * @param p          The provided point, in local coordinates of this element,
-	 *                   located at crack line domain.
-	 * @param crackLabel The label of the crack in analysis.
-	 *
-	 * @return The normal and tangential displacements associated with separation of
-	 *         the surfaces of the analyzed crack at provided point.
-	 * 
-	 */
-	
-	public IVector getCrackOpening(double[] p, String crackLabel) {
-		IMatrix cN = this.getCartesianNodalCoordsMatrix();
-		IMatrix nCrack = this.getStatesVariablesOperatorOnCrack(p, crackLabel);
+        return false;
+      }
+    } else {
+      while (mps.hasNext()) {
+        Degeneration degeneration = mps.next();
+        try {
+          if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+            return true;
+          }
+        } catch (Exception e) {
+          e.printStackTrace();
+          return false;
+        }
+      }
+      return false;
+    }
+  }
 
-		IVector crackDisplacements = new IVector(nCrack.getNumCol());
+  /**
+   * Mounts states variables operator matrix for representing the jump produced
+   * by the crack in a cohesive model of a 2-D problem. This method is limited
+   * to one cohesive enrichment per node (i. e. it is not possible to use, par
+   * example, trigonometric and Heaviside enrichment functions simultaneously
+   * for the same node). It does not treat, as well, fracture crossing.
+   * 
+   * @param crackNaturalCoords integration point on crack
+   * @param keys arrayList containing the keys for crack enrichment
+   * @param i integer used to determine position in the loop of arrayList keys
+   * @return nCrack states variables operator matrix representing the jump on
+   * crack
+   * @by Thaianne Oliveira
+   */
 
-		int dominion = this.getAnalysisModel().getDominion();
-		PointValues dofLabels;
-		PointValues degreesOfFreedom;
+  public IMatrix getStatesVariablesOperatorOnCrack(double[] crackNaturalCoords, String key) {
+    IMatrix nCrack = new IMatrix(2, this.getNumberOfDegreesOfFreedom());
+    IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+    IVector naturalCoordsInGlobalCoords = this.getCartesianPointCoords(crackNaturalCoords);
+    IVector shapeFunction = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(crackNaturalCoords, cartesianNodalCoordsMatrix);
+    PointValues dofLabels;
+    ArrayList<EnrichmentType> enrichmentArray;
+    EnrichmentType enrich;
+    ArrayList<Double> jumpFunction = new ArrayList<Double>();
+    String aux = this.getListOfCracks().get(0).getReferenceCrackLabel();
+    if (key.contains(aux)) {
+      key = aux;
+    }
+    int column = 0;
+    for (int j = 0; j < this.getIncidence().size(); j++) {
+      dofLabels = this.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+      enrichmentArray = this.getIncidence().get(j).getNode().getArrayNodeValues(Node.ENRICHMENT_TYPE);
+      int contEnrichArray = enrichmentArray.size();
+      ArrayList<Double> finalJumpFunction = new ArrayList<Double>();
+      for (int n = 0; n < contEnrichArray; n++) {
+        enrich = enrichmentArray.get(n);
+        if (enrich.isThisACohesiveCrackEnrichment()) {
+          jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords, this.getIncidence().get(j));
+          for (int l = 0; l < jumpFunction.size(); l++) {
+            finalJumpFunction.add(jumpFunction.get(l));
+          }
+        }
+      }
+      finalJumpFunction.trimToSize();
+      int m = 0;
+      for (int k = 0; k < dofLabels.getSize(); k++) {
+        if (dofLabels.getStringPointValue(k).contains("-" + key + "-")) {
+          if (k % 2 == 0) {
+            nCrack.setElement(0, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
+          } else {
+            nCrack.setElement(1, column, shapeFunction.getElement(j) * finalJumpFunction.get(m));
+          }
+          m++;
+        }
+        column++;
+      }
+    }
+    return nCrack;
+  }
 
-		int k = 0;
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
-			degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
-			for (int j = 0; j < dofLabels.getSize(); j++) {
-				crackDisplacements.setElement(k, degreesOfFreedom.getDoublePointValue(j));
-				k++;
-			}
-		}
+  /**
+   * Returns the normal and tangential displacements associated with separation
+   * of the surfaces of the crack in analysis at provided point. Note: The
+   * normal and tangential displacements are computed in a local system
+   * coordinates relative to normal and tangential direction, respectively, of
+   * the crack surface.
+   * 
+   * @param p The provided point, in local coordinates of this element, located
+   * at crack line domain.
+   * @param crackLabel The label of the crack in analysis.
+   *
+   * @return The normal and tangential displacements associated with separation
+   * of the surfaces of the analyzed crack at provided point.
+   * 
+   */
 
-		IVector globalDisplacements = nCrack.mul(crackDisplacements);
-		IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-		IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+  public IVector getCrackOpening(double[] p, String crackLabel) {
+    IMatrix cN = this.getCartesianNodalCoordsMatrix();
+    IMatrix nCrack = this.getStatesVariablesOperatorOnCrack(p, crackLabel);
 
-		IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
+    IVector crackDisplacements = new IVector(nCrack.getNumCol());
 
-		IVector localDisplacements = l.mul(globalDisplacements);
+    int dominion = this.getAnalysisModel().getDominion();
+    PointValues dofLabels;
+    PointValues degreesOfFreedom;
 
-		return localDisplacements;
-	}
+    int k = 0;
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+      degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+      for (int j = 0; j < dofLabels.getSize(); j++) {
+        crackDisplacements.setElement(k, degreesOfFreedom.getDoublePointValue(j));
+        k++;
+      }
+    }
 
-	/**
-	 * Returns the normal and tangential displacements associated with separation of
-	 * the surfaces of the crack in analysis at provided point. Note: The normal and
-	 * tangential displacements are computed in a local system coordinates relative
-	 * to normal and tangential direction, respectively, of the crack surface.
-	 * 
-	 * @param p          The provided point, in local coordinates of this element,
-	 *                   located at crack line domain.
-	 * @param crackLabel The label of the crack in analysis.
-	 * @return The normal and tangential displacements associated with separation of
-	 *         the surfaces of the analyzed crack at provided point.
-	 */
-	
-	public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
-		IMatrix cN = this.getCartesianNodalCoordsMatrix();
-		IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
-		IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
-		IMatrix n = this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    IVector globalDisplacements = nCrack.mul(crackDisplacements);
+    IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+    IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
 
-		IVector crackDofs = new IVector(n.getNumCol());
+    IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
 
-		int dominion = this.getAnalysisModel().getDominion();
+    IVector localDisplacements = l.mul(globalDisplacements);
 
-		PointValues dofLabels;
-		PointValues degreesOfFreedom;
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
-			degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
-			int k = 0;
-			for (int j = 0; j < dofLabels.getSize(); j++) {
-				if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
-					crackDofs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
-					k++;
-				}
-			}
-		}
+    return localDisplacements;
+  }
 
-		final IVector globalDisplacements = n.mul(crackDofs);
-		IPoint3d pIni = null;
-		IPoint3d pFin = null;
-		if (discontinuityType.equals("DiscontinuityByGFEM")) {
-			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-		} else if (discontinuityType.equals("crackgrowthByGFEM")) {
-			pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
-			pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
-		}
+  /**
+   * Returns the normal and tangential displacements associated with separation
+   * of the surfaces of the crack in analysis at provided point. Note: The
+   * normal and tangential displacements are computed in a local system
+   * coordinates relative to normal and tangential direction, respectively, of
+   * the crack surface.
+   * 
+   * @param p The provided point, in local coordinates of this element, located
+   * at crack line domain.
+   * @param crackLabel The label of the crack in analysis.
+   * @return The normal and tangential displacements associated with separation
+   * of the surfaces of the analyzed crack at provided point.
+   */
 
-		IVector crackOrientation = new IVector(
-				new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
-		double scale = 1.0 / crackOrientation.norm();
-		crackOrientation.scale(scale);
+  public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
+    IMatrix cN = this.getCartesianNodalCoordsMatrix();
+    IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
+    IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
+    IMatrix n = this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
-		// The transformation matrix of the global system (XYZ) to the crack local
-		// system (normal x tangential).
-		IMatrix l = new IMatrix(dominion, dominion);
-		if (dominion == 2) {
-			double cos = crackOrientation.getElement(1);
-			double sin = -crackOrientation.getElement(0);
-			l.setElement(0, 0, cos);
-			l.setElement(0, 1, sin);
-			l.setElement(1, 0, -sin);
-			l.setElement(1, 1, cos);
-		} else {
-			throw new UnsupportedOperationException("Operation not supported");
-		}
+    IVector crackDofs = new IVector(n.getNumCol());
 
-		IVector localDisplacements = l.mul(globalDisplacements);
+    int dominion = this.getAnalysisModel().getDominion();
 
-		return localDisplacements;
-	}
+    PointValues dofLabels;
+    PointValues degreesOfFreedom;
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+      degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+      int k = 0;
+      for (int j = 0; j < dofLabels.getSize(); j++) {
+        if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
+          crackDofs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
+          k++;
+        }
+      }
+    }
 
-	public void initCrackTipDegeneration() {
-		if (!this.listOfCracks.isEmpty()) {
-			int size = this.listOfCracks.size();
-			ArrayList<IPoint3d> crackTip = new ArrayList<IPoint3d>();
-			if (this.listOfCracks.get(size - 1).isThisTheFirstCrackSegment()) {
-				crackTip.add(this.listOfCracks.get(size - 1).getFirstPoint());
-			}
-			if (this.listOfCracks.get(size - 1).isThisTheLastCrackSegment()) {
-				crackTip.add(this.listOfCracks.get(size - 1).getLastPoint());
-			}
-			ListIterator<IPoint3d> crackTipPoints = crackTip.listIterator();
-			while (crackTipPoints.hasNext()) {
-				IPoint3d crackT = crackTipPoints.next();
-				Representation representation = new Representation();
-				INaturalCoords nc = this.getNaturalCoords2(crackT);
-				representation.setNaturalcoords(nc);
-				representation.setWeight(1.0);
-				representation.setAnalysisModel(this.getAnalysisModel());
-				representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
-				PrescribedDegeneration pdg = new PrescribedDegeneration();
-				pdg.setLabel(this.listOfCracks.get(size - 1).getLabel() + "-IP-CrackTip");
-				pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
-				double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
-				pdg.setThickness(t);
-				pdg.setRepresentation(representation);
-				pdg.init();
-				this.crackTipIntegPoints.add(pdg);
-			}
-		}
-	}
+    final IVector globalDisplacements = n.mul(crackDofs);
+    IPoint3d pIni = null;
+    IPoint3d pFin = null;
+    if (discontinuityType.equals("DiscontinuityByGFEM")) {
+      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
+      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
+    }
 
-	// Rever
+    IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+    double scale = 1.0 / crackOrientation.norm();
+    crackOrientation.scale(scale);
 
-	public void initCrackTipDegenerationForBuildCrack(IPoint3d crackTip, String crackLabel) {
+    // The transformation matrix of the global system (XYZ) to the crack local
+    // system (normal x tangential).
+    IMatrix l = new IMatrix(dominion, dominion);
+    if (dominion == 2) {
+      double cos = crackOrientation.getElement(1);
+      double sin = -crackOrientation.getElement(0);
+      l.setElement(0, 0, cos);
+      l.setElement(0, 1, sin);
+      l.setElement(1, 0, -sin);
+      l.setElement(1, 1, cos);
+    } else {
+      throw new UnsupportedOperationException("Operation not supported");
+    }
 
-		Representation representation = new Representation();
-		INaturalCoords nc = this.getNaturalCoords2(crackTip);
-		representation.setNaturalcoords(nc);
-		representation.setWeight(1.0);
-		representation.setAnalysisModel(this.getAnalysisModel());
-		representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
-		PrescribedDegeneration pdg = new PrescribedDegeneration();
-		pdg.setLabel(crackLabel + "-IP-CrackTip");
-		pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
-		double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
-		pdg.setThickness(t);
-		pdg.setRepresentation(representation);
-		pdg.init();
-		this.crackTipIntegPoints.add(pdg);
-	}
+    IVector localDisplacements = l.mul(globalDisplacements);
 
-	// Rever
+    return localDisplacements;
+  }
 
-	public void initCrackTipDegenerationForUpdate(IPoint3d crackTip, String crackLabel) {
+  /**
+   * To be erased
+   */
 
-		Representation representation = new Representation();
-		INaturalCoords nc = this.getNaturalCoords2(crackTip);
-		representation.setNaturalcoords(nc);
-		representation.setWeight(1.0);
-		representation.setAnalysisModel(this.getAnalysisModel());
-		representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
-		PrescribedDegeneration pdg = new PrescribedDegeneration();
-		pdg.setLabel(crackLabel + "-IP-CrackTip");
-		pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
-		double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
-		pdg.setThickness(t);
-		pdg.setRepresentation(representation);
-		pdg.init();
-		ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
-		crackTipIntegPointAux.add(pdg);
-		this.setCrackTipIntegPoints(crackTipIntegPointAux);
-	}
-	
+  public void initCrackTipDegeneration() {
+    if (!this.listOfCracks.isEmpty()) {
+      int size = this.listOfCracks.size();
+      ArrayList<IPoint3d> crackTip = new ArrayList<IPoint3d>();
+      if (this.listOfCracks.get(size - 1).isThisTheFirstCrackSegment()) {
+        crackTip.add(this.listOfCracks.get(size - 1).getFirstPoint());
+      }
+      if (this.listOfCracks.get(size - 1).isThisTheLastCrackSegment()) {
+        crackTip.add(this.listOfCracks.get(size - 1).getLastPoint());
+      }
+      ListIterator<IPoint3d> crackTipPoints = crackTip.listIterator();
+      while (crackTipPoints.hasNext()) {
+        IPoint3d crackT = crackTipPoints.next();
+        Representation representation = new Representation();
+        INaturalCoords nc = this.getNaturalCoords2(crackT);
+        representation.setNaturalcoords(nc);
+        representation.setWeight(1.0);
+        representation.setAnalysisModel(this.getAnalysisModel());
+        representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+        PrescribedDegeneration pdg = new PrescribedDegeneration();
+        pdg.setLabel(this.listOfCracks.get(size - 1).getLabel() + "-IP-CrackTip");
+        pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+        double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+        pdg.setThickness(t);
+        pdg.setRepresentation(representation);
+        pdg.init();
+        this.crackTipIntegPoints.add(pdg);
+      }
+    }
+  }
+
+  // Rever
+
+  public void initCrackTipDegenerationForBuildCrack(IPoint3d crackTip, String crackLabel) {
+
+    Representation representation = new Representation();
+    INaturalCoords nc = this.getNaturalCoords2(crackTip);
+    representation.setNaturalcoords(nc);
+    representation.setWeight(1.0);
+    representation.setAnalysisModel(this.getAnalysisModel());
+    representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+    PrescribedDegeneration pdg = new PrescribedDegeneration();
+    pdg.setLabel(crackLabel + "-IP-CrackTip");
+    pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+    double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+    pdg.setThickness(t);
+    pdg.setRepresentation(representation);
+    pdg.init();
+    this.crackTipIntegPoints.add(pdg);
+  }
+
+  // Rever
+
+  public void initCrackTipDegenerationForUpdate(IPoint3d crackTip, String crackLabel) {
+
+    Representation representation = new Representation();
+    INaturalCoords nc = this.getNaturalCoords2(crackTip);
+    representation.setNaturalcoords(nc);
+    representation.setWeight(1.0);
+    representation.setAnalysisModel(this.getAnalysisModel());
+    representation.setCm(this.getDegenerations().get(0).getRepresentation().getCm());
+    PrescribedDegeneration pdg = new PrescribedDegeneration();
+    pdg.setLabel(crackLabel + "-IP-CrackTip");
+    pdg.setMaterial(this.getDegenerations().get(0).getMaterial());
+    double t = ((PrescribedDegeneration) this.getDegenerations().get(0)).getThickness();
+    pdg.setThickness(t);
+    pdg.setRepresentation(representation);
+    pdg.init();
+    ArrayList<Degeneration> crackTipIntegPointAux = new ArrayList<Degeneration>();
+    crackTipIntegPointAux.add(pdg);
+    this.setCrackTipIntegPoints(crackTipIntegPointAux);
+  }
+
+  /**
+   * This method computes the state variable vector at a given point inside an
+   * element (u = Nu_i). Suitable for 2D only
+   * @param coords point coords
+   * @return displacement matrix containing the states variables (in the
+   * principal diagonal)
+   * @throws Exception
+   */
+
+  public IMatrix getStateVariableAtAnElementPoint(IPoint3d coords) {
+    int problemDimension = this.getAnalysisModel().getDominion();
+    IMatrix u = new IMatrix(this.getNumberOfDegreesOfFreedom() / problemDimension, problemDimension);
+    int row = 0;
+    for (int i = 0; i < this.getIncidence().size(); i++) {
+      Node currentNode = this.getIncidence().get(i);
+      ArrayList<Double> displacements = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+      for (int j = 0; j < currentNode.getNumberOfDegreesOfFreedom(); j++) {
+        if (j % 2 == 0) {
+          u.setElement(row, 0, displacements.get(j));
+        } else {
+          u.setElement(row, 1, displacements.get(j));
+          row++;
+        }
+      }
+    }
+    IPoint3d naturalCoords = this.getNaturalCoords(coords);
+    double[] nC = { naturalCoords.getX(), naturalCoords.getY(), naturalCoords.getZ() };
+    EnrichedShape shape = (EnrichedShape) this.getShape();
+    IMatrix shapeFunction = shape.getShapeFunction(nC, this);
+    IMatrix displacement = shapeFunction.mul2(u);
+    return displacement;
+  }
+
   @Override
   public double getElmCoefficient() {
     if (this.isRedefined) {
       return 1.0;
     } else {
-    return super.getElmCoefficient();
+      return super.getElmCoefficient();
     }
   }
 
-	public String getDiscontinuityType() {
-		return discontinuityType;
-	}
+  /**
+   * This method changes the material and the constitutive model of all elements
+   * degenerations in a element where a crack is nucleated (from a non-linear
+   * constituive model to a Linear Elastic Constitutive Model). The main goal is
+   * to simulate the transition from diffusive fracture to discrete fracture.
+   */
 
-	public void setDiscontinuityType(String discontinuityType) {
-		this.discontinuityType = discontinuityType;
-	}
+  public void changeElmMaterialForCohesivePropagation() {
+    double gf = 0.12;
+    double ft = 3.4;
+    double dinit = 0.0;
+    double e = 0.0;
+    if (this.getDegenerations().get(0).getMaterial().materialValuesContainsKey(Material.ELASTICITY)) {
+      e = this.getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
+    } else if (this.getDegenerations().get(0).getMaterial().materialValuesContainsKey(Material.E0)) {
+      e = this.getDegenerations().get(0).getMaterial().getMaterialValues(Material.E0);
+    }
+    double v = this.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 
-	public ArrayList<Element> getNeighborhood() {
-		return neighborhood;
-	}
+    ft = ft * (1 - this.currentDamageForCohesiveLaw);
+    // gf = gf * (1 - this.currentDamageForCohesiveLaw);
+    e = e * (1 - this.currentDamageForCohesiveLaw);
 
-	public void setNeighborhood(ArrayList<Element> neighborhood) {
-		this.neighborhood = neighborhood;
-	}
+    Material mat = new ConcreteCohesiveCrack();
+    mat.setLabel("crackedElmMat" + this.getLabel());
+    mat.setMaterialValues(Material.ELASTICITY, e);
+    mat.setMaterialValues(Material.POISSON, v);
+    mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+    mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+    mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dinit);
 
-	public ArrayList<DiscontinuityByGfem> getListOfCracks() {
-		return listOfCracks;
-	}
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    this.setConstitutiveModel(cm);
 
-	public void setListOfCracks(ArrayList<DiscontinuityByGfem> listOfCracks) {
-		this.listOfCracks = listOfCracks;
-	}
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      ((PrescribedDegeneration) dgn).setMaterial(mat);
+      dgn.getRepresentation().setCm(cm);
+      dgn.getRepresentation().getConstitutiveVariables().put("SDAMAGE", this.currentDamageForCohesiveLaw);
+      dgn.getRepresentation().getConstitutiveVariables().put("EQUIVALENT_STRAIN", this.criticalEquivalentStrain);
+    }
+  }
 
-	public ArrayList<Degeneration> getCrackTipIntegPoints() {
-		return crackTipIntegPoints;
-	}
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
 
-	public void setCrackTipIntegPoints(ArrayList<Degeneration> crackTipIntegPoints) {
-		this.crackTipIntegPoints = crackTipIntegPoints;
-	}
-	
-	/**
-	 * Returns if is Split.
-	 * 
-	 * @return the isSplit
-	 */
-	public boolean isSplit() {
-		return isSplit;
-	}
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+  }
 
-	/**
-	 * Sets if is Split.
-	 * 
-	 * @param isSplit the isSplit to set
-	 */
-	public void setSplit(boolean isSplit) {
-		this.isSplit = isSplit;
-	}
+  public ArrayList<Element> getNeighborhood() {
+    return neighborhood;
+  }
 
-	/**
-	 * @return the isCrackTipInside
-	 */
-	public boolean isCrackTipInside() {
-		return isCrackTipInside;
-	}
+  public void setNeighborhood(ArrayList<Element> neighborhood) {
+    this.neighborhood = neighborhood;
+  }
 
-	/**
-	 * @param isSplit the isCrackTipInside to set
-	 */
-	public void setCrackTipInside(boolean isCrackTipInside) {
-		this.isCrackTipInside = isCrackTipInside;
-	}
-	
-	/**
-	 * @return isFullyDivided
-	 */
-	public boolean isFullyDivided() {
-		return isFullyDivided;
-	}
+  public ArrayList<DiscontinuityByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
 
-	/**
-	 * @param isFullyDivided the isFullyDivided to set
-	 */
-	public void setFullyDivided(boolean isFullyDivided) {
-		this.isFullyDivided = isFullyDivided;
-	}
-	
-	/**
-	 * To avoid errors in CrackGrowthByGfem
-	 * Needs to be corrected
-	 * @param label
-	 */
+  public void setListOfCracks(ArrayList<DiscontinuityByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
+  }
 
-	public void setDiscontTypeLabel(String label) {
-		// TODO Auto-generated method stub
-		
-	}
+  public ArrayList<Degeneration> getCrackTipIntegPoints() {
+    return crackTipIntegPoints;
+  }
+
+  public void setCrackTipIntegPoints(ArrayList<Degeneration> crackTipIntegPoints) {
+    this.crackTipIntegPoints = crackTipIntegPoints;
+  }
+
+  /**
+   * Returns if is Split.
+   * 
+   * @return the isSplit
+   */
+  public boolean isSplit() {
+    return isSplit;
+  }
+
+  /**
+   * Sets if is Split.
+   * 
+   * @param isSplit the isSplit to set
+   */
+  public void setSplit(boolean isSplit) {
+    this.isSplit = isSplit;
+  }
+
+  /**
+   * @return the isCrackTipInside
+   */
+  public boolean isCrackTipInside() {
+    return isCrackTipInside;
+  }
+
+  /**
+   * @param isSplit the isCrackTipInside to set
+   */
+  public void setCrackTipInside(boolean isCrackTipInside) {
+    this.isCrackTipInside = isCrackTipInside;
+  }
+
+  /**
+   * @return isFullyDivided
+   */
+  public boolean isFullyDivided() {
+    return isFullyDivided;
+  }
+
+  /**
+   * @param isFullyDivided the isFullyDivided to set
+   */
+  public void setFullyDivided(boolean isFullyDivided) {
+    this.isFullyDivided = isFullyDivided;
+  }
+
+  /**
+   * To avoid errors in CrackGrowthByGfem Needs to be corrected
+   * @param label
+   */
+
+  public void setDiscontTypeLabel(String label) {
+    // TODO Auto-generated method stub
+
+  }
 
   /**
    * Return true if the element had his numerical integration redefined or false
@@ -598,7 +836,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public boolean isRedefined() {
     return isRedefined;
   }
-  
+
   /**
    * Sets true if the element had his numerical integration redefined or false
    * otherwise. Utilized for numerical integration strategies associated with
@@ -609,7 +847,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public void setRedefined(boolean isRedefined) {
     this.isRedefined = isRedefined;
   }
-  
+
   /**
    * Gets the crack intersection point on propagation
    * @return crack intersection point
@@ -618,7 +856,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public IPoint3d getCrackIntersection() {
     return crackIntersection;
   }
-  
+
   /**
    * @param crackIntersection crack intersection point to set
    */
@@ -627,5 +865,28 @@ public class GFemElementDiscreteCrack extends GFemElement {
     this.crackIntersection = crackIntersection;
   }
 
+  public boolean isConverged() {
+    return isConverged;
+  }
+
+  public void setConverged(boolean isConverged) {
+    this.isConverged = isConverged;
+  }
+
+  public double getCurrentDamageForCohesiveLaw() {
+    return currentDamageForCohesiveLaw;
+  }
+
+  public void setCurrentDamageForCohesiveLaw(double currentDamageForCohesiveLaw) {
+    this.currentDamageForCohesiveLaw = currentDamageForCohesiveLaw;
+  }
+
+  public double getCriticalEquivalentStrain() {
+    return criticalEquivalentStrain;
+  }
+
+  public void setCriticalEquivalentStrain(double criticalEquivalentStrain) {
+    this.criticalEquivalentStrain = criticalEquivalentStrain;
+  }
 
 }
