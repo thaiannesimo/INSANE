@@ -184,4 +184,33 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
     this.kappa = kappa;
   }
 
+  @Override
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // Energy dissipated for damage law curve from k0 to the critical equivalent
+    // strain
+    double firstIntegral = (1 / this.betha) * (epsCr - this.kappa + (this.kappa - 1 / this.betha) * Math.log(1 + this.betha * (epsCr - this.kappa)));
+    double secondIntegral = Math.pow(this.alpha, 2)
+        * ((1 / 4) * Math.pow(epsCr, 4) - (2 / 3) * Math.pow(epsCr, 3) * this.kappa + (1 / 2) * Math.pow(epsCr, 2) * Math.pow(this.kappa, 2) - (1 / 12) * Math.pow(this.kappa, 4));
+    double damageLawEnergy = firstIntegral + secondIntegral;
+    damageLawEnergy = damageLawEnergy * e0 * length;
+
+    // Energy dissipated at the elastic phase
+    double elasticEnergy = ft * this.kappa * length / 2;
+
+    // Energy related to the transformation of material to a linear elastic
+    // isotropic constitutive model
+
+    double secantEnergy = (1 - dcr) * e0 * length * epsCr * epsCr / 2;
+
+    double totalEnergy = elasticEnergy + damageLawEnergy - secantEnergy;
+
+    return totalEnergy;
+  }
+
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    double function = criticalDamage - 1 + 1.0 / (1.0 + (betha * (value - kappa)) - Math.pow((alpha * (value - kappa)), 2));
+    return function;
+  }
+
 }

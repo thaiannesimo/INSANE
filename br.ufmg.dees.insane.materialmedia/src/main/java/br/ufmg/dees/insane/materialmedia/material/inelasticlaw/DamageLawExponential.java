@@ -145,6 +145,32 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
     return dw;
   }
 
+  @Override  
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // Energy dissipated for damage law curve from k0 to the critical equivalent
+    // strain
+    double damageLawEnergy = (1 - this.alpha) * (epsCr - this.kappa) + (this.alpha / this.betha) * (1 - Math.exp(-this.betha * (epsCr - this.kappa)));
+    damageLawEnergy = damageLawEnergy * e0 * length * this.kappa;
+
+    // Energy dissipated at the elastic phase
+    double elasticEnergy = ft * this.kappa * length / 2;
+
+    // Energy related to the transformation of material to a linear elastic
+    // isotropic constitutive model
+
+    double secantEnergy = (1 - dcr) * e0 * length * epsCr * epsCr / 2;
+
+    double totalEnergy = elasticEnergy + damageLawEnergy - secantEnergy;
+
+    return totalEnergy;
+  }
+  
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    double function = criticalDamage - 1 + (kappa / value) * (1.0 - alpha + alpha * (Math.exp(-betha * (value - kappa))));
+    return function;
+  }
+  
   /**
    * Return the double.
    * @return the alpha the double.

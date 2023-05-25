@@ -164,4 +164,16 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
     this.kappaF = kappaF;
   }
 
+  @Override
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
 }

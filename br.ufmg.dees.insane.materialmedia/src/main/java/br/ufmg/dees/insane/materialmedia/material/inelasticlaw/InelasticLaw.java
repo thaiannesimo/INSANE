@@ -92,14 +92,13 @@ public abstract class InelasticLaw implements Serializable {
   private double damageThreshold = 1.0;
   private double rateThreshold = 1.0;
   protected static final double ZERO = 0.000000001;
-  /* DamageLawExponentialElastic*/
+  /* DamageLawExponentialElastic */
   /** Last elastic strain for reference in elastic unload and reload */
   public static final String EPS_0 = "EPS_0";
   /** Last elastic stress for reference in elastic unload and reload */
   public static final String SIGMA_0 = "SIGMA_0";
   /** Strain on the reload point */
   public static final String EPS_RELOAD = "EPS_RELOAD";
-
 
   /**
    * Constructs a InelasticLaw.
@@ -187,7 +186,8 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Return the description of the instance of Inelastic Law.
-   * @param instance The instance of the Inelastic Law whose the descripton is required
+   * @param instance The instance of the Inelastic Law whose the descripton is
+   * required
    * @return The description of the instance of Inelastic Law
    */
   public static String getDescription(InelasticLaw instance) {
@@ -257,9 +257,12 @@ public abstract class InelasticLaw implements Serializable {
   }
 
   /**
-   * Return the parameters of the instance of InelasticLaw according with its description.
-   * @param description The string description of the inelasticLaw whose the parameters are required
-   * @return A HashMap with the parameters of the instance of Inelastic Law according with its description
+   * Return the parameters of the instance of InelasticLaw according with its
+   * description.
+   * @param description The string description of the inelasticLaw whose the
+   * parameters are required
+   * @return A HashMap with the parameters of the instance of Inelastic Law
+   * according with its description
    */
   public static HashMap<String, Double> getParameters(String description) {
     HashMap<String, Double> parametersDefault = new HashMap<String, Double>();
@@ -317,7 +320,8 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Creates a instance of Inelastic Law according with its description.
-   * @param description The string description of the Inelastic Law to be created
+   * @param description The string description of the Inelastic Law to be
+   * created
    * @param parameters The parameters of the Inelastic Law to be created
    * @return A instance of Inelastic Law according with its description
    */
@@ -385,7 +389,7 @@ public abstract class InelasticLaw implements Serializable {
     double auxD = 0.0;
     return auxD;
   }
-  
+
   public double getAuxDamageReload(double eps, double kappa) {
     double auxD = 0.0;
     return auxD;
@@ -395,9 +399,73 @@ public abstract class InelasticLaw implements Serializable {
     double auxI = 0.0;
     return auxI;
   }
-  
+
   public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxI = 0.0;
     return auxI;
+  }
+
+  // Testing
+
+  /**
+   * This method computes the total energy dissipated over a damage law for a
+   * energetic consistent transition from a continuous to a
+   * continuous-discontinuous model
+   * @param e0 The modulus of elasticity11
+   * @param length characteristic length
+   * @param epsCr critical equivalent strain
+   * @param ft material tensile strength
+   * @param dcr critical damage value that establishes the transition from
+   * continuous to discontinuous
+   * @return totalEnergy the total energy dissipated until epsCr
+   * 
+   * @see COMI, C., MARIANI, S., and PEREGO, U. An extended FE strategy for
+   * transition from continuum damage to mode I cohesive crack propagation. Int.
+   * J. Numer. Anal. Meth. Geomech., 2007; 31:213–238
+   */
+
+  public abstract double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr);
+
+  /**
+   * This method computes the function that constitutes the non-linear equation
+   * to be solved in order to get the equivalent strain correspondent to a
+   * damage value
+   * @param value equivalent strain value
+   * @param criticalDamage correspondent damage to that equivalent strain value
+   * @return equation value
+   */
+  public abstract double getFunctionForEpsCrBisection(double value, double criticalDamage);
+
+  /**
+   * This method founds the value of a equivalent strain that corresponds to a
+   * given damage value using the bisection method
+   * @param criticalDamage given damage value
+   * @return correspondent equivalent strain
+   * 
+   * Built with a edition of code provided by chat GPT
+   */
+  public double getEpsCrBisection(double criticalDamage) {
+    double tol = 1.0e-12;
+    double a = this.kappa0;
+    double b = this.kappa0 * 10;
+    double fa = this.getFunctionForEpsCrBisection(a, criticalDamage);
+    double fb = this.getFunctionForEpsCrBisection(b, criticalDamage);
+    if (fa * fb > 0) {
+      throw new RuntimeException("No root found in the given interval.");
+    }
+    while (b - a > tol) {
+      double c = (a + b) / 2;
+      double fc = this.getFunctionForEpsCrBisection(c, criticalDamage);
+      if (fc == 0) {
+        return c;
+      } else if (fa * fc < 0) {
+        b = c;
+        fb = fc;
+      } else {
+        a = c;
+        fa = fc;
+      }
+    }
+    return (a + b) / 2;
   }
 }

@@ -167,4 +167,90 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
     this.eEq = eEq;
   }
 
+  @Override  
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // Energy dissipated for damage law curve from dLim to the critical equivalent
+    // strain. The integral could not be solved analytically, so we are using numerical integration 
+    double damageLawEnergy = this.integrateDamageEnergyByMidpointRule(0.0, epsCr, 500);
+    damageLawEnergy = damageLawEnergy * e0 * length;
+    
+    //Comparing to trapezoidal solution
+    double damageLawEnergy2 = this.integrateDamageEnergyByTrapezoidalRule(0.0, epsCr, 500);
+    damageLawEnergy2 = damageLawEnergy2 * e0 * length;
+    
+    // Energy related to the transformation of material to a linear elastic
+    // isotropic constitutive model
+
+    double secantEnergy = (1 - dcr) * e0 * length * epsCr * epsCr / 2;
+
+    double totalEnergy = damageLawEnergy - secantEnergy;
+
+    return totalEnergy;
+  }
+  
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
+    double function = criticalDamage - 1.0 - (1.0 / (eEq * (value))) * ((tLim * k * (value / dLim)) / (k - 1.0 + Math.pow(value / dLim, k)));
+    return function;
+  }
+  
+  /**
+   * This method provides the function value for applying the numerical integration methods to get the damage dissipated energy
+   * @param value point where the function is computed
+   * @return fuction at value point
+   */
+  
+  private double getFunctionForIntegration(double value) {
+    double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
+    double function = (1.0 / eEq) * ((tLim * k * (value / dLim)) / (k - 1.0 + Math.pow(value / dLim, k)));
+    return function;
+  }
+  
+  /**
+   * This method numerically solves a integration by the Midpoint Rule
+   * @param a lower limit of integration
+   * @param b upper limit of integration
+   * @param n number of subintervals
+   * @return integral estimated value
+   * 
+   * Adapted from ChatGPT
+   */
+  
+  private double integrateDamageEnergyByMidpointRule(double a, double b, int n) {
+    double h = (b - a) / n; // width of each subinterval
+    double sum = 0.0;
+    for (int i = 0; i < n; i++) {
+        double x = a + (i + 0.5) * h; // midpoint of subinterval
+        sum += this.getFunctionForIntegration(x);
+    }
+    return h * sum;
+}
+  
+  /**
+   * This method numerically solves a integration by the Trapezoidal Rule
+   * @param a lower limit of integration
+   * @param b upper limit of integration
+   * @param n number of subintervals
+   * @return integral estimated value
+   * 
+   * Adapted from ChatGPT
+   */
+  
+  private double integrateDamageEnergyByTrapezoidalRule(double a, double b, int n) {
+    double h = (b - a) / n; // width of each subinterval
+    double sum = (this.getFunctionForIntegration(a) + this.getFunctionForIntegration(b)) / 2.0; // sum of first and last terms
+    for (int i = 1; i < n; i++) {
+        double x = a + i * h; // value of x at the current subinterval
+        sum += this.getFunctionForIntegration(x);
+    }
+    return h * sum;
+}
+  
+  @Override
+  public double getEpsCrBisection(double criticalDamage) {
+  return this.dLim;
+  }
+  
+
 }

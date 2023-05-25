@@ -356,6 +356,18 @@ public class DamageLawLinearElastic extends InelasticLaw implements Serializable
    */
   public void setSigma0(double sigma0) {
     this.sigma0 = sigma0;
+  }
+
+  @Override
+  public double getDamageLawDissipatedEnergy(double e0, double length, double epsCr, double ft, double dcr) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
+    // TODO Auto-generated method stub
+    return 0;
   } 
 
 }
