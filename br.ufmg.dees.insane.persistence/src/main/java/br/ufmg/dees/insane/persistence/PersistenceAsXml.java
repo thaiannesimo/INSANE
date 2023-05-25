@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicropolarSimo;
@@ -13575,7 +13576,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           if (!(this.model.getIntegrationScheme().equals(Model.SCNI))) {
             // Creating elements "ConstitutiveVariablesLabels"
             if (!(elm.getDegenerations().get(0).getRepresentation() == null)
-                && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+                && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)
+                && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
               OMElement constVarLabels = fac.createOMElement("ConstitutiveVariablesLabels", omNs);
               String[] cvLabels = elm.getConstitutiveModel().getConstitutiveVariablesLabels();
               for (int i = 0; i < cvLabels.length; i++) {
@@ -13592,7 +13594,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           if (!(this.model.getIntegrationScheme().equals(Model.SCNI))) {
             // Creating elements "DamageVarLabels"
-            if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+            if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)
+                && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
               OMElement damageVarLabels = fac.createOMElement("DamageVarLabels", omNs);
               int size = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
               String[] labelsD = new String[size];
@@ -14108,7 +14111,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
-              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)
+                  && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
                   int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
@@ -14119,7 +14123,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
 
-              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)
+                  && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
                 int nRows = elm.getConstitutiveModel().getConstitutiveVariablesLabels().length;
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
                   int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
@@ -14219,8 +14224,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
 
                 // Creating elements "NodalGeneralizedDam"
-                if (!(elm.getDegenerations().get(0).getRepresentation() == null)
-                    && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+                if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)
+                    && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
                   if (intDamageVar != null) {
                     OMElement elmNodalDam = fac.createOMElement("Nodal" + "Damage", omNs);
                     fmt.applyPattern("0.000000000E00"); // rps
@@ -14238,7 +14243,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Creating elements "Constitutive variables"
                 if (!(elm.getDegenerations().get(0).getRepresentation() == null)
-                    && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+                    && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)
+                    && !(elm.getConstitutiveModel() instanceof LinearElasticConstModel)) {
                   OMElement elmNodalConstVar = fac.createOMElement("NodalConstitutiveVariables", omNs);
                   fmt.applyPattern("0.000000000E00");
                   IVector cVar = constVar.getColumn(cont);
