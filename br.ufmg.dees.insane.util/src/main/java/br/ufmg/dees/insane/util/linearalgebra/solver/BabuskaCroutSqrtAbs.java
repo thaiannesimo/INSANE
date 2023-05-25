@@ -73,7 +73,7 @@ public class BabuskaCroutSqrtAbs extends Solver {
 			iteration += 1;
 			
 		}
-		IConsole.println("Solved system in " + iteration + " Babuska iterations.");
+//		IConsole.println("Solved system in " + iteration + " Babuska iterations.");
 		IVector x = tij.vecDotVec(ui);
 		return x;
 	}
