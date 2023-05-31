@@ -134,7 +134,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
       }
     }
     if ((this.getLabel().equals("1778")) && isConverged) {
-//      // if ((this.getLabel().equals("504")) && isConverged) {
+      // // if ((this.getLabel().equals("504")) && isConverged) {
       IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
       IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
       IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
@@ -261,6 +261,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
       }
       return false;
     } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+
       // int cont = 0;
       double dcrit = 0.5;
       // Degeneration dgAux = new PrescribedDegeneration();
@@ -269,13 +270,16 @@ public class GFemElementDiscreteCrack extends GFemElement {
         double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
         if (damage > dcrit) {
           // cont++;
+          // if (damage > dcrit) {
           // dgAux = degeneration;
           // }
           // }
-          // if (cont > 3 * degenerations.size()/4) {
+          // }
+          // if (cont > 3 * degenerations.size() / 4) {
           this.currentDamageForCohesiveLaw = dcrit;
           // this.criticalEquivalentStrain = (double)
-          // degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+          //
+          degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
           // this.criticalEquivalentStrain = 0.00028519697;
           // this.criticalEquivalentStrain = 0.000307723355742402;
           this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
@@ -287,7 +291,10 @@ public class GFemElementDiscreteCrack extends GFemElement {
         }
       }
       return false;
-    } else {
+
+    } else
+
+    {
       while (mps.hasNext()) {
         Degeneration degeneration = mps.next();
         try {
@@ -712,6 +719,17 @@ public class GFemElementDiscreteCrack extends GFemElement {
       e = this.getDegenerations().get(0).getMaterial().getMaterialValues(Material.E0);
     }
     double v = this.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+
+//    ListIterator<Degeneration> dgsAux = this.getDegenerations().listIterator();
+//    double sumDamage = 0.0;
+//    while (dgsAux.hasNext()) {
+//      Degeneration dgn = dgsAux.next();
+//      double damage = (double) dgn.getRepresentation().getConstitutiveVariables("SDAMAGE");
+//      sumDamage += damage;
+//    }
+//
+//    this.currentDamageForCohesiveLaw = sumDamage / this.getDegenerations().size();
+//    this.criticalEquivalentStrain = (this.getDegenerations().get(0).getMaterial()).getDamageLaw().getEpsCrBisection(this.currentDamageForCohesiveLaw);
 
     ft = ft * (1 - this.currentDamageForCohesiveLaw);
     // gf = gf * (1 - this.currentDamageForCohesiveLaw);
