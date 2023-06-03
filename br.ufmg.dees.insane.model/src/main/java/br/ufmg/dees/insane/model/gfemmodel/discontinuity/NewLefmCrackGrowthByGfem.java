@@ -993,6 +993,7 @@ public class NewLefmCrackGrowthByGfem {
     // Geometrical enrichment strategy: Lins 2015
     if (this.SingleOrDoubleCrackTip == 1 && isLastPointInsideElem && isLastCrack) {
       if (this.isGeometricalEnrichment()) {
+//      if (this.isGeometricalEnrichment() && this.isOnlyODenrichments()) {
 
         double radius = this.getEnrichmentRadius();
 
