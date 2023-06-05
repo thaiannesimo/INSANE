@@ -284,9 +284,9 @@ public class GFemElementDiscreteCrack extends GFemElement {
           // this.criticalEquivalentStrain = 0.000307723355742402;
           this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
           // this.criticalEquivalentStrain = 0.000302015548072136;
-          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
-            this.changeElmMaterialForCohesivePropagation();
-          }
+//          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+//            this.changeElmMaterialForCohesivePropagation();
+//          }
           return true;
         }
       }
@@ -310,100 +310,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
     }
   }
 
-  /**
-   * Checks, by singularity of acoustical tensor, if the strain localization
-   * phenomenon occurs in any Gauss point. Note: If the medium is linear
-   * isotropic (ConcreteCohesiveCrack), checks by tensile strength.
-   * 
-   * Testing an average for damage models
-   * 
-   * @param degenerations ArrayList of degenerations where the localization
-   * phenomenon should be investigated
-   * 
-   * @return True if the strain localization phenomenon occurs in any Gauss
-   * point.
-   */
-  public boolean checksStrainLocalization(ArrayList<Degeneration> degenerations, IPoint3d tip) {
-    ListIterator<Degeneration> mps = degenerations.listIterator();
-    if (degenerations.get(0).getMaterial() instanceof ConcreteCohesiveCrack && !(degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
-      // double ft = 3.4;
-      double ft = degenerations.get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        IVector stress = null;
-        try {
-          stress = (IVector) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-        IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
-        stressTensor.trim(this.getAnalysisModel().getNumberOfDualInternalVariables() - 1, this.getAnalysisModel().getNumberOfDualInternalVariables() - 1);
-        IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
-        IMatrix eigenvalues = ievd.getD();
-        for (int i = 0; i < eigenvalues.getNumRow(); i++) {
-          if (eigenvalues.getElement(i, i) >= (ft - 1.0e-6)) {
-            return true;
-          }
-        }
-      }
-      return false;
-    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (degenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
-      double dcrit = 0.5;
-      IPoint3d p;
-      double r = 0.0;
-      ArrayList<Double> weights = new ArrayList<Double>();
-      double elementArea = ComputationalGeometry.getPolygonArea(this.getVertices(), this.getVertices().size());
-      double lc = Math.sqrt(elementArea);
-      double l = 1.5 * lc;
-      double averageDamageSum = 0.0;
-      Degeneration dgAux = new PrescribedDegeneration();
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        p = new IPoint3d(this.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
-        r = tip.distance(p);
-        weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-      }
-      double sumW = 0.0;
-      for (int i = 0; i < weights.size(); i++) {
-        sumW += weights.get(i);
-      }
-      mps = degenerations.listIterator();
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
-        averageDamageSum += damage * weights.get(mps.previousIndex());
-        if (damage > dcrit) {
-          dgAux = degeneration;
-        }
-      }
-      if (averageDamageSum / sumW > dcrit) {
-        this.currentDamageForCohesiveLaw = dcrit;
-        this.criticalEquivalentStrain = ((DamageableMaterial) dgAux.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
-        if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
-          this.changeElmMaterialForCohesivePropagation();
-        }
-        return true;
-      } else {
-
-        return false;
-      }
-    } else {
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        try {
-          if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
-            return true;
-          }
-        } catch (Exception e) {
-          e.printStackTrace();
-          return false;
-        }
-      }
-      return false;
-    }
-  }
-
-  /**
+   /**
    * Mounts states variables operator matrix for representing the jump produced
    * by the crack in a cohesive model of a 2-D problem. This method is limited
    * to one cohesive enrichment per node (i. e. it is not possible to use, par

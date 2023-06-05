@@ -1843,7 +1843,7 @@ public class DiscontinuityByGfem {
         // element.
       }
     }
-    ((GFemElementDiscreteCrack) this.firstElement).changeElmMaterialForCohesivePropagation();
+//    ((GFemElementDiscreteCrack) this.firstElement).changeElmMaterialForCohesivePropagation();
   }
 
   /**
@@ -2452,7 +2452,7 @@ public class DiscontinuityByGfem {
         if (!(elemDiscontinuity.get(i).getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
           ((GFemElementDiscreteCrack) elemDiscontinuity.get(i)).setCurrentDamageForCohesiveLaw(((GFemModelDiscreteCrack) this.model).getCurrentDamageForCohesiveLaw());
           ((GFemElementDiscreteCrack) elemDiscontinuity.get(i)).setCriticalEquivalentStrain(((GFemModelDiscreteCrack) this.model).getCriticalEquivalentStrain());
-          ((GFemElementDiscreteCrack) elemDiscontinuity.get(i)).changeElmMaterialForCohesivePropagation();
+//          ((GFemElementDiscreteCrack) elemDiscontinuity.get(i)).changeElmMaterialForCohesivePropagation();
         }
       }
     }
@@ -2788,7 +2788,7 @@ public class DiscontinuityByGfem {
 
       gf = f.dot(d) / (t * length);
     }
-//     gf = 0.12;
+     gf = 0.12;
 
     double dinit;
     if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
@@ -2806,7 +2806,7 @@ public class DiscontinuityByGfem {
       dinit = bth * g / (length);
       // dinit = 0.0;
     }
-    // dinit = 0.0;
+     dinit = 0.0;
 
     double ft = 0.0;
     if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.F_T)) {
@@ -2825,6 +2825,7 @@ public class DiscontinuityByGfem {
       double e = 24800.0;
       double dimL = ((NonLocalGFemModelDiscreteCrack) this.model).getDistributionFunction().getDimL();
       double originalFt = 3.4;
+      ft = originalFt * (1-damage);
       
       double tension = (1 - damage) * e * epsCr;
       double kappa0 = ((DamageableMaterial) this.model.getMaterialsList().get(0)).getDamageLaw().getKappa0();
