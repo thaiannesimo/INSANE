@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(201);
+    simulationManager.setGlobalSolverType(200);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E15);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -109,7 +109,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setAdaptiveLocalModel(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
+    simulationManager.setStableGlobalLocalEnrichment(true);
 
     // CONVERGÃŠNCIA DE KII: true apenas para modo misto
     simulationManager.setConvergencekII(false);
@@ -181,7 +181,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //    IPoint3d firstPoint = new IPoint3d(30.0, 270.0, 0.0); //Portico
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
- //   double firstTheta = -0.3217506;//Portico
+//    double firstTheta = -0.3217506;//Portico
     double firstTheta = 1.570796327;//viga
 //    double firstTheta = 5.49778714378214;
 
@@ -207,7 +207,7 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 1.5;
+    double crackIncrement = 1.66667;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
     int crackPropagationSteps = 7;
@@ -218,7 +218,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
     // Geometrical Enrichment
-    boolean geometricalEnrichment = false;
+    boolean geometricalEnrichment = true;
     this.simulationManager.setGeometricalEnrichment(geometricalEnrichment);
 
     // Enrichment radius
@@ -226,7 +226,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
     // Only OD enrichments
-    boolean onlyOD = false;
+    boolean onlyOD = true;
     this.simulationManager.setOnlyODenrichments(onlyOD);
     
     //Local com trinca maior

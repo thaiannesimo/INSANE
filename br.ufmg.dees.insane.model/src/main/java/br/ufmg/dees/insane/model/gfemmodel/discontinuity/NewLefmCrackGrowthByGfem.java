@@ -2319,9 +2319,13 @@ public class NewLefmCrackGrowthByGfem {
     // Updates the first and last crack tips of this class
 
     if (firstOrLastPoint == 1) {
+      this.firstTheta0 = theta; //karla doutorado 
       this.nextFirstTheta = theta;
+      
+      
     } else if (firstOrLastPoint == 2) {
       this.nextLastTheta = theta;
+      this.lastTheta0 = theta; //karla doutorado
     }
 
     return crackPropagationData;
