@@ -157,6 +157,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
+    
+    x0 = 2.0;
+    y0 = 3.0;
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -267,6 +270,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
+    
+    x0 = 2.0;
+    y0 = 3.0;
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);

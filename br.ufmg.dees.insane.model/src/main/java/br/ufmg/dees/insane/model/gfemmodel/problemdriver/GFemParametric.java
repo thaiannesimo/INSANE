@@ -88,13 +88,14 @@ public class GFemParametric extends SolidMech {
   @Override
   @SuppressWarnings("unchecked")
   public IMatrix getC(Element e) throws Exception {
-    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//FBB    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     // ArrayList<Element> localElements = ((ArrayList<Element>)
     // e.getElementValues("LOCAL_ELEMENTS"));
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    while (le.hasNext()) {
-      Element aux = le.next();
+//FBB    while (le.hasNext()) {
+//FBB      Element aux = le.next();
+          Element aux = e;
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       // ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
@@ -131,7 +132,7 @@ public class GFemParametric extends SolidMech {
         matrixT.mul(stiffnessMatrix);
         finalStiffnessMatrix.add(matrixT);
       }
-    }
+ //FBB   }
     return (finalStiffnessMatrix);
   }
 
@@ -394,12 +395,12 @@ public class GFemParametric extends SolidMech {
   @SuppressWarnings("unchecked")
   public IVector getE(Element e) {
 
-    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+ //FBB   ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-    while (le.hasNext()) {
+//FBB    while (le.hasNext()) {
 
-      e = le.next();
+// FBB     e = le.next();
 
       // add Point Equivalent Node Values
       if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
@@ -494,7 +495,7 @@ public class GFemParametric extends SolidMech {
         }
       }
 
-    }
+ //FBB   }
     return e1;
   }
 

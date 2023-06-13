@@ -50,6 +50,7 @@ import java.util.ArrayList;
 public class CrackEnrichmentMode1 extends EnrichmentType {
 
   private String label;
+  //FBB - initialPoint - é a ponta da trinca.
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
   private double q;
   private double theta0; // distance between direction of the crack (in the
@@ -171,6 +172,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
+    
+    x0 = 2.0;
+    y0 = 3.0;
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -286,6 +290,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
+    
+    x0 = 2.0;
+    y0 = 3.0;
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);

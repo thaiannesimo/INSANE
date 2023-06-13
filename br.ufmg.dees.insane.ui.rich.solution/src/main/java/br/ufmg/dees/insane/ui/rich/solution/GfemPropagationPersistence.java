@@ -15,7 +15,7 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
+  static final String ROOT_PATH = "D:\\Felicio\\INSANE\\Analises\\Carolina";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -86,22 +86,23 @@ public class GfemPropagationPersistence {
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(2.0, 4.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(1.5, 4.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     
-    IPoint3d thirdPoint = new IPoint3d(2.5, 3.5, 0.0);
+    IPoint3d thirdPoint = new IPoint3d(2.0, 4.0, 0.0);
+//    IPoint3d thirdPoint = new IPoint3d(2.5, 4.0, 0.0);
     this.simulationManager.setInitialThirdPoint(thirdPoint);
 
-    double thirdTheta = 0.22;
+    double thirdTheta = 0.0;
     this.simulationManager.setInitialThirdTheta(thirdTheta);
 
 //    /    FIM ------ 
     
-    this.simulationManager.setOnlyOD(true);
-    this.simulationManager.setSubdivisionIntegration(true);
+    this.simulationManager.setOnlyOD(false);
+//    this.simulationManager.setSubdivisionIntegration(true);
     
     int fracModes = 3;
     this.simulationManager.setFracModes(fracModes);
