@@ -173,6 +173,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         break;
       } else {
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+        step.getAssembler().initLoading(); //it was a difference between the branches
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
