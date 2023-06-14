@@ -98,7 +98,7 @@ private int nodalCont = 0;
 
   private ElementNode maxDmgElmNode;
 
-  private String[] nucleatioNode = { "72" };
+  private ArrayList<String> nucleatioNode = new ArrayList<String>();
 
   private boolean isMaxDamageErosion = false;
   private boolean isMaxStrainErosion = false;
@@ -144,12 +144,12 @@ private int nodalCont = 0;
     nodalCont = this.getNodesList().size();
     elementCont = this.getElementsList().size();
 
-    previousNode = new Node[nucleatioNode.length];
-    currentNode = new Node[nucleatioNode.length];
-    nextNode = new Node[nucleatioNode.length];
+    previousNode = new Node[nucleatioNode.size()];
+    currentNode = new Node[nucleatioNode.size()];
+    nextNode = new Node[nucleatioNode.size()];
 
-    referenceAngle = new double[nucleatioNode.length];
-    first = new boolean[nucleatioNode.length];
+    referenceAngle = new double[nucleatioNode.size()];
+    first = new boolean[nucleatioNode.size()];
     for (int i = 0; i < first.length; i++) {
       first[i] = true;
     }
@@ -196,9 +196,9 @@ private int nodalCont = 0;
    */
   public boolean nucleation() throws CloneNotSupportedException {
     boolean isCrack = false;
-    for (int k = 0; k < nucleatioNode.length; k++) {
-      Node node = this.getNode(nucleatioNode[k]);
-      String nucleationNodeLabel = nucleatioNode[k];
+    for (int k = 0; k < nucleatioNode.size(); k++) {
+      Node node = this.getNode(nucleatioNode.get(k));
+      String nucleationNodeLabel = nucleatioNode.get(k);
       @SuppressWarnings("unchecked")
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       for (int i = 0; i < nodalCloud.size(); i++) {
@@ -418,13 +418,13 @@ private int nodalCont = 0;
 
     int cont = 0;
 
-    for (int i = 0; i < nucleatioNode.length; i++) {
-      if (nucleatioNode[i].equals(originalElmNode.getLabel())) {
+    for (int i = 0; i < nucleatioNode.size(); i++) {
+      if (nucleatioNode.get(i).equals(originalElmNode.getLabel())) {
         cont = i;
       }
     }
 
-    nucleatioNode[cont] = nextNode.getLabel();
+    nucleatioNode.set(cont, nextNode.getLabel());
     this.nextNode[cont] = nextNode;
 
     // Setar aqui a matriz de transformacao baseada nos nós
@@ -686,9 +686,9 @@ private int nodalCont = 0;
   }
 
   private void crackTipDefinition(String currentNodeCrackTipLabel, String newNodeCrackTipLabel) {
-    for (int i = 0; i < nucleatioNode.length; i++) {
+    for (int i = 0; i < nucleatioNode.size(); i++) {
       if (currentNodeCrackTipLabel.equals(newNodeCrackTipLabel)) {
-        nucleatioNode[i] = newNodeCrackTipLabel;
+        nucleatioNode.set(i, newNodeCrackTipLabel);
       }
     }
   }
@@ -1885,11 +1885,11 @@ private int nodalCont = 0;
     this.singleCrack = singleCrack;
   }
 
-  public String[] getNucleatioNode() {
+  public ArrayList<String> getNucleatioNode() {
     return nucleatioNode;
   }
 
-  public void setNucleatioNode(String[] nucleatioNode) {
+  public void setNucleatioNode(ArrayList<String> nucleatioNode) {
     this.nucleatioNode = nucleatioNode;
   }
 

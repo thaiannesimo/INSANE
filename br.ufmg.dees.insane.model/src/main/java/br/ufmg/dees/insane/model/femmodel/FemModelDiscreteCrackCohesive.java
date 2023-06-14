@@ -609,7 +609,7 @@ public void setPropagDirection(int propagDirection) {
 }
 
 @Override
-public void setNucleatioNode(String[] nucleantionNodes) {
+public void setNucleatioNode(ArrayList<String> nucleantionNodes) {
 	// TODO Auto-generated method stub
 	
 }
@@ -633,7 +633,7 @@ public void setCohesion(Boolean cohesion) {
 }
 
 @Override
-public String[] getNucleatioNode() {
+public ArrayList<String> getNucleatioNode() {
 	// TODO Auto-generated method stub
 	return null;
 }

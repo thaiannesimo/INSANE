@@ -94,7 +94,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
    */
   private DiscreteCrackDataManager dataManager;
   private ElementNode maxDmgElmNode;
-  private String[] nucleatioNode = { "72" };
+  private ArrayList<String> nucleatioNode = new ArrayList<String>();
   private boolean isMaxDamageErosion = false;
   private boolean isMaxStrainErosion = false;
   private boolean isErosion2 = false;
@@ -327,11 +327,11 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   }
 
 
-	  public String[] getNucleatioNode() {
+	  public ArrayList<String> getNucleatioNode() {
 	    return nucleatioNode;
 	  }
 
-	  public void setNucleatioNode(String[] nucleatioNode) {
+	  public void setNucleatioNode(ArrayList<String> nucleatioNode) {
 	    this.nucleatioNode = nucleatioNode;
 	  }
 
