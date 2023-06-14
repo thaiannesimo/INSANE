@@ -91,12 +91,8 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
         }
       }
 
-      //System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
-      //livia
-      if (this.getCurrentStep() == 72) {
-       // System.out.println("entra aqui!");
-      }
-
+      System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+      
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
       
