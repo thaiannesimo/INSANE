@@ -407,9 +407,9 @@
     <xs:complexType>
       <xs:sequence>
       	<xs:element minOccurs="1" ref="NucleationCriteria" />
-      	<xs:element minOccurs="0" ref="DegradationCalculus" />
+      	<xs:element minOccurs="0" ref="NucleationStrategy" />
         <xs:element maxOccurs="unbounded" ref="SingleCrack" />
-        <xs:element maxOccurs="unbounded" ref="NucleationNode" />
+        <xs:element minOccurs="0" ref="NucleationNode" />
         <xs:element minOccurs="0" ref="CrackLimitValue" />
         <xs:element maxOccurs="unbounded" ref="MaxDamage" />
         <xs:element maxOccurs="unbounded" ref="MaxStress" />
@@ -419,7 +419,7 @@
   </xs:element>
 
  <xs:element name="NucleationCriteria" type="xs:int" />
- <xs:element name="DegradationCalculus" type="xs:int" />
+ <xs:element name="NucleationStrategy" type="xs:int" />
  <xs:element name="SingleCrack" type="xs:string" />
  <xs:element name="NucleationNode" type="xs:string" />
  <xs:element name="CrackLimitValue" type="xs:double" />
