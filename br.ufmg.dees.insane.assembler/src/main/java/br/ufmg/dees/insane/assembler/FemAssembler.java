@@ -1205,7 +1205,7 @@ public class FemAssembler implements Assembler, Serializable {
       DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
       dpv.scale(lcase.getValue(time));
       //node.initNodeValues(Node.DUAL_VARIABLE, dpv); //livia
-      node.addNodeValues(Node.DUAL_VARIABLE, dpv); //Natalia
+      node.setNodeValues(Node.DUAL_VARIABLE, dpv); //Natalia
 
     }
     // Setting initial equivalent nodal loads

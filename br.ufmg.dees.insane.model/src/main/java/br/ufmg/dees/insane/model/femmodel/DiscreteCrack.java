@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.model.femmodel;
 
+import java.util.ArrayList;
+
 public interface DiscreteCrack {
 
 	void setMaxDamageErosion(boolean isMaxDamageErosion);
@@ -12,9 +14,9 @@ public interface DiscreteCrack {
 	
 	public int getPropagDirection();
 	
-	public String[] getNucleatioNode();
+	public ArrayList<String> getNucleatioNode();
 
-	void setNucleatioNode(String[] nucleantionNodes);
+	void setNucleatioNode(ArrayList<String> nucleationNodes);
 
 	void setSingleCrack(boolean isSingle);
 
@@ -37,8 +39,8 @@ public interface DiscreteCrack {
 	public int getNucleationCriteria();
 	
 	/** This methods sets the way the degradation variable will be calculate
-	 * 1 - maximum value
-	 * 2 - average
+	 * 1 - average
+	 * 2 - maximum value
 	 * @param degradationCalculus
 	 */
 	public void setDegradationCalculus(int degradationCalculus);

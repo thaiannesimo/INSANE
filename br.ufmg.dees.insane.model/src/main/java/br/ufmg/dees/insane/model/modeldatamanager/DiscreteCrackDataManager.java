@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
@@ -50,7 +51,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  private ArrayList<Node> newNodelsList = new ArrayList<Node>();
 
-	  private ArrayList<Node> secondDuplicationList = new ArrayList<Node>();
+	  private ArrayList<ElementNode> secondDuplicationList = new ArrayList<ElementNode>();
 
 	  private boolean singleCrack = true;
 
@@ -58,7 +59,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  
 	  private ElementNode maxPfElmNode;
 
-	  private String[] nucleatioNode = { "72" };
+	  //private String[] nucleatioNode;
+
+
 
 	  private boolean isMaxDamageErosion = false;
 	  private boolean isMaxStrainErosion = false;
@@ -77,6 +80,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  private Node[] previousNode;
 	  private Node[] currentNode;
 	  private Node[] nextNode;
+	  
+	  private boolean singleCrackBegin = false;
+	  
+	  /**
+	   * This boolean reports whether a node is restricted or not.
+	   */
+	    boolean restrainedNode = false;
 	  
 	  /**
 	   * The constructor of this class.
@@ -104,17 +114,17 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Node node = it.next(); //livia comentou
 	      node.clearDofLables(); //pq tem isso? pergunta Livia //livia comentou
 	    } //livia comentou*/
-	    this.nucleatioNode = ((DiscreteCrack) this.getModel()).getNucleatioNode();
+		ArrayList<String> nucleatioNode = ((DiscreteCrack) this.getModel()).getNucleatioNode();
 	    
 	    nodalCont = this.getModel().getNodesList().size();
 	    elementCont = this.getModel().getElementsList().size();
 
-	    previousNode = new Node[nucleatioNode.length];
-	    currentNode = new Node[nucleatioNode.length];
-	    nextNode = new Node[nucleatioNode.length];
+	    previousNode = new Node[nucleatioNode.size()];
+	    currentNode = new Node[nucleatioNode.size()];
+	    nextNode = new Node[nucleatioNode.size()];
 
-	    referenceAngle = new double[nucleatioNode.length];
-	    first = new boolean[nucleatioNode.length];
+	    referenceAngle = new double[nucleatioNode.size()];
+	    first = new boolean[nucleatioNode.size()];
 	    for (int i = 0; i < first.length; i++) {
 	      first[i] = true;
 	    }
@@ -128,7 +138,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		      crackNodes = new ArrayList();
 		      boolean isCracked = this.nucleation();
 		      if (isCracked) {
-		        this.nodalDuplicationA(crackNodes); // o que é isso?
+		        this.nodalDuplicationA(crackNodes); // single crack
+		        this.secondDuplication(crackNodes);
 		      }
 		    } else {
 		      // verificação com múltiplas frentes de trinca
@@ -154,7 +165,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		  }
 	  
 	  
-	  public boolean nucleation() throws CloneNotSupportedException {
+	  public boolean nucleation() throws Exception {
 		  boolean isCrack = false;
 		  if(((DiscreteCrack) this.getModel()).getNucleationCriteria() == 1) {
 			  isCrack = this.nucleationByDamage();
@@ -167,30 +178,80 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	   * This method check if the observed nodes is cracked and in case of crack add the cracked node in the crackNodesList
 	   * 
 	   * @return
-	   * @throws CloneNotSupportedException
+	 * @throws Exception 
 	   */
-	  public boolean nucleationByDamage() throws CloneNotSupportedException {
-	    boolean isCrack = false;
-	    for (int k = 0; k < nucleatioNode.length; k++) {
-	      Node node = this.getModel().getNode(nucleatioNode[k]);
-	      String nucleationNodeLabel = nucleatioNode[k];
-	      @SuppressWarnings("unchecked")
-	      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
-	      for (int i = 0; i < nodalCloud.size(); i++) {
-	        Element e = nodalCloud.get(i);
-	        ElementNode elmNode = e.getNode(nucleationNodeLabel);
-	        if (elmNode != null) {
-	          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	          boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
-	          if (crack) {
-	            if (!crackNodes.contains(node)) {
-	              this.crackNodes.add(node);
-	            }
-	          }
-	        }
-	      }
-	    }
-
+	  public boolean nucleationByDamage() throws Exception {
+		    boolean isCrack = false;
+		    if (((DiscreteCrack) this.getModel()).getNucleatioNode().isEmpty()) {
+	  	      ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+	  	      while (nodeList.hasNext()) {
+	  	        //current node
+	  	        Node referenceNode = nodeList.next();
+	  	        //Verifying if the node is restrained or not
+	  	        this.checkingRestraints(referenceNode);
+	  	        if(this.isSingleCrackBegin()) {
+	  	          break;
+	  	        }
+	  	        if(this.isRestrainedNode() == false) {
+	  	          //Evaluating the duplication process  
+				      @SuppressWarnings("unchecked")
+					ArrayList<Element> nodalCloud = (ArrayList<Element>) referenceNode.getNodeValues().get(Node.ELEMENTS_CLOUD);
+				      for (int i = 0; i < nodalCloud.size(); i++) {
+				        Element e = nodalCloud.get(i);
+				        ElementNode elmNode = e.getNode(referenceNode.getLabel());
+				        if (elmNode != null) {
+				          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+				          //boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK); //livia test
+				          boolean crack = false;
+				          double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+				          double crackLimitValue = ((DiscreteCrack) this.getModel()).getCrackLimitValue();
+				          if (damage >= crackLimitValue) {
+				        	  crack = true;
+				          }
+				          if (crack) {
+				        	  ((DiscreteCrack) this.getModel()).getNucleatioNode().add(referenceNode.getLabel());
+			  		        	previousNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+			  		        	currentNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+			  		        	nextNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+			  		        	referenceAngle = new double[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+			  		        	first = new boolean[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+			  		        	this.setSingleCrackBegin(crack);
+				        	  if (!crackNodes.contains(referenceNode)) {
+				              this.crackNodes.add(referenceNode);
+				            }
+				          }
+	  	        }
+	  	      }
+	  	     }
+	  	    }
+		    } else {
+		    for (int k = 0; k < ((DiscreteCrack) this.getModel()).getNucleatioNode().size(); k++) {
+			      Node node = this.getModel().getNode(((DiscreteCrack) this.getModel()).getNucleatioNode().get(k));
+			      String nucleationNodeLabel = ((DiscreteCrack) this.getModel()).getNucleatioNode().get(k);
+			      @SuppressWarnings("unchecked")
+			      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
+			      for (int i = 0; i < nodalCloud.size(); i++) {
+			        Element e = nodalCloud.get(i);
+			        ElementNode elmNode = e.getNode(nucleationNodeLabel);
+			        if (elmNode != null) {
+			          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+			          //boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
+			          boolean crack = false;
+			          double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+			          double crackLimitValue = ((DiscreteCrack) this.getModel()).getCrackLimitValue();
+			          if (damage >= crackLimitValue) {
+			        	  crack = true;
+			          }
+			          if (crack) {
+			            if (!crackNodes.contains(node)) {
+			              this.crackNodes.add(node);
+			            }
+			          }
+			        }
+			      }
+			    }
+		    }
+	    
 	    // for (int k = 0; k < secondDuplicationList.size(); k++) {
 	    // Node node = secondDuplicationList.get(k);
 	    // String nucleationNodeLabel = node.getLabel();
@@ -223,13 +284,46 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	   * This method check if the observed nodes is cracked and in case of crack add the cracked node in the crackNodesList
 	   * 
 	   * @return
-	   * @throws CloneNotSupportedException
+	 * @throws Exception 
 	   */
-	  public boolean nucleationByPhaseField() throws CloneNotSupportedException {
+	  public boolean nucleationByPhaseField() throws Exception {
 	    boolean isCrack = false;
-	    for (int k = 0; k < nucleatioNode.length; k++) {
-	      Node node = this.getModel().getNode(nucleatioNode[k]);
-	      String nucleationNodeLabel = nucleatioNode[k];
+	    if (((DiscreteCrack) this.getModel()).getNucleatioNode().isEmpty()) {
+  	      ListIterator<Node> nodeList = this.getModel().getNodesList().listIterator();
+  	      while (nodeList.hasNext()) {
+  	        //current node
+  	        Node referenceNode = nodeList.next();
+  	        //Verifying if the node is restrained or not
+  	        this.checkingRestraints(referenceNode);
+  	        if(this.isSingleCrackBegin()) {
+  	          break;
+  	        }
+  	        if(this.isRestrainedNode() == false) {
+  	          //Evaluating the duplication process  
+  		        double phaseField = referenceNode.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0); 
+  		        double crackLimitValue = ((DiscreteCrack) this.getModel()).getCrackLimitValue();
+  		        boolean crack = false;
+  		        if (phaseField >= crackLimitValue) {
+  		        	crack = true;
+  		        	((DiscreteCrack) this.getModel()).getNucleatioNode().add(referenceNode.getLabel());
+  		        	previousNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+  		        	currentNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+  		        	nextNode = new Node[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+  		        	referenceAngle = new double[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+  		        	first = new boolean[((DiscreteCrack) this.getModel()).getNucleatioNode().size()];
+  		        	this.setSingleCrackBegin(crack);
+  		        }
+  		          if (crack) {
+  		            if (!crackNodes.contains(referenceNode)) {
+  		              this.crackNodes.add(referenceNode);
+  		            }
+  		          }
+  	        }
+  	      }
+	    } else {
+	    for (int k = 0; k < ((DiscreteCrack) this.getModel()).getNucleatioNode().size(); k++) {
+	      Node node = this.getModel().getNode(((DiscreteCrack) this.getModel()).getNucleatioNode().get(k));
+	      String nucleationNodeLabel = ((DiscreteCrack) this.getModel()).getNucleatioNode().get(k);
 	      @SuppressWarnings("unchecked")
 	      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	      for (int i = 0; i < nodalCloud.size(); i++) {
@@ -249,6 +343,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          }
 	        }
 	      }
+	    }
 	    }
 	    if (!crackNodes.isEmpty()) {
 	      isCrack = true;
@@ -287,9 +382,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	              nextNodeDuplicate(newElmNode, originalElmNode, aux_cont);
 	            }
 
-	            if (!secondDuplicationList.contains(newElmNode.getNode())) {
-	              secondDuplicationList.add(newElmNode.getNode());
-	              secondDuplicationList.add(originalElmNode.getNode());
+	            if (!secondDuplicationList.contains(newElmNode)) {
+	              secondDuplicationList.add(originalElmNode);
+	              secondDuplicationList.add(newElmNode);
 	            }
 
 	            // Inserindo elementos coesivos
@@ -340,6 +435,105 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    }
 	    nodesListRedefinition();
 	  }
+	  
+	  public void secondDuplication(ArrayList<Node> crackNodes) throws Exception {//rebatizar
+		  ElementNode original = this.getSecondDuplicationList().get(0); //isso deve ser alterado para casos com mais de uma trinca
+		  ElementNode copy = this.getSecondDuplicationList().get(1); //isso deve ser alterado para casos com mais de uma trinca
+		  int aux = 0;
+		  @SuppressWarnings("unchecked")
+		ArrayList<Element> originalElmList = (ArrayList<Element>) original.getNode().getNodeValues().get(Node.ELEMENTS_CLOUD);
+		  @SuppressWarnings("unchecked")
+		ArrayList<Element> copyElmList = (ArrayList<Element>) copy.getNode().getNodeValues().get(Node.ELEMENTS_CLOUD);
+		  Node commonNode = null;
+		  for(int i = 0; i < originalElmList.size(); i++) {
+			  Element originalCurrentElm = originalElmList.get(i);
+			  ArrayList<ElementNode> originalIncidence = originalCurrentElm.getIncidence();
+			  for(int j = 0; j < copyElmList.size(); j++) {
+				  Element copyCurrentElm = copyElmList.get(j);
+				  ArrayList<ElementNode> copyIncidence = copyCurrentElm.getIncidence();
+				  aux = 0;
+				  for(int k = 0; k < originalIncidence.size(); k++) {
+					  ElementNode currenteOriginalIncidenceNode = originalIncidence.get(k);
+					  for(int l = 0; l < copyIncidence.size(); l++) {
+						  ElementNode currentCopyIncidenceNode = copyIncidence.get(l);
+						  if(currenteOriginalIncidenceNode.getNode() == currentCopyIncidenceNode.getNode()) {
+							  aux = aux + 1;
+							  commonNode = currenteOriginalIncidenceNode.getNode();
+						  }
+					  }
+				  }
+				  // if there is only one node in common between one element from the original node incidence
+				  //and one element from the new node incidence and this node is not the next node, it must soffer duplication
+				  if (aux == 1 && commonNode != nextNode[0]) {  //isso deve ser alterado para casos com mais de uma trinca
+					  ArrayList<Node> commonNodeArray = new ArrayList<Node>();
+					  commonNodeArray.add(commonNode);
+					  this.secondNodalDuplication(commonNodeArray, crackNodes);
+				  }
+			  }
+		  } 
+	  }
+	  
+	  @SuppressWarnings("unchecked")
+	public void secondNodalDuplication (ArrayList<Node> commonNodeArray, ArrayList<Node> crackNodes) throws Exception {//rebatizar
+		    // Percorre a lista de nós trincados (crackNodes)
+		    Iterator<Node> iterator = commonNodeArray.iterator();
+		    int aux_cont = 0;
+		    while (iterator.hasNext()) {
+		      Node node = iterator.next();
+		      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
+		      ElementNode newElmNode = null;
+		      ElementNode originalElmNode = null;
+		      // buscando na nuvem do nó o ElementNode que será duplicado
+		      Iterator<Element> it = nodalCloud.iterator();
+		      while (it.hasNext()) {
+		        Element element = it.next();
+		        originalElmNode = element.getNode(node.getLabel());
+		        // Duplicando o nó
+		        if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
+		          if (!node.nodeValuesContainsKey("Duplicated") || !(boolean) node.getNodeValues().get("Duplicated")) {
+		            nodalCont += 1;
+		            String newlabel = String.valueOf(nodalCont);
+		            newElmNode = nodalCopy(originalElmNode, newlabel);
+		            addNewNodeInModel(newElmNode.getNode());
+
+		            newElmNode.getNode().getNodeValues().put("Duplicated", true);
+		            originalElmNode.getNode().getNodeValues().put("Duplicated", true);
+		            
+		            if (newElmNode != null) {
+			              this.informedNextNodeDuplicate(crackNodes.get(aux_cont), commonNodeArray.get(aux_cont));
+			            }
+
+		            crackNodesPath.add(originalElmNode.getNode());
+		            crackNodesPath.add(newElmNode.getNode());
+		          }
+		        }
+		        
+		        if (newElmNode != null) {
+			          if (!node.nodeValuesContainsKey("Duplicated2")) {
+			        	  Node testNode = null;
+			            incidenceRedefinition(element, newElmNode, originalElmNode, testNode, originalElmNode, crackNodes.get(aux_cont));
+			          } else {
+			            incidenceRedefinition2(element, newElmNode, originalElmNode, aux_cont);
+			          }
+			        }
+
+		        // adicionando o elemento para a lista de verificação da erosão
+		        if (!elementErosionVerificationList.contains(element)) {
+		          elementErosionVerificationList.add(element);
+		        }
+		      }
+
+		      // redefinição das nuvens
+		      cloudRedefinition(nodalCloudRedefinition, node);
+		      cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());
+
+		      nodalCloudRedefinition = new ArrayList<Element>();
+		      nodalNewCloudRedefinition = new ArrayList<Element>();
+
+		      aux_cont += 1;
+		    }
+		    nodesListRedefinition();
+		  }
 
 	  // identifica o próximo nó a ser duplicado
 	  @SuppressWarnings("unchecked")
@@ -438,13 +632,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	    int cont = 0;
 
-	    for (int i = 0; i < nucleatioNode.length; i++) {
-	      if (nucleatioNode[i].equals(originalElmNode.getLabel())) {
+	    for (int i = 0; i < ((DiscreteCrack) this.getModel()).getNucleatioNode().size(); i++) {
+	      if (((DiscreteCrack) this.getModel()).getNucleatioNode().get(i).equals(originalElmNode.getLabel())) {
 	        cont = i;
 	      }
 	    }
 
-	    nucleatioNode[cont] = nextNode.getLabel();
+	    ((DiscreteCrack) this.getModel()).getNucleatioNode().set(cont, nextNode.getLabel());
 	    this.nextNode[cont] = nextNode;
 
 	    // Setar aqui a matriz de transformacao baseada nos nós
@@ -468,6 +662,25 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    this.transformation = transformation;
 
 	    System.out.println("Next node to duplicate: " + nextNode.getLabel());
+	  }
+	  
+	  public void informedNextNodeDuplicate(Node nextNode, Node nodeSubjectToSecondDuplication) {
+		  double dx = nextNode.getX() - nodeSubjectToSecondDuplication.getX();
+		    double dy = nextNode.getY() - nodeSubjectToSecondDuplication.getY();
+
+		    double angle = this.getAngle(dy, dx);
+		    double rad = angle * Math.PI / 180.0;
+
+		    double s = Math.sin(rad);
+		    double c = Math.cos(rad);
+
+		    IMatrix transformation = new IMatrix(3, 3);
+		    transformation.setElement(0, 0, c);
+		    transformation.setElement(0, 1, s);
+		    transformation.setElement(1, 0, -s);
+		    transformation.setElement(1, 1, c);
+		    transformation.setElement(2, 2, 1.0);
+		    this.transformation = transformation;
 	  }
 
 	  @SuppressWarnings("unlikely-arg-type")
@@ -706,9 +919,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  }
 
 	  private void crackTipDefinition(String currentNodeCrackTipLabel, String newNodeCrackTipLabel) {
-	    for (int i = 0; i < nucleatioNode.length; i++) {
+	    for (int i = 0; i < ((DiscreteCrack) this.getModel()).getNucleatioNode().size(); i++) {
 	      if (currentNodeCrackTipLabel.equals(newNodeCrackTipLabel)) {
-	        nucleatioNode[i] = newNodeCrackTipLabel;
+	    	  ((DiscreteCrack) this.getModel()).getNucleatioNode().set(i, newNodeCrackTipLabel);
 	      }
 	    }
 	  }
@@ -734,7 +947,12 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          ElementNode elmNode = elmNodesList.get(j);
 	          if (elmNode.getNode() == node) {
 	            PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
+	           // isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
+		          double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+		          double crackLimitValue = ((DiscreteCrack) this.getModel()).getCrackLimitValue();
+		          if (damage >= crackLimitValue) {
+		        	  isCrack = true;
+		          }
 	            boolean isRestricted = false;
 	            for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
 	              if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(m) == true) {
@@ -1548,7 +1766,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Element elm = nodalCloud.get(i);
 	      ElementNode en = elm.getNode(node.getLabel());
 	      PrescribedDegeneration dg = (PrescribedDegeneration) en.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	      d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
+	      //d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
+	      d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
 	      n_cont++;
 	    }
 	    double d_average = ((double) (d_total / n_cont));
@@ -1564,7 +1783,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Element elm = nodalCloud.get(i);
 	      ElementNode en = elm.getNode(node.getLabel());
 	      PrescribedDegeneration dg = (PrescribedDegeneration) en.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	      double d_aux = ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
+	      //double d_aux = ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
+	      double d_aux = ((double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
 	      if (d_aux > d_max) {
 	        d_max = d_aux;
 	      }
@@ -2071,6 +2291,23 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    }
 	    return mat;
 	  }
+	  
+	  /** This method evaluates if the reference node is restrained or not
+	   * @param referenceNode reference node
+	   */
+	  public void checkingRestraints(Node referenceNode) {
+	    // set restrained as false
+	    this.setRestrainedNode(false);
+	    //checking for nodal restriction (Restrained nodes must not be duplicated)
+	    ArrayList<Boolean> nodeRestrains = referenceNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+	    for (int index = 0; index < nodeRestrains.size(); index++) {
+	        boolean restrain = nodeRestrains.get(index);
+	        if (restrain == true) {
+	          //if one of the degrees of freedom of the current node is true, this node is restrained (true)
+	          this.setRestrainedNode(true);
+	        }
+	    }
+	  }
 
 	public ElementNode getMaxPfElmNode() {
 		return maxPfElmNode;
@@ -2079,6 +2316,32 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	public void setMaxPfElmNode(ElementNode maxPfElmNode) {
 		this.maxPfElmNode = maxPfElmNode;
 	}
+	
+	  public boolean isRestrainedNode() {
+		 return restrainedNode;
+	  }
+		  
+     public void setRestrainedNode(boolean restrainedNode) {
+	    this.restrainedNode = restrainedNode;
+	} 
+
+     public boolean isSingleCrackBegin() {
+     return singleCrackBegin;
+     }
+
+    public void setSingleCrackBegin(boolean singleCrackBegin) {
+     this.singleCrackBegin = singleCrackBegin;
+    }
+
+	public ArrayList<ElementNode> getSecondDuplicationList() {
+		return secondDuplicationList;
+	}
+
+	public void setSecondDuplicationList(ArrayList<ElementNode> secondDuplicationList) {
+		this.secondDuplicationList = secondDuplicationList;
+	}
+    
+    
 
 	  
 	  
