@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a constitutive model with multiples loading functions.
@@ -274,6 +274,14 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    
+    if(trp>0) {
+        cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+      } else if(Math.abs(trn)>0) {
+          cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
+      } else {
+        cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+      }
 
     Tensor stress = this.computeStressTensor(am, mat, cv, previous);
     cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
@@ -469,6 +477,9 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
 
     double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
     double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
+    
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
 
     cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, t);
     cv.put(MlfiCmVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, 0.0);
@@ -517,6 +528,7 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     previous.put(MlfiCmVolumetricDamageModelFilter.W_N, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
     previous.put(MlfiCmVolumetricDamageModelFilter.DW_P, cv.get(MlfiCmVolumetricDamageModelFilter.DW_P));
     previous.put(MlfiCmVolumetricDamageModelFilter.DW_N, cv.get(MlfiCmVolumetricDamageModelFilter.DW_N));
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 
 }
