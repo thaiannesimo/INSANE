@@ -1298,8 +1298,17 @@ private int nodalCont = 0;
         teta2 = teta2 + 360.0;
       }
 
-      double d_aux = this.getNodalDamageAverage(node);
-//      double d_aux = this.getNodalDamageMax(node);
+      // definição da estratégia de nucleação que pode ser 
+      // por média dos valores de dano nos nós, ou simplesmente pelo valor do dano máximo
+      double d_aux = 0.0;
+      if(nucleationStrategy==1) {
+        d_aux = this.getNodalDamageAverage(node);
+      }else if(nucleationStrategy==2){
+        d_aux = this.getNodalDamageMax(node);
+      } else {
+        d_aux = this.getNodalDamageAverage(node);
+      }
+      
       System.out.println("N�: " + node.getNode().getLabel() + " Dano: " + d_aux);
 
       // Defini��o do n� de maior dano
@@ -1358,6 +1367,36 @@ private int nodalCont = 0;
       }
 
     }
+    
+    // IF da exceção: caso não tenha sido selecionado nenhum nó,
+    // este IF evita que node_direction seja nulo, entretanto pode fazer com que a trinca sofra desvio
+//    if(node_direction==null) {
+//      for (int j = 0; j < connectedNodes.size(); j++) {
+//        ElementNode node = connectedNodes.get(j);
+//                
+//        double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
+//        double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
+//        double angle = getAngle(deltaY, deltaX);
+//                
+//        double d_aux = 0.0;
+//        if(nucleationStrategy==1) {
+//          d_aux = this.getNodalDamageAverage(node);
+//        }else if(nucleationStrategy==2){
+//          d_aux = this.getNodalDamageMax(node);
+//        } else {
+//          d_aux = this.getNodalDamageAverage(node);
+//        }
+//        
+//        // Definicao Nó de maior dano
+//         if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
+//         d = d_aux;
+//         node_direction = node;
+//         aux_angle = angle;
+//         }
+//      }
+//      System.out.println("ZZZZZZZZZZZZZZZZZZZ");
+//    }
+    
 
     System.out.println("Nova ponta da trinca: " + node_direction.getNode().getLabel() + " Dano: " + d);
     
