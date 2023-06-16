@@ -38,19 +38,19 @@ public interface DiscreteCrack {
 	 */
 	public int getNucleationCriteria();
 	
-	/** This methods sets the way the degradation variable will be calculate
+	/** This methods sets the nucleation strategy
 	 * 1 - average
 	 * 2 - maximum value
-	 * @param degradationCalculus
+	 * @param nucleationStrategy
 	 */
-	public void setDegradationCalculus(int degradationCalculus);
+	public void setNucleationStrategy(int nucleationStrategy);
 	
-	/** This method return the degradation calculus selected
+	/** This method return the nucleation strategy selected
 	 * 1 - maximum value
 	 * 2 - average
-	 * @return degradationCalculus
+	 * @return nucleationStrategy
 	 */
-	public int getDegradationCalculus();
+	public int getNucleationStrategy();
 	
 	/** This method return the crack limit value that annunciates an explicit crack
     @return nucleationCriteria

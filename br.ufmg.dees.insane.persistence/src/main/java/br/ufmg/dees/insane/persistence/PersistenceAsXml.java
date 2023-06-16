@@ -2065,10 +2065,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	  }
       
 	  // Read "<NucleationCriteria ...>"
-	  OMElement degradationCalculusElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "DegradationCalculus"));
-      if (!(degradationCalculusElement == null)) {
-	    text = degradationCalculusElement.getText().trim();
-	    ((DiscreteCrack) this.model).setDegradationCalculus(Integer.parseInt(text));
+	  OMElement nucleationStrategyElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationStrategy"));
+      if (!(nucleationStrategyElement == null)) {
+	    text = nucleationStrategyElement.getText().trim();
+	    ((DiscreteCrack) this.model).setNucleationStrategy(Integer.parseInt(text));
 	  }
 
         OMElement singlecrackElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
@@ -14600,7 +14600,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
 
-              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+              if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) { //interpolation
                 int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
                 if (model instanceof BemModel && (elm instanceof BemConstantElement)) {
                   int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();

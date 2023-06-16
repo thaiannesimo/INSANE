@@ -275,13 +275,15 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
 
     this.unLoadLaw(e, am, mat, cv, previous);
     
-    if(trp>0) {
+    /*if(trp>0) {
         cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
       } else if(Math.abs(trn)>0) {
           cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
       } else {
         cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
-      }
+      }*/
+    
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
 
     Tensor stress = this.computeStressTensor(am, mat, cv, previous);
     cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);

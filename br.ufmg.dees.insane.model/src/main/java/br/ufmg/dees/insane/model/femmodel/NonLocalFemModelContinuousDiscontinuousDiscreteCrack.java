@@ -70,11 +70,11 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   private int nucleationCriteria;
   
   /**
-   * This integer informs the degradation calculus method   
+   * This integer informs the nucleation strategy   
    * 1 - maximum value
    * 2 - average 
    */
-  private int degradationCalculus;
+  private int nucleationStrategy;
   
   /** This Model's Edges list. */
   private final ArrayList<Edge> edges = new ArrayList<Edge>();
@@ -410,20 +410,21 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	/** This methods sets the way the degradation variable will be calculate
 	 * 1 - maximum value
 	 * 2 - average
-	 * @param degradationCalculus
+	 * @param nucleationStrategy
 	 */
-	public void setDegradationCalculus(int degradationCalculus) {
-		this.degradationCalculus = degradationCalculus;
+	public void setNucleationStrategy(int nucleationStrategy) {
+		this.nucleationStrategy = nucleationStrategy;
 	}
-	
-	/** This method return the degradation calculus selected
+
+	/** This method return the nucleation strategy selected
 	 * 1 - maximum value
 	 * 2 - average
-	 * @return degradationCalculus
+	 * @return nucleationStrategy
 	 */
-	public int getDegradationCalculus() {
-		return this.degradationCalculus;
+	public int getNucleationStrategy() {
+		return this.nucleationStrategy;
 	}
+
 	
 	public double getCrackLimitValue() {
 		return crackLimitValue;

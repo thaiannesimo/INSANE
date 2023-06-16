@@ -407,13 +407,8 @@
     <xs:complexType>
       <xs:sequence>
       	<xs:element minOccurs="1" ref="NucleationCriteria" />
-<<<<<<< HEAD
-      	<xs:element minOccurs="0" ref="DegradationCalculus" />
-        <xs:element minOccurs="0" ref="SingleCrack" />
-=======
       	<xs:element minOccurs="0" ref="NucleationStrategy" />
         <xs:element maxOccurs="unbounded" ref="SingleCrack" />
->>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
         <xs:element minOccurs="0" ref="NucleationNode" />
         <xs:element minOccurs="0" ref="CrackLimitValue" />
         <xs:element minOccurs="0" ref="MaxDamage" />

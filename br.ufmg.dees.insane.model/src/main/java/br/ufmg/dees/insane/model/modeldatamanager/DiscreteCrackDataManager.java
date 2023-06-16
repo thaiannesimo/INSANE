@@ -201,6 +201,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 				        ElementNode elmNode = e.getNode(referenceNode.getLabel());
 				        if (elmNode != null) {
 				          PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
+				          //updating the nodal degeneration
+				          dg.update();
 				          //boolean crack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK); //livia test
 				          boolean crack = false;
 				          double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
