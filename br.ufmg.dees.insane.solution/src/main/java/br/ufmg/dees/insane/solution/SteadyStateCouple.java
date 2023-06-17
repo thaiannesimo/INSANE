@@ -173,10 +173,10 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       sel.setAMatrix(cuu);
   
       //imprimir matriz Cuu
-//    PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiEnriquecimentoPolinomialPlaca\\ProblemaMisto2ArquivosAproximacaoP1Completoh1SemTrincaEnrX\\matrizes\\saidaCuuCompleto.txt"));
+//    PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaCuuCompleto.txt"));
 //    for (int r=0; r<cuu.getNumRow(); r++) {
 //      for (int c=0; c<cuu.getNumCol(); c++) {
-//        out.printf("%15.1f", cuu.getElement(r, c));
+//        out.printf("%30.8f", cuu.getElement(r, c));
 //      } out.println();
 //    } out.close();   
     //fim impressao matriz
@@ -188,12 +188,12 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 //        IMatrix reducedCuu = this.reducedCuu(nodalForceAssembler.getCuu()); //interface MFN
         
 //        imprimir matriz Cuu reduzida
-//        PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsq\\matrizes\\saidaCuuReduzidaGrande.txt"));
+//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaCuuReduzidaGrande.txt"));
 //        for (int r=0; r<reducedCuu.getNumRow(); r++) {
 //          for (int c=0; c<reducedCuu.getNumCol(); c++) {
-//            out.printf("%20.8f", reducedCuu.getElement(r, c));
-//          } out.println();
-//        } out.close();
+//            out2.printf("%30.8f", reducedCuu.getElement(r, c));
+//          } out2.println();
+//        } out2.close();
 //        
         // processo iterativo para o modelo de forças nodais
         reducedCoef = this.iterationMfn(reducedCuu);          
@@ -454,8 +454,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       }
     }
     
-    //  imprimir matriz Cuu reduzida
-//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsq\\matrizes\\saidaDisp1Iteracao.txt"));
+    //  imprimir displacement
+//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaDisp1Iteracao.txt"));
 //      for (int r=0; r<displ.getNumRow(); r++) {
 //        for (int c=0; c<displ.getNumCol(); c++) {
 //          out.printf("%20.15f", displ.getElement(r, c));
@@ -614,7 +614,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
       for (int j = 0; j < nodeList.size(); j++) {
         Node nodei = nodeList.get(j);
-        if (nodei.getY() == middle.getY() && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {
+        if (nodei.getY() == (middle.getY() + 270) && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {
           
           //zerando
          // nodei.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue().clear();
@@ -634,6 +634,34 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
      // count += 6; //GFEM enriquecimento 4 graus a mais
 //      count += 4; //GFEM enriquecimento 2 graus a mais
     }
+    
+    //forçando pegar a interface deitada
+//    count = 0;
+////    for (int i = 0; i < middleNodes.size(); i++) {
+////      Node middle = middleNodes.get(i);
+//      ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
+//      for (int j = 0; j < nodeList.size(); j++) {
+//        Node nodei = nodeList.get(j);
+//        if (nodei.getY() == 260 && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {
+//          
+//          //zerando
+//         // nodei.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue().clear();
+//                  
+//          int count1 = 0;         
+//          for (int k = 0; k < reduCoef.getNumCol(); k++) {
+//          //  for (int a = 0; a < 2; a ++) {
+//            for (int a = 0; a < nodei.getNumberOfDegreesOfFreedom(); a ++) {
+//              nodei.getNodeValues(Node.MASTER_DOF_CONST).setPointValueAsDouble(count1, reduCoef.getElement(count + a, k));
+//              count1++;
+//            }
+//          }
+//        
+//      
+//      count += 2; //FEM
+//      }
+//    }
+    
+    // end forçando pegar a interface deitada
   }
   
   
@@ -920,7 +948,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
  //       if (coordX == 100.0 && nodeList.size() == 4) {//interface lado esquerdo
  //       if (coordX == 60.0 && nodeList.size() == 4) {//interface lado esquerdo MFN
  //         if (coordX == 200.0 && nodeList.size() == 8) {         
-        if (coordX == 180.0 && nodeList.size() == 4) { //Modelo com chapa global reduzindo
+     //   if (coordX == 180.0 && nodeList.size() == 4) { //Modelo com chapa global reduzindo
+        if (coordX == 40.0 && nodeList.size() == 4) { //Modelo portico multi
  //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
