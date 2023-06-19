@@ -172,7 +172,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       intersectionPoints.add(intersectionVertex);
       nodesSide1Crack.add(intersectionVertex);
       nodesSide2Crack.add(intersectionVertex);
- 
+
     }
   }
 
@@ -237,49 +237,49 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public void fillTriangulationData() {
 
     facesList = new ArrayList<Face>();
-    
+
     double elementArea = ComputationalGeometry.getPolygonArea(this.getElementToRedefine().getVertices(), this.getElementToRedefine().getVertices().size());
-    
-    LinkedList<Vertex> orderedVerticesSide1 = this.orderPointsInACrackSide(nodesSide1Crack);
-    
-    double area1 = ComputationalGeometry.getPolygonArea(orderedVerticesSide1, orderedVerticesSide1.size());
-    double area2 = elementArea - area1;
 
-    if (area1 < 0.07 * elementArea) {
-
-      triangulationSide2 = new Triangulation(nodesSide2Crack);
-      Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
-      triangulationSide2.setDelaunay(delaunay2);
-      triangulationSide2.compute();
-      triangulationSide2.fillHalfEdge();
-      triangulationSide2.getHalfEdge().setId("HE-Side 2");
-      triangulationSide2.getHalfEdge().getSummary();
-
-      for (int i = 0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
-        Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
-        face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
-      }
-
-      facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
-
-    } else if (area2 < 0.07 * elementArea) {
-
-      triangulationSide1 = new Triangulation(nodesSide1Crack);
-      Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
-      triangulationSide1.setDelaunay(delaunay1);
-      triangulationSide1.compute();
-      triangulationSide1.fillHalfEdge();
-      triangulationSide1.getHalfEdge().setId("HE-Side 1");
-      triangulationSide1.getHalfEdge().getSummary();
-
-      for (int i = 0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
-        Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
-        face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
-      }
-
-      facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
-
-    } else {
+//    LinkedList<Vertex> orderedVerticesSide1 = ComputationalGeometry.sortVertices(nodesSide1Crack);
+//
+//    double area1 = ComputationalGeometry.getPolygonArea(orderedVerticesSide1, orderedVerticesSide1.size());
+//    double area2 = elementArea - area1;
+//
+//    if (area1 < 0.07 * elementArea) {
+//
+//      triangulationSide2 = new Triangulation(nodesSide2Crack);
+//      Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
+//      triangulationSide2.setDelaunay(delaunay2);
+//      triangulationSide2.compute();
+//      triangulationSide2.fillHalfEdge();
+//      triangulationSide2.getHalfEdge().setId("HE-Side 2");
+//      triangulationSide2.getHalfEdge().getSummary();
+//
+//      for (int i = 0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
+//        Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
+//        face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
+//      }
+//
+//      facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
+//
+//    } else if (area2 < 0.07 * elementArea) {
+//
+//      triangulationSide1 = new Triangulation(nodesSide1Crack);
+//      Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
+//      triangulationSide1.setDelaunay(delaunay1);
+//      triangulationSide1.compute();
+//      triangulationSide1.fillHalfEdge();
+//      triangulationSide1.getHalfEdge().setId("HE-Side 1");
+//      triangulationSide1.getHalfEdge().getSummary();
+//
+//      for (int i = 0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
+//        Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
+//        face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
+//      }
+//
+//      facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
+//
+//    } else {
 
       triangulationSide1 = new Triangulation(nodesSide1Crack);
       Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
@@ -311,7 +311,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
     }
 
-  }
+//  }
 
   /**
    * Computes the triangulation from a vertices list and stores data on a half
@@ -518,11 +518,14 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
   /**
    * This methods orders the points of a side of an element intersected by a
-   * crack. The goal here is to enable the polygon area computation. For now,
-   * suitable only for T3 and Q4 elements.
+   * crack, considering a convex polygon, by comparing the angles between
+   * remaining vertices and a reference point. The goal here is to enable the
+   * polygon area computation. For now, suitable only for T3 and Q4 elements.
    * @param vertexList list to be ordered
    * @return orderedList list of points ordered in a clock-wise or anti
    * clock-wise manner
+   * 
+   * Probably to be erased
    */
 
   public LinkedList<Vertex> orderPointsInACrackSide(LinkedList<Vertex> vertexList) {
@@ -540,7 +543,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IPoint3d referencePoint = new IPoint3d(vertexList.get(this.intersectionPoints.size() - 1).getCoords().getX(), vertexList.get(this.intersectionPoints.size() - 1).getCoords().getY(),
         vertexList.get(this.intersectionPoints.size() - 1).getCoords().getZ());
     IPoint3d secondPoint;
-    ArrayList<Double> distances = new ArrayList<Double>();
+//    ArrayList<Double> distances = new ArrayList<Double>();
+    ArrayList<Double> angles = new ArrayList<Double>();
 
     // Only one element vertex
 
@@ -552,10 +556,12 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
       for (int i = this.intersectionPoints.size(); i < vertexList.size(); i++) {
         secondPoint = new IPoint3d(vertexList.get(i).getCoords().getX(), vertexList.get(i).getCoords().getY(), vertexList.get(i).getCoords().getZ());
-        double dist = referencePoint.distance(secondPoint);
-        distances.add(dist);
+        double angle = Math.atan2(secondPoint.getY() - referencePoint.getY(), secondPoint.getX() - referencePoint.getX());
+//        double dist = referencePoint.distance(secondPoint);
+//        distances.add(dist);
+        angles.add(angle);
         if (i > this.intersectionPoints.size()) {
-          if (dist < distances.get(0)) {
+          if (angle > angles.get(0)) {
             orderedList.add(vertexList.get(i));
             orderedList.add(vertexList.get(i - 1));
           } else {
