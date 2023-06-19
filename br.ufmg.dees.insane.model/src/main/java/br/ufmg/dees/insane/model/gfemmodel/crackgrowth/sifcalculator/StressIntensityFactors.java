@@ -140,9 +140,8 @@ public class StressIntensityFactors {
             jac = 1.0;
           }
           double coeff = element.getElmCoefficient();
-          double thickness = ((PrescribedDegeneration) degeneration).getThickness();
           // Final expression of the Interaction Integral
-          interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac * coeff * thickness;
+          interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0)) * degeneration.getRepresentation().getWeight() * jac * coeff;
         }
       }
 
