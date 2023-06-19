@@ -159,6 +159,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       }
 
       IMatrix originalC = new IMatrix(this.cuu);
+//      if (stepCount == 7) {
+//       double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+//      IConsole.println("SCN is " + scn);
+//      }
+      
       // SparseMatrix originalC = (SparseMatrix) this.cuu;
       // this.getXPXQ();
       this.getXpAndXq();
@@ -197,9 +202,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         // this.setConditionNumber(scn);
 
         // Computing condition number in G/XFEM Analysis
-
-        // double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
-        // this.setConditionNumber(scn);
+        
+         double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+         this.setConditionNumber(scn);
 
         // IConsole.println("Step converged after " + currentIteration + "
         // iterations.");
