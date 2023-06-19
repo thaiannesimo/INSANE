@@ -98,12 +98,18 @@ public class GFemModelDiscreteCrack extends GFemModel {
    */
 
   private double currentDamageForCohesiveLaw = 0.0;
-  
+
   /**
    * For transition of C-D models
    */
 
   private double criticalEquivalentStrain = 0.0;
+
+  /**
+   * For propagating the crack using only Heaviside functions
+   */
+
+  private boolean propagationWithOnlyHeavisideFunctions = false;
 
   public GFemModelDiscreteCrack() {
 
@@ -122,38 +128,44 @@ public class GFemModelDiscreteCrack extends GFemModel {
    */
 
   private void evaluateCracksPropagation() throws Exception {
-    boolean isFirstCrackSeg;
-    boolean isLastCrackSeg;
-    for (int i = 0; i < discontinuities.size(); i++) {
-      // discontinuities.get(i).update();
-      if (discontinuities.get(i).isThisTheFirstCrackSegment() || discontinuities.get(i).isThisTheLastCrackSegment()) {
-        isFirstCrackSeg = discontinuities.get(i).isThisTheFirstCrackSegment();
-        isLastCrackSeg = discontinuities.get(i).isThisTheLastCrackSegment();
-        discontinuities.get(i).update();
-        if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg && discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
-          IPoint3d firstPoint1 = discontinuities.get(i).getNextFirstPoint();
-          IPoint3d lastPoint1 = discontinuities.get(i).getFirstPoint();
-          IPoint3d firstPoint2 = discontinuities.get(i).getLastPoint();
-          IPoint3d lastPoint2 = discontinuities.get(i).getNextLastPoint();
-          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-              firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
-              discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
-          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
-              firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-              discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
+    if (this.propagationWithOnlyHeavisideFunctions) {
+      for (int i = 0; i < discontinuities.size(); i++) {
+        discontinuities.get(i).updateForPropagationWithHeavisideOnly();
+      }
+    } else {
+      boolean isFirstCrackSeg;
+      boolean isLastCrackSeg;
+      for (int i = 0; i < discontinuities.size(); i++) {
+        // discontinuities.get(i).update();
+        if (discontinuities.get(i).isThisTheFirstCrackSegment() || discontinuities.get(i).isThisTheLastCrackSegment()) {
+          isFirstCrackSeg = discontinuities.get(i).isThisTheFirstCrackSegment();
+          isLastCrackSeg = discontinuities.get(i).isThisTheLastCrackSegment();
+          discontinuities.get(i).update();
+          if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg && discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
+            IPoint3d firstPoint1 = discontinuities.get(i).getNextFirstPoint();
+            IPoint3d lastPoint1 = discontinuities.get(i).getFirstPoint();
+            IPoint3d firstPoint2 = discontinuities.get(i).getLastPoint();
+            IPoint3d lastPoint2 = discontinuities.get(i).getNextLastPoint();
+            discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+                firstPoint1, lastPoint1, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+                discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
+            discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+                firstPoint2, lastPoint2, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+                discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
 
-        } else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
-          IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
-          IPoint3d lastPoint = discontinuities.get(i).getFirstPoint();
-          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1), firstPoint,
-              lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
-              discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
-        } else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
-          IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
-          IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
-          discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1), firstPoint,
-              lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
-              discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
+          } else if (discontinuities.get(i).isThisTheFirstCrackSegment() != isFirstCrackSeg) {
+            IPoint3d firstPoint = discontinuities.get(i).getNextFirstPoint();
+            IPoint3d lastPoint = discontinuities.get(i).getFirstPoint();
+            discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+                firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), true, false,
+                discontinuities.get(i).getNextFirstTheta0(), 0.0, discontinuities.get(i).getNextFirstReferenceElement()));
+          } else if (discontinuities.get(i).isThisTheLastCrackSegment() != isLastCrackSeg) {
+            IPoint3d firstPoint = discontinuities.get(i).getLastPoint();
+            IPoint3d lastPoint = discontinuities.get(i).getNextLastPoint();
+            discontinuities.add(new DiscontinuityByGfem(discontinuities.get(i).getReferenceCrackLabel(), discontinuities.get(i).getReferenceCrackLabel() + "-" + (discontinuities.size() + 1),
+                firstPoint, lastPoint, this, cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach, discontinuities.get(i).getAllNodesEnrichedWithHeaviside(), false, true, 0.0,
+                discontinuities.get(i).getNextLastTheta0(), discontinuities.get(i).getNextLastReferenceElement()));
+          }
         }
       }
     }
@@ -299,8 +311,8 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
   public void update() throws Exception {
     super.update();
-    ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
-//    ((GFemElementDiscreteCrack) this.getElement("504")).setConverged(true);
+//    ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
+    // ((GFemElementDiscreteCrack) this.getElement("504")).setConverged(true);
     if (withCrackPropagation) {
       this.evaluateCracksPropagation();
       if (this.getNumericalIntegrationDataManager() != null) {
@@ -368,9 +380,13 @@ public class GFemModelDiscreteCrack extends GFemModel {
   public void setCriticalEquivalentStrain(double criticalEquivalentStrain) {
     this.criticalEquivalentStrain = criticalEquivalentStrain;
   }
-  
-  
-  
-  
+
+  public boolean isPropagationWithOnlyHeavisideFunctions() {
+    return propagationWithOnlyHeavisideFunctions;
+  }
+
+  public void setPropagationWithOnlyHeavisideFunctions(boolean propagationWithOnlyHeavisideFunctions) {
+    this.propagationWithOnlyHeavisideFunctions = propagationWithOnlyHeavisideFunctions;
+  }
 
 }
