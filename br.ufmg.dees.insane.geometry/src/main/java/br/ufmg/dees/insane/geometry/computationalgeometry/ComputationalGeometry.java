@@ -26,19 +26,20 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
 
-import java.awt.Point;
-import java.awt.Polygon;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.awt.Point;
+import java.awt.Polygon;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * A class for computational geometry.
@@ -1672,5 +1673,24 @@ public final class ComputationalGeometry {
       return null;
     }
   }
+  
+  /**
+   * This method sorts the vertices of a convex polygon in a clockwise manner
+   * @param points vertices list
+   * @return ordered list
+   * 
+   * @see https://math.stackexchange.com/questions/978642/how-to-sort-vertices-of-a-polygon-in-counter-clockwise-order
+   */
+  
+  public static LinkedList<Vertex> sortVertices(LinkedList<Vertex> points) {
+    // get centroid
+    Vertex center = barycentre(points);
+    Collections.sort(points, (a, b) -> {
+        double a1 = (Math.toDegrees(Math.atan2(a.getCoords().getX() - center.getCoords().getX(), a.getCoords().getY() - center.getCoords().getY())) + 360) % 360;
+        double a2 = (Math.toDegrees(Math.atan2(b.getCoords().getX() - center.getCoords().getX(), b.getCoords().getY() - center.getCoords().getY())) + 360) % 360;
+        return (int) (a1 - a2);
+    });
+    return points;
+}
 
 } // end of this class
