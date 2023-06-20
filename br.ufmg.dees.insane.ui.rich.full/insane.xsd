@@ -408,12 +408,12 @@
       <xs:sequence>
       	<xs:element minOccurs="1" ref="NucleationCriteria" />
       	<xs:element minOccurs="0" ref="NucleationStrategy" />
-        <xs:element maxOccurs="unbounded" ref="SingleCrack" />
+        <xs:element minOccurs="0" ref="SingleCrack" />
         <xs:element minOccurs="0" ref="NucleationNode" />
         <xs:element minOccurs="0" ref="CrackLimitValue" />
-        <xs:element maxOccurs="unbounded" ref="MaxDamage" />
-        <xs:element maxOccurs="unbounded" ref="MaxStress" />
-        <xs:element maxOccurs="unbounded" ref="MaxStrain" />
+        <xs:element minOccurs="0" ref="MaxDamage" />
+        <xs:element minOccurs="0" ref="MaxStress" />
+        <xs:element minOccurs="0" ref="MaxStrain" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

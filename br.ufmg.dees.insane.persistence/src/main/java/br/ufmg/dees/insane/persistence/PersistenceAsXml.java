@@ -2064,11 +2064,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	    ((DiscreteCrack) this.model).setNucleationCriteria(Integer.parseInt(text));
 	  }
       
-	  // Read "<NucleationCriteria ...>"
-	  OMElement degradationCalculusElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "DegradationCalculus"));
+	  // Read "<NucleationStrategy ...>"
+      // 1 - average 2 - maximum value
+	  OMElement degradationCalculusElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "NucleationStrategy"));
       if (!(degradationCalculusElement == null)) {
 	    text = degradationCalculusElement.getText().trim();
-	    ((DiscreteCrack) this.model).setDegradationCalculus(Integer.parseInt(text));
+	    ((DiscreteCrack) this.model).setNucleationStrategy(Integer.parseInt(text));
 	  }
 
         OMElement singlecrackElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "SingleCrack"));
@@ -2090,7 +2091,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             nucleationNodes.add(s);
             //nucleationNodes.set(i, s.trim());
           }
-          ((DiscreteCrack) this.model).setNucleatioNode(nucleationNodes);
+          ((DiscreteCrack) this.model).setNucleationNode(nucleationNodes);
         }
         
         OMElement crackLimitElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "CrackLimitValue"));

@@ -64,10 +64,10 @@ public class FemModelDiscreteCrackCohesive extends FemModel implements DiscreteC
 	  
 	  /**
 	   * This integer informs the degradation calculus method   
-	   * 1 - maximum value
-	   * 2 - average 
+	   * 1 - average
+	   * 2 - maximum damage 
 	   */
-	  private int degradationCalculus;
+	  private int nucleationStrategy;
 	  
   private static final long serialVersionUID = 1L;
 
@@ -609,7 +609,7 @@ public void setPropagDirection(int propagDirection) {
 }
 
 @Override
-public void setNucleatioNode(ArrayList<String> nucleantionNodes) {
+public void setNucleationNode(ArrayList<String> nucleantionNodes) {
 	// TODO Auto-generated method stub
 	
 }
@@ -633,7 +633,7 @@ public void setCohesion(Boolean cohesion) {
 }
 
 @Override
-public ArrayList<String> getNucleatioNode() {
+public ArrayList<String> getNucleationNode() {
 	// TODO Auto-generated method stub
 	return null;
 }
@@ -663,21 +663,21 @@ public int getNucleationCriteria() {
 }
 
 /** This methods sets the way the degradation variable will be calculate
- * 1 - maximum value
- * 2 - average
- * @param degradationCalculus
- */
-public void setDegradationCalculus(int degradationCalculus) {
-	this.degradationCalculus = degradationCalculus;
+ * 1 - average
+ * 2 - maximum value 
+* @param nucleationStrategy
+*/
+public void setNucleationStrategy(int nucleationStrategy) {
+	this.nucleationStrategy = nucleationStrategy;
 }
 
 /** This method return the degradation calculus selected
- * 1 - maximum value
- * 2 - average
- * @return degradationCalculus
- */
-public int getDegradationCalculus() {
-	return this.degradationCalculus;
+ * 1 - average
+ * 2 - maximum value 
+* @return degradationCalculus
+*/
+public int getNucleationStrategy() {
+	return this.nucleationStrategy;
 }
 
 public double getCrackLimitValue() {

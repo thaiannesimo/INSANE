@@ -72,10 +72,10 @@ public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCr
   
   /**
    * This integer informs the degradation calculus method   
-   * 1 - maximum value
-   * 2 - average 
+   * 1 - average
+   * 2 - maximum value 
    */
-  private int degradationCalculus;
+  private int nucleationStrategy;
   
   
    /**
@@ -98,7 +98,7 @@ private int nodalCont = 0;
 
   private ElementNode maxDmgElmNode;
 
-  private ArrayList<String> nucleatioNode = new ArrayList<String>();
+  private ArrayList<String> nucleationNode = new ArrayList<String>();
 
   private boolean isMaxDamageErosion = false;
   private boolean isMaxStrainErosion = false;
@@ -144,12 +144,12 @@ private int nodalCont = 0;
     nodalCont = this.getNodesList().size();
     elementCont = this.getElementsList().size();
 
-    previousNode = new Node[nucleatioNode.size()];
-    currentNode = new Node[nucleatioNode.size()];
-    nextNode = new Node[nucleatioNode.size()];
+    previousNode = new Node[nucleationNode.size()];
+    currentNode = new Node[nucleationNode.size()];
+    nextNode = new Node[nucleationNode.size()];
 
-    referenceAngle = new double[nucleatioNode.size()];
-    first = new boolean[nucleatioNode.size()];
+    referenceAngle = new double[nucleationNode.size()];
+    first = new boolean[nucleationNode.size()];
     for (int i = 0; i < first.length; i++) {
       first[i] = true;
     }
@@ -196,9 +196,9 @@ private int nodalCont = 0;
    */
   public boolean nucleation() throws CloneNotSupportedException {
     boolean isCrack = false;
-    for (int k = 0; k < nucleatioNode.size(); k++) {
-      Node node = this.getNode(nucleatioNode.get(k));
-      String nucleationNodeLabel = nucleatioNode.get(k);
+    for (int k = 0; k < nucleationNode.size(); k++) {
+      Node node = this.getNode(nucleationNode.get(k));
+      String nucleationNodeLabel = nucleationNode.get(k);
       @SuppressWarnings("unchecked")
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       for (int i = 0; i < nodalCloud.size(); i++) {
@@ -418,13 +418,13 @@ private int nodalCont = 0;
 
     int cont = 0;
 
-    for (int i = 0; i < nucleatioNode.size(); i++) {
-      if (nucleatioNode.get(i).equals(originalElmNode.getLabel())) {
+    for (int i = 0; i < nucleationNode.size(); i++) {
+      if (nucleationNode.get(i).equals(originalElmNode.getLabel())) {
         cont = i;
       }
     }
 
-    nucleatioNode.set(cont, nextNode.getLabel());
+    nucleationNode.set(cont, nextNode.getLabel());
     this.nextNode[cont] = nextNode;
 
     // Setar aqui a matriz de transformacao baseada nos nós
@@ -686,9 +686,9 @@ private int nodalCont = 0;
   }
 
   private void crackTipDefinition(String currentNodeCrackTipLabel, String newNodeCrackTipLabel) {
-    for (int i = 0; i < nucleatioNode.size(); i++) {
+    for (int i = 0; i < nucleationNode.size(); i++) {
       if (currentNodeCrackTipLabel.equals(newNodeCrackTipLabel)) {
-        nucleatioNode.set(i, newNodeCrackTipLabel);
+        nucleationNode.set(i, newNodeCrackTipLabel);
       }
     }
   }
@@ -1885,12 +1885,12 @@ private int nodalCont = 0;
     this.singleCrack = singleCrack;
   }
 
-  public ArrayList<String> getNucleatioNode() {
-    return nucleatioNode;
+  public ArrayList<String> getNucleationNode() {
+    return nucleationNode;
   }
 
-  public void setNucleatioNode(ArrayList<String> nucleatioNode) {
-    this.nucleatioNode = nucleatioNode;
+  public void setNucleationNode(ArrayList<String> nucleationNode) {
+    this.nucleationNode = nucleationNode;
   }
 
   public boolean isMaxDamageErosion() {
@@ -1966,21 +1966,21 @@ public int getNucleationCriteria() {
 }
 
 /** This methods sets the way the degradation variable will be calculate
- * 1 - maximum value
- * 2 - average
- * @param degradationCalculus
+   * 1 - average
+   * 2 - maximum value 
+ * @param nucleationStrategy
  */
-public void setDegradationCalculus(int degradationCalculus) {
-	this.degradationCalculus = degradationCalculus;
+public void setNucleationStrategy(int nucleationStrategy) {
+	this.nucleationStrategy = nucleationStrategy;
 }
 
 /** This method return the degradation calculus selected
- * 1 - maximum value
- * 2 - average
+   * 1 - average
+   * 2 - maximum value 
  * @return degradationCalculus
  */
-public int getDegradationCalculus() {
-	return this.degradationCalculus;
+public int getNucleationStrategy() {
+	return this.nucleationStrategy;
 }
 
 public double getCrackLimitValue() {

@@ -14,9 +14,9 @@ public interface DiscreteCrack {
 	
 	public int getPropagDirection();
 	
-	public ArrayList<String> getNucleatioNode();
+	public ArrayList<String> getNucleationNode();
 
-	void setNucleatioNode(ArrayList<String> nucleationNodes);
+	void setNucleationNode(ArrayList<String> nucleationNodes);
 
 	void setSingleCrack(boolean isSingle);
 
@@ -41,16 +41,16 @@ public interface DiscreteCrack {
 	/** This methods sets the way the degradation variable will be calculate
 	 * 1 - average
 	 * 2 - maximum value
-	 * @param degradationCalculus
+	 * @param nucleationStrategy
 	 */
-	public void setDegradationCalculus(int degradationCalculus);
+	public void setNucleationStrategy(int nucleationStrategy);
 	
-	/** This method return the degradation calculus selected
-	 * 1 - maximum value
-	 * 2 - average
-	 * @return degradationCalculus
+	/** This method return the nucleation strategy selected
+	 * 1 - average
+	 * 2 - maximum value
+	 * @return nucleation strategy
 	 */
-	public int getDegradationCalculus();
+	public int getNucleationStrategy();
 	
 	/** This method return the crack limit value that annunciates an explicit crack
     @return nucleationCriteria

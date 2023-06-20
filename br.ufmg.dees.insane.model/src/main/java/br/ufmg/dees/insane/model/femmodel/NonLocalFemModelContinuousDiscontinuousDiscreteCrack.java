@@ -71,10 +71,10 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   
   /**
    * This integer informs the degradation calculus method   
-   * 1 - maximum value
-   * 2 - average 
+   * 1 - average
+   * 2 - maximum damage 
    */
-  private int degradationCalculus;
+  private int nucleationStrategy;
   
   /** This Model's Edges list. */
   private final ArrayList<Edge> edges = new ArrayList<Edge>();
@@ -94,7 +94,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
    */
   private DiscreteCrackDataManager dataManager;
   private ElementNode maxDmgElmNode;
-  private ArrayList<String> nucleatioNode = new ArrayList<String>();
+  private ArrayList<String> nucleationNode = new ArrayList<String>();
   private boolean isMaxDamageErosion = false;
   private boolean isMaxStrainErosion = false;
   private boolean isErosion2 = false;
@@ -327,12 +327,12 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   }
 
 
-	  public ArrayList<String> getNucleatioNode() {
-	    return nucleatioNode;
+	  public ArrayList<String> getNucleationNode() {
+	    return nucleationNode;
 	  }
 
-	  public void setNucleatioNode(ArrayList<String> nucleatioNode) {
-	    this.nucleatioNode = nucleatioNode;
+	  public void setNucleationNode(ArrayList<String> nucleationNode) {
+	    this.nucleationNode = nucleationNode;
 	  }
 
 	  public boolean isMaxDamageErosion() {
@@ -408,21 +408,21 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	}
 	
 	/** This methods sets the way the degradation variable will be calculate
-	 * 1 - maximum value
-	 * 2 - average
-	 * @param degradationCalculus
+	   * 1 - average
+	   * 2 - maximum value 
+	 * @param nucleationStrategy
 	 */
-	public void setDegradationCalculus(int degradationCalculus) {
-		this.degradationCalculus = degradationCalculus;
+	public void setNucleationStrategy(int nucleationStrategy) {
+		this.nucleationStrategy = nucleationStrategy;
 	}
-	
+
 	/** This method return the degradation calculus selected
-	 * 1 - maximum value
-	 * 2 - average
+	   * 1 - average
+	   * 2 - maximum value 
 	 * @return degradationCalculus
 	 */
-	public int getDegradationCalculus() {
-		return this.degradationCalculus;
+	public int getNucleationStrategy() {
+		return this.nucleationStrategy;
 	}
 	
 	public double getCrackLimitValue() {

@@ -58,7 +58,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  
 	  private ElementNode maxPfElmNode;
 
-	  private String[] nucleatioNode = { "72" };
+	  private ArrayList<String> nucleationNode;
 
 	  private boolean isMaxDamageErosion = false;
 	  private boolean isMaxStrainErosion = false;
@@ -104,17 +104,17 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Node node = it.next(); //livia comentou
 	      node.clearDofLables(); //pq tem isso? pergunta Livia //livia comentou
 	    } //livia comentou*/
-	    this.nucleatioNode = ((DiscreteCrack) this.getModel()).getNucleatioNode();
+	    this.nucleationNode = ((DiscreteCrack) this.getModel()).getNucleationNode();
 	    
 	    nodalCont = this.getModel().getNodesList().size();
 	    elementCont = this.getModel().getElementsList().size();
 
-	    previousNode = new Node[nucleatioNode.length];
-	    currentNode = new Node[nucleatioNode.length];
-	    nextNode = new Node[nucleatioNode.length];
+	    previousNode = new Node[nucleationNode.size()];
+	    currentNode = new Node[nucleationNode.size()];
+	    nextNode = new Node[nucleationNode.size()];
 
-	    referenceAngle = new double[nucleatioNode.length];
-	    first = new boolean[nucleatioNode.length];
+	    referenceAngle = new double[nucleationNode.size()];
+	    first = new boolean[nucleationNode.size()];
 	    for (int i = 0; i < first.length; i++) {
 	      first[i] = true;
 	    }
@@ -171,9 +171,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	   */
 	  public boolean nucleationByDamage() throws CloneNotSupportedException {
 	    boolean isCrack = false;
-	    for (int k = 0; k < nucleatioNode.length; k++) {
-	      Node node = this.getModel().getNode(nucleatioNode[k]);
-	      String nucleationNodeLabel = nucleatioNode[k];
+	    for (int k = 0; k < nucleationNode.size(); k++) {
+	      Node node = this.getModel().getNode(nucleationNode.get(k));
+	      String nucleationNodeLabel = nucleationNode.get(k);
 	      @SuppressWarnings("unchecked")
 	      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	      for (int i = 0; i < nodalCloud.size(); i++) {
@@ -227,9 +227,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	   */
 	  public boolean nucleationByPhaseField() throws CloneNotSupportedException {
 	    boolean isCrack = false;
-	    for (int k = 0; k < nucleatioNode.length; k++) {
-	      Node node = this.getModel().getNode(nucleatioNode[k]);
-	      String nucleationNodeLabel = nucleatioNode[k];
+	    for (int k = 0; k < nucleationNode.size(); k++) {
+	      Node node = this.getModel().getNode(nucleationNode.get(k));
+	      String nucleationNodeLabel = nucleationNode.get(k);
 	      @SuppressWarnings("unchecked")
 	      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	      for (int i = 0; i < nodalCloud.size(); i++) {
@@ -438,14 +438,14 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	    int cont = 0;
 
-	    for (int i = 0; i < nucleatioNode.length; i++) {
-	      if (nucleatioNode[i].equals(originalElmNode.getLabel())) {
+	    for (int i = 0; i < nucleationNode.size(); i++) {
+	      if (nucleationNode.get(i).equals(originalElmNode.getLabel())) {
 	        cont = i;
 	      }
 	    }
 
-	    nucleatioNode[cont] = nextNode.getLabel();
-	    this.nextNode[cont] = nextNode;
+	    nucleationNode.set(cont, nextNode.getLabel()); 
+	   nextNode.setAngle(cont);;
 
 	    // Setar aqui a matriz de transformacao baseada nos nós
 	    // Setar também a matriz previous e current
@@ -706,9 +706,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  }
 
 	  private void crackTipDefinition(String currentNodeCrackTipLabel, String newNodeCrackTipLabel) {
-	    for (int i = 0; i < nucleatioNode.length; i++) {
+	    for (int i = 0; i < nucleationNode.size(); i++) {
 	      if (currentNodeCrackTipLabel.equals(newNodeCrackTipLabel)) {
-	        nucleatioNode[i] = newNodeCrackTipLabel;
+	        nucleationNode.set(i, newNodeCrackTipLabel);
 	      }
 	    }
 	  }
