@@ -326,8 +326,6 @@ public class LocalSetuperGfem extends LocalSetuper {
         globalElementsForLocalModel.addAll(boundary7);
 
       }
-      
-      
 
       else {
 
@@ -335,13 +333,12 @@ public class LocalSetuperGfem extends LocalSetuper {
         globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
 
       }
-      
+
       ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
       Model globalModel = this.simulationManager.getGlobalLocalDataManager().getGlobalModel();
       ArrayList<Node> nodesList = globalModel.getNodesList();
-      
-      
-      if(!this.simulationManager.isMinimalGlEnrichment()) {
+
+      if (!this.simulationManager.isMinimalGlEnrichment()) {
         for (Node globalNode : nodesList) {
           int cont = 0;
 
@@ -360,27 +357,21 @@ public class LocalSetuperGfem extends LocalSetuper {
           }
         }
       }
-      
+
       else {
-        for(Element globalElement:this.getCrackedElements() ) {
-          for(ElementNode elmNode: globalElement.getIncidence()) {
+        for (Element globalElement : this.getCrackedElements()) {
+          for (ElementNode elmNode : globalElement.getIncidence()) {
             Node node = elmNode.getNode();
-            if(!globalEnrichedNodes.contains(node)) {
+            if (!globalEnrichedNodes.contains(node)) {
               globalEnrichedNodes.add(node);
             }
           }
-          
+
         }
       }
-      
-
-     
-
-     
-
-  
 
       simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+//      simulationManager.getGlobalLocalDataManager().setLocalDomain(globalElementsForLocalModel);
 
     }
 

@@ -8,8 +8,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
@@ -22,11 +21,12 @@ import java.util.ArrayList;
 public class GlobalLocalLinearTestePersistence {
 
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalLinearNotNestedIntegration";
-  static String globalSetUpType = "GlobalSetuperGfem2";
+  static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
+  static String globalSetUpType = "GlobalSetuperGfem";
 
-  static String localSetUpType = "LocalSetuperGfem2";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosLinear";
+  static String localSetUpType = "LocalSetuperGfem";
+  //static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
+  static final String ROOT_PATH = "C:\\Users\\Avell\\OneDrive\\Felicio\\Orientacoes\\Mestrado\\AnaClara\\Analises\\Humberto-GLPropagation_Bruna-branch\\modificado-para-global-local-sem-trinca";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -41,11 +41,11 @@ public class GlobalLocalLinearTestePersistence {
   // # MAIN TO CALL THE TESTS #
   /**
    * Main method to run the tests.
-   * 
-   * <p>ATTENTION! Take a look at each method to see what they're doing.
-   * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
-   * checking what needs to be checked.
+   * <p>
+   * ATTENTION! Take a look at each method to see what they're doing.
+   * <p>
+   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * if they are checking what needs to be checked.
    * 
    * @param args string
    */
@@ -82,23 +82,52 @@ public class GlobalLocalLinearTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(2.0, 1.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(0.5);
-    simulationManager.setLocalProblemWidth(0.5);
-    simulationManager.setDivisionsNumber(1);
-    simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setKappaParameter(1E4);
-    simulationManager.setPenaltyParameter(3E10);
 
+    // ALTERAR AQUI O POLÍGONO DE DEFINIÇÃO DO MODELO LOCAL
+
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.7, 8.0, 0.0));
+    simulationManager.setLocalProblemHeight(1);
+    simulationManager.setLocalProblemWidth(1);
+
+    simulationManager.setDivisionsNumber(3);
+    simulationManager.setBoundaryInformationNumber(3);
+    // simulationManager.setKappaParameter(1E14);
+    simulationManager.setPenaltyParameter(1E10);
+
+    // ALTERAR AQUI O NÚMERO DE CICLOS GLOBAL-LOCAL:
+
+    simulationManager.setGlobalLocalCycles(3);
+
+   
+    // ADICIONAR ENRIQUECIMENTOS POLINOMIAIS NO MODELO LOCAL:
+
+
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    // PolynomialEnrichment enrich = new PolynomialEnrichment();
+    // enrich.setLabel("poly");
+    // ArrayList<Integer> parX = new ArrayList<Integer>();
+    // parX.add(1);
+    // parX.add(0);
+    // ArrayList<Integer> parY = new ArrayList<Integer>();
+    // parY.add(0);
+    // parY.add(1);
+    // ArrayList<Integer> parZ = new ArrayList<Integer>();
+    // parZ.add(0);
+    // parZ.add(0);
+    // enrich.setEnrichmentParameters(parX, parY, parZ);
+    // enrichList.add(enrich);
+    simulationManager.setLocalEnrichmentsList(enrichList);
+
+    // NÃO ALTERAR ---------------------- :
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = this.global.getGlobalAnalysisModel();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GFemParametric();
     simulationManager.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
@@ -115,26 +144,12 @@ public class GlobalLocalLinearTestePersistence {
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
 
-    // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
-    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
-    simulationManager.setLocalEnrichmentsList(enrichList);
+    simulationManager.setGlobalSolverType(201);
+    simulationManager.setLocalSolverType(201);
+    simulationManager.setMeshRefinementType("TransfiniteMapping");
+    simulationManager.setAdaptiveLocalModel(false);
 
-    // SimilationManager - GlobalLocalLinearNotNestedIntegration
-    simulationManager.setGlobalSolverType(1);
-    simulationManager.setLocalSolverType(1);
+    // NÃO ALTERAR (FIM) ----------------------------
 
   } // end setUp
 
