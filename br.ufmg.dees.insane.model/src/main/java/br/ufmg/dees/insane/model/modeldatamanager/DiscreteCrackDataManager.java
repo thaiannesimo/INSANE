@@ -906,11 +906,11 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    	this.getModel().getNodesList().remove(node);
 	    }
 
-	    if (((ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD)).isEmpty()) {
+	    /*if (((ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD)).isEmpty()) {
 	      // this.getNodesList().remove(node);
 	    	this.getModel().remove(node);
 
-	    }
+	    }*/
 
 	  }
 
@@ -987,12 +987,12 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          ElementNode elmNode = elmNodesList.get(j);
 	          if (elmNode.getNode() == node) {
 	            PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	           // isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
-		          double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+	            isCrack = (Boolean) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.IS_CRACK);
+		          /*double damage = (Double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
 		          double crackLimitValue = ((DiscreteCrack) this.getModel()).getCrackLimitValue();
 		          if (damage >= crackLimitValue) {
 		        	  isCrack = true;
-		          }
+		          }*/
 	            boolean isRestricted = false;
 	            for (int m = 0; m < node.getNumberOfDegreesOfFreedom(); m++) {
 	              if (node.nodeValuesContainsKey(Node.RESTRAINTS) && node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(m) == true) {
@@ -1806,8 +1806,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Element elm = nodalCloud.get(i);
 	      ElementNode en = elm.getNode(node.getLabel());
 	      PrescribedDegeneration dg = (PrescribedDegeneration) en.getElementNodeValues().get(Node.NODAL_DEGENERATION);
-	      //d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
-	      d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
+	      d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(SlfCmBrittleCrackFilter.SDAMAGE));
+	      //d_total += ((double) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
 	      n_cont++;
 	    }
 	    double d_average = ((double) (d_total / n_cont));
