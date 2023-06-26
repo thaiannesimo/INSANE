@@ -61,7 +61,7 @@ public class BellDistribution extends DistributionFunction {
   public double getValue(IPoint3d point) {
     double diml = this.getDimL();
     double dist = point.distance(this.getOrigin());
-    double alpha = Math.pow(1.0 - (Math.pow(dist / (this.getConstant() * diml), 2)), 2);
+    double alpha = this.getConstant() *Math.pow(1.0 - (Math.pow(dist / (diml), 2)), 2);
     if (dist > diml) {
       alpha = 0.0;
     }

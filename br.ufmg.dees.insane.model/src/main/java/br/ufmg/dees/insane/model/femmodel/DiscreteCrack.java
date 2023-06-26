@@ -38,7 +38,7 @@ public interface DiscreteCrack {
 	 */
 	public int getNucleationCriteria();
 	
-	/** This methods sets the way the degradation variable will be calculate
+	/** This methods sets the nucleation strategy
 	 * 1 - average
 	 * 2 - maximum value
 	 * @param nucleationStrategy
@@ -46,9 +46,15 @@ public interface DiscreteCrack {
 	public void setNucleationStrategy(int nucleationStrategy);
 	
 	/** This method return the nucleation strategy selected
+<<<<<<< HEAD
 	 * 1 - average
 	 * 2 - maximum value
 	 * @return nucleation strategy
+=======
+	 * 1 - maximum value
+	 * 2 - average
+	 * @return nucleationStrategy
+>>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
 	 */
 	public int getNucleationStrategy();
 	

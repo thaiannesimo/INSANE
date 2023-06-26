@@ -70,9 +70,15 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   private int nucleationCriteria;
   
   /**
+<<<<<<< HEAD
    * This integer informs the degradation calculus method   
    * 1 - average
    * 2 - maximum damage 
+=======
+   * This integer informs the nucleation strategy   
+   * 1 - maximum value
+   * 2 - average 
+>>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
    */
   private int nucleationStrategy;
   
@@ -410,7 +416,6 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	/** This methods sets the way the degradation variable will be calculate
 	   * 1 - average
 	   * 2 - maximum value 
-	 * @param nucleationStrategy
 	 */
 	public void setNucleationStrategy(int nucleationStrategy) {
 		this.nucleationStrategy = nucleationStrategy;
@@ -419,11 +424,12 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	/** This method return the degradation calculus selected
 	   * 1 - average
 	   * 2 - maximum value 
-	 * @return degradationCalculus
+	 * @return nucleationStrategy
 	 */
 	public int getNucleationStrategy() {
 		return this.nucleationStrategy;
 	}
+
 	
 	public double getCrackLimitValue() {
 		return crackLimitValue;
