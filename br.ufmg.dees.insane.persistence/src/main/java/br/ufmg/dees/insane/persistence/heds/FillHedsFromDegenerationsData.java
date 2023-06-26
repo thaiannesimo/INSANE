@@ -73,7 +73,7 @@ public class FillHedsFromDegenerationsData {
             degenerationsList.add(label);
             if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "PrescribedDegeneration");
-            } if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PhaseFieldPrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "PhaseFieldPrescribedDegeneration");
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "NonLinearPrescribedDegeneration");
