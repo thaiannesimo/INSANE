@@ -76,7 +76,7 @@ public class SQLiteManager {
   public static void createEvrExperimentsDB(String url) {
     
     createNewDatabase(url);
-    String [] tables = new String[8];
+    String [] tables = new String[9];
    
 
     // Table to persist information regarding the evr experiments
@@ -90,8 +90,8 @@ public class SQLiteManager {
         + " mortar_features CHAR NOT NULL,\n"
         + " aggregate_rock_features CHAR NOT NULL,\n"
         + " grading_curve CHAR NOT NULL,\n"
-        + " aggregate_percentage REAL NOT NULL,\n"
-        + " stress_strain_curves CHAR"
+        + " sample_aggregate_percentage REAL NOT NULL,\n"
+        + " evr_aggregate_percentage REAL NOT NULL"
         + ");";
 
     // Table to persist information regarding the rock used as aggregate
@@ -134,8 +134,17 @@ public class SQLiteManager {
       + " area REAL NOT NULL\n"
       + ");";   
     
+    // Table to persist information regarding the distribution of spacing between aggregates
+    tables[5] = "CREATE TABLE IF NOT EXISTS sample_spacing_between_aggregates (\n"
+      + " id CHAR PRIMARY KEY,\n"
+      + " grading_curve,\n" 
+      + " aggregate_i CHAR NOT NULL,\n"
+      + " aggregate_j CHAR NOT NULL, \n"
+      + " spacing REAL NOT NULL \n"
+      + ");";
+    
     // Table to persist information regarding the distribution of aggregates
-    tables[5] = "CREATE TABLE IF NOT EXISTS evr_distribution_aggregates (\n"
+    tables[6] = "CREATE TABLE IF NOT EXISTS evr_distribution_aggregates (\n"
       + " id CHAR PRIMARY KEY,\n"
       + " grading_curve,\n"  
       + " x REAL NOT NULL,\n"
@@ -145,7 +154,7 @@ public class SQLiteManager {
       + ");";  
     
     // Table to persist information regarding the distribution of aggregates
-    tables[6] = "CREATE TABLE IF NOT EXISTS evr_spacing_between_aggregates (\n"
+    tables[7] = "CREATE TABLE IF NOT EXISTS evr_spacing_between_aggregates (\n"
       + " id CHAR PRIMARY KEY,\n"
       + " grading_curve,\n" 
       + " aggregate_i CHAR NOT NULL,\n"
@@ -154,7 +163,7 @@ public class SQLiteManager {
       + ");";
     
     // Table to persist information regarding the evr experiments
-    tables[7] = "CREATE TABLE IF NOT EXISTS stress_strain_curves (\n"
+    tables[8] = "CREATE TABLE IF NOT EXISTS stress_strain_curves (\n"
         + " id CHAR PRIMARY KEY,\n"
         + " curve_id CHAR NOT NULL,\n"
         + " step INT NOT NULL, \n"
@@ -326,11 +335,11 @@ public class SQLiteManager {
    * @param aggregatePercentage Fraction of aggregates used in concrete 
    */
   public static void insertEVRExperiment(String url, double length, double EVR_size, double EVR_xcg, double EVR_ycg, String type_test,HashMap<String, Double> morarFeatures, 
-      HashMap<String, Double> aggregate_rock_features, double aggregate_percentage) {
-    
+      HashMap<String, Double> aggregate_rock_features, double sample_aggregate_percentage, double evr_aggregate_percentage) {
+
     int i;  
     String sql = "INSERT INTO evr_tests(id, type_test, mortar_features, aggregate_rock_features, grading_curve, "
-        + "aggregate_percentage, sample_size, EVR_size, EVR_xcg, EVR_ycg) VALUES(?,?,?,?,?,?,?,?,?,?)";
+        + "sample_aggregate_percentage, evr_aggregate_percentage, sample_size, EVR_size, EVR_xcg, EVR_ycg) VALUES(?,?,?,?,?,?,?,?,?,?,?)";
     
     String [] featuresTest = new String[5];
     
@@ -363,8 +372,10 @@ public class SQLiteManager {
         pst.setString(i, feature);
         i += 1;
       }
-        
-      pst.setDouble(i, aggregate_percentage);
+      
+      pst.setDouble(i, sample_aggregate_percentage);
+      i += 1;  
+      pst.setDouble(i, evr_aggregate_percentage);
       i += 1;
       pst.setDouble(i, length);
       i += 1;
@@ -502,7 +513,7 @@ public class SQLiteManager {
             
             Particle p = particleList.get(i);
             String id = id_gc + "A" + String.format("%04d" , p.getLabel());
-            double d = round(p.getCharacteristicDimension(), 4);
+            double d = round(p.getCharacteristicDimension()*2, 4);
             double [] coords = {round(p.getPosition().getX(), 4), round(p.getPosition().getY(), 4)};
             double area = round(Math.pow(d, 2)* Math.PI/4,3);
             
@@ -520,16 +531,16 @@ public class SQLiteManager {
     }
   }
   
-  public static void fillSpacingDistributionTable(String url, HashMap<String, Double> spacing) throws SQLException {
+  public static void fillSpacingDistributionTable(String url, HashMap<String, Double> spacing, String idT) throws SQLException {
     
     String id_gc = getLastValue(url, "grading_curves", "id");
-    fillSpacingDistributionTable(url, spacing, id_gc);
+    fillSpacingDistributionTable(url, spacing, id_gc, idT);
     
   }
 
-  public static void fillSpacingDistributionTable(String url, HashMap<String, Double> spacing, String prefix_c) throws SQLException {
+  public static void fillSpacingDistributionTable(String url, HashMap<String, Double> spacing, String prefix_c, String idT) throws SQLException {
     
-    String sql = "INSERT INTO evr_spacing_between_aggregates(id, grading_curve, aggregate_i, aggregate_j, spacing) VALUES(?,?,?,?,?)";
+    String sql = "INSERT INTO "+ idT +"_spacing_between_aggregates(id, grading_curve, aggregate_i, aggregate_j, spacing) VALUES(?,?,?,?,?)";
     
     try (Connection conn = SQLiteManager.getConnection(url);
         PreparedStatement pst = conn.prepareStatement(sql)) {
@@ -539,9 +550,20 @@ public class SQLiteManager {
             
             String[] aggregates = entry.getKey().split("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)");
             
-            String id = prefix_c + "S" + String.format("%03d" , i);     
-            String aggregateI = prefix_c + "A" + String.format("%04d" , Integer.parseInt(aggregates[0]));
-            String aggregateJ = prefix_c + "A" + String.format("%04d" , Integer.parseInt(aggregates[2]));
+            String id = prefix_c + "S" + String.format("%03d" , i);  
+            String aggregateI;
+            String aggregateJ;
+            try {  
+              aggregateI = prefix_c + "A" + String.format("%04d" , Integer.parseInt(aggregates[0])); 
+            } catch (NumberFormatException e) {  
+             aggregateI = prefix_c + aggregates[0]; 
+            }
+            
+            try {  
+              aggregateJ = prefix_c + "A" + String.format("%04d" , Integer.parseInt(aggregates[2])); 
+            } catch (NumberFormatException e) {  
+             aggregateJ = prefix_c + aggregates[2]; 
+            }
             
             double val = entry.getValue();
 

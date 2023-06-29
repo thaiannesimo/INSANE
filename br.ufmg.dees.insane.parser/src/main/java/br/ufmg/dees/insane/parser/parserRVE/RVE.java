@@ -13,6 +13,8 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -29,15 +31,18 @@ public class RVE {
   private String matrixDegeneration;
     
   private double size;
-  private double minAggregateSize;
-  private double maxAggregateSize;
+  private double minAggregateSizeCurve;
+  private double minAggregateSizeEVR;
+  private double maxAggregateSizeCurve;
+  private double maxAggregateSizeEVR;
   private double maxSpacingBetweenAggregates;
   private double minSpacingBetweenAggregates;
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
   private double evrSizeFactor;
-  private HashMap<String, Double> sp;
+  private HashMap<String, Double> spEVR;
+  private HashMap<String, Double> spCurve;
   
  
 
@@ -85,8 +90,8 @@ public class RVE {
     
     super();
     this.size = size;
-    this.minAggregateSize = minAggregateSize;
-    this.maxAggregateSize = maxAggregateSize;
+    this.minAggregateSizeCurve = minAggregateSize;
+    this.maxAggregateSizeCurve = maxAggregateSize;
     this.fullerExp = fullerExp;
     this.particleFraction = particleFraction;
     this.distributionFactor = distributionFactor;
@@ -108,7 +113,7 @@ public class RVE {
     pg.setHalfEdgeDataStructure(heds);
     
     pg.init();
-    UpdateMaxSpacingBetweenAggregates();
+    updateSpacingBetweenAggregates();
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
   }
@@ -116,7 +121,7 @@ public class RVE {
 
   /**
    * @param size
-   * @param minAggregateSize
+   * @param minAggregateSizeCurve
    * @param maxAggregateSize
    * @param fullerExp
    * @param particleFraction
@@ -131,8 +136,8 @@ public class RVE {
     super();
     this.size = size;
     this.evrSizeFactor = evrSizeFactor;
-    this.minAggregateSize = sieves.get(0);
-    this.maxAggregateSize = sieves.get(sieves.size()-1);
+    this.minAggregateSizeCurve = sieves.get(0);
+    this.maxAggregateSizeCurve = sieves.get(sieves.size()-1);
     this.particleFraction = particleFraction;
     this.distributionFactor = distributionFactor;
     this.particleType = ParticleGenerator.CIRCULAR;
@@ -153,15 +158,21 @@ public class RVE {
     pgSample.setDistributionFactor(distributionFactor);
     pgSample.setParticleFraction(particleFraction);
     pgSample.setHalfEdgeDataStructure(hedsSample);
-    
     pgSample.init();
+    
+    ArrayList<Particle> particleList = pgSample.getParticleList();
+    this.minAggregateSizeCurve = round(particleList.get(particleList.size()-1).getCharacteristicDimension()*2, 3);
+    this.maxAggregateSizeCurve = round(particleList.get(0).getCharacteristicDimension()*2, 3);
 
-    this.evr_size = pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2;
+    this.evr_size =  round(pgSample.getParticleList().get(0).getCharacteristicDimension()*evrSizeFactor*2, 4);
 
     
     // Generating EVR
     this.pg = new ParticleGenerator();
     this.heds = this.getHeadEVR(size, this.evr_size);
+    
+    
+    
     pg.setDistributionType(distributionType);
     pg.setParticleType(particleType);
     
@@ -173,7 +184,8 @@ public class RVE {
     pg.setHalfEdgeDataStructure(heds);
     
     initEVR();
-    UpdateMaxSpacingBetweenAggregates();
+    
+    updateSpacingBetweenAggregates();
     
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
@@ -233,7 +245,8 @@ public class RVE {
   public void takeAndPlace(HashMap<Double, Particle> particles, ArrayList<Double>sizes_order) {
     
     // 
-    
+    int pos = 0;
+    int unpos = 0;
     // EVR particle list
     ArrayList<Particle> evrParticleList = this.pg.getParticleList();
 
@@ -257,12 +270,11 @@ public class RVE {
     }
     double domainArea = ComputationalGeometry.getPolygonArea(boundaryPoints);
     double aggregateArea = 0;
-    
-    System.out.println("Número de particulas: " + sizes_order.size());
-    int i = 0;
+    System.out.println("===============================================");
+    System.out.println("Number of particles in EVR: " + sizes_order.size());
     
     for (double size : sizes_order) {
-      i+= 1;
+
       Particle particle =  particles.get(size);
       boolean positioned = false; 
       int cont = 0;
@@ -299,7 +311,8 @@ public class RVE {
             // First particle (just add it to the list and start again)
             if (evrParticleList.size() == 0) {
               this.pg.getParticleList().add(particle);
-              System.out.println("positioned particle : " + particle.getLabel());
+              System.out.println("Positioned particle : " + particle.getLabel());
+              pos += 1;
               aggregateArea += particle.getArea();
               positioned = true;
               continue placeLoop;
@@ -320,6 +333,7 @@ public class RVE {
               if (overlap) {
                 if (cont > 100) {
                   System.out.println("unpositioned particle : " + particle.getLabel());
+                  unpos += 1;
                   positioned = true;
                 } 
                 continue placeLoop;
@@ -333,11 +347,13 @@ public class RVE {
              */
             evrParticleList.add(particle);
             aggregateArea += particle.getArea();
-            System.out.println("positioned particle : " + particle.getLabel());
+            System.out.println("Positioned particle : " + particle.getLabel());
+            pos += 1;
             positioned = true;
           } else {
             if (cont > 100) {
-              System.out.println("unpositioned particle : " + particle.getLabel());
+              System.out.println("Unpositioned particle : " + particle.getLabel());
+              unpos += 1;
               positioned = true;
             } 
             continue placeLoop;
@@ -345,15 +361,19 @@ public class RVE {
 
         } else {
           if (cont > 100) {
-            System.out.println("unpositioned particle : " + particle.getLabel());
+            System.out.println("Unpositioned particle : " + particle.getLabel());
+            unpos += 1;
             positioned = true;
           } 
           continue placeLoop;
         } // end if isPointInside
       } // end while placeLoop
     }
-    this.particleFraction = aggregateArea/domainArea;
+    this.particleFraction =  round(aggregateArea/domainArea, 3);
+    System.out.println("===============================================");
     System.out.println("Particle Fraction : " + this.particleFraction);
+    System.out.println("Total Positioned Particles: " + pos);
+    System.out.println("Total Non-Positioned Particles: " + unpos);
   };
   
   /**
@@ -391,8 +411,8 @@ public class RVE {
     pg = new ParticleGenerator();
     heds =this.getHead(size);
     
-    pg.setMinSieveSize(minAggregateSize);
-    pg.setMaxSieveSize(maxAggregateSize);
+    pg.setMinSieveSize(minAggregateSizeCurve);
+    pg.setMaxSieveSize(maxAggregateSizeCurve);
     pg.setDistributionType(distributionType);
     pg.setParticleType(particleType);
     pg.setFullerExp(fullerExp);
@@ -401,7 +421,8 @@ public class RVE {
     pg.setHalfEdgeDataStructure(heds);
     
     pg.init();
-    UpdateMaxSpacingBetweenAggregates();
+    updateEVRAggregateLimits();
+    updateSpacingBetweenAggregates();
     matrixMeshSize = this.characteristicSpacingBetweenAggregates;
     particleMeshSize = this.characteristicSpacingBetweenAggregates;    
   }
@@ -435,46 +456,136 @@ public class RVE {
     return poinstId;
   };
   
-  private void UpdateMaxSpacingBetweenAggregates() {
+  private void updateSpacingBetweenAggregates() {
     
-    this.sp = this.getDistributionOfSpacesBetweenParticles();
+    this.spEVR = this.getDistributionOfSpacesBetweenParticles(pg);
+    this.spCurve = this.getDistributionOfSpacesBetweenParticles(pgSample);
     
-    double[] values= new double[sp.values().size()];
+    double[] values= new double[spEVR.values().size()];
     int i = 0;
     
-    for (Iterator<Double> iterator = sp.values().iterator(); iterator.hasNext();) {
+    for (Iterator<Double> iterator = spEVR.values().iterator(); iterator.hasNext();) {
       values[i] = (double) iterator.next();
       i += 1;
     }
     
-   
-    maxSpacingBetweenAggregates = Collections.max(sp.values());
-    minSpacingBetweenAggregates = Collections.min(sp.values());
+    maxSpacingBetweenAggregates = Arrays.stream(values).max().getAsDouble();
+    minSpacingBetweenAggregates = Arrays.stream(values).min().getAsDouble();
     
-    double st = RVE.standardDeviation(values);
     double mean = RVE.mean(values);
     double median = RVE.getMedian(values);
+    
     characteristicSpacingBetweenAggregates = Math.min(mean, median);
   }
   
-  public HashMap<String, Double> getDistributionOfSpacesBetweenParticles() {
+  public void updateEVRAggregateLimits() {  
+    ArrayList<Particle> particleList =  pg.getParticleList();
+    for (Particle particle : particleList) {
+     
+      if (particle.getCharacteristicDimension()*2 > this.maxAggregateSizeEVR) {
+        this.maxAggregateSizeEVR = particle.getCharacteristicDimension()*2;
+      }
+      if (particle.getCharacteristicDimension()*2 < this.minAggregateSizeEVR) {
+        this.minAggregateSizeEVR = particle.getCharacteristicDimension()*2;
+      }
+    }
+  }
+  
+  public HashMap<String, Double> getDistributionOfSpacesBetweenParticles(ParticleGenerator pg ) {
     
     double r;
+   
+    ArrayList<Particle> particleList = pg.getParticleList();
+    ArrayList<Particle> particleListTotal = new ArrayList<Particle> ();
+    HalfEdgeDataStructure heds = pg.getHalfEdgeDataStructure();
     HashMap<String, Double> spacing = new HashMap<String, Double>();
+    LinkedList<Vertex> vert_b = heds.getVerticesList();
     
+    int i = 0;
+    double[] xLimites = new double[2];
+    double[] yLimites = new double[2];
+    
+    
+    for (Vertex vertex : vert_b) {
+      
+      if (i == 0) {
+        
+        xLimites[0] = vertex.getCoords().getX();
+        xLimites[1] = vertex.getCoords().getX();
+        
+        yLimites[0] = vertex.getCoords().getY();
+        yLimites[1] = vertex.getCoords().getY();
+        
+      }else {
+        
+        if (vertex.getCoords().getX() > xLimites[1]) {
+          xLimites[1] = vertex.getCoords().getX(); 
+        }
+        if (vertex.getCoords().getX() < xLimites[0]) {
+          xLimites[0] = vertex.getCoords().getX(); 
+        }        
+        if (vertex.getCoords().getY() > yLimites[1]) {
+          yLimites[1] = vertex.getCoords().getY(); 
+        }
+        if (vertex.getCoords().getY() < yLimites[0]) {
+          yLimites[0] = vertex.getCoords().getY(); 
+        }            
+      }
+      i+=1;
+    }
+    
+    
+    double incrX = (xLimites[1] - xLimites[0])/10;
+    double incrY = (yLimites[1] - yLimites[0])/10;
+    
+
     // Cria uma lista de vertices com as coordendas das particulas
     LinkedList<Vertex> vertices= new LinkedList<Vertex>();
-    ArrayList<Particle> particleList =  pg.getParticleList();
-    
+        
     for (Particle particle : particleList) {
       vertices.add(new Vertex(Integer.toString(particle.getLabel()), particle.getPosition()));
-      
-      if (particle.getCharacteristicDimension() > this.maxAggregateSize) {
-        this.maxAggregateSize = particle.getCharacteristicDimension()*2;
+      CircularParticle p = new CircularParticle(particle.getPosition(), particle.getCharacteristicDimension());
+      p.setLabel(particle.getLabel());
+      particleListTotal.add(p);
+    }
+    
+    // pontos na borda - linhas horizontais
+    i = particleList.size() + 1;
+    for (double y : yLimites) {
+      for (int j = 0; j < 10; j++) { 
+        double x = xLimites[0] + incrX*j;
+        double[] p = {x, y};
+        vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
+        CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
+        part.setLabel(i+10000);
+        particleListTotal.add(part);
+        i+=1;
       }
-      if (particle.getCharacteristicDimension() < this.minAggregateSize) {
-        this.minAggregateSize = particle.getCharacteristicDimension()*2;
+      double[] p = {xLimites[1], y};
+      vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
+      CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
+      part.setLabel(i+10000);
+      particleListTotal.add(part);
+      i+=1;
+    }
+    
+    // pontos na borda - linhas verticais
+    for (double x : xLimites) {
+      for (int j = 0; j < 10; j++) { 
+        double y = yLimites[0] + incrY*j;
+        double[] p = {x, y};
+        vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
+        CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
+        part.setLabel(i+10000);
+        particleListTotal.add(part);
+        i+=1;
       }
+      double[] p = {x, yLimites[1]};
+      vertices.add(new Vertex(Integer.toString(i+10000), new IPoint3d(p)));
+      CircularParticle part = new CircularParticle(new IPoint3d(p), 0);
+      part.setLabel(i+10000);
+      particleListTotal.add(part);
+      i+=1;
     }
     
     Delaunay tri = new Delaunay(vertices);
@@ -482,14 +593,15 @@ public class RVE {
     
     LinkedList<Edge> edgeList = tri.fillHalfEdge().getEdgesList(); 
     
-    int tamanho = edgeList.size();
-    
     for (Edge edge : edgeList) {
 
-      Particle pI = getParticle(edge.getVStart().getCoords());
-      Particle pJ= getParticle(edge.getVEnd().getCoords());
+      Particle pI = getParticle(edge.getVStart().getCoords(), particleListTotal);
+      Particle pJ= getParticle(edge.getVEnd().getCoords(), particleListTotal);
       String id = pI.getLabel() +"-"+ pJ.getLabel();
+            
       String id_inverse = pJ.getLabel() +"-"+ pI.getLabel();
+      
+      
       boolean isKeyPresent = spacing.containsKey(id_inverse);
       int j = 0;
           
@@ -499,9 +611,9 @@ public class RVE {
       }
       
       if (!isKeyPresent) {
-        r = getParticle(edge.getVStart().getCoords()).getCharacteristicDimension();
-        r+= getParticle(edge.getVEnd().getCoords()).getCharacteristicDimension();
-        double s = edge.getLength() - r;
+        r = getParticle(edge.getVStart().getCoords(), particleListTotal).getCharacteristicDimension();
+        r+= getParticle(edge.getVEnd().getCoords(), particleListTotal).getCharacteristicDimension();
+        double s =  round(edge.getLength() - r, 3);
         spacing.put(id, s);
       }
       
@@ -528,9 +640,9 @@ public class RVE {
   }
 
 
-  private Particle getParticle(IPoint3d center) {
+  private Particle getParticle(IPoint3d center, ArrayList<Particle> particleList) {
     
-    for (Particle particle : pg.getParticleList()) {
+    for (Particle particle : particleList) {
       if (center.isTheSame(particle.getPosition())) {
         return particle;
       };
@@ -571,10 +683,10 @@ public class RVE {
     Random rand = new Random(); 
     
     double r = rand.nextDouble();
-    this.evr_xcg = evrSize*0.5 + r*delta;;
+    this.evr_xcg =  round(evrSize*0.5 + r*delta,3);
     
     r = rand.nextDouble();
-    this.evr_yxg= evrSize*0.5 + r*delta;
+    this.evr_yxg=  round(evrSize*0.5 + r*delta, 3);
     
     LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
    
@@ -641,29 +753,49 @@ public class RVE {
    * @return the minAggregateSize
    */
   public double getMinAggregateSize() {
-    return minAggregateSize;
+    return minAggregateSizeCurve;
   }
 
   /**
    * @param minAggregateSize the minAggregateSize to set
    */
   public void setMinAggregateSize(double minAggregateSize) {
-    this.minAggregateSize = minAggregateSize;
+    this.minAggregateSizeCurve = minAggregateSize;
   }
 
   /**
    * @return the maxAggregateSize
    */
   public double getMaxAggregateSize() {
-    return maxAggregateSize;
+    return maxAggregateSizeCurve;
   }
 
   /**
    * @param maxAggregateSize the maxAggregateSize to set
    */
   public void setMaxAggregateSize(double maxAggregateSize) {
-    this.maxAggregateSize = maxAggregateSize;
+    this.maxAggregateSizeCurve = maxAggregateSize;
   }
+
+  public double getMinAggregateSizeEVR() {
+    return minAggregateSizeEVR;
+  }
+
+
+  public void setMinAggregateSizeEVR(double minAggregateSizeEVR) {
+    this.minAggregateSizeEVR = minAggregateSizeEVR;
+  }
+
+
+  public double getMaxAggregateSizeEVR() {
+    return maxAggregateSizeEVR;
+  }
+
+
+  public void setMaxAggregateSizeEVR(double maxAggregateSizeEVR) {
+    this.maxAggregateSizeEVR = maxAggregateSizeEVR;
+  }
+
 
   /**
    * @return the fullerExp
@@ -838,10 +970,20 @@ public class RVE {
   }
   
   /**
-   * @return the sp
+   * @return the spEVR
    */
-  public HashMap<String, Double> getSp() {
-    return sp;
+  public HashMap<String, Double> getSpEVR() {
+    return spEVR;
+  }
+
+
+  public HashMap<String, Double> getSpCurve() {
+    return spCurve;
+  }
+
+
+  public void setSpCurve(HashMap<String, Double> spCurve) {
+    this.spCurve = spCurve;
   }
 
 
@@ -922,6 +1064,22 @@ public class RVE {
    */
   public void setEvr_yxg(double evr_yxg) {
     this.evr_yxg = evr_yxg;
+  }
+  
+  /**
+   * Function to round values of a double or float.
+   * 
+   * @param value The value to be rounded.
+   * @param place The number of decimals.
+   *
+   * @return rounded value
+   */
+  private static double round(double value, int places) {
+    
+    if (places < 0) throw new IllegalArgumentException();
+    BigDecimal bd = new BigDecimal(Double.toString(value));
+    bd = bd.setScale(places, RoundingMode.HALF_UP);
+    return bd.doubleValue();
   }
 }
 
