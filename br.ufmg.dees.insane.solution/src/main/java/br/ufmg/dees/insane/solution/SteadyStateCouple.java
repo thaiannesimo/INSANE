@@ -173,7 +173,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       sel.setAMatrix(cuu);
   
       //imprimir matriz Cuu
-//    PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaCuuCompleto.txt"));
+//    PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2\\Matrizes\\saidaCuuCompleto.txt"));
 //    for (int r=0; r<cuu.getNumRow(); r++) {
 //      for (int c=0; c<cuu.getNumCol(); c++) {
 //        out.printf("%30.8f", cuu.getElement(r, c));
@@ -188,7 +188,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 //        IMatrix reducedCuu = this.reducedCuu(nodalForceAssembler.getCuu()); //interface MFN
         
 //        imprimir matriz Cuu reduzida
-//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaCuuReduzidaGrande.txt"));
+//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2\\Matrizes\\saidaCuuReduzidaGrande.txt"));
 //        for (int r=0; r<reducedCuu.getNumRow(); r++) {
 //          for (int c=0; c<reducedCuu.getNumCol(); c++) {
 //            out2.printf("%30.8f", reducedCuu.getElement(r, c));
@@ -221,14 +221,14 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       
       //imprimir matriz Transformacao
 //      if (getIsEnrichedAnalysis() == false) {
-//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiEnriquecimentoPolinomialPlaca\\ProblemaMisto2ArquivosAproximacaoP1Completoh1SemTrincaEnrX\\matrizes\\saidaTransformacao.txt"));
+//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2\\Matrizes\\saidaTransformacao.txt"));
 //        for (int r=0; r<transform.getNumRow(); r++) {
 //          for (int c=0; c<transform.getNumCol(); c++) {
 //            out2.printf("%20.15f", transform.getElement(r, c));
 //          } out2.println();
 //        } out2.close();
 //      } else {
-//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiEnriquecimentoPolinomialPlaca\\ProblemaMisto2ArquivosAproximacaoP1Completoh1SemTrincaEnrX\\matrizes\\saidaTransformacao2.txt"));
+//        PrintWriter out2 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2\\Matrizes\\saidaTransformacao2.txt"));
 //        for (int r=0; r<transform.getNumRow(); r++) {
 //          for (int c=0; c<transform.getNumCol(); c++) {
 //            out2.printf("%20.15f", transform.getElement(r, c));
@@ -425,6 +425,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 
             for (int j = 0; j < nodeList2.size(); j++) {
               Node nodeTest2 = nodeList2.get(j);
+//              if (nodeTest2.getY() == 35.0 || nodeTest2.getY() == 30.0) {//chapa 5x5 MFN Virado
               if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {//chapa 5x5
 //              if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {//interface lado esquerdo
 //              if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 30.0) { //Q4 padrão
@@ -434,6 +435,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
                 // se o nó tem coord 30 ele está no meio
               //  if (nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa
 //                if (nodeTest2.getX() == 28.571429) { ////chapa 5x5 Modelo com 21 elem chapa diminui
+//                if (nodeTest2.getY() == 30.0) { //chapa 5x5 MFN Virado
                 if (nodeTest2.getX() == 30.0) { //padrão
                   if (!middleNodes.contains(nodeTest2) && countCol == 0) {
                     middleNodes.add(nodeTest2);
@@ -455,7 +457,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     }
     
     //  imprimir displacement
-//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5\\Matrizes\\saidaDisp1Iteracao.txt"));
+//      PrintWriter out = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2\\Matrizes\\saidaDisp1Iteracao.txt"));
 //      for (int r=0; r<displ.getNumRow(); r++) {
 //        for (int c=0; c<displ.getNumCol(); c++) {
 //          out.printf("%20.15f", displ.getElement(r, c));
@@ -526,6 +528,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
           ArrayList<Node> nodeList1 = nodalForceAssembler.getModel().getNodesList();
           for (int k = 0; k < nodeList1.size(); k++) {
             Node nodeInterface = nodeList1.get(k);
+   //         if (nodeInterface.getY() == 0.0 && nodeInterface.getX() == nodeMiddle.getX()) {//chapa 5x5 MFN Virado
             if (nodeInterface.getX() == 60.0 && nodeInterface.getY() == nodeMiddle.getY()) {//padrão
       //      if (nodeInterface.getX() == 54.545455 && nodeInterface.getY() == nodeMiddle.getY()) { //chapa com 11 elementos
  //           if (nodeInterface.getX() == 57.142857 && nodeInterface.getY() == nodeMiddle.getY()) { //chapa com 21 elementos
@@ -556,6 +559,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         for (int j = 0; j < nodeList2.size(); j++) {
           Node nodeTest2 = nodeList2.get(j);
 //          if (nodeTest2.getX() == 20.0 || nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {
+//          if (nodeTest2.getY() == 35.0 || nodeTest2.getY() == 30.0) {//chapa 5x5 Virado
           if (nodeTest2.getX() == 25.0 || nodeTest2.getX() == 30.0) {//chapa 5x5
 //          if (nodeTest2.getX() == 40.0 || nodeTest2.getX() == 30.0) {//interface lado esquerdo
 //          if (nodeTest2.getX() == 18.181818 || nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa diminui
@@ -614,8 +618,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
       for (int j = 0; j < nodeList.size(); j++) {
         Node nodei = nodeList.get(j);
-        if (nodei.getY() == (middle.getY() + 270) && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {
-          
+  //      if (nodei.getY() == middle.getY() && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//viga
+        if (nodei.getY() == (middle.getY() + 270) && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//portico         
           //zerando
          // nodei.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue().clear();
                   
@@ -637,8 +641,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     
     //forçando pegar a interface deitada
 //    count = 0;
-////    for (int i = 0; i < middleNodes.size(); i++) {
-////      Node middle = middleNodes.get(i);
+//    for (int i = 0; i < middleNodes.size(); i++) {
+//      Node middle = middleNodes.get(i);
 //      ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
 //      for (int j = 0; j < nodeList.size(); j++) {
 //        Node nodei = nodeList.get(j);
@@ -695,8 +699,9 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     ArrayList<Node> nodeList = nodalForceAssembler.getModel().getNodesList();
     for (int i = 0; i < nodeList.size(); i++) {
       Node nodei = nodeList.get(i);
- //     if (nodei.getX() == 60.0) {//interface lado esquerdo
-      if (nodei.getX() == 0.0) {
+   //   if (nodei.getX() == 60.0) {//interface lado esquerdo
+//      if (nodei.getY() == 60.0) {//MFN virado
+      if (nodei.getX() == 0.0) {//padrao
 //        for (int j = 0; j < 2; j++) {//livre nós relacionados ao enriquecimento 
         for (int j = 0; j < nodei.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); j++) {
           nodei.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().set(j, true);
@@ -720,6 +725,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
  public void zeroCoef (IMatrix coefReduced) {
 
    for (int i = 0; i < coefReduced.getNumCol(); i++) {
+ //    if (i == 0) { //modelo virado portico
      if (i == 0 || i == 2) {
        for (int j = 0; j < coefReduced.getNumRow(); j++) {
          if ( (j % 2) != 0) {
@@ -762,6 +768,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
    
    for (int i = 0; i < nodesCoefMatrix.size(); i++) {
      Node nodeTest2 = nodesCoefMatrix.get(i);
+ //    if (nodeTest2.getY() == 30.0) { //Modelo Virado
      if (nodeTest2.getX() == 30.0) { // padrão
  //    if (nodeTest2.getX() == 27.272727) { //Modelo com 11 elem chapa
  //    if (nodeTest2.getX() == 28.571429) { ////chapa 5x5 Modelo com 21 elem chapa diminui
@@ -945,11 +952,13 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       for (int j = 0; j < nodeList.size(); j++) {
         ElementNode node = nodeList.get(j);
         double coordX = node.getX();
+        double coordY = node.getY(); //Modelo portico multi invertido
  //       if (coordX == 100.0 && nodeList.size() == 4) {//interface lado esquerdo
  //       if (coordX == 60.0 && nodeList.size() == 4) {//interface lado esquerdo MFN
  //         if (coordX == 200.0 && nodeList.size() == 8) {         
      //   if (coordX == 180.0 && nodeList.size() == 4) { //Modelo com chapa global reduzindo
         if (coordX == 40.0 && nodeList.size() == 4) { //Modelo portico multi
+//        if (coordY == 260.0 && nodeList.size() == 4) { //Modelo portico multi invertido
  //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
