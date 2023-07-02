@@ -203,11 +203,13 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-
+     
       if (!convResult) {
-        if (tempCount == 0) { // == 100
+        if (tempCount == 1000) { // == 100
           tempCount = 0;
-          System.out.println(" Step: " + stepCount + "; Iter: " + currentIteration + "; Error = " + currentError);
+          System.out.println(" Step " + stepCount + " not converged after " + currentIteration + " iterations; Error = " + currentError 
+              + "\n Load factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+              + ";  Total load factor = " + this.loadFactorTotal + ";");
         }
         currentIteration++;
         tempCount++;

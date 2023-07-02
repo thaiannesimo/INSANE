@@ -61,6 +61,8 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
+import org.hamcrest.core.IsInstanceOf;
+
 /**
 * A class representing persistence using txt files.
 * 
@@ -193,8 +195,11 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
     writeActiveDiscontElemFile(this.persistence.getModel(), newdir3, currentStep, loadFactorTotal);
     
     IterativeStrategy[] itS = ((StaticEquilibriumPath) persistence.solution).getIterativeStrategy();
-    String nodeControlLabel = ((DisplacementControl) itS[0]).getNodeControl();
-
+    String nodeControlLabel = "";
+    if (itS[0] instanceof DisplacementControl) {
+      nodeControlLabel = ((DisplacementControl) itS[0]).getNodeControl();
+    }
+    
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
@@ -874,19 +879,62 @@ public class PersistenceAsBem extends Observable implements Persistence, Observe
                 + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(1))
                 + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(2)));
             }
+          IVector normalV = new IVector(3);
+          normalV.addElement(0, ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(0));
+          normalV.addElement(1, ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(1));
+          normalV.addElement(2, ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector().getElement(2));
 
-//            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-//              out.write("\n   Initial discont. face =");
-//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().size(); j++) {
-//                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialFace().get(j).getLabel());
-//              }
-//            }
-//            if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
-//              out.write(" \t" + "   Final discont. face =");
-//              for (int j = 0; j < ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().size(); j++) {
-//                out.write("   " + ((Bem3dCellWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalFace().get(j).getLabel());
-//              }
-//            }
+          
+          IVector dirPrincipStressV = new IVector(3);
+          dirPrincipStressV.addElement(0, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(0) ));
+          dirPrincipStressV.addElement(1, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(1)));
+          dirPrincipStressV.addElement(2, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(2)));
+          double angle = normalV.dot(dirPrincipStressV);
+          angle = Math.abs(angle/(normalV.norm() * dirPrincipStressV.norm()));
+          angle = Math.acos(angle);
+          angle = Math.toDegrees(angle);
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            out.write("\n   Princip. Stress direction= "
+                + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(0))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(1))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirPrincipalStress().getElement(2))
+                + "    ==> Angle with Normal = " + fmt2.format(angle) + "°");
+          }
+
+          
+          IVector dirBifucationV = new IVector(3);
+          dirBifucationV.addElement(0, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(0) ));
+          dirBifucationV.addElement(1, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(1)));
+          dirBifucationV.addElement(2, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(2)));
+          angle = normalV.dot(dirBifucationV);
+          angle = Math.abs(angle/(normalV.norm() * dirBifucationV.norm()));
+          angle = Math.acos(angle);
+          angle = Math.toDegrees(angle);
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            out.write("\n   Bifurcation    direction = "
+                + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(0))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(1))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDirBifucation().getElement(2))
+                + "    ==> Angle with Normal = " + fmt2.format(angle) + "°");
+          }
+
+          
+          IVector gradPhiV = new IVector(3);
+          gradPhiV.addElement(0, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(0)));
+          gradPhiV.addElement(1, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(1)));
+          gradPhiV.addElement(2, (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(2)));
+          angle = normalV.dot(gradPhiV);
+          angle = Math.abs(angle/(normalV.norm() * gradPhiV.norm()));
+          angle = Math.acos(angle);
+          angle = Math.toDegrees(angle);
+          if (((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getDiscontActiveStatus()) {
+            out.write("\n   Geometric Gradient vector= "
+                + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(0))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(1))
+                + "   " + fmt4.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn()).getGeometricGradientVector().getElement(2))
+                + "    ==> Angle Normal-Grad = " + fmt2.format(angle) + "°");
+          }
+          
                 
           if (elem instanceof Bem3dCellWithEmbeddedDiscont) {
             out.write("\n   Affected incidences =");

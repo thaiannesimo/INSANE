@@ -965,6 +965,14 @@ public class BemImplicit extends BemAssembler {
 //                setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
 //                ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);  
               }
+              
+
+//            -------------- temporário para testar consistencia estática-cimenática-simetria --------------                      
+              setGeometricGradientVectorOnNormalDirection(bn);  // Estaticam. consistente e simétrica; relaxa condição cimenática
+              setNormalDirectionOnGeometricGradientVector(bn);  // Cinematicam. consist. e simétrica; relaxa condição estática
+//            -------------- temporário para testar consistencia estática-cimenática-simetria --------------
+
+              
             }
           }
           // ------------------
@@ -1061,6 +1069,12 @@ public class BemImplicit extends BemAssembler {
 //                        setNeighborCellsList(model, nodeElements.get(0));   //põe na lista as células vizinhas à que foi ativada
 //                        ((Bem3dCellWithEmbeddedDiscont) nodeElements.get(0)).includeActivableCell(model);
                       }
+
+//                    -------------- temporário para testar consistencia estática-cimenática-simetria --------------                      
+//                      setGeometricGradientVectorOnNormalDirection(bn);  // Estaticam. consistente e simétrica; relaxa condição cimenática
+                      setNormalDirectionOnGeometricGradientVector(bn);  // Cinematicam. consist. e simétrica; relaxa condição estática
+//                    -------------- temporário para testar consistencia estática-cimenática-simetria --------------
+
                     }
                   }
                   // ------------------
@@ -1093,6 +1107,29 @@ public class BemImplicit extends BemAssembler {
     return vSo;
 
   }
+
+
+  public void setGeometricGradientVectorOnNormalDirection(BemNode bn) {
+    IVector normal = ((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector();
+    IVector gradient = ((BemDegenerationForCsda) bn.getDgn()).getGeometricGradientVector();
+    double scaleGradient = gradient.norm();
+    gradient.setElement(0, normal.getElement(0)*scaleGradient);
+    gradient.setElement(1, normal.getElement(1)*scaleGradient);
+    gradient.setElement(2, normal.getElement(2)*scaleGradient);
+  }
+  
+  public void setNormalDirectionOnGeometricGradientVector(BemNode bn) {
+    IVector normal = ((BemDegenerationForCsda) bn.getDgn()).getDiscontinuityNormalVector();
+    IVector gradient = ((BemDegenerationForCsda) bn.getDgn()).getGeometricGradientVector();
+    double scaleGradient = gradient.norm();
+    normal.setElement(0, gradient.getElement(0));
+    normal.setElement(1, gradient.getElement(1));
+    normal.setElement(2, gradient.getElement(2));
+    normal.scale(1.0/scaleGradient);
+  }
+
+
+
 
   /**
    * getmCdSde.
@@ -2544,7 +2581,7 @@ public class BemImplicit extends BemAssembler {
 
       iSubCnodesOld = getmCinv();
       IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
-      startSecondTimer("   Evaluating [C-1] submatrix for new nodes... (IVAR as init. field)");
+      startSecondTimer("   Evaluating [C-1] submatrix for new nodes (IVAR as init. field).....");
       iSubCnodesNew = subCnodesNew.inverse();
       endSecondTimer();
 
@@ -2589,7 +2626,8 @@ public class BemImplicit extends BemAssembler {
 
     }
 
-    startSecondTimer("   Updating second BIE variables' Ns matrix...");
+    startSecondTimer("   Updating matrices Ns, Ms, Mx, Nui and Mui .........................");
+//    startSecondTimer("   Updating second BIE variables' Ns matrix...");
     int asInitRow = mAs.getNumRow() - getiAddsizeOfS();
     IMatrix as = mAs.getMatrix(asInitRow, 0, mAs.getNumRow(), mAs.getNumCol());
     IMatrix mAux = as.mul2(ai);
@@ -2599,9 +2637,9 @@ public class BemImplicit extends BemAssembler {
     IMatrix mNs = getmNs();
     mNs.followedByBottom(ns);
     setmNs(mNs);
-    endSecondTimer();
+//    endSecondTimer();
     
-    startSecondTimer("   Updating second BIE variables' Ms matrix...");
+//    startSecondTimer("   Updating second BIE variables' Ms matrix...");
     int qInitCol = mQdisp.getNumCol() - getiAddsizeOfS();
     IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);
     IMatrix msR = mAux.mul2(mQdispOld);
@@ -2661,9 +2699,9 @@ public class BemImplicit extends BemAssembler {
     msC.followedByBottom(msRc);
     mMs.followedByAtRight(msC);
     setmMs(mMs);
-    endSecondTimer();
+//    endSecondTimer();
 
-    startSecondTimer("   Updating boundary values' Mx matrix........");
+//    startSecondTimer("   Updating boundary values' Mx matrix........");
     IMatrix mx = ai.mul2(q);
     IMatrix mMx = ai.mul2(mQdispOld);
     // --------------
@@ -2678,9 +2716,9 @@ public class BemImplicit extends BemAssembler {
     }
     mMx.followedByAtRight(mx);
     setmMx(mMx);
-    endSecondTimer();
+//    endSecondTimer();
 
-    startSecondTimer("   Updating internal displacem.' Nui matrix...");
+//    startSecondTimer("   Updating internal displacem.' Nui matrix...");
     int auInitRow = mAidisp.getNumRow() - getiAddNumOfEqInternalDoF();
     IMatrix au = mAidisp.getMatrix(auInitRow, 0, mAidisp.getNumRow(), mAidisp.getNumCol());
     mAux = au.mul2(ai);
@@ -2690,9 +2728,9 @@ public class BemImplicit extends BemAssembler {
     IMatrix mNui = getmNui();
     mNui.followedByBottom(nui);
     setmNui(mNui);
-    endSecondTimer();
+//    endSecondTimer();
 
-    startSecondTimer("   Updating internal displacem.' Mui matrix...");
+//    startSecondTimer("   Updating internal displacem.' Mui matrix...");
     IMatrix muiR = mAux.mul2(mQdispOld);
     int quRInitRow = mQidisp.getNumRow() - getiAddNumOfEqInternalDoF();
     int quCInitCol = mQidisp.getNumCol() - getiAddsizeOfS();
@@ -2724,7 +2762,9 @@ public class BemImplicit extends BemAssembler {
     muiC.followedByBottom(muiRc);
     mMui.followedByAtRight(muiC);
     setmMui(mMui);
+//    endSecondTimer();
     endSecondTimer();
+
 
     print("\n");
 

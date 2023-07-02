@@ -68,6 +68,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private IVector prevDiscontNormal = new IVector(2);
 
   private IVector discontNormal = new IVector(2);
+  
+  private IVector dirPrincipalStress = new IVector(3);
+  private IVector dirBifucation = new IVector(3);
 
   private double tolerance = 0.0005;  // 0.0001
 
@@ -259,6 +262,19 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     this.specificDamageVariables = specificDamageVariables;
   }
 
+  public IVector getDirPrincipalStress() {
+    return dirPrincipalStress;
+  }
+  public void setDirPrincipalStress(IVector dirPrincipalStress) {
+    this.dirPrincipalStress = dirPrincipalStress;
+  }  
+  public IVector getDirBifucation() {
+    return dirBifucation;
+  }
+  public void setDirBifucation(IVector dirBifucation) {
+    this.dirBifucation = dirBifucation;
+  }  
+  
   // (* Initialization methods. *)
 
   /**

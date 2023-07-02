@@ -47,7 +47,7 @@ public class BemSolverAdapterFlame extends BemSolverAdapter {
     //System.out.println("c(" + c.getNumRow() + "x" + c.getNumCol() + ") and q(size) = " + q.getSize());
     //System.out.flush();
     int n = c.getNumCol();
-    IMatrix aux = new FlameMatrix(c);
+    //IMatrix aux = new FlameMatrix(c);
     IVector x; // = new IVector(2 * n);
     IVector pq = new IVector(2 * n);
     for (int i = 0; i < n; i++) {
@@ -55,7 +55,8 @@ public class BemSolverAdapterFlame extends BemSolverAdapter {
       pq.setElement(i + n, q.getElement(i));
     }
     
-    x = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), aux, pq);
+    //x = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), aux, pq);
+    x = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, pq);
     ep = x.getVector(0, n);
     
     if (print) {
