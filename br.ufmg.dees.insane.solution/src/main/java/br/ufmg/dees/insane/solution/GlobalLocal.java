@@ -460,6 +460,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
 
       // begin enterlude
+      
+//      if (this.iterNumber > 1) {
+//        this.eraseGFemGlobalDofs();
+//      }
 
       ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
       fatherInfo = this.getFatherInfo();
@@ -1253,7 +1257,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
     }
   }
-
+  //
+  // FBB:
+  // Erases the global-local enrichment (DOF_LABELS, ENRICHMENT_TYPE, STATE_VARIABLES, RESTRAINTS) of the nodes of the global problem
+  // enriched by the local solution. 
+  //
+  //
   @SuppressWarnings("unchecked")
   public void eraseGFemGlobalDofs() {
 

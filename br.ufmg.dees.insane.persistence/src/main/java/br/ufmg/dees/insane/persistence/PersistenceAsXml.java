@@ -11989,85 +11989,85 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           elmNodeValues.addChild(elmDisplacements);
         }
+//  FBB - estava dando erro no prenchimento do arquivo de saída.
+//        // Creating elements "Velocities"
+//        if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)
+//            && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
+//          OMElement elmVelocities = fac.createOMElement(
+//              this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+//          fmt.applyPattern("0.000000000E00"); // rps
+//          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//            elmVelocities.addChild(fac.createOMText(
+//                String.valueOf(fmt.format(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+//            if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+//              elmVelocities.addChild(fac.createOMText(" "));
+//            }
+//          }
+//          elmNodeValues.addChild(elmVelocities);
+//        }
 
-        // Creating elements "Velocities"
-        if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)
-            && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
-          OMElement elmVelocities = fac.createOMElement(
-              this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
-          fmt.applyPattern("0.000000000E00"); // rps
-          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            elmVelocities.addChild(fac.createOMText(
-                String.valueOf(fmt.format(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
-            if (i != node.getNumberOfDegreesOfFreedom() - 1) {
-              elmVelocities.addChild(fac.createOMText(" "));
-            }
-          }
-          elmNodeValues.addChild(elmVelocities);
-        }
+//        // Creating elements "Accelerations"
+//        if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)
+//            && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
+//          OMElement elmAccelerations = fac.createOMElement(
+//              this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+//          fmt.applyPattern("0.000000000E00"); // rps
+//          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//            DoublePointValues dpv = (DoublePointValues) node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
+//            elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(dpv.getDoublePointValue(i)))));
+//            if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+//              elmAccelerations.addChild(fac.createOMText(" "));
+//            }
+//          }
+//          elmNodeValues.addChild(elmAccelerations);
+//        }
+//
+//        if (!(solution instanceof ModalVibration) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
+//          // Creating elements "Reactions"
+//          if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+//            OMElement elmReactions = fac.createOMElement(
+//                this.getModel().getProblemDriver().getUnknownDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//            fmt.applyPattern("0.000E00");
+//            for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//              elmReactions.addChild(fac.createOMText(
+//                  String.valueOf(fmt.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(i)))));
+//              if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+//                elmReactions.addChild(fac.createOMText(" "));
+//              }
+//            }
+//            elmNodeValues.addChild(elmReactions);
+//          }
+//        }
 
-        // Creating elements "Accelerations"
-        if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)
-            && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
-          OMElement elmAccelerations = fac.createOMElement(
-              this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
-          fmt.applyPattern("0.000000000E00"); // rps
-          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            DoublePointValues dpv = (DoublePointValues) node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
-            elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(dpv.getDoublePointValue(i)))));
-            if (i != node.getNumberOfDegreesOfFreedom() - 1) {
-              elmAccelerations.addChild(fac.createOMText(" "));
-            }
-          }
-          elmNodeValues.addChild(elmAccelerations);
-        }
-
-        if (!(solution instanceof ModalVibration) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
-          // Creating elements "Reactions"
-          if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-            OMElement elmReactions = fac.createOMElement(
-                this.getModel().getProblemDriver().getUnknownDualVariableLabel(), "http://www.dees.ufmg.br", null);
-            fmt.applyPattern("0.000E00");
-            for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-              elmReactions.addChild(fac.createOMText(
-                  String.valueOf(fmt.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(i)))));
-              if (i != node.getNumberOfDegreesOfFreedom() - 1) {
-                elmReactions.addChild(fac.createOMText(" "));
-              }
-            }
-            elmNodeValues.addChild(elmReactions);
-          }
-        }
-
-        // Creating elements "Mfree Nodal Strains"
-        if (model.getIntegrationScheme().equals(Model.SCNI)) {
-          int intVar = ((MfreeModel) this.model).getMfreeNode(node.getLabel()).getNodalIntegrationCell()
-              .getAnalysisModel().getNumberOfInternalVariables();
-          OMElement nodeStrains = fac.createOMElement(this.getModel().getProblemDriver().getMpInternalVariableLabel(),
-              "http://www.dees.ufmg.br", null);
-          fmt.applyPattern("0.000000000E00");
-          for (int i = 0; i < intVar; i++) {
-            nodeStrains.addChild(fac.createOMText(
-                String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRAINS).getDoublePointValue(i)))));
-            if (i != intVar - 1) {
-              nodeStrains.addChild(fac.createOMText(" "));
-            }
-          }
-          elmNodeValues.addChild(nodeStrains);
-
-          // Creating elements "Mfree Nodal Stresses"
-          OMElement nodeStresses = fac.createOMElement(
-              this.getModel().getProblemDriver().getMpInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
-          fmt.applyPattern("0.000000000E00");
-          for (int i = 0; i < intVar; i++) {
-            nodeStresses.addChild(fac.createOMText(
-                String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRESSES).getDoublePointValue(i)))));
-            if (i != intVar - 1) {
-              nodeStresses.addChild(fac.createOMText(" "));
-            }
-          }
-          elmNodeValues.addChild(nodeStresses);
-        }
+//        // Creating elements "Mfree Nodal Strains"
+//        if (model.getIntegrationScheme().equals(Model.SCNI)) {
+//          int intVar = ((MfreeModel) this.model).getMfreeNode(node.getLabel()).getNodalIntegrationCell()
+//              .getAnalysisModel().getNumberOfInternalVariables();
+//          OMElement nodeStrains = fac.createOMElement(this.getModel().getProblemDriver().getMpInternalVariableLabel(),
+//              "http://www.dees.ufmg.br", null);
+//          fmt.applyPattern("0.000000000E00");
+//          for (int i = 0; i < intVar; i++) {
+//            nodeStrains.addChild(fac.createOMText(
+//                String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRAINS).getDoublePointValue(i)))));
+//            if (i != intVar - 1) {
+//              nodeStrains.addChild(fac.createOMText(" "));
+//            }
+//          }
+//          elmNodeValues.addChild(nodeStrains);
+//
+//          // Creating elements "Mfree Nodal Stresses"
+//          OMElement nodeStresses = fac.createOMElement(
+//              this.getModel().getProblemDriver().getMpInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//          fmt.applyPattern("0.000000000E00");
+//          for (int i = 0; i < intVar; i++) {
+//            nodeStresses.addChild(fac.createOMText(
+//                String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRESSES).getDoublePointValue(i)))));
+//            if (i != intVar - 1) {
+//              nodeStresses.addChild(fac.createOMText(" "));
+//            }
+//          }
+//          elmNodeValues.addChild(nodeStresses);
+//        }
 
       } // End of creating element "Node"
 
