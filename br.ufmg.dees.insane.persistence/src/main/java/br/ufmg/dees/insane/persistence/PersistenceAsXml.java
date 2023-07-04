@@ -2138,7 +2138,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
           isMaxDamageErosion = (Boolean.parseBoolean(stk.nextToken()));
           maxDamageErosion = (Double.parseDouble(stk.nextToken()));
-          ((DiscreteCrack) this.model).setMaxDamageErosion(isMaxDamageErosion);
+          ((DiscreteCrack) this.model).setIsMaxDamageErosion(isMaxDamageErosion);
+          ((DiscreteCrack) this.model).setMaxDamageErosion(maxDamageErosion);
         }
 
         OMElement strainErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxStrain"));

@@ -148,7 +148,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		      this.nodalDuplication(crackNodes);
 		    }
 
-		    if (isMaxDamageErosion) {
+		    if (((DiscreteCrack) this.getModel()).getIsMaxDamageErosion()) {
 		      // erosão de elementos baseado no dano máximo
 		      this.computeElementErosionByMaxDamage();
 		    }
@@ -1290,14 +1290,17 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    for (int i = 0; i < elementErosionVerificationList.size(); i++) {
 	      Element elm = elementErosionVerificationList.get(i);
 	      System.out.println("Element:" + elm.getLabel());
-	      boolean erosion = true;
+	      //boolean erosion = true;
+	      boolean erosion = false;
 	      ArrayList<ElementNode> incidence = elm.getIncidence();
 	      for (int j = 0; j < incidence.size(); j++) {
 	        ElementNode elmNode = incidence.get(j);
-	        double d = (double) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation().getConstitutiveVariables(SlfCmBrittleCrackFilter.SDAMAGE);
-	        boolean aux = (boolean) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation().getConstitutiveVariables(SlfCmBrittleCrackFilter.IS_EROSION);
-	        if (!aux) {
-	          erosion = false;
+	        double d = (double) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation().getConstitutiveVariables(UnifiedConstitutiveModelFilter.DAMAGE_CRACK);
+	        //boolean aux = (boolean) ((PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION)).getRepresentation().getConstitutiveVariables(SlfCmBrittleCrackFilter.IS_EROSION);
+	        double dLimit = ((DiscreteCrack) this.getModel()).getMaxDamageErosion();
+	        //if (!aux) {
+	        if (d >= dLimit) {
+	          erosion = true;
 
 	        }
 	        System.out.println("Node:" + elmNode.getNode().getLabel() + " Damage:" + d);

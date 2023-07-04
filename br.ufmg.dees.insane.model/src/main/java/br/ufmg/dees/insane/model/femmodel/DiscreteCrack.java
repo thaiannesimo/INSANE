@@ -4,7 +4,13 @@ import java.util.ArrayList;
 
 public interface DiscreteCrack {
 
-	void setMaxDamageErosion(boolean isMaxDamageErosion);
+	void setIsMaxDamageErosion(boolean isMaxDamageErosion);
+	
+	public boolean getIsMaxDamageErosion();
+	
+	void setMaxDamageErosion(double maxDamageErosion);
+	
+	public double getMaxDamageErosion();
 
 	void setMaxStrainErosion(double maxStrainErosion);
 

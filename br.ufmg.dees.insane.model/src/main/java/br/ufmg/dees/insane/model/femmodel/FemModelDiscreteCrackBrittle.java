@@ -83,6 +83,8 @@ public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCr
    */
   private int nucleationStrategy;
   
+  private double maxDamageErosion = 1.0;
+  
   
    /**
    * This parameter informs the limit value that informs a crack nucleation
@@ -2040,6 +2042,28 @@ public double getCrackLimitValue() {
 
 public void setCrackLimitValue(double crackLimitValue) {
 	this.crackLimitValue = crackLimitValue;
+}
+
+@Override
+public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
+	this.isMaxDamageErosion = isMaxDamageErosion;
+	
+}
+
+@Override
+public boolean getIsMaxDamageErosion() {
+	return this.isMaxDamageErosion;
+}
+
+@Override
+public void setMaxDamageErosion(double maxDamageErosion) {
+	this.maxDamageErosion = maxDamageErosion;
+	
+}
+
+@Override
+public double getMaxDamageErosion() {
+	return this.maxDamageErosion;
 }
 
 }

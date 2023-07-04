@@ -159,6 +159,8 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
    * This boolean informs if there will be cohesive elements or not.
    */
    boolean elementsCohesive = false;
+   
+   private double maxDamageErosion = 1.0;
 
   /**
    * (non-Javadoc).
@@ -438,6 +440,28 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	public void setCrackLimitValue(double crackLimitValue) {
 		this.crackLimitValue = crackLimitValue;
 		}
+
+	@Override
+	public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
+		this.isMaxDamageErosion = isMaxDamageErosion;
+		
+	}
+
+	@Override
+	public boolean getIsMaxDamageErosion() {
+		return this.isMaxDamageErosion;
+	}
+
+	@Override
+	public void setMaxDamageErosion(double maxDamageErosion) {
+		this.maxDamageErosion = maxDamageErosion;
+		
+	}
+
+	@Override
+	public double getMaxDamageErosion() {
+		return this.maxDamageErosion;
+	}
   
   
 }

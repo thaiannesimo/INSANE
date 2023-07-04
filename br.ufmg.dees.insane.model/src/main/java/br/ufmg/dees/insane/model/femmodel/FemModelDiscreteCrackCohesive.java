@@ -75,6 +75,9 @@ public class FemModelDiscreteCrackCohesive extends FemModel implements DiscreteC
 	   */
 	  private int nucleationStrategy;
 	  
+	   private double maxDamageErosion = 1.0;
+	   private boolean isMaxDamageErosion = false;
+	  
   private static final long serialVersionUID = 1L;
 
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
@@ -591,12 +594,6 @@ public class FemModelDiscreteCrackCohesive extends FemModel implements DiscreteC
   }
 
 @Override
-public void setMaxDamageErosion(boolean isMaxDamageErosion) {
-	// TODO Auto-generated method stub
-	
-}
-
-@Override
 public void setMaxStrainErosion(double maxStrainErosion) {
 	// TODO Auto-generated method stub
 	
@@ -695,6 +692,28 @@ public double getCrackLimitValue() {
 
 public void setCrackLimitValue(double crackLimitValue) {
 	this.crackLimitValue = crackLimitValue;
+}
+
+@Override
+public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
+	this.isMaxDamageErosion = isMaxDamageErosion;
+	
+}
+
+@Override
+public boolean getIsMaxDamageErosion() {
+	return this.isMaxDamageErosion;
+}
+
+@Override
+public void setMaxDamageErosion(double maxDamageErosion) {
+	this.maxDamageErosion = maxDamageErosion;
+	
+}
+
+@Override
+public double getMaxDamageErosion() {
+	return this.maxDamageErosion;
 }
 
 }
