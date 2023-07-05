@@ -233,6 +233,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public static final String NODAL_NONLOCAL_DIRECTION = "NODAL_NONLOCAL_DIRECTION"; //new Livia
 
+  
+  /**
+   * The key is used to store a nonlocal degradation direction of a node
+   */
+  public static final String CRACK_PATH = "CRACK_PATH"; //new Livia
+  
   /**
    * The angle between the local X axis and the global X axis.
    * 
@@ -596,6 +602,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
     this.setNodeValues(Node.EQUATIONS, equations);
     this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    this.setNodeValues(Node.CRACK_PATH, 0.0);
+    
   }
 
   /**

@@ -406,7 +406,7 @@
  <xs:element name="NodalCrack">
     <xs:complexType>
       <xs:sequence>
-      	<xs:element minOccurs="1" ref="NucleationCriteria" />
+      	<xs:element minOccurs="0" ref="NucleationCriteria" />
       	<xs:element minOccurs="0" ref="NucleationStrategy" />
         <xs:element minOccurs="0" ref="SingleCrack" />
         <xs:element minOccurs="0" ref="NucleationNode" />
@@ -1698,6 +1698,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="Angle" />
         <xs:element minOccurs="0" ref="DOFLabels" />
+        <xs:element minOccurs="0" ref="CRACK_PATH" />
         <xs:element minOccurs="0" ref="Restraints" />
         <xs:element minOccurs="0" ref="PreDisplacements" />
         <xs:element minOccurs="0" ref="PreVelocities" />
@@ -1726,6 +1727,7 @@
 
   <xs:element name="Angle" type="xs:string" />
   <xs:element name="DOFLabels" type="xs:string" />
+  <xs:element name="CRACK_PATH" type="xs:string" />
   <xs:element name="Restraints" type="xs:string" />
   <xs:element name="PreDisplacements" type="xs:string" />
   <xs:element name="PreVelocities" type="xs:string" />

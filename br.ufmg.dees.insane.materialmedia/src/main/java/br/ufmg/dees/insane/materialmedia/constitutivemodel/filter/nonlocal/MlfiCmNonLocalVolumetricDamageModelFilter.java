@@ -54,11 +54,10 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
   private static final long serialVersionUID = 1L;
   
-  public static final String DAMAGE = "DAMAGE"; //sobrescrever o init e update, chamar o da classe mae pelo super e acrecentar essa tag
 //testar com tração simples
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    double w = (Double) cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE);
+    double w = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.DAMAGE);
     Tensor secantTensor = this.getElasticTensor(am, mat, cv).scale(1.0-w);
     return secantTensor;
   }
@@ -85,19 +84,17 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
     double kpPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
     double knPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
-
-    if (Math.abs(trp - kpPrev) > 0.00000001) {
+    
+    if (Math.abs(trp) > Math.abs(kpPrev))  {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, trp);
     } else {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, kpPrev);
     }
-    if (Math.abs(Math.abs(trn) - Math.abs(knPrev)) > 0.00000001) {
+    if (Math.abs(trn) > Math.abs(knPrev)) {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, trn);
     } else {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, knPrev);
     }
-
-    this.unLoadLaw(e, am, mat, cv, previous);
 
     if(trp>0) {
       cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
@@ -109,6 +106,8 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
       cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
       //cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
     }
+    
+    this.unLoadLaw(e, am, mat, cv, previous);
 
     cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
   }

@@ -12922,6 +12922,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmNodeValues.addChild(elmLabels);
         }
         
+     // Creating elements "Labels"
+        if (node.nodeValuesContainsKey(Node.CRACK_PATH)) {
+          OMElement elmLabels = fac.createOMElement(Node.CRACK_PATH, omNs);
+            elmLabels.addChild(fac.createOMText(node.getNodeValuesObject(Node.CRACK_PATH)+""));
+           
+          elmNodeValues.addChild(elmLabels);
+        }
+        else {
+          OMElement elmLabels = fac.createOMElement(Node.CRACK_PATH, omNs);
+          elmLabels.addChild(fac.createOMText(0.0+""));
+         
+        elmNodeValues.addChild(elmLabels);
+        }
+        
         // Creating elements "Restraints"
         if (node.nodeValuesContainsKey(Node.RESTRAINTS) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
           OMElement elmRestraints = fac.createOMElement("Restraints", omNs);

@@ -74,7 +74,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  private IMatrix transformation;
 
 	  private double[] referenceAngle = { 90.0 };
-	  private boolean[] first = { true }; // variável de controle para inicialização do referenceAngle
+	  private boolean[] first = { true }; // variï¿½vel de controle para inicializaï¿½ï¿½o do referenceAngle
 
 	  private Node[] previousNode;
 	  private Node[] currentNode;
@@ -104,7 +104,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  
 	@Override
 	public void init() {
-	    // semelhante ao init() do FemModel com alteração apenas na vinculação do modelo
+	    // semelhante ao init() do FemModel com alteraï¿½ï¿½o apenas na vinculaï¿½ï¿½o do modelo
 	    // com o elemento
 	    //this.initKeys(); //livia comentou
 	   
@@ -135,7 +135,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  public void compute() throws Exception {
 
 		    if (singleCrack) {
-		      // verificação com 1 frente de trinca
+		      // verificaï¿½ï¿½o com 1 frente de trinca
 		      crackNodes = new ArrayList();
 		      boolean isCracked = this.nucleation();
 		      if (isCracked) {
@@ -143,22 +143,22 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		        //this.secondDuplication(crackNodes);
 		      }
 		    } else {
-		      // verificação com múltiplas frentes de trinca
+		      // verificaï¿½ï¿½o com mï¿½ltiplas frentes de trinca
 		      this.crackNodes = this.nodalCrackDefinition();
 		      this.nodalDuplication(crackNodes);
 		    }
 
 		    if (((DiscreteCrack) this.getModel()).getIsMaxDamageErosion()) {
-		      // erosão de elementos baseado no dano máximo
+		      // erosï¿½o de elementos baseado no dano mï¿½ximo
 		      this.computeElementErosionByMaxDamage();
 		    }
 
 		    if (isMaxStrainErosion) {
-		      // erosão de elementos baseado na deformação máxima
+		      // erosï¿½o de elementos baseado na deformaï¿½ï¿½o mï¿½xima
 		      this.computeElementErosionByMaxStrain();
 		    }
 
-		    // erosão de elementos "pendurados" por um único nó
+		    // erosï¿½o de elementos "pendurados" por um ï¿½nico nï¿½
 		    if (isErosion2) {
 		      this.computeElementErosion2();
 		    }
@@ -242,12 +242,15 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 				        	  crack = true;
 				          }
 				          if (crack) {
+				            
+				            
 				        	  ((DiscreteCrack) this.getModel()).getNucleationNode().add(referenceNode.getLabel());
 			  		        	previousNode = new Node[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
 			  		        	currentNode = new Node[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
 			  		        	nextNode = new Node[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
 			  		        	referenceAngle = new double[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
 			  		        	first = new boolean[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
+			  		        	
 			  		        	this.setSingleCrackBegin(crack);
 				        	  if (!crackNodes.contains(referenceNode)) {
 				              this.crackNodes.add(referenceNode);
@@ -391,7 +394,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  @SuppressWarnings("unchecked")
 	  public void nodalDuplicationA(ArrayList<Node> crackNodes) throws Exception {
-	    // Percorre a lista de nós trincados (crackNodes)
+	    // Percorre a lista de nï¿½s trincados (crackNodes)
 	    Iterator<Node> iterator = crackNodes.iterator();
 	    int aux_cont = 0;
 	    while (iterator.hasNext()) {
@@ -399,18 +402,21 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	      ElementNode newElmNode = null;
 	      ElementNode originalElmNode = null;
-	      // buscando na nuvem do nó o ElementNode que será duplicado
+	      // buscando na nuvem do nï¿½ o ElementNode que serï¿½ duplicado
 	      Iterator<Element> it = nodalCloud.iterator();
 	      while (it.hasNext()) {
 	        Element element = it.next();
 	        originalElmNode = element.getNode(node.getLabel());
-	        // Duplicando o nó
+	        // Duplicando o nï¿½
 	        if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
 	          if (!node.nodeValuesContainsKey("Duplicated") || !(boolean) node.getNodeValues().get("Duplicated")) {
 	            nodalCont += 1;
 	            String newlabel = String.valueOf(nodalCont);
 	            newElmNode = nodalCopy(originalElmNode, newlabel);
 	            addNewNodeInModel(newElmNode.getNode());
+	            
+	            originalElmNode.getNode().getNodeValues().put(Node.CRACK_PATH, 1.0);
+	            newElmNode.getNode().getNodeValues().put(Node.CRACK_PATH, 1.0);
 
 	            newElmNode.getNode().getNodeValues().put("Duplicated", true);
 	            originalElmNode.getNode().getNodeValues().put("Duplicated", true);
@@ -453,7 +459,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          }
 	        }
 
-	        // adicionando o elemento para a lista de verificação da erosão
+	        // adicionando o elemento para a lista de verificaï¿½ï¿½o da erosï¿½o
 	        if (!elementErosionVerificationList.contains(element)) {
 	          elementErosionVerificationList.add(element);
 	        }
@@ -463,7 +469,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      this.currentNode[aux_cont] = this.nextNode[aux_cont];
 
 	      if (newElmNode != null) {
-	      // redefinição das nuvens
+	      // redefiniï¿½ï¿½o das nuvens
 	      cloudRedefinition(nodalCloudRedefinition, node);
 	      cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());
 	      }
@@ -515,7 +521,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  
 	  @SuppressWarnings("unchecked")
 	public void secondNodalDuplication (ArrayList<Node> commonNodeArray, ArrayList<Node> crackNodes) throws Exception {//rebatizar
-		    // Percorre a lista de nós trincados (crackNodes)
+		    // Percorre a lista de nï¿½s trincados (crackNodes)
 		    Iterator<Node> iterator = commonNodeArray.iterator();
 		    int aux_cont = 0;
 		    while (iterator.hasNext()) {
@@ -523,12 +529,12 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		      ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 		      ElementNode newElmNode = null;
 		      ElementNode originalElmNode = null;
-		      // buscando na nuvem do nó o ElementNode que será duplicado
+		      // buscando na nuvem do nï¿½ o ElementNode que serï¿½ duplicado
 		      Iterator<Element> it = nodalCloud.iterator();
 		      while (it.hasNext()) {
 		        Element element = it.next();
 		        originalElmNode = element.getNode(node.getLabel());
-		        // Duplicando o nó
+		        // Duplicando o nï¿½
 		        if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
 		          if (!node.nodeValuesContainsKey("Duplicated") || !(boolean) node.getNodeValues().get("Duplicated")) {
 		            nodalCont += 1;
@@ -557,13 +563,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 			          }
 			        }
 
-		        // adicionando o elemento para a lista de verificação da erosão
+		        // adicionando o elemento para a lista de verificaï¿½ï¿½o da erosï¿½o
 		        if (!elementErosionVerificationList.contains(element)) {
 		          elementErosionVerificationList.add(element);
 		        }
 		      }
 
-		      // redefinição das nuvens
+		      // redefiniï¿½ï¿½o das nuvens
 		      cloudRedefinition(nodalCloudRedefinition, node);
 		      cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());
 
@@ -575,32 +581,32 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		    nodesListRedefinition();
 		  }
 
-	  // identifica o próximo nó a ser duplicado
+	  // identifica o prï¿½ximo nï¿½ a ser duplicado
 	  @SuppressWarnings("unchecked")
 	  public void nextNodeDuplicate(ElementNode newElmNode, ElementNode originalElmNode, int index) {
 	    ArrayList<Element> nodalCloud = (ArrayList<Element>) newElmNode.getNode().getNodeValues().get(Node.ELEMENTS_CLOUD);
 
-	    // definindo a matriz de transformação
+	    // definindo a matriz de transformaï¿½ï¿½o
 	    IMatrix rotationMatrix = null;
-	    // direção de propagação segundo a matriz de transformação (modelo
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o segundo a matriz de transformaï¿½ï¿½o (modelo
 	    // constitutivo)
 	    if (((DiscreteCrack) this.getModel()).getPropagDirection() == 1) {
 	      rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, newElmNode);
 	    }
-	    // direção de propagação do dano com base no nó vizinho de maior dano
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior dano
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 2) {
 	      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
 	    }
-	    // direção de propagação do dano com base no nó vizinho de maior tensão
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior tensï¿½o
 	    // principal
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 3) {
 	      rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, newElmNode, index);
 	    }
-	    // direção de propagação do dano com base na direção principal
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base na direï¿½ï¿½o principal
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 4) {
 	      rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, newElmNode);
 	    } else if 
-	    // direção de propagação do dano com base no nó vizinho de maior dano
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior dano
 	    (((DiscreteCrack) this.getModel()).getPropagDirection() == 5) {
 	      rotationMatrix = getPropagationDirectionByMaxPF(nodalCloud, originalElmNode, index);
 	    } else {
@@ -631,7 +637,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      nextNode = null;
 
 	      ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
-	      // Percorre os nós do elemento
+	      // Percorre os nï¿½s do elemento
 	      for (int j = 0; j < conectedNodes.size(); j++) {
 	        ElementNode n = conectedNodes.get(j);
 	        String label = n.getLabel();
@@ -690,8 +696,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    this.nextNode[cont] = nextNode;
 */
 
-	    // Setar aqui a matriz de transformacao baseada nos nós
-	    // Setar também a matriz previous e current
+	    // Setar aqui a matriz de transformacao baseada nos nï¿½s
+	    // Setar tambï¿½m a matriz previous e current
 
 	    double dx = nextNode.getX() - originalElmNode.getX();
 	    double dy = nextNode.getY() - originalElmNode.getY();
@@ -767,7 +773,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  private void incidenceRedefinition(Element element, ElementNode newElmNode, ElementNode originalElmNode, Node previousCrakcTip, Node curretCrakcTip, Node nextCrakcTip) {
 	    ArrayList<ElementNode> incidence = element.getIncidence();
 
-	    // Redefinindo a incidencia apos a duplicação
+	    // Redefinindo a incidencia apos a duplicaï¿½ï¿½o
 	    // calculando as coordenadas do baricentro do elemento
 	    // ------------------------------------------------------------------
 	    double cx = 0.0;
@@ -804,7 +810,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    }
 
 	    if (cy_rot > coordY_node) {
-	      // remove da incidencia do elemento o nó original e adiciona o novo nó
+	      // remove da incidencia do elemento o nï¿½ original e adiciona o novo nï¿½
 	      element.setChangeNode(originalElmNode, newElmNode);
 	      nodalCloudRedefinition.add(element);
 	    } else {
@@ -836,7 +842,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  private void incidenceRedefinition2(Element element, ElementNode newElmNode, ElementNode originalElmNode, int index) {
 	    ArrayList<ElementNode> incidence = element.getIncidence();
 
-	    // Redefinindo a incidencia apos a duplicação
+	    // Redefinindo a incidencia apos a duplicaï¿½ï¿½o
 
 	    // calculando as coordenadas do baricentro do elemento
 	    ///////////////////////////////////////////////////////////////////////////
@@ -857,24 +863,24 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    centroidCoords.setElement(2, cz);
 	    ///////////////////////////////////////////////////////////////////////////
 
-	    // definindo a matriz de transformação
+	    // definindo a matriz de transformaï¿½ï¿½o
 	    IMatrix rotationMatrix = null;
 	    ArrayList<Element> nodalCloud = (ArrayList<Element>) originalElmNode.getNode().getNodeValues().get(Node.ELEMENTS_CLOUD);
-	    // direção de propagação segundo a matriz de transformação (modelo
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o segundo a matriz de transformaï¿½ï¿½o (modelo
 	    // constitutivo)
 	    if (((DiscreteCrack) this.getModel()).getPropagDirection() == 1) { // deBorst - melhor resultado
 	      rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, originalElmNode);
 	    }
-	    // direção de propagação do dano com base no nó vizinho de maior dano
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior dano
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 2) { // deVree; deBorst
 	      rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
 	    }
-	    // direção de propagação do dano com base no nó vizinho de maior tensão
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior tensï¿½o
 	    // principal
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 3) { // esse aqui esta em avaliacao
 	      rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, originalElmNode, index);
 	    }
-	    // direção de propagação do dano com base na direção principal
+	    // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base na direï¿½ï¿½o principal
 	    else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 4) { // esse aqui esta em avaliacao
 	      rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, originalElmNode);
 	    }
@@ -891,7 +897,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    double coordX_node = newElmNode.getNode().getPoint().getX();
 
 	    if (cx_rot > coordX_node) {
-	      // remove da incidencia do elemento o nó original e adiciona o novo nó
+	      // remove da incidencia do elemento o nï¿½ original e adiciona o novo nï¿½
 	      element.setChangeNode(originalElmNode, newElmNode);
 	      nodalCloudRedefinition.add(element);
 	    } else {
@@ -910,8 +916,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      }
 	    }
 
-	    // verifica se após a redefinição da nuvem o nó ficou sem elementos asoociados a ele.
-	    // neste caso o nó não tem incidencia em elemento nenhum da malha e deve ser removido do modelo
+	    // verifica se apï¿½s a redefiniï¿½ï¿½o da nuvem o nï¿½ ficou sem elementos asoociados a ele.
+	    // neste caso o nï¿½ nï¿½o tem incidencia em elemento nenhum da malha e deve ser removido do modelo
 	    if (((ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD)).isEmpty()) {
 	    	this.getModel().getNodesList().remove(node);
 	    }
@@ -976,7 +982,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    }
 	  }
 
-	  // percorre a lista de nós do modelo e adiciona os nós trincados a
+	  // percorre a lista de nï¿½s do modelo e adiciona os nï¿½s trincados a
 	  // crackNodes
 	  public ArrayList<Node> nodalCrackDefinition() {
 
@@ -1040,7 +1046,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    ArrayList<Node> newNodelsList = new ArrayList<Node>();
 	    boolean nextNodeDefined = false;
 
-	    // Percorre a lista de nós trincados (crackNodes)
+	    // Percorre a lista de nï¿½s trincados (crackNodes)
 	    Iterator<Node> iterator2 = crackNodes.iterator();
 
 	    int aux_cont = 0;
@@ -1111,21 +1117,21 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	        IMatrix rotationMatrix = null;
 
-	        // direção de propagação segundo a matriz de transformação (modelo
+	        // direï¿½ï¿½o de propagaï¿½ï¿½o segundo a matriz de transformaï¿½ï¿½o (modelo
 	        // constitutivo)
 	        if (((DiscreteCrack) this.getModel()).getPropagDirection() == 1) {
 	          rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, aux);
 	        }
-	        // direção de propagação do dano com base no nó vizinho de maior dano
+	        // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior dano
 	        else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 2) {
 	          rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, aux, 0);
 	        }
-	        // direção de propagação do dano com base no nó vizinho de maior tensão
+	        // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base no nï¿½ vizinho de maior tensï¿½o
 	        // principal
 	        else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 3) {
 	          rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, aux, 0);
 	        }
-	        // direção de propagação do dano com base na direção principal
+	        // direï¿½ï¿½o de propagaï¿½ï¿½o do dano com base na direï¿½ï¿½o principal
 	        else if (((DiscreteCrack) this.getModel()).getPropagDirection() == 4) {
 	          rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, aux);
 	        }
@@ -1157,14 +1163,14 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        }
 
 	      }
-	      // fim: percorre os elementos da nuvem do nó
+	      // fim: percorre os elementos da nuvem do nï¿½
 
 	      if (singleCrack && !nextNodeDefined) {
 	        nextNodeDefined = true;
 	      }
 	      newNodes.add(newElmnode);
 
-	      // redefinição das nuvens
+	      // redefiniï¿½ï¿½o das nuvens
 	      ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	      for (int i = 0; i < cloudRedefinition.size(); i++) {
 	        Element aux = cloudRedefinition.get(i);
@@ -1189,14 +1195,14 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      }
 	    }
 
-	    // adicionando os novos nós no modelo
+	    // adicionando os novos nï¿½s no modelo
 	    for (int i = 0; i < newNodelsList.size(); i++) {
 	    this.getModel().getNodesList().add(newNodelsList.get(i));
 	      crackNodes.add(newNodelsList.get(i));
 	    }
 	  }
 
-	  // calcula a erosão com base na deformação máxima
+	  // calcula a erosï¿½o com base na deformaï¿½ï¿½o mï¿½xima
 	  @SuppressWarnings("unchecked")
 	public void computeElementErosionByMaxStrain() {
 
@@ -1232,7 +1238,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        aux_list.add(elm);
 	        // ----------------------------------------
 
-	        // redefine a nuvem dos nós que ficaram
+	        // redefine a nuvem dos nï¿½s que ficaram
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 	          Node n = incidence.get(k).getNode();
@@ -1240,8 +1246,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          nodalCloud.remove(elm);
 	        }
 
-	        // verifica se os nós associados ao elemento que foi erodido
-	        // permaneceram ou deve ser removidos também
+	        // verifica se os nï¿½s associados ao elemento que foi erodido
+	        // permaneceram ou deve ser removidos tambï¿½m
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 	          Node n = incidence.get(k).getNode();
@@ -1255,7 +1261,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      }
 
 	      // --------------------------------------------------------------
-	      // remove os nós "soltos" (nós sem elemento)
+	      // remove os nï¿½s "soltos" (nï¿½s sem elemento)
 	      for (int k = 0; k < removeNodeList.size(); k++) {
 	        System.out.println("Removing node:" + removeNodeList.get(k).getLabel());
 	        this.getModel().getNodesList().remove(removeNodeList.get(k));
@@ -1281,7 +1287,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  }
 
-	  // calcula a erosão com base no dano máximo
+	  // calcula a erosï¿½o com base no dano mï¿½ximo
 	  @SuppressWarnings("unchecked")
 	public void computeElementErosionByMaxDamage() {
 
@@ -1318,7 +1324,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        // elementErosionVerificationList.remove(elm);
 	        // ----------------------------------------
 
-	        // redefine a nuvem dos nós que ficaram
+	        // redefine a nuvem dos nï¿½s que ficaram
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 	          Node n = incidence.get(k).getNode();
@@ -1335,8 +1341,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          // this.removeElementFromCloud(n, elm);
 	        }
 
-	        // verifica se os nós associados ao elemento que foi erodido
-	        // permaneceram ou deve ser removidos também
+	        // verifica se os nï¿½s associados ao elemento que foi erodido
+	        // permaneceram ou deve ser removidos tambï¿½m
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 	          Node n = incidence.get(k).getNode();
@@ -1355,7 +1361,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      }
 
 	      // --------------------------------------------------------------
-	      // remove os nós "soltos" (nós sem elemento)
+	      // remove os nï¿½s "soltos" (nï¿½s sem elemento)
 	      for (int k = 0; k < removeNodeList.size(); k++) {
 	        System.out.println("Removing node:" + removeNodeList.get(k).getLabel());
 	        if (removeNodeList.get(k).getLabel().equals("118")) {
@@ -1387,7 +1393,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  }
 
-	  // calcula a erosão de elementos "pendurados por um único nó"
+	  // calcula a erosï¿½o de elementos "pendurados por um ï¿½nico nï¿½"
 	  @SuppressWarnings("unchecked")
 	public void computeElementErosion2() {
 
@@ -1414,7 +1420,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        this.getModel().getElementsList().remove(elm);
 	        aux_list.add(elm);
 
-	        // redefine a nuvem dos nós que ficaram
+	        // redefine a nuvem dos nï¿½s que ficaram
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 
@@ -1423,8 +1429,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	          nodalCloud.remove(elm);
 	        }
 
-	        // verifica se os nós associados ao elemento que foi erodido
-	        // permaneceram ou deve ser removido também
+	        // verifica se os nï¿½s associados ao elemento que foi erodido
+	        // permaneceram ou deve ser removido tambï¿½m
 	        // --------------------------------------------------------------
 	        for (int k = 0; k < incidence.size(); k++) {
 	          Node n = incidence.get(k).getNode();
@@ -1437,7 +1443,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	      }
 
-	      // remove os nós "soltos" (nós sem elemento)
+	      // remove os nï¿½s "soltos" (nï¿½s sem elemento)
 	      for (int k = 0; k < removeNodeList.size(); k++) {
 	        System.out.println("Removing node:" + removeNodeList.get(k).getLabel());
 	        this.getModel().getNodesList().remove(removeNodeList.get(k));
@@ -1453,8 +1459,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  }
 
-	  // calcula a matriz de rotação para propagação da trinca segundo a
-	  // o dano máximo 
+	  // calcula a matriz de rotaï¿½ï¿½o para propagaï¿½ï¿½o da trinca segundo a
+	  // o dano mï¿½ximo 
 	  private IMatrix getPropagationDirectionByMaxDamage(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
 	    maxDmgElmNode = getMaxDamageElmNode(nodalCloud, originalElmNode, index);
 
@@ -1477,8 +1483,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    return rotationMatrix;
 	  }
 	  
-	  // calcula a matriz de rotação para propagação da trinca segundo a
-	  // o PF máximo 
+	  // calcula a matriz de rotaï¿½ï¿½o para propagaï¿½ï¿½o da trinca segundo a
+	  // o PF mï¿½ximo 
 	  private IMatrix getPropagationDirectionByMaxPF(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
 	    this.setMaxPfElmNode(getMaxPfElmNode(nodalCloud, originalElmNode, index));
 
@@ -1501,8 +1507,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    return rotationMatrix;
 	  }
 
-	  // calcula a matriz de rotação para propagação da trinca segundo a
-	  // o nó vizinho de maior dano
+	  // calcula a matriz de rotaï¿½ï¿½o para propagaï¿½ï¿½o da trinca segundo a
+	  // o nï¿½ vizinho de maior dano
 	  private IMatrix getPropagationDirectionByMaxStress(ArrayList<Element> nodalCloud, ElementNode originalElmNode, int index) {
 	    maxDmgElmNode = getMaxStressElmNode(nodalCloud, originalElmNode, index);
 
@@ -1525,8 +1531,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    return rotationMatrix;
 	  }
 
-	  // calcula a matriz de rotação para de propagação da trinca segundo a
-	  // direção principal
+	  // calcula a matriz de rotaï¿½ï¿½o para de propagaï¿½ï¿½o da trinca segundo a
+	  // direï¿½ï¿½o principal
 	  private IMatrix getPropagationDirectionByPrincipalDirection(ArrayList<Element> nodalCloud, ElementNode elmNode) {
 	    PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
 	    IVector principalD = (IVector) dg.getRepresentation().getConstitutiveVariables().get("PrincipalDirection");
@@ -1547,8 +1553,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    return rotationMatrix;
 	  }
 
-	  // calcula a matriz de tranformação para de propagação da trinca segundo a
-	  // o nó vizinho de maior tensão principal
+	  // calcula a matriz de tranformaï¿½ï¿½o para de propagaï¿½ï¿½o da trinca segundo a
+	  // o nï¿½ vizinho de maior tensï¿½o principal
 	  private IMatrix getPropagationDirectionByTransformationMatrix(ArrayList<Element> nodalCloud, ElementNode elmNode) {
 	    PrescribedDegeneration dg = (PrescribedDegeneration) elmNode.getElementNodeValues().get(Node.NODAL_DEGENERATION);
 	    IVector direction = (IVector) dg.getRepresentation().getConstitutiveVariables().get(UnifiedConstitutiveModelFilter.DIRECTION_COSINES);
@@ -1602,8 +1608,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        teta = referenceAngle[index];
 	      }
 
-	      // rever estas comparações pois teta-deltaangle pode ser negativo
-	      // deve-se fazer a comparação em relação a limite superiro teta1 = teta+ deltaangle
+	      // rever estas comparaï¿½ï¿½es pois teta-deltaangle pode ser negativo
+	      // deve-se fazer a comparaï¿½ï¿½o em relaï¿½ï¿½o a limite superiro teta1 = teta+ deltaangle
 	      // e limite inferiro teta2 = teta + deltaangle
 
 	      // os teta 1 e teta 2 devem verificar todas aspossibilidades de valores de angulos, positivos e negativos
@@ -1620,7 +1626,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      double d_aux = this.getNodalDamageAverage(node);
 	      System.out.println("Node: " + node.getNode().getLabel() + " Damage: " + d_aux);
 
-	      // Definição do nó de maior dano
+	      // Definiï¿½ï¿½o do nï¿½ de maior dano
 	      // if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	      // d = d_aux;
 	      // node_direction = node;
@@ -1630,7 +1636,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 1o quadrante
 	      if ((angle >= 0.0 && angle < 90.0)) {
 	        if ((angle >= 0 && angle <= teta1) || (angle >= teta2 && angle <= 360.0)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1642,7 +1648,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 2o quadrante
 	      if ((angle >= 90.0 && angle < 180.0)) {
 	        if ((angle >= teta2 && angle <= teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1654,7 +1660,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 3o quadrante (igual ao 2o)
 	      if ((angle >= 180.0 && angle < 270.0)) {
 	        if ((angle > teta2 && angle < teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1666,7 +1672,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 4o quadrante
 	      if ((angle >= 270.0 && angle < 360.0)) {
 	        if ((angle >= teta2 && angle <= 360.0) || (angle >= 0 && angle <= 90.0) && (angle <= teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1718,8 +1724,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        teta = referenceAngle[index];
 	      }
 
-	      // rever estas comparações pois teta-deltaangle pode ser negativo
-	      // deve-se fazer a comparação em relação a limite superiro teta1 = teta+ deltaangle
+	      // rever estas comparaï¿½ï¿½es pois teta-deltaangle pode ser negativo
+	      // deve-se fazer a comparaï¿½ï¿½o em relaï¿½ï¿½o a limite superiro teta1 = teta+ deltaangle
 	      // e limite inferiro teta2 = teta + deltaangle
 
 	      // os teta 1 e teta 2 devem verificar todas aspossibilidades de valores de angulos, positivos e negativos
@@ -1736,7 +1742,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      double d_aux = this.getNodalPfMax(node);
 	      System.out.println("Node: " + node.getNode().getLabel() + " Phase-field: " + d_aux);
 
-	      // Definição do nó de maior dano
+	      // Definiï¿½ï¿½o do nï¿½ de maior dano
 	      // if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	      // d = d_aux;
 	      // node_direction = node;
@@ -1746,7 +1752,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 1o quadrante
 	      if ((angle >= 0.0 && angle < 90.0)) {
 	        if ((angle >= 0 && angle <= teta1) || (angle >= teta2 && angle <= 360.0)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1758,7 +1764,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 2o quadrante
 	      if ((angle >= 90.0 && angle < 180.0)) {
 	        if ((angle >= teta2 && angle <= teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1770,7 +1776,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 3o quadrante (igual ao 2o)
 	      if ((angle >= 180.0 && angle < 270.0)) {
 	        if ((angle > teta2 && angle < teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1782,7 +1788,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      // propagacao 4o quadrante
 	      if ((angle >= 270.0 && angle < 360.0)) {
 	        if ((angle >= teta2 && angle <= 360.0) || (angle >= 0 && angle <= 90.0) && (angle <= teta1)) {
-	          // Definição do nó de maior dano
+	          // Definiï¿½ï¿½o do nï¿½ de maior dano
 	          if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	            d = d_aux;
 	            node_direction = node;
@@ -1867,7 +1873,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  }
 
 	  private IVector getRotatedCoordinates(IVector refCoords, IVector coords, IMatrix rotationMatrix) {
-	    // translacao em relação ao nó de referencia que é o duplicado
+	    // translacao em relaï¿½ï¿½o ao nï¿½ de referencia que ï¿½ o duplicado
 	    double ax = coords.getElement(0) - refCoords.getElement(0);
 	    double ay = coords.getElement(1) - refCoords.getElement(1);
 	    double az = coords.getElement(2) - refCoords.getElement(2);
@@ -1934,7 +1940,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	        System.out.println("Node: " + node.getNode().getLabel() + " Stress: " + s_aux);
 
-	        // Definição do nó de maior dano
+	        // Definiï¿½ï¿½o do nï¿½ de maior dano
 	        if (s_aux > s && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	          s = s_aux;
 	          node_direction = node;
@@ -1952,7 +1958,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    //
 	    // System.out.println("Elemento: " + elm.getLabel());
 	    //
-	    // // Percorre os nós do elemento
+	    // // Percorre os nï¿½s do elemento
 	    // for (int j = 0; j < elm.getIncidence().size(); j++) {
 	    // ElementNode node = elm.getIncidence().get(j);
 	    // PrescribedDegeneration dg = (PrescribedDegeneration) node.getElementNodeValues().get(Node.NODAL_DEGENERATION);
@@ -1975,9 +1981,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    //
 	    // String label = node.getNode().getLabel();
 	    // String lb2 = originalElmNode.getNode().getLabel();
-	    // System.out.println("Nó: " + node.getNode().getLabel() + " Dano: " + d_aux);
+	    // System.out.println("Nï¿½: " + node.getNode().getLabel() + " Dano: " + d_aux);
 	    //
-	    // // Definição do nó de maior dano
+	    // // Definiï¿½ï¿½o do nï¿½ de maior dano
 	    // if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	    // d = d_aux;
 	    // node_direction = node;
@@ -2222,7 +2228,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    // inserindo ProblemDriver
 	    cohesiveElm.setMyProblemDriver(this.getModel().getProblemDriver());
 
-	    // dúvida IntegrationPointType(0)
+	    // dï¿½vida IntegrationPointType(0)
 	    cohesiveElm.setIntegrationPointType(0);
 
 	    // label
@@ -2255,7 +2261,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    /// material.setCohesiveLawI(cohesiveLaw);
 	    CohesiveMaterial material = (CohesiveMaterial) this.getCohesiveMaterial();
 
-	    // degeneração
+	    // degeneraï¿½ï¿½o
 	    PrescribedDegeneration dgn = new PrescribedDegeneration();
 	    double area = material.getMaterialValues().get(CohesiveMaterial.AF);
 	    dgn.setArea(area);
@@ -2291,7 +2297,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    // IVector f = cohesiveElm.getF();
 	    // f.scale(-1.0);
 	    //
-	    // // adicionando a força coesiva do nó já existente ao modelo
+	    // // adicionando a forï¿½a coesiva do nï¿½ jï¿½ existente ao modelo
 	    // FemLoading load_1 = new FemLoading();
 	    // load_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
 	    //
@@ -2305,7 +2311,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    // loadCase_1.setLabel("CohesiveLoad-" + labelCohesiveElm);
 	    // loadCase_1.setIsIncremental(false);
 	    //
-	    // // adicionando a força coesiva do novo nó ao modelo
+	    // // adicionando a forï¿½a coesiva do novo nï¿½ ao modelo
 	    // FemLoading load_2 = new FemLoading();
 	    // load_2.setLabel("CohesiveLoad_NewNode" + labelCohesiveElm);
 	    //

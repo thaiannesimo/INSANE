@@ -163,6 +163,15 @@ public class FillHedsFromNodesData {
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } // end of Read "<DOFLabels ...>"
 
+                
+                // Read "<CRACK_PATH ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "CRACK_PATH"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  vertex.setValue("CRACK_PATH", Double.parseDouble(text));
+                } // end of Read "<CRACK_PATH ...>"
+                
+                
                 // Read "<Restraints ...>"
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
                 if (!(xmlElement == null)) {
