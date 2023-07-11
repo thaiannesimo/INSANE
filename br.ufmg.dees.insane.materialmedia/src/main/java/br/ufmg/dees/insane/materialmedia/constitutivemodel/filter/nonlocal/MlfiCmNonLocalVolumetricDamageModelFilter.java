@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetr
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -54,7 +55,6 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
 
   private static final long serialVersionUID = 1L;
   
-//testar com tração simples
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.DAMAGE);
@@ -85,6 +85,17 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
     double kpPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
     double knPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
     
+    
+    if(trp>=0) {
+      double wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+      cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE, wp);
+      cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+    } else if(Math.abs(trn)>0) {
+//      double wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+//        cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE, wp);
+        //cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
+    } 
+    
     if (Math.abs(trp) > Math.abs(kpPrev))  {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, trp);
     } else {
@@ -96,18 +107,16 @@ public class MlfiCmNonLocalVolumetricDamageModelFilter extends MlfiCmVolumetricD
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, knPrev);
     }
 
-    if(trp>0) {
+
+    this.unLoadLaw(e, am, mat, cv, previous);
+    
+    if(trp>=0) {
       cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
-      //cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+//      cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
     } else if(Math.abs(trn)>0) {
         cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
-        //cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
-    } else {
-      cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
-      //cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
-    }
-    
-    this.unLoadLaw(e, am, mat, cv, previous);
+//        cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
+    } 
 
     cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
   }

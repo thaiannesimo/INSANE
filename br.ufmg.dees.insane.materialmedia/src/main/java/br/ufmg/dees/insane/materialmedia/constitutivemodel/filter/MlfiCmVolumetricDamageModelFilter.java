@@ -75,7 +75,8 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
   /** The loading function 2. */
   public static final String LOADING_FUNCTION_N = "LOADING_FUNCTION_N";
 
-  public static final String DAMAGE = "DAMAGE"; // sobrescrever o init e update, chamar o da classe mae pelo super e acrecentar essa tag
+  public static final String DAMAGE = "DAMAGE"; 
+  public static final String IMMEDIATE_DAMAGE = "IMMEDIATE_DAMAGE";
 
   /** Constructs this Constitutive Model. */
   public MlfiCmVolumetricDamageModelFilter() {
@@ -262,7 +263,6 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     double kpPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
     double knPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
 
-    
     if (Math.abs(trp) > Math.abs(kpPrev))  {
       cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, trp);
     } else {
@@ -395,14 +395,16 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     cv.put(MlfiCmVolumetricDamageModelFilter.DW_P, dwpdkp);
     cv.put(MlfiCmVolumetricDamageModelFilter.DW_N, dwndkn);
 
-    double[] dv = new double[1];
+    double[] dv = new double[2];
     dv[0] = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.DAMAGE);
+    dv[1] = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.IMMEDIATE_DAMAGE);
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
 
-    double[] consVar = new double[2];
+    double[] consVar = new double[3];
     consVar[0] = wp;
     consVar[1] = wn;
+    consVar[2] = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.IMMEDIATE_DAMAGE);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -412,9 +414,10 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[2];
+    String[] labels = new String[3];
     labels[0] = MlfiCmVolumetricDamageModelFilter.W_P;
     labels[1] = MlfiCmVolumetricDamageModelFilter.W_N;
+    labels[2] = MlfiCmVolumetricDamageModelFilter.IMMEDIATE_DAMAGE;
     return labels;
   }
 
@@ -477,9 +480,6 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
     double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
 
-    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
-    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
-
     cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, t);
     cv.put(MlfiCmVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, 0.0);
     cv.put(MlfiCmVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, 0.0);
@@ -506,10 +506,17 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
 
     cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
     previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, 0.0);
+    
+    cv.put(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE, 0.0);
+    previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE, 0.0);
+    
+    cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, 0.0);
+    
+    cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-    cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
   }
 
   @Override
@@ -527,7 +534,7 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     previous.put(MlfiCmVolumetricDamageModelFilter.DW_N, cv.get(MlfiCmVolumetricDamageModelFilter.DW_N));
 
     previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE, cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.DAMAGE));
-
+    previous.put(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE, cv.get(MlfiCmNonLocalVolumetricDamageModelFilter.IMMEDIATE_DAMAGE));
     previous.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, cv.get(UnifiedConstitutiveModelFilter.DAMAGE_CRACK));
   }
 

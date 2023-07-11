@@ -60,7 +60,7 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
   private boolean isTransparent = false;
   private boolean currentStep = true;
   private boolean allSteps = false;
-  private String palette = "BWR32Colors"; //original
+  private String palette = "Full8Colors"; //original
   //private String palette = "ColorBlindOrangePurple"; //NEW
   //private String palette = "ColorBlindPinkGreen"; //NEW
   //private String palette = "ColorBlindPurpleGreen"; //NEW
