@@ -68,15 +68,15 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 
   @Override
   public void setDefault() {
-    color = Color.BLACK;
+    color = Color.red;
     label = "";
-    labelColor = Color.BLACK;
+    labelColor = Color.red;
     labelFontType = "Arial";
     labelSize = 10;
     labelStyle = Font.PLAIN;
     isLabelOn = false;
     isOn = true;
-    width = 1.0f;
+    width = 5.0f;
     isSelectable = false;
     labelPlace = (byte) 1;
     fontOpenGl = GLUT.BITMAP_HELVETICA_10;

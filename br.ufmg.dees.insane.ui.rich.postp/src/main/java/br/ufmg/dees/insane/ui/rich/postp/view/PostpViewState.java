@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.CrackPathVisualizable;
 import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometrictransformations.projections.Projection;
 
@@ -48,6 +49,7 @@ public class PostpViewState extends ViewState implements Serializable {
   private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
   private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
   private ScaleColorsVisualizable scaleColorsViewState;
+  private CrackPathVisualizable crackPathVisualizable;
   private MeshVisualizable meshVisualizable;
   private DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable = new DirectionDiscontinuitySurfaceVisualizable();
   private boolean isBackgroundDefault = true;
@@ -82,6 +84,7 @@ public class PostpViewState extends ViewState implements Serializable {
     elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
     scaleColorsViewState = new ScaleColorsVisualizable();
     meshVisualizable = new MeshVisualizable();
+    crackPathVisualizable = new CrackPathVisualizable();
   }
 
   @Override
@@ -511,6 +514,14 @@ public class PostpViewState extends ViewState implements Serializable {
 
   public void setDirectionDiscontinuitySurfaceVisualizable(DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable) {
     this.directionDiscontinuitySurfaceVisualizable = directionDiscontinuitySurfaceVisualizable;
+  }
+
+  public CrackPathVisualizable getCrackPathVisualizable() {
+    return crackPathVisualizable;
+  }
+
+  public void setCrackPathVisualizable(CrackPathVisualizable crackPathVisualizable) {
+    this.crackPathVisualizable = crackPathVisualizable;
   }
   
 }

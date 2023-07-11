@@ -9051,6 +9051,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillFileFromContinuousDiscontinuousParameters();
     }
@@ -9095,6 +9096,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    
+    if (model instanceof NonLocalFemModelContinuousDiscontinuousDiscreteCrack) {
+      fillFileFromCrackNodes();
+  }
+    
     if (model instanceof ContinuousDiscontinuousApproach) {
         fillFileFromContinuousDiscontinuousParameters();
     }
@@ -9736,6 +9742,31 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmNonLocalParameters.addChild(elmDistFunc);
 
       elmModel.addChild(elmNonLocalParameters);
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
+  
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromCrackNodes() {
+    try {
+
+      // Creating element "CrackNodes"
+      OMElement elmCrackNodes = fac.createOMElement("CrackNodes", omNs);
+      
+      ArrayList<Node> crackNodes = ((NonLocalFemModelContinuousDiscontinuousDiscreteCrack)model).getCrackNodes();
+      String nodesLabels = "";
+      for(int i=0;i<crackNodes.size();i++) {
+        nodesLabels += crackNodes.get(i).getLabel()+" ";
+      }
+      elmCrackNodes.addChild(fac.createOMText(nodesLabels)); 
+      
+      elmModel.addChild(elmCrackNodes);
 
       docOutput = root;
 

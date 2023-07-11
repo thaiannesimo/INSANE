@@ -109,6 +109,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.SelectClearCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SetSelectCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SetStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowAllCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowCrackCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowDefaultCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowDegenerationsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowElementLoadsCommand;
@@ -244,6 +245,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command showNodesCoordsCmd = new ShowNodesCoordsCommand();
   private final Command showElementsLabelsCmd = new ShowElementsLabelsCommand();
   private final Command showAllCmd = new ShowAllCommand();
+  private final Command showCrackCmd = new ShowCrackCommand();
   private final Command showDefaultCmd = new ShowDefaultCommand();
   private final Command showSelectionCmd = new ShowSelectionCommand();
   private final Command showRestoreSelectionCmd = new ShowRestoreSelectionCommand();
@@ -398,7 +400,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
   private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
   private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
-  private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+//  private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+  
+  private static CmdButton showCrackButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/crackPath16.gif")));
   private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
   private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
   private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
@@ -627,6 +631,8 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((PostpViewState) ((PostpView) this.view).getViewState()).getMaterialsVisualizable().setIsOn(false);
 
     ((PostpViewState) ((PostpView) this.view).getViewState()).getNodalLoadVisualizable().setIsOn(true);
+    
+    ((PostpViewState) ((PostpView) this.view).getViewState()).getCrackPathVisualizable().setIsOn(false);
   }
 
   /**
@@ -1694,13 +1700,21 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
     showToolBar.addSeparator();
 
-    showToolBar.add(showAllButton);
+//    showToolBar.add(showAllButton);
+//    // showAllButton.setBackground(Color.orange);
+//    setDimensionButtons(showAllButton);
+//    showAllButton.setToolTipText("Show All");
+//    showAllButton.setCommand(showAllCmd);
+//    showAllButton.removeListeners();
+//    showAllButton.addActionListener(this);
+    
+    showToolBar.add(showCrackButton);
     // showAllButton.setBackground(Color.orange);
-    setDimensionButtons(showAllButton);
-    showAllButton.setToolTipText("Show All");
-    showAllButton.setCommand(showAllCmd);
-    showAllButton.removeListeners();
-    showAllButton.addActionListener(this);
+    setDimensionButtons(showCrackButton);
+    showCrackButton.setToolTipText("Show Crack");
+    showCrackButton.setCommand(showCrackCmd);
+    showCrackButton.removeListeners();
+    showCrackButton.addActionListener(this);
 
     showToolBar.add(showDefaultButton);
     // showDefaultButton.setBackground(Color.orange);
@@ -1795,6 +1809,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((ShowNodesCoordsCommand) this.showNodesCoordsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((ShowElementsLabelsCommand) this.showElementsLabelsCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((ShowAllCommand) this.showAllCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+    ((ShowCrackCommand) this.showCrackCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((ShowDefaultCommand) this.showDefaultCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((ShowSelectionCommand) this.showSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
@@ -2521,16 +2536,16 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
    * The method return the getShowAllButton.
    * @return the showAllButton
    */
-  public static CmdButton getShowAllButton() {
-    return showAllButton;
+  public static CmdButton getShowCrackButton() {
+    return showCrackButton;
   }
 
   /**
    * The method sets the CmdButton.
    * @param showAllButton the showAllButton to set
    */
-  public static void setShowAllButton(CmdButton showAllButton) {
-    GeneralInternalInterfacePostp.showAllButton = showAllButton;
+  public static void setShowCrackButton(CmdButton showCrackButton) {
+    GeneralInternalInterfacePostp.showCrackButton = showCrackButton;
   }
 
   /**

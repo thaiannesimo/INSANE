@@ -151,6 +151,9 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
     OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
     FillHedsFromDiscontinuitiesData.fillDiscontinuitiesListFromFile(heModel, discontinuityListElement, ns);
 
+    OMElement crackNodesListElement = modelElement.getFirstChildWithName(new QName(ns, "CrackNodes"));
+    FillHedsFromCrackNodesPathData.fillCrackNodesPathFromFile(heModel, crackNodesListElement, ns);
+    
     FillHedsFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
   }
 

@@ -79,6 +79,7 @@ public class CrackPathComposer implements Composable {
   public CrackPathComposer(PostpView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.solidsList = model.getSolidsList();
+  
     for (int i = 0; i < solidsList.size(); i++) {
       if (solidsList.get(i).getValues().containsKey("ElementCrackPropagation")) {
         cracks.add(new Edge(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(0),
@@ -86,6 +87,7 @@ public class CrackPathComposer implements Composable {
                 .get(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).size() - 1)));
       }
     }
+    
     if (model.getValues().containsKey("DiscontinuitiesList")) {
       ArrayList<String> keys = new ArrayList<String>();
       keys.addAll(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).keySet());
@@ -98,9 +100,22 @@ public class CrackPathComposer implements Composable {
         }
       }
     }
+    
+    
+    if (model.getValues().containsKey("CrackNodes")) {
+      ArrayList<Vertex> vertices = (ArrayList<Vertex>)model.getValues().get("CrackNodes");
+      for (int j = 0; j < vertices.size() - 1; j++) {
+        cracks.add(new Edge(vertices.get(j), vertices.get(j + 1)));
+      }
+      
+    }
+    
+    
+    
     this.crackPathVisualizable = view.getViewState().getCrackPathVisualizable();
   }
-
+  
+  
   @Override
   public synchronized void compose() {
     if (crackPathVisualizable.isOn()) {

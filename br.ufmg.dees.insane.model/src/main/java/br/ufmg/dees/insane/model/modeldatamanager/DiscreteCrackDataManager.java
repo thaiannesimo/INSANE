@@ -44,10 +44,14 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  private int nodalCont = 0;
 	  private int elementCont = 0;
+	  //Esta lista contem os nos da ponta da trinca. Pode abranger multiplas fretes de trinca
 	  private ArrayList<Node> crackNodes = new ArrayList<Node>();
 	  private ArrayList<ElementNode> newNodes = new ArrayList<ElementNode>();
 
+	  //A lista crackNodesPath é para as isofaixas. A lista inclui os nós originais e as copias
 	  private ArrayList<Node> crackNodesPath = new ArrayList<Node>();
+	  //A lista crackPath é para a trajetoria da trinca. A lista inclui somente os nós originais
+	  private ArrayList<Node> crackPath = new ArrayList<Node>();
 
 	  private ArrayList<Node> newNodelsList = new ArrayList<Node>();
 
@@ -135,7 +139,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	  public void compute() throws Exception {
 
 		    if (singleCrack) {
-		      // verifica��o com 1 frente de trinca
+		      // verificacao com 1 frente de trinca
 		      crackNodes = new ArrayList();
 		      boolean isCracked = this.nucleation();
 		      if (isCracked) {
@@ -143,7 +147,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 		        //this.secondDuplication(crackNodes);
 		      }
 		    } else {
-		      // verifica��o com m�ltiplas frentes de trinca
+		      // verificacao com multiplas frentes de trinca
 		      this.crackNodes = this.nodalCrackDefinition();
 		      this.nodalDuplication(crackNodes);
 		    }
@@ -438,6 +442,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	              String labelCohesiveElm = String.valueOf(nlabelCohesiveElm);
 	              insertCohesiveElm(newElmNode, originalElmNode, labelCohesiveElm);
 	            }
+	            crackPath.add(originalElmNode.getNode());
 	            crackNodesPath.add(originalElmNode.getNode());
 	            crackNodesPath.add(newElmNode.getNode());
 	          } else if (node.nodeValuesContainsKey("Duplicated2") && !(boolean) node.getNodeValues().get("Duplicated2")) {
@@ -549,6 +554,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 			              this.informedNextNodeDuplicate(crackNodes.get(aux_cont), commonNodeArray.get(aux_cont));
 			            }
 
+		            crackPath.add(originalElmNode.getNode());
 		            crackNodesPath.add(originalElmNode.getNode());
 		            crackNodesPath.add(newElmNode.getNode());
 		          }
@@ -2399,11 +2405,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	public void setSecondDuplicationList(ArrayList<ElementNode> secondDuplicationList) {
 		this.secondDuplicationList = secondDuplicationList;
 	}
-    
-    
 
-	  
-	  
+  public ArrayList<Node> getCrackPath() {
+    return crackPath;
+  }
 
+  public void setCrackPath(ArrayList<Node> crackPath) {
+    this.crackPath = crackPath;
+  }
 	  
 }

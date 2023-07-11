@@ -70,20 +70,16 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   private int nucleationCriteria;
   
   /**
-<<<<<<< HEAD
-   * This integer informs the degradation calculus method   
-   * 1 - average
-   * 2 - maximum damage 
-=======
    * This integer informs the nucleation strategy   
    * 1 - maximum value
    * 2 - average 
->>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
    */
   private int nucleationStrategy;
   
   /** This Model's Edges list. */
   private final ArrayList<Edge> edges = new ArrayList<Edge>();
+  
+  private ArrayList<Node> crackNodes = new ArrayList<Node>();
   
   /**
    * Data manager that informs which elements are neighbors of a current element;
@@ -209,6 +205,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   public void update() throws Exception {
     super.update();
     this.getDataManager().compute();   
+    this.setCrackNodes(this.getDataManager().getCrackPath());
   }
 
 	public NodalElementsCloud getElementCloud() {
@@ -462,6 +459,14 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	public double getMaxDamageErosion() {
 		return this.maxDamageErosion;
 	}
+
+  public ArrayList<Node> getCrackNodes() {
+    return crackNodes;
+  }
+
+  public void setCrackNodes(ArrayList<Node> crackNodes) {
+    this.crackNodes = crackNodes;
+  }
   
   
 }

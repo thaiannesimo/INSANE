@@ -262,6 +262,7 @@
         <xs:element minOccurs="0" ref="StepFlag" />
         <xs:element minOccurs="0" ref="NonLocalParameters" />
         <xs:element minOccurs="0" ref="ContinuousDiscontinuousParameters" />
+        <xs:element minOccurs="0" ref="CrackNodes"/>
         <xs:element minOccurs="0" ref="CrackPropagationCriterion" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
         <xs:element ref="ProblemDriver" />
@@ -402,6 +403,11 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for CrackNodes -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="CrackNodes" type="xs:string" />
 
  <xs:element name="NodalCrack">
     <xs:complexType>

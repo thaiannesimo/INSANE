@@ -99,7 +99,7 @@ public class LineDraw extends Draw {
     }
 
     gl.glLineWidth(this.width);
-    gl.glLineWidth(1.0f);
+//    gl.glLineWidth(1.0f);
     gl.glBegin(GL2.GL_LINES);
 
     if (isBlend()) {
@@ -130,6 +130,7 @@ public class LineDraw extends Draw {
       gl.glDisable(GL2.GL_DEPTH_TEST);
     }
     gl.glDisable(GL2.GL_LINE_STIPPLE);
+    gl.glLineWidth(1.0f);
   }
 
   @Override
