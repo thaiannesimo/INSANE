@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.step;
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -200,6 +201,12 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         currentGlobalIteration = 1;
       //Node test = this.getAssembler().getModel().getNodesList().get(122);
         //System.out.println(Math.abs(((DoublePointValues) test.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(1)) + "   ;  "  + this.initialLoadFactor);
+        
+        Node n4 = this.getAssembler().getModel().getNode("4");
+        double dy = ((DoublePointValues)n4.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(1);
+        
+        IConsole.println(this.loadFactorTotal + "             " + dy);
+        
         return;
       }
       if (currentGlobalIteration >= numMaxIterations) {
