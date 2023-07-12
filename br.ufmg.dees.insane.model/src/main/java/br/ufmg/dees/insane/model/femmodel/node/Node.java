@@ -69,11 +69,55 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /* The possible keys for the Map. */
   
+  //***********************************************************************************
+  
   /** The damage of this Node. */
   public static final String NODAL_DAMAGE_CRACK = "NODAL_DAMAGE_CRACK";
   
   /** The damage of this Node. */
   public static final String DAMAGE_AVERAGE = "DAMAGE_AVERAGE";
+  
+  /**
+   * The key is used to store a nonlocal degradation direction of a node
+   */
+  public static final String NODAL_NONLOCAL_DIRECTION = "NODAL_NONLOCAL_DIRECTION"; //new Livia
+  
+  /**
+   * The key is used to store a nonlocal degradation direction of a node
+   */
+  public static final String CRACK_PATH = "CRACK_PATH"; //new Livia
+  
+  /**
+   * The key is used to set the elements list which this node belongs.
+   */
+  public static final String ELEMENTS_CLOUD = "ELEMENTS_CLOUD"; //new Livia
+  
+  /**
+   * The key is used to set the connected nodes to a reference node.
+   */
+  public static final String CONNECTED_NODES = "CONNECTED_NODES"; //new Livia
+  
+  /**
+   * The key is used to set if a node has already been cloned or not (or is product of a cloning process)
+   */
+  public static final String IS_CLONED = "IS_CLONED"; //new Livia
+  
+  /**
+   * The key is used to set if a node has already been the crack tip or not (or is product of a cloning process)
+   */
+  public static final String OLD_CRACK_TIP = "OLD_CRACK_TIP"; //new Livia
+  
+  /**
+   * The key is used to set a degeneration into a node
+   */
+  public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
+  
+  /**
+   * The key is used to set a degeneration/node domain into a node
+   */
+  public static final String NODAL_DOMAIN = "NODAL_DOMAIN"; //new Livia
+ 
+  //***********************************************************************************
 
   /** The stateVariables of this Node. */
   public static final String STATE_VARIABLE = "STATE_VARIABLE";
@@ -197,47 +241,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set additional state variable in the nodes, in models that need it.
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
-  
-  /**
-   * The key is used to set the elements list which this node belongs.
-   */
-  public static final String ELEMENTS_CLOUD = "ELEMENTS_CLOUD"; //new Livia
-  
-  /**
-   * The key is used to set the connected nodes to a reference node.
-   */
-  public static final String CONNECTED_NODES = "CONNECTED_NODES"; //new Livia
-  
-  /**
-   * The key is used to set if a node has already been cloned or not (or is product of a cloning process)
-   */
-  public static final String IS_CLONED = "IS_CLONED"; //new Livia
-  
-  /**
-   * The key is used to set if a node has already been the crack tip or not (or is product of a cloning process)
-   */
-  public static final String OLD_CRACK_TIP = "OLD_CRACK_TIP"; //new Livia
-  
-  /**
-   * The key is used to set a degeneration into a node
-   */
-  public static final String NODAL_DEGENERATION = "NODAL_DEGENERATION"; //new Livia
-  
-  /**
-   * The key is used to set a degeneration/node domain into a node
-   */
-  public static final String NODAL_DOMAIN = "NODAL_DOMAIN"; //new Livia
-  
-  /**
-   * The key is used to store a nonlocal degradation direction of a node
-   */
-  public static final String NODAL_NONLOCAL_DIRECTION = "NODAL_NONLOCAL_DIRECTION"; //new Livia
-
-  
-  /**
-   * The key is used to store a nonlocal degradation direction of a node
-   */
-  public static final String CRACK_PATH = "CRACK_PATH"; //new Livia
   
   /**
    * The angle between the local X axis and the global X axis.
