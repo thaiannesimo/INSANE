@@ -100,7 +100,7 @@ public class FacesStateComposer implements Composable {
 
   @Override
   public synchronized void compose() {
-    if (meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+    if (faceVisualizable.isOn() && !this.view.getViewState().isInAction()) {
       if (((PostpController) ((IView) view).getController()).getVisibleFacesList().size() == 0) {
         facesCompose();
       } else {
@@ -294,7 +294,7 @@ public class FacesStateComposer implements Composable {
 
   @Override
   public void display(GLAutoDrawable dr) {
-    if (faceStateVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
+    if (faceVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
     }
   }

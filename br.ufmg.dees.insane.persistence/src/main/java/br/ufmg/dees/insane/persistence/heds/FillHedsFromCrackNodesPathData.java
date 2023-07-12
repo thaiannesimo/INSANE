@@ -60,7 +60,6 @@ public class FillHedsFromCrackNodesPathData {
     ArrayList<Vertex> crackNodesPath = new ArrayList<Vertex>();
     try {
       String text;
-
       // Read "<CrackNodes ...>"
       if (!(crackNodes == null)) {
                 text = crackNodes.getText().trim();
@@ -71,8 +70,6 @@ public class FillHedsFromCrackNodesPathData {
                  crackNodesPath.add(v);
                }
               }
-
-//        } // end of while (discontinuityListIter.hasNext())
         heModel.setValue("CrackNodes", crackNodesPath);
     } catch (Exception e) {
       System.out.println("Erro fill discontinuity");

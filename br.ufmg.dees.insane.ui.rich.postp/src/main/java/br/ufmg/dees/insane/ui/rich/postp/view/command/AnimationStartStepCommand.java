@@ -201,23 +201,21 @@ public class AnimationStartStepCommand implements Command {
         int cont = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
         if (index == this.parent.getPostpModel().getModelList().size() - 1) {
           cont = 0;
-          GeneralInternalInterfacePostp.getCurrentStepField()
-              .setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+          GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
           this.parent.setStep((this.parent.getPostpModel().getModelList().get(index)).getModel());
         } else {
           cont += 1;
-          GeneralInternalInterfacePostp.getCurrentStepField()
-              .setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+          GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
           this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
         }
         GeneralInternalInterfacePostp.getCurrentStepField().setText("" + cont);
         ((IView) this.parent.getView()).getController().compose();
         ((IView) this.parent.getView()).getDrawingArea().display();
-  
+
         try {
           Thread.sleep(100);
         } catch (Exception e) {
-          //does nothing
+          // does nothing
         }
       }
   

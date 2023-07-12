@@ -107,7 +107,7 @@ public class FacesComposer implements Composable {
 
   @Override
   public synchronized void compose() {
-    if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
+    if (faceVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
         facesCompose();
       } else {
