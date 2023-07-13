@@ -259,6 +259,15 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   public String[] getConstitutiveVariablesLabels() {
     return this.filter.getConstitutiveVariablesLabels();
   }
+  
+
+/**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    return this.filter.getDamageVariablesLabels();
+  }
 
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {

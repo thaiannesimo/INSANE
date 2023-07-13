@@ -409,6 +409,15 @@ public abstract class ConstitutiveModel {
   public String[] getConstitutiveVariablesLabels() {
     throw new UnsupportedOperationException("There are none Constitutive Variable to Persiste!");
   }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * 
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    throw new UnsupportedOperationException("There are none Constitutive Variable to Persiste!");
+  }
 
   /**
    * Returns the number of real variables of this ConstitutiveModel.

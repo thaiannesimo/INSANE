@@ -236,6 +236,14 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
    * Returns the constitutive variables labels.
    * @return Returns the constitutive variables labels.
    */
+  public String[] getDamageVariablesLabels() {
+    throw new UnsupportedOperationException("This is not a valid parameter!");
+  }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
   public String[] getConstitutiveVariablesLabels() {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
