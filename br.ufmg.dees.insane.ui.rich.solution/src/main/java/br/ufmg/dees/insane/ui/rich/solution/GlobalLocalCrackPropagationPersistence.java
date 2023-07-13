@@ -31,7 +31,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5VigaSoEmbaixoTeste2CoefManual";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloMulti\\ModeloMultiPorticoTamanho5_CoefManual";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaSoLocalGFEMTamanho5";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosGabi\\ModoMisto\\ModoMisto\\Modelo8x36";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloCompletoPlaneStress\\CompletoChapaTamanho5TrincaInclinada25";
@@ -179,7 +179,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
 //    IPoint3d firstPoint = new IPoint3d(153.75, 40.0, 0.0); //viga
     IPoint3d firstPoint = new IPoint3d(30.0, 270.0, 0.0); //Portico
-//    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0); //Gabi
+//    IPoint3d firstPoint = new IPoint3d(5.0, 10.0, 0.0); //Gabi
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = -0.3217506;//Portico
@@ -191,11 +191,11 @@ public class GlobalLocalCrackPropagationPersistence {
 
 //    IPoint3d secondPoint = new IPoint3d(153.75, 34.0, 0.0);//viga
     IPoint3d secondPoint = new IPoint3d(22.5, 272.5, 0.0);//Portico
-//    IPoint3d secondPoint = new IPoint3d(0.354, 3.146, 0.0);//Gabi
+//    IPoint3d secondPoint = new IPoint3d(5.0, 5.0, 0.0);//Gabi
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     //double secondTheta = 0.0;
- //   double secondTheta = 4.71238898038;//viga
+//    double secondTheta = 4.71238898038;//viga
     double secondTheta = 2.819842;//Portico
 //    double secondTheta = 5.497787144; //gabi
     this.simulationManager.setInitialSecondTheta(secondTheta);
@@ -210,7 +210,7 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 1.666667;
+    double crackIncrement = 1.66667;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
     int crackPropagationSteps = 7;

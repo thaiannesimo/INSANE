@@ -84,9 +84,58 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix t = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
-    t.setIdentity();
-    return t;
+//    IMatrix t = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
+//    t.setIdentity();
+//    return t;
+    
+//classe TimoshenkoSpaceFrame 
+    IMatrix transf = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
+    IMatrix r = new IMatrix(1, 3);
+    r.mul(dl, cN);
+    double moduloR = Math.sqrt(Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0));
+    double n = (r.getElement(0, 2) / moduloR);
+    IMatrix aux = new IMatrix(3, 3);
+
+    // Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
+    if (n != 1 && n != -1) {
+
+      // Setting the value of the variable l, m, n and d
+      double l = (r.getElement(0, 0) / moduloR);
+      double m = (r.getElement(0, 1) / moduloR);
+      double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
+
+      // Setting the value of the aux matrix
+      aux.setElement(0, 0, l);
+      aux.setElement(0, 1, m);
+      aux.setElement(0, 2, n);
+      aux.setElement(1, 0, -m / d);
+      aux.setElement(1, 1, l / d);
+      aux.setElement(2, 0, -l * n / d);
+      aux.setElement(2, 1, -m * n / d);
+      aux.setElement(2, 2, d);
+
+      // Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
+    } else if (n == 1) {
+      // Setting the value of the aux matrix
+      aux.setElement(0, 2, 1);
+      aux.setElement(1, 1, 1);
+      aux.setElement(2, 0, -1);
+
+      // Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
+    } else {
+      // Setting the value of the aux matrix
+      aux.setElement(0, 2, -1);
+      aux.setElement(1, 1, 1);
+      aux.setElement(2, 0, 1);
+
+    }
+
+    // Inserting the aux matrix at the positions (0,0) til (dl.getNumCol()*this.getNdf()-3,dl.getNumCol()*this.getNdf()-3) of the matrix
+    for (int i = 0; i < (dl.getNumCol() * 6) / 3; i++) {
+      aux.copySubMatrix(0, 0, 3, 3, 3 * i, 3 * i, transf);
+    }
+    return (transf);
+  
   }
 
   @Override
