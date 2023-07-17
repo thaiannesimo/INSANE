@@ -4136,15 +4136,15 @@ public class DiscontinuityByGfem {
     double sent = Math.sin(this.theta0);
     IPoint3d pointInLocalCrackSystem;
 
-//    IPoint3d referencePoint = tip;
+    IPoint3d referencePoint = tip;
 
-     IPoint3d referencePoint = new IPoint3d(tip.getX() + radius *
-     previousDirection.getX(), tip.getY() + radius * previousDirection.getY(),
-     tip.getZ() + radius * previousDirection.getZ());
+//     IPoint3d referencePoint = new IPoint3d(tip.getX() + radius *
+//     previousDirection.getX(), tip.getY() + radius * previousDirection.getY(),
+//     tip.getZ() + radius * previousDirection.getZ());
     
-     if (!this.isThisPointInOrOnDomain(referencePoint, this.model)) {
-     degenerations = currentElement.getDegenerations();
-     } else {
+//     if (!this.isThisPointInOrOnDomain(referencePoint, this.model)) {
+//     degenerations = currentElement.getDegenerations();
+//     } else {
 
     ListIterator<Element> elms = this.elements.listIterator();
     Element element;
@@ -4162,7 +4162,7 @@ public class DiscontinuityByGfem {
         degeneration.getRepresentation().setCartesianCoords(p);
         r = referencePoint.distance(p);
         if (r <= radius) {
-//          if (!(pointInLocalCrackSystem.getX() < 0.0)) {
+          if (!(pointInLocalCrackSystem.getX() < 0.0)) {
             degenerations.add(degeneration);
           }
         }
@@ -4786,5 +4786,15 @@ public class DiscontinuityByGfem {
   public void setNextLastReferenceElement(Element nextLastReferenceElement) {
     this.nextLastReferenceElement = nextLastReferenceElement;
   }
+
+  public double getTheta0() {
+    return theta0;
+  }
+
+  public void setTheta0(double theta0) {
+    this.theta0 = theta0;
+  }
+  
+  
 
 }
