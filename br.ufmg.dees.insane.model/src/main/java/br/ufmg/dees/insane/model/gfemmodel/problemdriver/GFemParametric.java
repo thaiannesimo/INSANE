@@ -133,48 +133,6 @@ public class GFemParametric extends SolidMech {
         finalStiffnessMatrix.add(matrixT);
       }
 
-      // Teste
-
-      ArrayList<String> keys = new ArrayList<String>();
-      keys.addAll(((GFemElementDiscreteCrack) e).getCracksIntegrationPoints().keySet());
-      for (int i = 0; i < keys.size(); i++) {
-        IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-
-        int dominion = e.getAnalysisModel().getDominion();
-
-        IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
-
-        IMatrix lt = l.transpose3();
-
-        gns = ((GFemElementDiscreteCrack) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
-        while (gns.hasNext()) {
-          Degeneration degeneration = gns.next();
-          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-          IVector crackOpening = ((GFemElementDiscreteCrack) e).getCrackOpening(naturalCoords, keys.get(i));
-          Representation representation = degeneration.getRepresentation();
-//          IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
-          IMatrix tLocal = ((CrackingConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
-          IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
-
-          IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-
-          IMatrix nCrack = ((GFemElementDiscreteCrack) e).getStatesVariablesOperatorOnCrack(naturalCoords, keys.get(i));
-
-          IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-          IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, tGlobal.getNumCol());
-          k1.mulTransposeLeft(nCrack, tGlobal);
-          stiffnessMatrix.mul(k1, nCrack);
-          double weight = degeneration.getRepresentation().getWeight(); // Computes
-                                                                        // the
-                                                                        // Jacobian
-                                                                        // transformation
-                                                                        // (detJ).
-          double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-          stiffnessMatrix.setScale(weight * integrationFactor);
-          finalStiffnessMatrix.add(stiffnessMatrix);
-        }
-      }
     }
 
     return (finalStiffnessMatrix);
