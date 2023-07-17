@@ -229,6 +229,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -8283,6 +8284,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   theta.add(Double.parseDouble(stk.nextToken()));
                 }
                 ((NearTipEnrichment) enrich).setTheta0(theta.get(0));
+              }
+            } if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals(CohesiveCrackTipEnrichment.class.getSimpleName())) {
+              enrich = new CohesiveCrackTipEnrichment();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CohesiveCrackTipEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+              } 
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> theta = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  theta.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CohesiveCrackTipEnrichment) enrich).setTheta0(theta.get(0));
+                this.theta0 = theta.get(0);
               }
             }
             if (model instanceof HpCloudModel) {
