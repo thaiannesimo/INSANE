@@ -92,6 +92,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCrackPathCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedFacesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateOnCommand;
@@ -203,6 +204,9 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command ListDataAllVerticesCommand = new ListDataAllVerticesCommand(this);
   private final Command ListDataSelectedFacesCommand = new ListDataSelectedFacesCommand(this);
   private final Command ListDataAllFacesCommand = new ListDataAllFacesCommand(this);
+  
+  private final Command ListDataCrackPathCommand = new ListDataCrackPathCommand(this);
+  
   private final Command informationCmd = new InformationCommand(this);
 
   private final Command genSettingsCmd = new GeneralSettingsCommand(this);
@@ -363,6 +367,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private static CmdMenu itemListDataSelectedVertices = new CmdMenu("Selected nodes");
   private static CmdMenu itemListDataAllFaces = new CmdMenu("All elements");
   private static CmdMenu itemListDataSelectedFaces = new CmdMenu("Selected elements");
+  private static CmdMenu itemListDataCrackPathNodes = new CmdMenu("Crack path nodes");
   private static CmdMenu itemInformation = new CmdMenu("Information");
   
   // private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new
@@ -840,6 +845,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     itemListDataSelectedFaces.setCommand(ListDataSelectedFacesCommand);
     itemListDataSelectedFaces.removeListeners();
     itemListDataSelectedFaces.addActionListener(this);
+    
+    menuListData.add(itemListDataCrackPathNodes);
+    itemListDataCrackPathNodes.setCommand(ListDataCrackPathCommand);
+    itemListDataCrackPathNodes.removeListeners();
+    itemListDataCrackPathNodes.addActionListener(this);
 
     menuReport.add(itemInformation);
     itemInformation.setCommand(informationCmd);
