@@ -173,6 +173,7 @@ import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressureLoad;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
@@ -625,6 +626,8 @@ public abstract class Persistence extends Observable implements Observer {
           step = new PhaseFieldStandardNewtonRaphsonStaggeredSolverCoupled();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad")) {
+          step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupled();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressureLoad")) {

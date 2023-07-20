@@ -353,7 +353,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
   }
 
 
-	public void calculateCrackLength() throws Exception{
+	public double calculateCrackLength() throws Exception{
 		Model model = this.getModel();
 		ListIterator<Element> elements = model.getElementsList().listIterator();
 		double crackLength=0.0;
@@ -369,6 +369,22 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
 	    fmt.setDecimalFormatSymbols(fsym);
 	    fmt.applyPattern("0.0000E00");
 	    System.out.println("CrackLength = " + fmt.format(crackLength));
+	    
+	    return crackLength;
 	}
 
+	
+	public double calculateVfp() throws Exception{
+		Model model = this.getModel();
+		ListIterator<Element> elements = model.getElementsList().listIterator();
+		double volumeFp=0.0;
+		
+		while (elements.hasNext()){
+			Element e = elements.next();
+			volumeFp = volumeFp + ((PhaseFieldPhysicallyNonLinearPressureLoad)e.getProblemDriver()).calculateElementVfp(e);
+
+		}
+		return volumeFp;
+
+	}
 }

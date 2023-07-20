@@ -364,5 +364,10 @@ public class PhaseFieldMeshfreeAssembler extends MeshfreeAssembler implements Ph
     super.init();
   }
     
+  public IVector getPressureLoad() throws Exception{
+    IVector test = new IVector(this.getSizeOfXu());
+    return test;
+    
+  }
   
 }

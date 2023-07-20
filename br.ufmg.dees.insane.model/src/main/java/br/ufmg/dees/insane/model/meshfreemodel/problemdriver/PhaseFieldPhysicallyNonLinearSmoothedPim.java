@@ -219,7 +219,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
    * 
    * @return state variables array
    */
-  private double[] getAdditionalStateVariables(SupportDomain sd) {
+  protected double[] getAdditionalStateVariables(SupportDomain sd) {
     
     ArrayList<MeshfreeNode> supportNodes = sd.getNodesList();
     double[] elmNodeStateVariables = new double[supportNodes.size()];

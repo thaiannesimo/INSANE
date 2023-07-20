@@ -773,6 +773,15 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(point, this.regionForReplacement);
     }
     
+    Iterator<ElementNode> nodeListAux = elm.getIncidence().iterator();
+    while (nodeListAux.hasNext() && isInsideRegion) {
+      Node node = nodeListAux.next();
+      double pf = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(2);
+      if(pf == 0.0) {
+        node.getNodeValues(Node.RESTRAINTS).setPointValueAsBoolean(2,false);
+      }
+    }
+    
     if (isInsideRegion) {
       this.elementListForReplacement.add(elm.getLabel());
       //System.out.println(elm.getLabel());

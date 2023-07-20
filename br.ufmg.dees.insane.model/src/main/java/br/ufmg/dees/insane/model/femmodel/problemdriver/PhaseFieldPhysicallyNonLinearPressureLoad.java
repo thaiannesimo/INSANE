@@ -157,7 +157,7 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 //		double[] PfTest = new double[e.getIncidence().size()];
 //		PfTest = this.getAdditionalStateVariables(e);
 //		IVector Copia = new IVector(PfTest);
-//		if (Copia.getMax()>0.1) {	
+//		if (Copia.getMax()>0.5) {	
 		
 		while (gns.hasNext()) {
 
@@ -186,7 +186,8 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		    double weight = degeneration.getRepresentation().getWeight();
 		    double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		    double coeff = e.getElmCoefficient();
-		    dirXY.scale(intFactor * weight * jac * coeff);
+		    dirXY.scale(intFactor * weight * jac * coeff); //taking into account the thickness (volume integral)
+//		    dirXY.scale(weight * jac * coeff); //not taking into account the thickness (area integral)
 			ePressureLoad.add(dirXY);
 		}
 //		}
@@ -245,4 +246,73 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		return elementCrackLength;
 	}
 
+	
+	public double calculateElementVfp(Element e) throws Exception{
+		
+		double elementVfp=0.0;
+		
+		AnalysisModel analysisModel = e.getAnalysisModel();
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		Shape shape = e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		
+		while (gns.hasNext()) {
+			
+			Degeneration degeneration = gns.next();
+			
+			//PhaseFieldGradient
+			
+			IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
+			IVector nablaPhi = this.getReducedPhaseFieldGradient(analysisModel, def);
+			
+			//nodal displacements
+			
+			IMatrix displacement = new IMatrix(e.getNumberOfDegreesOfFreedom()/e.getIncidence().size(),e.getIncidence().size());
+			displacement.setZero();
+			ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+			int cont=0;
+			int k;
+			while (nodes.hasNext()) {
+				Node node = nodes.next();
+			    for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+			    	k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+			        if (k > 0) {
+			        	displacement.setElement(i, cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			        } else {
+			        	if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+			        		displacement.setElement(i,cont, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+			        	}
+			        }
+			    }
+			    cont++;
+			}
+			
+			//shapeFunction
+			
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			
+			//Crack Volume due to P
+		
+			
+			double volumePartial=0.0;
+			
+			IVector aux = new IVector(e.getNumberOfDegreesOfFreedom()/e.getIncidence().size());
+			aux.mul(displacement, shapeFunction);
+			aux.dot(nablaPhi);
+			
+			volumePartial = aux.getElement(0);
+
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double weight = degeneration.getRepresentation().getWeight();
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double coeff = e.getElmCoefficient();
+			
+			elementVfp = elementVfp + volumePartial* intFactor * weight * jac * coeff;
+			
+		}
+		
+		return elementVfp;
+	}
 }

@@ -26,17 +26,17 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverCoupledPressu
       dxp = new IVector(x.getSize());
       dxq = new IVector(x.getSize());
       
-      ProblemDriver probDriver = assembler.getModel().getElement("1").getProblemDriver();
+//      ProblemDriver probDriver = assembler.getModel().getElement("1").getProblemDriver();
       
       if (this.stepCount==0) {
         initialLoad = getProportionalLoad();
         
-    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
-    	
-    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
-    	auxPressure = new IVector(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse)assembler).getPressureLoad());
-    	this.convergePhaseField();
-    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
+//    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
+//    	
+//    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
+//    	auxPressure = new IVector(((PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse)assembler).getPressureLoad());
+//    	this.convergePhaseField();
+//    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
         
         r = new IVector(initialLoad);
       } else {

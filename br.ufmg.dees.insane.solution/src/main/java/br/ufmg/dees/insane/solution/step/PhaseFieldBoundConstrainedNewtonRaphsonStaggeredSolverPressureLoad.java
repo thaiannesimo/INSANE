@@ -57,35 +57,30 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad 
 	    dxp = new IVector(x.getSize());
 	    dxq = new IVector(x.getSize());
 	    
-	    ProblemDriver probDriver = assembler.getModel().getProblemDriver();
+//	    ProblemDriver probDriver = assembler.getModel().getProblemDriver();
 	    
 	    if (stepCount==0) {
 	    	initialLoad = getProportionalLoad();
-	    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
+//	    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
 	    	
-	    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
-	    	auxPressure = new IVector(((PhaseFieldFemAssembler)assembler).getPressureLoad());
-	    	this.convergePhaseField();
-	    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
+//	    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);
+//	    	auxPressure = new IVector(((PhaseFieldFemAssembler)assembler).getPressureLoad());
+//	    	this.convergePhaseField();
+//	    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(initialPressure);
 	    }
 	       
 	    r = new IVector(initialLoad);
-
-	    r.add(((PhaseFieldFemAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-
+	    
 	    //scalePressureLoad();
 
+      r.add(((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
+
 	    aux = new IVector(x.getSize()); //apply PressureLoad as ProportionalLoad
-	    aux.add(initialLoad,((PhaseFieldFemAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
+	    aux.add(initialLoad,((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
 	    this.setProportionalLoad(aux); //apply PressureLoad as ProportionalLoad 
 	    r.scale(loadFactorTotal);
 	    
 	    r.add(getConstantLoad());
-	    
-//	    r.add(getPressureLoad());//apply PressureLoad as ConstantLoad
-//	    aux = new IVector(x.getSize()); //apply PressureLoad as ConstantLoad
-//	    aux.add(getConstantLoad(),getPressureLoad()); //apply PressureLoad as ConstantLoad
-//	    this.setConstantLoad(aux); //apply PressureLoad as ConstantLoad
 
 	    f = new IVector(r.getSize());
 	    q = new IVector(r.getSize());
@@ -101,11 +96,11 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad 
 	    }
 	}
 	  
-	@Override
-	  public void execute() throws Exception {
-	    super.execute();
-	    ((PhaseFieldFemAssembler)assembler).calculateCrackLength();
-	  }
+//	@Override
+//	  public void execute() throws Exception {
+//	    super.execute();
+//	    ((PhaseFieldFemAssembler)assembler).calculateCrackLength();
+//	  }
 
 
 	protected boolean checkPfGradients(Element e, ProblemDriver probDriver) throws Exception{
@@ -126,6 +121,34 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad 
 		} else {
 			return true;
 		}
+	}
+	
+	protected void scalePressureLoad() throws Exception{
+	  double totalArea = 0.0;
+	  Model model = assembler.getModel();
+	  ProblemDriver probDriver = model.getProblemDriver();
+	  ListIterator<Element> elements = model.getElementsList().listIterator();
+	  
+	  while(elements.hasNext()) {
+	    Element e = elements.next();
+	    double area = 0.0;
+	    if(checkPfGradients(e,probDriver)) {
+	      IMatrix cartesianNodalCoordMatrix = e.getLocalCartesianNodalCoordsMatrix();
+	      int nNodes = cartesianNodalCoordMatrix.getNumRow();
+	      cartesianNodalCoordMatrix.setSize(nNodes+1, 2);
+	      cartesianNodalCoordMatrix.setElement(nNodes, 0, cartesianNodalCoordMatrix.getElement(0, 0));
+	      cartesianNodalCoordMatrix.setElement(nNodes, 1, cartesianNodalCoordMatrix.getElement(0, 1));
+	      for(int i=0; i<nNodes; i++) {
+	        area = area + cartesianNodalCoordMatrix.getElement(i, 0)*cartesianNodalCoordMatrix.getElement(i+1, 1);
+	        area = area - cartesianNodalCoordMatrix.getElement(i+1, 0)*cartesianNodalCoordMatrix.getElement(i, 1);
+	      }
+	    }
+	      totalArea = totalArea + area*0.5;
+	  }
+	  
+	  double scaledPressure = initialPressure*((PhaseFieldFemAssembler)assembler).calculateCrackLength()/totalArea;
+	  //double scaledPressure = initialPressure*0.4/totalArea;
+	  ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(scaledPressure);
 	}
 
 }
