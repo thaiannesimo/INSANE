@@ -74,6 +74,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashSet<Node> nodesList;
   private HashSet<Node> extrapolateNodesList;
   private HashSet<Node> meshfreeNodesList;
+  
+  private ArrayList<Node> newNodesListPartial;
 
   private LinkedList<Edge> outerDomainEdgeBoundaryList; // list of outer domain edges
   private HashSet<Element> elementList;
@@ -397,6 +399,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           
           Iterator<String> keyFaceMapIterator = keyFaceMap.iterator();
+          ArrayList<Node> newNodesListComplet = new ArrayList<Node>();
           while (keyFaceMapIterator.hasNext()) {
             String key = (String) keyFaceMapIterator.next();
             List<Face> faceList = faceMap.get(key);
@@ -415,9 +418,17 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
               System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
               
               // set the state and internal variables to new nodes
-              this.setStateAndInternalVariableToNewNodes(faceList);                        
+              this.setStateAndInternalVariableToNewNodes(faceList);
+              
+              Iterator<Node> nodeIterator = this.getNewNodesListPartial().iterator();
+              while (nodeIterator.hasNext()) {
+                Node node = (Node) nodeIterator.next();
+                newNodesListComplet.add(node);
+              }
             }
           }
+          
+          this.setNewNodesList(newNodesListComplet);
 
           // initializes the integration domains
           this.initIntegrationDomains();
@@ -469,6 +480,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public void setNewNodesList(ArrayList<Node> newNodesList) {
     this.newNodesList = new ArrayList<Node>();
     this.newNodesList = newNodesList;
+  }
+  
+  /**
+   * List partial with new nodes of the model.
+   * @return the list partial with new nodes
+   */
+  public ArrayList<Node> getNewNodesListPartial() {
+    return newNodesListPartial;
+  }
+
+  /**
+   * Set a new list partial with new nodes of the model.
+   * @param newNodesList list with new nodes
+   */
+  public void setNewNodesListPartial(ArrayList<Node> newNodesListPartial) {
+    this.newNodesListPartial = new ArrayList<Node>();
+    this.newNodesListPartial = newNodesListPartial;
   }
 
   /**
@@ -1992,7 +2020,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         newNodesList.add(node);
       }
     }
-    this.setNewNodesList(newNodesList);
+    this.setNewNodesListPartial(newNodesList);
   }
   
   /**
