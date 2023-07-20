@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -73,6 +74,8 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private HashSet<Node> nodesList;
   private HashSet<Node> extrapolateNodesList;
   private HashSet<Node> meshfreeNodesList;
+  
+  private ArrayList<Node> newNodesListPartial;
 
   private LinkedList<Edge> outerDomainEdgeBoundaryList; // list of outer domain edges
   private HashSet<Element> elementList;
@@ -98,6 +101,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   private int levelOfRefinement = 2; // define the maximum number of refinements by vertex
   private String refinementMethod = "";
   private double factorDecayRate = 0.0; // factor to scale the decay rate
+  private int ratiol0h = 0; // ratio l0/h
     
   private List<Degeneration> dgList = new ArrayList<>(); // store the degeneration list to use after change the model
 //  private ArrayList<Double> strainEnergyList;
@@ -395,6 +399,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
           }
           
           Iterator<String> keyFaceMapIterator = keyFaceMap.iterator();
+          ArrayList<Node> newNodesListComplet = new ArrayList<Node>();
           while (keyFaceMapIterator.hasNext()) {
             String key = (String) keyFaceMapIterator.next();
             List<Face> faceList = faceMap.get(key);
@@ -413,9 +418,17 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
               System.out.println("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
               
               // set the state and internal variables to new nodes
-              this.setStateAndInternalVariableToNewNodes(faceList);                        
+              this.setStateAndInternalVariableToNewNodes(faceList);
+              
+              Iterator<Node> nodeIterator = this.getNewNodesListPartial().iterator();
+              while (nodeIterator.hasNext()) {
+                Node node = (Node) nodeIterator.next();
+                newNodesListComplet.add(node);
+              }
             }
           }
+          
+          this.setNewNodesList(newNodesListComplet);
 
           // initializes the integration domains
           this.initIntegrationDomains();
@@ -467,6 +480,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
   public void setNewNodesList(ArrayList<Node> newNodesList) {
     this.newNodesList = new ArrayList<Node>();
     this.newNodesList = newNodesList;
+  }
+  
+  /**
+   * List partial with new nodes of the model.
+   * @return the list partial with new nodes
+   */
+  public ArrayList<Node> getNewNodesListPartial() {
+    return newNodesListPartial;
+  }
+
+  /**
+   * Set a new list partial with new nodes of the model.
+   * @param newNodesList list with new nodes
+   */
+  public void setNewNodesListPartial(ArrayList<Node> newNodesListPartial) {
+    this.newNodesListPartial = new ArrayList<Node>();
+    this.newNodesListPartial = newNodesListPartial;
   }
 
   /**
@@ -1827,10 +1857,23 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
       
       if (this.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
         Iterator<Vertex> vertexListIterator = face.getVertices().iterator();
-        while (vertexListIterator.hasNext() && !refine) {
-          Vertex vertex = (Vertex) vertexListIterator.next();
-          if ((int) vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) < this.getLevelOfRefinement()) {
-            refine = true;
+        if (this.ratiol0h != 0) {       
+          double area = face.faceToPolygon().getArea();
+          double lengthFace = Math.sqrt(area);
+          double l0 = this.getMaterialsList().get(0).getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+          double lengthMax = l0/this.ratiol0h;
+          while (vertexListIterator.hasNext() && !refine) {
+            Vertex vertex = (Vertex) vertexListIterator.next();
+            if ((int) vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) < this.getLevelOfRefinement() || lengthFace>lengthMax) {
+              refine = true;
+            }
+          }
+        } else {
+          while (vertexListIterator.hasNext() && !refine) {
+            Vertex vertex = (Vertex) vertexListIterator.next();
+            if ((int) vertex.getValue(CoupledMeshfreeFemDataManager.VERTEX_REFINED_LEVEL) < this.getLevelOfRefinement()) {
+              refine = true;
+            }
           }
         }
       } else {
@@ -1977,7 +2020,7 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
         newNodesList.add(node);
       }
     }
-    this.setNewNodesList(newNodesList);
+    this.setNewNodesListPartial(newNodesList);
   }
   
   /**
@@ -2842,6 +2885,22 @@ public class CoupledSmoothedPimMeshfreeFemModel extends SmoothedPimMeshfreeModel
    */
   public void setFactorDecayRate(double factorDecayRate) {
     this.factorDecayRate = factorDecayRate;
+  }
+  
+  /**
+   * Returns the ratio l0/h.
+   * @return ratiol0h
+   */
+  public int getRatiol0h() {
+    return ratiol0h;
+  }
+
+  /**
+   * Set the ratio l0/h.
+   * @param ratiol0h
+   */
+  public void setRatiol0h(int ratiol0h) {
+    this.ratiol0h = ratiol0h;
   }
   
   // O método update que funcionava para phase field

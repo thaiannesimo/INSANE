@@ -152,13 +152,13 @@ public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
   
   int sizeOfResidualVector = generalSd.getNodesList().size();
   IVector ePressureLoad = new IVector(2*sizeOfResidualVector);
-  
-//  double [] PfTest = new double[2*sizeOfResidualVector];
-//  PfTest = this.getAdditionalStateVariables(generalSd);
-//  IVector Copia = new IVector(PfTest);
-//  if (Copia.getMax()>0.5) {
-  
-  
+
+  // Phase-Field maior que 0.1
+  //double[] PfTest = new double[2*sizeOfResidualVector];
+  //PfTest = this.getAdditionalStateVariables(generalSd);
+  //IVector Copia = new IVector(PfTest);
+  //if (Copia.getMax()>0.1) { 
+
   //The shape functions
   IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
   
@@ -197,7 +197,7 @@ public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
       dirXY.scale(smoothingArea * intFactor);
       ePressureLoad.add(dirXY);
       
-//  }
+  //} 
     
     ePressureLoad.scale(this.getPressureLoadValue());//Pressure
     ePressureLoad.scale(-1.0);
