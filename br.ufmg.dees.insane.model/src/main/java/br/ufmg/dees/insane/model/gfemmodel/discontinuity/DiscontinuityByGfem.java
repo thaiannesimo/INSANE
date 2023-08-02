@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
@@ -122,6 +123,12 @@ public class DiscontinuityByGfem {
 
   private EnrichmentType crackTipEnrich;
 
+  /**
+   * The polynomial enrich
+   */
+
+  private EnrichmentType polyEnrich;
+
   /** The Model. */
   private GFemModelDiscreteCrack model;
 
@@ -185,6 +192,13 @@ public class DiscontinuityByGfem {
    */
 
   private boolean isCrackOnEdgeAndElementsOnRight = false;
+
+  /**
+   * Boolean that defines if the polynomial enrichment should be used in
+   * cohesive propagation
+   */
+
+  private boolean isPolyEnrActivated = false;
 
   /**
    * Provisory
@@ -1562,6 +1576,26 @@ public class DiscontinuityByGfem {
     this.elements = model.getElementsList();
     this.methodApproach = methodApproach;
     this.heavisideApproach = heavisideApproach;
+
+    if (this.isPolyEnrActivated) {
+      this.polyEnrich = new PolynomialEnrichment();
+      ArrayList<Integer> enrichX = new ArrayList<Integer>();
+      ArrayList<Integer> enrichY = new ArrayList<Integer>();
+      ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+      // P2 incompleto
+      enrichX.add(2);
+      enrichX.add(0);
+      enrichY.add(0);
+      enrichY.add(2);
+      enrichZ.add(0);
+      enrichZ.add(0);
+      ((PolynomialEnrichment) this.polyEnrich).setEnrichmentParameters(enrichX, enrichY, enrichZ);
+      this.polyEnrich.setLabel("Poly - " + label);
+      if (this.methodApproach.trim().equals("SGFEM")) {
+        this.polyEnrich = new StableEnrichmentType(this.polyEnrich);
+      }
+    }
+
     if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Standard")) {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
@@ -2080,6 +2114,27 @@ public class DiscontinuityByGfem {
     ArrayList<Node> nodesNotEnriched = null;
     ElementLine oppositeEdge;
 
+    if (this.isPolyEnrActivated) {
+      if (this.polyEnrich == null) {
+        this.polyEnrich = new PolynomialEnrichment();
+        ArrayList<Integer> enrichX = new ArrayList<Integer>();
+        ArrayList<Integer> enrichY = new ArrayList<Integer>();
+        ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+        // P2 incompleto
+        enrichX.add(2);
+        enrichX.add(0);
+        enrichY.add(0);
+        enrichY.add(2);
+        enrichZ.add(0);
+        enrichZ.add(0);
+        ((PolynomialEnrichment) this.polyEnrich).setEnrichmentParameters(enrichX, enrichY, enrichZ);
+        this.polyEnrich.setLabel("Poly - " + label);
+        if (this.methodApproach.trim().equals("SGFEM")) {
+          this.polyEnrich = new StableEnrichmentType(this.polyEnrich);
+        }
+      }
+    }
+
     // Update first point.
     propagation = true;
     while (propagation) {
@@ -2273,6 +2328,10 @@ public class DiscontinuityByGfem {
 
         // Enriching the nodes.
         this.enrichingNodes(nodesToBeEnriched, this.enrich);
+
+        if (this.isPolyEnrActivated) {
+          this.enrichingNodes(nodesToBeEnriched, this.polyEnrich);
+        }
 
       } else {
         propagation = false;
@@ -2477,6 +2536,10 @@ public class DiscontinuityByGfem {
         // Enriching the nodes.
         this.enrichingNodes(nodesToBeEnriched, this.enrich);
 
+        if (this.isPolyEnrActivated) {
+          this.enrichingNodes(nodesToBeEnriched, this.polyEnrich);
+        }
+
       } else {
         propagation = false;
       }
@@ -2499,6 +2562,26 @@ public class DiscontinuityByGfem {
     this.isThisTheFirstCrackSegment = isFirstCrack;
     this.isThisTheLastCrackSegment = isLastCrack;
     this.elements = model.getElementsList();
+
+    if (this.isPolyEnrActivated) {
+      this.polyEnrich = new PolynomialEnrichment();
+      ArrayList<Integer> enrichX = new ArrayList<Integer>();
+      ArrayList<Integer> enrichY = new ArrayList<Integer>();
+      ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+      // P2 incompleto
+      enrichX.add(2);
+      enrichX.add(0);
+      enrichY.add(0);
+      enrichY.add(2);
+      enrichZ.add(0);
+      enrichZ.add(0);
+      ((PolynomialEnrichment) this.polyEnrich).setEnrichmentParameters(enrichX, enrichY, enrichZ);
+      this.polyEnrich.setLabel("Poly - " + label);
+      if (this.methodApproach.trim().equals("SGFEM")) {
+        this.polyEnrich = new StableEnrichmentType(this.polyEnrich);
+      }
+    }
+
     if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Standard")) {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
@@ -2508,12 +2591,14 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         // crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrLastP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         // crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     } else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
@@ -2525,11 +2610,13 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrLastP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
       }
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Standard")) {
       enrich = new DiscontinuousEnrichment();
@@ -2543,6 +2630,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
@@ -2550,6 +2638,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
@@ -2562,12 +2651,14 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrLastP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     }
@@ -2922,9 +3013,17 @@ public class DiscontinuityByGfem {
       ((GFemElementDiscreteCrack) element).getListOfCracks().add(this);
     }
 
+    ArrayList<Node> nodesToBeEnrichedWithPolyEnr = new ArrayList<Node>();
+    if (this.isPolyEnrActivated) {
+      nodesToBeEnrichedWithPolyEnr = this.selectNodesToBeEnrichedWithPolynomialEnrichment(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCohesiveCrackTipEnr);
+    }
+
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, this.enrich);
     this.enrichingNodes(nodesToBeEnrichedWithCohesiveCrackTipEnr, this.crackTipEnrich);
+    if (this.isPolyEnrActivated) {
+      this.enrichingNodes(nodesToBeEnrichedWithPolyEnr, this.polyEnrich);
+    }
 
   }
 
@@ -3079,6 +3178,57 @@ public class DiscontinuityByGfem {
     }
 
     return nodesToBeEnrichedWithCohesiveCrackTipEnr;
+  }
+
+  /**
+   * This method selects the nodes to be enriched with polynomial enrichment,
+   * following cracks propagation and avoiding repetition.
+   * @param nodesToBeEnrichedWithHeaviside nodes selected to be enriched with
+   * Heaviside functions
+   * @param nodesToBeEnrichedWithCohesiveCrackTipEnr nodes selected to be
+   * enriched with trigonometric functions
+   * @return nodesToBeEnrichedWithPolynomialEnrichment
+   */
+
+  public ArrayList<Node> selectNodesToBeEnrichedWithPolynomialEnrichment(ArrayList<Node> nodesToBeEnrichedWithHeaviside, ArrayList<Node> nodesToBeEnrichedWithCohesiveCrackTipEnr) {
+    ArrayList<Node> nodesToBeEnrichedWithPolynomialEnrichment = new ArrayList<Node>();
+    for (int i = 0; i < nodesToBeEnrichedWithHeaviside.size(); i++) {
+      Node nodeToBeEnriched = nodesToBeEnrichedWithHeaviside.get(i);
+      if (nodeToBeEnriched.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ArrayList<EnrichmentType> enrichArray = (ArrayList<EnrichmentType>) nodeToBeEnriched.getNodeValues().get(Node.ENRICHMENT_TYPE);
+        boolean nodeIsAlreadyEnriched = false;
+        for (int j = 0; j < enrichArray.size(); j++) {
+          EnrichmentType enrichAux = enrichArray.get(j);
+          if (enrichAux instanceof PolynomialEnrichment || (enrichAux instanceof StableEnrichmentType && ((StableEnrichmentType) enrichAux).getEnrich() instanceof PolynomialEnrichment)) {
+            nodeIsAlreadyEnriched = true;
+          }
+        }
+        if (!nodeIsAlreadyEnriched) {
+          nodesToBeEnrichedWithPolynomialEnrichment.add(nodeToBeEnriched);
+        }
+
+      }
+    }
+    if (!this.model.isPropagationWithOnlyHeavisideFunctions()) {
+      for (int i = 0; i < nodesToBeEnrichedWithCohesiveCrackTipEnr.size(); i++) {
+        Node nodeToBeEnriched = nodesToBeEnrichedWithCohesiveCrackTipEnr.get(i);
+        if (nodeToBeEnriched.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+          ArrayList<EnrichmentType> enrichArray = (ArrayList<EnrichmentType>) nodeToBeEnriched.getNodeValues().get(Node.ENRICHMENT_TYPE);
+          boolean nodeIsAlreadyEnriched = false;
+          for (int j = 0; j < enrichArray.size(); j++) {
+            EnrichmentType enrichAux = enrichArray.get(j);
+            if (enrichAux instanceof PolynomialEnrichment || (enrichAux instanceof StableEnrichmentType && ((StableEnrichmentType) enrichAux).getEnrich() instanceof PolynomialEnrichment)) {
+              nodeIsAlreadyEnriched = true;
+            }
+          }
+          if (!nodeIsAlreadyEnriched) {
+            nodesToBeEnrichedWithPolynomialEnrichment.add(nodeToBeEnriched);
+          }
+
+        }
+      }
+    }
+    return nodesToBeEnrichedWithPolynomialEnrichment;
   }
 
   public ArrayList<Node> analyzeHeavisideNodeEnrichmentSelectionForAnEdgeDiscontinuityTip(ElementLine edgeDiscontinuityTip) {
@@ -3343,6 +3493,11 @@ public class DiscontinuityByGfem {
       enrichmentDofLabels = "CrackTipEnr";
     } else if (enrichment instanceof StableEnrichmentType && (enrichment.getStableEnrichment() instanceof CohesiveCrackTipEnrichment)) {
       enrichmentDofLabels = "CrackTipEnr";
+
+    } else if (enrichment instanceof PolynomialEnrichment) {
+      enrichmentDofLabels = "Poly2";
+    } else if (enrichment instanceof StableEnrichmentType && (enrichment.getStableEnrichment() instanceof PolynomialEnrichment)) {
+      enrichmentDofLabels = "Poly2";
     } else {
       enrichmentDofLabels = "Heaviside";
     }
@@ -3838,7 +3993,7 @@ public class DiscontinuityByGfem {
   public IPoint3d getDiscontinuityDirectionBySifs(Element elm, IPoint3d tip) throws Exception {
 
     StressIntensityFactors interactionIntegral;
-    double integRadius = 1.5;
+    double integRadius = 2.0;
 
     int[] fracModes = { 1, 2 };
 
@@ -4138,13 +4293,13 @@ public class DiscontinuityByGfem {
 
     IPoint3d referencePoint = tip;
 
-//     IPoint3d referencePoint = new IPoint3d(tip.getX() + radius *
-//     previousDirection.getX(), tip.getY() + radius * previousDirection.getY(),
-//     tip.getZ() + radius * previousDirection.getZ());
-    
-//     if (!this.isThisPointInOrOnDomain(referencePoint, this.model)) {
-//     degenerations = currentElement.getDegenerations();
-//     } else {
+    // IPoint3d referencePoint = new IPoint3d(tip.getX() + radius *
+    // previousDirection.getX(), tip.getY() + radius * previousDirection.getY(),
+    // tip.getZ() + radius * previousDirection.getZ());
+
+    // if (!this.isThisPointInOrOnDomain(referencePoint, this.model)) {
+    // degenerations = currentElement.getDegenerations();
+    // } else {
 
     ListIterator<Element> elms = this.elements.listIterator();
     Element element;
@@ -4794,7 +4949,5 @@ public class DiscontinuityByGfem {
   public void setTheta0(double theta0) {
     this.theta0 = theta0;
   }
-  
-  
 
 }
