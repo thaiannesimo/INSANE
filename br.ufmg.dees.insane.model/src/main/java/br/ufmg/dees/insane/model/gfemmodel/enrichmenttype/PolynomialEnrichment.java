@@ -561,14 +561,17 @@ public class PolynomialEnrichment extends EnrichmentType {
   @Override
   public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+    ArrayList<Double> enrichmentJump = new ArrayList<Double>();
+    for (int i = 0; i < this.getAddedDofs() * 2; i++) {
+      enrichmentJump.add(0.0);
+    }
+    return enrichmentJump;
   }
 
   @Override
   public boolean isThisACohesiveCrackEnrichment() {
     // TODO Auto-generated method stub
-    return false;
+    return true;
   }
 
 }
