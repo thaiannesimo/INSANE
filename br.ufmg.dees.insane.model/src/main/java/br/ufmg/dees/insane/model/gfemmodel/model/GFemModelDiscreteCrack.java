@@ -311,7 +311,7 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
   public void update() throws Exception {
     super.update();
-//    ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
+    // ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
     // ((GFemElementDiscreteCrack) this.getElement("504")).setConverged(true);
     if (withCrackPropagation) {
       this.evaluateCracksPropagation();
