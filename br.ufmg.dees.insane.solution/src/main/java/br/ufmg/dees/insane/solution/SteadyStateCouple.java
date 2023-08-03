@@ -211,6 +211,12 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 //      reducedCoef.setMatrix(teste);
       //finalizando
       //setando os coef nos nós (a matriz C é construída a partir dos coef setado nos nós)
+      double thetaTrans = 4.71238898;
+            
+      IMatrix coefRota = this.getCoefRotation(thetaTrans);
+      
+      
+      
       this.setcoefDofs(reducedCoef);
           
       //fazendo o cálculo MPC com a matriz de transformaçao      
@@ -1007,6 +1013,87 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
     }
 
     return cuuMFN;
+    
+  }
+  
+  /**
+   * Returns the rotation matrix between the local crack tip system (x1, x2) and
+   * the global coordinates system (X, Y).
+   * 
+   * @author Gabriela Fonseca
+   * @return The rotation Matrix.
+   */
+  public IMatrix getRotationMatrix(double theta) {
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+
+    rotationMatrix.setElement(0, 0, Math.cos(theta));
+    rotationMatrix.setElement(0, 1, -Math.sin(theta));
+    rotationMatrix.setElement(1, 0, Math.sin(theta));
+    rotationMatrix.setElement(1, 1, Math.cos(theta));
+
+    return rotationMatrix;
+    
+    
+  }
+  
+  public int getTheta(Node a, Node b) {
+    
+    
+    return 0;
+    
+  }
+  
+  /**
+   * Returns the rotation matrix between the local crack tip system (x1, x2) and
+   * the global coordinates system (X, Y).
+   * 
+   * @author Gabriela Fonseca
+   * @return The rotation Matrix.
+   */
+  public IMatrix getCoefRotation(double theta) {
+
+    IMatrix coefRota = new IMatrix(reducedCoef.getNumRow(), reducedCoef.getNumCol());
+    IMatrix rotation = this.getRotationMatrix(theta);
+    IMatrix tempMatrix = new IMatrix(rotation.getNumRow(), rotation.getNumCol());
+    IVector tempVector = new IVector(rotation.getNumRow());
+    
+    for (int i = 0; i < reducedCoef.getNumRow(); i++) {
+      
+      //duas primeiras colunas
+      for (int j = 0; j < rotation.getNumRow(); j++) {
+        for (int k = 0; k < rotation.getNumCol(); k++) {
+          tempMatrix.setElement(j, k, reducedCoef.getElement(i+j, k));
+        }
+      }
+      IMatrix tempMatrix2 = new IMatrix(rotation.getNumRow(), rotation.getNumCol());
+      tempMatrix2.mul(rotation, tempMatrix);
+      tempMatrix.mulTransposeRight(tempMatrix2, rotation);
+      
+      for (int j = 0; j < rotation.getNumRow(); j++) {
+        for (int k = 0; k < rotation.getNumCol(); k++) {
+          coefRota.setElement(i+j, k, tempMatrix.getElement(j, k));
+        }
+      }
+      
+      //ultima coluna (vetor)
+      for (int j = 0; j < tempVector.getSize(); j++) {
+        tempVector.setElement(j, reducedCoef.getElement(i+j, 2));
+      }
+      IVector tempVector2 = new IVector(rotation.getNumRow());
+      tempVector2.mul(rotation, tempVector);
+      
+      for (int j = 0; j < tempVector2.getSize(); j++) {
+        coefRota.setElement(i+j, 2,tempVector2.getElement(j));
+      }
+      
+      
+      i++;
+    }
+
+
+    return coefRota;
+    
     
   }
   
