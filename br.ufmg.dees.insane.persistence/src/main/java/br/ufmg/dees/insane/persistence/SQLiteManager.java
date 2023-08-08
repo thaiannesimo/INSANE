@@ -167,12 +167,12 @@ public class SQLiteManager {
         + " id CHAR PRIMARY KEY,\n"
         + " curve_id CHAR NOT NULL,\n"
         + " step INT NOT NULL, \n"
-        + " epslon_1 REAL NOT NULL,\n"
-        + " epslon_2 REAL NOT NULL,\n"
-        + " epslon_12 REAL NOT NULL,\n"
-        + " sigma_1 REAL NOT NULL,\n"
-        + " sigma_2 REAL NOT NULL,\n"
-        + " sigma_12 REAL NOT NULL"
+        + " strain_exx REAL NOT NULL,\n"
+        + " strain_eyy REAL NOT NULL,\n"
+        + " Strain_exy REAL NOT NULL,\n"
+        + " stress_sxx REAL NOT NULL,\n"
+        + " stress_syy REAL NOT NULL,\n"
+        + " stress_sxy REAL NOT NULL"
         + ");";
     
     for (String table : tables) {

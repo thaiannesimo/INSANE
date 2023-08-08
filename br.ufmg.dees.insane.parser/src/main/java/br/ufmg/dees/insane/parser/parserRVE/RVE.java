@@ -597,28 +597,31 @@ public class RVE {
 
       Particle pI = getParticle(edge.getVStart().getCoords(), particleListTotal);
       Particle pJ= getParticle(edge.getVEnd().getCoords(), particleListTotal);
-      String id = pI.getLabel() +"-"+ pJ.getLabel();
+      
+      if (!(pI.getLabel()>10000 && pJ.getLabel()>10000)) {
+      
+        String id = pI.getLabel() +"-"+ pJ.getLabel();
+              
+        String id_inverse = pJ.getLabel() +"-"+ pI.getLabel();
+        
+        
+        boolean isKeyPresent = spacing.containsKey(id_inverse);
+        int j = 0;
             
-      String id_inverse = pJ.getLabel() +"-"+ pI.getLabel();
-      
-      
-      boolean isKeyPresent = spacing.containsKey(id_inverse);
-      int j = 0;
-          
-      if (isKeyPresent) {
-        j+=1;
-        System.out.print(j);
+        if (isKeyPresent) {
+          j+=1;
+          System.out.print(j);
+        }
+        
+        if (!isKeyPresent) {
+          r = getParticle(edge.getVStart().getCoords(), particleListTotal).getCharacteristicDimension();
+          r+= getParticle(edge.getVEnd().getCoords(), particleListTotal).getCharacteristicDimension();
+          double s =  round(edge.getLength() - r, 3);
+          spacing.put(id, s);
+        }
+        
       }
-      
-      if (!isKeyPresent) {
-        r = getParticle(edge.getVStart().getCoords(), particleListTotal).getCharacteristicDimension();
-        r+= getParticle(edge.getVEnd().getCoords(), particleListTotal).getCharacteristicDimension();
-        double s =  round(edge.getLength() - r, 3);
-        spacing.put(id, s);
-      }
-      
     }
-    
     return spacing;
     
   };

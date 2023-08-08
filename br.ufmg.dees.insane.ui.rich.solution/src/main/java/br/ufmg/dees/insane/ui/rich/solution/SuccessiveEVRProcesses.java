@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Teste_Estatistica_29_06_23\\Teste_Estatistica_29_06_23.db";
+    String url = "jdbc:sqlite:C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_c\\granulometric_curve_c.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Teste_Estatistica_29_06_23";
+    String path = "C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_c";
     
     /**
      * ========================================================================================================
@@ -58,7 +58,7 @@ public class SuccessiveEVRProcesses {
     aggregateMaterial.put("poisson", 0.2);
     aggregateMaterial.put("gf", 0.13);
     
-    double[] evrSizeFactorList = {2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5};
+   
     
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
@@ -82,11 +82,12 @@ public class SuccessiveEVRProcesses {
     double distributionFactor = 0.2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65};
+    double[] particleFractions = {0.30};
+    double[] evrSizeFactorList = {3.5, 4.0, 4.5, 5.0};
     int numberTestPerFraction = 5;
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] classCgList = { "NBRaI", "NBRcI", "NBRdI", "NBReI"};
+    String[] classCgList = {"NBRcI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -194,7 +195,6 @@ public class SuccessiveEVRProcesses {
                 aggregateMaterial, particleFraction, rve.getParticleFraction());
     
             //Mesh Setup ====================================================================================================================================
-            
             String name = SQLiteManager.getLastValue(url, "evr_tests", "id") + ".xml";
             String file = path +  name;
             String path_geo = path +  SQLiteManager.getLastValue(url, "evr_tests", "id") + ".geo";
@@ -208,9 +208,10 @@ public class SuccessiveEVRProcesses {
             runAsCsv(path, name);
           }    
         }
-   }
-   System.exit(0);
-  }};
+      }
+    }
+    System.exit(0);
+  };
     
     
   public static void runAsCsv(String parentPath, String name) {
