@@ -86,13 +86,13 @@ public class GfemPropagationPersistence {
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.5, 4.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(1.7, 4.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
     
-    IPoint3d thirdPoint = new IPoint3d(2.0, 4.0, 0.0);
+    IPoint3d thirdPoint = new IPoint3d(2.2, 3.75, 0.0);
 //    IPoint3d thirdPoint = new IPoint3d(2.5, 4.0, 0.0);
     this.simulationManager.setInitialThirdPoint(thirdPoint);
 

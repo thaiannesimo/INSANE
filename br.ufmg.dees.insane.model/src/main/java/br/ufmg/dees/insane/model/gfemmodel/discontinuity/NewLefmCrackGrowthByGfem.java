@@ -325,7 +325,7 @@ public class NewLefmCrackGrowthByGfem {
    * <p>
    * If the crack tip falls inside an element, all the nodes of this element are
    * enriched with Crack Enrichment functions only. This is the only difference
-   * between this method and the one form "NewLefmCrackGrowthByGfem" class.
+   * between this method and the one from "NewLefmCrackGrowthByGfem" class.
    * 
    * @author Leandro Lopes - modified by Gabriela Fonseca
    */
