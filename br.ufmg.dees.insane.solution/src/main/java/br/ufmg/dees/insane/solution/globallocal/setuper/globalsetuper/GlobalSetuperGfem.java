@@ -1837,9 +1837,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     lastCrack.setGlobalModel(globalModel);
     lastCrack.setEvaluationModel("Global");
 
-    if (((GFemModel) globalModel).isDualProblem()) {
-      lastCrack.setIntegralRadiusMultiplier(2.0);
-    }
 
     lastCrack.setIntegralRadiusMultiplier(this.simulationManager.getInteractIntegRadiusMultiplier());
     lastCrack.calculateStressIntensityFactors();

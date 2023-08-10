@@ -153,7 +153,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       else {
 
         // NO ADAPTIVITY:
-        this.solveGlobalLocalCycles();
+        this.solveGlobalLocalCyclesErrorEstimation();
       }
 
       // Prepares the solution for the next propagation step:
@@ -168,12 +168,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   }
 
   /**
-   * Executes the solution of Global-Local Cycles - until the convergence of kI.
+   * Executes global-Local cycles with the application of error estimators.
    * 
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public void solveGlobalLocalCycles() {
+  public void solveGlobalLocalCyclesErrorEstimation() {
 
     // THE FIRST CYCLE
 
@@ -204,6 +204,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVING THE LOCAL PROBLEM
     this.solveLocalProblem();
+
     this.calculateLocalProblemError();
 
     if (this.isLatexFigures()) {
@@ -289,6 +290,117 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     }
 
     this.printCycles();
+  }
+
+  /**
+   * Executes global-Local cycles.
+   * 
+   * @author Gabriela Fonseca
+   * @throws Exception
+   */
+  public void solveGlobalLocalCycles() {
+
+    // THE FIRST CYCLE
+
+    this.clearLists();
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    if (this.stepNumber > 0) {
+      ((GlobalSetuperGfem) globalSetuper).setStep2();
+      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+      if (this.isStableGlobalLocalEnrichment()) {
+        ((GlobalSetuperGfem) globalSetuper).eraseNodalStableMultipliers();
+      }
+
+    }
+
+    // *********************************** LOCAL PROBLEM
+    // ***********************************
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+
+    this.setUpLocalProblem();
+
+    // Adds the initial notch for the first crack propagation step:
+    // Adding the cracks:
+    if (this.stepNumber == 0) {
+      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    } else {
+      ((LocalSetuperGfem) this.localSetuper).addAllCracks();
+    }
+
+    // SOLVING THE LOCAL PROBLEM
+    this.solveLocalProblem();
+    ((LocalSetuperGfem) this.localSetuper).calculateStressIntensityFactorsLocalModel();
+
+    if (this.isLatexFigures()) {
+      this.printLatexLocalProblem();
+    }
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // *********************************** ENRICHED GLOBAL PROBLEM
+    // ***********************************
+
+    this.solveEnrichedGlobalProblem();
+
+    // SIFs:
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+
+    if (this.isWriteOutputFile()) {
+      sendMessage();
+    }
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    do {
+
+      System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+      // Erases the additional degrees of freedom due to crack propagation or
+      // global-local
+      // cycles.
+      ((GlobalSetuperGfem) globalSetuper).setStep2();
+      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+      if (this.isStableGlobalLocalEnrichment()) {
+        ((GlobalSetuperGfem) globalSetuper).eraseNodalStableMultipliers();
+      }
+
+      // *********************************** LOCAL PROBLEM
+      // ***********************************
+
+      // SOLVING THE LOCAL PROBLEM
+
+      this.solveLocalProblem();
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+      }
+
+      // *********************************** ENRICHED GLOBAL PROBLEM
+      // ***********************************
+
+      this.solveEnrichedGlobalProblem();
+
+      // SIFs:
+      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+
+      if (this.isWriteOutputFile()) {
+        sendMessage();
+      }
+
+      // Updates the cycle number:
+      this.cycleNumber = this.cycleNumber + 1;
+
+    } while (this.cycleNumber < this.getGlobalLocalCycles());
+
   }
 
   public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivity2() {
@@ -1677,18 +1789,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     globalSolution.setSolverType(this.getGlobalSolverType());
 
-    // ERROR ESTIMATION:
-    ((GFemModel) globalModel).setEnergyNormErrorEstimation(true);
-
     try {
 
       globalSolution.execute();
-
-      if (this.isSprEstimator()) {
-        this.calculateGlobalProblemErrorSPR();
-      } else {
-        this.calculateGlobalProblemError();
-      }
 
       if (this.isWriteOutputFile()) {
         globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
@@ -3671,13 +3774,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     long startTime = System.currentTimeMillis();
 
-    // // Solution considering a fixed local problem:
-    // if (!this.isAdaptiveLocalModel()) {
-    // this.execute2();
-    //
-    // // Solution considering an adaptive local problem:
-    // } else {
-
     // Defines the initial crack tip(s) used to build the first local problem:
 
     // LOOP OVER CRACK PROPAGATION STEPS
@@ -3717,15 +3813,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\n Time of Step " + (this.stepNumber + 1) + " (s) = " + (parcialEndTime - parcialStartTime) / 1000);
 
     }
-    System.out.println("\nKI:");
-    for (int i = 0; i < this.allkILocalProblem.size(); i++) {
-      System.out.println(this.allkILocalProblem.get(i));
-    }
-
-    System.out.println("\nKII:");
-    for (int i = 0; i < this.allkIILocalProblem.size(); i++) {
-      System.out.println(this.allkIILocalProblem.get(i));
-    }
+    // System.out.println("\nKI:");
+    // for (int i = 0; i < this.allkILocalProblem.size(); i++) {
+    // System.out.println(this.allkILocalProblem.get(i));
+    // }
+    //
+    // System.out.println("\nKII:");
+    // for (int i = 0; i < this.allkIILocalProblem.size(); i++) {
+    // System.out.println(this.allkIILocalProblem.get(i));
+    // }
 
     long endTime = System.currentTimeMillis();
 

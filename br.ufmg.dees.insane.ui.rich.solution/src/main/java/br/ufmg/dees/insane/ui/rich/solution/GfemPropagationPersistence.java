@@ -141,9 +141,6 @@ public class GfemPropagationPersistence {
         boolean subdivisionIntegration = true;
         smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
-        // GFEM Analysis
-        boolean gfemAnalysis = false;
-        smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
 
         double interactIntegRadiusMultiplier = 2.0;
 

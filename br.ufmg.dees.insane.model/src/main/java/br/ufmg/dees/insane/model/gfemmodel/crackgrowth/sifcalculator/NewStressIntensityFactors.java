@@ -972,91 +972,92 @@ public class NewStressIntensityFactors {
 
     sigmaCrackTipSystem.setElement(2, sigma.getElement(2) * cos2T - 0.5 * (sigma.getElement(0) - sigma.getElement(1)) * sin2T);
 
-    Element globalElement = null;
-    if (((GFemElement) element).isStep3()) {
-      globalElement = (Element) ((GFemElement) element).getElementValues(GFemElement.GLOBAL_ELEMENT);
-    } else {
-      globalElement = element;
-    }
-    IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
-
-    IMatrix dG = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords, element);
-
-    double theta = this.getThetaCrack();
-
-    IMatrix rotationMatrix = new IMatrix(2, 2);
-    rotationMatrix.setElement(0, 0, Math.cos(theta));
-    rotationMatrix.setElement(0, 1, Math.sin(theta));
-    rotationMatrix.setElement(1, 0, -1.0 * Math.sin(theta));
-    rotationMatrix.setElement(1, 1, Math.cos(theta));
-
-    IMatrix rotatedDg = new IMatrix(dG.getNumRow(), dG.getNumCol());
-    IMatrix rotatedMatrixB = new IMatrix(4, dG.getNumCol() * 2);
-    for (int i = 0; i < dG.getNumCol(); i++) {
-
-      double duDx = dG.getElement(0, i);
-      double dvDx = dG.getElement(1, i);
-      double duDy = dG.getElement(2, i);
-      double dvDy = dG.getElement(3, i);
-
-      IVector nU = new IVector(2);
-      nU.setElement(0, duDx);
-      nU.setElement(1, duDy);
-
-      IVector nV = new IVector(2);
-      nV.setElement(0, dvDx);
-      nV.setElement(1, dvDy);
-
-      IVector nUrot = rotationMatrix.mul(nU);
-      IVector nVrot = rotationMatrix.mul(nV);
-
-      rotatedDg.setElement(0, i, nUrot.getElement(0));
-      rotatedDg.setElement(1, i, nVrot.getElement(0));
-      rotatedDg.setElement(2, i, nUrot.getElement(1));
-      rotatedDg.setElement(3, i, nVrot.getElement(1));
-    }
-
-    IMatrix secondDerivedShapeFunction = element.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
-    IMatrix shapeFunction = ((EnrichedShape) element.getShape()).getShapeFunction(naturalCoords, element);
-    // só usa dG e o número de colunas de cN:
-    rotatedMatrixB = ((GFemAnalysisModel) element.getAnalysisModel()).getInternalVariablesOperator(rotatedDg, secondDerivedShapeFunction, shapeFunction, cN);
-    rotatedMatrixB = element.getDegenerations().get(0).internalVariableOperatorModifier(rotatedMatrixB);
-
-    IMatrix matrixD = null;
-    try {
-      matrixD = deg.mountC();
-    } catch (Exception e3) {
-      // TODO Auto-generated catch block
-      e3.printStackTrace();
-    }
-    // IMatrix dB = new IMatrix(matrixD.getNumRow(),
-    // rotatedMatrixB.getNumCol());
-    // dB.mul(matrixD, rotatedMatrixB);
-
-    IMatrix rotationMatrix2 = new IMatrix(2 * dG.getNumCol(), 2 * dG.getNumCol());
-    for (int i = 0; i < dG.getNumCol(); i++) {
-      rotationMatrix2.setElement(2 * i, 2 * i, Math.cos(theta));
-      rotationMatrix2.setElement(2 * i, 2 * i + 1, Math.sin(theta));
-      rotationMatrix2.setElement(2 * i + 1, 2 * i, -1.0 * Math.sin(theta));
-      rotationMatrix2.setElement(2 * i + 1, 2 * i + 1, Math.cos(theta));
-    }
-
-    // dB.mul(rotationMatrix2);
-    // dB.transpose();
-
-    IVector displ = new IVector(globalElement.getStateVariables());
-    IVector rotDispl = rotationMatrix2.mul(displ);
-
-    IVector aux = rotatedMatrixB.mul(rotDispl);
-
-    IVector sig2 = matrixD.mul(aux);
-
-    if (Math.abs(sig2.getElement(0) - sigmaCrackTipSystem.getElement(0)) > 1e-10) {
-      System.out.println("\n Elemento " + element.getLabel() + " diferença nas tensões");
-      System.out.println("via dB: " + sig2);
-      System.out.println("via tensoes: " + sigmaCrackTipSystem);
-
-    }
+//    
+//    Element globalElement = null;
+//    if (((GFemElement) element).isStep3()) {
+//      globalElement = (Element) ((GFemElement) element).getElementValues(GFemElement.GLOBAL_ELEMENT);
+//    } else {
+//      globalElement = element;
+//    }
+//    IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
+//
+//    IMatrix dG = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords, element);
+//
+//    double theta = this.getThetaCrack();
+//
+//    IMatrix rotationMatrix = new IMatrix(2, 2);
+//    rotationMatrix.setElement(0, 0, Math.cos(theta));
+//    rotationMatrix.setElement(0, 1, Math.sin(theta));
+//    rotationMatrix.setElement(1, 0, -1.0 * Math.sin(theta));
+//    rotationMatrix.setElement(1, 1, Math.cos(theta));
+//
+//    IMatrix rotatedDg = new IMatrix(dG.getNumRow(), dG.getNumCol());
+//    IMatrix rotatedMatrixB = new IMatrix(4, dG.getNumCol() * 2);
+//    for (int i = 0; i < dG.getNumCol(); i++) {
+//
+//      double duDx = dG.getElement(0, i);
+//      double dvDx = dG.getElement(1, i);
+//      double duDy = dG.getElement(2, i);
+//      double dvDy = dG.getElement(3, i);
+//
+//      IVector nU = new IVector(2);
+//      nU.setElement(0, duDx);
+//      nU.setElement(1, duDy);
+//
+//      IVector nV = new IVector(2);
+//      nV.setElement(0, dvDx);
+//      nV.setElement(1, dvDy);
+//
+//      IVector nUrot = rotationMatrix.mul(nU);
+//      IVector nVrot = rotationMatrix.mul(nV);
+//
+//      rotatedDg.setElement(0, i, nUrot.getElement(0));
+//      rotatedDg.setElement(1, i, nVrot.getElement(0));
+//      rotatedDg.setElement(2, i, nUrot.getElement(1));
+//      rotatedDg.setElement(3, i, nVrot.getElement(1));
+//    }
+//
+//    IMatrix secondDerivedShapeFunction = element.getShape().getSecondDerivedShapeFunction(naturalCoords, cN);
+//    IMatrix shapeFunction = ((EnrichedShape) element.getShape()).getShapeFunction(naturalCoords, element);
+//    // só usa dG e o número de colunas de cN:
+//    rotatedMatrixB = ((GFemAnalysisModel) element.getAnalysisModel()).getInternalVariablesOperator(rotatedDg, secondDerivedShapeFunction, shapeFunction, cN);
+//    rotatedMatrixB = element.getDegenerations().get(0).internalVariableOperatorModifier(rotatedMatrixB);
+//
+//    IMatrix matrixD = null;
+//    try {
+//      matrixD = deg.mountC();
+//    } catch (Exception e3) {
+//      // TODO Auto-generated catch block
+//      e3.printStackTrace();
+//    }
+//    // IMatrix dB = new IMatrix(matrixD.getNumRow(),
+//    // rotatedMatrixB.getNumCol());
+//    // dB.mul(matrixD, rotatedMatrixB);
+//
+//    IMatrix rotationMatrix2 = new IMatrix(2 * dG.getNumCol(), 2 * dG.getNumCol());
+//    for (int i = 0; i < dG.getNumCol(); i++) {
+//      rotationMatrix2.setElement(2 * i, 2 * i, Math.cos(theta));
+//      rotationMatrix2.setElement(2 * i, 2 * i + 1, Math.sin(theta));
+//      rotationMatrix2.setElement(2 * i + 1, 2 * i, -1.0 * Math.sin(theta));
+//      rotationMatrix2.setElement(2 * i + 1, 2 * i + 1, Math.cos(theta));
+//    }
+//
+//    // dB.mul(rotationMatrix2);
+//    // dB.transpose();
+//
+//    IVector displ = new IVector(globalElement.getStateVariables());
+//    IVector rotDispl = rotationMatrix2.mul(displ);
+//
+//    IVector aux = rotatedMatrixB.mul(rotDispl);
+//
+//    IVector sig2 = matrixD.mul(aux);
+//
+//    if (Math.abs(sig2.getElement(0) - sigmaCrackTipSystem.getElement(0)) > 1e-10) {
+//      System.out.println("\n Elemento " + element.getLabel() + " diferença nas tensões");
+//      System.out.println("via dB: " + sig2);
+//      System.out.println("via tensoes: " + sigmaCrackTipSystem);
+//
+//    }
     return sigmaCrackTipSystem;
   }
 

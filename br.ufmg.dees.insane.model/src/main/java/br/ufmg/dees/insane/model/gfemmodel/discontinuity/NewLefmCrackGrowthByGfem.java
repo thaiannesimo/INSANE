@@ -211,7 +211,6 @@ public class NewLefmCrackGrowthByGfem {
   private boolean radiusMesh20;
   private boolean radiusMesh40;
 
-  public boolean modeIPropagation = false;
 
   // ## END ATTRIBUTES #
 
@@ -2727,7 +2726,7 @@ public class NewLefmCrackGrowthByGfem {
       pointName = "Last CrackTip Point";
     }
 
-    if (this.fractureMode == 1 || this.isModeIPropagation()) {
+    if (this.fractureMode == 1 ) {
 
       System.out.println("\n \n ----- SIFs evaluated  for discontinuity " + this.getLabel() + " -----");
 
@@ -2743,7 +2742,7 @@ public class NewLefmCrackGrowthByGfem {
       crackPropagationData.add(canPropagate);
       crackPropagationData.add(theta);
 
-    } else if (this.fractureMode == 3 && !this.isModeIPropagation()) {
+    } else if (this.fractureMode == 3  ) {
       // Modes I and II
 
       System.out.println("\n \n ----- SIFs evaluated for discontinuity " + this.getLabel() + " -----");
@@ -4273,13 +4272,6 @@ public class NewLefmCrackGrowthByGfem {
     this.buildNotch = buildNotch;
   }
 
-  public boolean isModeIPropagation() {
-    return modeIPropagation;
-  }
-
-  public void setModeIPropagation(boolean modeIPropagation) {
-    this.modeIPropagation = modeIPropagation;
-  }
 
   // ## END GETTERS AND SETTERS #
 }

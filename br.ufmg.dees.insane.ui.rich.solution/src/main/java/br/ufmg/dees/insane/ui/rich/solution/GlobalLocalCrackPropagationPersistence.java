@@ -72,6 +72,8 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
       smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
 
+      // PARA IMPRIMIR CÓDIGO DE FIGURAS DO LATEX - INÍCIO
+
       // Creating a File object that
       // represents the disk file
       String a = "LatexLocalModelo_" + i.toString();
@@ -103,48 +105,62 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setLatexLocal(o);
       smTest.simulationManager.setLatexGlobal(o2);
 
-      // -----------------------------------------------------------------------------
-
-      smTest.simulationManager.setGoalOrientedGlobal(true);
+      // PARA IMPRIMIR CÓDIGO DE FIGURAS DO LATEX - FIM
 
       smTest.simulationManager.setStableGlobalLocalEnrichment(true);
 
       // // smTest.simulationManager.setcNCalculation(true);
-      //
+
+      // PARA GERAR ARQUIVOS DE SAÍDA:
       smTest.simulationManager.setWriteOutputFile(true);
-      smTest.simulationManager.setLatexFigures(true);
+//      smTest.simulationManager.setLatexFigures(true);
 
-//      smTest.simulationManager.setTopogicalLocalDomain(true);
-//       smTest.simulationManager.setGeometericalLocalDomain(true);
+      // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
+      smTest.simulationManager.setAutomatedLocalModel(true);
+      // smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
-//      smTest.simulationManager.setA2Strategy(true);
+      // NÚMERO DE CICLOS GLOBAL-LOCAL:
+      smTest.simulationManager.setGlobalLocalCycles(2);
+
+      // BOUNDARY CONDITIONS:
+
+      // CAUCHY:
+//      smTest.simulationManager.setKappaCalculation(true);
+//      smTest.simulationManager.setTransferRecovSolution(true);
+
+      // DIRICHLET:
+       smTest.simulationManager.setKappaCalculation(false);
+       smTest.simulationManager.setKappaParameter(1.0e10);
+       smTest.simulationManager.setTransferDiscontinuousStresses(true);
+
+      
+
+      // ATRIBUTOS PARA ESTIMADORES DE ERRO:
+
+      // smTest.simulationManager.setGoalOrientedGlobal(true);
+      // smTest.simulationManager.setTopogicalLocalDomain(true);
+      // smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
+      // smTest.simulationManager.setGeometericalLocalDomain(true);
+      // smTest.simulationManager.setA2Strategy(true);
       // smTest.simulationManager.setA2Gupta(true);
-
-       smTest.simulationManager.setAdaptiveLocalDomain(true);
+      // smTest.simulationManager.setAdaptiveLocalDomain(true);
       // smTest.simulationManager.setAdaptiveDomainGoalOriented(true);
-       smTest.simulationManager.setErrorParam(0.5);
-
-      // MODEL PROBLEM:
-
-      // smTest.simulationManager.setLins2019(true);
-      // smTest.simulationManager.setCisalhamento(true);
-      smTest.simulationManager.setTracao(true);
-
-      smTest.simulationManager.setCrackPropagationSteps(10);
-
-      // GOAL ORIENTED:
-      //
-       smTest.simulationManager.setLocalProblemAdaptivity(true);
+      // smTest.simulationManager.setErrorParam(0.5);
+      // smTest.simulationManager.setOnlyCrackAdaptivity(true);
+      // smTest.simulationManager.setSingleSolve(true);
+      // smTest.simulationManager.setEnrichmentController(0.4);
+      // smTest.simulationManager.setIterMax(2);
+      // smTest.simulationManager.setOneLayerEnrichment(true);
+      // smTest.simulationManager.setLocalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalProblemAdaptivity(true);
       // smTest.simulationManager.setGlobalGoAdaptivity(true);
-      //
-      // smTest.simulationManager.setLinsMinimal1Edge(true);
-      smTest.simulationManager.setOnlyCrackAdaptivity(true);
-      smTest.simulationManager.setSingleSolve(true);
-      smTest.simulationManager.setEnrichmentController(0.4);
-      smTest.simulationManager.setIterMax(2);
-      smTest.simulationManager.setOneLayerEnrichment(true);
 
+      // MODELOS PRÉ-DEFINIDOS - FACILITA A IMPRESSÃO DE RESULTADOS:
+
+      // smTest.simulationManager.setLins2019(true);
+      // smTest.simulationManager.setLinsMinimal1Edge(true);
+      // smTest.simulationManager.setCisalhamento(true);
+       smTest.simulationManager.setTracao(true);
       // LINS 2019:
       if (smTest.simulationManager.isLins2019()) {
         smTest.simulationManager.setImposeAsymptoticSolution(true);
@@ -152,119 +168,33 @@ public class GlobalLocalCrackPropagationPersistence {
 
       }
 
-      // // CISALHAMENTO:
+      // CISALHAMENTO:
       if (smTest.simulationManager.isCisalhamento()) {
         smTest.simulationManager.setMode(3);
 
       }
-      //
-      // // // TRAÇÃO:
+
+      // TRAÇÃO:
       if (smTest.simulationManager.isTracao()) {
-        smTest.simulationManager.setMode(3);
+        smTest.simulationManager.setMode(1);
       }
 
-      // -----------------------------------------------------------------------------
-
-      // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
-
-      smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
-
-      // -----------------------------------------------------------------------------
-
-      // The STOPPING CRITERION for the global-local cycles:
-
-      smTest.simulationManager.setGlobalLocalCycles(2);
-
-      // -----------------------------------------------------------------------------
-
-      // BOUNDARY CONDITIONS:
-
-      System.out.println("CAUCHY");
-      smTest.simulationManager.setKappaCalculation(true);
-      smTest.simulationManager.setTransferRecovSolution(true);
-
-      // smTest.simulationManager.setKappaCalculation(false);
-      // smTest.simulationManager.setKappaParameter(1.0e10);
-      // smTest.simulationManager.setTransferDiscontinuousStresses(true);
-
-      // -----------------------------------------------------------------------------
-
+   // MALHA LOCAL:
       if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
         smTest.simulationManager.setDivisionsNumber(3);
       } else {
         smTest.simulationManager.setDivisionsNumber(2);
       }
+      
+//      NÚMERO DE PASSOS DE PROPAGAÇÃO:
+      smTest.simulationManager.setCrackPropagationSteps(3);
 
-      // CRACK PROPAGATION
+      // -----------------------------------------------------------------------------
+
+      // INFORMAÇÕES DA TRINCA:
 
       double interactIntegRadiusMultiplier = 2.0;
-
-      smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone");
-
-      if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
-
-        if (smTest.global.getElementsList().size() == 55) {
-          interactIntegRadiusMultiplier = 1.5;
-          smTest.simulationManager.setErrorParam(0.8);
-
-        } else if (smTest.global.getElementsList().size() == 495) {
-          interactIntegRadiusMultiplier = 4.5;
-          if (smTest.simulationManager.isGeometericalLocalDomain()) {
-            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_3Layers");
-          }
-
-        } else if (smTest.global.getElementsList().size() == 275) {
-          interactIntegRadiusMultiplier = 3.0;
-          if (smTest.simulationManager.isGeometericalLocalDomain()) {
-            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-          }
-        } else if (smTest.global.getElementsList().size() == 1175) {
-          interactIntegRadiusMultiplier = 8.0;
-        }
-      }
-
-      else {
-
-        // 10X10
-        if (smTest.global.getElementsList().size() == 100) {
-          interactIntegRadiusMultiplier = 3.0;
-          smTest.simulationManager.setErrorParam(0.8);
-        }
-        // 20X20
-        else if (smTest.global.getElementsList().size() == 400) {
-          interactIntegRadiusMultiplier = 6.0;
-
-          if (smTest.simulationManager.isGeometericalLocalDomain()) {
-            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
-          } else {
-
-            if (!smTest.simulationManager.getLinsMinimal1Edge()) {
-              smTest.simulationManager.setRadiusMesh20(true);
-            }
-
-          }
-
-        }
-
-        // 40X40
-        else if (smTest.global.getElementsList().size() == 1600) {
-          interactIntegRadiusMultiplier = 12.0;
-          if (smTest.simulationManager.isGeometericalLocalDomain()) {
-            smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layers");
-          } else {
-
-            if (!smTest.simulationManager.getLinsMinimal1Edge()) {
-              smTest.simulationManager.setRadiusMesh40(true);
-            }
-
-          }
-
-        }
-      }
-      System.out.println("\n Radius mult = " + interactIntegRadiusMultiplier);
       smTest.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
-
-      smTest.simulationManager.setEvaluationModel("Local");
 
       String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
       smTest.simulationManager.setDiscontinuityType(discontinuityType);
@@ -272,6 +202,7 @@ public class GlobalLocalCrackPropagationPersistence {
       String label = "D1";
       smTest.simulationManager.setDiscontinuityLabel(label);
 
+      // Modo I: 1; Modo misto: 3
       int fracModes = 3;
 
       if (smTest.simulationManager.isLins2019()) {
@@ -283,7 +214,6 @@ public class GlobalLocalCrackPropagationPersistence {
       } else if (smTest.simulationManager.isTracao()) {
         fracModes = 3;
       }
-
       smTest.simulationManager.setFracModes(fracModes);
 
       int singleOrDoubleCrackTip = 1;
@@ -293,11 +223,8 @@ public class GlobalLocalCrackPropagationPersistence {
       boolean subdivisionIntegration = true;
       smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
-      // GFEM Analysis
-      boolean gfemAnalysis = false;
-      smTest.simulationManager.setGfemAnalysis(gfemAnalysis);
-
-      // ------------------------------------------- MUDAR AQUI:
+      // ACRESCENTAR ESSAS INFORMAÇÕES SE FOR TESTAR UM MODELO DIFERENTE DE
+      // TRAÇÃO, CISALHAMENTO OU LINS:
 
       if (smTest.simulationManager.isCisalhamento()) {
 
@@ -323,7 +250,7 @@ public class GlobalLocalCrackPropagationPersistence {
         double enrichmentRadius = 1.75;
         smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
-         smTest.simulationManager.setGeometricalEnrichment(true);
+        smTest.simulationManager.setGeometricalEnrichment(true);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
@@ -353,20 +280,20 @@ public class GlobalLocalCrackPropagationPersistence {
 
         smTest.simulationManager.setInitialFirstTheta(firstTheta);
 
-        IPoint3d secondPoint = new IPoint3d(1.38, 8.0, 0.0);
+        IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
         smTest.simulationManager.setInitialSecondPoint(secondPoint);
 
         double secondTheta = 0.0;
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
         // Only OD enrichments
-//        smTest.simulationManager.setOnlyODenrichments(true);
-        
-        // // Enrichment radius
-//        double enrichmentRadius = 0.9;
-//        smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+        // smTest.simulationManager.setOnlyODenrichments(true);
 
-//         smTest.simulationManager.setGeometricalEnrichment(true);
+        // // Enrichment radius
+        // double enrichmentRadius = 0.9;
+        // smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+        // smTest.simulationManager.setGeometricalEnrichment(true);
 
         smTest.simulationManager.setCrackIncrement(0.21);
 
@@ -384,7 +311,9 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setMeshRefinementType("TransfiniteMapping");
 
       // TRUE FOR MIXED MODE
-      smTest.simulationManager.setConvergencekII(true);
+      if (smTest.simulationManager.getFracModes() == 3) {
+        smTest.simulationManager.setConvergencekII(true);
+      }
 
       // Label
       smTest.simulationManager.setLocalLabel("GfemModel");
@@ -413,7 +342,8 @@ public class GlobalLocalCrackPropagationPersistence {
       deg.setLabel("deg");
       smTest.simulationManager.setLocalDegeneration(deg);
 
-      // Enrichment
+      // Enriquecimentos a serem adicionados a todos os nós do problema local:
+
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
       // EnrichmentType enrich = new PolynomialEnrichment();
@@ -531,33 +461,6 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Running tests
       smTest.testGlobalLocal();
-
-      //
-      // System.out.println("1 ARESTA + ADAP CRACK");
-      // // 1 aresta + poly adap:
-      // smTest.simulationManager.setLinsMinimal1Edge(true);
-      //
-      //
-      // smTest.simulationManager.setLocalProblemAdaptivity(true);
-      // smTest.simulationManager.setCoupledAdaptivity(true);
-      // smTest.simulationManager.setCrackFunctionsAdaptivity(true);
-      // smTest.simulationManager.setSingleSolve(true);
-      // // // smTest.simulationManager.setLatexFigures(true);
-      // smTest.simulationManager.setEnrichmentController(0.8);
-      // smTest.simulationManager.setIterMax(1);
-      // // smTest.simulationManager.setGlobalErrorTolerance(0.001);
-      // smTest.simulationManager.setMaxPolyOrder(3);
-      // smTest.simulationManager.setOneLayerEnrichment(true);
-      // // // smTest.simulationManager.setMaxOrder(true);
-      // smTest.simulationManager.setMinOrder(true);
-      // // // smTest.simulationManager.setInteractionElementsTest(true);
-      // smTest.simulationManager.setCompleteShapeFunctions(true);
-      // // // smTest.simulationManager.setCompletePolynomials(true);
-      //
-      // ArrayList<EnrichmentType> enrichList = new
-      // ArrayList<EnrichmentType>();
-      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
-      //
 
     }
 
