@@ -380,6 +380,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // SOLVING THE LOCAL PROBLEM
 
       this.solveLocalProblem();
+      ((LocalSetuperGfem) this.localSetuper).calculateStressIntensityFactorsLocalModel();
       if (this.isWriteOutputFile()) {
         sendMessage();
       }

@@ -212,7 +212,7 @@ public class GlobalLocalCrackPropagationPersistence {
           fracModes = 2;
         }
       } else if (smTest.simulationManager.isTracao()) {
-        fracModes = 3;
+        fracModes = 1;
       }
       smTest.simulationManager.setFracModes(fracModes);
 
@@ -345,7 +345,6 @@ public class GlobalLocalCrackPropagationPersistence {
       // Enriquecimentos a serem adicionados a todos os nós do problema local:
 
       ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-      smTest.simulationManager.setLocalEnrichmentsList(enrichList);
       // EnrichmentType enrich = new PolynomialEnrichment();
       // enrich.setLabel("Poly1");
       // ArrayList<Integer> enrichmentParametersX = new
@@ -450,7 +449,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // poly3.setEnrichmentParameters(enrichmentParametersX_3,
       // enrichmentParametersY_3, enrichmentParametersZ_3);
       // enrichList.add(poly3);
-      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
       // -----------------------------------------------------------------------------
 
       smTest.simulationManager.addObserver(p);

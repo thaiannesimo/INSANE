@@ -2701,13 +2701,13 @@ public class LocalSetuperGfem extends LocalSetuper {
     System.out.println("Adding initial notch");
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
-    if (this.simulationManager.getCrackPropagationSteps() > 1) {
-      if (this.simulationManager.getStepNumber() < 2) {
-        simulationManager.setInteractIntegRadiusMultiplier(2.0);
-      } else {
-        simulationManager.setInteractIntegRadiusMultiplier(3.0);
-      }
-    }
+//    if (this.simulationManager.getCrackPropagationSteps() > 1) {
+//      if (this.simulationManager.getStepNumber() < 2) {
+//        simulationManager.setInteractIntegRadiusMultiplier(2.0);
+//      } else {
+//        simulationManager.setInteractIntegRadiusMultiplier(3.0);
+//      }
+//    }
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
