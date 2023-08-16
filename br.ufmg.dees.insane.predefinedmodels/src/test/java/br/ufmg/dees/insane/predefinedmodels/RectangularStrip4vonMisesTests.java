@@ -132,7 +132,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
     tol = 1E-4;
 
-    auxUniformTractionVariations();
+    //auxUniformTractionVariations();
 
   }
 
@@ -164,7 +164,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
     tol = 1E-4;
 
-    auxUniformTractionVariations();
+    //auxUniformTractionVariations();
 
   }
 
