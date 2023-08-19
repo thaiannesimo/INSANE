@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_c\\granulometric_curve_c.db";
+    String url = "jdbc:sqlite:C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_d\\granulometric_curve_d.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_c";
+    String path = "C:\\Users\\saull\\OneDrive\\Documentos\\UFMG\\Ensaios\\evr_size_study\\pilot\\granulometric_curve_d";
     
     /**
      * ========================================================================================================
@@ -83,11 +83,12 @@ public class SuccessiveEVRProcesses {
     Random rand = new Random(); 
     
     double[] particleFractions = {0.30};
-    double[] evrSizeFactorList = {3.5, 4.0, 4.5, 5.0};
+    double[] evrSizeFactorList = {2.0};
     int numberTestPerFraction = 5;
+    
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] classCgList = {"NBRcI"};
+    String[] classCgList = {"NBRdI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
