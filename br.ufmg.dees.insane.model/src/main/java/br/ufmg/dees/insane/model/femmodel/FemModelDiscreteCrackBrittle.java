@@ -115,6 +115,11 @@ public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCr
   private Node[] previousNode;
   private Node[] currentNode;
   private Node[] nextNode;
+  
+  /**
+   * List of elements that at least one node has already gone through the duplication process.
+   */
+  ArrayList<Element> withDuplicateNodeElementList = new ArrayList<Element>();
 
   @Override
   public void init() {
@@ -2041,5 +2046,51 @@ public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCr
   public double getMaxDamageErosion() {
     return this.maxDamageErosion;
   }
+
+@Override
+public void setIsMaxStrainErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setIsMaxPfErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public boolean getIsMaxStrainErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public boolean getIsMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public void setMaxPfErosion(double maxPfErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public double getMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public ArrayList<Element> getWithDuplicateNodeElementList() {
+	return this.withDuplicateNodeElementList;
+}
+
+@Override
+public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
+	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
+}
 
 }

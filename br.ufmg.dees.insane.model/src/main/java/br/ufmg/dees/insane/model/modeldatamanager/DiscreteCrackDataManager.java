@@ -4,22 +4,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfCmBrittleCrackFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.DiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -353,6 +345,10 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      Iterator<Element> it = nodalCloud.iterator();
 	      while (it.hasNext()) {
 	        Element element = it.next();
+	         //setting the current element in a list which contains all the elements with duplicate nodes
+	         if(((DiscreteCrack) this.getModel()).getWithDuplicateNodeElementList().contains(element) == false) {
+	        	((DiscreteCrack) this.getModel()).getWithDuplicateNodeElementList().add(element);
+	         }   
 	        originalElmNode = element.getNode(node.getLabel());
 	        // Duplicando o no
 	        if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
