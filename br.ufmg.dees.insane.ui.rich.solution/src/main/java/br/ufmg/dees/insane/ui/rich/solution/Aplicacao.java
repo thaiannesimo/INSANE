@@ -9,6 +9,7 @@ import java.awt.*;
 public class Aplicacao {
   
   public static void main(String[] args) {
+    
     JFrame frame = new JFrame("Configuração do Banco de Dados");
     frame.setSize(300, 120);
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
