@@ -12,36 +12,74 @@ import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Environment;
 
+/**
+ * Configures Hibernate for either H2 or Derby database.
+ *
+ * <p>This class provides a utility method to obtain a SessionFactory based on the provided database
+ * path and driver.
+ */
 public class HibernateConfig {
+  
+  //SessionFactory instance.
   private static SessionFactory sessionFactory;
 
-  public static SessionFactory getSessionFactory(String dbPath) {
+  public static final String H2 = "H2";
+  public static final String DERBY = "Derby";
+  
+  /**
+   * Retrieves the SessionFactory for a given database path and driver.
+   *
+   * @param dbPath the database path to connect to or create.
+   * @param driver the driver to use, either "H2" or "Derby".
+   * @return the SessionFactory.
+   * @throws IllegalArgumentException if an unsupported driver is provided.
+   */
+  public static SessionFactory getSessionFactory(String dbPath, String driver) {
+    
       if (sessionFactory == null) {
           try {
-              StandardServiceRegistryBuilder registryBuilder = 
-                    new StandardServiceRegistryBuilder();
-
-              Map<String, String> settings = new HashMap<>();
-              settings.put(Environment.DRIVER, "org.h2.Driver");
-              settings.put(Environment.URL, "jdbc:h2:" + dbPath);
-              settings.put(Environment.USER, "sa");
-              settings.put(Environment.PASS, "");
-              settings.put(Environment.DIALECT, "org.hibernate.dialect.H2Dialect");
+              StandardServiceRegistryBuilder registryBuilder = new StandardServiceRegistryBuilder();
+              
+              Map<String, Object> settings = new HashMap<>();
+              
+              // Configure settings based on the driver.
+              switch(driver) {
+                
+                case "H2":
+                  settings.put(Environment.DRIVER, "org.h2.Driver");
+                  settings.put(Environment.URL, "jdbc:h2:" + dbPath + ";DB_CLOSE_DELAY=-1");
+                  settings.put(Environment.DIALECT, "org.hibernate.dialect.H2Dialect");
+                  break;
+                  
+                case "Derby":
+                  settings.put(Environment.DRIVER, "org.apache.derby.jdbc.EmbeddedDriver");
+                  settings.put(Environment.URL, "jdbc:derby:" + dbPath + ";create=true");
+                  settings.put(Environment.DIALECT, "org.hibernate.dialect.DerbyTenSevenDialect");
+                  break;
+                  
+                default:
+                  throw new IllegalArgumentException("Unsupported driver");
+              }
+              
+              // Common settings.
               settings.put(Environment.HBM2DDL_AUTO, "update");
               settings.put(Environment.SHOW_SQL, "false");
-
+              settings.put(Environment.GENERATE_STATISTICS,"true");
+              
               registryBuilder.applySettings(settings);
 
               StandardServiceRegistry registry = registryBuilder.build();
               
               // Adicionar as classe de anotação
-              MetadataSources sources = new MetadataSources(registry)
-                      .addAnnotatedClass(NodeDb.class);
+              MetadataSources sources = new MetadataSources(registry);
+              sources.addAnnotatedClass(NodeDb.class);
 
               Metadata metadata = sources.getMetadataBuilder().build();
               sessionFactory = metadata.getSessionFactoryBuilder().build();
+              
           } catch (Exception e) {
               e.printStackTrace();
+              throw new RuntimeException("Failed to establish a session factory", e);
           }
       }
       return sessionFactory;

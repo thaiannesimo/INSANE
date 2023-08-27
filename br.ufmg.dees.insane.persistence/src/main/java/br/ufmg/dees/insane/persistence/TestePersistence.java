@@ -9,33 +9,37 @@ public class TestePersistence {
 
   public static void main(String[] args) {
       
-  
-          String dbPath = "c://temp//testeH2_3";
-          Random r = new Random();
-          long initTime = System.currentTimeMillis();
-          
-          Session session = HibernateConfig.getSessionFactory(dbPath).openSession();
-          Transaction transaction = session.beginTransaction();
-  
-          for (int i = 0; i < 60000; i++) {
-            
-            NodeDb  no = new NodeDb();
-            no.setId(i+1);
-            no.setX(r.nextDouble());
-            no.setY(r.nextDouble());
-            no.setZ(r.nextDouble());
-            session.save(no);
-          }
+    // Testando a performasse do H2
+    String dbPath [] = {"c://temp//Derby", "c://temp//testeH2"};
+    String drives [] = {HibernateConfig.DERBY, HibernateConfig.H2};
+    Random r = new Random();
+    long endTime;
+    long initTime;
+    
+    for (int i = 0; i < dbPath.length; i++) {
+      
+      initTime = System.currentTimeMillis();
+      Session session = HibernateConfig.getSessionFactory(dbPath[i], drives[i]).openSession();
+      Transaction transaction = session.beginTransaction();
+      
+      for (int j = 0; j < 60000; j++) {
+        
+        NodeDb  no = new NodeDb();
+        no.setId(j+1);
+        no.setX(r.nextDouble());
+        no.setY(r.nextDouble());
+        no.setZ(r.nextDouble());
+        session.save(no);
+      }
 
-          transaction.commit();
-          long endTime = System.currentTimeMillis();
-          //Pessoa saulo = session.get(Pessoa.class, 10);
-          System.out.println("Concluido em " +  (endTime - initTime) +"ms");
-          session.close();
-  
-  
-  
-
+      transaction.commit();
+      session.close();
+      
+      endTime = System.currentTimeMillis();
+      System.out.println("#####################################################");
+      System.out.println("Análise de performasse do DB " +  dbPath[i]);
+      System.out.println("Tempo de processamento:" +  (endTime - initTime) +"ms");
+    }
   }
 
 }
