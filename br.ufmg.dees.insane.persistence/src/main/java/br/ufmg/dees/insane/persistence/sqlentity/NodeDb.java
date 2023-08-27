@@ -3,8 +3,10 @@ package br.ufmg.dees.insane.persistence.sqlentity;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
+@Table(name="tblNodes")
 public class NodeDb {
   
   @Id
