@@ -13,9 +13,9 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Environment;
 
 public class HibernateConfig {
-  private static SessionFactory sessionFactory;
+  private SessionFactory sessionFactory;
 
-  public static SessionFactory getSessionFactory(String dbPath) {
+  public SessionFactory getSessionFactory(String dbPath) {
       if (sessionFactory == null) {
           try {
               StandardServiceRegistryBuilder registryBuilder = 
@@ -36,7 +36,9 @@ public class HibernateConfig {
               
               // Adicionar as classe de anotação
               MetadataSources sources = new MetadataSources(registry)
-                      .addAnnotatedClass(NodeDb.class);
+                      .addAnnotatedClass(NodeDb.class)
+                      .addAnnotatedClass(StepDb.class)
+                      .addAnnotatedClass(NodeResultDb.class);
 
               Metadata metadata = sources.getMetadataBuilder().build();
               sessionFactory = metadata.getSessionFactoryBuilder().build();
