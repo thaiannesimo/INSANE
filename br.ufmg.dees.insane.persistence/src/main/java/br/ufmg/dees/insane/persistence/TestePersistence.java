@@ -15,11 +15,11 @@ public class TestePersistence {
     Random r = new Random();
     long endTime;
     long initTime;
-    
+    HibernateConfig hibConf  = new HibernateConfig();
     for (int i = 0; i < dbPath.length; i++) {
       
       initTime = System.currentTimeMillis();
-      Session session = HibernateConfig.getSessionFactory(dbPath[i], drives[i]).openSession();
+      Session session = hibConf.getSessionFactory(dbPath[i], drives[i]).openSession();
       Transaction transaction = session.beginTransaction();
       
       for (int j = 0; j < 60000; j++) {

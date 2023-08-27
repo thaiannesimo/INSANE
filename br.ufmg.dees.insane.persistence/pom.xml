@@ -158,9 +158,9 @@
 	<dependency>
 	    <groupId>org.apache.derby</groupId>
 	    <artifactId>derby</artifactId>
-	    <version>10.16.1.1</version>
-	    <scope>test</scope>
+	    <version>10.14.2.0</version>
 	</dependency>
+
 
 	<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
 	<dependency>

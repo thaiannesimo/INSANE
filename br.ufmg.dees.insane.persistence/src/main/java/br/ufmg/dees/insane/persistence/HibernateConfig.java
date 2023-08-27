@@ -17,11 +17,15 @@ import org.hibernate.cfg.Environment;
  *
  * <p>This class provides a utility method to obtain a SessionFactory based on the provided database
  * path and driver.
+ * 
+ * @author Castro, Saulo; Leão, hugo
+ * @since 26.08.2023
+ * @version 1.0
  */
 public class HibernateConfig {
   
   //SessionFactory instance.
-  private static SessionFactory sessionFactory;
+  private SessionFactory sessionFactory;
 
   public static final String H2 = "H2";
   public static final String DERBY = "Derby";
@@ -34,7 +38,7 @@ public class HibernateConfig {
    * @return the SessionFactory.
    * @throws IllegalArgumentException if an unsupported driver is provided.
    */
-  public static SessionFactory getSessionFactory(String dbPath, String driver) {
+  public SessionFactory getSessionFactory(String dbPath, String driver) {
     
       if (sessionFactory == null) {
           try {
@@ -54,7 +58,7 @@ public class HibernateConfig {
                 case "Derby":
                   settings.put(Environment.DRIVER, "org.apache.derby.jdbc.EmbeddedDriver");
                   settings.put(Environment.URL, "jdbc:derby:" + dbPath + ";create=true");
-                  settings.put(Environment.DIALECT, "org.hibernate.dialect.DerbyTenSevenDialect");
+                  settings.put(Environment.DIALECT, "org.hibernate.dialect.DerbyDialect");
                   break;
                   
                 default:
@@ -62,6 +66,7 @@ public class HibernateConfig {
               }
               
               // Common settings.
+              settings.put(Environment.LOG_JDBC_WARNINGS, "true");
               settings.put(Environment.HBM2DDL_AUTO, "update");
               settings.put(Environment.SHOW_SQL, "false");
               settings.put(Environment.GENERATE_STATISTICS,"true");
