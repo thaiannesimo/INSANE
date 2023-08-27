@@ -21,7 +21,7 @@ public class HibernateConfig {
               StandardServiceRegistryBuilder registryBuilder = 
                     new StandardServiceRegistryBuilder();
 
-              Map<String, String> settings = new HashMap<>();
+              Map<String, Object> settings = new HashMap<>();
               settings.put(Environment.DRIVER, "org.h2.Driver");
               settings.put(Environment.URL, "jdbc:h2:" + dbPath);
               settings.put(Environment.USER, "sa");

@@ -23,16 +23,17 @@ public class HibernateUtil {
    * @param dbPath Path of database.
    */
   public static void ClearDatabase(String dbPath) {
+    
     Session session = new HibernateConfig().getSessionFactory(dbPath).openSession();
     Transaction t = session.beginTransaction();
     String sql = "DROP ALL OBJECTS";
-    NativeQuery<?> query = session.createSQLQuery(sql);
+    NativeQuery<?> query = session.createNativeQuery(sql);
     query.executeUpdate();
     t.commit();
     session.close();
-  }
+  };
   
-  /**
+  /**;
    * Close all the connections of the database.
    * @param dbPath Path of database.
    */

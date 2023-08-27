@@ -5,10 +5,8 @@ import br.ufmg.dees.insane.persistence.sqlentity.*;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-
 import java.util.Random;
 
-import javax.persistence.Query;
 
 
 public class TestePersistence {
