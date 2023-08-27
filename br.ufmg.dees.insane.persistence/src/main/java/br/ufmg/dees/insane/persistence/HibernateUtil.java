@@ -22,9 +22,9 @@ public class HibernateUtil {
    * Clear the database.
    * @param dbPath Path of database.
    */
-  public static void ClearDatabase(String dbPath) {
-    
-    Session session = new HibernateConfig().getSessionFactory(dbPath).openSession();
+  public static void ClearDatabase(String dbPath, String driver) {
+        
+    Session session = GetSession(dbPath, driver);
     Transaction t = session.beginTransaction();
     String sql = "DROP ALL OBJECTS";
     NativeQuery<?> query = session.createNativeQuery(sql);
@@ -37,8 +37,8 @@ public class HibernateUtil {
    * Close all the connections of the database.
    * @param dbPath Path of database.
    */
-  public static Session GetSession(String dbPath) {
-    return new HibernateConfig().getSessionFactory(dbPath).openSession();
+  public static Session GetSession(String dbPath, String driver) {
+    return new HibernateConfig(dbPath, driver).getSessionFactory().openSession();
   }
 
   /**

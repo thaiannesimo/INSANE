@@ -15,10 +15,11 @@ public class TestePersistence {
       
   
           String dbPath = "c://temp//testeH2_3";
+          String driver = HibernateConfig.H2;
           
           long initTime = System.currentTimeMillis();
-          HibernateUtil.ClearDatabase(dbPath);
-          Session session = HibernateUtil.GetSession(dbPath);
+          HibernateUtil.ClearDatabase(dbPath, driver);
+          Session session = HibernateUtil.GetSession(dbPath, driver);
           Transaction transaction = session.beginTransaction();
   
           RunTest(session);
