@@ -16,15 +16,22 @@ public class TestePersistence {
   public static void main(String[] args) {
       
   
-          String dbPath = "c://temp//testeDerby";
-          String driver = HibernateConfig.DERBY;
+          String [] dbPath  = {"c://temp//SQLite", "c://temp//H2","c://temp//Derby"};
+          String [] driver = {HibernateConfig.SQLITE, HibernateConfig.H2,HibernateConfig.DERBY};
           
           //HibernateUtil.ClearDatabase(dbPath, driver);
-          Session session = HibernateUtil.GetSession(dbPath, driver);
-          RunTest(session);
-          
-          //Pessoa saulo = session.get(Pessoa.class, 10);
-          session.close();
+          for (int i = 0; i < driver.length; i++) {
+            System.out.println("============================================================");
+            System.out.println("Testando Banco de Dados: " + driver[i]);
+            
+            Session session = HibernateUtil.GetSession(dbPath[i], driver[i]);
+            RunTest(session);
+            
+            //Pessoa saulo = session.get(Pessoa.class, 10);
+            session.close();
+            System.out.println("============================================================");
+          }
+
 
 
   }

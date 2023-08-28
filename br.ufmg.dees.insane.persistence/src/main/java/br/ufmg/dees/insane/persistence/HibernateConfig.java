@@ -29,6 +29,8 @@ public class HibernateConfig {
 
   public static final String H2 = "H2";
   public static final String DERBY = "Derby";
+  public static final String SQLITE = "SQLlite";
+  public static final String Firebird = "Firebird";
   private String drive;
   private String dbPath;
   
@@ -67,6 +69,19 @@ public class HibernateConfig {
                   settings.put(Environment.URL, "jdbc:derby:" + this.dbPath + ";create=true");
                   settings.put(Environment.DIALECT, "org.hibernate.dialect.DerbyDialect");
                   break;
+                  
+                case "SQLlite":
+                  settings.put(Environment.DRIVER, "org.sqlite.JDBC");
+                  settings.put(Environment.URL, "jdbc:sqlite:" + this.dbPath);
+                  settings.put(Environment.DIALECT, "org.hibernate.community.dialect.SQLiteDialect");
+                  break;
+                  
+                case "Firebird":
+                  settings.put(Environment.DRIVER, "org.firebirdsql.jdbc.FBDriver");
+                  settings.put(Environment.URL, "jdbc:firebirdsql:" + this.dbPath);
+                  settings.put(Environment.DIALECT, "org.hibernate.community.dialect.FirebirdDialect");
+                  
+                  break;     
                   
                 default:
                   throw new IllegalArgumentException("Unsupported driver");
