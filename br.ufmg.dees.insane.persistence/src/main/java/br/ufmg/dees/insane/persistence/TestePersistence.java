@@ -5,6 +5,8 @@ import br.ufmg.dees.insane.persistence.sqlentity.*;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+
+import java.util.ArrayList;
 import java.util.Random;
 
 
@@ -14,55 +16,52 @@ public class TestePersistence {
   public static void main(String[] args) {
       
   
-          String dbPath = "c://temp//testeH2_3";
-          String driver = HibernateConfig.H2;
+          String dbPath = "c://temp//testeDerby";
+          String driver = HibernateConfig.DERBY;
           
-          long initTime = System.currentTimeMillis();
-          HibernateUtil.ClearDatabase(dbPath, driver);
+          //HibernateUtil.ClearDatabase(dbPath, driver);
           Session session = HibernateUtil.GetSession(dbPath, driver);
-          Transaction transaction = session.beginTransaction();
-  
           RunTest(session);
-
-          transaction.commit();
-          long endTime = System.currentTimeMillis();
+          
           //Pessoa saulo = session.get(Pessoa.class, 10);
-          System.out.println("Concluido em " +  (endTime - initTime) +"ms");
           session.close();
 
 
   }
   
-  private static void RunTest(Session session) {
+  private static NodeDb[] GetNodes(int nNodes) {
+    NodeDb[] nodes = new NodeDb[nNodes];
     Random r = new Random();
-    
-    int nSteps = 1000;
-    int nNodes = 60000;
-    
-    // Filling steps
-    for(int i = 0; i < nSteps; i++) {
-      StepDb step = new StepDb();
-      step.setId(i);
-      step.setLoadFactor(i*0.0001);
-      session.save(step);
-    }
-    
-    // Filling nodes    
     for (int i = 0; i < nNodes; i++) {
-      NodeDb  no = new NodeDb();
+      NodeDb no = new NodeDb();
       no.setId(i+1);
       no.setX(r.nextDouble());
       no.setY(r.nextDouble());
       no.setZ(r.nextDouble());
-      session.save(no);
+      nodes[i] = no;
     }
-    
-    //Filling results
-    int resultId = 0;
+    return nodes;
+  }
+  
+  private static StepDb[] GetSteps(int nSteps) {
+    StepDb[] steps = new StepDb[nSteps];
     for(int i = 0; i < nSteps; i++) {
-      StepDb step = session.get(StepDb.class, i);
-      for(int j = 0; i < nNodes; i++) {
-        NodeDb node = session.get(NodeDb.class, j+1);
+      StepDb step = new StepDb();
+      step.setId(i);
+      step.setLoadFactor(i*0.0001);
+      steps[i] = step;
+    }
+    return steps;
+  }
+  
+  private static NodeResultDb[] GetResults(NodeDb[] nodes, StepDb[] steps) {
+    NodeResultDb[] results = new NodeResultDb[steps.length * nodes.length];
+    int resultId = 0;
+    Random r = new Random();
+    for(int i = 0; i < steps.length; i++) {
+      StepDb step = steps[i];
+      for(int j = 0; j < nodes.length; j++) {
+        NodeDb node = nodes[j];
         NodeResultDb result = new NodeResultDb();
         result.setId(resultId);
         result.setNode(node);
@@ -70,10 +69,45 @@ public class TestePersistence {
         result.setDisplacementX(r.nextDouble());
         result.setDisplacementY(r.nextDouble());
         result.setDisplacementZ(r.nextDouble());
-        session.save(result);
+        results[resultId] = result;
         resultId++;
       }
     }
+    return results;
+  }
+  
+  
+  private static void RunTest(Session session) {
+    int nSteps = 270;
+    int nNodes = 11629;
+    
+    NodeDb[] nodes = GetNodes(nNodes);
+    StepDb[] steps = GetSteps(nSteps);
+    NodeResultDb[] results = GetResults(nodes, steps);
+    
+    System.out.println("==SALVANDO BANCO DE DADOS==");
+    long startTime = System.currentTimeMillis();
+    
+    Transaction t = session.beginTransaction();
+    // Filling steps
+    for(int i = 0; i < steps.length; i++) {
+      session.save(steps[i]);
+    }
+    
+    // Filling nodes    
+    for (int i = 0; i < nodes.length; i++) {
+      session.save(nodes[i]);
+    }
+    
+    //Filling results
+    for(int i = 0; i < results.length; i++) {
+      session.save(results[i]);
+    }
+    t.commit();
+    
+    long endTime = System.currentTimeMillis();
+    System.out.println("==BANCO DE DADOS SALVO==");
+    System.out.println("Tempo da operação " + (endTime - startTime) + " ms");
   }
 
 }
