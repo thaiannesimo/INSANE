@@ -31,9 +31,9 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femmodel.edge.Edge;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
+import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.DiscreteCrackDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
@@ -197,6 +197,8 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
     // calculating the elements barycenter and which node belongs to which elements
     this.getElementCloud().init();
     //this.getElementNeighborhood().init();
+    DataManagerSetUpEdges edgeDataManager = new DataManagerSetUpEdges(this);
+    edgeDataManager.init();
     if(this.isErosion()) {
     	erosionDataManager = new ErosionDataManager(this);
     	erosionDataManager.init();

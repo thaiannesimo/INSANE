@@ -101,7 +101,8 @@ public class ErosionDataManager extends ModelDataManager implements Cloneable {
     //it analyzes if the element erosion is active or not in the current simulation
     //if (((ContinuousDiscontinuousApproach) this.getModel()).isElementsErosion()) {
       //call the method that removes elements with excessive strain from the model
-      this.removingExcessiveStrainElements();
+      this.removingExcessiveStrainElements(); //implementar corretamente esse método (calcular o primeiro invariante de deformação atrelando 
+      // a um parametro do material --> def crítica) --> ler no xml e setar ou no material ou aqui
       //call the method that removes free elements from the mesh
       this.removingFreeElements();
       ////call the method that removes elements with a high level of degradation

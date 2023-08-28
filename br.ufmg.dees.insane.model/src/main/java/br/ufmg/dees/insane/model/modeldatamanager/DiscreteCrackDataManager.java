@@ -58,15 +58,6 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  private ArrayList<String> nucleationNode;
 
-	  
-	  //***************************************************
-	  private boolean isMaxDamageErosion = false;
-	  private boolean isMaxStrainErosion = false;
-	  private boolean isErosion2 = false;
-	  private boolean cohesion = false;
-	  private double maxStrainErosion = 0.0;
-	  //***************************************************
-
 	  private ArrayList<Element> nodalCloudRedefinition = new ArrayList<Element>();
 	  private ArrayList<Element> nodalNewCloudRedefinition = new ArrayList<Element>();
 
@@ -198,6 +189,10 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
         nextCrackTipsNodes = new Node[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
         referenceAngle = new double[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
         first = new boolean[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
+	    for (int i = 0; i < first.length; i++) {
+		      first[i] = true;
+		    }
+        
 	  	      
 		    } else {
 		    for (int k = 0; k < ((DiscreteCrack) this.getModel()).getNucleationNode().size(); k++) {
@@ -291,6 +286,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
   		        	nextCrackTipsNodes = new Node[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
   		        	referenceAngle = new double[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
   		        	first = new boolean[((DiscreteCrack) this.getModel()).getNucleationNode().size()];
+  		  	    for (int i = 0; i < first.length; i++) {
+  			      first[i] = true;
+  			    }
   		        	this.setSingleCrackBegin(crack);
   		        }
   		          if (crack) {
@@ -416,8 +414,18 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	      if (newElmNode != null) {
 	      // redefinicao das nuvens
-	      cloudRedefinition(nodalCloudRedefinition, node);
-	      cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());
+		  this.boundaryElementsEvaluation(originalElmNode, newElmNode);
+		  if(this.getIncidenceNodes(nodalCloudRedefinition.get(0)).contains(node)) {
+			  node.setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition);  
+			  newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition);    
+		  } else if (this.getIncidenceNodes(nodalNewCloudRedefinition.get(0)).contains(node)) {
+			  newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition);  
+			  node.setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition);  
+		  }
+		  
+		  
+	      cloudRedefinition(nodalCloudRedefinition, node); //avaliar esse método
+	      cloudRedefinition(nodalNewCloudRedefinition, newElmNode.getNode());//avaliar esse método
 	      }
 	      
 	      nodalCloudRedefinition = new ArrayList<Element>();
@@ -651,6 +659,8 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    transformation.setElement(1, 1, c);
 	    transformation.setElement(2, 2, 1.0);
 	    this.transformation = transformation;
+	    
+	    this.nextCrackTipsNodes[index] = nextNode;
 
 	    System.out.println("Next node to duplicate: " + nextNode.getLabel());
 	  }
@@ -754,6 +764,82 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    }
 
 	  }
+	  
+	  public void boundaryElementsEvaluation(ElementNode originalElmNode, ElementNode newElmNode) {
+		  
+		  Iterator<Element> itNodalCloudRedefinition = nodalCloudRedefinition.iterator();
+		  boolean cloudElementBoundary = false;
+		  Element boundaryElement1 = null;
+		  while(itNodalCloudRedefinition.hasNext()) {
+			  Element e = itNodalCloudRedefinition.next();
+			  if(cloudElementBoundary && e.isBoundaryElement()) {
+				  if((this.getIncidenceNodes(e)).contains(nextCrackTipsNodes[0])){//funciona só para uma trinca
+					
+					 int indexOriginalNode = this.getIncidencePosition(boundaryElement1, originalElmNode); 
+					 nodalCloudRedefinition.remove(boundaryElement1);
+					 boundaryElement1.getIncidence().set(indexOriginalNode, newElmNode);
+					 
+					 int indexNewNode = this.getIncidencePosition(e, newElmNode);
+					 nodalNewCloudRedefinition.add(boundaryElement1);
+					 e.getIncidence().set(indexNewNode, originalElmNode);
+					 
+					 break;  
+					 
+					  } else {
+						  
+				  int indexOriginalNode = this.getIncidencePosition(e, originalElmNode);		  
+				  nodalCloudRedefinition.remove(e);
+				  e.getIncidence().set(indexOriginalNode, newElmNode);
+				  
+				  nodalNewCloudRedefinition.add(e);
+				  int indexNewNode = this.getIncidencePosition(boundaryElement1, newElmNode);
+				  boundaryElement1.getIncidence().set(indexNewNode, originalElmNode);
+				  break;
+					  }
+			  }
+			  if(e.isBoundaryElement()) {
+				  cloudElementBoundary = true;
+				  boundaryElement1 = e;
+			  }
+
+		  }
+		  
+		  Iterator<Element> itNewNodalCloudRedefinition = nodalNewCloudRedefinition.iterator();
+		  boolean newCloudElementBoundary = false;
+		  Element newBoundaryElement1 = null;
+		  while(itNewNodalCloudRedefinition.hasNext()) {
+			  Element e = itNewNodalCloudRedefinition.next();
+			  if(newCloudElementBoundary && e.isBoundaryElement()) {
+				  if((this.getIncidenceNodes(e)).contains(nextCrackTipsNodes[0])){//funciona só para uma trinca
+					
+					nodalNewCloudRedefinition.remove(newBoundaryElement1);
+					int indexNewNode = this.getIncidencePosition(newBoundaryElement1, newElmNode);
+					newBoundaryElement1.getIncidence().set(indexNewNode, newElmNode);
+						 
+					nodalCloudRedefinition.add(newBoundaryElement1);
+					int indexOriginalNode = this.getIncidencePosition(e, originalElmNode);
+					e.getIncidence().set(indexOriginalNode, originalElmNode);
+						 
+						 break; 
+				  } else {
+					  
+					  nodalNewCloudRedefinition.remove(e);
+						int indexNewNode = this.getIncidencePosition(e, newElmNode);
+						e.getIncidence().set(indexNewNode, newElmNode);
+							 
+						nodalCloudRedefinition.add(e);
+						int indexOriginalNode = this.getIncidencePosition(newBoundaryElement1, originalElmNode);
+						newBoundaryElement1.getIncidence().set(indexOriginalNode, originalElmNode);
+				  break;
+				  }
+			  }
+			  if(e.isBoundaryElement()) {
+				  newCloudElementBoundary = true;
+				  newBoundaryElement1 = e;
+			  }
+
+		  }
+	  }
 
 	  private IMatrix getRotationMatrix(Node previousNode, Node curretNode) {
 	    double dx = curretNode.getX() - previousNode.getX();
@@ -844,13 +930,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
 	  @SuppressWarnings("unchecked")
 	  private void cloudRedefinition(ArrayList<Element> elmcloudredef, Node node) {
-	    ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
+	    /*ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.ELEMENTS_CLOUD);
 	    for (int i = 0; i < elmcloudredef.size(); i++) {
 	      Element aux = elmcloudredef.get(i);
 	      if (cloud.contains(aux)) {
 	        cloud.remove(aux);
 	      }
-	    }
+	    }*/
 
 	    // verifica se ap�s a redefini��o da nuvem o n� ficou sem elementos asoociados a ele.
 	    // neste caso o n� n�o tem incidencia em elemento nenhum da malha e deve ser removido do modelo
@@ -1517,6 +1603,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    ArrayList<ElementNode> connectedNodes = this.getConnectedNodes(nodalCloud, originalElmNode);
 	    for (int j = 0; j < connectedNodes.size(); j++) {
 	      ElementNode node = connectedNodes.get(j);
+	      
+	      double d_aux = this.getNodalDamageMax(node);
+	      System.out.println("Node: " + node.getNode().getLabel() + " Damage: " + d_aux);
 
 	      if (node.getLabel().equals("400")) {
 	        int i = 0;
@@ -1528,11 +1617,14 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      double deltaAngle = 90.0;
 
 	      double teta = 0.0;
+	      
+	      if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
 	      if (first[index]) {
 	        referenceAngle[index] = angle;
 	        teta = referenceAngle[index];
 	      } else {
 	        teta = referenceAngle[index];
+	      }
 	      }
 
 	      // rever estas compara��es pois teta-deltaangle pode ser negativo
@@ -1550,8 +1642,7 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        teta2 = teta2 + 360.0;
 	      }
 
-	      double d_aux = this.getNodalDamageAverage(node);
-	      System.out.println("Node: " + node.getNode().getLabel() + " Damage: " + d_aux);
+
 
 	      // Defini��o do n� de maior dano
 	      // if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
@@ -2288,6 +2379,32 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	        }
 	    }
 	  }
+	  
+	  
+	  /** This method informs the index of a node in the element incidence
+	   * @param element current element
+	   * @param node node which is necessary to know the position in the incidence
+	   * @return position position of the node in the incidence of the element
+	   */
+	  public int getIncidencePosition(Element element, Node node) {
+	    int position = 0;
+	    int i = 0;
+	    //evaluating the nodes in the incidence of an element
+	    ListIterator<ElementNode> elementNodes = element.getIncidence().listIterator();
+	    while (elementNodes.hasNext()) {
+	      //current node
+	      Node currentNode = elementNodes.next().getNode();
+	      //if the current node is equal to the reference node
+	      if(currentNode.getLabel().equals(node.getLabel())) {
+	        position = i;
+	        break;
+	      }
+	      //if the current node is different to the reference node
+	      i = i + 1;
+	    }
+	    //return the position of the reference node in the current element
+	    return position;
+	  }
 
 	public ElementNode getMaxPfElmNode() {
 		return maxPfElmNode;
@@ -2327,6 +2444,22 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 
   public void setCrackPath(ArrayList<Node> crackPath) {
     this.crackPath = crackPath;
+  }
+  
+  public ArrayList<Node> getIncidenceNodes(Element element){
+	  
+	ArrayList<Node> incidenceNodes = new ArrayList<Node>(element.getIncidence().size());
+	ArrayList<ElementNode> incidenceElmNodes = element.getIncidence();
+	Iterator<ElementNode> iterator = incidenceElmNodes.iterator();
+	
+	while(iterator.hasNext()) {
+		ElementNode elmNode = iterator.next();
+		Node node = elmNode.getNode();
+		incidenceNodes.add(node);
+	}
+	
+	return incidenceNodes;
+	  
   }
 	  
 }

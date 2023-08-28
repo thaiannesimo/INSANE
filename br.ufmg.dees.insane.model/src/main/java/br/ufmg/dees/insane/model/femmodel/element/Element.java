@@ -99,6 +99,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** The label of this Element. */
   private String label;
+  
+  /** This variable informs if one of the edges of the element is part of the model boundary (true) or not (false). */
+  private boolean boundaryElement;
 
   /** The label of this Element. */
   private String info;
@@ -2369,8 +2372,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
    this.elementEdges = elementEdges;
   }
   
-  
-  @Override
+  public boolean isBoundaryElement() {
+	return boundaryElement;
+}
+
+public void setBoundaryElement(boolean boundaryElement) {
+	this.boundaryElement = boundaryElement;
+}
+
+@Override
   public String toString() {
     return "Element [label=" + label + ", info=" + info + ", incidence=" + incidence + ", analysisModel=" + analysisModel + ", globalAnalysisModel=" + globalAnalysisModel + ", constitutiveModel="
         + constitutiveModel + ", shape=" + shape + ", problemDriver=" + problemDriver + ", degenerations=" + degenerations + ", elementValues=" + elementValues + ", isSplit=" + isSplit
