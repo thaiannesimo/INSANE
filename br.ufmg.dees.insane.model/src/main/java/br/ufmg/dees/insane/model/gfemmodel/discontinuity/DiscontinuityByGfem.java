@@ -2622,9 +2622,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-      ((DiscontinuousEnrichment) enrich).setStable(true);
-      enrich = new StableEnrichmentType(enrich);
-      ((StableEnrichmentType) enrich).setK(0.1);
+//      ((DiscontinuousEnrichment) enrich).setStable(true);
+//      enrich = new StableEnrichmentType(enrich);
+//      ((StableEnrichmentType) enrich).setK(0.1);
       if (this.isThisTheFirstCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
@@ -3020,10 +3020,11 @@ public class DiscontinuityByGfem {
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, this.enrich);
-    this.enrichingNodes(nodesToBeEnrichedWithCohesiveCrackTipEnr, this.crackTipEnrich);
     if (this.isPolyEnrActivated) {
       this.enrichingNodes(nodesToBeEnrichedWithPolyEnr, this.polyEnrich);
     }
+    this.enrichingNodes(nodesToBeEnrichedWithCohesiveCrackTipEnr, this.crackTipEnrich);
+
 
   }
 
