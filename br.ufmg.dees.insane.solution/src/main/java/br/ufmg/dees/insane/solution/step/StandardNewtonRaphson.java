@@ -148,6 +148,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
 
+//      long startTime = System.currentTimeMillis();
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -157,17 +158,24 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
+//      long endTime = System.currentTimeMillis();
+
+//      IConsole.println("Assembling Cuu of iteration " + currentIteration + ", step " + stepCount + "took " + (endTime - startTime) + " ms.");
 
       IMatrix originalC = new IMatrix(this.cuu);
-//      if (stepCount == 7) {
-//       double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
-//      IConsole.println("SCN is " + scn);
-//      }
-      
+      // if (stepCount == 7) {
+      // double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+      // IConsole.println("SCN is " + scn);
+      // }
+
       // SparseMatrix originalC = (SparseMatrix) this.cuu;
       // this.getXPXQ();
+//      startTime = System.currentTimeMillis();
       this.getXpAndXq();
-
+//      endTime = System.currentTimeMillis();
+      
+//      IConsole.println("Solving Cuu of iteration " + currentIteration + ", step " + stepCount + " took " + (endTime - startTime) + " ms.");
+      
       is.setIterationCounter(currentIteration);
       double lf;
       if (currentIteration == 1) {
@@ -195,20 +203,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         currentIteration++;
       } else {
-        
-      if (stepCount == 29) {
-        System.out.println("We are here!");
-      }
-        
+
+        if (stepCount == 29) {
+          System.out.println("We are here!");
+        }
+
         // For SparseMatrix:
 
         // double scn = ((SparseMatrix) originalC).getScaledConditionNumber();
         // this.setConditionNumber(scn);
 
         // Computing condition number in G/XFEM Analysis
-        
-//         double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
-//         this.setConditionNumber(scn);
+
+        // double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
+        // this.setConditionNumber(scn);
 
         // IConsole.println("Step converged after " + currentIteration + "
         // iterations.");
