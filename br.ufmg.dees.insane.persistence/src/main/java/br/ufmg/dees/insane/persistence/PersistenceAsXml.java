@@ -8792,6 +8792,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
+//    double startTime = System.currentTimeMillis();
     fillFileFromSolution();
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
@@ -8803,12 +8804,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromIntegrationScheme();
     fillFileFromMaterial();
     fillFileFromDegenerations();
+//    double startTime2 = System.currentTimeMillis();
     if (model instanceof BemModel) {
       fillFileFromBemNodesOutputData();
     } else {
       fillFileFromNodesOutputData();
     }
-
+//    double endTime2 = System.currentTimeMillis();
+//    IConsole.println("Writting xml file from nodes output data took " + (endTime2 - startTime2) + " ms.");
     fillFileFromElementsOutputData();
 
     if (model instanceof GFemModelDiscreteCrack) {
@@ -8821,6 +8824,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
     fillFileFromLoadings();
+//    double endTime = System.currentTimeMillis();
+//    IConsole.println("Writting xml file took " + (endTime - startTime) + " ms.");
   }
 
   /**
