@@ -412,13 +412,13 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	      if (newElmNode != null) {
 	      // redefinicao das nuvens
 		  this.boundaryElementsEvaluation(originalElmNode, newElmNode);
-		  if(this.getIncidenceNodes(nodalCloudRedefinition.get(0)).contains(node)) {
+		 // if(this.getIncidenceNodes(nodalCloudRedefinition.get(0)).contains(node)) {  //REAVALIAR AQUI
 			  node.setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition);  
 			  newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition);    
-		  } else if (this.getIncidenceNodes(nodalNewCloudRedefinition.get(0)).contains(node)) {
+		  /*} else if (this.getIncidenceNodes(nodalNewCloudRedefinition.get(0)).contains(node)) {
 			  newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition);  
 			  node.setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition);  
-		  }
+		  }*/
 		  
 		  
 	      cloudRedefinition(nodalCloudRedefinition, node); //avaliar esse método
@@ -736,9 +736,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
 	    if (cy_rot > coordY_node) {
 	      // remove da incidencia do elemento o n� original e adiciona o novo n�
 	      element.setChangeNode(originalElmNode, newElmNode);
-	      nodalCloudRedefinition.add(element);
+	      nodalNewCloudRedefinition.add(element);//COLOCAR nodalNewCloudRedefiniton AQUI
 	    } else {
-	      nodalNewCloudRedefinition.add(element);
+	      nodalCloudRedefinition.add(element);
 	    }
 
 	  }
