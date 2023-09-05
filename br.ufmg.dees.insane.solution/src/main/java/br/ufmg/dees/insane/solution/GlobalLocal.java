@@ -118,6 +118,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   // If your model contains any crack, please fill this variable with the
   // coordinate of the crack-tip point.
   private IPoint3d crackTipPoint;
+  
+  private int count = 0; /////////////(ACPB)
+  private int glStep = 0; /// step of global local analysis (op.: global = 1, local = 2 , globalEnr = 3) ////// (ACPB)
 
   /** {@inheritDoc} */
   public Assembler getAssembler() {
@@ -161,7 +164,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     this.setChanged();
     this.notifyObservers(this);
   }
-
+  
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
@@ -177,14 +180,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
-
-      // begin - init global elements in GFemElement
-      for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
-        ArrayList<Element> localElements = new ArrayList<Element>();
-        localElements.add(globalAssembler.getModel().getElementsList().get(i));
-        ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
+      this.glStep = 1; ////// (ACPB)
+      
+      if(count == 0) { ////// (ACPB)
+          // begin - init global elements in GFemElement
+          for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
+            ArrayList<Element> localElements = new ArrayList<Element>();
+            localElements.add(globalAssembler.getModel().getElementsList().get(i));
+            ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
+          }
+          // end - creating ArrayList with labels    	  
       }
-      // end - creating ArrayList with labels
 
       sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
       globalAssembler.addLoading(loadCombination);
@@ -307,7 +313,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       System.out.println("\n---------------------------------------------");
       System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
       System.out.println("---------------------------------------------");
-
+      
+      this.iterNumber = glIter + 1 + count;
       if (this.iterNumber > 1) {
         this.eraseGFemGlobalDofs();
       }
@@ -315,7 +322,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int j = 0; j < localAssemblerList.size(); j++) {
         int locNum = j + 1;
         System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
-
+        this.glStep = 2; ////// (ACPB)
+        
         this.setLocalAssembler(localAssemblerList.get(j));
 
         // LOCAL PROBLEM
@@ -483,7 +491,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       // BACK to global solution
       if (globalAssembler.getSizeOfXu() != 0) {
         System.out.println("\n\nSolving Global-Local, 3rd step");
-
+        this.glStep = 3; ////// (ACPB)
+        
         sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
         globalAssembler.addLoading(loadCombination);
         if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
@@ -600,6 +609,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         }
       }
     }
+    
+    count++; ////// (ACPB)
   }
 
   /**
@@ -613,7 +624,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  private IVector getCupXp() throws Exception {
+  protected IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, globalAssembler.getXp());
@@ -633,7 +644,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    *           system.exit)
    */
 
-  private IVector getLocalCupXp() throws Exception {
+  protected IVector getLocalCupXp() throws Exception {
     IMatrix cup = localAssembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, localAssembler.getXp());
@@ -652,7 +663,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  private IVector getCppXp() throws Exception {
+  protected IVector getCppXp() throws Exception {
     IMatrix cpp = globalAssembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, globalAssembler.getXp());
@@ -670,7 +681,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    *           execution when runned by web Service - substitution of
    *           system.exit)
    */
-  private IVector getLocalCppXp() throws Exception {
+  protected IVector getLocalCppXp() throws Exception {
     IMatrix cpp = localAssembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, localAssembler.getXp());
@@ -1884,4 +1895,21 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
     return displacement;
   }
+
+  	public int getIterNumber() {
+		return iterNumber;
+	}
+
+	public void setIterNumber(int iterNumber) {
+		this.iterNumber = iterNumber;
+	}
+	
+	public int getGlStep() {
+		return glStep;
+	  }
+
+	  public void setGlStep(int glStep) {
+		this.glStep = glStep;
+	  }
+ 
 }

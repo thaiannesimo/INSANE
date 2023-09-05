@@ -79,6 +79,7 @@
 				<xs:element minOccurs="0" ref="IterationControlLocal"/>
 				<xs:element minOccurs="0" ref="FinalLoadFactorLocal"/>
 				<xs:element minOccurs="0" ref="EquilibriumTypeLocal"/>
+				<xs:element minOccurs="0" ref="IterativeGlobalLocal" />
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -277,6 +278,30 @@
 	<xs:element name="SubLocalSolverType" type="xs:string"/>
 	<xs:element name="LocalEnrichedNodes" type="xs:string"/>
 	<xs:element name="SubLocalPath" type="xs:string"/>
+	
+	<xs:element name="IterativeGlobalLocal">
+    <xs:complexType>
+      <xs:all>
+		<xs:element minOccurs="0" ref="Type"/>
+      	<xs:element minOccurs="0" ref="RelaxType"/>
+      	<xs:element minOccurs="0" ref="RelaxCoefficient"/>
+      	<xs:element minOccurs="0" ref="IGLTolerance"/>
+      	<xs:element minOccurs="0" ref="GlobalInterfaceElements"/>
+		<xs:element minOccurs="0" ref="GlobalInterfaceNodes"/>
+		<xs:element minOccurs="0" ref="LocalInterfaceElements"/>
+		<xs:element minOccurs="0" ref="LocalInterfaceNodes"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string" />
+  <xs:element name="RelaxType" type="xs:string" />
+  <xs:element name="RelaxCoefficient" type="xs:double" />
+  <xs:element name="IGLTolerance" type="xs:double" />
+  <xs:element name="GlobalInterfaceElements" type="xs:string" />
+  <xs:element name="GlobalInterfaceNodes" type="xs:string" />
+  <xs:element name="LocalInterfaceElements" type="xs:string" />
+  <xs:element name="LocalInterfaceNodes" type="xs:string" />
 
 	<!-- ************************************************************************************************************************** -->	
 	<!-- XML Schema for Model -->

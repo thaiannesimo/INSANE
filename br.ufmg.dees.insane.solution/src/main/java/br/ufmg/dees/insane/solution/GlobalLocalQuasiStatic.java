@@ -632,7 +632,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
    *           (Added by Luciana, 08/07/07, in order to not break the execution
    *           when runned by web Service - substitution of system.exit)
    */
-  private IVector getCupXp() throws Exception {
+  protected IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, globalAssembler.getXp());
@@ -651,7 +651,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
    *           (Added by Luciana, 08/07/07, in order to not break the execution
    *           when runned by web Service - substitution of system.exit)
    */
-  private IVector getLocalCupXp() throws Exception {
+  protected IVector getLocalCupXp() throws Exception {
     IMatrix cup = localAssembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, localAssembler.getXp());
@@ -670,7 +670,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
    *           (Added by Luciana, 08/07/07, in order to not break the execution
    *           when runned by web Service - substitution of system.exit)
    */
-  private IVector getCppXp() throws Exception {
+  protected IVector getCppXp() throws Exception {
     IMatrix cpp = globalAssembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, globalAssembler.getXp());
@@ -688,7 +688,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
    *           (Added by Luciana, 08/07/07, in order to not break the execution
    *           when runned by web Service - substitution of system.exit)
    */
-  private IVector getLocalCppXp() throws Exception {
+  protected IVector getLocalCppXp() throws Exception {
     IMatrix cpp = localAssembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, localAssembler.getXp());

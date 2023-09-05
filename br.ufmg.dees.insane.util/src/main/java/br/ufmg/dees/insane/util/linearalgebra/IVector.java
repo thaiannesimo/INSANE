@@ -243,6 +243,27 @@ public class IVector implements Serializable, Cloneable {
       a++;
     }
   }
+  
+  /**
+   * Sum of vectors vector1 and vector2 and return the result vector
+   * @param vector1
+   * @param vector2
+   * @return result vector
+   */
+  public static final IVector addReturn(IVector vector1, IVector vector2) {
+
+    if (vector1.getSize() != vector2.getSize()) {
+      throw (new MismatchedSizeException());
+    }
+
+    IVector iVec = new IVector(vector1.getSize());
+    for (int i = 0; i < iVec.getSize(); i++) {
+      
+      iVec.setElement(i, vector1.getElement(i) + vector2.getElement(i));
+    }
+    
+    return iVec;
+  }
 
   @Override
   public Object clone() {
