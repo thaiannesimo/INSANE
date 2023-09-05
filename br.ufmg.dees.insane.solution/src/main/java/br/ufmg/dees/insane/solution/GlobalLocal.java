@@ -88,6 +88,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
  * @since June 2011, last modified June 2018
+ * *****
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
 
