@@ -283,6 +283,14 @@ public abstract class Degeneration implements Serializable {
     return this.getMaterialPoint(0).getMaterial();
   }
   
+  /*
+   * Sets a material on this Degeneration.
+   * @param material The material to set.
+   */
+  public void setMaterial(Material material) {
+    this.getMaterialPoint(0).setMaterial(material);
+  }
+  
   
   /**
    * Returns the material list of the degeneration.
