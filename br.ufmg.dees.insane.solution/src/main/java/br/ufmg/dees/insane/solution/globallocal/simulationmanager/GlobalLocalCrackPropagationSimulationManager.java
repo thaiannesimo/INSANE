@@ -3794,7 +3794,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // The initial global problem is solved only in the first step of crack
       // propagation.
-      if (stepNumber == 0) {
+      if (stepNumber == 0) { // stepNumber>0 = solveEnrGlobalModel
 
         this.solveGlobalProblem();
         if (this.isWriteOutputFile()) {

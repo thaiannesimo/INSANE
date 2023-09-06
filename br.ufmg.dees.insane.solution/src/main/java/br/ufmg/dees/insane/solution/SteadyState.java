@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.io.IConsole;
+//(ACPB)import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -250,7 +250,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // IVector desl1 = null;
       // if (this.assembler.getModel() instanceof HpCloudModel) {
       // desl = xuEn;
-      IConsole.println("Displacement parameter = [" + xuEn + "]");
+//(ACPB)      IConsole.println("Displacement parameter = [" + xuEn + "]");
       // desl1 = assembler.getX();
       // IConsole.println("Displacement = [" + desl1 + "]");
       // } else {
@@ -274,14 +274,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
         IVector desl1 = null;
         if (this.assembler.getModel() instanceof HpCloudModel) {
           desl = xuEn;
-          IConsole.println("Displacement parameter = [" + xuEn + "]");
+//(ACPB)          IConsole.println("Displacement parameter = [" + xuEn + "]");
           desl1 = assembler.getX();
-          IConsole.println("Displacement = [" + desl1 + "]");
+//(ACPB)          IConsole.println("Displacement = [" + desl1 + "]");
         } else {
           desl = assembler.getX();
         }
         IVector forc = assembler.getE();
-        IConsole.println("Force = [" + forc + "]");
+//(ACPB)        IConsole.println("Force = [" + forc + "]");
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;

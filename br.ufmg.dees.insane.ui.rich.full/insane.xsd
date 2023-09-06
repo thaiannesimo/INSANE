@@ -74,6 +74,7 @@
         <xs:element minOccurs="0" ref="crackDirectionAngle" />
         <xs:element minOccurs="0" ref="crackModes" />
         <xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier" />
+        <xs:element minOccurs="0" ref="IterativeGlobalLocal" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="optional" /> <!-- For SimulationManager - HM -->
@@ -221,6 +222,30 @@
   <xs:element name="crackModes" type="xs:string" />
   <xs:element name="InteractIntegRadiusMultiplier" type="xs:string" />
 
+  <xs:element name="IterativeGlobalLocal">
+    <xs:complexType>
+      <xs:all>
+		<xs:element minOccurs="0" ref="Type"/>
+      	<xs:element minOccurs="0" ref="RelaxType"/>
+      	<xs:element minOccurs="0" ref="RelaxCoefficient"/>
+      	<xs:element minOccurs="0" ref="IGLTolerance"/>
+      	<xs:element minOccurs="0" ref="GlobalInterfaceElements"/>
+		<xs:element minOccurs="0" ref="GlobalInterfaceNodes"/>
+		<xs:element minOccurs="0" ref="MesoInterfaceElements"/>
+		<xs:element minOccurs="0" ref="MesoInterfaceNodes"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string" />
+  <xs:element name="RelaxType" type="xs:string" />
+  <xs:element name="RelaxCoefficient" type="xs:double" />
+  <xs:element name="IGLTolerance" type="xs:double" />
+  <xs:element name="GlobalInterfaceElements" type="xs:string" />
+  <xs:element name="GlobalInterfaceNodes" type="xs:string" />
+  <xs:element name="MesoInterfaceElements" type="xs:string" />
+  <xs:element name="MesoInterfaceNodes" type="xs:string" />
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->
   <!-- ************************************************************************************************************************** -->

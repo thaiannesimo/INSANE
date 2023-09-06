@@ -456,7 +456,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * @author Humberto Monteiro
    */
   public abstract void setUpEnrichedGlobalProblem();
-
+  
   /**
    * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object.
    * It needs the label of the GLSM (the simple name of the class), the global
@@ -595,6 +595,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
+    
+    //// start (ACPB)
+    // IGLGlobalLocalCrackPropSimulationManager
+    if (glsmType.equals(IGLGlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+      glSimulationManager = new IGLGlobalLocalCrackPropagationSimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    //// end (ACPB)
 
     // GlobalLocalLinearNotNestedIntegration
     if (glsmType.equals(GlobalLocalLinearNotNestedIntegration.class.getSimpleName())) {

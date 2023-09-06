@@ -75,7 +75,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     this.getLocalModelTfmHeds();
 
-    System.out.println("\n Building Local Problem...");
+    System.out.println("\nBuilding Local Problem...");
     localProblemHeds = this.simulationManager.getLocalProblemHeds();
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),

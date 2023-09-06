@@ -51,6 +51,13 @@
       <artifactId>util</artifactId>
       <version>${project.version}</version>
     </dependency>
+    
+   	<!-- Jython dependencies -->
+     <dependency>
+    	<groupId>org.python</groupId>
+    	<artifactId>jython-slim</artifactId>
+    	<version>2.7.3</version>
+	</dependency>
 
   </dependencies>
   
