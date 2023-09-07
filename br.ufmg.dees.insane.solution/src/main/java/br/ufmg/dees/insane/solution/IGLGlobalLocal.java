@@ -1358,6 +1358,7 @@ public class IGLGlobalLocal extends GlobalLocal{
     String txt;
     txt = "\n\n===============    Final Solution  ";
     txt += " ===============";
+    txt += "\nType of strategy: "+ this.type;
     txt += "\nRelaxation type: "+ this.relaxType;
     txt += "\nRelative residue criteria: ";
     txt += String.format("%2.3E", this.iglTolerance).replaceAll(",", ".");
