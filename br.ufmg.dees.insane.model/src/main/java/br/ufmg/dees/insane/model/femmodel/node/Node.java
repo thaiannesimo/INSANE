@@ -54,6 +54,9 @@ import java.util.ListIterator;
 public class Node extends IPoint3d implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  /** This variable informs if a node is included in the model boundary (true) or not (false). */
+  private boolean boundary;
 
   /** The label of this Node. */
   private String label;
@@ -503,7 +506,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
     Node.nodeLabels = nodeLabels;
   }
 
-  @Override
+  public boolean isBoundary() {
+	return boundary;
+}
+
+public void setBoundary(boolean boundary) {
+	this.boundary = boundary;
+}
+
+@Override
   public double[] getCoords() {
     return this.getPoint().getCoords();
   }

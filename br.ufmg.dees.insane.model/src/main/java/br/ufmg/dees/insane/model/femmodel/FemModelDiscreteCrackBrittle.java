@@ -62,36 +62,25 @@ public class FemModelDiscreteCrackBrittle extends FemModel implements DiscreteCr
 
   private ArrayList<UnidimensionalCohesiveElement> elementList = new ArrayList<UnidimensionalCohesiveElement>();
   private ArrayList<Element> elementErosionVerificationList = new ArrayList<Element>();
-  
+
   /**
-   * This integer informs the crack nucleation criteria
-   * 1 - damage
-   * 2 - phase-field
+   * This integer informs the crack nucleation criteria 1 - damage 2 - phase-field
    */
   private int nucleationCriteria;
-  
+
   /**
-<<<<<<< HEAD
-   * This integer informs the degradation calculus method   
-   * 1 - average
-   * 2 - maximum value 
-=======
-   * This integer informs the nucleation strategy
-   * 1 - maximum value
-   * 2 - average 
->>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
+   * This integer informs the nucleation strategy 1 - maximum value 2 - average
    */
   private int nucleationStrategy;
-  
+
   private double maxDamageErosion = 1.0;
-  
-  
-   /**
+
+  /**
    * This parameter informs the limit value that informs a crack nucleation
    */
   private double crackLimitValue;
 
-private int nodalCont = 0;
+  private int nodalCont = 0;
   private int elementCont = 0;
   private ArrayList<Node> crackNodes = new ArrayList<Node>();
   private ArrayList<ElementNode> newNodes = new ArrayList<ElementNode>();
@@ -121,16 +110,21 @@ private int nodalCont = 0;
   private IMatrix transformation;
 
   private double[] referenceAngle = { 90.0 };
-  private boolean[] first = { true }; // vari�vel de controle para inicializa��o do referenceAngle
+  private boolean[] first = { true }; // variavel de controle para inicializacao do referenceAngle
 
   private Node[] previousNode;
   private Node[] currentNode;
   private Node[] nextNode;
+  
+  /**
+   * List of elements that at least one node has already gone through the duplication process.
+   */
+  ArrayList<Element> withDuplicateNodeElementList = new ArrayList<Element>();
 
   @Override
   public void init() {
-    // semelhante ao init() do FemModel com altera��o apenas na vincula��o do modelo
-    // com o elemento
+    // semelhante ao init() do FemModel com alteracao apenas na vinculacao do modelo
+    // com o elemento TriangularDiscreteCrack ou QuadrilateralDiscreteCrack
     this.initKeys();
     ListIterator<Node> it = this.getNodesList().listIterator();
     while (it.hasNext()) {
@@ -167,29 +161,29 @@ private int nodalCont = 0;
     super.update();
 
     if (singleCrack) {
-      // verifica��o com 1 frente de trinca
+      // verificao com 1 frente de trinca
       crackNodes = new ArrayList();
       boolean isCracked = this.nucleation();
       if (isCracked) {
         nodalDuplicationA(crackNodes);
       }
     } else {
-      // verifica��o com m�ltiplas frentes de trinca
+      // verificao com multiplas frentes de trinca
       this.crackNodes = this.nodalCrackDefinition();
       this.nodalDuplication(crackNodes);
     }
 
     if (isMaxDamageErosion) {
-      // eros�o de elementos baseado no dano m�ximo
+      // erosao de elementos baseado no dano maximo
       this.computeElementErosionByMaxDamage();
     }
 
     if (isMaxStrainErosion) {
-      // eros�o de elementos baseado na deforma��o m�xima
+      // erosao de elementos baseado na deformaca maxima
       this.computeElementErosionByMaxStrain();
     }
 
-    // eros�o de elementos "pendurados" por um �nico n�
+    // erosao de elementos "pendurados" por um unico no
     if (isErosion2) {
       this.computeElementErosion2();
     }
@@ -253,7 +247,7 @@ private int nodalCont = 0;
 
   @SuppressWarnings("unchecked")
   public void nodalDuplicationA(ArrayList<Node> crackNodes) throws Exception {
-    // Percorre a lista de n�s trincados (crackNodes)
+    // Percorre a lista de nos trincados (crackNodes)
     Iterator<Node> iterator = crackNodes.iterator();
     int aux_cont = 0;
     while (iterator.hasNext()) {
@@ -261,12 +255,12 @@ private int nodalCont = 0;
       ArrayList<Element> nodalCloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       ElementNode newElmNode = null;
       ElementNode originalElmNode = null;
-      // buscando na nuvem do n� o ElementNode que ser� duplicado
+      // buscando na nuvem do no do ElementNode que sera duplicado
       Iterator<Element> it = nodalCloud.iterator();
       while (it.hasNext()) {
         Element element = it.next();
         originalElmNode = element.getNode(node.getLabel());
-        // Duplicando o n�
+        // Duplicando o no
         if (originalElmNode != null && originalElmNode.getNode().getLabel().equals(node.getLabel())) {
           if (!node.nodeValuesContainsKey("Duplicated") || !(boolean) node.getNodeValues().get("Duplicated")) {
             nodalCont += 1;
@@ -315,7 +309,7 @@ private int nodalCont = 0;
           }
         }
 
-        // adicionando o elemento para a lista de verifica��o da eros�o
+        // adicionando o elemento para a lista de verificacao da erosao
         if (!elementErosionVerificationList.contains(element)) {
           elementErosionVerificationList.add(element);
         }
@@ -336,28 +330,27 @@ private int nodalCont = 0;
     nodesListRedefinition();
   }
 
-  // identifica o pr�ximo n� a ser duplicado
+  // identifica o proximo no a ser duplicado
   @SuppressWarnings("unchecked")
   public void nextNodeDuplicate(ElementNode newElmNode, ElementNode originalElmNode, int index) {
     ArrayList<Element> nodalCloud = (ArrayList<Element>) newElmNode.getNode().getNodeValues().get(Node.CLOUD);
 
-    // definindo a matriz de transforma��o
+    // definindo a matriz de transformacao
     IMatrix rotationMatrix = null;
-    // dire��o de propaga��o segundo a matriz de transforma��o (modelo
-    // constitutivo)
+    // direcao de propagacao segundo a matriz de transformacao (modelo constitutivo)
     if (propagDirection == 1) {
       rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, newElmNode);
     }
-    // dire��o de propaga��o do dano com base no n� vizinho de maior dano
+    // dire��o de propagacao do dano com base no no vizinho de maior dano
     else if (propagDirection == 2) {
       rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
     }
-    // dire��o de propaga��o do dano com base no n� vizinho de maior tens�o
+    // direcao de propagacao do dano com base no no vizinho de maior tensao
     // principal
     else if (propagDirection == 3) {
       rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, newElmNode, index);
     }
-    // dire��o de propaga��o do dano com base na dire��o principal
+    // direcao de propagacao do dano com base na direcao principal
     else if (propagDirection == 4) {
       rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, newElmNode);
     } else {
@@ -388,7 +381,7 @@ private int nodalCont = 0;
       nextNode = null;
 
       ArrayList<ElementNode> conectedNodes = getConnectedNodes(nodalCloud, originalElmNode);
-      // Percorre os n�s do elemento
+      // Percorre os nos do elemento
       for (int j = 0; j < conectedNodes.size(); j++) {
         ElementNode n = conectedNodes.get(j);
         String label = n.getLabel();
@@ -435,8 +428,8 @@ private int nodalCont = 0;
     nucleationNode.set(cont, nextNode.getLabel());
     this.nextNode[cont] = nextNode;
 
-    // Setar aqui a matriz de transformacao baseada nos n�s
-    // Setar tamb�m a matriz previous e current
+    // Setar aqui a matriz de transformacao baseada nos nos
+    // Setar tambem a matriz previous e current
 
     double dx = nextNode.getX() - originalElmNode.getX();
     double dy = nextNode.getY() - originalElmNode.getY();
@@ -493,7 +486,7 @@ private int nodalCont = 0;
   private void incidenceRedefinition(Element element, ElementNode newElmNode, ElementNode originalElmNode, Node previousCrakcTip, Node curretCrakcTip, Node nextCrakcTip) {
     ArrayList<ElementNode> incidence = element.getIncidence();
 
-    // Redefinindo a incidencia apos a duplica��o
+    // Redefinindo a incidencia apos a duplicacao
     // calculando as coordenadas do baricentro do elemento
     // ------------------------------------------------------------------
     double cx = 0.0;
@@ -530,7 +523,7 @@ private int nodalCont = 0;
     }
 
     if (cy_rot > coordY_node) {
-      // remove da incidencia do elemento o n� original e adiciona o novo n�
+      // remove da incidencia do elemento o no original e adiciona o novo no
       element.setChangeNode(originalElmNode, newElmNode);
       nodalCloudRedefinition.add(element);
     } else {
@@ -562,7 +555,7 @@ private int nodalCont = 0;
   private void incidenceRedefinition2(Element element, ElementNode newElmNode, ElementNode originalElmNode, int index) {
     ArrayList<ElementNode> incidence = element.getIncidence();
 
-    // Redefinindo a incidencia apos a duplica��o
+    // Redefinindo a incidencia apos a duplicacao
 
     // calculando as coordenadas do baricentro do elemento
     ///////////////////////////////////////////////////////////////////////////
@@ -583,24 +576,24 @@ private int nodalCont = 0;
     centroidCoords.setElement(2, cz);
     ///////////////////////////////////////////////////////////////////////////
 
-    // definindo a matriz de transforma��o
+    // definindo a matriz de transformacao
     IMatrix rotationMatrix = null;
     ArrayList<Element> nodalCloud = (ArrayList<Element>) originalElmNode.getNode().getNodeValues().get(Node.CLOUD);
-    // dire��o de propaga��o segundo a matriz de transforma��o (modelo
+    // direcao de propagacao segundo a matriz de transformacao (modelo
     // constitutivo)
     if (propagDirection == 1) {
       rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, originalElmNode);
     }
-    // dire��o de propaga��o do dano com base no n� vizinho de maior dano
+    // direcao de propagacao do dano com base no no vizinho de maior dano
     else if (propagDirection == 2) {
       rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, originalElmNode, index);
     }
-    // dire��o de propaga��o do dano com base no n� vizinho de maior tens�o
+    // direcao de propagacao do dano com base no no vizinho de maior tensao
     // principal
     else if (propagDirection == 3) {
       rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, originalElmNode, index);
     }
-    // dire��o de propaga��o do dano com base na dire��o principal
+    // direcao de propagacao do dano com base na direcao principal
     else if (propagDirection == 4) {
       rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, originalElmNode);
     }
@@ -617,7 +610,7 @@ private int nodalCont = 0;
     double coordX_node = newElmNode.getNode().getPoint().getX();
 
     if (cx_rot > coordX_node) {
-      // remove da incidencia do elemento o n� original e adiciona o novo n�
+      // remove da incidencia do elemento o no original e adiciona o novo no
       element.setChangeNode(originalElmNode, newElmNode);
       nodalCloudRedefinition.add(element);
     } else {
@@ -636,8 +629,8 @@ private int nodalCont = 0;
       }
     }
 
-    // verifica se ap�s a redefini��o da nuvem o n� ficou sem elementos asoociados a ele.
-    // neste caso o n� n�o tem incidencia em elemento nenhum da malha e deve ser removido do modelo
+    // verifica se apos a redefinicao da nuvem o no ficou sem elementos asoociados a ele.
+    // neste caso o no nao tem incidencia em elemento nenhum da malha e deve ser removido do modelo
     if (((ArrayList<Element>) node.getNodeValues().get(Node.CLOUD)).isEmpty()) {
       this.getNodesList().remove(node);
     }
@@ -701,7 +694,7 @@ private int nodalCont = 0;
     }
   }
 
-  // percorre a lista de n�s do modelo e adiciona os n�s trincados a
+  // percorre a lista de nos do modelo e adiciona os nos trincados a
   // crackNodes
   public ArrayList<Node> nodalCrackDefinition() {
 
@@ -759,7 +752,7 @@ private int nodalCont = 0;
     ArrayList<Node> newNodelsList = new ArrayList<Node>();
     boolean nextNodeDefined = false;
 
-    // Percorre a lista de n�s trincados (crackNodes)
+    // Percorre a lista de nos trincados (crackNodes)
     Iterator<Node> iterator2 = crackNodes.iterator();
 
     int aux_cont = 0;
@@ -830,21 +823,20 @@ private int nodalCont = 0;
 
         IMatrix rotationMatrix = null;
 
-        // dire��o de propaga��o segundo a matriz de transforma��o (modelo
-        // constitutivo)
+        // direcao de propagacao segundo a matriz de transformacao (modelo constitutivo)
         if (propagDirection == 1) {
           rotationMatrix = getPropagationDirectionByTransformationMatrix(nodalCloud, aux);
         }
-        // dire��o de propaga��o do dano com base no n� vizinho de maior dano
+        // direcao de propagacao do dano com base no no vizinho de maior dano
         else if (propagDirection == 2) {
           rotationMatrix = getPropagationDirectionByMaxDamage(nodalCloud, aux, 0);
         }
-        // dire��o de propaga��o do dano com base no n� vizinho de maior tens�o
+        // direcao de propagacao do dano com base no no vizinho de maior tensao
         // principal
         else if (propagDirection == 3) {
           rotationMatrix = getPropagationDirectionByMaxStress(nodalCloud, aux, 0);
         }
-        // dire��o de propaga��o do dano com base na dire��o principal
+        // direcao de propagacao do dano com base na direcao principal
         else if (propagDirection == 4) {
           rotationMatrix = getPropagationDirectionByPrincipalDirection(nodalCloud, aux);
         }
@@ -856,7 +848,6 @@ private int nodalCont = 0;
         double coordX_node = nodeCoordsRot.getElement(0);
 
         if (cx_rot > coordX_node) {
-          // if (cx > node.getPoint().getX()) {
           element.setNewNode(newElmnode, index);
           if (!contains(newNodelsList, newElmnode.getNode())) {
             newNodelsList.add(newElmnode.getNode());
@@ -868,7 +859,6 @@ private int nodalCont = 0;
           }
 
         } else if (cx_rot < coordX_node) {
-          // } else if (cx < node.getPoint().getX()) {
           newCloudRedefinition.add(element);
           if (!elementErosionVerificationList.contains(element)) {
             elementErosionVerificationList.add(element);
@@ -876,14 +866,14 @@ private int nodalCont = 0;
         }
 
       }
-      // fim: percorre os elementos da nuvem do n�
+      // fim: percorre os elementos da nuvem do no
 
       if (singleCrack && !nextNodeDefined) {
         nextNodeDefined = true;
       }
       newNodes.add(newElmnode);
 
-      // redefini��o das nuvens
+      // redefinicao das nuvens
       ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
       for (int i = 0; i < cloudRedefinition.size(); i++) {
         Element aux = cloudRedefinition.get(i);
@@ -908,14 +898,14 @@ private int nodalCont = 0;
       }
     }
 
-    // adicionando os novos n�s no modelo
+    // adicionando os novos nos no modelo
     for (int i = 0; i < newNodelsList.size(); i++) {
       this.getNodesList().add(newNodelsList.get(i));
       crackNodes.add(newNodelsList.get(i));
     }
   }
 
-  // calcula a eros�o com base na deforma��o m�xima
+  // calcula a erosao com base na deformacao maxima
   public void computeElementErosionByMaxStrain() {
 
     ArrayList<Element> aux_list = new ArrayList<Element>();
@@ -950,7 +940,7 @@ private int nodalCont = 0;
         aux_list.add(elm);
         // ----------------------------------------
 
-        // redefine a nuvem dos n�s que ficaram
+        // redefine a nuvem dos nos que ficaram
         // --------------------------------------------------------------
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
@@ -958,8 +948,8 @@ private int nodalCont = 0;
           nodalCloud.remove(elm);
         }
 
-        // verifica se os n�s associados ao elemento que foi erodido
-        // permaneceram ou deve ser removidos tamb�m
+        // verifica se os nos associados ao elemento que foi erodido
+        // permaneceram ou deve ser removidos tambem
         // --------------------------------------------------------------
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
@@ -973,7 +963,7 @@ private int nodalCont = 0;
       }
 
       // --------------------------------------------------------------
-      // remove os n�s "soltos" (n�s sem elemento)
+      // remove os nos "soltos" (nos sem elemento)
       for (int k = 0; k < removeNodeList.size(); k++) {
         System.out.println("Removendo o n�:" + removeNodeList.get(k).getLabel());
         this.getNodesList().remove(removeNodeList.get(k));
@@ -999,7 +989,7 @@ private int nodalCont = 0;
 
   }
 
-  // calcula a eros�o com base no dano m�ximo
+  // calcula a erosao com base no dano maximo
   public void computeElementErosionByMaxDamage() {
 
     ArrayList<Element> aux_list = new ArrayList<Element>();
@@ -1017,7 +1007,7 @@ private int nodalCont = 0;
           erosion = false;
 
         }
-        System.out.println("N�:" + elmNode.getNode().getLabel() + " Dano:" + d);
+        System.out.println("Node:" + elmNode.getNode().getLabel() + " Dano:" + d);
       }
 
       ArrayList<Node> removeNodeList = new ArrayList<Node>();
@@ -1032,7 +1022,7 @@ private int nodalCont = 0;
         // elementErosionVerificationList.remove(elm);
         // ----------------------------------------
 
-        // redefine a nuvem dos n�s que ficaram
+        // redefine a nuvem dos nos que ficaram
         // --------------------------------------------------------------
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
@@ -1049,8 +1039,8 @@ private int nodalCont = 0;
           // this.removeElementFromCloud(n, elm);
         }
 
-        // verifica se os n�s associados ao elemento que foi erodido
-        // permaneceram ou deve ser removidos tamb�m
+        // verifica se os nos associados ao elemento que foi erodido
+        // permaneceram ou deve ser removidos tambem
         // --------------------------------------------------------------
         for (int k = 0; k < incidence.size(); k++) {
           Node n = incidence.get(k).getNode();
@@ -1069,7 +1059,7 @@ private int nodalCont = 0;
       }
 
       // --------------------------------------------------------------
-      // remove os n�s "soltos" (n�s sem elemento)
+      // remove os nos "soltos" (nos sem elemento)
       for (int k = 0; k < removeNodeList.size(); k++) {
         System.out.println("Removendo o n�:" + removeNodeList.get(k).getLabel());
         if (removeNodeList.get(k).getLabel().equals("118")) {
@@ -1082,7 +1072,7 @@ private int nodalCont = 0;
         Node node = this.getNodesList().get(i1);
         ArrayList<Element> cloud = (ArrayList<Element>) node.getNodeValues().get(Node.CLOUD);
         if (cloud.isEmpty()) {
-          System.out.println("Removendo o n�:" + node.getLabel());
+          System.out.println("Removendo o no:" + node.getLabel());
           if (node.getLabel().equals("118")) {
             int a = 0;
           }
@@ -1306,17 +1296,17 @@ private int nodalCont = 0;
         teta2 = teta2 + 360.0;
       }
 
-      // definição da estratégia de nucleação que pode ser 
+      // definição da estratégia de nucleação que pode ser
       // por média dos valores de dano nos nós, ou simplesmente pelo valor do dano máximo
       double d_aux = 0.0;
-      if(nucleationStrategy==1) {
+      if (nucleationStrategy == 1) {
         d_aux = this.getNodalDamageAverage(node);
-      }else if(nucleationStrategy==2){
+      } else if (nucleationStrategy == 2) {
         d_aux = this.getNodalDamageMax(node);
       } else {
         d_aux = this.getNodalDamageAverage(node);
       }
-      
+
       System.out.println("N�: " + node.getNode().getLabel() + " Dano: " + d_aux);
 
       // Defini��o do n� de maior dano
@@ -1375,39 +1365,38 @@ private int nodalCont = 0;
       }
 
     }
-    
+
     // IF da exceção: caso não tenha sido selecionado nenhum nó,
     // este IF evita que node_direction seja nulo, entretanto pode fazer com que a trinca sofra desvio
-//    if(node_direction==null) {
-//      for (int j = 0; j < connectedNodes.size(); j++) {
-//        ElementNode node = connectedNodes.get(j);
-//                
-//        double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
-//        double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
-//        double angle = getAngle(deltaY, deltaX);
-//                
-//        double d_aux = 0.0;
-//        if(nucleationStrategy==1) {
-//          d_aux = this.getNodalDamageAverage(node);
-//        }else if(nucleationStrategy==2){
-//          d_aux = this.getNodalDamageMax(node);
-//        } else {
-//          d_aux = this.getNodalDamageAverage(node);
-//        }
-//        
-//        // Definicao Nó de maior dano
-//         if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
-//         d = d_aux;
-//         node_direction = node;
-//         aux_angle = angle;
-//         }
-//      }
-//      System.out.println("ZZZZZZZZZZZZZZZZZZZ");
-//    }
-    
+    // if(node_direction==null) {
+    // for (int j = 0; j < connectedNodes.size(); j++) {
+    // ElementNode node = connectedNodes.get(j);
+    //
+    // double deltaY = (node.getPoint().getY() - originalElmNode.getPoint().getY());
+    // double deltaX = (node.getPoint().getX() - originalElmNode.getPoint().getX());
+    // double angle = getAngle(deltaY, deltaX);
+    //
+    // double d_aux = 0.0;
+    // if(nucleationStrategy==1) {
+    // d_aux = this.getNodalDamageAverage(node);
+    // }else if(nucleationStrategy==2){
+    // d_aux = this.getNodalDamageMax(node);
+    // } else {
+    // d_aux = this.getNodalDamageAverage(node);
+    // }
+    //
+    // // Definicao Nó de maior dano
+    // if (d_aux > d && !node.getNode().getLabel().equals(originalElmNode.getNode().getLabel()) && !node.nodeValuesContainsKey("Duplicated")) {
+    // d = d_aux;
+    // node_direction = node;
+    // aux_angle = angle;
+    // }
+    // }
+    // System.out.println("ZZZZZZZZZZZZZZZZZZZ");
+    // }
 
     System.out.println("Nova ponta da trinca: " + node_direction.getNode().getLabel() + " Dano: " + d);
-    
+
     if (first[index]) {
       first[index] = false;
     }
@@ -1989,81 +1978,119 @@ private int nodalCont = 0;
     this.maxStrainErosion = maxStrainErosion;
   }
 
+  @Override
+  public void setCohesion(Boolean cohesion) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * This methods sets the integer that informs the nucleation criteria into the model 1 - damage 2 - phase-field
+   * @param nucleationCriteria
+   */
+  public void setNucleationCriteria(int nucleationCriteria) {
+    this.nucleationCriteria = nucleationCriteria;
+  }
+
+  /**
+   * This method return the model crack nucleation criteria 1 - damage 2 - phase-field
+   * @return nucleationCriteria
+   */
+  public int getNucleationCriteria() {
+    return this.nucleationCriteria;
+  }
+
+  /**
+   * This methods sets the way the degradation variable will be calculate <<<<<<< HEAD 1 - average 2 - maximum value ======= 1 - maximum value 2 -
+   * average >>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
+   * @param nucleationStrategy
+   */
+  public void setNucleationStrategy(int nucleationStrategy) {
+    this.nucleationStrategy = nucleationStrategy;
+  }
+
+  /**
+   * This method return the degradation calculus selected 1 - average 2 - maximum value
+   * @return degradationCalculus
+   */
+  public int getNucleationStrategy() {
+    return this.nucleationStrategy;
+  }
+
+  public double getCrackLimitValue() {
+    return crackLimitValue;
+  }
+
+  public void setCrackLimitValue(double crackLimitValue) {
+    this.crackLimitValue = crackLimitValue;
+  }
+
+  @Override
+  public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
+    this.isMaxDamageErosion = isMaxDamageErosion;
+
+  }
+
+  @Override
+  public boolean getIsMaxDamageErosion() {
+    return this.isMaxDamageErosion;
+  }
+
+  @Override
+  public void setMaxDamageErosion(double maxDamageErosion) {
+    this.maxDamageErosion = maxDamageErosion;
+
+  }
+
+  @Override
+  public double getMaxDamageErosion() {
+    return this.maxDamageErosion;
+  }
+
 @Override
-public void setCohesion(Boolean cohesion) {
+public void setIsMaxStrainErosion(boolean isMaxStrainErosion) {
 	// TODO Auto-generated method stub
 	
 }
 
-/** This methods sets the integer that informs the nucleation criteria into the model
- * 1 - damage
- * 2 - phase-field
- * @param nucleationCriteria
- */
-public void setNucleationCriteria(int nucleationCriteria) {
-	this.nucleationCriteria = nucleationCriteria;
-}
-
-/** This method return the model crack nucleation criteria
- * 1 - damage
- * 2 - phase-field
- * @return nucleationCriteria
- */
-public int getNucleationCriteria() {
-	return this.nucleationCriteria;
-}
-
-/** This methods sets the way the degradation variable will be calculate
-<<<<<<< HEAD
-   * 1 - average
-   * 2 - maximum value 
-=======
- * 1 - maximum value
- * 2 - average
->>>>>>> branch 'ContinuousDiscontinuous' of https://git.insane.dees.ufmg.br/insane/insane.git
- * @param nucleationStrategy
- */
-public void setNucleationStrategy(int nucleationStrategy) {
-	this.nucleationStrategy = nucleationStrategy;
-}
-
-/** This method return the degradation calculus selected
-   * 1 - average
-   * 2 - maximum value 
- * @return degradationCalculus
- */
-public int getNucleationStrategy() {
-	return this.nucleationStrategy;
-}
-
-public double getCrackLimitValue() {
-	return crackLimitValue;
-}
-
-public void setCrackLimitValue(double crackLimitValue) {
-	this.crackLimitValue = crackLimitValue;
-}
-
 @Override
-public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
-	this.isMaxDamageErosion = isMaxDamageErosion;
+public void setIsMaxPfErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
 	
 }
 
 @Override
-public boolean getIsMaxDamageErosion() {
-	return this.isMaxDamageErosion;
+public boolean getIsMaxStrainErosion() {
+	// TODO Auto-generated method stub
+	return false;
 }
 
 @Override
-public void setMaxDamageErosion(double maxDamageErosion) {
-	this.maxDamageErosion = maxDamageErosion;
+public boolean getIsMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public void setMaxPfErosion(double maxPfErosion) {
+	// TODO Auto-generated method stub
 	
 }
 
 @Override
-public double getMaxDamageErosion() {
-	return this.maxDamageErosion;
+public double getMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public ArrayList<Element> getWithDuplicateNodeElementList() {
+	return this.withDuplicateNodeElementList;
+}
+
+@Override
+public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
+	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
 }
 
 }

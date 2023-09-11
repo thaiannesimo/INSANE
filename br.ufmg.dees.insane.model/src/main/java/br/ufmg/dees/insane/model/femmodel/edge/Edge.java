@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
  * @author Samuel Penna and Livia Ramos
  *
  */
-public class Edge {
+public class Edge { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME PARA ELEMENTEDGE
 
   /**
    * First node of an edge

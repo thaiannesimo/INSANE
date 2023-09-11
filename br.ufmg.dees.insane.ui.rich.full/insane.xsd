@@ -430,15 +430,17 @@
  <xs:element name="NucleationNode" type="xs:string" />
  <xs:element name="CrackLimitValue" type="xs:double" />
  <xs:element name="MaxDamage" type="xs:string" />
+ <xs:element name="MaxPF" type="xs:string" />
  <xs:element name="MaxStress" type="xs:string" />
  <xs:element name="MaxStrain" type="xs:string" />
 
  <xs:element name="ElementErosion">
     <xs:complexType>
       <xs:sequence>
-        <xs:element maxOccurs="unbounded" ref="MaxDamage" />
-        <xs:element maxOccurs="unbounded" ref="MaxStrain" />
-        <xs:element maxOccurs="unbounded" ref="Erosion2" />
+        <xs:element minOccurs="0" ref="MaxDamage" />
+        <xs:element minOccurs="0" ref="MaxStrain" />
+        <xs:element minOccurs="0" ref="MaxPF" />
+        <xs:element minOccurs="0" ref="Erosion2" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

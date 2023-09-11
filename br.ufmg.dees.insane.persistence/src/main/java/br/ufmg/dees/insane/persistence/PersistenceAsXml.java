@@ -236,6 +236,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
+import br.ufmg.dees.insane.model.femmodel.SDMPFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -524,6 +525,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double maxStrainLimit;
   private boolean isMaxStrainErosion;
   private double maxStrainErosion;
+  private boolean isMaxPfErosion;
+  private double maxPfErosion;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
@@ -1913,6 +1916,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("SDMPFemModel")) {
+            model = new SDMPFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
@@ -2145,13 +2150,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         OMElement strainErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxStrain"));
         if (!(strainErosionElement == null)) {
           text = strainErosionElement.getText().trim();
-          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r"); 
           isMaxStrainErosion = (Boolean.parseBoolean(stk.nextToken()));
           maxStrainErosion = (Double.parseDouble(stk.nextToken()));
-          ((DiscreteCrack) this.model).setMaxStrainErosion(isMaxStrainErosion);
+          ((DiscreteCrack) this.model).setIsMaxStrainErosion(isMaxStrainErosion);
           ((DiscreteCrack) this.model).setMaxStrainErosion(maxStrainErosion);
         }
 
+        
+        OMElement pfErosionElement = elmErosionElement.getFirstChildWithName(new QName(ns, "MaxPF"));
+        if (!(pfErosionElement == null)) {
+          text = pfErosionElement.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+          isMaxPfErosion = (Boolean.parseBoolean(stk.nextToken()));
+          maxPfErosion = (Double.parseDouble(stk.nextToken()));
+          ((DiscreteCrack) this.model).setIsMaxPfErosion(isMaxPfErosion);
+          ((DiscreteCrack) this.model).setMaxPfErosion(maxPfErosion);
+        }
+        
         OMElement erosion2Element = elmErosionElement.getFirstChildWithName(new QName(ns, "Erosion2"));
         if (!(erosion2Element == null)) {
           text = erosion2Element.getText().trim();

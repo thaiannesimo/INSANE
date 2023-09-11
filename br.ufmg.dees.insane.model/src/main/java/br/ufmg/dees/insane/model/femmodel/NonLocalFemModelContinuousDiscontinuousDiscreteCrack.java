@@ -30,10 +30,12 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femmodel.edge.Edge;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
+import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.DiscreteCrackDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 
 /**
@@ -95,9 +97,11 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
    * Data manager that informs if the current node must be duplicated;
    */
   private DiscreteCrackDataManager dataManager;
-  private ElementNode maxDmgElmNode;
+  private ErosionDataManager erosionDataManager;
   private ArrayList<String> nucleationNode = new ArrayList<String>();
+  private boolean isErosion = false;
   private boolean isMaxDamageErosion = false;
+  private boolean isMaxPfErosion = false;
   private boolean isMaxStrainErosion = false;
   private boolean isErosion2 = false;
   private int propagDirection = 1;
@@ -157,6 +161,11 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
    boolean elementsCohesive = false;
    
    private double maxDamageErosion = 1.0;
+   
+   /**
+    * List of elements that at least one node has already gone through the duplication process.
+    */
+   private ArrayList<Element> withDuplicateNodeElementList = new ArrayList<Element>();
 
   /**
    * (non-Javadoc).
@@ -188,6 +197,13 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
     // calculating the elements barycenter and which node belongs to which elements
     this.getElementCloud().init();
     //this.getElementNeighborhood().init();
+    DataManagerSetUpEdges edgeDataManager = new DataManagerSetUpEdges(this);
+    edgeDataManager.init();
+    if(this.isErosion()) {
+    	erosionDataManager = new ErosionDataManager(this);
+    	erosionDataManager.init();
+    	this.setErosionDataManager(erosionDataManager);
+    }
   }
   
   public void startCrackTipsNodes() {
@@ -206,6 +222,9 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
     super.update();
     this.getDataManager().compute();   
     this.setCrackNodes(this.getDataManager().getCrackPath());
+    if(this.isErosion()) {
+    	this.getErosionDataManager().compute();
+    }
   }
 
 	public NodalElementsCloud getElementCloud() {
@@ -224,6 +243,15 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	  this.dataManager = dataManager;
 	}
 	
+	
+	public ErosionDataManager getErosionDataManager() {
+		return erosionDataManager;
+	}
+
+	public void setErosionDataManager(ErosionDataManager erosionDataManager) {
+		this.erosionDataManager = erosionDataManager;
+	}
+
 	public double getCrackLimit() {
 		  return crackLimit;
 		}
@@ -340,10 +368,6 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	    this.nucleationNode = nucleationNode;
 	  }
 
-	  public boolean isMaxDamageErosion() {
-	    return isMaxDamageErosion;
-	  }
-
 	  public void setMaxDamageErosion(boolean isMaxDamageErosion) {
 	    this.isMaxDamageErosion = isMaxDamageErosion;
 	  }
@@ -437,6 +461,17 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	public void setCrackLimitValue(double crackLimitValue) {
 		this.crackLimitValue = crackLimitValue;
 		}
+	
+	public boolean isErosion() {
+		if(this.isMaxDamageErosion || this.isMaxPfErosion || this.isMaxStrainErosion) {
+			isErosion = true;
+		}
+		return isErosion;
+	}
+
+	public void setErosion(boolean isErosion) {
+		this.isErosion = isErosion;
+	}
 
 	@Override
 	public void setIsMaxDamageErosion(boolean isMaxDamageErosion) {
@@ -447,6 +482,14 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
 	@Override
 	public boolean getIsMaxDamageErosion() {
 		return this.isMaxDamageErosion;
+	}
+
+	public boolean isMaxPfErosion() {
+		return isMaxPfErosion;
+	}
+
+	public void setMaxPfErosion(boolean isMaxPfErosion) {
+		this.isMaxPfErosion = isMaxPfErosion;
 	}
 
 	@Override
@@ -467,6 +510,52 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   public void setCrackNodes(ArrayList<Node> crackNodes) {
     this.crackNodes = crackNodes;
   }
+
+@Override
+public void setIsMaxStrainErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setIsMaxPfErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public boolean getIsMaxStrainErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public boolean getIsMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public void setMaxPfErosion(double maxPfErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public double getMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public ArrayList<Element> getWithDuplicateNodeElementList() {
+	return this.withDuplicateNodeElementList;
+}
+
+@Override
+public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
+	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
+}
   
   
 }

@@ -64,8 +64,7 @@ public class BackgroundCommand implements Command {
 
       for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
         if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
-          PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
-              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
+          PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
 
           currentState.getEdgeVisualizable().setColor(Color.WHITE);
           currentState.getEdgeVisualizable().setLabelColor(Color.WHITE);
@@ -73,17 +72,14 @@ public class BackgroundCommand implements Command {
           currentState.getVertexVisualizable().setColor(Color.WHITE);
           currentState.getVertexVisualizable().setLabelColor(Color.WHITE);
 
-          currentState.getCrackPathVisualizable().setColor(Color.BLACK);
-          currentState.getCrackPathVisualizable().setLabelColor(Color.BLACK);
+//          currentState.getCrackPathVisualizable().setColor(Color.BLACK);
+//          currentState.getCrackPathVisualizable().setLabelColor(Color.BLACK);
 
           currentState.setBgcolor(Color.BLACK);
         }
-        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
-            .getViewState().setLimitsHasChanged(true);
-        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
-            .getDrawingArea().recompose();
-        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
-            .getDrawingArea().display();
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState().setLimitsHasChanged(true);
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().display();
       }
 
     } else {
@@ -102,8 +98,8 @@ public class BackgroundCommand implements Command {
           currentState.getVertexVisualizable().setColor(Color.BLACK);
           currentState.getVertexVisualizable().setLabelColor(Color.BLACK);
 
-          currentState.getCrackPathVisualizable().setColor(Color.WHITE);
-          currentState.getCrackPathVisualizable().setLabelColor(Color.WHITE);
+//          currentState.getCrackPathVisualizable().setColor(Color.WHITE);
+//          currentState.getCrackPathVisualizable().setLabelColor(Color.WHITE);
 
           currentState.setBgcolor(Color.WHITE);
         }

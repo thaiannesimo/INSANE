@@ -77,6 +77,11 @@ public class FemModelDiscreteCrackCohesive extends FemModel implements DiscreteC
 	  
 	   private double maxDamageErosion = 1.0;
 	   private boolean isMaxDamageErosion = false;
+	   
+	   /**
+	    * List of elements that at least one node has already gone through the duplication process.
+	    */
+	   ArrayList<Element> withDuplicateNodeElementList = new ArrayList<Element>();
 	  
   private static final long serialVersionUID = 1L;
 
@@ -624,12 +629,6 @@ public void setSingleCrack(boolean isSingle) {
 }
 
 @Override
-public void setMaxStrainErosion(boolean isMaxStrainErosion) {
-	// TODO Auto-generated method stub
-	
-}
-
-@Override
 public void setCohesion(Boolean cohesion) {
 	// TODO Auto-generated method stub
 	
@@ -714,6 +713,58 @@ public void setMaxDamageErosion(double maxDamageErosion) {
 @Override
 public double getMaxDamageErosion() {
 	return this.maxDamageErosion;
+}
+
+@Override
+public void setIsMaxStrainErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public void setIsMaxPfErosion(boolean isMaxStrainErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public boolean getIsMaxStrainErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public boolean getIsMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return false;
+}
+
+@Override
+public double getMaxStrainErosion() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public void setMaxPfErosion(double maxPfErosion) {
+	// TODO Auto-generated method stub
+	
+}
+
+@Override
+public double getMaxPfErosion() {
+	// TODO Auto-generated method stub
+	return 0;
+}
+
+@Override
+public ArrayList<Element> getWithDuplicateNodeElementList() {
+	return this.withDuplicateNodeElementList;
+}
+
+@Override
+public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
+	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
 }
 
 }

@@ -2,17 +2,37 @@ package br.ufmg.dees.insane.model.femmodel;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+
 public interface DiscreteCrack {
+	
+	public ArrayList<Element> getWithDuplicateNodeElementList();
+	
+	void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList);
 
 	void setIsMaxDamageErosion(boolean isMaxDamageErosion);
 	
+	void setIsMaxStrainErosion(boolean isMaxStrainErosion);
+	
+	void setIsMaxPfErosion(boolean isMaxStrainErosion);
+	
 	public boolean getIsMaxDamageErosion();
+	
+	public boolean getIsMaxStrainErosion();
+	
+	public boolean getIsMaxPfErosion();
 	
 	void setMaxDamageErosion(double maxDamageErosion);
 	
 	public double getMaxDamageErosion();
 
 	void setMaxStrainErosion(double maxStrainErosion);
+	
+	public double getMaxStrainErosion();
+	
+	void setMaxPfErosion(double maxPfErosion);
+	
+	public double getMaxPfErosion();
 
 	void setErosion2(boolean isErosion2);
 
@@ -25,8 +45,6 @@ public interface DiscreteCrack {
 	void setNucleationNode(ArrayList<String> nucleationNodes);
 
 	void setSingleCrack(boolean isSingle);
-
-	void setMaxStrainErosion(boolean isMaxStrainErosion);
 
 	void setCohesion(Boolean cohesion);
 	
