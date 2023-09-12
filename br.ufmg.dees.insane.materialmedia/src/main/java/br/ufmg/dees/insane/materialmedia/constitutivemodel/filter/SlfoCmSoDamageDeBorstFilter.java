@@ -321,6 +321,17 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     labels[0] = "LocalEquivalentStrain";
     return labels;
   }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = SlfoCmSoDamageDeBorstFilter.SDAMAGE;
+    labels[0] = SlfoCmSoDamageDeBorstFilter.TDAMAGE;
+    return labels;
+  }
 
   @Override
   public int getNumberOfPreviousVariables() {
