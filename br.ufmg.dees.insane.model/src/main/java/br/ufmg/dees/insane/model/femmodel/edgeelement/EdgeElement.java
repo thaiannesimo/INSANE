@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.femmodel.edge;
+package br.ufmg.dees.insane.model.femmodel.edgeelement;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 
@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
  * @author Samuel Penna and Livia Ramos
  *
  */
-public class Edge { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME PARA ELEMENTEDGE
+public class EdgeElement { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME PARA ELEMENTEDGE
 
   /**
    * First node of an edge
@@ -28,7 +28,7 @@ public class Edge { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME P
    * @param n1 first node of an edge
    * @param n2 second node of an edge
    */
-  public Edge(Node n1, Node n2) {
+  public EdgeElement(Node n1, Node n2) {
     this.n1 = n1;
     this.n2 = n2;
     this.label = n1.getLabel().trim() + "-" + n2.getLabel().trim();
@@ -39,7 +39,7 @@ public class Edge { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME P
    * @param edge informed as parameter
    * @return isEqual true or false
    */
-  public boolean compareTo(Edge edge) {
+  public boolean compareTo(EdgeElement edge) {
     String s1 = n1.getLabel().trim();
     String s2 = n2.getLabel().trim();
 

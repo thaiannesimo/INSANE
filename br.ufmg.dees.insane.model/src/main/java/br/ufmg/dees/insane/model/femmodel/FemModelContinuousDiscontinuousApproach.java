@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.EdgeElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationCrackTipDataManager;
@@ -48,7 +48,7 @@ public class FemModelContinuousDiscontinuousApproach extends FemModel implements
   private static final long serialVersionUID = 1L;
   
   /** This Model's Edges list. */
-  private final ArrayList<Edge> edges = new ArrayList<Edge>();
+  private final ArrayList<EdgeElement> edges = new ArrayList<EdgeElement>();
   
   /**
    * This integer informs the initial size of the node list;
@@ -268,7 +268,7 @@ private int propagationCriterion = 0;
     this.elementNeighborhood = elementNeighborhood;
   }
 
-  public ArrayList<Edge> getEdges() {
+  public ArrayList<EdgeElement> getEdges() {
     return edges;
   }
 

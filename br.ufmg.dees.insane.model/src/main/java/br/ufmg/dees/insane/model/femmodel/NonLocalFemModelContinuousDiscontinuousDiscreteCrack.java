@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.femmodel;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.EdgeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
@@ -79,7 +79,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   private int nucleationStrategy;
   
   /** This Model's Edges list. */
-  private final ArrayList<Edge> edges = new ArrayList<Edge>();
+  private final ArrayList<EdgeElement> edges = new ArrayList<EdgeElement>();
   
   private ArrayList<Node> crackNodes = new ArrayList<Node>();
   
@@ -327,7 +327,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
     this.elementNeighborhood = elementNeighborhood;
   }
 
-  public ArrayList<Edge> getEdges() {
+  public ArrayList<EdgeElement> getEdges() {
     return edges;
   }
 

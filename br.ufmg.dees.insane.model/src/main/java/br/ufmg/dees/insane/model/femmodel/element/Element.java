@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.EdgeElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -134,7 +134,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private HashMap<String, Object> elementValues = new HashMap<String, Object>(11);
   
   /** The edge list of this Element. */
-  private ArrayList<Edge> elementEdges = new ArrayList<Edge>();
+  private ArrayList<EdgeElement> elementEdges = new ArrayList<EdgeElement>();
 
   /**
    * The key for point dual variable (Ex.: Concentrated loads on structural
@@ -2361,14 +2361,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Get the list of edges of an element 
    * @return the list of edges of an element
    */
-  public ArrayList<Edge> getElementEdges() {
+  public ArrayList<EdgeElement> getElementEdges() {
     return elementEdges;
   }
   
   /** Set the list of edges of an element 
    * @param elementEdges
    */
-  public void setElementEdges(ArrayList<Edge> elementEdges) {
+  public void setElementEdges(ArrayList<EdgeElement> elementEdges) {
    this.elementEdges = elementEdges;
   }
   

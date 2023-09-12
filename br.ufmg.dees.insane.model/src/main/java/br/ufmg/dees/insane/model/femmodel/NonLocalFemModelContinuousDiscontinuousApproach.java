@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.femmodel.edge.Edge;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.EdgeElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalDuplicationCrackTipDataManager;
@@ -58,7 +58,7 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
   private int elementListPreviousSize;
   
   /** This Model's Edges list. */
-  private final ArrayList<Edge> edges = new ArrayList<Edge>();
+  private final ArrayList<EdgeElement> edges = new ArrayList<EdgeElement>();
   
   /**
    * Data manager that informs which elements are neighbors of a current element;
@@ -266,7 +266,7 @@ public class NonLocalFemModelContinuousDiscontinuousApproach extends NonLocalFem
     this.elementNeighborhood = elementNeighborhood;
   }
 
-  public ArrayList<Edge> getEdges() {
+  public ArrayList<EdgeElement> getEdges() {
     return edges;
   }
 
