@@ -236,6 +236,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
+import br.ufmg.dees.insane.model.femmodel.NonLocalSDMPFemModel;
 import br.ufmg.dees.insane.model.femmodel.SDMPFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -1918,6 +1919,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new NonLocalFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("SDMPFemModel")) {
             model = new SDMPFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalSDMPFemModel")) {
+            model = new NonLocalSDMPFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {

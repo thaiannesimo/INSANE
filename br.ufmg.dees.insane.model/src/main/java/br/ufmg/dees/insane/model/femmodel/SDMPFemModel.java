@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.IndirectMethodDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.SDMPDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -28,6 +29,8 @@ public class SDMPFemModel extends FemModel implements Serializable {
 
   private SDMPDataManager sdmpDataManager;
   
+  private IndirectMethodDataManager indirectMethod;
+  
   /**
    * (non-Javadoc).
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
@@ -35,12 +38,18 @@ public class SDMPFemModel extends FemModel implements Serializable {
   public void init() {
     // initializing the model
     super.init();
+    
     sdmpDataManager = new SDMPDataManager(this);
+    
+    //indirectMethod = new IndirectMethodDataManager(this);
         
     long tempoInicial = System.currentTimeMillis();
     sdmpDataManager.init6();
+    //indirectMethod.init();
     System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
     System.exit(0);
+    
+    
   }
 
 
