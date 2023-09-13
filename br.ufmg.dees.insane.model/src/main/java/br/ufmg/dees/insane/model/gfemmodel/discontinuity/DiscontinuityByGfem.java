@@ -344,6 +344,16 @@ public class DiscontinuityByGfem {
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnriched, this.enrich);
+    
+    //Provisory
+    
+    EnrichmentType aux = this.model.getEnrichList().get(0);
+    if (aux instanceof StableEnrichmentType){
+      aux = ((StableEnrichmentType) aux).getEnrich();
+    }
+      ((CohesiveCrackTipEnrichment) aux).setDiscontinuity(this);
+      
+   
 
   }
 
@@ -2622,9 +2632,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-//      ((DiscontinuousEnrichment) enrich).setStable(true);
-//      enrich = new StableEnrichmentType(enrich);
-//      ((StableEnrichmentType) enrich).setK(0.1);
+      ((DiscontinuousEnrichment) enrich).setStable(true);
+      enrich = new StableEnrichmentType(enrich);
+      ((StableEnrichmentType) enrich).setK(0.1);
       if (this.isThisTheFirstCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
@@ -4010,6 +4020,9 @@ public class DiscontinuityByGfem {
 
     double newTheta = 0.0;
     double ratio = Math.abs(k_I) / k_II;
+    
+    double cos = (3 * (1/ratio) * (1/ratio) + Math.sqrt(1+8*(1/ratio) * (1/ratio)))/(1+9*(1/ratio) * (1/ratio));
+    double sen = - (1/ratio) * (3 * cos - 1);
     // double r = 1.0 / ratio;
     double tol = 2.0e-6;
     if (Math.abs(k_II) < tol) {

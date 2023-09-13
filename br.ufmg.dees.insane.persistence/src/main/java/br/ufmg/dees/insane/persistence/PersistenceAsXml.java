@@ -8298,7 +8298,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
                 ((CohesiveCrackTipEnrichment) enrich).setInitialPoint(initialPointCoordinates);
-              } 
+              }  // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
+
+                ((CohesiveCrackTipEnrichment) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();

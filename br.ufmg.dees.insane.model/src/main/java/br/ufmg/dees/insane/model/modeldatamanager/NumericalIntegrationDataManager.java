@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q9;
 import br.ufmg.dees.insane.model.femmodel.shape.T10;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.femmodel.shape.T6;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -84,8 +85,10 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
         getSplitRedefinition().setup();
       }
       if (((GFemElementDiscreteCrack) elm).isCrackTipInside()) {
-        getCrackTipRedefinition().setElementToRedefine(elm);
-        getCrackTipRedefinition().setup();
+        getSplitRedefinition().setElementToRedefine(elm);
+        getSplitRedefinition().setup();
+//        getCrackTipRedefinition().setElementToRedefine(elm);
+//        getCrackTipRedefinition().setup();
       }
       }
     }
@@ -139,7 +142,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
       if (enrich instanceof StableEnrichmentType) {
         enrich = enrich.getStableEnrichment();
       }
-      if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof NearTipEnrichment) {
+      if (enrich instanceof CrackEnrichmentMode1 || enrich instanceof CrackEnrichmentMode2 || enrich instanceof NearTipEnrichment || enrich instanceof CohesiveCrackTipEnrichment) {
 
         IPoint3d initialPoint = new IPoint3d();
         initialPoint.setX(enrich.getInitialPoint().get(0));
@@ -147,7 +150,20 @@ public class NumericalIntegrationDataManager extends ModelDataManager {
         initialPoint.setZ(enrich.getInitialPoint().get(2));
         if (ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
           ((GFemElementDiscreteCrack) elm).setCrackTipInside(true);
+          double x;
+          if (elm.getParametricElm().getIncidence().get(1).getX() < elm.getParametricElm().getIncidence().get(2).getX()) {
+            x = elm.getParametricElm().getIncidence().get(1).getX();
+          } else {
+            x = elm.getParametricElm().getIncidence().get(2).getX();
+          }
+          IPoint3d newIntersec = new IPoint3d();
+          newIntersec.setX(x);
+          newIntersec.setY(enrich.getInitialPoint().get(1));
+          newIntersec.setZ(enrich.getInitialPoint().get(2));
+          ((GFemElementDiscreteCrack) elm).setCrackIntersection(newIntersec);
+          if (!(enrich instanceof CohesiveCrackTipEnrichment)) {
           this.getCrackTipRedefinition().setEnrichmentAssociated(enrich);
+          }
           break;
         }
       }
