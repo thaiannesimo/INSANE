@@ -22,7 +22,7 @@ public class StepDb {
   
   @OneToMany
   @JoinColumn(name = "step_id")
-  private Set<NodeResultDb> results;
+  private Set<NodeResult2DDb> results;
 
   public int getId() {
     return id;

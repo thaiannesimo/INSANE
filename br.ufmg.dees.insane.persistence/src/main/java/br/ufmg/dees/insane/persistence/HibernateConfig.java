@@ -100,7 +100,7 @@ public class HibernateConfig {
               // Adicionar as classe de anotação
               MetadataSources sources = new MetadataSources(registry);
               sources.addAnnotatedClass(NodeDb.class);
-              sources.addAnnotatedClass(NodeResultDb.class);
+              sources.addAnnotatedClass(NodeResult2DDb.class);
               sources.addAnnotatedClass(StepDb.class);
 
               Metadata metadata = sources.getMetadataBuilder().build();

@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.persistence.sqlentity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -8,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name="tblNodeResults")
-public class NodeResultDb {
+public class NodeResultPfDb {
   
   @Id
   private int id;
@@ -21,11 +22,8 @@ public class NodeResultDb {
   @JoinColumn(name = "node_id")
   private NodeDb node;
   
-  private double displacementX;
-  
-  private double displacementY;
-  
-  private double displacementZ;
+  @Column(name="phi")
+  private double phi;
 
   public int getId() {
     return id;
@@ -51,30 +49,5 @@ public class NodeResultDb {
     this.node = node;
   }
 
-  public double getDisplacementX() {
-    return displacementX;
-  }
-
-  public void setDisplacementX(double displacementX) {
-    this.displacementX = displacementX;
-  }
-
-  public double getDisplacementY() {
-    return displacementY;
-  }
-
-  public void setDisplacementY(double displacementY) {
-    this.displacementY = displacementY;
-  }
-
-  public double getDisplacementZ() {
-    return displacementZ;
-  }
-
-  public void setDisplacementZ(double displacementZ) {
-    this.displacementZ = displacementZ;
-  }
-  
-  
   
 }

@@ -61,21 +61,20 @@ public class TestePersistence {
     return steps;
   }
   
-  private static NodeResultDb[] GetResults(NodeDb[] nodes, StepDb[] steps) {
-    NodeResultDb[] results = new NodeResultDb[steps.length * nodes.length];
+  private static NodeResult2DDb[] GetResults(NodeDb[] nodes, StepDb[] steps) {
+    NodeResult2DDb[] results = new NodeResult2DDb[steps.length * nodes.length];
     int resultId = 0;
     Random r = new Random();
     for(int i = 0; i < steps.length; i++) {
       StepDb step = steps[i];
       for(int j = 0; j < nodes.length; j++) {
         NodeDb node = nodes[j];
-        NodeResultDb result = new NodeResultDb();
+        NodeResult2DDb result = new NodeResult2DDb();
         result.setId(resultId);
         result.setNode(node);
         result.setStep(step);
         result.setDisplacementX(r.nextDouble());
         result.setDisplacementY(r.nextDouble());
-        result.setDisplacementZ(r.nextDouble());
         results[resultId] = result;
         resultId++;
       }
@@ -90,7 +89,7 @@ public class TestePersistence {
     
     NodeDb[] nodes = GetNodes(nNodes);
     StepDb[] steps = GetSteps(nSteps);
-    NodeResultDb[] results = GetResults(nodes, steps);
+    NodeResult2DDb[] results = GetResults(nodes, steps);
     
     System.out.println("==SALVANDO BANCO DE DADOS==");
     long startTime = System.currentTimeMillis();
