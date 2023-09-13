@@ -134,16 +134,16 @@ public class GFemElementDiscreteCrack extends GFemElement {
       }
     }
 //    if ((this.getLabel().equals("1778")) && isConverged) {
-      if ((this.getLabel().equals("295")) && isConverged) {
+//      if ((this.getLabel().equals("295")) && isConverged) {
 //      if ((this.getLabel().equals("703")) && isConverged) {
-      IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
-      IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
-      IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
-      IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
-      double cMSD = statesVariable1.getElement(1, 1) - statesVariable2.getElement(1, 1);
-      IConsole.println("CMSD is " + cMSD);
-      isConverged = false;
-    }
+//      IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
+//      IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
+//      IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
+//      IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
+//      double cMSD = statesVariable1.getElement(1, 1) - statesVariable2.getElement(1, 1);
+//      IConsole.println("CMSD is " + cMSD);
+//      isConverged = false;
+//    }
   }
 
   /**

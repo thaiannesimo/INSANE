@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -163,6 +164,19 @@ public class IPoint3d implements Serializable, Cloneable {
     this.x = vector.getElement(0);
     this.y = vector.getElement(1);
     this.z = vector.getElement(2);
+  }
+  
+  /**
+   * Constructs and initializes a IPoint3d from an ArrayList of Doubles
+   * 
+   * @param pointCoords
+   *          the ArrayList containing the initialization x y z data
+   */
+  
+  public IPoint3d(ArrayList<Double> pointCoords) {
+    this.x = pointCoords.get(0);
+    this.y = pointCoords.get(1);
+    this.z = pointCoords.get(2);
   }
 
   /**
