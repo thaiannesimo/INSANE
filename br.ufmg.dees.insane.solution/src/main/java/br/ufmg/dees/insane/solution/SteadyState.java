@@ -150,6 +150,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
       
+      System.out.println("Condition number by eigenvalues is: " + cuu.getScaledConditionNumberMatrixByEigenValues());
+      
       //Solving Cuu System
       sel.solveEquations();
          
