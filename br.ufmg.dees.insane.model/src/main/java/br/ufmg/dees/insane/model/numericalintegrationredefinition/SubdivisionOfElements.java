@@ -112,7 +112,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
     int k = 1;
     ListIterator<DiscontinuityByGfem> discList = ((GFemModelDiscreteCrack) this.getModel()).getDiscontinuities().listIterator();
-    if (!((GFemElementDiscreteCrack) this.getElementToRedefine()).getListOfCracks().isEmpty()) {
+//    if (!((GFemElementDiscreteCrack) this.getElementToRedefine()).getListOfCracks().isEmpty()) {
     while (discList.hasNext()) {
       DiscontinuityByGfem discItem = discList.next();
       IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
@@ -131,28 +131,29 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         intersectionPoints.add(intersectionVertex);
         k++;
       }
-    } } else {
-      EnrichmentType aux = ((GFemModelDiscreteCrack) this.getModel()).getEnrichList().get(0);
-      if (aux instanceof StableEnrichmentType){
-        aux = ((StableEnrichmentType) aux).getEnrich();
-      }
-      IPoint3d int1 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getCrackIntersectionPoint());
-      IPoint3d int2 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getInitialPoint());
-      Vertex intersectionVertex = new Vertex();
-      intersectionVertex.setId("I-" + k);
-      intersectionVertex.setCoords(int1);
-      intersectionPoints.add(intersectionVertex);
-      k++;
-      intersectionVertex = new Vertex();
-      intersectionVertex.setId("I-" + k);
-      intersectionVertex.setCoords(int2);
-      intersectionPoints.add(intersectionVertex);
-      k++;
-      intersectionVertex = new Vertex();
-      intersectionVertex.setId("I-" + k);
-      intersectionVertex.setCoords(((GFemElementDiscreteCrack) this.getElementToRedefine()).getCrackIntersection());
-      intersectionPoints.add(intersectionVertex);
-    }
+    } 
+//    } else {
+//      EnrichmentType aux = ((GFemModelDiscreteCrack) this.getModel()).getEnrichList().get(0);
+//      if (aux instanceof StableEnrichmentType){
+//        aux = ((StableEnrichmentType) aux).getEnrich();
+//      }
+//      IPoint3d int1 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getCrackIntersectionPoint());
+//      IPoint3d int2 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getInitialPoint());
+//      Vertex intersectionVertex = new Vertex();
+//      intersectionVertex.setId("I-" + k);
+//      intersectionVertex.setCoords(int1);
+//      intersectionPoints.add(intersectionVertex);
+//      k++;
+//      intersectionVertex = new Vertex();
+//      intersectionVertex.setId("I-" + k);
+//      intersectionVertex.setCoords(int2);
+//      intersectionPoints.add(intersectionVertex);
+//      k++;
+//      intersectionVertex = new Vertex();
+//      intersectionVertex.setId("I-" + k);
+//      intersectionVertex.setCoords(((GFemElementDiscreteCrack) this.getElementToRedefine()).getCrackIntersection());
+//      intersectionPoints.add(intersectionVertex);
+//    }
 
     // adding intersections points to nodes to triangulation on both sides of
     // the crack
