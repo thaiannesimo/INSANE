@@ -1152,6 +1152,14 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 	public void setInitialPoint(ArrayList<Double> initialPoint) {
 		this.initialPoint = initialPoint;
 	}
+	
+  public void setInitialPoint(IPoint3d crackTip) {
+    this.initialPoint = new ArrayList<Double>();
+    this.initialPoint.add(crackTip.getX());
+    this.initialPoint.add(crackTip.getY());
+    this.initialPoint.add(crackTip.getZ());
+    this.initialPoint.trimToSize();
+  }
 
 	/**
 	 * Returns lambda.
@@ -1235,14 +1243,16 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 	@Override
 	public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
 			ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
+	   ArrayList<Double> enrichmentJump = new ArrayList<Double>();
+     enrichmentJump.add(0.0);
+     enrichmentJump.add(0.0);
+		return enrichmentJump;
 	}
 
 	@Override
 	public boolean isThisACohesiveCrackEnrichment() {
 		// TODO Auto-generated method stub
-		return false;
+		return true;
 	}
 
 	public IPoint3d getCrackIntersectionPoint() {
@@ -1252,5 +1262,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 	public void setCrackIntersectionPoint(IPoint3d crackIntersectionPoint) {
 		this.crackIntersectionPoint = crackIntersectionPoint;
 	}
+	
+	
 
 }
