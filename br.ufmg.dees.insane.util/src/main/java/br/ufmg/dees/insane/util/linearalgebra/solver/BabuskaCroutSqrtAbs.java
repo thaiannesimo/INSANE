@@ -17,7 +17,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 public class BabuskaCroutSqrtAbs extends Solver {
 
 	private final double babuskaPerturb = 1e-10;
-	private final double babuskaTol = 1e-7;
+	private final double babuskaTol = 1e-10;
 	private LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
 
 	@Override
