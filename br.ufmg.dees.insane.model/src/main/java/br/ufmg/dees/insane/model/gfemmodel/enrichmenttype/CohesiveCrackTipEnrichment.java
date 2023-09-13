@@ -931,9 +931,9 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // If you would like to use the whole base of functions, excluding the
     // singular ones, uncomment the following lines
 
-    // fI.add(Math.pow(r, 2.0));
-    // fI.add(Math.pow(r, 2.0) * Math.sin(2 * theta));
-    // fI.add(Math.pow(r, 2.0) * Math.cos(2 * theta));
+     fI.add(Math.pow(r, 2.0));
+     fI.add(Math.pow(r, 2.0) * Math.sin(2 * theta));
+     fI.add(Math.pow(r, 2.0) * Math.cos(2 * theta));
 
     fI.trimToSize();
 
@@ -969,12 +969,12 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // If you would like to use the whole base of functions, excluding the
     // singular ones, uncomment the following lines
 
-    // dFdR.add(2 * r);
-    // dFdTheta.add(0.0);
-    // dFdR.add(2 * r * Math.sin(2 * theta));
-    // dFdTheta.add(2 * Math.pow(r, 2) * Math.cos(2 * theta));
-    // dFdR.add(2 * r * Math.cos(2 * theta));
-    // dFdTheta.add(- 2 * Math.pow(r, 2) * Math.sin(2 * theta));
+     dFdR.add(2 * r);
+     dFdTheta.add(0.0);
+     dFdR.add(2 * r * Math.sin(2 * theta));
+     dFdTheta.add(2 * Math.pow(r, 2) * Math.cos(2 * theta));
+     dFdR.add(2 * r * Math.cos(2 * theta));
+     dFdTheta.add(- 2 * Math.pow(r, 2) * Math.sin(2 * theta));
 
     dFdR.trimToSize();
     dFdTheta.trimToSize();
@@ -1002,9 +1002,9 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // If you would like to use the whole base of functions, excluding the
     // singular ones, uncomment the following lines
 
-    // this.functionAtTheNode.add(Math.pow(rI, 2.0));
-    // this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.sin(2 * thetaI));
-    // this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.cos(2 * thetaI));
+     this.functionAtTheNode.add(Math.pow(rI, 2.0));
+     this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.sin(2 * thetaI));
+     this.functionAtTheNode.add(Math.pow(rI, 2.0) * Math.cos(2 * thetaI));
 
     this.functionAtTheNode.trimToSize();
 
@@ -1126,8 +1126,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
   @Override
   public int getAddedDofs() {
-    // return 9;
-     return 6;
+     return 9;
+//     return 6;
 //    return 1;
   }
 
