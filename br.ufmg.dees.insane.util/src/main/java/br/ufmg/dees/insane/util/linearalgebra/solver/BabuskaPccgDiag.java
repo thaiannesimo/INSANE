@@ -29,7 +29,7 @@ public class BabuskaPccgDiag extends Solver {
 
 		// Computation of Condition Number by Eigenvalues
 
-//		System.out.println("Condition number by eigenvalues is: " + kn.getConditionNumberMatrixByEigenValues());
+		System.out.println("Condition number by eigenvalues is: " + kn.getConditionNumberMatrixByEigenValues());
 
 		ke.addPerturbDiag(babuskaPerturb);
 
