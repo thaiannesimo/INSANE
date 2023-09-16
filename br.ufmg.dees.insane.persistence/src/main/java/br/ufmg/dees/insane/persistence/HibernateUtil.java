@@ -1,5 +1,12 @@
 package br.ufmg.dees.insane.persistence;
 
+import com.itextpdf.text.pdf.parser.Path;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
@@ -22,23 +29,22 @@ public class HibernateUtil {
    * Clear the database.
    * @param dbPath Path of database.
    */
-  public static void ClearDatabase(String dbPath, String driver) {
-        
-    Session session = GetSession(dbPath, driver);
-    Transaction t = session.beginTransaction();
-    String sql = "DROP ALL OBJECTS";
-    NativeQuery<?> query = session.createNativeQuery(sql);
-    query.executeUpdate();
-    t.commit();
-    session.close();
+  public static void ClearDatabase(String dbPath) {
+    File db = new File(dbPath);
+    try {
+      Files.deleteIfExists(db.toPath());
+    } catch (IOException e) {
+      System.out.println("It was not possible to clear database. Please verify if it has an oppened connection...");
+      System.exit(0);
+    }
   };
   
   /**;
    * Close all the connections of the database.
    * @param dbPath Path of database.
    */
-  public static Session GetSession(String dbPath, String driver) {
-    return new HibernateConfig(dbPath, driver).getSessionFactory().openSession();
+  public static Session GetSession(String dbPath, String driver, ArrayList<Class<?>> entityClasses) {
+    return new HibernateConfig(dbPath, driver, entityClasses).getSessionFactory().openSession();
   }
 
   /**

@@ -1,24 +1,31 @@
 package br.ufmg.dees.insane.persistence.sqlentity;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.annotations.GenericGenerator;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="tblNodeResults")
+@Table(name="tbl2dNodeResults")
 public class NodeResult2DDb {
   
   @Id
+  @GenericGenerator(name="kaugen" , strategy="increment")
+  @GeneratedValue(generator="kaugen")
   private int id;
   
-  @ManyToOne
+  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY)
   @JoinColumn(name = "step_id")
   private StepDb step;
   
-  @ManyToOne
+  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY)
   @JoinColumn(name = "node_id")
   private NodeDb node;
   

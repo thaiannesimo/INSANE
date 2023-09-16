@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.persistence.sqlentity.*;
 
 import org.hibernate.Session;
@@ -24,7 +25,7 @@ public class TestePersistence {
             System.out.println("============================================================");
             System.out.println("Testando Banco de Dados: " + driver[i]);
             
-            Session session = HibernateUtil.GetSession(dbPath[i], driver[i]);
+            Session session = HibernateUtil.GetSession(dbPath[i], driver[i], getClasses());
             RunTest(session);
             
             //Pessoa saulo = session.get(Pessoa.class, 10);
@@ -114,6 +115,15 @@ public class TestePersistence {
     long endTime = System.currentTimeMillis();
     System.out.println("==BANCO DE DADOS SALVO==");
     System.out.println("Tempo da operação " + (endTime - startTime) + " ms");
+  }
+  
+  public static ArrayList<Class<?>> getClasses(){
+    ArrayList<Class<?>> classList = new ArrayList<Class<?>>();
+    classList.add(NodeDb.class);
+    classList.add(NodeResult2DDb.class);
+    classList.add(StepDb.class);
+    classList.add(NodeResultPfDb.class);
+    return classList;
   }
 
 }
