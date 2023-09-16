@@ -41,8 +41,7 @@ public class TestePersistence {
     NodeDb[] nodes = new NodeDb[nNodes];
     Random r = new Random();
     for (int i = 0; i < nNodes; i++) {
-      NodeDb no = new NodeDb();
-      no.setId(i+1);
+      NodeDb no = new NodeDb(i+1);
       no.setX(r.nextDouble());
       no.setY(r.nextDouble());
       no.setZ(r.nextDouble());

@@ -26,8 +26,7 @@ public class TestePerformance {
       
       for (int j = 0; j < 60000; j++) {
         
-        NodeDb  no = new NodeDb();
-        no.setId(j+1);
+        NodeDb  no = new NodeDb(j+1);
         no.setX(r.nextDouble());
         no.setY(r.nextDouble());
         no.setZ(r.nextDouble());

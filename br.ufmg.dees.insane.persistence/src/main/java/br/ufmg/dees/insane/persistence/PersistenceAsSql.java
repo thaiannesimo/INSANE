@@ -1,62 +1,28 @@
 
 package br.ufmg.dees.insane.persistence;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.StringTokenizer;
-import javax.xml.namespace.QName;
-import org.apache.axiom.om.OMElement;
-import org.apache.poi.ss.formula.eval.NotImplementedException;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.boot.MetadataSources;
-import org.hibernate.boot.registry.StandardServiceRegistry;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-
-import net.bytebuddy.asm.Advice.This;
-
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
+import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
+import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
 import br.ufmg.dees.insane.persistence.sqlentity.StepDb;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+
+import org.apache.poi.ss.formula.eval.NotImplementedException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 public class PersistenceAsSql extends Observable implements Persistence, Observer, Serializable {
   
@@ -76,6 +42,9 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     this.path = path;
     this.name = name;
     HibernateUtil.ClearDatabase(getDbPath());
+  }
+  
+  public void ConfigureDatabaseSession() {
     this.dbSession = HibernateUtil.GetSession(this.getDbPath(), driver, getClasses());
   }
   
@@ -108,6 +77,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     final long startTimeTot = System.currentTimeMillis();
 
     fillNodesFromInputData();
+    fillElementsFromInputData();
     
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -122,14 +92,33 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     while (nodesList.hasNext()) {
       // This node
       Node node = nodesList.next();
-      NodeDb nodeDb = new NodeDb();
-      nodeDb.setId(Integer.parseInt(node.getLabel()));
+      NodeDb nodeDb = new NodeDb(Integer.parseInt(node.getLabel()));
       nodeDb.setX(node.getX());
       nodeDb.setY(node.getY());
       nodeDb.setZ(node.getZ());
       this.dbSession.persist(nodeDb);
     }
     transaction.commit();
+  }
+  
+  private void fillElementsFromInputData() {
+    ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
+    Transaction transaction = this.dbSession.beginTransaction();
+    while (elementList.hasNext()) {
+      // This element
+      Element element = elementList.next();
+      ElementDb elementDb = new ElementDb(Integer.parseInt(element.getLabel()));
+      ListIterator<ElementNode> elementNodes = element.getIncidence().listIterator();
+      while(elementNodes.hasNext()) {
+        ElementNode elementNode = elementNodes.next();
+        ElementNodeDb elementNodeDb = new ElementNodeDb();
+        elementNodeDb.setNode(new NodeDb(Integer.parseInt(elementNode.getLabel())));
+        elementNodeDb.setElement(elementDb);
+        elementDb.getNodes().add(elementNodeDb);
+    }
+    this.dbSession.persist(elementDb);
+    transaction.commit();
+  }
   }
   
   private void fillStep() {
@@ -160,7 +149,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
       Node node = nodesList.next();
       
       NodeResult2DDb result = new NodeResult2DDb();
-      NodeDb nodeDb = this.dbSession.get(NodeDb.class, Integer.parseInt(node.getLabel()));
+      NodeDb nodeDb = new NodeDb(Integer.parseInt(node.getLabel()));
       result.setNode(nodeDb);
       StepDb stepDb = this.dbSession.get(StepDb.class, getStep());
       result.setStep(stepDb);
@@ -188,6 +177,8 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     classList.add(NodeDb.class);
     classList.add(NodeResult2DDb.class);
     classList.add(StepDb.class);
+    classList.add(ElementDb.class);
+    classList.add(ElementNodeDb.class);
     
     if(this.getModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       classList.add(NodeResultPfDb.class);

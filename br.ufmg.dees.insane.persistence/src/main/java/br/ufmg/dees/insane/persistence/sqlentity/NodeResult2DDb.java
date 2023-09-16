@@ -21,11 +21,11 @@ public class NodeResult2DDb {
   @GeneratedValue(generator="kaugen")
   private int id;
   
-  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY)
+  @ManyToOne(targetEntity = StepDb.class, fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "step_id")
   private StepDb step;
   
-  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY)
+  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "node_id")
   private NodeDb node;
   

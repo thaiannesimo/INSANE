@@ -2,14 +2,11 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Font;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Iterator;
 
 import javax.swing.JFileChooser;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.persistence.HibernateUtil;
-import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
 import br.ufmg.dees.insane.persistence.PersistenceAsSql;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -44,12 +41,11 @@ public class RunXmlToSql {
       PersistenceAsSql persistenceAsSql = new PersistenceAsSql(parentPath, name);
       persistenceAsSql.setModel(persistanceAsXml.getModel());
       persistenceAsSql.setSolution(persistanceAsXml.getSolution());
+      persistenceAsSql.ConfigureDatabaseSession();
       
       persistenceAsSql.fillDatabaseByModelInputData();
       
       Assembler a = Assembler.AssemblerFactory.createInstance(persistenceAsSql.getModel(), persistenceAsSql.getSolution().getSolverType(), persistenceAsSql.getSolution().getClass().getSimpleName());
-      
-      ArrayList<Assembler> al = new ArrayList<Assembler>();
       
       a.setModel(persistenceAsSql.getModel());
       persistenceAsSql.getModel().addObserver(persistenceAsSql);
