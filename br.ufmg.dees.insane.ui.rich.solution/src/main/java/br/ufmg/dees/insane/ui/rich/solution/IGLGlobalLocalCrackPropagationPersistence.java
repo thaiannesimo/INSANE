@@ -161,7 +161,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        }
 	        
 	        // NÚMERO DE PASSOS DE PROPAGAÇÃO:
-	        smTest.simulationManager.setCrackPropagationSteps(1); //// <<<<
+	        smTest.simulationManager.setCrackPropagationSteps(2); //// <<<<
 	        
 	        // -----------------------------------------------------------------------------
 

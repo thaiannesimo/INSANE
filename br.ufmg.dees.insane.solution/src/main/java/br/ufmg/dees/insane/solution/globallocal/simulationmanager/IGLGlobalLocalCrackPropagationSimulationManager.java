@@ -86,6 +86,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	private int stepNumber;
 	private boolean nextStep;
 	private boolean firstCycle;
+	private boolean updateRNormRef;
 	
 	private HashMap<String,String> abaqusInfo;
 	private HashMap<String,double[]> u;
@@ -115,7 +116,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	}
 	
 	@Override
-	public void execute() { /// implementar o algoritmo staggered
+	public void execute() { 
 		
 		String exec = ((IGLGlobalLocal) this.solution).getType().toUpperCase();
 		
@@ -126,7 +127,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		break;
 		case ("STAGGERED"):
 			isStaggered = true;
-			this.executeStaggeredIGLGlobalLocal(); //// <<< aqui
+			this.executeStaggeredIGLGlobalLocal(); 
 		break;
 		default:
 			System.out.print("No valid type of IGL-GFEMgl strategy was selected: 'MONOLITHIC' or 'STAGGERED'."); 
@@ -146,7 +147,6 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		
 		this.solveGlobalModel();
 		u = this.getGlobalDisplacements();
-//		this.printDisplacements(u);
 		((IGLGlobalLocal) this.solution).setIglAcceleration(u); //// inicializa igl acceleration
 		fG = this.getGlobalReactions();
 		
@@ -181,6 +181,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 					((LocalSetuperGfem) this.localSetuper).afterLastCycle();
 					
 					nextStep = true;
+					updateRNormRef = true;
 					
 					break;
 				}
@@ -262,6 +263,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 					((LocalSetuperGfem) this.localSetuper).afterLastCycle();
 					
 					nextStep = true;
+					updateRNormRef = true;
 					
 					break;
 				}
@@ -605,6 +607,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	      }else {// iterator > 0
 	    	  ((GlobalSetuperGfem) this.globalSetuper).eraseGlobalLocalDofs();
 	    	  this.solveEnrichedGlobalProblem();
+	    	  ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(); ///
 	    	  
 	    	  if (this.isWriteOutputFile()) {
 		        	sendMessage();
@@ -724,10 +727,12 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	      }     
 	    }
 	    
-	    if(this.rNormRef == 0.0) { // se rNormRef for 0 seta como referencia a norma das reacoes da mesoescala obtida na 1° iteração
+	    if(this.rNormRef == 0.0 || updateRNormRef) { // || updateRNormRef// se rNormRef for 0 seta como referencia a norma das reacoes da mesoescala obtida na 1° iteração
+	    	updateRNormRef = false;
+	    	
 	    	double [] vec = this.hashMapToArray(mesoReactions);
 	    	IVector iVec = new IVector(vec);
-	    	this.rNormRef = iVec.norm();
+	    	this.rNormRef = iVec.norm();    	
 	  	}
 	    
 	    return mesoReactions;    
@@ -1013,7 +1018,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		System.out.println("\n                   Crack Propagation Step " + formatter.format(this.stepNumber + 1));
 		
 		// print extra console
-		String txt = "\n                           Crack Propagation Step ";
+		String txt = "\n                         Crack Propagation Step ";
 		txt += formatter.format(this.stepNumber + 1);
 		IConsole.print(txt);
 		IConsole.setShow(true);		
@@ -1133,8 +1138,9 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	    String rCoefficient = String.format("%1.3f", ((IGLGlobalLocal) this.solution).getRelaxCoefficient()).replaceAll(",", ".");
 	    String tol = String.format("%2.0E", ((IGLGlobalLocal) this.solution).getIglTolerance()).replaceAll(",", ".");
 	    String relaxType = ((IGLGlobalLocal) this.solution).getRelaxType();
+	    String type = ((IGLGlobalLocal) this.solution).getType();
 	    
-	    this.outputFolderPath = d + " " + h + "h" + m + "m" + s + "s" + " - " + tol + " - " + relaxType + " - " + rCoefficient +"\\";
+	    this.outputFolderPath = d + " " + h + "h" + m + "m" + s + "s" + " - " + type + " - " + tol + " - " + relaxType + " - " + rCoefficient +"\\";
 	    
 	    this.inputFolderPath = outputFolderPath + "Input files";
 	    this.tempFolderPath = outputFolderPath + "temp";
