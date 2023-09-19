@@ -1506,16 +1506,16 @@ public class SDMPDataManager extends ModelDataManager {
 
 	private static ArrayList<Double> diametersGeneration() {
 
-		double AreaAgregado = 1600;
+		double AreaAgregado = 6000;
 		double[] dminan = new double[4];
-		// dminan[0] = 9.5;
-		// dminan[1] = 19.0;
-		// dminan[2] = 25.0;
-		// dminan[3] = 37.5;
-		dminan[0] = 4.75;
-		dminan[1] = 6.3;
-		dminan[2] = 9.5;
-		dminan[3] = 12.5;
+		 dminan[0] = 9.5;
+		dminan[1] = 19.0;
+		dminan[2] = 25.0;
+		dminan[3] = 37.5;
+		//dminan[0] = 4.75;
+		//dminan[1] = 6.3;
+		//dminan[2] = 9.5;
+		//dminan[3] = 12.5;
 		double dmax = dminan[3];
 		ArrayList<Double> d1 = new ArrayList<Double>();
 		double AreaTotal1 = 0;
@@ -2029,21 +2029,29 @@ public class SDMPDataManager extends ModelDataManager {
 		boolean outDomain = false;
 
 		IPoint3d p1 = new IPoint3d();
-		p1.setX(980.0);
-		p1.setY(100.0);
+		p1.setX(0.0);
+		p1.setY(225.0);
 		p1.setZ(0.0);
 		IPoint3d p2 = new IPoint3d();
-		p2.setX(1020.0);
-		p2.setY(100.0);
+		p2.setX(250.0);
+		p2.setY(225.0);
 		p2.setZ(0.0);
 		IPoint3d p3 = new IPoint3d();
-		p3.setX(1020.0);
-		p3.setY(200.0);
+		p3.setX(250.0);
+		p3.setY(250.0);
 		p3.setZ(0.0);
 		IPoint3d p4 = new IPoint3d();
-		p4.setX(980.0);
-		p4.setY(200.0);
+		p4.setX(275.0);
+		p4.setY(250.0);
 		p4.setZ(0.0);
+		IPoint3d p5 = new IPoint3d();
+		p5.setX(275.0);
+		p5.setY(300.0);
+		p5.setZ(0.0);
+		IPoint3d p6 = new IPoint3d();
+		p6.setX(0.0);
+		p6.setY(300.0);
+		p6.setZ(0.0);
 
 		if (intersection(center, d1, p1, p2)) {
 			outDomain = true;
@@ -2060,7 +2068,17 @@ public class SDMPDataManager extends ModelDataManager {
 			return outDomain;
 		}
 
-		if (intersection(center, d1, p4, p1)) {
+		if (intersection(center, d1, p4, p5)) {
+			outDomain = true;
+			return outDomain;
+		}
+		
+		if (intersection(center, d1, p5, p6)) {
+			outDomain = true;
+			return outDomain;
+		}
+		
+		if (intersection(center, d1, p6, p1)) {
 			outDomain = true;
 			return outDomain;
 		}

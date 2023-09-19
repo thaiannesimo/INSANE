@@ -20,12 +20,12 @@ import java.util.Random;
  * @author Matheus Moreno Fortes
  * @since September 2023 (08/09/2023)
  */
-public class IndirectMethodDataManager extends ModelDataManager {
+public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 
 	/**
 	 * The constructor of this class..
 	 */
-	public IndirectMethodDataManager() {
+	public HeterogeneityIndirectMethodDataManager() {
 	}
 
 	/**
@@ -33,7 +33,7 @@ public class IndirectMethodDataManager extends ModelDataManager {
 	 * 
 	 * @param model fem model.
 	 */
-	public IndirectMethodDataManager(FemModel model) {
+	public HeterogeneityIndirectMethodDataManager(FemModel model) {
 		this.setModel(model);
 	}
 	

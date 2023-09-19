@@ -234,8 +234,10 @@ import br.ufmg.dees.insane.model.femmodel.FemModelContinuousDiscontinuousApproac
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackBrittle;
 import br.ufmg.dees.insane.model.femmodel.FemModelDiscreteCrackCohesive;
 import br.ufmg.dees.insane.model.femmodel.FemModelNonLocalBrittle;
+import br.ufmg.dees.insane.model.femmodel.HeterogeneityIndirectMethodFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
+import br.ufmg.dees.insane.model.femmodel.NonLocalHeterogeneityIndirectMethodFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalSDMPFemModel;
 import br.ufmg.dees.insane.model.femmodel.SDMPFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
@@ -1921,6 +1923,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             model = new SDMPFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalSDMPFemModel")) {
             model = new NonLocalSDMPFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HeterogeneityIndirectMethodFemModel")) {
+            model = new HeterogeneityIndirectMethodFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalHeterogeneityIndirectMethodFemModel")) {
+            model = new NonLocalHeterogeneityIndirectMethodFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
