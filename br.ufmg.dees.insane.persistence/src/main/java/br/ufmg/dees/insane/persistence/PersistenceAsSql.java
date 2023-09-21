@@ -126,8 +126,8 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
       this.fillElementNodesFromInputData(elementDb, element);
       this.fillElementGaussPointsFromInputData(elementDb, element);
       this.dbSession.persist(elementDb);
-      transaction.commit();
     }
+    transaction.commit();
   }
    
   private void fillElementNodesFromInputData(ElementDb elementDb, Element element) {
