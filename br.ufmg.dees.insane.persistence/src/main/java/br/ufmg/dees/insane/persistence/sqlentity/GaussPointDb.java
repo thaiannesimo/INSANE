@@ -1,8 +1,13 @@
 package br.ufmg.dees.insane.persistence.sqlentity;
 
+import org.hibernate.annotations.GenericGenerator;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -10,8 +15,25 @@ import jakarta.persistence.Table;
 public class GaussPointDb {
   
   @Id
+  @GenericGenerator(name="kaugen" , strategy="increment")
+  @GeneratedValue(generator="kaugen")
   private int id;
   
+  @Column(name="local_id")
+  private int localId;
+  
+  @ManyToOne
+  @JoinColumn(name = "element_id")
+  private ElementDb element;
+  
+  public int getLocalId() {
+    return localId;
+  }
+
+  public void setLocalId(int localId) {
+    this.localId = localId;
+  }
+
   @Column(name="csi1")
   private double csi1;
   
@@ -20,6 +42,9 @@ public class GaussPointDb {
   
   @Column(name="csi3")
   private double csi3;
+  
+  @Column(name="csi4")
+  private double csi4;
   
   @Column(name="x")
   private double x;
@@ -32,10 +57,6 @@ public class GaussPointDb {
 
   public int getId() {
     return id;
-  }
-
-  public void setId(int id) {
-    this.id = id;
   }
 
   public double getCsi1() {
@@ -61,6 +82,14 @@ public class GaussPointDb {
   public void setCsi3(double csi3) {
     this.csi3 = csi3;
   }
+  
+  public double getCsi4() {
+    return csi4;
+  }
+
+  public void setCsi4(double csi4) {
+    this.csi4 = csi4;
+  }
 
   public double getX() {
     return x;
@@ -84,6 +113,14 @@ public class GaussPointDb {
 
   public void setZ(double z) {
     this.z = z;
+  }
+
+  public ElementDb getElement() {
+    return element;
+  }
+
+  public void setElement(ElementDb element) {
+    this.element = element;
   }
   
 }

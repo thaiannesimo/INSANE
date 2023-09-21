@@ -7,6 +7,7 @@ import org.hibernate.annotations.GenericGenerator;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -23,9 +24,12 @@ public class ElementDb {
   @Id
   private int id;
   
-  @OneToMany(mappedBy = "element", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "element", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
   private List<ElementNodeDb> nodes = new ArrayList<>();
 
+  @OneToMany(mappedBy = "element", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+  private List<GaussPointDb> gaussPoints = new ArrayList<>();
+  
   public int getId() {
     return id;
   }
@@ -37,5 +41,12 @@ public class ElementDb {
   public void setNodes(List<ElementNodeDb> nodes) {
     this.nodes = nodes;
   }
- 
+
+  public List<GaussPointDb> getGaussPoints() {
+    return gaussPoints;
+  }
+
+  public void setGaussPoints(List<GaussPointDb> gaussPoints) {
+    this.gaussPoints = gaussPoints;
+  }
 }

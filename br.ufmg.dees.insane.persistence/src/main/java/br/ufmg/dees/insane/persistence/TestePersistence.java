@@ -53,8 +53,7 @@ public class TestePersistence {
   private static StepDb[] GetSteps(int nSteps) {
     StepDb[] steps = new StepDb[nSteps];
     for(int i = 0; i < nSteps; i++) {
-      StepDb step = new StepDb();
-      step.setId(i);
+      StepDb step = new StepDb(i);
       step.setLoadFactor(i*0.0001);
       steps[i] = step;
     }

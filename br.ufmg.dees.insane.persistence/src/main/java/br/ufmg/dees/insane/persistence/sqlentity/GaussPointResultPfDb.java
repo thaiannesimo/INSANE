@@ -1,7 +1,10 @@
 package br.ufmg.dees.insane.persistence.sqlentity;
 
+import org.hibernate.annotations.GenericGenerator;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -12,6 +15,8 @@ import jakarta.persistence.Table;
 public class GaussPointResultPfDb {
   
   @Id
+  @GenericGenerator(name="kaugen" , strategy="increment")
+  @GeneratedValue(generator="kaugen")
   private int id;
   
   @ManyToOne
@@ -22,79 +27,89 @@ public class GaussPointResultPfDb {
   @JoinColumn(name = "gaussPoint_id")
   private GaussPointDb gaussPoint;
   
+  @Column(name="strain_xx")
+  private double strain_xx;
   
-  @Column(name="csi1")
-  private double csi1;
+  @Column(name="strain_yy")
+  private double strain_yy;
   
-  @Column(name="csi2")
-  private double csi2;
+  @Column(name="strain_xy")
+  private double strain_xy;
   
-  @Column(name="csi3")
-  private double csi3;
-  
-  @Column(name="x")
-  private double x;
-  
-  @Column(name="y")
-  private double y;
- 
-  @Column(name="z")
-  private double z;
+  @Column(name="stress_xx")
+  private double stress_xx;
+
+  @Column(name="stress_yy")
+  private double stress_yy;
+
+  @Column(name="stress_xy")
+  private double stress_xy;
+
+  public StepDb getStep() {
+    return step;
+  }
+
+  public void setStep(StepDb step) {
+    this.step = step;
+  }
+
+  public GaussPointDb getGaussPoint() {
+    return gaussPoint;
+  }
+
+  public void setGaussPoint(GaussPointDb gaussPoint) {
+    this.gaussPoint = gaussPoint;
+  }
+
+  public double getStrain_xx() {
+    return strain_xx;
+  }
+
+  public void setStrain_xx(double strain_xx) {
+    this.strain_xx = strain_xx;
+  }
+
+  public double getStrain_yy() {
+    return strain_yy;
+  }
+
+  public void setStrain_yy(double strain_yy) {
+    this.strain_yy = strain_yy;
+  }
+
+  public double getStrain_xy() {
+    return strain_xy;
+  }
+
+  public void setStrain_xy(double strain_xy) {
+    this.strain_xy = strain_xy;
+  }
+
+  public double getStress_xx() {
+    return stress_xx;
+  }
+
+  public void setStress_xx(double stress_xx) {
+    this.stress_xx = stress_xx;
+  }
+
+  public double getStress_yy() {
+    return stress_yy;
+  }
+
+  public void setStress_yy(double stress_yy) {
+    this.stress_yy = stress_yy;
+  }
+
+  public double getStress_xy() {
+    return stress_xy;
+  }
+
+  public void setStress_xy(double stress_xy) {
+    this.stress_xy = stress_xy;
+  }
 
   public int getId() {
     return id;
   }
-
-  public void setId(int id) {
-    this.id = id;
-  }
-
-  public double getCsi1() {
-    return csi1;
-  }
-
-  public void setCsi1(double csi1) {
-    this.csi1 = csi1;
-  }
-
-  public double getCsi2() {
-    return csi2;
-  }
-
-  public void setCsi2(double csi2) {
-    this.csi2 = csi2;
-  }
-
-  public double getCsi3() {
-    return csi3;
-  }
-
-  public void setCsi3(double csi3) {
-    this.csi3 = csi3;
-  }
-
-  public double getX() {
-    return x;
-  }
-
-  public void setX(double x) {
-    this.x = x;
-  }
-
-  public double getY() {
-    return y;
-  }
-
-  public void setY(double y) {
-    this.y = y;
-  }
-
-  public double getZ() {
-    return z;
-  }
-
-  public void setZ(double z) {
-    this.z = z;
-  }
-  
 }

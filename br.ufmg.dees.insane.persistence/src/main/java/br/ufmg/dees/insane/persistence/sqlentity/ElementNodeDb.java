@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.persistence.sqlentity;
 import org.hibernate.annotations.GenericGenerator;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -18,11 +19,11 @@ public class ElementNodeDb {
   @GeneratedValue(generator="kaugen")
   private int id;
   
-  @ManyToOne
+  @ManyToOne(targetEntity = ElementDb.class, fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "element_id")
   private ElementDb element;
   
-  @ManyToOne
+  @ManyToOne(targetEntity = NodeDb.class, fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "node_id")
   private NodeDb node;
 

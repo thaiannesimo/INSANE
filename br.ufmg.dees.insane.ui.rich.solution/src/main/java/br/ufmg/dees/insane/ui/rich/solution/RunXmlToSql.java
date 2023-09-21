@@ -43,14 +43,14 @@ public class RunXmlToSql {
       persistenceAsSql.setSolution(persistanceAsXml.getSolution());
       persistenceAsSql.ConfigureDatabaseSession();
       
-      persistenceAsSql.fillDatabaseByModelInputData();
-      
       Assembler a = Assembler.AssemblerFactory.createInstance(persistenceAsSql.getModel(), persistenceAsSql.getSolution().getSolverType(), persistenceAsSql.getSolution().getClass().getSimpleName());
       
       a.setModel(persistenceAsSql.getModel());
       persistenceAsSql.getModel().addObserver(persistenceAsSql);
       persistenceAsSql.getSolution().setAssembler(a);
       Iterator<LoadCombination> it = persistenceAsSql.getModel().getLoadCombinationsList().iterator();
+      
+      persistenceAsSql.fillDatabaseByModelInputData();
       
       while (it.hasNext()) {
         LoadCombination loadCombination = it.next();
