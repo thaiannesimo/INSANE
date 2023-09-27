@@ -6,12 +6,19 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="tblGaussPoints")
+@Table(name = "tblGaussPoints",
+indexes = {
+    @Index(name = "IX_GaussPointDb_Element", columnList = "element_id"),
+    @Index(name = "IX_GaussPointDb_LocalId", columnList = "local_id"),
+    @Index(name = "IX_GaussPointDb_Element_LocalId", columnList = "element_id, local_id")
+}
+)
 public class GaussPointDb {
   
   @Id

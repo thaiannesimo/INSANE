@@ -218,6 +218,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
       int elementId = Integer.parseInt(element.getLabel());
       ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
       while(degenerations.hasNext()) {
+        var init = System.currentTimeMillis();
         Degeneration dg = degenerations.next();
         
         int localId = Integer.parseInt(dg.getLabel().substring(3));
@@ -233,7 +234,8 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
         cq.where(finalCondition);
         Query<GaussPointDb> criteria = this.dbSession.createQuery(cq);
         GaussPointDb gp = criteria.uniqueResult();
-        
+        var end = System.currentTimeMillis();
+        System.out.println("Elm " + elementId + " - Dg " + localId + " - Time: " + (end - init) + " ms");
         IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
         IVector strainVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
         GaussPointResultPfDb result = new GaussPointResultPfDb();

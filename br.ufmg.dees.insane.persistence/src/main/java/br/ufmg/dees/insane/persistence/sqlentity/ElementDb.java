@@ -10,11 +10,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="tblElements")
+@Table(name="tblElements",
+indexes = {
+    @Index(name = "IX_ElementDb_id", columnList = "id"),
+}
+)
 public class ElementDb {
   
   public ElementDb(int id) {
