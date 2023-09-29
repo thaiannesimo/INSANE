@@ -55,7 +55,7 @@ public class BabuskaSuiteSparse extends Solver {
     double[] info = new double[90];
     double[] control = new double[20];
     double[] x = new double[this.b.getSize()];
-    UmfpackJni.solver2(ke.getAp(), ke.getAi(), ke.getAx(), this.b.getVector(), x, info, control);  // x = ke^-1 fn
+    UmfpackJni.solver2(ke.getAp(), ke.getAi(), ke.getAx(), fn, x, info, control);  // x = ke^-1 fn
     a.setInfo(info);
     a.setControl(control);
     
