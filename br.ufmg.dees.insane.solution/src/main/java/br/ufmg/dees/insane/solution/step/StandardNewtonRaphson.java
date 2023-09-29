@@ -162,19 +162,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 //      IConsole.println("Assembling Cuu of iteration " + currentIteration + ", step " + stepCount + "took " + (endTime - startTime) + " ms.");
 
-      IMatrix originalC = new IMatrix(this.cuu);
-      // if (stepCount == 7) {
-      // double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
-      // IConsole.println("SCN is " + scn);
-      // }
-
-      // SparseMatrix originalC = (SparseMatrix) this.cuu;
-      // this.getXPXQ();
-//      startTime = System.currentTimeMillis();
-      this.getXpAndXq();
-//      endTime = System.currentTimeMillis();
+//      IMatrix originalC = new IMatrix(this.cuu);
       
-//      IConsole.println("Solving Cuu of iteration " + currentIteration + ", step " + stepCount + " took " + (endTime - startTime) + " ms.");
+      SparseMatrix originalC = new SparseMatrix();
+      if (this.cuu instanceof SparseMatrix) {
+       originalC = new SparseMatrix(this.cuu);
+      }
+      // this.getXPXQ();
+      this.getXpAndXq();
       
       is.setIterationCounter(currentIteration);
       double lf;
@@ -204,19 +199,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         currentIteration++;
       } else {
 
-        if (stepCount == 29) {
-          System.out.println("We are here!");
-        }
-
-        // For SparseMatrix:
-
-        // double scn = ((SparseMatrix) originalC).getScaledConditionNumber();
-        // this.setConditionNumber(scn);
-
         // Computing condition number in G/XFEM Analysis
 
         // double scn = originalC.getScaledConditionNumberMatrixByEigenValues();
         // this.setConditionNumber(scn);
+        
+      double startTime = System.currentTimeMillis();
+        
+        if (this.cuu instanceof SparseMatrix) {
+        double a = ((SparseMatrix) originalC).getNormalizedMatrixAndConditionNumber(stepCount);
+        }
+        
+      double endTime = System.currentTimeMillis();
+        
+      IConsole.println("Exporting SparseMatrix took " + (endTime - startTime) + " ms.");
 
         // IConsole.println("Step converged after " + currentIteration + "
         // iterations.");
