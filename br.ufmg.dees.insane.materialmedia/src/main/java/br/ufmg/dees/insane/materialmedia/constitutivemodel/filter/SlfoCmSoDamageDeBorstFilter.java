@@ -327,9 +327,8 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
    * @return Returns the constitutive variables labels.
    */
   public String[] getDamageVariablesLabels() {
-    String[] labels = new String[2];
+    String[] labels = new String[1];
     labels[0] = SlfoCmSoDamageDeBorstFilter.SDAMAGE;
-    labels[0] = SlfoCmSoDamageDeBorstFilter.TDAMAGE;
     return labels;
   }
 
