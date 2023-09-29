@@ -54,6 +54,15 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 		while (mats.hasNext()) {
 			matList.add(mats.next());
 		}
+		
+		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// it without saving, but I would have smaller lines of code
+		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
+		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
+
+		while (degs.hasNext()) {
+			degList.add(degs.next());
+		}
 
 		// Array to save all percentages per material
 		double[] percentagePhase = new double[matList.size()];
@@ -129,6 +138,7 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 					if (verifyDg) {
 						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 								.setMaterial(matList.get(i));
+						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());
 						// Decreases the amount of degeneration of this material by 1, as it has been
 						// assigned a degeneration now
 						numberDgsForEachPhase[i]--;

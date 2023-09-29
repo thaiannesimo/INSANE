@@ -168,20 +168,24 @@ public abstract class ParametricElement extends Element {
 
   @Override
   public void init() {
+	
     // initializing integration order
     this.initIntegrationOrder();
 
-    // creating correct number of degenerations
-    int dgNumber = this.integrationOrder[0];
-    if (this.integrationOrder[1] != 0) {
-      dgNumber = dgNumber * this.integrationOrder[1];
+    if(this.getDegenerations().size()==1) {
+        // creating correct number of degenerations
+        int dgNumber = this.integrationOrder[0];
+        if (this.integrationOrder[1] != 0) {
+          dgNumber = dgNumber * this.integrationOrder[1];
+        }
+        if (this.integrationOrder[2] != 0) {
+          dgNumber = dgNumber * this.integrationOrder[2];
+        }
+        for (int i = 1; i < dgNumber; i++) {
+          this.addDegeneration(this.getDegenerations().get(0));
+        }
     }
-    if (this.integrationOrder[2] != 0) {
-      dgNumber = dgNumber * this.integrationOrder[2];
-    }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
-    }
+    
     super.init();
   }
 

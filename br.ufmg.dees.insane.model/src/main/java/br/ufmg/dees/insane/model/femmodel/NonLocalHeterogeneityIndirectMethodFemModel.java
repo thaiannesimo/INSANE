@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.model.femmodel;
 
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.SDMPDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
 

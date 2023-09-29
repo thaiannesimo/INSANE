@@ -1,6 +1,6 @@
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.model.modeldatamanager.SDMPDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
 
@@ -13,16 +13,16 @@ import java.io.Serializable;
  * @see NonLocalFemModel
  **/
 
-public class NonLocalSDMPFemModel extends NonLocalFemModel implements Serializable {
+public class NonLocalSdmpFemModel extends NonLocalFemModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	 private SDMPDataManager sdmpDataManager;
+	 private SdmpDataManager sdmpDataManager;
 	  
 	public void init() {
 		// initializing the model
 		super.init();    
-	    sdmpDataManager = new SDMPDataManager(this);     
+	    sdmpDataManager = new SdmpDataManager(this);     
 	    sdmpDataManager.init9();
 	}
 

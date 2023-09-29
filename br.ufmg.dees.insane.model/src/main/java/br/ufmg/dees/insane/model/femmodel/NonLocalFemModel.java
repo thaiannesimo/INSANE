@@ -59,6 +59,8 @@ public class NonLocalFemModel extends FemModel implements Serializable {
   public void init() {
     // initializing the model
     super.init();
+    // initializing possible heterogenity
+    initHeteroneity();
     // setting the cartesians coords used in nonlocal model.
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
@@ -83,9 +85,23 @@ public class NonLocalFemModel extends FemModel implements Serializable {
     // initializing the nonlocal domain
     domain = new NonLocalDataManager(this);
     domain.setDimL(distributionFunction.getDimL());
-    domain.init();
+    initDomain(domain);
   }
 
+  /**
+   * Init Possible Heterogeneity
+   */
+  public void initHeteroneity() {
+  }
+  
+  /**
+   * Init NonLocalDoamin
+   */
+  public void initDomain(NonLocalDataManager domain) {
+	  domain.init();
+  }
+  
+  
   /**
    * Return the Alpha.
    * @return the distributionFunction the Alpha.

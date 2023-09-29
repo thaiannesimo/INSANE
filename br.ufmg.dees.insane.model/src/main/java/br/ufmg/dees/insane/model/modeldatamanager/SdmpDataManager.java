@@ -6,7 +6,6 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -20,12 +19,12 @@ import java.util.Random;
  * @author Matheus Moreno Fortes
  * @since Augusut 2023 (30/08/2023)
  */
-public class SDMPDataManager extends ModelDataManager {
+public class SdmpDataManager extends ModelDataManager {
 
 	/**
 	 * The constructor of this class..
 	 */
-	public SDMPDataManager() {
+	public SdmpDataManager() {
 	}
 
 	/**
@@ -33,7 +32,7 @@ public class SDMPDataManager extends ModelDataManager {
 	 * 
 	 * @param model fem model.
 	 */
-	public SDMPDataManager(FemModel model) {
+	public SdmpDataManager(FemModel model) {
 		this.setModel(model);
 	}
 
@@ -301,6 +300,15 @@ public class SDMPDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
+		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// it without saving, but I would have smaller lines of code
+		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
+		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
+
+		while (degs.hasNext()) {
+			degList.add(degs.next());
+		}
+		
 		// Array to save all percentages per material
 		double[] percentagePhase = new double[matList.size()];
 
@@ -375,6 +383,7 @@ public class SDMPDataManager extends ModelDataManager {
 					if (verifyDg) {
 						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 								.setMaterial(matList.get(i));
+						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());			
 						// Decreases the amount of degeneration of this material by 1, as it has been
 						// assigned a degeneration now
 						numberDgsForEachPhase[i]--;
@@ -403,40 +412,6 @@ public class SDMPDataManager extends ModelDataManager {
 
 		while (mats.hasNext()) {
 			matList.add(mats.next());
-		}
-
-		double[] percentagePhase = new double[matList.size()];
-
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
 		}
 
 		// Here degListTags is an ArrayList of ArrayLists of tags (element and position
@@ -562,40 +537,6 @@ public class SDMPDataManager extends ModelDataManager {
 
 		while (mats.hasNext()) {
 			matList.add(mats.next());
-		}
-
-		double[] percentagePhase = new double[matList.size()];
-
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
 		}
 
 		// intialize ArrayList of Degenerations
@@ -727,44 +668,6 @@ public class SDMPDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Array to save all percentages per material
-		double[] percentagePhase = new double[matList.size()];
-
-		// If you only have one material, you can process it normally
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		// 2 or more materials continues the process. That several "if" were made, just
-		// to put percentage values
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
-		}
-
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -872,40 +775,6 @@ public class SDMPDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		double[] percentagePhase = new double[matList.size()];
-
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
-		}
-
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -990,44 +859,6 @@ public class SDMPDataManager extends ModelDataManager {
 
 		while (mats.hasNext()) {
 			matList.add(mats.next());
-		}
-
-		// Array to save all percentages per material
-		double[] percentagePhase = new double[matList.size()];
-
-		// If you only have one material, you can process it normally
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		// 2 or more materials continues the process. That several "if" were made, just
-		// to put percentage values
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
 		}
 
 		// Declaration of the number of elements
@@ -1145,43 +976,14 @@ public class SDMPDataManager extends ModelDataManager {
 		while (mats.hasNext()) {
 			matList.add(mats.next());
 		}
+		
+		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// it without saving, but I would have smaller lines of code
+		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
+		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
 
-		// Array to save all percentages per material
-		double[] percentagePhase = new double[matList.size()];
-
-		// If you only have one material, you can process it normally
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		// 2 or more materials continues the process. That several "if" were made, just
-		// to put percentage values
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
+		while (degs.hasNext()) {
+			degList.add(degs.next());
 		}
 
 		// Declaration of the number of elements
@@ -1280,6 +1082,7 @@ public class SDMPDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
 			}
 			// this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 			// .setMaterial(matList.get(2));
@@ -1306,44 +1109,6 @@ public class SDMPDataManager extends ModelDataManager {
 
 		while (mats.hasNext()) {
 			matList.add(mats.next());
-		}
-
-		// Array to save all percentages per material
-		double[] percentagePhase = new double[matList.size()];
-
-		// If you only have one material, you can process it normally
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
-
-		// 2 or more materials continues the process. That several "if" were made, just
-		// to put percentage values
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
-
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
 		}
 
 		// Declaration of the number of elements
@@ -1506,16 +1271,20 @@ public class SDMPDataManager extends ModelDataManager {
 
 	private static ArrayList<Double> diametersGeneration() {
 
-		double AreaAgregado = 6000;
+		double AreaAgregado = 8000;
 		double[] dminan = new double[4];
-		 dminan[0] = 9.5;
-		dminan[1] = 19.0;
-		dminan[2] = 25.0;
-		dminan[3] = 37.5;
+		dminan[0] = 6.3;
+		dminan[1] = 9.5;
+		dminan[2] = 12.5;
+		dminan[3] = 19.0;
 		//dminan[0] = 4.75;
 		//dminan[1] = 6.3;
 		//dminan[2] = 9.5;
 		//dminan[3] = 12.5;
+		//dminan[0] = 9.5;
+		//dminan[1] = 19.0;
+		//dminan[2] = 25.0;
+		//dminan[3] = 37.5;
 		double dmax = dminan[3];
 		ArrayList<Double> d1 = new ArrayList<Double>();
 		double AreaTotal1 = 0;
@@ -2027,6 +1796,7 @@ public class SDMPDataManager extends ModelDataManager {
 	private static boolean confirmDomain(Degeneration center, double d1) {
 
 		boolean outDomain = false;
+		
 
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);

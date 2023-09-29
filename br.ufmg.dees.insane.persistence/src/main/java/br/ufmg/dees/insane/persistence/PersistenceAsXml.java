@@ -238,8 +238,11 @@ import br.ufmg.dees.insane.model.femmodel.HeterogeneityIndirectMethodFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModelContinuousDiscontinuousDiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.NonLocalHeterogeneityIndirectMethodFemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalSDMPFemModel;
-import br.ufmg.dees.insane.model.femmodel.SDMPFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalSdmpFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalSdmpWithPhaseDistinctionFemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalWithPhaseDistinctionFemModel;
+import br.ufmg.dees.insane.model.femmodel.SdmpFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -1919,14 +1922,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("SDMPFemModel")) {
-            model = new SDMPFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalSDMPFemModel")) {
-            model = new NonLocalSDMPFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("SdmpFemModel")) {
+            model = new SdmpFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalSdmpFemModel")) {
+            model = new NonLocalSdmpFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HeterogeneityIndirectMethodFemModel")) {
             model = new HeterogeneityIndirectMethodFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalHeterogeneityIndirectMethodFemModel")) {
             model = new NonLocalHeterogeneityIndirectMethodFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalSdmpWithPhaseDistinctionFemModel")) {
+            model = new NonLocalSdmpWithPhaseDistinctionFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalWithPhaseDistinctionFemModel")) {
+            model = new NonLocalWithPhaseDistinctionFemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel")) {
+            model = new NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelContinuousDiscontinuousApproach")) {
             model = new FemModelContinuousDiscontinuousApproach();  
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModelContinuousDiscontinuousApproach")) {
@@ -6704,9 +6713,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              elm.addDegeneration(model.getDegeneration(text));
+              
+              // creating correct number of degenerations
+              int dgNumber = ((ParametricElement) elm).getIntegrationOrder()[0];
+              if (((ParametricElement) elm).getIntegrationOrder()[1] != 0) {
+                dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[1];
+              }
+              if (((ParametricElement) elm).getIntegrationOrder()[2] != 0) {
+                dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[2];
+              }
+              String[] partsText = text.split(" ");
+              if(partsText.length>1) {
+                  for (int i = 0; i < dgNumber; i++) {
+                      elm.addDegeneration(model.getDegeneration(partsText[i]));
+                    }
+              }   
+              else {
+                  for (int i = 0; i < dgNumber; i++) {
+                      elm.addDegeneration(model.getDegeneration(partsText[0]));
+                    }
+              }
             } // end a Read "<ElmDegenerations>"
-
+            
             // Read "<AnalysisModel...>"
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
             if (!(xmlElement == null)) {
@@ -13836,7 +13864,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         // Creating element "ElmDegenerations"
         OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", omNs);
-        elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+        
+        String s ="";
+        ArrayList<Degeneration> degens = elm.getDegenerations();
+        for(int i=0;i<degens.size()-1;i++) {
+        	s = s + elm.getDegenerations().get(i).getOriginalLabel() + " ";
+        }
+        s = s + elm.getDegenerations().get(degens.size()-1).getOriginalLabel();
+        elmElmDegenerations.addChild(fac.createOMText(s));
         elmElement.addChild(elmElmDegenerations);
       }
       // End of creating elements "Element"
@@ -14191,7 +14226,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // ***ELEMENTS' DEGENERATIONS TREE***
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", omNs);
-            elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+            String s ="";
+            ArrayList<Degeneration> degens = elm.getDegenerations();
+            for(int i=0;i<degens.size()-1;i++) {
+            	s = s + elm.getDegenerations().get(i).getOriginalLabel() + " ";
+            }
+            s = s + elm.getDegenerations().get(degens.size()-1).getOriginalLabel();
+            elmElmDegenerations.addChild(fac.createOMText(s));
             elmElement.addChild(elmElmDegenerations);
 
             if (!(solution instanceof ModalVibration)) {
@@ -15531,6 +15572,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     // this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
+    	
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+    	
+  	
+      if(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+      	  File newdirPath = new File("RESULTS");
+      	  this.fillFileFromModelInputData();
+          this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() +  File.separator + fileName + "Backup" + ".xml");
+          this.init();  
+      }
+
       File newdir0 = new File("RESULTS");
       if (newdir0.mkdir()) {
         // TODO
@@ -15540,11 +15593,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // TODO
       }
 
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
 
       this.fillFileFromModelOutputData();
-
+      
       if (solution instanceof StaticEquilibriumPath) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -15558,6 +15609,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
       }
     } else {
+
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+    	
+      if(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+      	  File newdirPath = new File(path);
+      	  this.fillFileFromModelInputData();
+          this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() +  File.separator + fileName + "Backup" + ".xml");
+          this.init();  
+      }
 
       File newdirPath = new File(path);
       if (newdirPath.mkdir()) {
@@ -15576,8 +15637,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (newdir1.mkdir()) {
         // TODO
       }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
       File newdir2;
 
       if (solution instanceof DynamicEquilibriumPath) {
@@ -15596,8 +15655,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fmt.applyPattern("000");
           // Comment the following line to suppress the XML output 
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml"); //se não quiser xml comentar aqui
-          cont += printSteps;
-
+          cont += printSteps;          
           // Writing the CSV file
            //this.writeCsvFiles();// comment this line to avoid the csv file written
 

@@ -143,6 +143,42 @@ public class NonLocalDataManager extends ModelDataManager {
       node.setNodeValues(Node.NODAL_DOMAIN, nonLocalNodeDomain);
     }
   }
+  
+  /**
+   * Initialize With Phase Distinction.
+   */
+  public void initWithPhaseDistinction() {
+    // computing the nonlocal domain of each degeneration.
+    ListIterator<Element> elms = this.getModel().getElementsList().listIterator();
+    while (elms.hasNext()) {
+      Element elm = elms.next();
+
+      ListIterator<Degeneration> elmDgs = elm.getDegenerations().listIterator();
+      while (elmDgs.hasNext()) {
+        Degeneration current = elmDgs.next();
+        IPoint3d o = current.getRepresentation().getCartesianCoords();
+        ArrayList<Degeneration> nonLocalDomain = new ArrayList<Degeneration>();
+
+        ListIterator<Element> it = this.getModel().getElementsList().listIterator();
+        while (it.hasNext()) {
+          Element aux = it.next();
+          ListIterator<Degeneration> itdg = aux.getDegenerations().listIterator();
+          while (itdg.hasNext()) {
+            Degeneration dgn = itdg.next();
+            IPoint3d s = dgn.getRepresentation().getCartesianCoords();
+            if(current.getMaterial().getLabel().equals(dgn.getMaterial().getLabel())) {
+                double dist = o.distance(s);
+                if (dist < dimL) {
+                  nonLocalDomain.add(dgn);
+                }
+            }     
+          }
+        }
+        current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
+        current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, current.getRepresentation().getCartesianCoords());
+      }
+    }
+  }
 
   /**
    * Returns the dimL.

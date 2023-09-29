@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.SDMPDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
