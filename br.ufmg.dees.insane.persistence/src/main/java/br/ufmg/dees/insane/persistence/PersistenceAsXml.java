@@ -8461,6 +8461,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String crackPropagationType;
       String methodApproach;
       String heavisideApproach;
+      String heavOnly;
 
       DiscontinuityType = DiscontinuityByGfem.class.getSimpleName();
 
@@ -8503,6 +8504,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           double increment = Double.parseDouble(xmlElement.getText().trim());
           ((GFemModelDiscreteCrack) model).setCrackIncrement(increment);
         } // end of Read "<HeavisideType ... >
+     // Read "<Propagation with Heaviside Functions Only ...>"
+        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "PropagWithHeavOnly"));
+        if (!(xmlElement == null)) {
+          heavOnly = xmlElement.getText().trim();
+          ((GFemModelDiscreteCrack) model).setPropagationWithOnlyHeavisideFunctions(Boolean.parseBoolean(heavOnly));
+        } // end of if (!(element==null))
+        
+     // Read "<NumberOfTrigFunc ...>"
+        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "NumberOfTrigFunc"));
+        if (!(xmlElement == null)) {
+          int numberFunc = Integer.parseInt(xmlElement.getText().trim());
+          ((GFemModelDiscreteCrack) model).setNumberOfTrigonometricCohesiveFunctions(numberFunc);
+        } // end of if (!(element==null))
+        
+        
       } // end of if (!(xmlElement==null))
 
     } catch (Exception e) {
@@ -12122,7 +12138,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement crackIncrTitle = fac.createOMElement("CrackIncrement", omNs);
       crackIncrTitle.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).getCrackIncrement())));
       elmIsWithCrackPropagation.addChild(crackIncrTitle);
-
+      
+      elmOnlyOneCrack = fac.createOMElement("PropagWithHeavOnly", omNs);
+      elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).isPropagationWithOnlyHeavisideFunctions())));
+      elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
+      
+      elmOnlyOneCrack = fac.createOMElement("NumberOfTrigFunc", omNs);
+      elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModelDiscreteCrack) model).getNumberOfTrigonometricCohesiveFunctions())));
+      elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
+      
       elmModel.addChild(elmIsWithCrackPropagation);
       docOutput = root;
     } catch (Exception e) {
@@ -14153,7 +14177,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 }
-                int nCols = elm.getDegenerations().size();
+                int nCols = dgs.size();
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               }
@@ -14164,7 +14188,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
                   intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
                 } else {
-                  int nCols = elm.getDegenerations().size();
+                  int nCols = dgs.size();
                   intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
                 }
               }

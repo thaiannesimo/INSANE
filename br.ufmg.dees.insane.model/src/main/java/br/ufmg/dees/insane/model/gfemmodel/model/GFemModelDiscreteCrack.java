@@ -106,10 +106,18 @@ public class GFemModelDiscreteCrack extends GFemModel {
   private double criticalEquivalentStrain = 0.0;
 
   /**
-   * For propagating the crack using only Heaviside functions
+   * Boolean that identifies if the cohesive model propagates with Heaviside
+   * functions only
    */
 
   private boolean propagationWithOnlyHeavisideFunctions = false;
+
+  /**
+   * Integer that establishes how many terms are used to form the basis of
+   * enrichment functions in CohesiveCrackTipEnrichment class
+   */
+
+  private int numberOfTrigonometricCohesiveFunctions = 1;
 
   public GFemModelDiscreteCrack() {
 
@@ -311,9 +319,9 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
   public void update() throws Exception {
     super.update();
-//     ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
-//     ((GFemElementDiscreteCrack) this.getElement("295")).setConverged(true);
-//     ((GFemElementDiscreteCrack) this.getElement("703")).setConverged(true);
+    // ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
+    // ((GFemElementDiscreteCrack) this.getElement("295")).setConverged(true);
+    // ((GFemElementDiscreteCrack) this.getElement("703")).setConverged(true);
     if (withCrackPropagation) {
       this.evaluateCracksPropagation();
       if (this.getNumericalIntegrationDataManager() != null) {
@@ -389,5 +397,15 @@ public class GFemModelDiscreteCrack extends GFemModel {
   public void setPropagationWithOnlyHeavisideFunctions(boolean propagationWithOnlyHeavisideFunctions) {
     this.propagationWithOnlyHeavisideFunctions = propagationWithOnlyHeavisideFunctions;
   }
+
+  public int getNumberOfTrigonometricCohesiveFunctions() {
+    return numberOfTrigonometricCohesiveFunctions;
+  }
+
+  public void setNumberOfTrigonometricCohesiveFunctions(int numberOfTrigonometricCohesiveFunctions) {
+    this.numberOfTrigonometricCohesiveFunctions = numberOfTrigonometricCohesiveFunctions;
+  }
+  
+  
 
 }

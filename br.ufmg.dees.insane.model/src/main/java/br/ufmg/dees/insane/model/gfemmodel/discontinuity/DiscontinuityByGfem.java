@@ -2176,7 +2176,17 @@ public class DiscontinuityByGfem {
 
       if (currentElement == null) {
         propagation = false;
-      } else if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
+      } else 
+//      {
+//        IPoint3d previousPoint;
+//        if (currentElement == firstElement) {
+//          previousPoint = (IPoint3d) currentElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//        } else {
+//          previousPoint = (IPoint3d) elemDiscontinuity.get(elemDiscontinuity.size() - 1).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//        }
+//        ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(currentElement, this.firstPoint, previousPoint);
+//        if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization(degenerations)) {
+        if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
         if (currentElement == firstElement) {
           currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
           firstElementPoint = firstPoint;
@@ -2346,7 +2356,8 @@ public class DiscontinuityByGfem {
       } else {
         propagation = false;
       }
-    }
+      }
+//    }
 
     // Update last point.
     propagation = true;
@@ -2379,7 +2390,18 @@ public class DiscontinuityByGfem {
 
       if (currentElement == null) {
         propagation = false;
-      } else if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
+      } else 
+//      {
+//        IPoint3d previousPoint;
+//        if (currentElement == lastElement) {
+//          previousPoint = (IPoint3d) currentElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//        } else {
+//          previousPoint = (IPoint3d) elemDiscontinuity.get(elemDiscontinuity.size() - 1).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//        }
+//        ArrayList<Degeneration> degenerations = this.getListOfDegenerationsForCrackPropagationCriteria(currentElement, this.lastPoint, previousPoint);
+//        if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization(degenerations)) {
+////        
+        if (((GFemElementDiscreteCrack) currentElement).checksStrainLocalization()) {
         if (currentElement == lastElement) {
           currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
           firstElementPoint = (IPoint3d) currentElement.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
@@ -2554,6 +2576,7 @@ public class DiscontinuityByGfem {
         propagation = false;
       }
     }
+//    }
   }
 
   public DiscontinuityByGfem(String referenceCrackLabel, String label, IPoint3d firstPoint, IPoint3d lastPoint, GFemModelDiscreteCrack model, String methodApproach, String heavisideApproach,
@@ -2602,6 +2625,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         // crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
@@ -2609,6 +2633,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         // crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     } else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
@@ -2621,12 +2646,14 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrLastP");
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
       }
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Standard")) {
       enrich = new DiscontinuousEnrichment();
@@ -2641,6 +2668,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
@@ -2649,6 +2677,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
@@ -2662,6 +2691,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.firstPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(firstTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       } else if (isThisTheLastCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
@@ -2669,6 +2699,7 @@ public class DiscontinuityByGfem {
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setInitialPoint(this.lastPoint);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setTheta0(lastTheta0);
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setDiscontinuity(this);
+        ((CohesiveCrackTipEnrichment) crackTipEnrich).setNumberOfFunctions(((GFemModelDiscreteCrack) this.model).getNumberOfTrigonometricCohesiveFunctions());
         crackTipEnrich = new StableEnrichmentType(crackTipEnrich);
       }
     }
