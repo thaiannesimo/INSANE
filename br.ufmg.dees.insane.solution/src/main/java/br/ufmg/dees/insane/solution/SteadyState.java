@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -149,6 +150,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
+      
+//      double a = ((SparseMatrix) cuu).getNormalizedMatrixAndConditionNumber();
       
 //      System.out.println("Condition number by eigenvalues is: " + cuu.getConditionNumberMatrixByEigenValues());
       
