@@ -14,32 +14,22 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "tblGaussPoints",
 indexes = {
-    @Index(name = "IX_GaussPointDb_Element", columnList = "element_id"),
-    @Index(name = "IX_GaussPointDb_LocalId", columnList = "local_id"),
-    @Index(name = "IX_GaussPointDb_Element_LocalId", columnList = "element_id, local_id")
+    @Index(name = "IX_GaussPointDb_Id", columnList = "id"),
+    @Index(name = "IX_GaussPointDb_Element", columnList = "element_id")
 }
 )
 public class GaussPointDb {
   
-  @Id
-  @GenericGenerator(name="kaugen" , strategy="increment")
-  @GeneratedValue(generator="kaugen")
-  private int id;
+  public GaussPointDb(String id) {
+    this.id = id;
+  }
   
-  @Column(name="local_id")
-  private int localId;
+  @Id
+  private String id;
   
   @ManyToOne
   @JoinColumn(name = "element_id")
   private ElementDb element;
-  
-  public int getLocalId() {
-    return localId;
-  }
-
-  public void setLocalId(int localId) {
-    this.localId = localId;
-  }
 
   @Column(name="csi1")
   private double csi1;
@@ -62,7 +52,7 @@ public class GaussPointDb {
   @Column(name="z")
   private double z;
 
-  public int getId() {
+  public String getId() {
     return id;
   }
 

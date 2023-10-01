@@ -31,6 +31,7 @@ import org.apache.poi.ss.formula.eval.NotImplementedException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.hibernate.query.criteria.JpaCriteriaQuery;
 
 import jakarta.persistence.NoResultException;
@@ -147,9 +148,8 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
       Degeneration dg = degenerations.next();
       IPoint3d cartesian = dg.getRepresentation().getCartesianCoords();
       INaturalCoords nc = dg.getRepresentation().getNaturalcoords();
-      GaussPointDb gp = new GaussPointDb();
+      GaussPointDb gp = new GaussPointDb(dg.getLabel());
       gp.setElement(elementDb);
-      gp.setLocalId(Integer.parseInt(dg.getLabel().substring(3)));
       gp.setX(cartesian.getX());
       gp.setY(cartesian.getY());
       gp.setZ(cartesian.getZ());
@@ -215,27 +215,10 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
     while(elementList.hasNext()) {
       Element element = elementList.next();
-      int elementId = Integer.parseInt(element.getLabel());
       ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
       while(degenerations.hasNext()) {
-        var init = System.currentTimeMillis();
         Degeneration dg = degenerations.next();
-        
-        int localId = Integer.parseInt(dg.getLabel().substring(3));
-        var cb = this.dbSession.getCriteriaBuilder();
-        
-        JpaCriteriaQuery<GaussPointDb> cq = cb.createQuery(GaussPointDb.class);
-        Root<GaussPointDb> root = cq.from(GaussPointDb.class);
-        
-        Predicate condition1 = cb.equal(root.get("localId"), localId);
-        Predicate condition2 = cb.equal(root.get("element").get("id"), elementId);
-        Predicate finalCondition = cb.and(condition1, condition2);
-        
-        cq.where(finalCondition);
-        Query<GaussPointDb> criteria = this.dbSession.createQuery(cq);
-        GaussPointDb gp = criteria.uniqueResult();
-        var end = System.currentTimeMillis();
-        System.out.println("Elm " + elementId + " - Dg " + localId + " - Time: " + (end - init) + " ms");
+        GaussPointDb gp = new GaussPointDb(dg.getLabel());
         IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
         IVector strainVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
         GaussPointResultPfDb result = new GaussPointResultPfDb();
