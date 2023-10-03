@@ -6713,25 +6713,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              
-              // creating correct number of degenerations
-              int dgNumber = ((ParametricElement) elm).getIntegrationOrder()[0];
-              if (((ParametricElement) elm).getIntegrationOrder()[1] != 0) {
-                dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[1];
-              }
-              if (((ParametricElement) elm).getIntegrationOrder()[2] != 0) {
-                dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[2];
-              }
-              String[] partsText = text.split(" ");
-              if(partsText.length>1) {
-                  for (int i = 0; i < dgNumber; i++) {
-                      elm.addDegeneration(model.getDegeneration(partsText[i]));
-                    }
-              }   
-              else {
-                  for (int i = 0; i < dgNumber; i++) {
-                      elm.addDegeneration(model.getDegeneration(partsText[0]));
-                    }
+              if(elm instanceof ParametricElement) {
+                // creating correct number of degenerations
+                int dgNumber = ((ParametricElement) elm).getIntegrationOrder()[0];
+                if (((ParametricElement) elm).getIntegrationOrder()[1] != 0) {
+                  dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[1];
+                }
+                if (((ParametricElement) elm).getIntegrationOrder()[2] != 0) {
+                  dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[2];
+                }
+                String[] partsText = text.split(" ");
+                if(partsText.length>1) {
+                    for (int i = 0; i < dgNumber; i++) {
+                        elm.addDegeneration(model.getDegeneration(partsText[i]));
+                      }
+                }   
+                else {
+                    for (int i = 0; i < dgNumber; i++) {
+                        elm.addDegeneration(model.getDegeneration(partsText[0]));
+                      }
+                }
+              } else {
+                elm.addDegeneration(model.getDegeneration(text));
               }
             } // end a Read "<ElmDegenerations>"
             
