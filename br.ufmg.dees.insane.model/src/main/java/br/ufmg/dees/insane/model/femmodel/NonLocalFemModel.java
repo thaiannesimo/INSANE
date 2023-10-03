@@ -57,10 +57,17 @@ public class NonLocalFemModel extends FemModel implements Serializable {
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
    */
   public void init() {
-    // initializing the model
+    initFemModel();
+    setUpNonLocalDegenerations();
+    setUpNonLocalDataManager();
+  }
+  
+  public void initFemModel() {
+ // initializing the model
     super.init();
-    // initializing possible heterogenity
-    initHeteroneity();
+  }
+  
+  protected void setUpNonLocalDegenerations() {
     // setting the cartesians coords used in nonlocal model.
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
@@ -82,23 +89,13 @@ public class NonLocalFemModel extends FemModel implements Serializable {
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
       }
     }
-    // initializing the nonlocal domain
-    domain = new NonLocalDataManager(this);
-    domain.setDimL(distributionFunction.getDimL());
-    initDomain(domain);
-  }
-
-  /**
-   * Init Possible Heterogeneity
-   */
-  public void initHeteroneity() {
   }
   
-  /**
-   * Init NonLocalDoamin
-   */
-  public void initDomain(NonLocalDataManager domain) {
-	  domain.init();
+  protected void setUpNonLocalDataManager() {
+ // initializing the nonlocal domain
+    domain = new NonLocalDataManager(this);
+    domain.setDimL(distributionFunction.getDimL());
+    domain.init();
   }
   
   
@@ -116,6 +113,14 @@ public class NonLocalFemModel extends FemModel implements Serializable {
    */
   public void setDistributionFunction(DistributionFunction distributionFunction) {
     this.distributionFunction = distributionFunction;
+  }
+
+  public NonLocalDataManager getDomain() {
+    return domain;
+  }
+
+  public void setDomain(NonLocalDataManager domain) {
+    this.domain = domain;
   }
 
 }

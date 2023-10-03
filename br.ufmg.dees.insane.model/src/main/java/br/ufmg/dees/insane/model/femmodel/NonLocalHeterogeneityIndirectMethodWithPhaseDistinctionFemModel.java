@@ -29,30 +29,31 @@ public class NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel ext
 	  private static final long serialVersionUID = 1L;
 	  private HeterogeneityIndirectMethodDataManager indirectMethod;
 
-	  /**
-	   * (non-Javadoc).
-	   * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
-	   */
-	  public void init() {
-		// initializing the model
-		super.init();
-	  }
+    public void init() {
+      // initializing the model
+      this.initFemModel();
+      initHeteroneity();
+      setUpNonLocalDegenerations();
+      setUpNonLocalDataManager();
+    }
 
 	  /**
 	   * Init Possible Heterogeneity
 	   */
-	  @Override
-	  public void initHeteroneity() {
+	  private void initHeteroneity() {
 		    indirectMethod = new HeterogeneityIndirectMethodDataManager(this);       
 		    indirectMethod.init();
 	  }
 	  
-	  /**
-	   * Init NonLocalDoamin
-	   */
-	  @Override
-	  public void initDomain(NonLocalDataManager domain) {
-		  domain.initWithPhaseDistinction();
-	  }
+    /**
+    *
+    */
+   protected void setUpNonLocalDataManager() {
+     // initializing the nonlocal domain
+     NonLocalDataManager dataManager = new NonLocalDataManager(this);
+     this.setDomain(dataManager);
+     dataManager.setDimL(this.getDistributionFunction().getDimL());
+     dataManager.initWithPhaseDistinction();
+   }
 	
 }
