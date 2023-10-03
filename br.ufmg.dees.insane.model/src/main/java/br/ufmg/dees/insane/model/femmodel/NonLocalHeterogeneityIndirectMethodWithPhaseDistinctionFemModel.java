@@ -5,7 +5,6 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.NonLocalWithPhaseDistinctionDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
