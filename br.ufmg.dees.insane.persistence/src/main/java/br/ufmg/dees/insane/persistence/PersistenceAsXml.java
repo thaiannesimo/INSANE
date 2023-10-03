@@ -15565,24 +15565,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param arg object
    */
   public void update(Observable o, Object arg) {
-    this.init();
 
     // Fill csv files from output data
     // this.fillCsvNodesListFromOutputData();
     // this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
-    	
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
-    	
-  	
-      if(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-      	  File newdirPath = new File("RESULTS");
-      	  this.fillFileFromModelInputData();
-          this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() +  File.separator + fileName + "Backup" + ".xml");
-          this.init();  
+     
+      //criando o arquivo de entrada novamene para posterior processamento 
+      if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+        this.init();
+        File newdirPath = new File("RESULTS");
+        this.fillFileFromModelInputData();
+        this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + "Backup" + ".xml");
       }
+      
+      //criando o arquivo de saída de resultados
+      this.init();
 
       File newdir0 = new File("RESULTS");
       if (newdir0.mkdir()) {
@@ -15609,16 +15610,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
       }
     } else {
-
+    
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
-    	
-      if(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-      	  File newdirPath = new File(path);
-      	  this.fillFileFromModelInputData();
-          this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() +  File.separator + fileName + "Backup" + ".xml");
-          this.init();  
+
+      //criando o arquivo de entrada novamene para posterior processamento 
+      if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+        this.init();
+        File newdirPath = new File(path);
+        this.fillFileFromModelInputData();
+        this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + "Backup" + ".xml");
+
       }
+
+    //criando o arquivo de saída de resultados
+      this.init();
 
       File newdirPath = new File(path);
       if (newdirPath.mkdir()) {
