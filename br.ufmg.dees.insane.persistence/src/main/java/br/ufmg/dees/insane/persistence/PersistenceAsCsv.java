@@ -79,7 +79,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.fillFileFromModelOutputData();
     
     //Writting vtk files
-    //this.writeVtkFiles();
+    this.writeVtkFiles();
     
     this.setChanged();
     this.notifyObservers();

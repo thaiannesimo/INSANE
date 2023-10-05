@@ -9,6 +9,10 @@ import jakarta.persistence.Table;
 @Table(name="tblNodes")
 public class NodeDb {
   
+  public NodeDb() {
+    
+  }
+  
   public NodeDb(int id) {
     this.id = id;
   }

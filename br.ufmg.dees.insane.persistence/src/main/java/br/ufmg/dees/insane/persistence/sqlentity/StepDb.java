@@ -14,6 +14,10 @@ import jakarta.persistence.Table;
 @Table(name="tblSteps")
 public class StepDb {
   
+  public StepDb() {
+    
+  }
+  
   public StepDb(int id) {
     this.id = id;
   }

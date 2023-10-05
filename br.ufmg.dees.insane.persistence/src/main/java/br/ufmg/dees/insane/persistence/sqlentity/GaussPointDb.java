@@ -20,6 +20,10 @@ indexes = {
 )
 public class GaussPointDb {
   
+  public GaussPointDb() {
+    
+  }
+  
   public GaussPointDb(String id) {
     this.id = id;
   }

@@ -1,15 +1,21 @@
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
+
 import com.itextpdf.text.pdf.parser.Path;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
+import org.hibernate.query.criteria.JpaCriteriaQuery;
 
 /**
  * Has utilities methods to work with H2 database with Hibernate.
@@ -39,12 +45,28 @@ public class HibernateUtil {
     }
   };
   
-  /**;
+  /**
    * Close all the connections of the database.
    * @param dbPath Path of database.
    */
   public static Session GetSession(String dbPath, String driver, ArrayList<Class<?>> entityClasses) {
     return new HibernateConfig(dbPath, driver, entityClasses).getSessionFactory().openSession();
+  }
+  
+  /**
+   * Return all items from database.
+   * @param <T> Class type of the database.
+   * @param session Database session.
+   * @param classDb Class of the database.
+   * @return List with all database items.
+   */
+  public static <T> List<T> GetAllItems(Session session, Class<T> classDb){
+    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
+    JpaCriteriaQuery<T> cq = cb.createQuery(classDb);
+    cq.from(classDb);
+    Query<T> criteria = session.createQuery(cq);
+    List<T> items = criteria.getResultList();
+    return items;
   }
 
   /**

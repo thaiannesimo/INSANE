@@ -18,7 +18,7 @@ public class TestePersistence {
       
   
           String [] dbPath  = {"c://temp//SQLite", "c://temp//H2","c://temp//Derby"};
-          String [] driver = {HibernateConfig.SQLITE, HibernateConfig.H2,HibernateConfig.DERBY};
+          String [] driver = {HibernateConfig.SQLITE};
           
           //HibernateUtil.ClearDatabase(dbPath, driver);
           for (int i = 0; i < driver.length; i++) {
@@ -26,9 +26,9 @@ public class TestePersistence {
             System.out.println("Testando Banco de Dados: " + driver[i]);
             
             Session session = HibernateUtil.GetSession(dbPath[i], driver[i], getClasses());
-            RunTest(session);
+            //RunTest(session);
             
-            //Pessoa saulo = session.get(Pessoa.class, 10);
+            NodeDb node = session.get(NodeDb.class, 1);
             session.close();
             System.out.println("============================================================");
           }

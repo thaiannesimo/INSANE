@@ -55,7 +55,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
   
   public PersistenceAsSql(String path, String name) {
     this.path = path;
-    this.name = name;
+    this.name = name + ".db";
     HibernateUtil.ClearDatabase(getDbPath());
   }
   
@@ -252,7 +252,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
   }
   
   private String getDbPath() {
-    return this.path + "//" + this.name;
+    return this.path + "\\" + this.name;
   }
   
   public Model getModel() {

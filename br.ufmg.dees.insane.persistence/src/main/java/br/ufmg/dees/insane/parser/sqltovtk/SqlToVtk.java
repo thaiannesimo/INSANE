@@ -1,0 +1,148 @@
+package br.ufmg.dees.insane.parser.sqltovtk;
+
+import br.ufmg.dees.insane.persistence.HibernateConfig;
+import br.ufmg.dees.insane.persistence.HibernateUtil;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
+import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
+import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResultPfDb;
+import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
+import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
+import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
+import br.ufmg.dees.insane.persistence.sqlentity.StepDb;
+
+import java.awt.Font;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+import javax.swing.JFileChooser;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
+import org.hibernate.query.criteria.JpaCriteriaQuery;
+import org.hibernate.query.criteria.JpaRoot;
+
+import jakarta.persistence.Table;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+
+public class SqlToVtk {
+  
+  private static JFileChooser fileChooser = new JFileChooser();
+  private static String dbPath;
+  private static String parentPath;
+  private static String name;
+  private static String saveToPathTextField;
+  
+  
+  public static void main(String[] args) {
+    
+    final long startTimeAnalysis = System.currentTimeMillis();
+    
+      dbPath = SqlToVtk.readFile();
+      parentPath = fileChooser.getSelectedFile().getParent();
+      name = fileChooser.getSelectedFile().getName();
+      
+      VtkWriter vtk = new VtkWriter(name, parentPath);    
+      
+      ArrayList<Class<?>> list = new ArrayList<Class<?>>();
+      list.add(NodeDb.class);
+      list.add(NodeResult2DDb.class);
+      list.add(StepDb.class);
+      list.add(ElementDb.class);
+      list.add(ElementNodeDb.class);
+      list.add(GaussPointDb.class);
+      list.add(GaussPointResultPfDb.class);
+      list.add(NodeResultPfDb.class);
+      
+      Session session = HibernateUtil.GetSession(dbPath, HibernateConfig.SQLITE, list);
+      
+      List<NodeDb> nodes = HibernateUtil.GetAllItems(session, NodeDb.class);
+      vtk.SetNodesListFromDb(nodes);
+      
+      List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
+      vtk.setFiniteElementsListFromDb(elements);
+      
+      List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
+      for(StepDb step : steps) {
+        HashMap<String, Object> results = new HashMap<String, Object>();
+        
+        HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
+        JpaCriteriaQuery<NodeResult2DDb> cq = cb.createQuery(NodeResult2DDb.class);
+        Root<NodeResult2DDb> root = cq.from(NodeResult2DDb.class);
+        Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
+        cq.where(condition);
+        Query<NodeResult2DDb> criteria = session.createQuery(cq);
+        List<NodeResult2DDb> nodeResult = criteria.getResultList();
+        results.put(NodeResult2DDb.class.getName(), nodeResult);
+        
+        vtk.fillFemNodalResultsFromDb(results, step.getId());
+      }
+      
+//      Transaction t = session.beginTransaction();
+//      var node = new NodeDb(1);
+//      node.setX(1);
+//      node.setY(1);
+//      node.setZ(1);
+//      session.persist(node);
+//      t.commit();
+//      session.close();
+      NodeDb x2 = session.get(NodeDb.class, 1);
+      var x = GaussPointDb.class.getAnnotation(Table.class);
+      int i = name.lastIndexOf('.');
+      name = name.substring(0, i);
+      
+
+      long endTimeAnalysis = System.currentTimeMillis();
+      System.out.println("Total time of the analysis:");
+      System.out.println(endTimeAnalysis - startTimeAnalysis + " ms");
+      session.close();
+      System.exit(0);
+  }
+  
+  private Session GetDbSession() {
+    var x = GaussPointDb.class.getAnnotation(Table.class);
+    return null;
+  }
+    
+  
+  private static String readFile(){
+    fileChooser = new JFileChooser();
+    fileChooser.requestFocus();
+    fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+    String path = System.getProperty("user.home");
+    String s = "";
+    int retVal = fileChooser.showDialog(null, "Choose File");
+    if (retVal == JFileChooser.APPROVE_OPTION) {
+      // Getting the file name
+    s = fileChooser.getSelectedFile().getName();
+
+      // Getting the file extension
+      String ext = new String();
+      int i = s.lastIndexOf('.');
+      if (i > 0 && i < s.length() - 1) {
+        ext = s.substring(i + 1).toLowerCase();
+      }
+      // Comparing the extension
+      if (!ext.equals("db")) {
+        s = s + ".db";
+        File file = fileChooser.getSelectedFile();
+        // Changing the file in case of no good extensions
+        fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+      }
+    }
+    if (fileChooser.getSelectedFile() != null) {
+      path = fileChooser.getSelectedFile().getAbsolutePath();
+    }
+    fileChooser.setVisible(false);
+    return path;
+    }
+  
+  
+}
+  

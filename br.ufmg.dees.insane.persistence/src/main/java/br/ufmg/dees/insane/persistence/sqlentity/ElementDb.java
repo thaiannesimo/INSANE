@@ -22,6 +22,10 @@ indexes = {
 )
 public class ElementDb {
   
+  public ElementDb() {
+    
+  }
+  
   public ElementDb(int id) {
     this.id = id;
   }
