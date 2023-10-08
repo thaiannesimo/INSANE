@@ -48,7 +48,12 @@ public class SqlToVtk {
       parentPath = fileChooser.getSelectedFile().getParent();
       name = fileChooser.getSelectedFile().getName();
       
-      VtkWriter vtk = new VtkWriter(name, parentPath);    
+      System.out.println("----------------------------------------------------");
+      System.out.println("Fill the vtk files from database");
+      System.out.println("----------------------------------------------------");
+      long startTime = System.currentTimeMillis();
+      
+      VtkWriter vtk = new VtkWriter(parentPath, name.substring(0, name.lastIndexOf(".")));    
       
       ArrayList<Class<?>> list = new ArrayList<Class<?>>();
       list.add(NodeDb.class);
@@ -60,57 +65,55 @@ public class SqlToVtk {
       list.add(GaussPointResultPfDb.class);
       list.add(NodeResultPfDb.class);
       
+      System.out.println("Initializing Database");
       Session session = HibernateUtil.GetSession(dbPath, HibernateConfig.SQLITE, list);
       
+      System.out.println("Reading nodes");
       List<NodeDb> nodes = HibernateUtil.GetAllItems(session, NodeDb.class);
       vtk.SetNodesListFromDb(nodes);
       
+      System.out.println("Reading elements");
       List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
       vtk.setFiniteElementsListFromDb(elements);
       
       List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
       for(StepDb step : steps) {
-        HashMap<String, Object> results = new HashMap<String, Object>();
-        
-        HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
-        JpaCriteriaQuery<NodeResult2DDb> cq = cb.createQuery(NodeResult2DDb.class);
-        Root<NodeResult2DDb> root = cq.from(NodeResult2DDb.class);
-        Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
-        cq.where(condition);
-        Query<NodeResult2DDb> criteria = session.createQuery(cq);
-        List<NodeResult2DDb> nodeResult = criteria.getResultList();
-        results.put(NodeResult2DDb.class.getName(), nodeResult);
-        
+        System.out.println("Filling step " + step.getId());
+        HashMap<String, Object> results = GetDatabaseResults(session, step);
+
         vtk.fillFemNodalResultsFromDb(results, step.getId());
       }
-      
-//      Transaction t = session.beginTransaction();
-//      var node = new NodeDb(1);
-//      node.setX(1);
-//      node.setY(1);
-//      node.setZ(1);
-//      session.persist(node);
-//      t.commit();
-//      session.close();
-      NodeDb x2 = session.get(NodeDb.class, 1);
-      var x = GaussPointDb.class.getAnnotation(Table.class);
-      int i = name.lastIndexOf('.');
-      name = name.substring(0, i);
-      
-
-      long endTimeAnalysis = System.currentTimeMillis();
-      System.out.println("Total time of the analysis:");
-      System.out.println(endTimeAnalysis - startTimeAnalysis + " ms");
+      long endTime = System.currentTimeMillis();
+      System.out.println("Process finished in " + (endTime - startTime)/1000 + " seconds." );
       session.close();
       System.exit(0);
   }
   
-  private Session GetDbSession() {
-    var x = GaussPointDb.class.getAnnotation(Table.class);
-    return null;
+  private static HashMap<String, Object> GetDatabaseResults(Session session, StepDb step){
+    HashMap<String, Object> results = new HashMap<String, Object>();
+    if(true) {
+    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
+    JpaCriteriaQuery<NodeResult2DDb> cq = cb.createQuery(NodeResult2DDb.class);
+    Root<NodeResult2DDb> root = cq.from(NodeResult2DDb.class);
+    Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
+    cq.where(condition);
+    Query<NodeResult2DDb> criteria = session.createQuery(cq);
+    List<NodeResult2DDb> nodeResult = criteria.getResultList();
+    results.put(NodeResult2DDb.class.getName(), nodeResult);
+    }
+    if(true) {
+    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
+    JpaCriteriaQuery<NodeResultPfDb> cq = cb.createQuery(NodeResultPfDb.class);
+    Root<NodeResultPfDb> root = cq.from(NodeResultPfDb.class);
+    Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
+    cq.where(condition);
+    Query<NodeResultPfDb> criteria = session.createQuery(cq);
+    List<NodeResultPfDb> nodeResult = criteria.getResultList();
+    results.put(NodeResultPfDb.class.getName(), nodeResult);
+    }
+    return results;
   }
     
-  
   private static String readFile(){
     fileChooser = new JFileChooser();
     fileChooser.requestFocus();

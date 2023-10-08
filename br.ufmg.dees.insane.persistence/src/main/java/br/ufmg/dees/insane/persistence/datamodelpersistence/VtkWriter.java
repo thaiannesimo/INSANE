@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
+import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -160,8 +161,11 @@ public class VtkWriter {
    * @param nodesList
    */
   public void SetNodesListFromDb(List<NodeDb> nodesList) {
-    for (NodeDb node : nodesList) {
+    int nodeCounter = 0;
+    for(NodeDb node : nodesList) {
+      this.nodesIndices.put(Integer.toString(node.getId()), nodeCounter);
       this.nodesList.InsertNextPoint(node.getX(), node.getY(), node.getZ());
+      nodeCounter++;
     }
   }
 
@@ -272,14 +276,20 @@ public class VtkWriter {
    */
   public void setFiniteElementsListFromDb(List<ElementDb> elementsList) {
     this.elementsList = new vtkCellArray();
+    this.elementsIndices = new HashMap<String, Integer>();
+    int finiteElementsCounter = 0;
     for (ElementDb element : elementsList) {
       vtkPolygon polygon = new vtkPolygon();
-      List<ElementNodeDb> nodes = element.getNodes();
-      polygon.GetPointIds().SetNumberOfIds(nodes.size());
-      for (ElementNodeDb elmNode : nodes) {
-        polygon.GetPointIds().SetId(elmNode.getId(), elmNode.getNode().getId());
+      List<ElementNodeDb> elmNodes = element.getNodes();
+      polygon.GetPointIds().SetNumberOfIds(elmNodes.size());
+      int nodeCounter = 0;
+      for (ElementNodeDb elmNode : elmNodes) {
+        polygon.GetPointIds().SetId(nodeCounter, this.nodesIndices.get(Integer.toString(elmNode.getNode().getId())));
+        nodeCounter++;
       }
       this.elementsList.InsertNextCell(polygon);
+      this.elementsIndices.put(Integer.toString(element.getId()), finiteElementsCounter);
+      finiteElementsCounter++;
     }
   }
 
@@ -365,7 +375,6 @@ public class VtkWriter {
     }
 
     ArrayList<String> fieldVarLabel = this.getNodeDofLabels(analysisModel);
-    int nodeCounter = 0;
     for (Node node : nodesList) {
       ArrayList<Double> stateVariables = this.getNodeStateVariables(node);
       int nodeIndex = this.nodesIndices.get(node.getLabel());
@@ -388,7 +397,6 @@ public class VtkWriter {
         variableCounter++;
       }
       displacements.SetTuple3(nodeIndex, dx, dy, dz);
-      nodeCounter++;
     }
 
     femPolyData.GetPointData().AddArray(displacements);
@@ -405,18 +413,30 @@ public class VtkWriter {
    * @param nodesList The list of node, stored in INSANE model.
    * @param analysisModel The analysis model.
    */
-  @SuppressWarnings("unchecked")
+  @SuppressWarnings({ "unchecked", "serial" })
   private void fillFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results) {
-    vtkDoubleArray displacements = new vtkDoubleArray();
-    if (results.containsKey(NodeResult2DDb.class.getName())) {
-      displacements.SetNumberOfComponents(3);
-      displacements.SetName("displacements");
+    if(results.containsKey(NodeResult2DDb.class.getName())) {
       List<NodeResult2DDb> nodeResults = (List<NodeResult2DDb>) results.get(NodeResult2DDb.class.getName());
+      vtkDoubleArray displacements = new vtkDoubleArray();
+      displacements.SetNumberOfComponents(2);
+      displacements.SetName("displacements");
       displacements.SetNumberOfTuples(nodeResults.size());
-      for(NodeResult2DDb nodeResult : nodeResults) {
-        displacements.SetTuple2(nodeResult.getNode().getId(), nodeResult.getDisplacementX(), nodeResult.getDisplacementY());
+      for(NodeResult2DDb node : nodeResults) {
+        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
+        displacements.SetTuple2(nodeIndex, node.getDisplacementX(), node.getDisplacementY());
       }
       femPolyData.GetPointData().AddArray(displacements);
+    }
+    if(results.containsKey(NodeResultPfDb.class.getName())) {
+      List<NodeResultPfDb> nodeResults = (List<NodeResultPfDb>) results.get(NodeResultPfDb.class.getName());
+      vtkDoubleArray variableField = new vtkDoubleArray();
+      variableField.SetNumberOfTuples(nodeResults.size());
+      variableField.SetName("Phase-Field");
+      for(NodeResultPfDb node : nodeResults) {
+        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
+        variableField.SetValue(nodeIndex, node.getPhi());
+      }
+      femPolyData.GetPointData().AddArray(variableField);
     }
   }
 

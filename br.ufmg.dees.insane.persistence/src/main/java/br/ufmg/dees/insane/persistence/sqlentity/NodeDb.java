@@ -3,10 +3,14 @@ package br.ufmg.dees.insane.persistence.sqlentity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="tblNodes")
+@Table(name="tblNodes",
+indexes = {
+    @Index(name = "IX_NodeDb_id", columnList = "id")
+})
 public class NodeDb {
   
   public NodeDb() {
