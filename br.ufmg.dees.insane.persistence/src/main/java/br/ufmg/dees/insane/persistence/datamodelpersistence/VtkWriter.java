@@ -125,7 +125,7 @@ public class VtkWriter {
     this.integrationPointsList = new vtkPoints();
     this.integrationPointsIndices = new HashMap<String, Integer>();
 
-    this.vtkPath = path + File.separator + "vtk-files";
+    this.vtkPath = path + File.separator + "vtk-files-" + rootName;
     File vtkDirectory = new File(vtkPath);
     if (vtkDirectory.mkdir()) {
     }
@@ -413,7 +413,7 @@ public class VtkWriter {
    * @param nodesList The list of node, stored in INSANE model.
    * @param analysisModel The analysis model.
    */
-  @SuppressWarnings({ "unchecked", "serial" })
+  @SuppressWarnings({ "unchecked" })
   private void fillFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results) {
     if(results.containsKey(NodeResult2DDb.class.getName())) {
       List<NodeResult2DDb> nodeResults = (List<NodeResult2DDb>) results.get(NodeResult2DDb.class.getName());

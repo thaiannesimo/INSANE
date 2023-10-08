@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.parser.sqltovtk;
 import br.ufmg.dees.insane.persistence.HibernateConfig;
 import br.ufmg.dees.insane.persistence.HibernateUtil;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
+import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
@@ -14,12 +15,16 @@ import br.ufmg.dees.insane.persistence.sqlentity.StepDb;
 
 import java.awt.Font;
 import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
 import javax.swing.JFileChooser;
 
+import org.apache.poi.ss.formula.functions.T;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
@@ -32,89 +37,102 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 public class SqlToVtk {
-  
+
   private static JFileChooser fileChooser = new JFileChooser();
   private static String dbPath;
   private static String parentPath;
   private static String name;
-  private static String saveToPathTextField;
-  
-  
-  public static void main(String[] args) {
-    
-    final long startTimeAnalysis = System.currentTimeMillis();
-    
-      dbPath = SqlToVtk.readFile();
-      parentPath = fileChooser.getSelectedFile().getParent();
-      name = fileChooser.getSelectedFile().getName();
-      
-      System.out.println("----------------------------------------------------");
-      System.out.println("Fill the vtk files from database");
-      System.out.println("----------------------------------------------------");
-      long startTime = System.currentTimeMillis();
-      
-      VtkWriter vtk = new VtkWriter(parentPath, name.substring(0, name.lastIndexOf(".")));    
-      
-      ArrayList<Class<?>> list = new ArrayList<Class<?>>();
-      list.add(NodeDb.class);
-      list.add(NodeResult2DDb.class);
-      list.add(StepDb.class);
-      list.add(ElementDb.class);
-      list.add(ElementNodeDb.class);
-      list.add(GaussPointDb.class);
-      list.add(GaussPointResultPfDb.class);
-      list.add(NodeResultPfDb.class);
-      
-      System.out.println("Initializing Database");
-      Session session = HibernateUtil.GetSession(dbPath, HibernateConfig.SQLITE, list);
-      
-      System.out.println("Reading nodes");
-      List<NodeDb> nodes = HibernateUtil.GetAllItems(session, NodeDb.class);
-      vtk.SetNodesListFromDb(nodes);
-      
-      System.out.println("Reading elements");
-      List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
-      vtk.setFiniteElementsListFromDb(elements);
-      
-      List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
-      for(StepDb step : steps) {
-        System.out.println("Filling step " + step.getId());
-        HashMap<String, Object> results = GetDatabaseResults(session, step);
 
-        vtk.fillFemNodalResultsFromDb(results, step.getId());
-      }
-      long endTime = System.currentTimeMillis();
-      System.out.println("Process finished in " + (endTime - startTime)/1000 + " seconds." );
-      session.close();
-      System.exit(0);
-  }
-  
-  private static HashMap<String, Object> GetDatabaseResults(Session session, StepDb step){
-    HashMap<String, Object> results = new HashMap<String, Object>();
-    if(true) {
-    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
-    JpaCriteriaQuery<NodeResult2DDb> cq = cb.createQuery(NodeResult2DDb.class);
-    Root<NodeResult2DDb> root = cq.from(NodeResult2DDb.class);
-    Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
-    cq.where(condition);
-    Query<NodeResult2DDb> criteria = session.createQuery(cq);
-    List<NodeResult2DDb> nodeResult = criteria.getResultList();
-    results.put(NodeResult2DDb.class.getName(), nodeResult);
+  public static void main(String[] args) {
+
+    dbPath = SqlToVtk.readFile();
+    parentPath = fileChooser.getSelectedFile().getParent();
+    name = fileChooser.getSelectedFile().getName();
+
+    System.out.println("----------------------------------------------------");
+    System.out.println("Fill the vtk files from database");
+    System.out.println("----------------------------------------------------");
+    long startTime = System.currentTimeMillis();
+
+    VtkWriter vtk = new VtkWriter(parentPath, name.substring(0, name.lastIndexOf(".")));
+
+    ArrayList<Class<?>> list = getDatabaseClasses();
+
+    System.out.println("Initializing Database");
+    Session session = HibernateUtil.GetSession(dbPath, HibernateConfig.SQLITE, list);
+
+    System.out.println("Reading nodes");
+    List<NodeDb> nodes = HibernateUtil.GetAllItems(session, NodeDb.class);
+    vtk.SetNodesListFromDb(nodes);
+
+    System.out.println("Reading elements");
+    List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
+    vtk.setFiniteElementsListFromDb(elements);
+
+    List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
+    for (StepDb step : steps) {
+      System.out.println("Filling step " + step.getId());
+      HashMap<String, Object> results = GetDatabaseResults(session, step, list);
+
+      vtk.fillFemNodalResultsFromDb(results, step.getId());
     }
-    if(true) {
-    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
-    JpaCriteriaQuery<NodeResultPfDb> cq = cb.createQuery(NodeResultPfDb.class);
-    Root<NodeResultPfDb> root = cq.from(NodeResultPfDb.class);
-    Predicate condition = cb.equal(root.get("step").get("id"), step.getId());
-    cq.where(condition);
-    Query<NodeResultPfDb> criteria = session.createQuery(cq);
-    List<NodeResultPfDb> nodeResult = criteria.getResultList();
-    results.put(NodeResultPfDb.class.getName(), nodeResult);
+    long endTime = System.currentTimeMillis();
+    System.out.println("Process finished in " + (endTime - startTime) / 1000 + " seconds.");
+    session.close();
+    System.exit(0);
+  }
+
+  private static HashMap<String, Object> GetDatabaseResults(Session session, StepDb step, ArrayList<Class<?>> list) {
+    HashMap<String, Object> results = new HashMap<String, Object>();
+    if (list.contains(NodeResult2DDb.class)) {
+      List<NodeResult2DDb> result = GetResultsByStepIdAndClass(session, step.getId(), NodeResult2DDb.class);
+      results.put(NodeResult2DDb.class.getName(), result);
+    }
+    if (list.contains(NodeResultPfDb.class)) {
+      List<NodeResultPfDb> result = GetResultsByStepIdAndClass(session, step.getId(), NodeResultPfDb.class);
+      results.put(NodeResultPfDb.class.getName(), result);
     }
     return results;
   }
-    
-  private static String readFile(){
+
+  @SuppressWarnings("hiding")
+  private static <T> List<T> GetResultsByStepIdAndClass(Session session, int stepId, Class<T> entityClass) {
+    HibernateCriteriaBuilder cb = session.getCriteriaBuilder();
+    JpaCriteriaQuery<T> cq = cb.createQuery(entityClass);
+    Root<T> root = cq.from(entityClass);
+    Predicate condition = cb.equal(root.get("step").get("id"), stepId);
+    cq.where(condition);
+    Query<T> criteria = session.createQuery(cq);
+    List<T> nodeResult = criteria.getResultList();
+    return nodeResult;
+  }
+
+  private static ArrayList<Class<?>> getDatabaseClasses() {
+    ArrayList<Class<?>> list = new ArrayList<Class<?>>();
+    list.add(DatabaseInfoDb.class);
+    Session session = HibernateUtil.GetSession(dbPath, HibernateConfig.SQLITE, list);
+    DatabaseInfoDb info = session.get(DatabaseInfoDb.class, 1);
+    List<String> entities = Arrays.asList(info.getDbEntities().split(","));
+    ArrayList<Class<?>> classes = getClassesFromNames(entities);
+    session.close();
+    return classes;
+  }
+
+  public static ArrayList<Class<?>> getClassesFromNames(List<String> names) {
+    ArrayList<Class<?>> classes = new ArrayList<Class<?>>();
+    for (String name : names) {
+      try {
+        Class<?> item = Class.forName(name);
+        classes.add(item);
+      } catch (ClassNotFoundException e) {
+        System.out.println("Class with name " + name + " not found.");
+        e.printStackTrace();
+      }
+    }
+    return classes;
+  }
+
+  private static String readFile() {
     fileChooser = new JFileChooser();
     fileChooser.requestFocus();
     fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -123,7 +141,7 @@ public class SqlToVtk {
     int retVal = fileChooser.showDialog(null, "Choose File");
     if (retVal == JFileChooser.APPROVE_OPTION) {
       // Getting the file name
-    s = fileChooser.getSelectedFile().getName();
+      s = fileChooser.getSelectedFile().getName();
 
       // Getting the file extension
       String ext = new String();
@@ -144,8 +162,6 @@ public class SqlToVtk {
     }
     fileChooser.setVisible(false);
     return path;
-    }
-  
-  
+  }
+
 }
-  

@@ -1,8 +1,6 @@
 package br.ufmg.dees.insane.persistence;
 
-import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
-
-import com.itextpdf.text.pdf.parser.Path;
+import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 
 import java.io.File;
 import java.io.IOException;
@@ -12,7 +10,6 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.hibernate.query.criteria.JpaCriteriaQuery;
@@ -50,7 +47,20 @@ public class HibernateUtil {
    * @param dbPath Path of database.
    */
   public static Session GetSession(String dbPath, String driver, ArrayList<Class<?>> entityClasses) {
-    return new HibernateConfig(dbPath, driver, entityClasses).getSessionFactory().openSession();
+    Session session = new HibernateConfig(dbPath, driver, entityClasses).getSessionFactory().openSession();
+    // When initializing the database set the info
+    if(entityClasses.size() == 1) {
+      ArrayList<String> entities = new ArrayList<String>();
+      for(Class<?> item : entityClasses) {
+        entities.add(item.getTypeName());
+      }
+      DatabaseInfoDb info = new DatabaseInfoDb();
+      info.setDbEntities(String.join(",", entities));
+      Transaction t = session.beginTransaction();
+      session.persist(info);
+      t.commit();
+    }
+    return session;
   }
   
   /**

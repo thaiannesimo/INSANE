@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
@@ -22,7 +23,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -30,14 +30,6 @@ import java.util.Observer;
 import org.apache.poi.ss.formula.eval.NotImplementedException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.Query;
-import org.hibernate.query.criteria.HibernateCriteriaBuilder;
-import org.hibernate.query.criteria.JpaCriteriaQuery;
-
-import jakarta.persistence.NoResultException;
-import jakarta.persistence.TypedQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
 
 public class PersistenceAsSql extends Observable implements Persistence, Observer, Serializable {
   
@@ -237,6 +229,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
   
   public ArrayList<Class<?>> getClasses() {
     ArrayList<Class<?>> classList = new ArrayList<Class<?>>();
+    classList.add(DatabaseInfoDb.class);
     classList.add(NodeDb.class);
     classList.add(NodeResult2DDb.class);
     classList.add(StepDb.class);
