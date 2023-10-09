@@ -59,6 +59,9 @@ public class SolverClassMonteCarlo implements Runnable {
     	
       
       for(int m = 1;m<51;m++) {
+    	  
+    	  // creating new persistence for new processing
+    	  
           PersistenceAsXml pMonteCarlo = new PersistenceAsXml();
           
           String savePath = p.getPath();
@@ -72,6 +75,7 @@ public class SolverClassMonteCarlo implements Runnable {
           pMonteCarlo.setFileName(aux4);
           pMonteCarlo.fillInsaneFromFile(pMonteCarlo.getPath() + File.separator + saveName.concat(".xml"));
           
+          //normal solver class now on
       	
           Assembler a = Assembler.AssemblerFactory.createInstance(pMonteCarlo.getModel(), pMonteCarlo.getSolution().getSolverType(), pMonteCarlo.getSolution().getClass().getSimpleName());
           

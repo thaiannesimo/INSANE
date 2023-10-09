@@ -74,6 +74,7 @@
         <xs:element minOccurs="0" ref="crackDirectionAngle" />
         <xs:element minOccurs="0" ref="crackModes" />
         <xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier" />
+        <xs:element minOccurs="0" ref="ParametersTXTPrinting" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -253,6 +254,18 @@
   <xs:element name="crackModes" type="xs:string" />
   <xs:element name="InteractIntegRadiusMultiplier" type="xs:string" />
 
+  <xs:element name="ParametersTXTPrinting">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="1" ref="NodePrintingTXT" />
+        <xs:element minOccurs="1" ref="DirectionPrintingTXT" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="NodePrintingTXT" type="xs:string" />
+  <xs:element name="DirectionPrintingTXT" type="xs:string" />
+	
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->
   <!-- ************************************************************************************************************************** -->

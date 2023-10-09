@@ -1881,11 +1881,11 @@ public class SdmpDataManager extends ModelDataManager {
 
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);
-		p1.setY(225.0);
+		p1.setY(200.0);
 		p1.setZ(0.0);
 		IPoint3d p2 = new IPoint3d();
 		p2.setX(250.0);
-		p2.setY(225.0);
+		p2.setY(200.0);
 		p2.setZ(0.0);
 		IPoint3d p3 = new IPoint3d();
 		p3.setX(250.0);
@@ -1897,11 +1897,11 @@ public class SdmpDataManager extends ModelDataManager {
 		p4.setZ(0.0);
 		IPoint3d p5 = new IPoint3d();
 		p5.setX(275.0);
-		p5.setY(300.0);
+		p5.setY(325.0);
 		p5.setZ(0.0);
 		IPoint3d p6 = new IPoint3d();
 		p6.setX(0.0);
-		p6.setY(300.0);
+		p6.setY(325.0);
 		p6.setZ(0.0);
 
 		if (intersection(center, d1, p1, p2)) {

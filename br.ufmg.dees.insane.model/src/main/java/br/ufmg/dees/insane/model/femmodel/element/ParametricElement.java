@@ -172,6 +172,7 @@ public abstract class ParametricElement extends Element {
     // initializing integration order
     this.initIntegrationOrder();
 
+    // The if is used to check whether extra degenerations have already been assigned when reading the file in persistence
     if(this.getDegenerations().size()==1) {
         // creating correct number of degenerations
         int dgNumber = this.integrationOrder[0];

@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.model.femmodel;
 
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
@@ -17,6 +18,7 @@ import java.io.Serializable;
 public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel implements Serializable {
 
 	  private static final long serialVersionUID = 1L;
+	  private NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction;
 	  private SdmpDataManager sdmpDataManager;
 
     /**
@@ -32,7 +34,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
     }
 
 	  /**
-	   * Init Possible Heterogeneity
+	   * Init Heterogeneity
 	   */
     private void initHeteroneity() {
 			sdmpDataManager = new SdmpDataManager(this);     
@@ -40,14 +42,22 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 	  }
 	  
     /**
-     *
-     */
-    protected void setUpNonLocalDataManager() {
-      // initializing the nonlocal domain
-      NonLocalDataManager dataManager = new NonLocalDataManager(this);
-      this.setDomain(dataManager);
-      dataManager.setDimL(this.getDistributionFunction().getDimL());
-      dataManager.initWithPhaseDistinction();
-    }
+    *
+    */
+   protected void setUpNonLocalDataManager() {
+     // initializing the nonlocal domain
+	 domainPhaseDistinction = new NonLocalDataManagerWithPhaseDistinction(this);
+     domainPhaseDistinction.setDimL(this.getDistributionFunction().getDimL());
+     domainPhaseDistinction.init();
+   }
+	
+   
+	public NonLocalDataManagerWithPhaseDistinction getDomainWithPhaseDistinction() {
+		return domainPhaseDistinction;
+	}
+
+	public void setDomainWithPhaseDistinction(NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction) {
+		this.domainPhaseDistinction = domainPhaseDistinction;
+	}
 	  
 }
