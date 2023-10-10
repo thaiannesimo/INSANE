@@ -48,8 +48,8 @@ public abstract class Solution extends Observable {
   private SolverType LocalSolverType;
   private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
-  private boolean MonteCarlo;
-  private int numberProcessMonteCarlo;
+  private String solverLabel;
+  private int numberSamples;
 
 
   /**
@@ -238,21 +238,20 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
-
-  public boolean isMonteCarlo() {
-	return MonteCarlo;
+  public String getSolverLabel() {
+    return solverLabel;
   }
 
-  public void setMonteCarlo(boolean monteCarlo) {
-	MonteCarlo = monteCarlo;
+  public void setSolverLabel(String solverLabel) {
+    this.solverLabel = solverLabel;
   }
 
-  public int getNumberProcessMonteCarlo() {
-	return numberProcessMonteCarlo;
+  public int getNumberSamples() {
+    return numberSamples;
   }
 
-  public void setNumberProcessMonteCarlo(int numberProcessMonteCarlo) {
-	this.numberProcessMonteCarlo = numberProcessMonteCarlo;
+  public void setNumberSamples(int numberSamples) {
+    this.numberSamples = numberSamples;
   }
 
 
@@ -304,4 +303,6 @@ public abstract class Solution extends Observable {
       }
     }
   }
+
+
 }

@@ -33,33 +33,28 @@ import javax.swing.JOptionPane;
  */
 public class SolverClassMonteCarlo extends SolverClass {
 
-  private final PersistenceAsXml p;
-  private final Interface parent;
-  private boolean isSynchSolver;
-  private SynchronizedSolverManager syncSolverManager;
-
   /**
    * Constructor method.
    * 
    * @param parent The parent interface
    * @param p PersistenceAsXML
    */
-  public SolverClassMonteCarlo(Interface parent, PersistenceAsXml p) {
-	super(parent, p);
-    this.parent = parent;
-    this.p = p;
-    syncSolverManager = new SynchronizedSolverManager();
+  public SolverClassMonteCarlo(Interface parent, PersistenceAsXml persistence) {
+    this.setParent(parent);
+    this.setPersistence(persistence);
   }
 
   /**
    * Runs the solver.
    */
   public void run() {
+    PersistenceAsXml p = this.getPersistence();
+    Interface parent = this.getParent();
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
     	
       
-      for(int m = 1;m<p.getSolution().getNumberProcessMonteCarlo()+1;m++) {
+      for (int m = 1; m < p.getSolution().getNumberSamples() + 1; m++) {
     	  
     	  // creating new persistence for new processing
     	  
@@ -86,9 +81,6 @@ public class SolverClassMonteCarlo extends SolverClass {
           pMonteCarlo.init();
           a.setModel(pMonteCarlo.getModel());
           pMonteCarlo.getModel().addObserver(pMonteCarlo);
-          if (isSynchSolver) {
-        	  pMonteCarlo.addObserver(syncSolverManager);
-          }
           pMonteCarlo.getSolution().setAssembler(a);
 
           
@@ -197,22 +189,6 @@ public class SolverClassMonteCarlo extends SolverClass {
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
-  }
-
-  /**
-   * .
-   * @return true or false
-   */
-  public boolean isSynchSolver() {
-    return isSynchSolver;
-  }
-
-  /**
-   * .
-   * @param isSynchSolver true or false
-   */
-  public void setSynchSolver(boolean isSynchSolver) {
-    this.isSynchSolver = isSynchSolver;
   }
 
 }

@@ -84,14 +84,16 @@
 	<xs:element name="StochasticSolver">
     <xs:complexType>
       <xs:all>
-        <xs:element minOccurs="1" ref="TypeStochastic" />
-        <xs:element minOccurs="0" ref="SamplesMonteCarlo" />
+		<xs:element minOccurs="0" ref="AnalysisType" />
+        <xs:element minOccurs="1" ref="Type" />
+        <xs:element minOccurs="0" ref="Samples" />
       </xs:all>
     </xs:complexType>
   </xs:element>
   
-  <xs:element name="TypeStochastic" type="xs:string" />
-  <xs:element name="SamplesMonteCarlo" type="xs:integer" />
+   <xs:element name="AnalysisType" type="xs:string" />
+  <xs:element name="Type" type="xs:string" />
+  <xs:element name="Samples" type="xs:integer" />
 
   <xs:element name="CycleControl">
     <xs:complexType>

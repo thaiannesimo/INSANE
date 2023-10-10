@@ -1111,19 +1111,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<StochasticSolver>"
       OMElement StochasticElement = solElement.getFirstChildWithName(new QName(ns, "StochasticSolver"));
       if (!(StochasticElement == null)) {
-          OMElement StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "TypeStochastic"));
-          if (!(StochasticElementData == null)) {
-            text = StochasticElementData.getText().trim();
-            if(text.equals("MonteCarlo")) {
-            	solution.setMonteCarlo(true);
-            }
-          }
-          // Read "<StochasticSamples>"
-          StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "SamplesMonteCarlo"));
-          if (!(StochasticElementData  == null)) {
-            text = StochasticElementData.getText().trim();
-            solution.setNumberProcessMonteCarlo(Integer.parseInt(text));
-          }
+        OMElement StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "AnalysisTypes"));
+        if (!(StochasticElementData == null)) {
+          text = StochasticElementData.getText().trim();
+          model.setAnalysisType(text);
+        }
+        StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "Types"));
+        if (!(StochasticElementData == null)) {
+          text = StochasticElementData.getText().trim();
+          solution.setSolverLabel(text);
+        }
+        // Read "<StochasticSamples>"
+        StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "Samples"));
+        if (!(StochasticElementData == null)) {
+          text = StochasticElementData.getText().trim();
+          solution.setNumberSamples(Integer.parseInt(text));
+        }
       }
       
 

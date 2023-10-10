@@ -141,6 +141,9 @@ public abstract class Model extends Observable {
   /** Variable the step which the flag becomes true. */
   private int flagStep;
 
+  /** O tipo de analise relacionado ao solucionador estocastico*/
+  private String analysisType;
+  
   /**
    * Returns the integration scheme.
    * @return the integration scheme.
@@ -1091,6 +1094,14 @@ public abstract class Model extends Observable {
 
   public void setLocalizationDataManager(LocalizationAnalysisDataManager localizationDataManager) {
     LocalizationDataManager = localizationDataManager;
+  }
+
+  public String getAnalysisType() {
+    return analysisType;
+  }
+
+  public void setAnalysisType(String analysisType) {
+    this.analysisType = analysisType;
   }
 
 }
