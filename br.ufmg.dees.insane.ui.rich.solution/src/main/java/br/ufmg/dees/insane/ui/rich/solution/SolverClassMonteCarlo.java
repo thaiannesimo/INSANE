@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
  * @author Matheus Moreno Fortes
  * @since 02/10/2023
  */
-public class SolverClassMonteCarlo implements Runnable {
+public class SolverClassMonteCarlo extends SolverClass {
 
   private final PersistenceAsXml p;
   private final Interface parent;
@@ -45,6 +45,7 @@ public class SolverClassMonteCarlo implements Runnable {
    * @param p PersistenceAsXML
    */
   public SolverClassMonteCarlo(Interface parent, PersistenceAsXml p) {
+	super(parent, p);
     this.parent = parent;
     this.p = p;
     syncSolverManager = new SynchronizedSolverManager();
@@ -58,7 +59,7 @@ public class SolverClassMonteCarlo implements Runnable {
     try {
     	
       
-      for(int m = 1;m<51;m++) {
+      for(int m = 1;m<p.getSolution().getNumberProcessMonteCarlo()+1;m++) {
     	  
     	  // creating new persistence for new processing
     	  
@@ -68,7 +69,7 @@ public class SolverClassMonteCarlo implements Runnable {
           String saveName = p.getFileName();
           
           String aux3 = Integer.toString(m);
-          String aux4 = saveName.concat(aux3);
+          String aux4 = saveName.concat(" - MonteCarlo - " + aux3);
           
           pMonteCarlo.setPath(savePath);
           pMonteCarlo.setSubPath(aux4);

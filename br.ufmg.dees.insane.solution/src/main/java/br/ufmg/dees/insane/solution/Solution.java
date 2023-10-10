@@ -48,6 +48,8 @@ public abstract class Solution extends Observable {
   private SolverType LocalSolverType;
   private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
+  private boolean MonteCarlo;
+  private int numberProcessMonteCarlo;
 
 
   /**
@@ -237,7 +239,25 @@ public abstract class Solution extends Observable {
   }
   
 
-  /** Assembler Factory class.
+  public boolean isMonteCarlo() {
+	return MonteCarlo;
+  }
+
+  public void setMonteCarlo(boolean monteCarlo) {
+	MonteCarlo = monteCarlo;
+  }
+
+  public int getNumberProcessMonteCarlo() {
+	return numberProcessMonteCarlo;
+  }
+
+  public void setNumberProcessMonteCarlo(int numberProcessMonteCarlo) {
+	this.numberProcessMonteCarlo = numberProcessMonteCarlo;
+  }
+
+
+
+/** Assembler Factory class.
    * @author gabriela
    */
   public static class SolutionFactory {

@@ -25,6 +25,7 @@
   <xs:element name="Solution">
     <xs:complexType>
       <xs:all>
+      	<xs:element minOccurs="0" ref="StochasticSolver" />
       	<xs:element minOccurs="0" ref="CycleControl"/>
         <xs:element minOccurs="0" ref="Increment" />
         <xs:element minOccurs="0" ref="LoadingPath" />
@@ -79,6 +80,18 @@
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
+
+	<xs:element name="StochasticSolver">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="1" ref="TypeStochastic" />
+        <xs:element minOccurs="0" ref="SamplesMonteCarlo" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="TypeStochastic" type="xs:string" />
+  <xs:element name="SamplesMonteCarlo" type="xs:integer" />
 
   <xs:element name="CycleControl">
     <xs:complexType>

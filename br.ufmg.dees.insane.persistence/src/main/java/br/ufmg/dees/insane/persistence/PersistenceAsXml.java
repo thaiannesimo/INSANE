@@ -1107,6 +1107,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
       }
+      
+      // Read "<StochasticSolver>"
+      OMElement StochasticElement = solElement.getFirstChildWithName(new QName(ns, "StochasticSolver"));
+      if (!(StochasticElement == null)) {
+          OMElement StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "TypeStochastic"));
+          if (!(StochasticElementData == null)) {
+            text = StochasticElementData.getText().trim();
+            if(text.equals("MonteCarlo")) {
+            	solution.setMonteCarlo(true);
+            }
+          }
+          // Read "<StochasticSamples>"
+          StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "SamplesMonteCarlo"));
+          if (!(StochasticElementData  == null)) {
+            text = StochasticElementData.getText().trim();
+            solution.setNumberProcessMonteCarlo(Integer.parseInt(text));
+          }
+      }
+      
 
       // Read "<SolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));

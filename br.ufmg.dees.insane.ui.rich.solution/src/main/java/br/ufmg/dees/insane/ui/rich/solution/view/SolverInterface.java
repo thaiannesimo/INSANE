@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
+import br.ufmg.dees.insane.ui.rich.solution.SolverClassMonteCarlo;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -337,6 +338,9 @@ public class SolverInterface extends JFrame {
 
       final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
       SolverClass solver = new SolverClass(this.parent, persistence);
+      if(persistence.getSolution().isMonteCarlo()) {
+          solver = new SolverClassMonteCarlo(this.parent, persistence); 
+      }
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
       console.setCurrentThread(t2);
