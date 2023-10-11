@@ -17,8 +17,9 @@ public static SolverClass getSolver(String solverLabel, Interface parent, Persis
  SolverClass  solver = null;
   if(SolverClassMonteCarlo.class.getSimpleName().equals(solverLabel)) {
     solver = new SolverClassMonteCarlo(parent, persistence);
-  } 
-  if(SolverSingle.class.getSimpleName().equals(solverLabel)) {
+  } else if(SolverSingle.class.getSimpleName().equals(solverLabel)) {
+    solver = new SolverSingle(parent, persistence);
+  } else {
     solver = new SolverSingle(parent, persistence);
   }
   return solver;
