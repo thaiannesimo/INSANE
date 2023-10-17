@@ -321,6 +321,7 @@
         <xs:element minOccurs="0" ref="MfreeNodeList" />
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
         <xs:element minOccurs="0" ref="MeshFree" />
+        <xs:element minOccurs="0" ref="MaterialDescriptionList" />
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="BemNodeList" />
         <!-- BEM end -->
@@ -1705,6 +1706,52 @@
   </xs:element>
 
   <xs:element name="OnlyOneCrack" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for Matreial_Description -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="MaterialDescriptionList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="PhaseData" />
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="MaterialPropertiesDraw" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="PhaseData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="basedSection" />
+        <xs:element minOccurs="0" ref="regionHeterogeneity" />
+        <xs:element minOccurs="0" ref="sectionPhase" />
+        <xs:element minOccurs="0" ref="percentage" />
+        <xs:element minOccurs="0" ref="areaBasedSection" />
+        <xs:element minOccurs="0" ref="aggregateDiameters" />
+        <xs:element minOccurs="0" ref="fullerNumber" />
+        <xs:element minOccurs="0" ref="shapePhase" />
+      </xs:sequence>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="basedSection" type="xs:string" />
+  <xs:element name="regionHeterogeneity" type="xs:string" />
+  <xs:element name="sectionPhase" type="xs:string" />
+   <xs:element name="percentage" type="xs:double" />
+  <xs:element name="areaBasedSection" type="xs:double" />
+  <xs:element name="aggregateDiameters" type="xs:string" />
+  <xs:element name="fullerNumber" type="xs:double" />
+  <xs:element name="shapePhase" type="xs:string" />
+  
+  <xs:element name="MaterialPropertiesDraw">
+    <xs:complexType>
+      <xs:sequence>
+      </xs:sequence>
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->

@@ -1,16 +1,8 @@
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
-import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+
 
 import java.io.Serializable;
 import java.util.ListIterator;

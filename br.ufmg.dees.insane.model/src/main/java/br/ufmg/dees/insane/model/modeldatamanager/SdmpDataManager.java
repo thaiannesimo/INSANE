@@ -2,10 +2,12 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -53,7 +55,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -61,7 +64,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Array to save all percentages per material
 		double[] percentagePhase = new double[matList.size()];
 
@@ -140,7 +143,8 @@ public class SdmpDataManager extends ModelDataManager {
 					if (verifyDg) {
 						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 								.setMaterial(matList.get(i));
-						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());			
+						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
+								.setOriginalLabel(degList.get(i).getLabel());
 						// Decreases the amount of degeneration of this material by 1, as it has been
 						// assigned a degeneration now
 						numberDgsForEachPhase[i]--;
@@ -174,7 +178,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -182,7 +187,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Array to save all percentages per material
 		double[] percentagePhase = new double[matList.size()];
 
@@ -284,7 +289,8 @@ public class SdmpDataManager extends ModelDataManager {
 
 				this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 						.setMaterial(matList.get(i));
-				this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());			
+				this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
+						.setOriginalLabel(degList.get(i).getLabel());
 
 				// Removes this degeneration from the list of possible degenerations
 				degListTags.get(0).remove(randomDg);
@@ -320,7 +326,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -328,7 +335,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Array to save all percentages per material
 		double[] percentagePhase = new double[matList.size()];
 
@@ -403,7 +410,8 @@ public class SdmpDataManager extends ModelDataManager {
 					if (verifyDg) {
 						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 								.setMaterial(matList.get(i));
-						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());			
+						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
+								.setOriginalLabel(degList.get(i).getLabel());
 						// Decreases the amount of degeneration of this material by 1, as it has been
 						// assigned a degeneration now
 						numberDgsForEachPhase[i]--;
@@ -434,7 +442,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -442,7 +451,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Here degListTags is an ArrayList of ArrayLists of tags (element and position
 		// in element) for Degenerations
 		ArrayList<ArrayList<Integer>> degListTags = new ArrayList<ArrayList<Integer>>();
@@ -544,7 +553,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			d1 = diametersIterator.next();
 		}
@@ -569,7 +579,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -577,7 +588,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// intialize ArrayList of Degenerations
 
 		// Here degListTags is an ArrayList of ArrayLists of tags (element and position
@@ -679,7 +690,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			centerDiameters.add(randomDgchosen);
 			placedDiameters.add(d1);
@@ -708,7 +720,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -716,7 +729,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -797,7 +810,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			centerDiameters.add(randomDgchosen);
 			placedDiameters.add(d1);
@@ -825,7 +839,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -833,7 +848,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -892,7 +907,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			d1 = diametersIterator.next();
 			printPointsMaterial2(this.getModel());
@@ -921,7 +937,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -929,7 +946,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-		
+
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -1018,7 +1035,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			// this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 			// .setMaterial(matList.get(2));
@@ -1046,8 +1064,9 @@ public class SdmpDataManager extends ModelDataManager {
 		while (mats.hasNext()) {
 			matList.add(mats.next());
 		}
-		
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -1152,7 +1171,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 			// this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
 			// .setMaterial(matList.get(2));
@@ -1181,7 +1201,8 @@ public class SdmpDataManager extends ModelDataManager {
 			matList.add(mats.next());
 		}
 
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
 		// it without saving, but I would have smaller lines of code
 		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
 		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
@@ -1189,7 +1210,7 @@ public class SdmpDataManager extends ModelDataManager {
 		while (degs.hasNext()) {
 			degList.add(degs.next());
 		}
-			
+
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
@@ -1287,7 +1308,8 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(1));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(1).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(1).getLabel());
 			}
 
 			degListTagsInterface.add(degListTagElementInterface);
@@ -1298,13 +1320,146 @@ public class SdmpDataManager extends ModelDataManager {
 				int ElmDgDiameter = degListTagsInterface.get(1).get(i);
 				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
 						.setMaterial(matList.get(2));
-				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter).setOriginalLabel(degList.get(2).getLabel());			
+				this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+						.setOriginalLabel(degList.get(2).getLabel());
 			}
 
 			centerDiameters.add(randomDgchosen);
 			placedDiameters.add(d1);
 			d1 = diametersIterator.next();
 			printPointsMaterial2(this.getModel());
+		}
+
+		// Printing of results. Need to change method path on other computers
+		printPointsMaterial2(this.getModel());
+
+	}
+	
+	// Placed diameter centers
+	ArrayList<Degeneration> centerDiametersIP = new ArrayList<Degeneration>();
+	// Placed diameters
+	ArrayList<Double> placedDiametersIP = new ArrayList<Double>();
+
+	/**
+	 * Same as initialization 8 but now it only generates heterogeneity in one
+	 * region
+	 */
+	public void initPhases(ArrayList<PhaseData> phases) {
+
+		// Saving all the sections(type degenrations) they have in the xml to be
+		// distributed. I could do
+		// it without saving, but I would have smaller lines of code
+
+		ListIterator<PhaseData> itPhases = phases.listIterator();
+		while (itPhases.hasNext()) {
+			PhaseData currentPhase = itPhases.next();
+
+			ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();		
+			Degeneration degReference = null;
+			
+			while (degs.hasNext()) {
+				Degeneration currentDg = degs.next();
+				if(currentDg.getOriginalLabel().equals(currentPhase.getSectionPhase())) {
+					degReference = currentDg;
+				}
+			}
+			
+			// Declaration of the number of elements
+			int numberElms = this.getModel().getNumberOfElements();
+
+			ArrayList<Double> diameters = currentPhase.sizeGeneration();
+
+			ListIterator<Double> diametersIterator = diameters.listIterator();
+
+			double d1 = diametersIterator.next();
+			while (diametersIterator.hasNext()) {
+				// Variable to check whether the aggregate is cutting the domain or not. If
+				// false it is within the domain without cutting it. If true, it cuts the domain
+				boolean oktoput = true;
+
+				// Variable that will be used to check whether or not the aggregate can be
+				// assigned to this position. If true it can, not otherwise.
+				boolean outDomain = false;
+
+				Random random = new Random();
+				// Get a random element
+				int randomElm = random.nextInt(numberElms);
+				// Get a random degeneration
+
+				// Checking if the drawn element is in the Section that can have a draw, where
+				// the aggregates can be assigned. If not, go back and do a new draw.
+				if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
+						.equals(currentPhase.getRegionHeterogeneity()))) {
+					continue;
+				}
+
+				int randomElmDg = random
+						.nextInt(this.getModel().getElementsList().get(randomElm).getDegenerations().size());
+
+				Degeneration randomDgchosen = this.getModel().getElementsList().get(randomElm).getDegenerations()
+						.get(randomElmDg);
+
+				ArrayList<ArrayList<Integer>> degListTagsDiameter = new ArrayList<ArrayList<Integer>>();
+				ArrayList<Integer> degListTagElementDiameter = new ArrayList<Integer>();
+				ArrayList<Integer> degListTagPositioninElementDiameter = new ArrayList<Integer>();
+
+				ListIterator<Degeneration> cD = centerDiametersIP.listIterator();
+
+				// Checking if it is in the domain, that is, if the aggregate will not be cut
+				outDomain = confirmDomain(randomDgchosen, d1);
+
+				// Checking if it is in the domain, that is, if the aggregate will not be cut
+				//if (outDomain) {
+					//continue;
+				//}
+
+				while (cD.hasNext()) {
+					Degeneration current = cD.next();
+					double dist = randomDgchosen.getRepresentation().getCartesianCoords()
+							.distance(current.getRepresentation().getCartesianCoords());
+					double d2 = placedDiametersIP.get(cD.nextIndex() - 1);
+					if (dist <= ((d1 * Math.pow(2, -1)) + (d2 * Math.pow(2, -1)))) {
+						oktoput = false;
+					}
+				}
+
+				if (!oktoput) {
+					continue;
+				}
+
+				ListIterator<Element> elms4 = this.getModel().getElementsList().listIterator();
+				while (elms4.hasNext()) {
+					Element elm = elms4.next();
+					ListIterator<Degeneration> elmDgs = elm.getDegenerations().listIterator();
+					while (elmDgs.hasNext()) {
+						Degeneration current = elmDgs.next();
+
+						double dist = randomDgchosen.getRepresentation().getCartesianCoords()
+								.distance(current.getRepresentation().getCartesianCoords());
+
+						if (dist <= (d1 * Math.pow(2, -1))) {
+							degListTagElementDiameter.add(elms4.nextIndex() - 1);
+							degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
+						}
+
+					}
+				}
+
+				degListTagsDiameter.add(degListTagElementDiameter);
+				degListTagsDiameter.add(degListTagPositioninElementDiameter);
+
+				for (int i = 0; i < degListTagElementDiameter.size(); i++) {
+					int ElmDiameter = degListTagsDiameter.get(0).get(i);
+					int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
+					this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+							.setMaterial(degReference.getMaterial());
+					this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+							.setOriginalLabel(degReference.getLabel());
+				}
+				centerDiametersIP.add(randomDgchosen);
+				placedDiametersIP.add(d1);
+				d1 = diametersIterator.next();
+			}
 		}
 
 		// Printing of results. Need to change method path on other computers
@@ -1358,14 +1513,14 @@ public class SdmpDataManager extends ModelDataManager {
 		dminan[1] = 9.5;
 		dminan[2] = 12.5;
 		dminan[3] = 19.0;
-		//dminan[0] = 4.75;
-		//dminan[1] = 6.3;
-		//dminan[2] = 9.5;
-		//dminan[3] = 12.5;
-		//dminan[0] = 9.5;
-		//dminan[1] = 19.0;
-		//dminan[2] = 25.0;
-		//dminan[3] = 37.5;
+		// dminan[0] = 4.75;
+		// dminan[1] = 6.3;
+		// dminan[2] = 9.5;
+		// dminan[3] = 12.5;
+		// dminan[0] = 9.5;
+		// dminan[1] = 19.0;
+		// dminan[2] = 25.0;
+		// dminan[3] = 37.5;
 		double dmax = dminan[3];
 		ArrayList<Double> d1 = new ArrayList<Double>();
 		double AreaTotal1 = 0;
@@ -1877,7 +2032,6 @@ public class SdmpDataManager extends ModelDataManager {
 	private static boolean confirmDomain(Degeneration center, double d1) {
 
 		boolean outDomain = false;
-		
 
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);
@@ -1923,12 +2077,12 @@ public class SdmpDataManager extends ModelDataManager {
 			outDomain = true;
 			return outDomain;
 		}
-		
+
 		if (intersection(center, d1, p5, p6)) {
 			outDomain = true;
 			return outDomain;
 		}
-		
+
 		if (intersection(center, d1, p6, p1)) {
 			outDomain = true;
 			return outDomain;

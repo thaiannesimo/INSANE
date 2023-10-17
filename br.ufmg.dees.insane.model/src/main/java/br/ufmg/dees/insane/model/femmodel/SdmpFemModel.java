@@ -29,7 +29,7 @@ public class SdmpFemModel extends FemModel implements Serializable {
     sdmpDataManager = new SdmpDataManager(this);
       
     long tempoInicial = System.currentTimeMillis();
-    sdmpDataManager.init3();
+    sdmpDataManager.init9();
     //indirectMethod.init();
     System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
     //System.exit(0);

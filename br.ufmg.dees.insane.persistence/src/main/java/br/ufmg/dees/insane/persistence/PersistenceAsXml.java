@@ -224,6 +224,7 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegrad
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -624,6 +625,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
+    if(model.getAnalysisType()!=null) {
+        if(model.getAnalysisType().equals("Heterogeneity")) {
+        	fillMaterialDescription(fileName);
+        }
+    }
     fillElementsListFromFile(fileName);
     if (model instanceof XFemModel) {
       fillGeometryDescriptionFromFile(fileName);
@@ -1111,12 +1117,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<StochasticSolver>"
       OMElement StochasticElement = solElement.getFirstChildWithName(new QName(ns, "StochasticSolver"));
       if (!(StochasticElement == null)) {
-        OMElement StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "AnalysisTypes"));
+        OMElement StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "AnalysisType"));
         if (!(StochasticElementData == null)) {
           text = StochasticElementData.getText().trim();
           model.setAnalysisType(text);
         }
-        StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "Types"));
+        StochasticElementData = StochasticElement.getFirstChildWithName(new QName(ns, "Type"));
         if (!(StochasticElementData == null)) {
           text = StochasticElementData.getText().trim();
           solution.setSolverLabel(text);
@@ -2461,6 +2467,112 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     } catch (Exception e) {
       System.out.println("Error fill nonlocal Parameters");
+    }
+  }
+  
+  /**
+   * This method fill the nonlocal model parameters.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMaterialDescription(String fileName) throws Exception {
+
+	NonLocalSdmpWithPhaseDistinctionFemModel nonLocalModel = (NonLocalSdmpWithPhaseDistinctionFemModel) this.getModel();
+	PhaseData phaseData;  
+	ArrayList<PhaseData> phasesData = new ArrayList<PhaseData>();
+
+    // Read "<MaterialDescriptionList ...>"
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<MaterialPropertiesDraw ...>"
+      OMElement materialDescriptionListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialDescriptionList"));
+      if (!(materialDescriptionListElement == null)) {
+          Iterator<OMElement> materialDescriptionListIter = materialDescriptionListElement.getChildElements();
+          while (materialDescriptionListIter.hasNext()) {
+              OMElement materialDescription = materialDescriptionListIter.next();
+              // read each MaterialDescription
+              
+           // Read "<PhaseData ...>"
+              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("PhaseData"))) {
+            	// Read Attribute "<PhaseData class=...>"
+                  String typePhaseData = materialDescription.getAttributeValue(new QName(null, "class")).trim();
+                  //String typePhaseData = "oi";
+                  phaseData = PhaseData.createInstance(typePhaseData);
+                  phaseData.setTypePhaseData(typePhaseData);
+                  
+                  // Read Attribute "<PhaseData label=...>"
+                  phaseData.setLabel(materialDescription.getAttributeValue(new QName(null, "label")).trim());
+                  
+                  // Read PhaseData elements
+                  
+                  // Read "< basedSection ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "basedSection"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    phaseData.setBasedSection(text);
+                  }
+                  // Read "< regionHeterogeneity ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "regionHeterogeneity"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    phaseData.setRegionHeterogeneity(text);
+                  }
+                  // Read "< sectionPhase ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "sectionPhase"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    phaseData.setSectionPhase(text);
+                  }
+                  // Read "< percentage ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentage"));
+                  if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      phaseData.setPercentage((Double.parseDouble(text)));
+                  }
+                  // Read "< areaBasedSection ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "areaBasedSection"));
+                  if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      phaseData.setAreaBasedSection((Double.parseDouble(text)));
+                  }
+                  // Read "<aggregateDiameters ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    String[] partsText = text.split(" ");
+                    ArrayList<Double> diameters = new ArrayList<Double>();
+                    for (int i = 0; i < partsText.length; i++) {
+                    	diameters.add((Double.parseDouble(partsText[i])));
+                    }
+                    phaseData.setAggregateDiameters(diameters);
+                  }
+                  // Read "<fullerNumber ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "fullerNumber"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    phaseData.setFullerNumber((Double.parseDouble(text)));
+                  }
+                  // Read "< shapePhase ...>"
+                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "shapePhase"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    phaseData.setShapePhase(text);
+                  }
+                  phasesData.add(phaseData);
+              }
+              
+          }   
+          nonLocalModel.setPhases(phasesData);
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Material Description");
     }
   }
   

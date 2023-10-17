@@ -1,10 +1,12 @@
 package br.ufmg.dees.insane.model.femmodel;
 
+import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a NonLocal FEM model for Statistical Distribution of
@@ -20,6 +22,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 	  private static final long serialVersionUID = 1L;
 	  private NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction;
 	  private SdmpDataManager sdmpDataManager;
+	  private ArrayList<PhaseData> phases;
 
     /**
      * (non-Javadoc).
@@ -31,6 +34,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
       initHeteroneity();
       setUpNonLocalDegenerations();
       setUpNonLocalDataManager();
+      System.exit(0);
     }
 
 	  /**
@@ -38,7 +42,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 	   */
     private void initHeteroneity() {
 			sdmpDataManager = new SdmpDataManager(this);     
-			sdmpDataManager.init9();
+			sdmpDataManager.initPhases(phases);
 	  }
 	  
     /**
@@ -58,6 +62,14 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 
 	public void setDomainWithPhaseDistinction(NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction) {
 		this.domainPhaseDistinction = domainPhaseDistinction;
+	}
+
+	public ArrayList<PhaseData> getPhases() {
+		return phases;
+	}
+
+	public void setPhases(ArrayList<PhaseData> phases) {
+		this.phases = phases;
 	}
 	  
 }
