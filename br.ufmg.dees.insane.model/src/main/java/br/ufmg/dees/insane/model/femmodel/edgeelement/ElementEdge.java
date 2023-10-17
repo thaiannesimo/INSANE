@@ -1,34 +1,38 @@
 package br.ufmg.dees.insane.model.femmodel.edgeelement;
 
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+
+import java.util.ArrayList;
 
 /** This class creates the object edge of an element
  * @author Samuel Penna and Livia Ramos
  *
  */
-public class EdgeElement { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME PARA ELEMENTEDGE
+public class ElementEdge { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR NOME PARA ELEMENTEDGE
 
   /**
    * First node of an edge
    */
-  Node n1;
+  private Node n1;
   
   /**
    * Second node of an edge
    */
-  Node n2;
+  private  Node n2;
   
   /**
    * Label that identifies an edge
    */
-  String label;
+  private  String label;
   
+  private  ArrayList<Element> element = new ArrayList<Element>();
   
   /** Constructor
    * @param n1 first node of an edge
    * @param n2 second node of an edge
    */
-  public EdgeElement(Node n1, Node n2) {
+  public ElementEdge(Node n1, Node n2) {
     this.n1 = n1;
     this.n2 = n2;
     this.label = n1.getLabel().trim() + "-" + n2.getLabel().trim();
@@ -39,7 +43,7 @@ public class EdgeElement { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR
    * @param edge informed as parameter
    * @return isEqual true or false
    */
-  public boolean compareTo(EdgeElement edge) {
+  public boolean compareTo(ElementEdge edge) {
     String s1 = n1.getLabel().trim();
     String s2 = n2.getLabel().trim();
 
@@ -76,6 +80,14 @@ public class EdgeElement { //COMPARAR ESSA CLASSE COM  O DATA MANAGER --> TROCAR
 
   public void setLabel(String label) {
     this.label = label;
+  }
+
+  public ArrayList<Element> getElement() {
+    return element;
+  }
+
+  public void setElement(ArrayList<Element> element) {
+    this.element = element;
   }
   
   

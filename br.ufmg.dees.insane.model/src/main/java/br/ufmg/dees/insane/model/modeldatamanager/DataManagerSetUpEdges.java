@@ -1,14 +1,13 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.Set;
-import java.util.TreeSet;
 
 /**
  * This class constructs the element Neighborhood
@@ -22,10 +21,8 @@ public class DataManagerSetUpEdges extends ModelDataManager{
 //possibilidade criar uma nova classe edge como parte do modelo
 
   private Model model;
-  
-  private ArrayList<EdgeElement> elementsMap = new ArrayList<EdgeElement>(); //recebe uma aresta e um elemento 
-  
-  private ArrayList<EdgeElement> boundaryedges = new ArrayList<EdgeElement>(); //recebe uma aresta e um elemento 
+  private ArrayList<ElementEdge> elementsMap = new ArrayList<ElementEdge>(); //recebe uma aresta e um elemento 
+  private ArrayList<ElementEdge> boundaryedges = new ArrayList<ElementEdge>(); //recebe aresta do contorno da malha 
   
   public DataManagerSetUpEdges(Model model) {
     super.setModel(model);
@@ -53,32 +50,32 @@ public class DataManagerSetUpEdges extends ModelDataManager{
     for(int j=0;j<elementsList.size();j++) {
       Element element = elementsList.get(j);
       ArrayList<ElementNode> incidence = element.getIncidence();
-      EdgeElement edge = null;
+      ElementEdge edge = null;
       //creating edgeselements
       for(int i = 0;i<incidence.size();i++) {
         if(i<(incidence.size()-1)) {
           Node n1 = incidence.get(i).getNode();
           Node n2 = incidence.get(i+1).getNode();
-          edge = new EdgeElement(n1,n2);
+          edge = new ElementEdge(n1,n2);
           
           if(!this.containsEdge(edge)){
             elementsMap.add(edge);
-            edge.element.add(element);
+            edge.getElement().add(element);
           }else{
             
-            getEdge(edge).element.add(element);
+            getEdge(edge).getElement().add(element);
           }
           
         }else {
           Node n1 = incidence.get(i).getNode();
           Node n2 = incidence.get(0).getNode();
-          edge = new EdgeElement(n1,n2);
+          edge = new ElementEdge(n1,n2);
           
           if(!this.containsEdge(edge)){
             elementsMap.add(edge);
-            edge.element.add(element);
+            edge.getElement().add(element);
           }else{
-            getEdge(edge).element.add(element);
+            getEdge(edge).getElement().add(element);
           }
           
         }
@@ -91,11 +88,11 @@ public class DataManagerSetUpEdges extends ModelDataManager{
   
   void defineBoundaryEdges() {
     
-    Iterator<EdgeElement> it = elementsMap.iterator();
+    Iterator<ElementEdge> it = elementsMap.iterator();
     while(it.hasNext()) {
-      EdgeElement edge = it.next();
+      ElementEdge edge = it.next();
       
-      if(edge.element.size()==1) {
+      if(edge.getElement().size()==1) {
         boundaryedges.add(edge);
       }
       
@@ -105,13 +102,13 @@ public class DataManagerSetUpEdges extends ModelDataManager{
 
   void defineBoundaryNodes() {
   
-    Iterator<EdgeElement> it = boundaryedges.iterator();
+    Iterator<ElementEdge> it = boundaryedges.iterator();
     while(it.hasNext()) {
-      EdgeElement edge = it.next();
+      ElementEdge edge = it.next();
       
       //if(edge.element.size()==1) {
-       edge.n1.setBoundary(true);
-       edge.n2.setBoundary(true);
+       edge.getN1().setBoundary(true);
+       edge.getN1().setBoundary(true);
      // }
       
     }
@@ -137,9 +134,9 @@ public class DataManagerSetUpEdges extends ModelDataManager{
 	    
 	  }
 
-  private boolean containsEdge(EdgeElement edge) {
+  private boolean containsEdge(ElementEdge edge) {
     for(int i=0;i<elementsMap.size();i++) {
-      EdgeElement e = elementsMap.get(i);
+      ElementEdge e = elementsMap.get(i);
       if(e.compareTo(edge)) {
         return true;
       }
@@ -148,9 +145,9 @@ public class DataManagerSetUpEdges extends ModelDataManager{
   }
   
   
-  private EdgeElement getEdge(EdgeElement edge) {
+  private ElementEdge getEdge(ElementEdge edge) {
     for(int i=0;i<elementsMap.size();i++) {
-      EdgeElement e = elementsMap.get(i);
+      ElementEdge e = elementsMap.get(i);
       if(e.compareTo(edge)) {
         return e;
       }
@@ -161,39 +158,6 @@ public class DataManagerSetUpEdges extends ModelDataManager{
   public void update()throws Exception {
     
   }  
-  
-
-  class EdgeElement {
-	    Node n1;
-	    Node n2;
-	    String label;
-
-	    ArrayList<Element> element = new ArrayList<Element>();
-	    
-	    public EdgeElement(Node n1, Node n2) {
-	      this.n1 = n1;
-	      this.n2 = n2;
-	      this.label = n1.getLabel().trim() + "-" + n2.getLabel().trim();
-	    }
-	    
-	    public boolean compareTo(EdgeElement edge) {//informa que a aresta 1-3 é igual à 3-1
-	      String s1 = n1.getLabel().trim();
-	      String s2 = n2.getLabel().trim();
-
-	      String id1 = s1 + "-" + s2;
-	      String id2 = s2 + "-" + s1;
-	      
-	      boolean isEqual = false;
-	      if(edge.label.equals(id1)||edge.label.equals(id2)) {
-	        isEqual = true;
-	      }
-	      return isEqual;
-	    }
-
-	    
-	    
-	    
-	  }
  
   
 }

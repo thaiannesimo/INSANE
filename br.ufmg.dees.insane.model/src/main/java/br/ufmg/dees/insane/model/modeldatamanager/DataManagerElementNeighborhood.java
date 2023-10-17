@@ -1,14 +1,14 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Iterator;
-
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.edgeelement.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
 /**
  * This class constructs the element Neighborhood
@@ -22,7 +22,7 @@ public class DataManagerElementNeighborhood extends ModelDataManager{ //no femmo
 
   private Model model;
   
-  private HashMap<EdgeElement,Element> elementsMap = new HashMap<EdgeElement,Element>(); //recebe uma aresta e um elemento 
+  private HashMap<ElementEdge,Element> elementsMap = new HashMap<ElementEdge,Element>(); //recebe uma aresta e um elemento 
   
   public DataManagerElementNeighborhood(Model model) {
     super.setModel(model);
@@ -45,14 +45,14 @@ public class DataManagerElementNeighborhood extends ModelDataManager{ //no femmo
 
 
 private void createdCloud() {//cria a vizinhança dos elementos
-  Iterator<EdgeElement> ite = elementsMap.keySet().iterator();
+  Iterator<ElementEdge> ite = elementsMap.keySet().iterator();
   while (ite.hasNext()) {
-    EdgeElement edge = ite.next();
+    ElementEdge edge = ite.next();
     Element er = elementsMap.get(edge);
     
-    Iterator<EdgeElement> ite2 = elementsMap.keySet().iterator();
+    Iterator<ElementEdge> ite2 = elementsMap.keySet().iterator();
     while (ite2.hasNext()) {
-      EdgeElement aux = ite2.next();
+      ElementEdge aux = ite2.next();
       if(edge.compareTo(aux)) {
         Element el = elementsMap.get(aux);
         
@@ -95,12 +95,12 @@ private void createdCloud() {//cria a vizinhança dos elementos
         if(i<(incidence.size()-1)) {
           Node n1 = incidence.get(i).getNode();
           Node n2 = incidence.get(i+1).getNode();
-          EdgeElement edge = new EdgeElement(n1,n2);
+          ElementEdge edge = new ElementEdge(n1,n2);
           elementsMap.put(edge, element);
         }else {
           Node n1 = incidence.get(i).getNode();
           Node n2 = incidence.get(0).getNode();
-          EdgeElement edge = new EdgeElement(n1,n2);
+          ElementEdge edge = new ElementEdge(n1,n2);
           elementsMap.put(edge, element);
         }
       }
@@ -114,33 +114,8 @@ private void createdCloud() {//cria a vizinhança dos elementos
   public void update()throws Exception {
     
   }  
-  
+ 
 
  
   
 }
-
-  class EdgeElement {
-    Node n1;
-    Node n2;
-    String label;
-    public EdgeElement(Node n1, Node n2) {
-      this.n1 = n1;
-      this.n2 = n2;
-      this.label = n1.getLabel().trim() + "-" + n2.getLabel().trim();
-    }
-    
-    public boolean compareTo(EdgeElement edge) {//informa que a aresta 1-3 é igual à 3-1
-      String s1 = n1.getLabel().trim();
-      String s2 = n2.getLabel().trim();
-
-      String id1 = s1 + "-" + s2;
-      String id2 = s2 + "-" + s1;
-      
-      boolean isEqual = false;
-      if(edge.label.equals(id1)||edge.label.equals(id2)) {
-        isEqual = true;
-      }
-      return isEqual;
-    }
-  }
