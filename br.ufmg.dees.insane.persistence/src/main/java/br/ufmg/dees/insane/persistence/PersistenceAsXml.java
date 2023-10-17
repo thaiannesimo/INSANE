@@ -224,6 +224,7 @@ import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegrad
 import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
 import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldMaterial;
+import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
@@ -2494,6 +2495,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<MaterialPropertiesDraw ...>"
       OMElement materialDescriptionListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialDescriptionList"));
       if (!(materialDescriptionListElement == null)) {
+          @SuppressWarnings("unchecked")
           Iterator<OMElement> materialDescriptionListIter = materialDescriptionListElement.getChildElements();
           while (materialDescriptionListIter.hasNext()) {
               OMElement materialDescription = materialDescriptionListIter.next();
@@ -2542,29 +2544,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       text = xmlElement.getText().trim();
                       phaseData.setAreaBasedSection((Double.parseDouble(text)));
                   }
-                  // Read "<aggregateDiameters ...>"
-                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    String[] partsText = text.split(" ");
-                    ArrayList<Double> diameters = new ArrayList<Double>();
-                    for (int i = 0; i < partsText.length; i++) {
-                    	diameters.add((Double.parseDouble(partsText[i])));
+                  
+                  if(phaseData instanceof FullerGranulometry) {
+                    // Read "<aggregateDiameters ...>"
+                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      String[] partsText = text.split(" ");
+                      ArrayList<Double> diameters = new ArrayList<Double>();
+                      for (int i = 0; i < partsText.length; i++) {
+                        diameters.add((Double.parseDouble(partsText[i])));
+                      }
+                      ((FullerGranulometry) phaseData).setAggregateDiameters(diameters);
                     }
-                    phaseData.setAggregateDiameters(diameters);
+                    // Read "<fullerNumber ...>"
+                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "fullerNumber"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ((FullerGranulometry) phaseData).setFullerNumber((Double.parseDouble(text)));
+                    }
+                    // Read "< shapePhase ...>"
+                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "shapePhase"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ((FullerGranulometry) phaseData).setShapePhase(text);
+                    }
+                    
                   }
-                  // Read "<fullerNumber ...>"
-                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "fullerNumber"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    phaseData.setFullerNumber((Double.parseDouble(text)));
-                  }
-                  // Read "< shapePhase ...>"
-                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "shapePhase"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    phaseData.setShapePhase(text);
-                  }
+                  
                   phasesData.add(phaseData);
               }
               

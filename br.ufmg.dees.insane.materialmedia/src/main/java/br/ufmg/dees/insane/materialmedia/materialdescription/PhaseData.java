@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.materialdescription;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.ArrayList;
 
 /**
@@ -45,20 +43,16 @@ public abstract class PhaseData {
 	private double areaBasedSection;
 	private String typePhaseData;
 	private String labelPhaseData;
-	private ArrayList<Double> aggregateDiameters;
-	private double fullerNumber;
-	private String shapePhase;
+
 	
 	public PhaseData() {
 	}
 	
 	public static PhaseData createInstance(String st) {
 		PhaseData phaseData = null;
-		
 	    if (st.equals(FullerGranulometry.class.getSimpleName())) {
 	        return new FullerGranulometry();
 	     } 
-		
 		return phaseData;
 	}
 	
@@ -117,29 +111,6 @@ public abstract class PhaseData {
 
 	public void setLabel(String labelPhaseData) {
 		this.labelPhaseData = labelPhaseData;
-	}
-
-	public ArrayList<Double> getAggregateDiameters() {
-		return aggregateDiameters;
-	}
-	
-	public void setAggregateDiameters(ArrayList<Double> aggregateDiameters) {
-		this.aggregateDiameters = aggregateDiameters;
-	}
-	
-	public double getFullerNumber() {
-		return fullerNumber;
-	}
-	
-	public void setFullerNumber(double fullerNumber) {
-		this.fullerNumber = fullerNumber;
-	}
-
-	public String getShapePhase() {
-		return shapePhase;
-	}
-	public void setShapePhase(String shapePhase) {
-		this.shapePhase = shapePhase;
 	}
 	
 	public abstract ArrayList<Double> sizeGeneration();
