@@ -2492,7 +2492,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<Model ...>"
       OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
-      // Read "<MaterialPropertiesDraw ...>"
+      // Read "<MaterialDescriptionList ...>"
       OMElement materialDescriptionListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialDescriptionList"));
       if (!(materialDescriptionListElement == null)) {
           @SuppressWarnings("unchecked")
@@ -2500,6 +2500,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           while (materialDescriptionListIter.hasNext()) {
               OMElement materialDescription = materialDescriptionListIter.next();
               // read each MaterialDescription
+              
+              
+              
+              
+              // Read "<MaterialPropertiesDraw ...>"
+              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("MaterialPropertiesDraw"))) {
+                
+              }
+              
+              
+              
+              
+              
+              
               
            // Read "<PhaseData ...>"
               if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("PhaseData"))) {
