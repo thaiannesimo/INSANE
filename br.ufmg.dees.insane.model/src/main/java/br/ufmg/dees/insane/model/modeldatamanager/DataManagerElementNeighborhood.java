@@ -1,8 +1,8 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.edgeelement.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.elementedge.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 
@@ -16,7 +16,9 @@ import java.util.Iterator;
  * @author Samuel Silva Penna
  * @since March 2021
  */
-public class DataManagerElementNeighborhood extends ModelDataManager{ //no femmodel continuous discontinuous pode ter uma lista de edges (ou no data manager)
+public class DataManagerElementNeighborhood extends ModelDataManager{ 
+  
+ //no femmodel continuous discontinuous pode ter uma lista de edges (ou no data manager)
 //duplicar também a aresta (pensar se cria um data manager especifico para isso)
 //possibilidade criar uma nova classe edge como parte do modelo
 

@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.model.femmodel;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femmodel.edgeelement.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.elementedge.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood;
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;

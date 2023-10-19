@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.femmodel.edgeelement.ElementEdge;
+import br.ufmg.dees.insane.model.femmodel.elementedge.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;

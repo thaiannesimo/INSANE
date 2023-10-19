@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.femmodel.edgeelement;
+package br.ufmg.dees.insane.model.femmodel.elementedge;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
