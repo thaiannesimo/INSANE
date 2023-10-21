@@ -6,6 +6,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
+/**
+ * Represents a Node in Database Persistence
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @since October 2023
+ *
+ */
+
 @Entity
 @Table(name="tblNodes",
 indexes = {

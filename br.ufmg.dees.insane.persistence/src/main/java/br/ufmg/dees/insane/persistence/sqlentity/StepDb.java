@@ -10,7 +10,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-
+/**
+ * Represents a Step in Database Persistence
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @since October 2023
+ */
 @Entity
 @Table(name="tblSteps",
 indexes = {

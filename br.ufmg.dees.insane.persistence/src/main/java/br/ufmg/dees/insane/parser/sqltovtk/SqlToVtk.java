@@ -6,8 +6,7 @@ import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
 import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
-import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
-import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResultPfDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
@@ -15,8 +14,6 @@ import br.ufmg.dees.insane.persistence.sqlentity.StepDb;
 
 import java.awt.Font;
 import java.io.File;
-import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -24,15 +21,11 @@ import java.util.List;
 
 import javax.swing.JFileChooser;
 
-import org.apache.poi.ss.formula.functions.T;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.hibernate.query.criteria.JpaCriteriaQuery;
-import org.hibernate.query.criteria.JpaRoot;
 
-import jakarta.persistence.Table;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
@@ -69,12 +62,15 @@ public class SqlToVtk {
     List<ElementDb> elements = HibernateUtil.GetAllItems(session, ElementDb.class);
     vtk.setFiniteElementsListFromDb(elements);
 
+    System.out.println("Reading element nodes");
+    List<ElementNodeDb> elementNodes = HibernateUtil.GetAllItems(session, ElementNodeDb.class);
+    
     List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
     for (StepDb step : steps) {
       System.out.println("Filling step " + step.getId());
       HashMap<String, Object> results = GetDatabaseResults(session, step, list);
 
-      vtk.fillFemNodalResultsFromDb(results, step.getId());
+      vtk.fillFemNodalResultsFromDb(results, step.getId(), elementNodes, nodes);
     }
     long endTime = System.currentTimeMillis();
     System.out.println("Process finished in " + (endTime - startTime) / 1000 + " seconds.");
@@ -91,6 +87,10 @@ public class SqlToVtk {
     if (list.contains(NodeResultPfDb.class)) {
       List<NodeResultPfDb> result = GetResultsByStepIdAndClass(session, step.getId(), NodeResultPfDb.class);
       results.put(NodeResultPfDb.class.getName(), result);
+    }
+    if (list.contains(GaussPointResult2DDb.class)) {
+      List<GaussPointResult2DDb> result = GetResultsByStepIdAndClass(session, step.getId(), GaussPointResult2DDb.class);
+      results.put(GaussPointResult2DDb.class.getName(), result);
     }
     return results;
   }

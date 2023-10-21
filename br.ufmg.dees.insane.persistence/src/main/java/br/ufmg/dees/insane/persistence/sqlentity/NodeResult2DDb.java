@@ -12,6 +12,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Represents a 2D Node Result in Database Persistence
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @since October 2023
+ */
+
 @Entity
 @Table(name="tbl2dNodeResults",
 indexes = {

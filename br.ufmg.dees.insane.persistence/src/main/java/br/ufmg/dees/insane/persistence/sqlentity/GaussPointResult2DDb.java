@@ -6,13 +6,26 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Represents a Gauss Point 2D Result in Database Persistence
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @since October 2023
+ *
+ */
+
 @Entity
-@Table(name="tblPfGaussPointResults")
-public class GaussPointResultPfDb {
+@Table(name="tbl2dGaussPointResults",
+indexes = {
+    @Index(name = "IX_GaussPointResult2DDb_id", columnList = "id"),
+    @Index(name = "IX_GaussPointResult2DDb_stepId", columnList = "step_id"),
+    @Index(name = "IX_GaussPointResult2DDb_gaussPointId", columnList = "gaussPoint_id"),
+})
+public class GaussPointResult2DDb {
   
   @Id
   @GenericGenerator(name="kaugen" , strategy="increment")

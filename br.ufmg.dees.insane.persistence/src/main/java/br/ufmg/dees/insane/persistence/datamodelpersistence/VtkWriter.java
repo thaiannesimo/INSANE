@@ -5,8 +5,12 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.apache.poi.ss.formula.functions.T;
 
@@ -32,9 +36,13 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.leastsquareanalysis.ValuesExtrapolator;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -439,6 +447,97 @@ public class VtkWriter {
       femPolyData.GetPointData().AddArray(variableField);
     }
   }
+  
+  /**
+   * This method fills the vtkPolyData of a FEM model with the nodal field
+   * results.
+   * 
+   * @param femPolyData The vtkPolyData.
+   * @param nodesList The list of node, stored in INSANE model.
+   * @param analysisModel The analysis model.
+   */
+  @SuppressWarnings({ "unchecked" })
+  private void fillExtrapolatedFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results, List<ElementNodeDb> elementNodes, List<NodeDb> nodes) {
+    ValuesExtrapolator ve = new ValuesExtrapolator(3);
+    if(results.containsKey(GaussPointResult2DDb.class.getName())) {
+      List<GaussPointResult2DDb> gpResults = (List<GaussPointResult2DDb>) results.get(GaussPointResult2DDb.class.getName());
+      
+      vtkDoubleArray vtkStressXX = new vtkDoubleArray();
+      vtkStressXX.SetNumberOfTuples(gpResults.size());
+      vtkStressXX.SetName("Stress_xx");
+      
+      vtkDoubleArray vtkStrainXX = new vtkDoubleArray();
+      vtkStrainXX.SetNumberOfTuples(gpResults.size());
+      vtkStrainXX.SetName("Strain_xx");
+      
+      vtkDoubleArray vtkStressYY = new vtkDoubleArray();
+      vtkStressYY.SetNumberOfTuples(gpResults.size());
+      vtkStressYY.SetName("Stress_yy");
+      
+      vtkDoubleArray vtkStrainYY = new vtkDoubleArray();
+      vtkStrainYY.SetNumberOfTuples(gpResults.size());
+      vtkStrainYY.SetName("Strain_yy");
+      
+      vtkDoubleArray vtkStressXY = new vtkDoubleArray();
+      vtkStressXY.SetNumberOfTuples(gpResults.size());
+      vtkStressXY.SetName("Stress_xy");
+      
+      vtkDoubleArray vtkStrainXY = new vtkDoubleArray();
+      vtkStrainXY.SetNumberOfTuples(gpResults.size());
+      vtkStrainXY.SetName("Strain_xy");
+      
+      for(NodeDb node  : nodes) {
+        // Getting a stream of elements with current node
+        Stream<ElementDb> elementStream = elementNodes.stream()
+            .filter(i -> i.getNode() == node)
+            .map(i -> i.getElement());
+
+        // Getting gauss points of elements
+        List<GaussPointDb> gaussPoints = elementStream.map(i -> i.getGaussPoints())
+            .flatMap(List::stream)
+            .collect(Collectors.toList());
+        
+        // Defining interest point
+        IPoint3d ip = new IPoint3d(node.getX(), node.getY(), node.getZ());
+        
+        // Defining interpolation points and values
+        ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(gaussPoints.size());
+        ArrayList<Double> stressXX = new ArrayList<Double>(gaussPoints.size());
+        ArrayList<Double> strainXX = new ArrayList<Double>(gaussPoints.size());
+        ArrayList<Double> stressYY = new ArrayList<Double>(gaussPoints.size());
+        ArrayList<Double> strainYY = new ArrayList<Double>(gaussPoints.size());
+        ArrayList<Double> stressXY = new ArrayList<Double>(gaussPoints.size());
+        ArrayList<Double> strainXY = new ArrayList<Double>(gaussPoints.size());
+        for(GaussPointDb gaussPoint : gaussPoints) {
+          IPoint3d point3d = new IPoint3d(gaussPoint.getX(), gaussPoint.getY(), gaussPoint.getZ());
+          GaussPointResult2DDb gaussPointResult = gpResults.stream()
+              .filter(r -> r.getGaussPoint().getId() == gaussPoint.getId())
+              .collect(Collectors.toList()).get(0);
+          points.add(point3d);
+          stressXX.add(gaussPointResult.getStress_xx());
+          strainXX.add(gaussPointResult.getStrain_xx());
+          stressYY.add(gaussPointResult.getStress_yy());
+          strainYY.add(gaussPointResult.getStrain_yy());
+          stressXY.add(gaussPointResult.getStress_xy());
+          strainXY.add(gaussPointResult.getStrain_xy());
+        }      
+        
+        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));          
+        vtkStressXX.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressXX));
+        vtkStrainXX.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainXX));
+        vtkStressYY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressYY));
+        vtkStrainYY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainYY));
+        vtkStressXY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressXY));
+        vtkStrainXY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainXY));
+      }
+      femPolyData.GetPointData().AddArray(vtkStressXX);
+      femPolyData.GetPointData().AddArray(vtkStrainXX);
+      femPolyData.GetPointData().AddArray(vtkStressYY);
+      femPolyData.GetPointData().AddArray(vtkStrainYY);
+      femPolyData.GetPointData().AddArray(vtkStressXY);
+      femPolyData.GetPointData().AddArray(vtkStrainXY);
+    }
+  }
 
   /**
    * This method fills the vtkPolyData of a FEM model with the internal
@@ -570,11 +669,12 @@ public class VtkWriter {
    * @param analysisModel The analysis model.
    * @param step The current step.
    */
-  public void fillFemNodalResultsFromDb(HashMap<String, Object> results, int step) {
+  public void fillFemNodalResultsFromDb(HashMap<String, Object> results, int step, List<ElementNodeDb> elementNodes, List<NodeDb> nodes) {
     vtkPolyData femPolyData = new vtkPolyData();
     femPolyData.SetPoints(this.nodesList);
     femPolyData.SetPolys(this.elementsList);
     this.fillFemNodalFieldResultsFromDb(femPolyData, results);
+    this.fillExtrapolatedFemNodalFieldResultsFromDb(femPolyData, results, elementNodes, nodes);
     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
     writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");

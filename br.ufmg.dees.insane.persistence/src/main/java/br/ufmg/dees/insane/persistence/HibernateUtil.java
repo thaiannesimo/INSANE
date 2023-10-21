@@ -22,11 +22,7 @@ import org.hibernate.query.criteria.JpaCriteriaQuery;
  */
 public class HibernateUtil {
   
-  private String databasePath; 
-  
-  public HibernateUtil(String databasePath) {
-    this.databasePath = databasePath;
-  }
+  private String databasePath;
   
   /**
    * Clear the database.
@@ -48,19 +44,23 @@ public class HibernateUtil {
    */
   public static Session GetSession(String dbPath, String driver, ArrayList<Class<?>> entityClasses) {
     Session session = new HibernateConfig(dbPath, driver, entityClasses).getSessionFactory().openSession();
-    // When initializing the database set the info
-    if(entityClasses.size() == 1) {
-      ArrayList<String> entities = new ArrayList<String>();
-      for(Class<?> item : entityClasses) {
-        entities.add(item.getTypeName());
-      }
-      DatabaseInfoDb info = new DatabaseInfoDb();
-      info.setDbEntities(String.join(",", entities));
-      Transaction t = session.beginTransaction();
-      session.persist(info);
-      t.commit();
-    }
     return session;
+  }
+  
+  /**
+   * Sets the information of the database.
+   * @param entityClasses Entity classes of the database.
+   */
+  public static void SetDatabaseInfo(Session session, ArrayList<Class<?>> entityClasses) {
+    ArrayList<String> entities = new ArrayList<String>();
+    for(Class<?> item : entityClasses) {
+      entities.add(item.getTypeName());
+    }
+    DatabaseInfoDb info = new DatabaseInfoDb();
+    info.setDbEntities(String.join(",", entities));
+    Transaction t = session.beginTransaction();
+    session.persist(info);
+    t.commit();
   }
   
   /**
@@ -85,6 +85,6 @@ public class HibernateUtil {
    */
   public String getDatabasePath() {
     return databasePath;
-  }
+  } 
   
 }

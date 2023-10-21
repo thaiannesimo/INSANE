@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
-import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResultPfDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
@@ -53,6 +53,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
   
   public void ConfigureDatabaseSession() {
     this.dbSession = HibernateUtil.GetSession(this.getDbPath(), driver, getClasses());
+    HibernateUtil.SetDatabaseInfo(dbSession, getClasses());
   }
   
   @Override
@@ -213,7 +214,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
         GaussPointDb gp = new GaussPointDb(dg.getLabel());
         IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
         IVector strainVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-        GaussPointResultPfDb result = new GaussPointResultPfDb();
+        GaussPointResult2DDb result = new GaussPointResult2DDb();
         result.setStep(new StepDb(this.getStep()));
         result.setGaussPoint(gp);
         result.setStress_xx(stressVector.getElement(0));
@@ -236,7 +237,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     classList.add(ElementDb.class);
     classList.add(ElementNodeDb.class);
     classList.add(GaussPointDb.class);
-    classList.add(GaussPointResultPfDb.class);
+    classList.add(GaussPointResult2DDb.class);
     
     if(this.getModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       classList.add(NodeResultPfDb.class);
