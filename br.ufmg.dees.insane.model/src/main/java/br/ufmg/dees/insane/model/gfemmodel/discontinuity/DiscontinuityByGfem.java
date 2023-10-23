@@ -2659,9 +2659,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-      ((DiscontinuousEnrichment) enrich).setStable(true);
-      enrich = new StableEnrichmentType(enrich);
-      ((StableEnrichmentType) enrich).setK(0.1);
+//      ((DiscontinuousEnrichment) enrich).setStable(true);
+//      enrich = new StableEnrichmentType(enrich);
+//      ((StableEnrichmentType) enrich).setK(0.1);
       if (this.isThisTheFirstCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
