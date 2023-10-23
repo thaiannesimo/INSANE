@@ -980,9 +980,9 @@ public class NewLefmCrackGrowthByGfem {
       if (this.isLastCrack) {
         if (this.isGeometricalEnrichment()) {
 
-          // double radius = this.getEnrichmentRadius();
+          double radius = this.getEnrichmentRadius();
 
-          double radius = this.getLastPoint().getX() * 0.5;
+          //double radius = this.getLastPoint().getX() * 0.5;
 
           for (Node n : this.model.getNodesList()) {
             double xp = n.getX();

@@ -30,7 +30,8 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
+  //static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\portico";
+  static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\tracao";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -80,8 +81,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
       String b = "LatexGlobalModelo_" + i.toString();
 
-      String rootLocal = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada\\" + a + ".txt";
-      String rootGlobal = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada\\" + b + ".txt";
+      String rootLocal = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\" + a + ".txt";
+      String rootGlobal = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\" + b + ".txt";
       PrintStream o = null;
       try {
         o = new PrintStream(new File(rootLocal));
@@ -112,7 +113,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // // smTest.simulationManager.setcNCalculation(true);
 
       // PARA GERAR ARQUIVOS DE SAÍDA:
-      smTest.simulationManager.setWriteOutputFile(true);
+      smTest.simulationManager.setWriteOutputFile(true); //// <<<
 //      smTest.simulationManager.setLatexFigures(true);
 
       // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
@@ -120,7 +121,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
 
       // NÚMERO DE CICLOS GLOBAL-LOCAL:
-      smTest.simulationManager.setGlobalLocalCycles(2);
+      smTest.simulationManager.setGlobalLocalCycles(5); /////////
 
       // BOUNDARY CONDITIONS:
 
@@ -160,7 +161,7 @@ public class GlobalLocalCrackPropagationPersistence {
       // smTest.simulationManager.setLins2019(true);
       // smTest.simulationManager.setLinsMinimal1Edge(true);
       // smTest.simulationManager.setCisalhamento(true);
-       smTest.simulationManager.setTracao(true);
+      smTest.simulationManager.setTracao(true);
       // LINS 2019:
       if (smTest.simulationManager.isLins2019()) {
         smTest.simulationManager.setImposeAsymptoticSolution(true);
@@ -182,12 +183,14 @@ public class GlobalLocalCrackPropagationPersistence {
    // MALHA LOCAL:
       if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
         smTest.simulationManager.setDivisionsNumber(3);
-      } else {
+      }else if (smTest.simulationManager.isLins2019()){ ////// (ACPB)
         smTest.simulationManager.setDivisionsNumber(2);
+      }else {
+    	  smTest.simulationManager.setDivisionsNumber(3); ////// (ACPB)
       }
       
 //      NÚMERO DE PASSOS DE PROPAGAÇÃO:
-      smTest.simulationManager.setCrackPropagationSteps(3);
+      smTest.simulationManager.setCrackPropagationSteps(1);
 
       // -----------------------------------------------------------------------------
 
@@ -203,7 +206,7 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setDiscontinuityLabel(label);
 
       // Modo I: 1; Modo misto: 3
-      int fracModes = 3;
+      int fracModes = 0;
 
       if (smTest.simulationManager.isLins2019()) {
         if (smTest.simulationManager.getMode() == 1) {
@@ -213,6 +216,8 @@ public class GlobalLocalCrackPropagationPersistence {
         }
       } else if (smTest.simulationManager.isTracao()) {
         fracModes = 3;
+      } else { ////// (ACPB)
+    	  fracModes = 3;
       }
       smTest.simulationManager.setFracModes(fracModes);
 
@@ -270,7 +275,6 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
       }
-
       // TRAÇÃO:
       else if (smTest.simulationManager.isTracao()) {
         IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
@@ -287,16 +291,40 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
         // Only OD enrichments
-        // smTest.simulationManager.setOnlyODenrichments(true);
+        smTest.simulationManager.setOnlyODenrichments(true);
 
         // // Enrichment radius
-        // double enrichmentRadius = 0.9;
-        // smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+        //double enrichmentRadius = 0.9;
+        //smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
-        // smTest.simulationManager.setGeometricalEnrichment(true);
+        smTest.simulationManager.setGeometricalEnrichment(false);
 
         smTest.simulationManager.setCrackIncrement(0.21);
+      }else { //// (ACPB)	  
+    	// PRESCRIBED
+          IPoint3d firstPoint = new IPoint3d(30.0, 270.0, 0.0);
+          smTest.simulationManager.setInitialFirstPoint(firstPoint);
 
+          double firstTheta = -0.3217506;
+
+          smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+          IPoint3d secondPoint = new IPoint3d(22.5, 272.5, 0.0);
+          smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+          double secondTheta = 2.8198421;
+          smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+          // Only OD enrichments
+          //smTest.simulationManager.setOnlyODenrichments(true);
+          //
+          // // Enrichment radius
+          double enrichmentRadius = 10.0;
+          smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+          smTest.simulationManager.setGeometricalEnrichment(true);
+
+          smTest.simulationManager.setCrackIncrement(1.66667);
       }
       // -----------------------------------------------------------------------------
 

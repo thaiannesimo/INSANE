@@ -156,8 +156,10 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // MALHA LOCAL:
 	        if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
 	          smTest.simulationManager.setDivisionsNumber(3);
-	        } else {
-	          smTest.simulationManager.setDivisionsNumber(2);
+	        } else if (smTest.simulationManager.isLins2019()){ ////// (ACPB)
+	            smTest.simulationManager.setDivisionsNumber(2);
+	        }else {
+	      	  smTest.simulationManager.setDivisionsNumber(3); ////// (ACPB)
 	        }
 	        
 	        // NÚMERO DE PASSOS DE PROPAGAÇÃO:
@@ -187,6 +189,8 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	          }
 	        } else if (smTest.simulationManager.isTracao()) {
 	          fracModes = 3;
+	        } else { ////// (ACPB)
+	      	  fracModes = 3;
 	        }
 	        smTest.simulationManager.setFracModes(fracModes);
 
@@ -270,6 +274,32 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	          // smTest.simulationManager.setGeometricalEnrichment(true);
 
 	          smTest.simulationManager.setCrackIncrement(0.21);
+	        } else { //// (ACPB)	  
+	        	
+	        	// PRESCRIBED
+	            IPoint3d firstPoint = new IPoint3d(0.30, 2.70, 0.0);
+	            smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+	            double firstTheta = 2.35619449;
+
+	            smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+	            IPoint3d secondPoint = new IPoint3d(0.225, 2.775, 0.0);
+	            smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+	            double secondTheta = 2.35619449;
+	            smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+	            // Only OD enrichments
+	            smTest.simulationManager.setOnlyODenrichments(true);
+	            //
+	            // // Enrichment radius
+	            double enrichmentRadius = 1.75;
+	            smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+	            smTest.simulationManager.setGeometricalEnrichment(true);
+
+	            smTest.simulationManager.setCrackIncrement(0.006);
 	        }
 	        
 	        // -----------------------------------------------------------------------------
