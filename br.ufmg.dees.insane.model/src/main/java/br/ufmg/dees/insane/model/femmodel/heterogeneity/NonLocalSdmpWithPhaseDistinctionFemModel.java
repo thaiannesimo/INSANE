@@ -1,6 +1,8 @@
-package br.ufmg.dees.insane.model.femmodel;
+package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
@@ -16,12 +18,11 @@ import java.util.ArrayList;
  * @see NonLocalFemModel
  **/
 
-public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel implements Serializable {
+public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalHeterogeneityFemModel implements Serializable {
 
 	  private static final long serialVersionUID = 1L;
 	  private NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction;
 	  private SdmpDataManager sdmpDataManager;
-	  private ArrayList<PhaseData> phases;
 
     /**
      * (non-Javadoc).
@@ -41,7 +42,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 	   */
     private void initHeteroneity() {
 			sdmpDataManager = new SdmpDataManager(this);     
-			sdmpDataManager.initPhases(phases);
+			sdmpDataManager.initPhases(this.getPhases());
 	  }
 	  
     /**
@@ -63,13 +64,6 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalFemModel i
 		this.domainPhaseDistinction = domainPhaseDistinction;
 	}
 
-	public ArrayList<PhaseData> getPhases() {
-		return phases;
-	}
-
-	public void setPhases(ArrayList<PhaseData> phases) {
-		this.phases = phases;
-	}
 
   public SdmpDataManager getSdmpDataManager() {
     return sdmpDataManager;

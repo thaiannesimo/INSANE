@@ -1,5 +1,6 @@
-package br.ufmg.dees.insane.model.femmodel;
+package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 
@@ -16,7 +17,7 @@ import java.util.ListIterator;
  * @see NonLocalFemModel
  **/
 
-public class NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel extends NonLocalFemModel implements Serializable {
+public class NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel extends NonLocalHeterogeneityFemModel implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	private NonLocalDataManagerWithPhaseDistinction domainPhaseDistinction;
@@ -28,6 +29,7 @@ public class NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel ext
       initHeteroneity();
       setUpNonLocalDegenerations();
       setUpNonLocalDataManager();
+      System.exit(0);
     }
 
 	  /**
@@ -35,7 +37,7 @@ public class NonLocalHeterogeneityIndirectMethodWithPhaseDistinctionFemModel ext
 	   */
 	  private void initHeteroneity() {
 		    indirectMethod = new HeterogeneityIndirectMethodDataManager(this);       
-		    indirectMethod.init();
+		    indirectMethod.init(this.getPhases());
 	  }
 	  
     /**

@@ -1,6 +1,7 @@
-package br.ufmg.dees.insane.model.femmodel;
+package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
 
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 
 
@@ -14,7 +15,7 @@ import java.util.ListIterator;
  * @see FemModel
  **/
 
-public class HeterogeneityIndirectMethodFemModel extends FemModel implements Serializable {
+public class HeterogeneityIndirectMethodFemModel extends HeterogeneityFemModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
   
@@ -28,7 +29,7 @@ public class HeterogeneityIndirectMethodFemModel extends FemModel implements Ser
     // initializing the model
     super.init();
     indirectMethod = new HeterogeneityIndirectMethodDataManager(this);       
-    indirectMethod.init();
+    indirectMethod.init(this.getPhases());
   
   }
 

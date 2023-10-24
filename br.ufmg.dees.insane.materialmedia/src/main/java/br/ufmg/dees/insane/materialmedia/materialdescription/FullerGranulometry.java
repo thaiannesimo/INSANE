@@ -6,7 +6,6 @@ public class FullerGranulometry extends PhaseData {
 
   private ArrayList<Double> aggregateDiameters;
   private double fullerNumber;
-  private String shapePhase;
   
   public FullerGranulometry() {
   }
@@ -14,28 +13,28 @@ public class FullerGranulometry extends PhaseData {
 
   public ArrayList<Double> sizeGeneration() {
 
-    double areaAgregado = this.getAreaBasedSection() * this.getPercentage();
-    ArrayList<Double> dminan = new ArrayList<Double>(this.getAggregateDiameters());
-    double dmax = dminan.get(dminan.size() - 1);
+    double aggregateArea = this.getAreaRegionHeterogeneity() * this.getPercentage();
+    ArrayList<Double> dAggregate = new ArrayList<Double>(this.getAggregateDiameters());
+    double dmax = dAggregate.get(dAggregate.size() - 1);
     ArrayList<Double> d1 = new ArrayList<Double>();
     double areaTotal1 = 0;
     double alpha = this.getFullerNumber();
-    double contribuicaoAnterior = 1;
-    double contribuicao;
+    double previousContribution = 1;
+    double contribution;
     double dArea = 0;
-    double areaVerificacao = areaAgregado;
+    double checkArea = aggregateArea;
 
-    for (int i = (dminan.size() - 1); i > 0; i--) {
+    for (int i = (dAggregate.size() - 1); i > 0; i--) {
 
       if (i == 1) {
-        contribuicao = contribuicaoAnterior;
+        contribution = previousContribution;
       } else {
-        contribuicao = 1 - Math.pow(dminan.get(i - 1), alpha) * Math.pow(dmax, -alpha);
+        contribution = 1 - Math.pow(dAggregate.get(i - 1), alpha) * Math.pow(dmax, -alpha);
       }
 
-      areaVerificacao = areaAgregado - contribuicao * areaAgregado;
-      while (areaAgregado - areaTotal1 > areaVerificacao) {
-        double valor = Math.round((Math.random() * (dminan.get(i) - dminan.get(i - 1)) + dminan.get(i - 1)) * 100) * Math.pow(100, -1);
+      checkArea = aggregateArea - contribution * aggregateArea;
+      while (aggregateArea - areaTotal1 > checkArea) {
+        double valor = Math.round((Math.random() * (dAggregate.get(i) - dAggregate.get(i - 1)) + dAggregate.get(i - 1)) * 100) * Math.pow(100, -1);
         d1.add(valor);
         dArea = valor;
         areaTotal1 = areaTotal1 + dArea * dArea * Math.PI * Math.pow(4, -1);
@@ -66,16 +65,6 @@ public class FullerGranulometry extends PhaseData {
 
   public void setFullerNumber(double fullerNumber) {
     this.fullerNumber = fullerNumber;
-  }
-
-
-  public String getShapePhase() {
-    return shapePhase;
-  }
-
-
-  public void setShapePhase(String shapePhase) {
-    this.shapePhase = shapePhase;
   }
 
 }

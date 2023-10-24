@@ -36,14 +36,13 @@ import java.util.ArrayList;
  */
 public abstract class PhaseData {
 
-	private String basedSection;
 	private String regionHeterogeneity;
 	private String sectionPhase;
 	private double percentage;
-	private double areaBasedSection;
+	private double areaRegionHeterogeneity;
 	private String typePhaseData;
 	private String labelPhaseData;
-
+	private ShapePhase shapePhase;
 	
 	public PhaseData() {
 	}
@@ -53,16 +52,13 @@ public abstract class PhaseData {
 	    if (st.equals(FullerGranulometry.class.getSimpleName())) {
 	        return new FullerGranulometry();
 	     } 
+	    if (st.equals(FixedAggregates.class.getSimpleName())) {
+	        return new FixedAggregates();
+	     } 
+	    if (st.equals(IndirectMethod.class.getSimpleName())) {
+	        return new IndirectMethod();
+	     } 
 		return phaseData;
-	}
-	
-	
-	public String getBasedSection() {
-		return basedSection;
-	}
-
-	public void setBasedSection(String basedSection) {
-		this.basedSection = basedSection;
 	}
 
 	public String getSectionPhase() {
@@ -89,12 +85,12 @@ public abstract class PhaseData {
 		this.percentage = percentage;
 	}
 	
-	public double getAreaBasedSection() {
-		return areaBasedSection;
+	public double getAreaRegionHeterogeneity() {
+		return areaRegionHeterogeneity;
 	}
 
-	public void setAreaBasedSection(double areaBasedSection) {
-		this.areaBasedSection = areaBasedSection;
+	public void setAreaRegionHeterogeneity(double areaRegionHeterogeneity) {
+		this.areaRegionHeterogeneity = areaRegionHeterogeneity;
 	}
 
 	public String getTypePhaseData() {
@@ -104,15 +100,23 @@ public abstract class PhaseData {
 	public void setTypePhaseData(String typePhaseData) {
 		this.typePhaseData = typePhaseData;
 	}
-		
-	public String getLabel() {
+	
+	public String getLabelPhaseData() {
 		return labelPhaseData;
 	}
 
-	public void setLabel(String labelPhaseData) {
+	public void setLabelPhaseData(String labelPhaseData) {
 		this.labelPhaseData = labelPhaseData;
 	}
-	
+
+	public ShapePhase getShapePhase() {
+		return shapePhase;
+	}
+
+	public void setShapePhase(ShapePhase shapePhase) {
+		this.shapePhase = shapePhase;
+	}
+
 	public abstract ArrayList<Double> sizeGeneration();
 	
 }

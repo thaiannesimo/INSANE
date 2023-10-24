@@ -2,7 +2,10 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.materialdescription.FixedAggregates;
+import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
+import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhase;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -1346,14 +1349,11 @@ public class SdmpDataManager extends ModelDataManager {
 	 */
 	public void initPhases(ArrayList<PhaseData> phases) {
 
-		// Saving all the sections(type degenrations) they have in the xml to be
-		// distributed. I could do
-		// it without saving, but I would have smaller lines of code
-
 		ListIterator<PhaseData> itPhases = phases.listIterator();
 		while (itPhases.hasNext()) {
 			PhaseData currentPhase = itPhases.next();
 
+			
 			ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();		
 			Degeneration degReference = null;
 			
@@ -1388,9 +1388,13 @@ public class SdmpDataManager extends ModelDataManager {
 
 				// Checking if the drawn element is in the Section that can have a draw, where
 				// the aggregates can be assigned. If not, go back and do a new draw.
-				if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-						.equals(currentPhase.getRegionHeterogeneity()))) {
-					continue;
+				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				}
+				else {
+					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
+							.equals(currentPhase.getRegionHeterogeneity()))) {
+						continue;
+					}
 				}
 
 				int randomElmDg = random
@@ -1434,10 +1438,7 @@ public class SdmpDataManager extends ModelDataManager {
 					while (elmDgs.hasNext()) {
 						Degeneration current = elmDgs.next();
 
-						double dist = randomDgchosen.getRepresentation().getCartesianCoords()
-								.distance(current.getRepresentation().getCartesianCoords());
-
-						if (dist <= (d1 * Math.pow(2, -1))) {
+						if (currentPhase.getShapePhase().pertence(randomDgchosen, current, d1)) {
 							degListTagElementDiameter.add(elms4.nextIndex() - 1);
 							degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
 						}

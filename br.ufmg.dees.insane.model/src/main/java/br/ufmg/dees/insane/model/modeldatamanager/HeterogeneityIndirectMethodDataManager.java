@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -37,6 +38,10 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 		this.setModel(model);
 	}
 	
+
+	public void init() {
+	}
+	
 	/**
 	 * Initialization that saves materials randomly in the file in view of a
 	 * material that already has a parameter to be considered the default material
@@ -44,86 +49,67 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 	 * element type and does not generate a list of all model degenerations. It's
 	 * the best idea
 	 */
-	public void init() {
+	public void init(ArrayList<PhaseData> phases) {
 
-		// Saving all the materials they have in the xml to be distributed. I could do
-		// it without saving, but I would have smaller lines of code
-		ListIterator<Material> mats = this.getModel().getMaterialsList().listIterator();
-		ArrayList<Material> matList = new ArrayList<Material>();
-
-		while (mats.hasNext()) {
-			matList.add(mats.next());
-		}
+		ArrayList<Degeneration> sections = new ArrayList<Degeneration>();
+		ArrayList<Integer> dgsPerSection = new ArrayList<Integer>();
+		int counter = 0;
 		
-		// Saving all the sections(type degenrations) they have in the xml to be distributed. I could do
-		// it without saving, but I would have smaller lines of code
-		ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();
-		ArrayList<Degeneration> degList = new ArrayList<Degeneration>();
-
-		while (degs.hasNext()) {
-			degList.add(degs.next());
+		ListIterator<Degeneration> itSections = this.getModel().getDegenerationsList().listIterator();
+		while (itSections.hasNext()) {
+			sections.add(itSections.next());
+			dgsPerSection.add(counter);
+		}
+	
+		// Counting degenerations per section
+		ListIterator<Element> itElms = this.getModel().getElementsList().listIterator();
+		while (itElms.hasNext()) {
+			Element elm = itElms.next();
+			ListIterator<Degeneration> itElmDgs = elm.getDegenerations().listIterator();
+			while (itElmDgs.hasNext()) {
+				Degeneration elmDg = itElmDgs.next();
+				ListIterator<Degeneration> itSections2 = sections.listIterator();
+				int cc = 0;
+				while (itSections2.hasNext()) {
+					Degeneration section = itSections2.next();
+					if(elmDg.getOriginalLabel().equals(section.getLabel())) {
+						dgsPerSection.set(cc, dgsPerSection.get(cc)+1);
+					}
+					cc++;
+				}
+			}
 		}
 
-		// Array to save all percentages per material
-		double[] percentagePhase = new double[matList.size()];
+		
+		ListIterator<PhaseData> itPhases = phases.listIterator();
+		while (itPhases.hasNext()) {
+			PhaseData currentPhase = itPhases.next();
 
-		// If you only have one material, you can process it normally
-		if (matList.size() == 1) {
-			printPointsMaterial2(this.getModel());
-			return;
-		}
+			ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();		
+			Degeneration degReference = null;
+			int numberDgs = 0;
+			int cc = 0;
+			
+			while (degs.hasNext()) {
+				Degeneration currentDg = degs.next();
+				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+					numberDgs = dgsPerSection.get(cc) + numberDgs;
+				}
+				if(currentDg.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity())) {
+					numberDgs = dgsPerSection.get(cc);
+				}
+				if(currentDg.getOriginalLabel().equals(currentPhase.getSectionPhase())) {
+					degReference = currentDg;
+				}
+				cc++;
+			}
+			
+			// Declaration of the number of elements
+			int numberElms = this.getModel().getNumberOfElements();
 
-		// 2 or more materials continues the process. That several "if" were made, just
-		// to put percentage values
-		if (matList.size() == 2) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.40;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-		}
+			double numberDgsForThisPhase = Math.round(currentPhase.getPercentage()* numberDgs);
 
-		if (matList.size() == 3) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.35;
-			double percentageInterface = 0.05;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-		}
-
-		if (matList.size() == 4) {
-			double percentageMortar = 0.6;
-			double percentageAggregate = 0.32;
-			double percentageInterface = 0.05;
-			double percentagePores = 0.03;
-			percentagePhase[0] = percentageMortar;
-			percentagePhase[1] = percentageAggregate;
-			percentagePhase[2] = percentageInterface;
-			percentagePhase[3] = percentagePores;
-		}
-
-		// Declaration of the number of degenerations per element
-		int numberDgsperElement = this.getModel().getElementsList().get(0).getDegenerations().size();
-		// Declaration of the number of elements
-		int numberElms = this.getModel().getNumberOfElements();
-		// Declaration of the total number of degenerations in the model
-		int numberDgs = numberDgsperElement * numberElms;
-		// Array that will be used to know how many degenerations there are for each
-		// material
-		int[] numberDgsForEachPhase = new int[percentagePhase.length];
-
-		// Saving the number of degenerations for each material (Percentage of the
-		// material * number of total degenerations)
-		for (int i = 1; i < percentagePhase.length; i++) {
-			numberDgsForEachPhase[i] = (int) Math.ceil(numberDgs * percentagePhase[i]);
-		}
-
-		// A for will be used to go through all the materials that need to be placed in
-		// the model other than the reference material
-		for (int i = 1; i < numberDgsForEachPhase.length; i++) {
-			// While the number of degenerations remaining to be placed is different from 0,
-			// the "while" will be done
-			while (numberDgsForEachPhase[i] != 0) {
+			while (numberDgsForThisPhase != 0) {
 				Random random = new Random();
 				// Get a random element
 				int randomElm = random.nextInt(numberElms);
@@ -131,27 +117,28 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 				int randomElmDg = random
 						.nextInt(this.getModel().getElementsList().get(randomElm).getDegenerations().size());
 				// Check if the material drawn is still the reference material
-				boolean verifyDg = this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
-						.getMaterial().getLabel().equals(matList.get(0).getLabel());
-				try {
-					// If it is the reference material, it will put the new material in it
-					if (verifyDg) {
-						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
-								.setMaterial(matList.get(i));
-						this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).setOriginalLabel(degList.get(i).getLabel());
-						// Decreases the amount of degeneration of this material by 1, as it has been
-						// assigned a degeneration now
-						numberDgsForEachPhase[i]--;
-					}
-				} catch (Exception e) {
-					e.printStackTrace();
+				boolean verifyDg = true;	
+				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+					verifyDg = true;
+				}
+				else {
+					verifyDg = this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
+				}
+				if (verifyDg) {
+					this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
+					.setMaterial(degReference.getMaterial());
+					this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)
+					.setOriginalLabel(degReference.getLabel());
+					// Decreases the amount of degeneration of this material by 1, as it has been
+					// assigned a degeneration now
+					numberDgsForThisPhase--;
 				}
 			}
 		}
-
+		
 		// Printing of results. Need to change method path on other computers
 		printPointsMaterial2(this.getModel());
-	
+		
 	}
 	
 	private static void printPointsMaterial2(Model model) {

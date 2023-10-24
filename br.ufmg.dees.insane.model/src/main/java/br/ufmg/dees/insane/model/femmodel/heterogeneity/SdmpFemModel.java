@@ -1,5 +1,6 @@
-package br.ufmg.dees.insane.model.femmodel;
+package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
@@ -12,7 +13,7 @@ import java.util.ListIterator;
  * @see FemModel
  **/
 
-public class SdmpFemModel extends FemModel implements Serializable {
+public class SdmpFemModel extends HeterogeneityFemModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -24,16 +25,9 @@ public class SdmpFemModel extends FemModel implements Serializable {
    */
   public void init() {
     // initializing the model
-    super.init();
-    
+    super.init();   
     sdmpDataManager = new SdmpDataManager(this);
-      
-    long tempoInicial = System.currentTimeMillis();
-    sdmpDataManager.init9();
-    //indirectMethod.init();
-    System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
-    //System.exit(0);
-    
+    sdmpDataManager.initPhases(this.getPhases());
     
   }
 
