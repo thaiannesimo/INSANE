@@ -103,6 +103,12 @@ public class GFemAssemblerSparse extends GFemAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
+      
+      if(element.getLabel().equals("12758")){
+          System.out.println("Elemento: " + element.getLabel());
+          System.out.println("C: " + c);
+      }
+      
       for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
         int b = redEquations[j];
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {

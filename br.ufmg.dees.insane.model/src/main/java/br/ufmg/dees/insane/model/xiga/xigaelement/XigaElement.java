@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralIga;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -39,6 +40,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
+import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis2D;
+import br.ufmg.dees.insane.model.xigamodel.discontinuity.NewLefmCrackGrowthByXiga;
 import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -60,6 +63,12 @@ import java.util.ListIterator;
  * @since October 2010
  */
 public class XigaElement extends ParametricElement {
+
+  /**
+   * The incidence of this Element In Physical Coordinates in the FEM/GFEM
+   * classical order.
+   */
+  private ArrayList<ElementNode> incidenceInPhysicalCoords = new ArrayList<ElementNode>();
 
   private ParametricElement elm;
 
@@ -93,9 +102,9 @@ public class XigaElement extends ParametricElement {
   public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
 
   /**
-   * The key informing in which step the element is been analysed. step
-   * 1-->global analysis step 2-->local analysis step 3-->global analysis using
-   * local enrichment
+   * The key informing in which step the element is been analysed. step 1-->global
+   * analysis step 2-->local analysis step 3-->global analysis using local
+   * enrichment
    */
   public static final String STEP_GL = "STEP_GL";
 
@@ -107,9 +116,8 @@ public class XigaElement extends ParametricElement {
   public static final String LOCAL_NAME = "LOCAL_NAME";
 
   /**
-   * The key informing what local elements are twins with the slave local
-   * element. null-->global element (no information about local)
-   * something-->twins elements
+   * The key informing what local elements are twins with the slave local element.
+   * null-->global element (no information about local) something-->twins elements
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
 
@@ -127,7 +135,7 @@ public class XigaElement extends ParametricElement {
   /**
    * A list of all the cracks that interacts with this element.
    */
-  private ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
+  private ArrayList<NewLefmCrackGrowthByXiga> listOfCracks = new ArrayList<NewLefmCrackGrowthByXiga>();
 
   /**
    * Return the Internal Variables in a provided point.
@@ -138,10 +146,12 @@ public class XigaElement extends ParametricElement {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShapeXiga) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
+        ((EnrichedShapeXiga) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShapeXiga) this.getShape()).getDerivedShapeFunction(a, this);
-    matrixB = ((XigaAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((XigaAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
+        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((EnrichedShapeXiga) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
@@ -151,16 +161,14 @@ public class XigaElement extends ParametricElement {
    * Return the Internal Variables in a provided point.
    * 
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    * @author Modified by Gabriela Fonseca 06/08/2019 -- strain energy of each
    *         element.
    */
   public IVector getPointInternalVariables(double[] a) {
 
-    // Quem chama aqui é o filho! this = filho
-
-    XigaElement e;
+ // The local element (son) calls this method //GMF
+    XigaElement e = null;
     if (((XigaElement) this).isStep3()) {
       XigaElement elementFather = ((XigaElement) this.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
@@ -170,17 +178,11 @@ public class XigaElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
-                                                                                               // pai,
-                                                                                               // para
-                                                                                               // a
-                                                                                               // multiplicação
-                                                                                               // bxdispl
-                                                                                               // ser
-                                                                                               // correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
-    // Aqui o filho tem que chamar os métodos, para calcular B do pai
+    // The local element (son) call this methods to calculate the B matrix of
+    // the global (father) element // GMF
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShapeXiga) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
@@ -188,8 +190,15 @@ public class XigaElement extends ParametricElement {
     matrixB = ((XigaAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-    // Aqui são os deslocamentos do elemento pai
+    // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
+
+    /*
+     * if (e.elementValuesContainsKey(XigaElement.DUAL_MODEL_ELEMENT)) { if
+     * ((Boolean) e.getElementValues(XigaElement.DUAL_MODEL_ELEMENT) == true) {
+     * displ = new IVector(e.getDualElementStateVariables()); } }
+     */
+
     return (matrixB.mul(t.mul(displ)));
   }
 
@@ -199,8 +208,7 @@ public class XigaElement extends ParametricElement {
    * @param a The array containing the tree natural coordinates of the point
    *          (GlobalElement).
    * @param e ElementSon where parameter a can be found.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables(double[] a, Element e) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -217,7 +225,8 @@ public class XigaElement extends ParametricElement {
     locFatherInGlobal.mult(originalShapeFunction, cN);
 
     // --/--passndo a coordenada g do global para o local
-    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
+    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+        .getCoords();
     // --/--
 
     IMatrix matrixB;
@@ -233,20 +242,21 @@ public class XigaElement extends ParametricElement {
 
   /**
    * Return the IMatrix containing the Extrapolated Internal Variables in all
-   * element nodes. This method places all Extrapolated Internal Variables at
-   * each node in one column of output matrix.
+   * element nodes. This method places all Extrapolated Internal Variables at each
+   * node in one column of output matrix.
    * 
-   * @param key The key of the internal values of the element (ex: strains ->
-   *          Key = IVAR, stresses -> Key = DIVAR).
-   * @param nRow number of values
-   * @param nCols number of integration points
+   * @param key          The key of the internal values of the element (ex:
+   *                     strains -> Key = IVAR, stresses -> Key = DIVAR).
+   * @param nRow         number of values
+   * @param nCols        number of integration points
    * @param isNormalized indicates if the extrapolated values are normalized
-   * @param supValue superior value of normalization
-   * @param infValue inferior value of normalization
+   * @param supValue     superior value of normalization
+   * @param infValue     inferior value of normalization
    * @return nodalInternalVar The Extrapolated Internal Variables in all element
    *         nodes.
    */
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
+      double infValue) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
@@ -300,7 +310,8 @@ public class XigaElement extends ParametricElement {
       int nDof = dofLabels.getSize();
       for (int i = 0; i < nDof; i++) {
         if (nDof == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
@@ -316,8 +327,7 @@ public class XigaElement extends ParametricElement {
    * 
    * @param a The array containing the tree natural coordinates of the point.
    * @param e element.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    * @throws Exception e.
    */
   public IVector getPointDualInternalVariables(double[] a, Element e) throws Exception {
@@ -335,7 +345,8 @@ public class XigaElement extends ParametricElement {
     locFatherInGlobal.mult(originalShapeFunction, cN);
 
     // --/--passndo a coordenada g do global para o local
-    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
+    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+        .getCoords();
     // --/--
 
     IMatrix matrixB;
@@ -367,7 +378,8 @@ public class XigaElement extends ParametricElement {
   /**
    * Return the traction in a provided point.
    * 
-   * @param a The array containing the tree natural coordinates of point.
+   * @param a               The array containing the tree natural coordinates of
+   *                        point.
    * @param directionVector direction.
    * @return sigma The IVector containing the dual internal variables in a
    *         provided point
@@ -409,7 +421,8 @@ public class XigaElement extends ParametricElement {
    */
   public IMatrix getNodalPointInternalVariables() {
     IMatrix natCoords = this.getShape().getNaturalNodalCoords();
-    IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
+    IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(),
+        natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     // to nodal points
     for (int i = 0; i < natCoords.getNumCol(); i++) {
@@ -432,7 +445,8 @@ public class XigaElement extends ParametricElement {
    */
   public IMatrix getNodalPointDualInternalVariables() throws Exception {
     IMatrix natCoords = this.getShape().getNaturalNodalCoords();
-    IMatrix nodalDualInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
+    IMatrix nodalDualInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfDualInternalVariables(),
+        natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     // this for is to look for all nodal points
     for (int i = 0; i < natCoords.getNumCol(); i++) {
@@ -564,12 +578,10 @@ public class XigaElement extends ParametricElement {
   }
 
   /**
-   * Returns the Node in the specified position of the incidence of this
-   * Element.
+   * Returns the Node in the specified position of the incidence of this Element.
    * 
    * @param a The position of the desired Node in the incidence.
-   * @return The Node in the specified position of the incidence of this
-   *         Element.
+   * @return The Node in the specified position of the incidence of this Element.
    */
   public ElementNode getNode(int a) {
     return (this.elm.getNode(a));
@@ -948,12 +960,11 @@ public class XigaElement extends ParametricElement {
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a
-   * degeneration.
+   * Return the Internal Variables in a provided material point of a degeneration.
    * 
-   * @param dg The degeneration.
+   * @param dg      The degeneration.
    * @param mplabel The material point label.
-   * @param mp The material point label.
+   * @param mp      The material point label.
    * @return The IVector containing the InternalVariables in a provided material
    *         point of a degeneration.
    */
@@ -962,10 +973,9 @@ public class XigaElement extends ParametricElement {
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a
-   * degeneration.
+   * Return the Internal Variables in a provided material point of a degeneration.
    * 
-   * @param dg The degeneration.
+   * @param dg      The degeneration.
    * @param mplabel The material point label.
    * @return The IVector containing the InternalVariables in a provided material
    *         point of a degeneration.
@@ -978,10 +988,10 @@ public class XigaElement extends ParametricElement {
    * Return the Dual Internal Variables in a provided material point of a
    * degeneration.
    * 
-   * @param dg The degeneration.
+   * @param dg      The degeneration.
    * @param mplabel The material point label.
-   * @return sigma The IVector containing the DualInternalVariables in a
-   *         provided material point of a degeneration.
+   * @return sigma The IVector containing the DualInternalVariables in a provided
+   *         material point of a degeneration.
    * @throws Exception An Exception can be thrown
    */
   public IVector getMpDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
@@ -1083,8 +1093,8 @@ public class XigaElement extends ParametricElement {
   }
 
   /**
-   * Tells the element that the non-linear analysis iteration has ended. Then,
-   * the element makes what he is supposed to do (default: does nothing).<br>
+   * Tells the element that the non-linear analysis iteration has ended. Then, the
+   * element makes what he is supposed to do (default: does nothing).<br>
    * Used in FrameElement non-linear analysis.
    */
   public void setIterationEnd() {
@@ -1109,8 +1119,7 @@ public class XigaElement extends ParametricElement {
   }
 
   /**
-   * Sets the dof indexes in the element according with global analysis
-   * model.<br>
+   * Sets the dof indexes in the element according with global analysis model.<br>
    * Method must be called after the method init() of the element.
    */
   public void setElementGlobalIndexes() {
@@ -1121,8 +1130,7 @@ public class XigaElement extends ParametricElement {
    * Generates a list of the elements that combine with a given analysis model.
    * 
    * @param am The given analysis model
-   * @return An array with the elements that combine with the given analysis
-   *         model
+   * @return An array with the elements that combine with the given analysis model
    */
   public static ArrayList<Element> getCombinables(AnalysisModel am) {
     ArrayList<Element> elementList = new ArrayList<Element>();
@@ -1310,14 +1318,17 @@ public class XigaElement extends ParametricElement {
     boolean isEnriched = false;
     for (int i = 0; i < this.getIncidence().size(); i++) {
       for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
-        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof GlobalLocalEnrichment) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+            .get(j) instanceof GlobalLocalEnrichment) {
           isEnriched = true;
         } else {
 
           // GMF - Stable Global-Local Enrichment:
 
-          if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof StableEnrichmentType) {
-            StableEnrichmentType stableEnrich = (StableEnrichmentType) this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j);
+          if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+              .get(j) instanceof StableEnrichmentType) {
+            StableEnrichmentType stableEnrich = (StableEnrichmentType) this.getIncidence().get(i).getNode()
+                .getArrayNodeValues("ENRICHMENT_TYPE").get(j);
             if (stableEnrich.getEnrich() instanceof GlobalLocalEnrichment) {
               isEnriched = true;
             }
@@ -1338,7 +1349,8 @@ public class XigaElement extends ParametricElement {
     ArrayList<ElementNode> nodesEnriched = new ArrayList<ElementNode>();
     for (int i = 0; i < this.getIncidence().size(); i++) {
       for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
-        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof GlobalLocalEnrichment) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+            .get(j) instanceof GlobalLocalEnrichment) {
           nodesEnriched.add(this.getIncidence().get(i));
         }
       }
@@ -1398,7 +1410,8 @@ public class XigaElement extends ParametricElement {
    * Return the traction in a provided point.
    * 
    * @author Larissa Novelli
-   * @param a The array containing the tree natural coordinates of point.
+   * @param a               The array containing the tree natural coordinates of
+   *                        point.
    * @param directionVector direction.
    * @return sigma The IVector containing the dual internal variables in a
    *         provided point
@@ -1434,8 +1447,7 @@ public class XigaElement extends ParametricElement {
    * 
    * @author Larissa Novelli
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return iv The IVector containing the internal variables in a provided point
    */
   public IVector getPointInternalVariables2(double[] a, Element eSon) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -1464,10 +1476,13 @@ public class XigaElement extends ParametricElement {
   public IVector getPointInternalVariables2(Degeneration dg, Element eSon) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
+        ((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon),
+        this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
+        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
@@ -1483,10 +1498,13 @@ public class XigaElement extends ParametricElement {
   public IVector getPointInternalVariablesAdditionalRepresentation(Degeneration dg, Element eSon) {
     double[] a = ((GlobalLocalDegeneration) dg).getAdditionalRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
+        ((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon),
+        this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
+        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
@@ -1515,12 +1533,99 @@ public class XigaElement extends ParametricElement {
     return isStep3;
   }
 
-  public ArrayList<NewLefmCrackGrowthByGfem> getListOfCracks() {
+  public void fillPhysicalCoordinates() {
+
+    this.incidenceInPhysicalCoords = new ArrayList<ElementNode>();
+    Element elm = this.getParametricElm();
+
+    double[] xList = new double[4];
+    double[] yList = new double[4];
+    double[] degAux = new double[2];
+
+    IMatrix cN2 = new IMatrix(4, 2);
+
+    for (int count = 0; count < 4; count++) {
+
+      switch (count) {
+      case 0:
+        degAux[0] = -1;
+        degAux[1] = -1;
+        break;
+
+      case 1:
+        degAux[0] = 1;
+        degAux[1] = -1;
+        break;
+
+      case 2:
+        degAux[0] = 1;
+        degAux[1] = 1;
+        break;
+
+      case 3:
+        degAux[0] = -1;
+        degAux[1] = 1;
+        break;
+      }
+
+      double[] naturalCoords = degAux;
+
+      IMatrix cE = ((QuadrilateralIga) elm).getcE();
+      IVector wE = ((QuadrilateralIga) elm).getWeightElement();
+
+      NurbsBasis2D shape = (NurbsBasis2D) this.getShape();
+
+      IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+      IVector ShapeFunction = shape.getShapeFunction(naturalCoords, cN, cE, wE);
+
+      double xAux = 0;
+      double yAux = 0;
+
+      for (int i = 0; i < this.getIncidence().size(); i++) {
+        xAux = xAux + this.getIncidence().get(i).getX() * ShapeFunction.getElement(i);
+        yAux = yAux + this.getIncidence().get(i).getY() * ShapeFunction.getElement(i);
+      }
+
+      xList[count] = xAux;
+      yList[count] = yAux;
+
+    }
+
+    cN2.setColumn(0, xList);
+    cN2.setColumn(1, yList);
+
+    for (int i = 0; i < cN2.getNumRow(); i++) {
+      ElementNode aux = new ElementNode();
+      Node nodeAux = new Node();
+      
+      nodeAux.setPoint(new IPoint3d(cN2.getElement(i, 0), cN2.getElement(i, 1), 0));
+
+      aux.setNode(nodeAux);
+      this.getIncidenceInPhysicalCoords().add(aux);
+    }
+
+  }
+  
+  @Override
+  public ArrayList<ElementNode> getVerticesIga(){
+    
+    return this.getIncidenceInPhysicalCoords();
+  }
+
+  public ArrayList<NewLefmCrackGrowthByXiga> getListOfCracks() {
     return listOfCracks;
   }
 
-  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByXiga> listOfCracks) {
     this.listOfCracks = listOfCracks;
+  }
+
+  public ArrayList<ElementNode> getIncidenceInPhysicalCoords() {
+    return incidenceInPhysicalCoords;
+  }
+
+  public void setIncidenceInPhysicalCoords(ArrayList<ElementNode> incidenceInPhysicalCoords) {
+    this.incidenceInPhysicalCoords = incidenceInPhysicalCoords;
   }
 
 }

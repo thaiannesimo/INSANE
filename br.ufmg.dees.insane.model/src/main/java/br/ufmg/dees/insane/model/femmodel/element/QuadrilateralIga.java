@@ -1,11 +1,15 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.igamodel.node.IgaControlPoint;
 import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -192,5 +196,17 @@ public class QuadrilateralIga extends Quadrilateral {
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;
+  }
+  
+  @Override
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
+    LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
+    IMatrix nodeNatCoords = this.getShape().getOriginalShape().getNaturalNodalCoords();
+    IVector values = new IVector(nodeNatCoords.getNumCol());
+    for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+      values.setElement(i, extra.extrapolateTo(p));
+    }
+    return values;
   }
 }

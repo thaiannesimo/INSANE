@@ -145,20 +145,10 @@ public class GFemElement extends ParametricElement {
     return (matrixB.mul(t.mul(displ)));
   }
 
-  /**
-   * Return the Internal Variables in a provided point.
-   * 
-   * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
-   * @author Modified by Gabriela Fonseca 06/08/2019 -- strain energy of each
-   *         element.
-   */
   public IVector getPointInternalVariables(double[] a) {
 
-    // Quem chama aqui é o filho! this = filho
-
-    GFemElement e;
+    // The local element (son) calls this method //GMF
+    GFemElement e = null;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
@@ -168,17 +158,11 @@ public class GFemElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
-                                                                                               // pai,
-                                                                                               // para
-                                                                                               // a
-                                                                                               // multiplicação
-                                                                                               // bxdispl
-                                                                                               // ser
-                                                                                               // correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
-    // Aqui o filho tem que chamar os métodos, para calcular B do pai
+    // The local element (son) call this methods to calculate the B matrix of
+    // the global (father) element // GMF
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
@@ -186,10 +170,18 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-    // Aqui são os deslocamentos do elemento pai
+    // Displacements of the global element:
     IVector displ = new IVector(e.getStateVariables());
+
+    /*if (e.elementValuesContainsKey(GFemElement.DUAL_MODEL_ELEMENT)) {
+      if ((Boolean) e.getElementValues(GFemElement.DUAL_MODEL_ELEMENT) == true) {
+        displ = new IVector(e.getDualElementStateVariables());
+      }
+    }*/
+
     return (matrixB.mul(t.mul(displ)));
   }
+
 
   /**
    * Return the Internal Variables in a provided point.

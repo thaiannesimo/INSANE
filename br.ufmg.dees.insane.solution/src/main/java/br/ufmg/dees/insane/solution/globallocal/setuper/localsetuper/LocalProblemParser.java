@@ -291,7 +291,7 @@ public class LocalProblemParser {
         int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
 
-        if (localEnrichmentsList != null) {
+        if (localEnrichmentsList != null) { //ta trocadooo
           for (int j = 0; j < defaultIntegrationOrder.length; j++) {
            // integrationOrder[j] = 4 * defaultIntegrationOrder[j];
           integrationOrder[j] = 8;
@@ -299,8 +299,8 @@ public class LocalProblemParser {
         } else {
           //integrationOrder[0] = defaultIntegrationOrder[0]*4;
           //integrationOrder[1] = defaultIntegrationOrder[0]*4;
-          integrationOrder[0] = 8;
-          integrationOrder[1] = 8;
+          integrationOrder[0] = 4;
+          integrationOrder[1] = 4;
           //integrationOrder[2] = 0;
 
         }

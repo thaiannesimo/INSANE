@@ -27,10 +27,9 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  // static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivoEntrada";
-  static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\GlobalLocalGFEM\\ChapaCisalhamentoRef00\\P2";
-  //static final String ROOT_PATH = "/home/ramon/Documents/insane/karla/";
-  //static final String ROOT_PATH = ".";
+
+  //static final String ROOT_PATH = "C:\\Users\\karli\\Documents\\Doutorado\\PropagacaoGFEM\\TrincaInclinada\\P211x11";
+  static final String ROOT_PATH = "C:\\Users\\thiag\\Karla\\Doutorado\\CisalhamentoGfem\\P2R00";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -48,7 +47,7 @@ public class GlobalLocalCrackPropagationPersistence {
    * <p>
    * ATTENTION! Take a look at each method to see what they're doing.
    * <p>
-   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * NOTE 1: If you change the models, take a look at each test method and see
    * if they are checking what needs to be checked.
    * 
    * @param args string
@@ -93,14 +92,36 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setEvaluationModel("Local");
 
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(false);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.0, 8.0, 0.0));
-    simulationManager.setLocalProblemHeight((16.0 / 15.0 * 5.0));
-    simulationManager.setLocalProblemWidth(6.0);
+    simulationManager.setAdaptiveLocalModel(true);
+    simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layer");
+    //simulationManager.setLocalDomainStrategy("None");
+    simulationManager.setMinimalGlEnrichment(true);
+    
+    //simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 5.0, 0.0));
+    //simulationManager.setLocalProblemHeight((10.0 / 11 * 5.0));
+    //simulationManager.setLocalProblemWidth((10.0 / 11 * 5.0));
+    
+    //simulationManager.setLocalProblemHeight(4.5454);//trinca inclinada
+    //simulationManager.setLocalProblemWidth(4.5454);//trinca inclinada
+    //simulationManager.setGlobalLocalProblemEnrichedHeight(0.9091); //trinca inclinada
+    //simulationManager.setGlobalLocalProblemEnrichedWidth(0.9091); //trinca inclinada
+    
+    //simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.0, 8.0, 0.0)); //Modelo Cisalhamento
+    //simulationManager.setLocalProblemHeight(5.3332); //Modelo Cisalhamento
+	 //simulationManager.setLocalProblemWidth(5.9999); //Modelo Cisalhamento
+	 //simulationManager.setEnrichedProblemCenterPoint(new IPoint3d(2.0, 8.0, 0.0)); //Modelo Cisalhamento
+	 //simulationManager.setGlobalLocalProblemEnrichedHeight(1.0666); //Modelo Cisalhamento
+	 //simulationManager.setGlobalLocalProblemEnrichedWidth(4.0); //Modelo Cisalhamento
+    
+    // {yMin,yMax,xMin,xMax}
+    //simulationManager.setLocalBoundary(new boolean[] { true, true, true, true });
+	 
+	 //simulationManager.setLocalBoundary(new boolean[] { true, true, false, true }); //modelo cisalhamento
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
-    System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
+    System.out.println("\n --------------- Stable Global-Local Enrichment = "
+        + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
     simulationManager.setConvergencekII(false);
@@ -109,7 +130,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    // AnalysisModel am = new GFemPlaneStress();
+    //AnalysisModel am = new GFemPlaneStress();
     AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
@@ -135,31 +156,26 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    /*EnrichmentType enrich = new PolynomialEnrichment();
-    enrich.setLabel("Poly1");
-    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-    enrichmentParametersX.add(1);
-    enrichmentParametersX.add(0);
-    enrichmentParametersX.add(2);
-    enrichmentParametersX.add(0);
-
-    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(1);
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(2);
-
-    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-
-    enrich.setEnrichmentParameterX(enrichmentParametersX);
-    enrich.setEnrichmentParameterY(enrichmentParametersY);
-    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-
-    enrichList.add(enrich);*/
+    /*
+     * EnrichmentType enrich = new PolynomialEnrichment(); enrich.setLabel("Poly1");
+     * ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+     * enrichmentParametersX.add(1); enrichmentParametersX.add(0);
+     * enrichmentParametersX.add(2); enrichmentParametersX.add(0);
+     * 
+     * ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+     * enrichmentParametersY.add(0); enrichmentParametersY.add(1);
+     * enrichmentParametersY.add(0); enrichmentParametersY.add(2);
+     * 
+     * ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+     * enrichmentParametersZ.add(0); enrichmentParametersZ.add(0);
+     * enrichmentParametersZ.add(0); enrichmentParametersZ.add(0);
+     * 
+     * enrich.setEnrichmentParameterX(enrichmentParametersX);
+     * enrich.setEnrichmentParameterY(enrichmentParametersY);
+     * enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+     * 
+     * enrichList.add(enrich);
+     */
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -170,33 +186,61 @@ public class GlobalLocalCrackPropagationPersistence {
 
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
+    
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0); //Modelo Chapa Cisalhamento
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
+    //IPoint3d firstPoint = new IPoint3d(0.0, 10.0, 0.0); //Tracao 
+    //IPoint3d firstPoint = new IPoint3d(5.43, 5.25, 0.0); //Modelo trinca inclinada 30 graus
+    //IPoint3d firstPoint = new IPoint3d(5.4096, 5.2868, 0.0); //Modelo trinca inclinada 35 graus
+    
+    //IPoint3d firstPoint = new IPoint3d(5.3072, 5.2151, 0.0); //Modelo trinca inclinada 35 graus menor
+    
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0;
+    double firstTheta = 0; //Modelo Chapa Cisalhamento
+    
+    //double firstTheta = 0; //Modelo tracao
+    //double firstTheta = 0.523598; // Modelo trinca inclinada 30 graus
+    //double firstTheta = 0.610865; // Modelo trinca inclinada 35 graus
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);  //Modelo Chapa Cisalhamento
+    
+    //IPoint3d secondPoint = new IPoint3d(0.835, 10.0, 0.0);  //Tracao
+    //IPoint3d secondPoint = new IPoint3d(4.57, 4.75, 0.0); //Modelo trinca inclinada 30 graus
+    //IPoint3d secondPoint = new IPoint3d(4.5904, 4.7132, 0.0); //Modelo trinca inclinada 35 graus
+    
+    //IPoint3d secondPoint = new IPoint3d(4.6928, 4.7849, 0.0); //Modelo trinca inclinada 35 graus menor
+
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0;
+    double secondTheta = 0; //Modelo Chapa Cisalhamento
+    
+    //double secondTheta = 0; //Modelo tracao
+    //double secondTheta = 3.6651; //Modelo trinca inclinada 30 graus
+    //double secondTheta = 3.752458; //Modelo trinca inclinada 35 graus
+    
     this.simulationManager.setInitialSecondTheta(secondTheta);
-
+ 
+    
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
-
-    double interactIntegRadiusMultiplier = 2.0;
+    //double interactIntegRadiusMultiplier = 1.45;
+    double interactIntegRadiusMultiplier = 1.45;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 1;
+    int singleOrDoubleCrackTip = 1; //Modelo Tração e Chapa Cisalhamento
+    //int singleOrDoubleCrackTip = 2; //Modelo trinca inclinada
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.556;
+    double crackIncrement = 0.333; //Modelo Chapa Cisalhamento
+    //double crackIncrement = 0.556; //Modelo tracao
+    //double crackIncrement = 0.370; //trinca inclinada com malha 9x9
+    //double crackIncrement = 0.3030; //trinca inclinada com malha 11x11
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 8;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

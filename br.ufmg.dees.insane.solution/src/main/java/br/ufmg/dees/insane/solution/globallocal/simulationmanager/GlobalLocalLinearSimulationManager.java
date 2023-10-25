@@ -183,6 +183,12 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     globalSetuper.setUpEnrichedGlobalProblem();
   }
 
+@Override
+public void setUpLocalProblem2() {
+	// TODO Auto-generated method stub
+	
+}
+
   // # END METHODS #
 
 } // end class

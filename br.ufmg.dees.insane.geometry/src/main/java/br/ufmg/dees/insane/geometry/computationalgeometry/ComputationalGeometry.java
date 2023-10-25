@@ -2097,5 +2097,42 @@ public final class ComputationalGeometry {
       return 2; // counterclock wise
     }
   }
+  
+  //Karla doutorado
+  
+  /**
+   * Return TRUE if the points are colinears and FALSE otherwise.
+   * @param point1
+   * @param point2
+   * @param point3
+   * @return TRUE or FALSE
+   * 
+   * @author Bruna Caroline
+   */
+  public static boolean isPointsCollinear(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
+    IMatrix matrix = new IMatrix(3,3);
+    matrix.setElement(0, 0, point1.getX());
+    matrix.setElement(0, 1, point1.getY());
+    matrix.setElement(0, 2, 1);
+    
+    matrix.setElement(1, 0, point2.getX());
+    matrix.setElement(1, 1, point2.getY());
+    matrix.setElement(1, 2, 1);
+    
+    matrix.setElement(2, 0, point3.getX());
+    matrix.setElement(2, 1, point3.getY());
+    matrix.setElement(2, 2, 1);
+    
+    double det = matrix.determinantLu();
+    double tolerance = 1.0e-3;
+    
+    if(Math.abs(det) < tolerance) {
+      return true;
+    }
+    
+    return false;
+  }
+  
+  //Karla doutorado
 
 } // end of this class

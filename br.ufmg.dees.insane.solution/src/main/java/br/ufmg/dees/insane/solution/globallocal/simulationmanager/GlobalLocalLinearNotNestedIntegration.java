@@ -174,6 +174,12 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     
   }
 
+@Override
+public void setUpLocalProblem2() {
+	// TODO Auto-generated method stub
+	
+}
+
   // # END GETTERS AND SETTERS #
 
 } // end class

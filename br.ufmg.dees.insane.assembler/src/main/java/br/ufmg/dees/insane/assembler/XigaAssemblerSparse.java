@@ -74,6 +74,12 @@ public class XigaAssemblerSparse extends XigaAssembler {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
+      
+      if(element.getLabel().equals("E10949")){
+          System.out.println("Elemento: " + element.getLabel());
+          System.out.println("C: " + c);
+      }
+      
       for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
         int b = redEquations[j];
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
@@ -255,5 +261,15 @@ public class XigaAssemblerSparse extends XigaAssembler {
     this.numberEquations();
     this.setSparseDs();
     this.initLoading();
+  }
+  
+  /*
+   * (non-Javadoc)
+   * @see br.ufmg.dees.insane.assembler.FemAssembler#update()
+   */
+  @Override
+  public void update() throws Exception {
+    super.update();
+    this.numberEquations();
   }
 }

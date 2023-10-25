@@ -2,10 +2,12 @@ package br.ufmg.dees.insane.model.xigamodel.model;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.discontinuity.NewLefmCrackGrowthByXiga;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -17,6 +19,8 @@ public class XigaModel extends IgaModel {
   private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
 
+  private ArrayList<NewLefmCrackGrowthByXiga> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByXiga>();
+  
   /** DiscontinuityType. */
   private String discontinuityType;
   
@@ -80,6 +84,14 @@ public class XigaModel extends IgaModel {
 
   public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
     return discontinuities;
+  }
+
+  public ArrayList<NewLefmCrackGrowthByXiga> getDiscontinuitiesNewLefmCrack() {
+    return discontinuitiesNewLefmCrack;
+  }
+
+  public void setDiscontinuitiesNewLefmCrack(ArrayList<NewLefmCrackGrowthByXiga> discontinuitiesNewLefmCrack) {
+    this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
   }
   
   

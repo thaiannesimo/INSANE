@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementArea;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
+import br.ufmg.dees.insane.model.igamodel.shape.NurbsBasis2D;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
@@ -42,6 +44,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing the shape functions of quadrilateral C0 elements.
+ * 
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
@@ -95,7 +98,8 @@ public abstract class NcsQuadrilateral extends NaturalCoordsShape implements Ser
     int cont = 0;
     for (int m = 0; m < (this.getIntegrationOrder()); m++) {
       for (int q = 0; q < (this.getIntegrationOrder()); q++) {
-        weight.setElement(cont, ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q));
+        weight.setElement(cont,
+            ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q));
         cont++;
       }
     }
@@ -126,30 +130,61 @@ public abstract class NcsQuadrilateral extends NaturalCoordsShape implements Ser
     return areas;
   }
 
+  // Karla doutorado inicio
+
   @Override
   public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+
     ArrayList<ElementLine> lines = new ArrayList<ElementLine>(4);
-    NaturalCoordsShape lineShape = (NaturalCoordsShape) this.getLineShape();
-    int numberOfNodesPerLine = lineShape.getNumberOfNodes();
-    int cont = 0;
-    for (int i = 0; i < 4; i++) {
-      ElementLine l = new ElementLine();
-      l.setShape(lineShape);
-      ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
-      for (int j = 0; j < numberOfNodesPerLine; j++) {
-        if ((cont + j) != 4 * (numberOfNodesPerLine - 1)) {
-          nodes.add(incidence.get(cont + j));
+
+    if (this instanceof NurbsBasis2D) {
+
+      // NaturalCoordsShape lineShape = (NaturalCoordsShape) this.getLineShape();
+      Element elmAux = this.getElement();
+
+      for (int i = 0; i < 4; i++) {
+        ElementLine l = new ElementLine();
+
+        ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
+        // l.setShape(lineShape);
+
+        nodes.add(incidence.get(i));
+        if (i != 3) {
+          nodes.add(incidence.get(i + 1));
         } else {
           nodes.add(incidence.get(0));
         }
-      }
-      cont += numberOfNodesPerLine - 1;
-      l.setNodes(nodes);
-      lines.add(l);
-    }
 
+        l.setNodes(nodes);
+        lines.add(l);
+      }
+
+    } else {
+
+      NaturalCoordsShape lineShape = (NaturalCoordsShape) this.getLineShape();
+      int numberOfNodesPerLine = lineShape.getNumberOfNodes();
+      int cont = 0;
+      for (int i = 0; i < 4; i++) {
+        ElementLine l = new ElementLine();
+        l.setShape(lineShape);
+        ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
+        for (int j = 0; j < numberOfNodesPerLine; j++) {
+          if ((cont + j) != 4 * (numberOfNodesPerLine - 1)) {
+            nodes.add(incidence.get(cont + j));
+          } else {
+            nodes.add(incidence.get(0));
+          }
+        }
+        cont += numberOfNodesPerLine - 1;
+        l.setNodes(nodes);
+        lines.add(l);
+      }
+
+    }
     return lines;
   }
+
+  // Karla doutorado final
 
   @Override
   public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {

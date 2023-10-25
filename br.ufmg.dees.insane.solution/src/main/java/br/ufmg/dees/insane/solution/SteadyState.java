@@ -68,6 +68,8 @@ import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.igamodel.model.IgaModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.discontinuity.NewLefmCrackGrowthByXiga;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.model.xigamodel.shape.EnrichedShapeXiga;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
@@ -257,8 +259,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.subFromBVector(assembler.getNu());
 
       assembler.setNu(sel.getBVector());
-      // assembler.setXp();
-      // assembler.update();
+      assembler.setXp();
+      assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
@@ -490,7 +492,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
             double a = ((SparseMatrix) cuu).getNormalizedMatrixAndConditionNumber();
 
             // this.calculateDisplacementGL();
-            this.calculateSIF();
+            // this.calculateSIF();
             // this.calculateStressGL();
 
           }
@@ -506,7 +508,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
             double a = ((SparseMatrix) cuu).getNormalizedMatrixAndConditionNumber();
             // this.calculateDisplacementGL();
-            this.calculateSIF();
+            // this.calculateSIF();
             // this.calculateStressGL();
 
           }
@@ -947,16 +949,32 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
     // SIF by JIntegral
     IPoint3d crackTipPoint = new IPoint3d();
-    crackTipPoint.setX(3.5);
-    crackTipPoint.setY(8.0);
+    crackTipPoint.setX(4.99);
+    crackTipPoint.setY(10.0);
     crackTipPoint.setZ(0);
-    // double integRadius = 1.5;
-    double integRadius = 1.45;
-    NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
-    sif.setFractureMode(4);
-    sif.setIntegralRadiusMultiplier(integRadius);
-    sif.setModel(this.assembler.getModel());
-    sif.getCrackPropagationStatus(crackTipPoint, 0, 2);
+    
+    double integRadius = 2;
+
+    if (this.getAssembler().getModel() instanceof XigaModel) {
+      NewLefmCrackGrowthByXiga sif = new NewLefmCrackGrowthByXiga();
+      sif.setFractureMode(4);
+      sif.setIntegralRadiusMultiplier(integRadius);
+      sif.setGlobalModel(this.assembler.getModel());
+      sif.setLastPoint(crackTipPoint);
+      sif.setLastTheta0(0);
+      sif.calculateStressIntensityFactors();
+
+     // sif.getCrackPropagationStatus(crackTipPoint, 1.570796327, 2);
+    } else {
+      NewLefmCrackGrowthByGfem sif = new NewLefmCrackGrowthByGfem();
+      sif.setFractureMode(4);
+      sif.setIntegralRadiusMultiplier(integRadius);
+      sif.setGlobalModel(this.assembler.getModel());
+      sif.setLastPoint(crackTipPoint);
+      sif.setLastTheta0(0);
+      sif.calculateStressIntensityFactors();
+    }
+
     // endTime = System.currentTimeMillis();
     // System.out.println("Computation of SIFs took " + (endTime - startTime) +
     // "ms");

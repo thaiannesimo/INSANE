@@ -110,6 +110,8 @@ public class FillHedsFromElementsData {
           solid = new Solid(label);
           if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
             if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralIga.NurbsBasis2D")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.EnrichedShape")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4")

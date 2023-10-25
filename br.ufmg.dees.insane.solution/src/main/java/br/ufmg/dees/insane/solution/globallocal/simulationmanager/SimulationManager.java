@@ -12,29 +12,34 @@ import java.util.Observer;
 // criando." - HM
 public class SimulationManager extends Observable implements Observer, PropertyChangeListener {
 
-  protected OutputEvent event = new OutputEvent();
-  
-  @Override
-  public void propertyChange(PropertyChangeEvent evt) {
-    // TODO Auto-generated method stub
-  }
+	protected OutputEvent event = new OutputEvent();
 
-  // Observer Pattern -> adds observable to event 
-  @Override
-  public void update(Observable arg0, Object arg1) {
-    event.setValue(arg1, arg0);
-  }
-  
-  // Observable Pattern -> sends event to Persistence
-  /**
-   * Sends a message to the observers and then erase it. 
-   */
-  protected void sendMessage() {
-    this.setChanged();
-    this.hasChanged();
-    this.notifyObservers(event);
-    event.clear();
-  }
-  
+	@Override
+	public void propertyChange(PropertyChangeEvent evt) {
+		// TODO Auto-generated method stub
+	}
+
+	// Observer Pattern -> adds observable to event
+	@Override
+	public void update(Observable arg0, Object arg1) {
+		event.setValue(arg1, arg0);
+	}
+
+	// Observable Pattern -> sends event to Persistence
+	/**
+	 * Sends a message to the observers and then erase it.
+	 */
+	protected void sendMessage() {
+		this.setChanged();
+		this.hasChanged();
+
+		// Karla doutorado
+		 this.notifyObservers(event);
+
+		//System.out.println("Não está gerando arquivo de saida");
+
+		// Karla doutorado
+		event.clear();
+	}
 
 }

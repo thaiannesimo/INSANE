@@ -168,4 +168,10 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
   }
 
+@Override
+public void setUpLocalProblem2() {
+	// TODO Auto-generated method stub
+	
+}
+
 } // end class

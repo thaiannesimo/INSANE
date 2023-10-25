@@ -87,8 +87,8 @@ public class NurbsBasis2D extends NcsQuadrilateral implements IgaShape {
 		   // coordenadas naturais de xi
 		   natCoords.setElement(0, 0, -1);
 		   natCoords.setElement(0, 1, 1);
-		   natCoords.setElement(0, 2, 1);
-		   natCoords.setElement(0, 3, -1);
+		   natCoords.setElement(0, 2, -1);
+		   natCoords.setElement(0, 3, 1);
 		
 		   // coordenadas naturais de eta
 		   natCoords.setElement(1, 0, -1);
@@ -98,6 +98,35 @@ public class NurbsBasis2D extends NcsQuadrilateral implements IgaShape {
 		
 		   return natCoords;
 		}
+	   if (this.getPoly()==2) {
+	      
+       IMatrix natCoords = new IMatrix(2, 9);
+    
+       // coordenadas naturais de xi
+       natCoords.setElement(0, 0, -1);
+       natCoords.setElement(0, 1, 0);
+       natCoords.setElement(0, 2, 1);
+       natCoords.setElement(0, 3, -1);
+       natCoords.setElement(0, 4, 0);
+       natCoords.setElement(0, 5, 1);
+       natCoords.setElement(0, 6, -1);
+       natCoords.setElement(0, 7, 0);
+       natCoords.setElement(0, 8, 1);
+    
+       // coordenadas naturais de eta
+       natCoords.setElement(1, 0, -1);
+       natCoords.setElement(1, 1, -1);
+       natCoords.setElement(1, 2, -1);
+       natCoords.setElement(1, 3, 0);
+       natCoords.setElement(1, 4, 0);
+       natCoords.setElement(1, 5, 0);
+       natCoords.setElement(1, 6, 1);
+       natCoords.setElement(1, 7, 1);
+       natCoords.setElement(1, 8, 1);
+    
+       return natCoords;
+    }
+	   
 		return null;
     }
 	

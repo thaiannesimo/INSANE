@@ -40,6 +40,18 @@ public abstract class LocalSetuper {
    */
   public abstract void setUpLocalProblem();
   
+  //Karla doutorado
+  
+  /**
+   * Each numerical method has its own particularities, so for each method a specific routine for
+   * the configuration of the local problem is placed inside the scope of this method.
+   * 
+   * @author Humberto Monteiro
+   */
+  public abstract void setUpLocalProblem2();
+  
+  //Karla doutorado
+  
   public GlobalLocalSimulationManager getGlobalLocalSimulationManager() {
     return simulationManager;
   }

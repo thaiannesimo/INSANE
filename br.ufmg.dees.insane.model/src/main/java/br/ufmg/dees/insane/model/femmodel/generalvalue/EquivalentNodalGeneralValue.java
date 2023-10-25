@@ -791,6 +791,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq1.add(feqi);
@@ -867,6 +873,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq2.add(feqi);
@@ -943,6 +955,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq3.add(feqi);
@@ -1019,6 +1037,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq4.add(feqi);
@@ -2601,6 +2625,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -2631,6 +2661,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -2657,10 +2693,18 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
           IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
           double j = p2.distance(p3) / 2;
+          
+          System.out.println("Elemento: " + element.getLabel()+" J: " + j);
 
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("12758")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -2691,6 +2735,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("21870")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -3879,11 +3929,18 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p1 = edgesList.get(1);
           double j = p0.distance(p1) / 2;
 
+
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq1.add(feqi);
@@ -4041,6 +4098,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq1.add(feqi);
@@ -4198,6 +4261,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq1.add(feqi);
@@ -4355,6 +4424,12 @@ public abstract class EquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("feqi " + feqi);
+          }
+          
           feq.add(feqi); // adds the contribution of each Gauss point for this
                          // edge
           feq1.add(feqi);
@@ -4499,6 +4574,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -4604,6 +4685,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -4709,6 +4796,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss
@@ -4815,6 +4908,12 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix stiffnessMatrixPm = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
           stiffnessMatrixPm.mulTransposeLeft(n, n);
           stiffnessMatrixPm.scale(integrationPointsWeights.getElement(i) * (j));
+          
+          if(this.element.getLabel().equals("E162")){
+              System.out.println("Elemento: " + element.getLabel()+" J: " + j);
+              System.out.println("Mpm " + stiffnessMatrixPm);
+          }
+          
           finalStiffnessMatrixPm.add(stiffnessMatrixPm); // adds the
                                                          // contribution of each
                                                          // Gauss

@@ -33,6 +33,9 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfe
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.model.xiga.xigaelement.XigaElement;
+import br.ufmg.dees.insane.model.xigamodel.discontinuity.NewLefmCrackGrowthByXiga;
+import br.ufmg.dees.insane.model.xigamodel.model.XigaModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -58,7 +61,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private ArrayList<IPoint3d> listOfLastPoints = new ArrayList<IPoint3d>();
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
     ArrayList<Double> multipliers = new ArrayList<Double>();
 
     // 1) NewLefmCrackGrowthByGfem
@@ -106,9 +110,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
             listOfLastPoints.add(realSecondPoint);
           }
 
-          IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+          IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+              realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
 
-          IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+          IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+              analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
 
           double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
@@ -151,9 +157,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
               listOfLastPoints.add(realSecondPoint);
             }
 
-            IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+            IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+                realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
 
-            IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+            IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+                analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
 
             double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
@@ -174,9 +182,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
             // Projection of the integration point on the first crack segment:
 
-            IPoint3d projectionOnFirstCrackSegment = ComputationalGeometry.getProjectionPoint(listOfFirstPoints.get(0), listOfLastPoints.get(0), analysisPoint);
+            IPoint3d projectionOnFirstCrackSegment = ComputationalGeometry.getProjectionPoint(listOfFirstPoints.get(0),
+                listOfLastPoints.get(0), analysisPoint);
 
-            if (ComputationalGeometry.isPointOnStraightLine(projectionOnFirstCrackSegment, listOfFirstPoints.get(0), listOfLastPoints.get(0))) {
+            if (ComputationalGeometry.isPointOnStraightLine(projectionOnFirstCrackSegment, listOfFirstPoints.get(0),
+                listOfLastPoints.get(0))) {
               finalAbxAc = allAbxAc[0]; // From first crack
             } else {
               finalAbxAc = allAbxAc[1];
@@ -252,9 +262,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
           listOfLastPoints.add(realSecondPoint);
         }
 
-        IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(), realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+        IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+            realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
 
-        IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(), analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+        IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+            analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
 
         double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
@@ -265,6 +277,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         }
 
       }
+
     }
 
     // 2) DiscontinuityByGfem
@@ -282,16 +295,20 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
         analysisPoint = currentNode.getPoint();
       }
 
-      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
-      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+          secondPoint.getZ() - firstPoint.getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+          analysisPoint.getZ() - firstPoint.getZ());
 
       double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
       // if (discontinuity.isCrackOnEdgeAndElementsOnRight()) {
@@ -307,6 +324,224 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         multipliers.add(0.0);
       }
     }
+
+    // Karla doutorado
+    // 3) Xiga Discontinuity
+
+    else if (this.discontinuityType.contentEquals(NewLefmCrackGrowthByXiga.class.getSimpleName())) {
+
+      IPoint3d firstPoint = null;
+      IPoint3d secondPoint = null;
+      IPoint3d analysisPoint = null;
+      double[] allAbxAc = new double[2];
+      double finalAbxAc = 0.0;
+
+      ArrayList<NewLefmCrackGrowthByXiga> listOfCracks = ((XigaElement) element).getListOfCracks();
+
+      if (!listOfCracks.isEmpty()) {
+
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+
+        // Only one crack
+        if (listOfCracks.size() == 1) {
+
+          NewLefmCrackGrowthByXiga crack = listOfCracks.get(0);
+          String crackLabel = crack.getLabel();
+
+          firstPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+
+          secondPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+          IPoint3d realFirstPoint = new IPoint3d();
+          IPoint3d realSecondPoint = new IPoint3d();
+
+          // Crack segment from left to right
+          if (firstPoint.getX() < secondPoint.getX()) {
+            realFirstPoint = firstPoint;
+            listOfFirstPoints.add(realFirstPoint);
+
+            realSecondPoint = secondPoint;
+            listOfLastPoints.add(realSecondPoint);
+
+          } else {
+            realFirstPoint = secondPoint;
+            listOfFirstPoints.add(realFirstPoint);
+
+            realSecondPoint = firstPoint;
+            listOfLastPoints.add(realSecondPoint);
+          }
+
+          IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+              realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+          IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+              analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+          double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+          if (abxac < 0) { // On the right of the vector ab.
+            multipliers.add(1.0);
+          } else { // On the left or on the vector ab.
+            multipliers.add(0.0);
+          }
+
+        }
+
+        // Two cracks across the element
+
+        else if (listOfCracks.size() == 2) {
+          for (int i = 0; i < listOfCracks.size(); i++) {
+
+            NewLefmCrackGrowthByGfem crack = listOfCracks.get(i);
+
+            String crackLabel = crack.getLabel();
+
+            firstPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) element.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+            IPoint3d realFirstPoint = new IPoint3d();
+            IPoint3d realSecondPoint = new IPoint3d();
+
+            // Crack segment from left to right
+            if (firstPoint.getX() < secondPoint.getX()) {
+              realFirstPoint = firstPoint;
+              listOfFirstPoints.add(realFirstPoint);
+
+              realSecondPoint = secondPoint;
+              listOfLastPoints.add(realSecondPoint);
+
+            } else {
+              realFirstPoint = secondPoint;
+              listOfFirstPoints.add(realFirstPoint);
+
+              realSecondPoint = firstPoint;
+              listOfLastPoints.add(realSecondPoint);
+            }
+
+            IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+                realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+            IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+                analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+            double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+            allAbxAc[i] = abxac;
+
+          }
+
+          if ((allAbxAc[0] > 0 && allAbxAc[1] > 0) || (allAbxAc[0] < 0 && allAbxAc[1] < 0)) {
+            if (allAbxAc[0] < 0) { // On the right of the vector ab.
+              multipliers.add(1.0);
+            } else { // On the left or on the vector ab.
+              multipliers.add(0.0);
+            }
+          }
+
+          // Different signals:
+          else {
+
+            // Projection of the integration point on the first crack segment:
+
+            IPoint3d projectionOnFirstCrackSegment = ComputationalGeometry.getProjectionPoint(listOfFirstPoints.get(0),
+                listOfLastPoints.get(0), analysisPoint);
+
+            if (ComputationalGeometry.isPointOnStraightLine(projectionOnFirstCrackSegment, listOfFirstPoints.get(0),
+                listOfLastPoints.get(0))) {
+              finalAbxAc = allAbxAc[0]; // From first crack
+            } else {
+              finalAbxAc = allAbxAc[1];
+            }
+
+            if (finalAbxAc < 0) { // On the right of the vector ab.
+              multipliers.add(1.0);
+            } else { // On the left or on the vector ab.
+              multipliers.add(0.0);
+            }
+
+          }
+        }
+      } else if (listOfCracks.isEmpty()) {
+
+        // Element is not crossed by the crack (but has a node enriched with
+        // Heaviside)
+
+        analysisPoint = currentNode.getPoint();
+
+        Element crackElement = new XigaElement();
+        NewLefmCrackGrowthByXiga auxCrack = new NewLefmCrackGrowthByXiga();
+
+        ArrayList<NewLefmCrackGrowthByXiga> listOfCracks2 = ((XigaModel) this.model).getDiscontinuitiesNewLefmCrack();
+        for (NewLefmCrackGrowthByXiga crack : listOfCracks2) {
+          ArrayList<Node> enrichedNodesByHeaviside = crack.getEnrichedNodesByHeaviside();
+
+          for (Node auxNode : enrichedNodesByHeaviside) {
+            if (auxNode.getPoint().isTheSame(currentNode.getNode().getPoint())) {
+              auxCrack = crack;
+              break;
+
+            }
+          }
+        }
+
+        for (Element auxElement : auxCrack.getElemDiscontinuity()) {
+
+          ArrayList<ElementNode> incidenceAuxElement = auxElement.getIncidence();
+          for (ElementNode a : incidenceAuxElement) {
+            Node auxNode = a.getNode();
+            if (auxNode.getPoint().isTheSame(currentNode.getPoint())) {
+              crackElement = auxElement;
+              break;
+
+            }
+
+          }
+
+        }
+        String crackLabel = auxCrack.getLabel();
+
+        firstPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+
+        secondPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+
+        IPoint3d realFirstPoint = new IPoint3d();
+        IPoint3d realSecondPoint = new IPoint3d();
+
+        // Crack segment from left to right
+        if (firstPoint.getX() < secondPoint.getX()) {
+          realFirstPoint = firstPoint;
+          listOfFirstPoints.add(realFirstPoint);
+
+          realSecondPoint = secondPoint;
+          listOfLastPoints.add(realSecondPoint);
+
+        } else {
+          realFirstPoint = secondPoint;
+          listOfFirstPoints.add(realFirstPoint);
+
+          realSecondPoint = firstPoint;
+          listOfLastPoints.add(realSecondPoint);
+        }
+
+        IPoint3d ab = new IPoint3d(realSecondPoint.getX() - realFirstPoint.getX(),
+            realSecondPoint.getY() - realFirstPoint.getY(), realSecondPoint.getZ() - realFirstPoint.getZ());
+
+        IPoint3d ac = new IPoint3d(analysisPoint.getX() - realFirstPoint.getX(),
+            analysisPoint.getY() - realFirstPoint.getY(), analysisPoint.getZ() - realFirstPoint.getZ());
+
+        double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+        if (abxac < 0) { // On the right of the vector ab.
+          multipliers.add(1.0);
+        } else { // On the left or on the vector ab.
+          multipliers.add(0.0);
+        }
+
+      }
+
+    }
+
+    // Karla doutorado
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
@@ -330,7 +565,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
     xDerivedMult.add(0.0);
@@ -349,7 +585,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
     yDerivedMult.add(0.0);
@@ -368,7 +605,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
     zDerivedMult.add(0.0);
@@ -399,6 +637,18 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     this.discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
 
   }
+
+  // Karla doutorado
+  /**
+   * @param discontinuity the discontinuity to set
+   */
+  public void setDiscontinuity(NewLefmCrackGrowthByXiga discontinuity) {
+    this.newDiscontinuityLEFM = discontinuity;
+    this.discontinuityType = NewLefmCrackGrowthByXiga.class.getSimpleName();
+
+  }
+
+  // Karla doutorado
 
   /**
    * @param discontinuity the discontinuity to set
@@ -462,49 +712,57 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
+      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -546,7 +804,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -560,7 +819,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
     xDerivedMult.add(0.0);
@@ -579,7 +839,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
     yDerivedMult.add(0.0);
@@ -598,7 +859,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
     zDerivedMult.add(0.0);
