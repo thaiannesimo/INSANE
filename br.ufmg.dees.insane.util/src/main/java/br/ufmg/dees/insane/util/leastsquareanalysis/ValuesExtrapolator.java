@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.util.leastsquareanalysis;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.MismatchedSizeException;
 
 import java.util.ArrayList;
@@ -29,12 +30,13 @@ public class ValuesExtrapolator {
    * Recover the extrapolated double parameter through input values and points.
    * @param interestPoint The interest point where the double value will be recovered.
    * @param pointsToInterpolate Points with known values, to perform the interpolation.
-   * @param values Values of "pointsToInterpolate" in the same order.
+   * @param values Values of "pointsToInterpolate". The line 'i' of the matrix corresponds to the property of point 
+   * at position 'i'.
    * @return Extrapolated value.
-   */
-  public double recoverExtrapolatedValue(IPoint3d interestPoint, ArrayList<IPoint3d> pointsToInterpolate, ArrayList<Double> values) {
+   */  
+  public IMatrix recoverExtrapolatedValue(IPoint3d interestPoint, IPoint3d[] pointsToInterpolate, IMatrix values) {
     // Validating data entering
-    if(pointsToInterpolate.size() != values.size()) {
+    if(pointsToInterpolate.length != values.getNumRow()) {
       throw (new MismatchedSizeException("The sizes of variables \"pointsToInterpolate\" and \"values\" don't match."));
     }
     
@@ -45,19 +47,18 @@ public class ValuesExtrapolator {
       A.add(p.transpose3().mul2(p));
     }
     
-    IMatrix b = new IMatrix(this.numberOfMonomials, 1);
+    IMatrix b = new IMatrix(this.numberOfMonomials, values.getNumCol() * values.getNumRow());
     b.setZero();
-    for(int i = 0; i < pointsToInterpolate.size(); i++) {
-      IPoint3d point = pointsToInterpolate.get(i);
-      double value = values.get(i);
+    for(int i = 0; i < pointsToInterpolate.length; i++) {
+      IPoint3d point = pointsToInterpolate[i];
+      IMatrix valuesVector = values.toVectorByRow().toMatrix().transpose3();
       IMatrix p = this.getPolynomialP(point.getX(), point.getY());
-      b.add(p.transpose3().scale2(value));
+      b.add(p.transpose3().mul2(valuesVector));
     }
-    
     IMatrix a = A.inverseJama().mul2(b);
     IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
-    IMatrix extrapolated = p.mul2(a);
-    return extrapolated.getElement(0, 0);
+    IMatrix ans = p.mul2(a);
+    return ans.transpose3().toVector().toMatrix().transpose3();
   }
   
    /**

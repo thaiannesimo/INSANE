@@ -486,7 +486,7 @@ public class VtkWriter {
       vtkStrainXY.SetNumberOfTuples(gpResults.size());
       vtkStrainXY.SetName("Strain_xy");
       
-      for(NodeDb node  : nodes) {
+      for(NodeDb node : nodes) {
         // Getting a stream of elements with current node
         Stream<ElementDb> elementStream = elementNodes.stream()
             .filter(i -> i.getNode() == node)
@@ -501,34 +501,31 @@ public class VtkWriter {
         IPoint3d ip = new IPoint3d(node.getX(), node.getY(), node.getZ());
         
         // Defining interpolation points and values
-        ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(gaussPoints.size());
-        ArrayList<Double> stressXX = new ArrayList<Double>(gaussPoints.size());
-        ArrayList<Double> strainXX = new ArrayList<Double>(gaussPoints.size());
-        ArrayList<Double> stressYY = new ArrayList<Double>(gaussPoints.size());
-        ArrayList<Double> strainYY = new ArrayList<Double>(gaussPoints.size());
-        ArrayList<Double> stressXY = new ArrayList<Double>(gaussPoints.size());
-        ArrayList<Double> strainXY = new ArrayList<Double>(gaussPoints.size());
-        for(GaussPointDb gaussPoint : gaussPoints) {
+        IPoint3d[] points = new IPoint3d[gaussPoints.size()];
+        IMatrix pointValues = new IMatrix(gaussPoints.size(), 6);
+        for(int i = 0; i < gaussPoints.size(); i++) {
+          GaussPointDb gaussPoint = gaussPoints.get(i);
           IPoint3d point3d = new IPoint3d(gaussPoint.getX(), gaussPoint.getY(), gaussPoint.getZ());
           GaussPointResult2DDb gaussPointResult = gpResults.stream()
               .filter(r -> r.getGaussPoint().getId() == gaussPoint.getId())
               .collect(Collectors.toList()).get(0);
-          points.add(point3d);
-          stressXX.add(gaussPointResult.getStress_xx());
-          strainXX.add(gaussPointResult.getStrain_xx());
-          stressYY.add(gaussPointResult.getStress_yy());
-          strainYY.add(gaussPointResult.getStrain_yy());
-          stressXY.add(gaussPointResult.getStress_xy());
-          strainXY.add(gaussPointResult.getStrain_xy());
+          points[i] = point3d;
+          pointValues.setElement(i, 0, gaussPointResult.getStress_xx());
+          pointValues.setElement(i, 1, gaussPointResult.getStrain_xx());
+          pointValues.setElement(i, 2, gaussPointResult.getStress_yy());
+          pointValues.setElement(i, 3, gaussPointResult.getStrain_yy());
+          pointValues.setElement(i, 4, gaussPointResult.getStress_xy());
+          pointValues.setElement(i, 5, gaussPointResult.getStrain_xy());
         }      
         
-        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));          
-        vtkStressXX.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressXX));
-        vtkStrainXX.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainXX));
-        vtkStressYY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressYY));
-        vtkStrainYY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainYY));
-        vtkStressXY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, stressXY));
-        vtkStrainXY.SetValue(nodeIndex, ve.recoverExtrapolatedValue(ip, points, strainXY));
+        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));
+        IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
+        vtkStressXX.SetValue(nodeIndex, interpolatedValues.getElement(0, 0));
+        vtkStrainXX.SetValue(nodeIndex, interpolatedValues.getElement(0, 1));
+        vtkStressYY.SetValue(nodeIndex, interpolatedValues.getElement(0, 2));
+        vtkStrainYY.SetValue(nodeIndex, interpolatedValues.getElement(0, 3));
+        vtkStressXY.SetValue(nodeIndex, interpolatedValues.getElement(0, 4));
+        vtkStrainXY.SetValue(nodeIndex, interpolatedValues.getElement(0, 5));
       }
       femPolyData.GetPointData().AddArray(vtkStressXX);
       femPolyData.GetPointData().AddArray(vtkStrainXX);
@@ -673,8 +670,14 @@ public class VtkWriter {
     vtkPolyData femPolyData = new vtkPolyData();
     femPolyData.SetPoints(this.nodesList);
     femPolyData.SetPolys(this.elementsList);
+    long t0 = System.currentTimeMillis();
     this.fillFemNodalFieldResultsFromDb(femPolyData, results);
+    long t1 = System.currentTimeMillis();
+    System.out.println("Filling nodal results: " + (t1 - t0)/1000 + " seconds.");
+    t0 = System.currentTimeMillis();
     this.fillExtrapolatedFemNodalFieldResultsFromDb(femPolyData, results, elementNodes, nodes);
+    t1 = System.currentTimeMillis();
+    System.out.println("Filling extrapolated nodal results: " + (t1 - t0)/1000 + " seconds.");
     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
 
     writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
