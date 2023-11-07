@@ -191,7 +191,7 @@ import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhase;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseHorizontalElipse;
-import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedHexagon;
+import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedElipse;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -1702,9 +1702,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     		  OMElement TXTPrintingElementData = TXTPrintingElementDataListIter.next();
     		  if (!(TXTPrintingElementData == null)) {
                   text = TXTPrintingElementData.getText().trim();
-                  String[] partsText = text.split(" ");
-                  nodes.add(partsText[0]);
-                  directions.add(partsText[1]);
+                  StringTokenizer token = new StringTokenizer(text, " ");    
+                  nodes.add(token.nextToken());
+                  directions.add(token.nextToken());
               }
     	  }
     	  this.setNodeForTXTPrintingLoadFactorVsDisplacement(nodes);
@@ -2550,10 +2550,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
 	                    if (!(xmlElement == null)) {
 	                      text = xmlElement.getText().trim();
-	                      String[] partsText = text.split(" ");
+	                      StringTokenizer token = new StringTokenizer(text, " ");    
 	                      ArrayList<Double> diameters = new ArrayList<Double>();
-	                      for (int i = 0; i < partsText.length; i++) {
-	                        diameters.add((Double.parseDouble(partsText[i])));
+	                      for (int i = 0; i < token.countTokens(); i++) {
+	                        diameters.add((Double.parseDouble(token.nextToken())));
 	                      }
 	                      ((FullerGranulometry) phaseData).setAggregateDiameters(diameters);
 	                    }
@@ -2570,10 +2570,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
 	                      if (!(xmlElement == null)) {
 	                        text = xmlElement.getText().trim();
-	                        String[] partsText = text.split(" ");
+	                        StringTokenizer token = new StringTokenizer(text, " "); 
 	                        ArrayList<Double> diameters = new ArrayList<Double>();
-	                        for (int i = 0; i < partsText.length; i++) {
-	                          diameters.add((Double.parseDouble(partsText[i])));
+	                        for (int i = 0; i < token.countTokens(); i++) {
+	                          diameters.add((Double.parseDouble(token.nextToken())));
 	                        }
 	                        ((FixedAggregates) phaseData).setAggregateDiameters(diameters);
 	                      }
@@ -2581,10 +2581,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentageOfAreaPerDiameter"));
 	                      if (!(xmlElement == null)) {
 	                          text = xmlElement.getText().trim();
-	                          String[] partsText = text.split(" ");
+	                          StringTokenizer token = new StringTokenizer(text, " "); 
 	                          ArrayList<Double> percentageOfAreaPerDiameter = new ArrayList<Double>();
-	                          for (int i = 0; i < partsText.length; i++) {
-	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(partsText[i])));
+	                          for (int i = 0; i < token.countTokens(); i++) {
+	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(token.nextToken())));
 	                          }
 	                          ((FixedAggregates) phaseData).setPercentageOfAreaPerDiameter(percentageOfAreaPerDiameter);
 	                        }
@@ -2595,24 +2595,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                  if (!(xmlElement == null)) {
 	                  	ShapePhase shapePhase;
 	                  	// Read "< shapeType ...>"
-	                  	OMElement shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "shapeType"));
-	                      text = shapePhaseData.getText().trim();
-	                      shapePhase = ShapePhase.createInstance(text);               
+	                  	  //OMElement shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "shapeType"));
+		                  String typeShapePhase = xmlElement.getAttributeValue(new QName(null, "type")).trim();
+	                  	  //text = shapePhaseData.getText().trim();
+	                      shapePhase = ShapePhase.createInstance(typeShapePhase);               
 	                      // Read "< proportionElipse ...>"
-	                      shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "proportionElipse"));
+	                      OMElement shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "proportionElipse"));
 	                      if (!(shapePhaseData == null)) {
 	                        text = shapePhaseData.getText().trim();
-	                        ((ShapePhaseHorizontalElipse) shapePhase).setProportion(Double.parseDouble(text));
-	                      }
-	                      // Read "< angleHexagon ...>"
-	                      shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "angleHexagon"));
-	                      if (!(shapePhaseData == null)) {
-	                        text = shapePhaseData.getText().trim();
-	                        ((ShapePhaseRotatedHexagon) shapePhase).setAngle(Double.parseDouble(text));
+	                        //((ShapePhaseHorizontalElipse) shapePhase).setProportion(Double.parseDouble(text));
+	                        ((ShapePhaseRotatedElipse) shapePhase).setProportion(Double.parseDouble(text));
 	                      }
 	                      phaseData.setShapePhase(shapePhase);
-	                  }
-	                  
+	                  }	                  
 	                  phasesData.add(phaseData);
 	                  nonLocalModel.setPhases(phasesData);
 	              }
@@ -2626,7 +2621,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	
 	if (model instanceof HeterogeneityFemModel) {
 		  
-		HeterogeneityFemModel nonLocalModel = (HeterogeneityFemModel) this.getModel();
+		HeterogeneityFemModel Model = (HeterogeneityFemModel) this.getModel();
 		PhaseData phaseData;  
 		ArrayList<PhaseData> phasesData = new ArrayList<PhaseData>();
 
@@ -2690,10 +2685,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
 	                    if (!(xmlElement == null)) {
 	                      text = xmlElement.getText().trim();
-	                      String[] partsText = text.split(" ");
+	                      StringTokenizer token = new StringTokenizer(text, " ");
 	                      ArrayList<Double> diameters = new ArrayList<Double>();
-	                      for (int i = 0; i < partsText.length; i++) {
-	                        diameters.add((Double.parseDouble(partsText[i])));
+	                      for (int i = 0; i < token.countTokens(); i++) {
+	                        diameters.add((Double.parseDouble(token.nextToken())));
 	                      }
 	                      ((FullerGranulometry) phaseData).setAggregateDiameters(diameters);
 	                    }
@@ -2710,10 +2705,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
 	                      if (!(xmlElement == null)) {
 	                        text = xmlElement.getText().trim();
-	                        String[] partsText = text.split(" ");
+	                        StringTokenizer token = new StringTokenizer(text, " ");
 	                        ArrayList<Double> diameters = new ArrayList<Double>();
-	                        for (int i = 0; i < partsText.length; i++) {
-	                          diameters.add((Double.parseDouble(partsText[i])));
+	                        for (int i = 0; i < token.countTokens(); i++) {
+	                          diameters.add((Double.parseDouble(token.nextToken())));
 	                        }
 	                        ((FixedAggregates) phaseData).setAggregateDiameters(diameters);
 	                      }
@@ -2721,10 +2716,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentageOfAreaPerDiameter"));
 	                      if (!(xmlElement == null)) {
 	                          text = xmlElement.getText().trim();
-	                          String[] partsText = text.split(" ");
+	                          StringTokenizer token = new StringTokenizer(text, " ");
 	                          ArrayList<Double> percentageOfAreaPerDiameter = new ArrayList<Double>();
-	                          for (int i = 0; i < partsText.length; i++) {
-	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(partsText[i])));
+	                          for (int i = 0; i < token.countTokens(); i++) {
+	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(token.nextToken())));
 	                          }
 	                          ((FixedAggregates) phaseData).setPercentageOfAreaPerDiameter(percentageOfAreaPerDiameter);
 	                        }
@@ -2744,17 +2739,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                        text = shapePhaseData.getText().trim();
 	                        ((ShapePhaseHorizontalElipse) shapePhase).setProportion(Double.parseDouble(text));
 	                      }
-	                      // Read "< angleHexagon ...>"
-	                      shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "angleHexagon"));
-	                      if (!(shapePhaseData == null)) {
-	                        text = shapePhaseData.getText().trim();
-	                        ((ShapePhaseRotatedHexagon) shapePhase).setAngle(Double.parseDouble(text));
-	                      }
 	                      phaseData.setShapePhase(shapePhase);
 	                  }
 	                  
 	                  phasesData.add(phaseData);
-	                  nonLocalModel.setPhases(phasesData);
+	                  Model.setPhases(phasesData);
 	              }
 	              
 	          }   
@@ -7075,6 +7064,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               if(elm instanceof ParametricElement) {
                 // creating correct number of degenerations
+                // initializing integration order
+                // ((ParametricElement) elm).initIntegrationOrder();
                 int dgNumber = ((ParametricElement) elm).getIntegrationOrder()[0];
                 if (((ParametricElement) elm).getIntegrationOrder()[1] != 0) {
                   dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[1];
@@ -7082,15 +7073,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (((ParametricElement) elm).getIntegrationOrder()[2] != 0) {
                   dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[2];
                 }
-                String[] partsText = text.split(" ");
-                if(partsText.length>1) {
+                StringTokenizer token = new StringTokenizer(text, " ");
+                if(token.countTokens()>1) {
                     for (int i = 0; i < dgNumber; i++) {
-                        elm.addDegeneration(model.getDegeneration(partsText[i]));
+                        elm.addDegeneration(model.getDegeneration(token.nextToken()));
                       }
                 }   
                 else {
+                	String dg = token.nextToken();
                     for (int i = 0; i < dgNumber; i++) {
-                        elm.addDegeneration(model.getDegeneration(partsText[0]));
+                        elm.addDegeneration(model.getDegeneration(dg));
                       }
                 }
               } else {

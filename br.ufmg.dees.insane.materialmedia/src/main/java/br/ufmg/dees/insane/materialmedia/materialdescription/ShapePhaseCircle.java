@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class ShapePhaseCircle extends ShapePhase {
 
 	@Override
-	public boolean pertence(Degeneration center, Degeneration comparative, double side) {
+	public boolean inShapePhase(Degeneration center, Degeneration comparative, double side) {
 
 		boolean pertence = true;
 

@@ -41,7 +41,7 @@ public class FixedAggregates extends PhaseData {
 		}
 		i++;
 	}
-
+	
 	d1.add(0.0);	  
 
     return d1;

@@ -6,6 +6,8 @@ import br.ufmg.dees.insane.materialmedia.materialdescription.FixedAggregates;
 import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhase;
+import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedElipse;
+import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedHexagon;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -1081,8 +1083,8 @@ public class SdmpDataManager extends ModelDataManager {
 		// Declaration of the number of elements
 		int numberElms = this.getModel().getNumberOfElements();
 
-		ArrayList<Double> diameters = diametersGeneration();
-		// ArrayList<Double> diameters = particleSizedForced();
+		//ArrayList<Double> diameters = diametersGeneration();
+		ArrayList<Double> diameters = particleSizedForced();
 
 		// Placed diameter centers
 		ArrayList<Degeneration> centerDiameters = new ArrayList<Degeneration>();
@@ -1106,10 +1108,10 @@ public class SdmpDataManager extends ModelDataManager {
 			int randomElm = random.nextInt(numberElms);
 			// Get a random degeneration
 
-			// Checking if the drawn element is within Section 2 where aggregates can be
+			// Checking if the drawn element is within Section 1 where aggregates can be
 			// assigned. If not, return and do a new draw.
-			if (this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-					.equals("Section")) {
+			if (!this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
+					.equals("Section1")) {
 				continue;
 			}
 
@@ -1129,9 +1131,9 @@ public class SdmpDataManager extends ModelDataManager {
 			outDomain = confirmDomain(randomDgchosen, d1);
 
 			// Checking if it is in the domain, that is, if the aggregate will not be cut
-			if (outDomain) {
-				continue;
-			}
+			//if (outDomain) {
+				//continue;
+			//}
 
 			while (cD.hasNext()) {
 				Degeneration current = cD.next();
@@ -1158,7 +1160,8 @@ public class SdmpDataManager extends ModelDataManager {
 					double dist = randomDgchosen.getRepresentation().getCartesianCoords()
 							.distance(current.getRepresentation().getCartesianCoords());
 
-					if (dist <= (d1 * Math.pow(2, -1))) {
+					//if (dist <= (d1 * Math.pow(2, -1))) {
+					if (elipse(randomDgchosen,current,(d1 * Math.pow(2, -1)))) {
 						degListTagElementDiameter.add(elms4.nextIndex() - 1);
 						degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
 					}
@@ -1338,17 +1341,17 @@ public class SdmpDataManager extends ModelDataManager {
 
 	}
 	
-	// Placed diameter centers
-	ArrayList<Degeneration> centerDiametersIP = new ArrayList<Degeneration>();
-	// Placed diameters
-	ArrayList<Double> placedDiametersIP = new ArrayList<Double>();
-
 	/**
 	 * Same as initialization 8 but now it only generates heterogeneity in one
 	 * region
 	 */
 	public void initPhases(ArrayList<PhaseData> phases) {
 
+		// Placed diameter centers
+		ArrayList<Degeneration> centerDiametersIP = new ArrayList<Degeneration>();
+		// Placed diameters
+		ArrayList<Double> placedDiametersIP = new ArrayList<Double>();
+		
 		ListIterator<PhaseData> itPhases = phases.listIterator();
 		while (itPhases.hasNext()) {
 			PhaseData currentPhase = itPhases.next();
@@ -1413,9 +1416,9 @@ public class SdmpDataManager extends ModelDataManager {
 				outDomain = confirmDomain(randomDgchosen, d1);
 
 				// Checking if it is in the domain, that is, if the aggregate will not be cut
-				//if (outDomain) {
-					//continue;
-				//}
+				if (outDomain) {
+					continue;
+				}
 
 				while (cD.hasNext()) {
 					Degeneration current = cD.next();
@@ -1431,18 +1434,29 @@ public class SdmpDataManager extends ModelDataManager {
 					continue;
 				}
 
+			    if(currentPhase.getShapePhase() instanceof ShapePhaseRotatedHexagon) {
+				    Random randomNumber = new Random();
+				    int value = randomNumber.nextInt(181);
+				    double doubleValue = value;
+			    	currentPhase.getShapePhase().setRandomNumber(doubleValue);
+			    }
+			    if(currentPhase.getShapePhase() instanceof ShapePhaseRotatedElipse) {
+				    Random randomNumber = new Random();
+				    int value = randomNumber.nextInt(181);
+				    double doubleValue = value;
+			    	currentPhase.getShapePhase().setRandomNumber(doubleValue);
+			    }
+				
 				ListIterator<Element> elms4 = this.getModel().getElementsList().listIterator();
 				while (elms4.hasNext()) {
 					Element elm = elms4.next();
 					ListIterator<Degeneration> elmDgs = elm.getDegenerations().listIterator();
 					while (elmDgs.hasNext()) {
 						Degeneration current = elmDgs.next();
-
-						if (currentPhase.getShapePhase().pertence(randomDgchosen, current, d1)) {
+						if (currentPhase.getShapePhase().inShapePhase(randomDgchosen, current, d1)) {
 							degListTagElementDiameter.add(elms4.nextIndex() - 1);
 							degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
 						}
-
 					}
 				}
 
@@ -1459,6 +1473,146 @@ public class SdmpDataManager extends ModelDataManager {
 				}
 				centerDiametersIP.add(randomDgchosen);
 				placedDiametersIP.add(d1);
+				d1 = diametersIterator.next();
+			}
+		}
+
+		// Printing of results. Need to change method path on other computers
+		printPointsMaterial2(this.getModel());
+
+	}
+
+	/**
+	 * Same as initialization 8 but now it only generates heterogeneity in one
+	 * region
+	 */
+	public void initPhases2(ArrayList<PhaseData> phases) {
+	
+		ListIterator<PhaseData> itPhases = phases.listIterator();
+		while (itPhases.hasNext()) {
+			PhaseData currentPhase = itPhases.next();
+
+			
+			ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();		
+			Degeneration degReference = null;
+			
+			while (degs.hasNext()) {
+				Degeneration currentDg = degs.next();
+				if(currentDg.getOriginalLabel().equals(currentPhase.getSectionPhase())) {
+					degReference = currentDg;
+				}
+			}
+			
+			// Declaration of the number of elements
+			int numberElms = this.getModel().getNumberOfElements();
+
+			ArrayList<Double> diameters = currentPhase.sizeGeneration();
+
+			ListIterator<Double> diametersIterator = diameters.listIterator();
+
+			double d1 = diametersIterator.next();
+			while (diametersIterator.hasNext()) {
+				// Variable to check whether the aggregate is cutting the domain or not. If
+				// false it is within the domain without cutting it. If true, it cuts the domain
+				boolean oktoput = true;
+
+				// Variable that will be used to check whether or not the aggregate can be
+				// assigned to this position. If true it can, not otherwise.
+				boolean outDomain = false;
+
+				Random random = new Random();
+				// Get a random element
+				int randomElm = random.nextInt(numberElms);
+				// Get a random degeneration
+
+				// Checking if the drawn element is in the Section that can have a draw, where
+				// the aggregates can be assigned. If not, go back and do a new draw.
+				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				}
+				else {
+					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
+							.equals(currentPhase.getRegionHeterogeneity()))) {
+						continue;
+					}
+				}
+
+				int randomElmDg = random
+						.nextInt(this.getModel().getElementsList().get(randomElm).getDegenerations().size());
+
+				Degeneration randomDgchosen = this.getModel().getElementsList().get(randomElm).getDegenerations()
+						.get(randomElmDg);
+
+				ArrayList<ArrayList<Integer>> degListTagsDiameter = new ArrayList<ArrayList<Integer>>();
+				ArrayList<Integer> degListTagElementDiameter = new ArrayList<Integer>();
+				ArrayList<Integer> degListTagPositioninElementDiameter = new ArrayList<Integer>();
+
+				// Checking if it is in the domain, that is, if the aggregate will not be cut
+				outDomain = confirmDomain(randomDgchosen, d1);
+
+				// Checking if it is in the domain, that is, if the aggregate will not be cut
+				if (outDomain) {
+					continue;
+				}		
+
+			    if(currentPhase.getShapePhase() instanceof ShapePhaseRotatedHexagon) {
+				    Random randomNumber = new Random();
+				    int value = randomNumber.nextInt(181);
+				    double doubleValue = value;
+			    	currentPhase.getShapePhase().setRandomNumber(doubleValue);
+			    }
+			    if(currentPhase.getShapePhase() instanceof ShapePhaseRotatedElipse) {
+				    Random randomNumber = new Random();
+				    int value = randomNumber.nextInt(181);
+				    double doubleValue = value;
+			    	currentPhase.getShapePhase().setRandomNumber(doubleValue);
+			    }
+			    
+				ListIterator<Element> elms4 = this.getModel().getElementsList().listIterator();
+				while (elms4.hasNext()) {
+					Element elm = elms4.next();
+					ListIterator<Degeneration> elmDgs = elm.getDegenerations().listIterator();
+					while (elmDgs.hasNext()) {
+						Degeneration current = elmDgs.next();
+						if (currentPhase.getShapePhase().inShapePhase(randomDgchosen, current, d1)) {
+							boolean verifyDg;
+							if(currentPhase.getRegionHeterogeneity().equals("All")) {
+								verifyDg = current.getOriginalLabel().equals(currentPhase.getSectionPhase());
+								if (verifyDg) {
+									oktoput = false;
+									continue;
+								}
+							}
+							else {
+								verifyDg = current.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
+								if (!verifyDg) {
+									oktoput = false;
+									continue;
+								}
+							}
+							degListTagElementDiameter.add(elms4.nextIndex() - 1);
+							degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
+						}
+					}
+					if (!oktoput) {
+						continue;
+					}		
+				}
+				
+				if (!oktoput) {
+					continue;
+				}	
+
+				degListTagsDiameter.add(degListTagElementDiameter);
+				degListTagsDiameter.add(degListTagPositioninElementDiameter);
+
+				for (int i = 0; i < degListTagElementDiameter.size(); i++) {
+					int ElmDiameter = degListTagsDiameter.get(0).get(i);
+					int ElmDgDiameter = degListTagsDiameter.get(1).get(i);
+					this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+							.setMaterial(degReference.getMaterial());
+					this.getModel().getElementsList().get(ElmDiameter).getDegenerations().get(ElmDgDiameter)
+							.setOriginalLabel(degReference.getLabel());
+				}
 				d1 = diametersIterator.next();
 			}
 		}
@@ -1886,7 +2040,7 @@ public class SdmpDataManager extends ModelDataManager {
 		double yAn = comparative.getRepresentation().getCartesianCoords().getY();
 
 		double aE = side;
-		double bE = side * Math.pow(5, -1);
+		double bE = side * Math.pow(2.5, -1);
 
 		double m = (yAn - cy) * Math.pow(xAn - cx, -1);
 		double C0 = cy - m * cx;
@@ -2034,30 +2188,49 @@ public class SdmpDataManager extends ModelDataManager {
 
 		boolean outDomain = false;
 
+		/*
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);
-		p1.setY(200.0);
+		p1.setY(0.0);
 		p1.setZ(0.0);
 		IPoint3d p2 = new IPoint3d();
 		p2.setX(250.0);
-		p2.setY(200.0);
+		p2.setY(0.0);
 		p2.setZ(0.0);
 		IPoint3d p3 = new IPoint3d();
 		p3.setX(250.0);
 		p3.setY(250.0);
 		p3.setZ(0.0);
 		IPoint3d p4 = new IPoint3d();
-		p4.setX(275.0);
+		p4.setX(500.0);
 		p4.setY(250.0);
 		p4.setZ(0.0);
 		IPoint3d p5 = new IPoint3d();
-		p5.setX(275.0);
-		p5.setY(325.0);
+		p5.setX(500.0);
+		p5.setY(500.0);
 		p5.setZ(0.0);
 		IPoint3d p6 = new IPoint3d();
 		p6.setX(0.0);
-		p6.setY(325.0);
+		p6.setY(500.0);
 		p6.setZ(0.0);
+		*/
+		
+		IPoint3d p1 = new IPoint3d();
+		p1.setX(0.0);
+		p1.setY(0.0);
+		p1.setZ(0.0);
+		IPoint3d p2 = new IPoint3d();
+		p2.setX(2.0);
+		p2.setY(0.0);
+		p2.setZ(0.0);
+		IPoint3d p3 = new IPoint3d();
+		p3.setX(2.0);
+		p3.setY(2.0);
+		p3.setZ(0.0);
+		IPoint3d p4 = new IPoint3d();
+		p4.setX(0.0);
+		p4.setY(2.0);
+		p4.setZ(0.0);
 
 		if (intersection(center, d1, p1, p2)) {
 			outDomain = true;
@@ -2074,6 +2247,8 @@ public class SdmpDataManager extends ModelDataManager {
 			return outDomain;
 		}
 
+		/*
+		
 		if (intersection(center, d1, p4, p5)) {
 			outDomain = true;
 			return outDomain;
@@ -2084,7 +2259,9 @@ public class SdmpDataManager extends ModelDataManager {
 			return outDomain;
 		}
 
-		if (intersection(center, d1, p6, p1)) {
+		*/
+
+		if (intersection(center, d1, p4, p1)) {
 			outDomain = true;
 			return outDomain;
 		}
@@ -2201,8 +2378,8 @@ public class SdmpDataManager extends ModelDataManager {
 
 		ArrayList<Double> d1 = new ArrayList<Double>();
 
-		for (int i = 0; i < 2; i++) {
-			d1.add(0.2);
+		for (int i = 0; i < 6; i++) {
+			d1.add(0.4);
 		}
 
 		/*

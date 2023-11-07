@@ -8,20 +8,27 @@ public class ShapePhaseHorizontalElipse extends ShapePhase {
 	private double proportion;
 	
 	@Override
-	public boolean pertence(Degeneration center, Degeneration comparative, double side) {
+	public boolean inShapePhase(Degeneration center, Degeneration comparative, double side) {
 
 		boolean pertence = true;
 
 		double dist = center.getRepresentation().getCartesianCoords()
 				.distance(comparative.getRepresentation().getCartesianCoords());
 		double distcomp;
-
+		
+		side = side*0.5;
+		
+		if(dist>side) {
+			pertence = false;
+			return pertence;
+		}
+		
 		double cx = center.getRepresentation().getCartesianCoords().getX();
 		double cy = center.getRepresentation().getCartesianCoords().getY();
 		double xAn = comparative.getRepresentation().getCartesianCoords().getX();
 		double yAn = comparative.getRepresentation().getCartesianCoords().getY();
 
-		side = side*0.5;
+		
 		double aE = side;
 		double bE = side* Math.pow(this.getProportion(), -1);
 
@@ -40,16 +47,16 @@ public class ShapePhaseHorizontalElipse extends ShapePhase {
 
 		if (xAn == cx && yAn == cy) {
 			return pertence;
-		} else if (m == 0.0) {
+		} else if (m == 0.0 || Math.abs(m)<0.001) {
 			yE = C0;
-			xE = aE * Math.sqrt(1 - Math.pow((yE - cy) * Math.pow(bE, -1), 2)) + cx;
+			xE = cx+aE;
 			lim.setX(xE);
 			lim.setY(yE);
 			lim.setZ(0.0);
 			distcomp = center.getRepresentation().getCartesianCoords().distance(lim);
-		} else if (Double.isInfinite(m)) {
+		} else if (Double.isInfinite(m)|| Math.abs(m)>573) {
 			xE = cx;
-			yE = bE * Math.sqrt(1 - Math.pow((xE - cx) * Math.pow(aE, -1), 2)) + cy;
+			yE = bE + cy;
 			lim.setX(xE);
 			lim.setY(yE);
 			lim.setZ(0.0);
@@ -71,7 +78,7 @@ public class ShapePhaseHorizontalElipse extends ShapePhase {
 			pertence = false;
 			return pertence;
 		}
-
+		
 		return pertence;
 
 	}

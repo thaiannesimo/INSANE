@@ -1745,16 +1745,13 @@
     <xs:element name="shapePhase">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" ref="shapeType" />
         <xs:element minOccurs="0" ref="proportionElipse" />
-        <xs:element minOccurs="0" ref="angleHexagon" />
       </xs:sequence>
+      <xs:attribute name="type" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
   
-  <xs:element name="shapeType" type="xs:string" />
   <xs:element name="proportionElipse" type="xs:double" />
-  <xs:element name="angleHexagon" type="xs:double" />
   
   <xs:element name="MaterialPropertiesDraw">
     <xs:complexType>

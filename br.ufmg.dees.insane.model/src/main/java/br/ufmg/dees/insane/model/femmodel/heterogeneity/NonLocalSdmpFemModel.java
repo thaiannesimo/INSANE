@@ -25,7 +25,10 @@ public class NonLocalSdmpFemModel extends NonLocalHeterogeneityFemModel implemen
 	public void init() {
 		// initializing the model
 		this.initFemModel();
+	    long tempoInicial = System.currentTimeMillis();
 		initHeteroneity();
+	    System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
+		System.exit(0);
 		setUpNonLocalDegenerations();
 		setUpNonLocalDataManager();
 	}
@@ -35,7 +38,7 @@ public class NonLocalSdmpFemModel extends NonLocalHeterogeneityFemModel implemen
 	 */
 	private void initHeteroneity() {
 	    sdmpDataManager = new SdmpDataManager(this);     
-	    sdmpDataManager.initPhases(this.getPhases());
+	    sdmpDataManager.initPhases2(this.getPhases());
 	}
 
 

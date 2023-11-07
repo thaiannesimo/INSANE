@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.materialmedia.materialdescription;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * A class representing distributed phase data
@@ -37,6 +38,8 @@ import java.util.ArrayList;
  * @since October 2023 (22/10/2023)
  */
 public abstract class ShapePhase {
+	
+	private double randomNumber;
 	
 	public ShapePhase() {
 	}
@@ -52,13 +55,23 @@ public abstract class ShapePhase {
 	    if (st.equals("RotatedHexagon")){
 	        return new ShapePhaseRotatedHexagon();
 	     } 
+	    if (st.equals("RotatedElipse")){
+	        return new ShapePhaseRotatedElipse();
+	     } 
 	    if (st.equals(null)){
 	        return new ShapePhaseCircle();
 	     } 
 		return shapePhase;
 	}
 
+	public double getRandomNumber() {
+		return randomNumber;
+	}
 
-	public abstract boolean pertence(Degeneration center, Degeneration comparative, double side);
+	public void setRandomNumber(double randomNumber) {
+		this.randomNumber = randomNumber;
+	}
+
+	public abstract boolean inShapePhase(Degeneration center, Degeneration comparative, double side);
 	
 }

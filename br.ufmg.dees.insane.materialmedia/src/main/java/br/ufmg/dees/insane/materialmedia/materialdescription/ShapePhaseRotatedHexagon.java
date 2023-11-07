@@ -1,25 +1,31 @@
 package br.ufmg.dees.insane.materialmedia.materialdescription;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.Random;
 
 public class ShapePhaseRotatedHexagon extends ShapePhase {
 
-	private double angle;
 	
 	@Override
-	public boolean pertence(Degeneration center, Degeneration comparative, double side) {
+	public boolean inShapePhase(Degeneration center, Degeneration comparative, double side) {
 
 		boolean pertence = true;
 		side = side*0.5;
 		
 		double dist = center.getRepresentation().getCartesianCoords()
 				.distance(comparative.getRepresentation().getCartesianCoords());
+		
+		if(dist>side) {
+			pertence = false;
+			return pertence;
+		}
+		
 		double height = side * Math.sqrt(3) * Math.pow(2, -1);
 		double distcomp;
 		double delta = (side - height) * Math.pow(30, -1);
-		double angleparam = this.getAngle();
-
+		double angleparam = this.getRandomNumber();
+		
 		double x1 = center.getRepresentation().getCartesianCoords().getX();
 		double y1 = center.getRepresentation().getCartesianCoords().getY();
 		double x2 = comparative.getRepresentation().getCartesianCoords().getX();
@@ -31,12 +37,6 @@ public class ShapePhaseRotatedHexagon extends ShapePhase {
 			angle2 = 360.0 + (Math.toDegrees(angle) - angleparam);
 		} else {
 			angle2 = Math.abs(Math.toDegrees(angle) - angleparam);
-		}
-
-		if (angle2 > 180 && angle2 < 270) {
-			System.out.println(Math.toDegrees(angle));
-			System.out.println(angle2);
-			System.out.println();
 		}
 
 		if (angle2 == 0 || angle2 == 60 || angle2 == 120 || angle2 == 180) {
@@ -112,15 +112,6 @@ public class ShapePhaseRotatedHexagon extends ShapePhase {
 		return pertence;
 
 	}
-
-	public double getAngle() {
-		return angle;
-	}
-
-	public void setAngle(double angle) {
-		this.angle = angle;
-	}
-	
 	
 	
 }
