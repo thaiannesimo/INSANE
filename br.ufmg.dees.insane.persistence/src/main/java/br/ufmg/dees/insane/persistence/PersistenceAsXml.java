@@ -2478,14 +2478,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception The exception.
    */
   public void fillMaterialDescription(String fileName) throws Exception {
-
-	if (model instanceof NonLocalHeterogeneityFemModel) {
+    
+//	if (model instanceof NonLocalHeterogeneityFemModel) {
 		  
-		NonLocalHeterogeneityFemModel nonLocalModel = (NonLocalHeterogeneityFemModel) this.getModel();
+//		NonLocalHeterogeneityFemModel nonLocalModel = (NonLocalHeterogeneityFemModel) this.getModel();
 		PhaseData phaseData;  
 		ArrayList<PhaseData> phasesData = new ArrayList<PhaseData>();
 
-	    // Read "<MaterialDescriptionList ...>"
+	    
 	    try {
 	      String ns = elementRoot.getNamespace().getNamespaceURI();
 	      OMElement xmlElement;
@@ -2494,19 +2494,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	      // Read "<Model ...>"
 	      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
-	      // Read "<MaterialPropertiesDraw ...>"
+	      // Read "<MaterialDescriptionList ...>"
 	      OMElement materialDescriptionListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialDescriptionList"));
 	      if (!(materialDescriptionListElement == null)) {
 	          @SuppressWarnings("unchecked")
+	          // read each MaterialDescription
 	          Iterator<OMElement> materialDescriptionListIter = materialDescriptionListElement.getChildElements();
 	          while (materialDescriptionListIter.hasNext()) {
 	              OMElement materialDescription = materialDescriptionListIter.next();
-	              // read each MaterialDescription
+	             
 	              
 	              // Read "<MaterialPropertiesDraw ...>"
 	              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("MaterialPropertiesDraw"))) {
 	                
+	                
+	                
+	                
 	              }
+	              
+	              
 	              
 	              // Read "<PhaseData ...>"
 	              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("PhaseData"))) {
@@ -2609,7 +2615,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      phaseData.setShapePhase(shapePhase);
 	                  }	                  
 	                  phasesData.add(phaseData);
-	                  nonLocalModel.setPhases(phasesData);
+	                 
+                    if (model instanceof NonLocalHeterogeneityFemModel) {
+                      NonLocalHeterogeneityFemModel m = (NonLocalHeterogeneityFemModel) this.getModel();
+                      m.setPhases(phasesData);
+                    }
+
+                    if (model instanceof HeterogeneityFemModel) {
+                      HeterogeneityFemModel m = (HeterogeneityFemModel) this.getModel();
+                      m.setPhases(phasesData);
+                    }
+	                  
+	                  
 	              }
 	              
 	          }   
@@ -2617,141 +2634,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	    } catch (Exception e) {
 	      System.out.println("Error fill Material Description");
 	    }
-	}
-	
-	if (model instanceof HeterogeneityFemModel) {
-		  
-		HeterogeneityFemModel Model = (HeterogeneityFemModel) this.getModel();
-		PhaseData phaseData;  
-		ArrayList<PhaseData> phasesData = new ArrayList<PhaseData>();
 
-	    // Read "<MaterialDescriptionList ...>"
-	    try {
-	      String ns = elementRoot.getNamespace().getNamespaceURI();
-	      OMElement xmlElement;
-	      String text;
-
-	      // Read "<Model ...>"
-	      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
-
-	      // Read "<MaterialPropertiesDraw ...>"
-	      OMElement materialDescriptionListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialDescriptionList"));
-	      if (!(materialDescriptionListElement == null)) {
-	          @SuppressWarnings("unchecked")
-	          Iterator<OMElement> materialDescriptionListIter = materialDescriptionListElement.getChildElements();
-	          while (materialDescriptionListIter.hasNext()) {
-	              OMElement materialDescription = materialDescriptionListIter.next();
-	              // read each MaterialDescription
-	              
-	           // Read "<PhaseData ...>"
-	              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("PhaseData"))) {
-	            	// Read Attribute "<PhaseData class=...>"
-	                  String typePhaseData = materialDescription.getAttributeValue(new QName(null, "class")).trim();
-	                  phaseData = PhaseData.createInstance(typePhaseData);
-	                  phaseData.setTypePhaseData(typePhaseData);
-	                  
-	                  // Read Attribute "<PhaseData label=...>"
-	                  phaseData.setLabelPhaseData(materialDescription.getAttributeValue(new QName(null, "label")).trim());
-	                  
-	                  // Read PhaseData elements
-	                  
-	                  // Read "< regionHeterogeneity ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "regionHeterogeneity"));
-	                  if (!(xmlElement == null)) {
-	                    text = xmlElement.getText().trim();
-	                    phaseData.setRegionHeterogeneity(text);
-	                  }
-	                  // Read "< sectionPhase ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "sectionPhase"));
-	                  if (!(xmlElement == null)) {
-	                    text = xmlElement.getText().trim();
-	                    phaseData.setSectionPhase(text);
-	                  }
-	                  // Read "< percentage ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentage"));
-	                  if (!(xmlElement == null)) {
-	                      text = xmlElement.getText().trim();
-	                      phaseData.setPercentage((Double.parseDouble(text)));
-	                  }
-	                  // Read "< areaBasedSection ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "areaBasedSection"));
-	                  if (!(xmlElement == null)) {
-	                      text = xmlElement.getText().trim();
-	                      phaseData.setAreaRegionHeterogeneity((Double.parseDouble(text)));
-	                  }
-	                  
-	                  if(phaseData instanceof FullerGranulometry) {
-	                    // Read "<aggregateDiameters ...>"
-	                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
-	                    if (!(xmlElement == null)) {
-	                      text = xmlElement.getText().trim();
-	                      StringTokenizer token = new StringTokenizer(text, " ");
-	                      ArrayList<Double> diameters = new ArrayList<Double>();
-	                      for (int i = 0; i < token.countTokens(); i++) {
-	                        diameters.add((Double.parseDouble(token.nextToken())));
-	                      }
-	                      ((FullerGranulometry) phaseData).setAggregateDiameters(diameters);
-	                    }
-	                    // Read "<fullerNumber ...>"
-	                    xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "fullerNumber"));
-	                    if (!(xmlElement == null)) {
-	                      text = xmlElement.getText().trim();
-	                      ((FullerGranulometry) phaseData).setFullerNumber((Double.parseDouble(text)));
-	                    }
-	                  }
-	                  
-	                  if(phaseData instanceof FixedAggregates) {
-	                      // Read "<aggregateDiameters ...>"
-	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "aggregateDiameters"));
-	                      if (!(xmlElement == null)) {
-	                        text = xmlElement.getText().trim();
-	                        StringTokenizer token = new StringTokenizer(text, " ");
-	                        ArrayList<Double> diameters = new ArrayList<Double>();
-	                        for (int i = 0; i < token.countTokens(); i++) {
-	                          diameters.add((Double.parseDouble(token.nextToken())));
-	                        }
-	                        ((FixedAggregates) phaseData).setAggregateDiameters(diameters);
-	                      }
-	                      // Read "<percentageOfAreaPerDiameter ...>"
-	                      xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentageOfAreaPerDiameter"));
-	                      if (!(xmlElement == null)) {
-	                          text = xmlElement.getText().trim();
-	                          StringTokenizer token = new StringTokenizer(text, " ");
-	                          ArrayList<Double> percentageOfAreaPerDiameter = new ArrayList<Double>();
-	                          for (int i = 0; i < token.countTokens(); i++) {
-	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(token.nextToken())));
-	                          }
-	                          ((FixedAggregates) phaseData).setPercentageOfAreaPerDiameter(percentageOfAreaPerDiameter);
-	                        }
-	                    }
-	                  
-	                  // Read "< shapePhase ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "shapePhase"));
-	                  if (!(xmlElement == null)) {
-	                  	ShapePhase shapePhase;
-	                  	// Read "< shapeType ...>"
-	                  	OMElement shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "shapeType"));
-	                      text = shapePhaseData.getText().trim();
-	                      shapePhase = ShapePhase.createInstance(text);               
-	                      // Read "< proportionElipse ...>"
-	                      shapePhaseData = xmlElement.getFirstChildWithName(new QName(ns, "proportionElipse"));
-	                      if (!(shapePhaseData == null)) {
-	                        text = shapePhaseData.getText().trim();
-	                        ((ShapePhaseHorizontalElipse) shapePhase).setProportion(Double.parseDouble(text));
-	                      }
-	                      phaseData.setShapePhase(shapePhase);
-	                  }
-	                  
-	                  phasesData.add(phaseData);
-	                  Model.setPhases(phasesData);
-	              }
-	              
-	          }   
-	      }
-	    } catch (Exception e) {
-	      System.out.println("Error fill Material Description");
-	    }
-	}
 	
   }
   
@@ -7005,6 +6888,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 i++;
               }
               ((ParametricElement) elm).setIntegrationOrder(io);
+            }else {
+              // initializing integration order
+               ((ParametricElement) elm).initIntegrationOrder();
             } // end a Read "<IntegrationOrder>"
 
             // Read "<ProblemDriver>"
@@ -7064,8 +6950,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               if(elm instanceof ParametricElement) {
                 // creating correct number of degenerations
-                // initializing integration order
-                // ((ParametricElement) elm).initIntegrationOrder();
                 int dgNumber = ((ParametricElement) elm).getIntegrationOrder()[0];
                 if (((ParametricElement) elm).getIntegrationOrder()[1] != 0) {
                   dgNumber = dgNumber * ((ParametricElement) elm).getIntegrationOrder()[1];

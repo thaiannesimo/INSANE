@@ -411,7 +411,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   /**
    * Initialize the integration order.
    */
-  private void initIntegrationOrder() {
+  public void initIntegrationOrder() {
     int[] integrationOrder = this.parametricElement.getIntegrationOrder();
     if (integrationOrder == null) {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();

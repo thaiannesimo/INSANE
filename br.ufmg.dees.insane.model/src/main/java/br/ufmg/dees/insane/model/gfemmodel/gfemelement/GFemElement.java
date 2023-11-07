@@ -1137,7 +1137,7 @@ public class GFemElement extends ParametricElement {
    * Inits the integration order of this element with the default integration order informed by the shape. If another
    * integration order was previously informed, as to reduce it, this method does nothing.
    */
-  private void initIntegrationOrder() {
+  public void initIntegrationOrder() {
     int[] integrationOrder = this.elm.getIntegrationOrder();
     if (integrationOrder == null) {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
