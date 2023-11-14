@@ -430,7 +430,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new IfiMaterial(20000.0, 0.2));
     imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
-   // imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
+    imats.add(new DamageableMaterial(20000.0, 0.2, 0.00007));
     imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
     imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
     imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));
@@ -1256,9 +1256,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof JuMicropolarMaterial) {
       return true;
     }
-//    if (mat instanceof MazarsMaterial) {
-//      return true;
-//    }
+    if (mat instanceof DamageableMaterial) {
+      return true;
+    }
     if (mat instanceof MazarsMicropolarMaterial) {
       return true;
     }

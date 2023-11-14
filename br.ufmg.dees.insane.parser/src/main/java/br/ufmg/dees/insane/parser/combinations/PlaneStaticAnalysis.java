@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotr
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
@@ -1684,8 +1685,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-//      this.addMaterial("Material", MazarsMaterial.class.getSimpleName(), this.getValidMaterialMap(MazarsMaterial.class.getSimpleName()));
-//      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", DamageableMaterial.class.getSimpleName(), this.getValidMaterialMap(DamageableMaterial.class.getSimpleName()));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1896,8 +1897,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-//      this.addMaterial("Material", MazarsMaterial.class.getSimpleName(), this.getValidMaterialMap(MazarsMaterial.class.getSimpleName()));
-//      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
+      this.addMaterial("Material", DamageableMaterial.class.getSimpleName(), this.getValidMaterialMap(DamageableMaterial.class.getSimpleName()));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");

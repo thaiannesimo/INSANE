@@ -224,7 +224,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     
     double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
-    consVar[2] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
+    consVar[1] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }

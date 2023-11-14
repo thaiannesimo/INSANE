@@ -32,6 +32,10 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
@@ -128,9 +132,40 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
     this.setMaterialValues(Material.POISSON, ni);
   }
 
+
   @Override
   public IMatrix getPs() {
-    return null;
+    double elasticity = 0;
+    double poisson = 0;
+    double shearModulus = 0;
+    if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+      elasticity = this.getMaterialValues(Material.ELASTICITY);
+    }
+
+    if (this.getMaterialValues().containsKey(Material.POISSON)) {
+      poisson = this.getMaterialValues(Material.POISSON);
+    }
+
+    if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+      shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+    } else {
+      shearModulus = elasticity / (2.0 * (1.0 + poisson));
+    }
+
+    IMatrix ps = new IMatrix(6, 6);
+    ps.setElement(0, 0, elasticity);
+    ps.setElement(0, 1, poisson);
+    ps.setElement(0, 2, poisson);
+    ps.setElement(1, 0, poisson);
+    ps.setElement(1, 1, elasticity);
+    ps.setElement(1, 2, poisson);
+    ps.setElement(2, 0, poisson);
+    ps.setElement(2, 1, poisson);
+    ps.setElement(2, 2, elasticity);
+    ps.setElement(3, 3, shearModulus);
+    ps.setElement(4, 4, shearModulus);
+    ps.setElement(5, 5, shearModulus);
+    return ps;
   }
 
   @Override
@@ -138,11 +173,6 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
     return this.getPs();
   }
 
-  /**
-   * getPs.
-   * @param e11 e11
-   * @return ps
-   */
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     return e0;
@@ -158,15 +188,10 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
     return this.getPt();
   }
 
-  /**
-   * getPt.
-   * @param e11 e11
-   * @return pt
-   */
   protected double getPt(double e11) {
     return 0.0;
   }
-
+  
   /**
    * Return the Secant Damage.
    * @param eps strain.
@@ -209,6 +234,14 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazars) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazarsCrackCsda) {
+        return true;
+      }
+    }
     return false;
   }
 
