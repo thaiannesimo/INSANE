@@ -43,7 +43,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Serializable {
+public class MazarsModifiedDamage extends MazarsMaterial implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 

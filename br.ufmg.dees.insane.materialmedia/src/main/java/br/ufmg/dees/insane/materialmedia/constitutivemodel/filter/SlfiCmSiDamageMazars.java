@@ -217,9 +217,13 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);//test
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[3];
+    double[] dv = new double[1];
+    dv[0] = curSDamage;
+    IVector dam = new IVector(dv);
+    cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
     consVar[2] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
@@ -240,14 +244,21 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[3];
+    String[] labels = new String[2];
     labels[0] = SlfiCmSiDamageMazars.EQUIVALENT_STRAIN;
-    labels[1] = SlfiCmSiDamageMazars.SDAMAGE;
-    labels[2] = SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL;
+    labels[1] = SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
-
-  @Override
+ 
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    String[] labels = new String[1];
+    labels[0] = SlfiCmSiDamageMazars.SDAMAGE;
+    return labels;
+  }
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
     previous.put(SlfiCmSiDamageMazars.SDAMAGE, 0.0);

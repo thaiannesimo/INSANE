@@ -110,6 +110,9 @@ public class SlfiCmNonLocalDeVree extends SlfiCmDeVree implements Serializable, 
     SpatialAverage nlocal = new SpatialAverage();
     nlocal.setPoints(points);
     nlocal.setValues(values);
+    
+    
+    
     nlocal.setWeight(weights);
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));

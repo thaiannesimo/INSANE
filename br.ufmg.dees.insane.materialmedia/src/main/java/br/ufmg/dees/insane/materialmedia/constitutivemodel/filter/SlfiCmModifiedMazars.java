@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -71,7 +71,7 @@ public class SlfiCmModifiedMazars extends SlfiCmMazars implements Serializable {
     double alphaTs = (Double) cv.get(SlfiCmMazars.ALPHA_T);
     double alphaCs = (Double) cv.get(SlfiCmMazars.ALPHA_C);
 
-    double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
+    double k0 = ((MazarsMaterial) mat).getMaterialValues(MazarsMaterial.KAPPA_0);
     double kcur = (Double) cv.get(SlfiCmMazars.KAPPA);
     double kprev = (Double) previous.get(SlfiCmMazars.KAPPA);
 

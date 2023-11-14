@@ -82,8 +82,8 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
@@ -159,6 +159,7 @@ import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.text.DecimalFormat;
@@ -2742,15 +2743,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmMaterial.addChild(elmTagDamLaw);
 
           InelasticLaw damLaw = ((JuMaterial) material).getDamageLaw();
-          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
-        }
-
-        if (material instanceof MazarsMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("MazarsDamageLaw", Persistence.getOmNs());
-          elmTagDamLaw.addAttribute("class", "" + ((MazarsMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
-          elmMaterial.addChild(elmTagDamLaw);
-
-          InelasticLaw damLaw = ((MazarsMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 

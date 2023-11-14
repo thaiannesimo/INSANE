@@ -29,11 +29,10 @@ package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;
@@ -41,11 +40,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * MazarsMaterial.
+ * A class representing Damage Material by Mazars, 1989. See article Continuum Damage Theory -- Application to concrete.
+ * by J. Mazars and G. Pijaudier-Cabot - ASCE vol. 115, n. 2, 1989<br>
+ * In this article the original Mazars (Mazars's phd theses, 1984) model is revisited. This implementation represents
+ * the damage evolution and the material propertis applied in SLFICMMazars.
  * @author Samuel Silva Penna
- * @since March 2011
+ * @since May 2009
  */
-public class MazarsMaterial extends DamageableMaterial implements Damageable, Serializable {
+public class MazarsMaterial extends Material implements Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -91,31 +93,37 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
   /** The zero value of this Material. */
   private static final double ZERO = 0.000000001;
 
-  private InelasticLaw damageLaw;
-
   /**
    * Constructs a Concrete bilinear Material.
    */
   public MazarsMaterial() {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(4, 1));
+    this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
-   * The Constructor method for this class.
+   * Constructs a Concrete bilinear Material and sets its keys.
    * @param e0 e0
    * @param ni ni
+   * @param aT aT
+   * @param aC aC
+   * @param bT bT
+   * @param bC bC
    * @param ko ko
    */
-  public MazarsMaterial(double e0, double ni, double ko) {
+  public MazarsMaterial(double e0, double ni, double aT, double aC, double bT, double bC, double ko) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(5));
-    this.setMaterialValues(Material.ELASTICITY, e0);
+    this.setMaterialValues(new HashMap<String, Double>(7));
+    this.setMaterialValues(MazarsMaterial.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    // this.setMaterialValues(MazarsMaterial.ALPHA, alpha);
-    // this.setMaterialValues(MazarsMaterial.BETHA, betha);
+    this.setMaterialValues(MazarsMaterial.ALPHA_T, aT);
+    this.setMaterialValues(MazarsMaterial.ALPHA_C, aC);
+    this.setMaterialValues(MazarsMaterial.BETHA_T, bT);
+    this.setMaterialValues(MazarsMaterial.BETHA_C, bC);
+    // this.setMaterialValues(MazarsDamage.ALPHA, alpha);
+    // this.setMaterialValues(MazarsDamage.BETHA, betha);
     this.setMaterialValues(MazarsMaterial.KAPPA_0, ko);
   }
 
@@ -132,7 +140,7 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
   @Override
   public IMatrix getPs() {
     IMatrix ps = new IMatrix(6, 6);
-    double e0 = this.getMaterialValues(MazarsMaterial.ELASTICITY).doubleValue();
+    double e0 = this.getMaterialValues(MazarsMaterial.E0).doubleValue();
     double e1 = e0;
     double e2 = e0;
     double e3 = e0;
@@ -160,7 +168,7 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
   @Override
   public IMatrix getPs(IMatrix mat) {
     IMatrix ps = new IMatrix(6, 6);
-    double e0 = this.getMaterialValues(MazarsMaterial.ELASTICITY).doubleValue();
+    double e0 = this.getMaterialValues(MazarsMaterial.E0).doubleValue();
     double e1 = e0;
     double e2 = e0;
     double e3 = e0;
@@ -190,7 +198,7 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
    * @param eps equivalente strain.
    * @return an secant material properties
    */
-  public double getDamageS(double eps) {
+  public double getDamage(double eps) {
     double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
     double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
     double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
@@ -206,11 +214,42 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
     }
 
     if (eps < 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
     }
 
     if (eps == 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
+    }
+
+    return w;
+  }
+
+  /**
+   * Return an specified tangent material properties.
+   * @param eps equivalente strain.
+   * @return an tangent material properties
+   */
+  public double getInelasticModulus(double eps) {
+    double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
+    double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
+    double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
+    double w = 0;
+
+    if (eps > 0.0) {
+      if (eps <= ko) {
+        w = 0.0;
+      }
+      if (eps > ko) {
+        w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
+      }
+    }
+
+    if (eps < 0.0) {
+      w = 0.0;
+    }
+
+    if (eps == 0.0) {
+      w = 0.0;
     }
 
     return w;
@@ -237,43 +276,12 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
     }
 
     if (eps < 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
     }
 
     if (eps == 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
     }
-    return w;
-  }
-
-  /**
-   * Return an specified tangent material properties.
-   * @param eps equivalente strain.
-   * @return an tangent material properties
-   */
-  public double getDamageT(double eps) {
-    double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
-    double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
-    double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
-    double w = 0;
-
-    if (eps > 0.0) {
-      if (eps <= ko) {
-        w = 0.0;
-      }
-      if (eps > ko) {
-        w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
-      }
-    }
-
-    if (eps < 0.0) {
-      w = MazarsMaterial.ZERO;
-    }
-
-    if (eps == 0.0) {
-      w = MazarsMaterial.ZERO;
-    }
-
     return w;
   }
 
@@ -298,60 +306,33 @@ public class MazarsMaterial extends DamageableMaterial implements Damageable, Se
     }
 
     if (eps < 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
     }
 
     if (eps == 0.0) {
-      w = MazarsMaterial.ZERO;
+      w = 0.0;
     }
 
     return w;
   }
 
-  /**
-   * Return the Secant Damage.
-   * @param eps strain.
-   * @return damage
-   */
-  public double getDamage(double eps) {
-    return damageLaw.getDamage(eps);
-  }
-
-  /**
-   * Return the Tangent Damage.
-   * @param eps strain.
-   * @return damage
-   */
-  public double getInelasticModulus(double eps) {
-    return damageLaw.getInelasticModulus(eps);
-  }
-
-  /**
-   * Return the DamageLaw.
-   * @return the damageLaw the DamageLaw.
-   */
-  public InelasticLaw getDamageLaw() {
-    return damageLaw;
-  }
-
-  /**
-   * Set the DamageLaw to damageLaw.
-   * @param damageLaw the damageLaw to set
-   */
-  public void setDamageLaw(InelasticLaw damageLaw) {
-    this.damageLaw = damageLaw;
-  }
-
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-    // TODO Auto-generated method stub
     return null;
+  }
+
+  /**
+   * The method return the getZERO.
+   * @return the zero
+   */
+  public static double getZero() {
+    return ZERO;
   }
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof UcmSingleLoadingFunction) {
-      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazars) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazars) {
         return true;
       }
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazarsCrackCsda) {

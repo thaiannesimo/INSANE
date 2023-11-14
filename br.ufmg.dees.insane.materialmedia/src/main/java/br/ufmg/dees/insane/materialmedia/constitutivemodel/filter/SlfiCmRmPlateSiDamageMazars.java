@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -130,7 +130,7 @@ public class SlfiCmRmPlateSiDamageMazars extends SlfiCmReissnerMindlinPlate impl
     double curTDamage = (Double) cv.get(SlfiCmRmPlateSiDamageMazars.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmRmPlateSiDamageMazars.SDAMAGE);
 
-    double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmRmPlateSiDamageMazars.KAPPA);
     double kprev = (Double) previous.get(SlfiCmRmPlateSiDamageMazars.KAPPA);
 
@@ -140,12 +140,12 @@ public class SlfiCmRmPlateSiDamageMazars extends SlfiCmReissnerMindlinPlate impl
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamage = ((MazarsMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((MazarsMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((MazarsMaterial) mat).getDamage(curEqvStrain);
-      curTDamage = ((MazarsMaterial) mat).getInelasticModulus(curEqvStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
@@ -183,7 +183,7 @@ public class SlfiCmRmPlateSiDamageMazars extends SlfiCmReissnerMindlinPlate impl
     previous.put(SlfiCmRmPlateSiDamageMazars.STRAIN_EIGENVALUES, strp);
 
     previous.put(SlfiCmRmPlateSiDamageMazars.LOADING_FUNCTION, 0.0);
-    double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmRmPlateSiDamageMazars.KAPPA, k0);
 
     cv.put(SlfiCmRmPlateSiDamageMazars.EQUIVALENT_STRAIN, 0.0);

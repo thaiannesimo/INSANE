@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffea;
@@ -89,7 +89,7 @@ public class MaterialSelector {
       }
 
       if (SolverPreDefinedModel.getMaterial().equals(M_MAZARS)) {
-        model.add(new MazarsDamage());
+        model.add(new MazarsMaterial());
         return;
       }
 
@@ -279,12 +279,12 @@ public class MaterialSelector {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.E0, de);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.KAPPA_0, params[0]);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.ALPHA_T, params[1]);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.BETHA_T, params[2]);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.ALPHA_C, params[3]);
-    model.getMaterialsList().get(pos).setMaterialValues(MazarsDamage.BETHA_C, params[4]);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.E0, de);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.KAPPA_0, params[0]);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.ALPHA_T, params[1]);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.BETHA_T, params[2]);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.ALPHA_C, params[3]);
+    model.getMaterialsList().get(pos).setMaterialValues(MazarsMaterial.BETHA_C, params[4]);
 
   }
 

@@ -137,10 +137,10 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropola
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -190,7 +190,6 @@ import br.ufmg.dees.insane.materialmedia.materialdescription.FixedAggregates;
 import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhase;
-import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseHorizontalElipse;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedElipse;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
@@ -2510,6 +2509,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                
 	                
 	                
+	                
+	                
+	                
 	              }
 	              
 	              
@@ -4624,13 +4626,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((JuMicropolarMaterial) mat).setDamageLaw(dl);
             }
-            // Read "<MazarsDamageLaw ...>" used in materials DamageLaw
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
-            if (!(xmlElement == null)) {
-              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
-              fillInelasticLaw(ns, xmlElement, mat, dl);
-              ((MazarsMaterial) mat).setDamageLaw(dl);
-            }
+           
             // Read "<MazarsMicropolarDamageLaw ...>" used in materials
             // DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMicropolarDamageLaw"));
@@ -11168,15 +11164,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmTagDamLaw);
 
           InelasticLaw damLaw = ((JuMaterial) material).getDamageLaw();
-          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
-        }
-
-        if (material instanceof MazarsMaterial) {
-          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
-          elmTagDamLaw.addAttribute("class", "" + ((MazarsMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
-          elmMaterial.addChild(elmTagDamLaw);
-
-          InelasticLaw damLaw = ((MazarsMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 

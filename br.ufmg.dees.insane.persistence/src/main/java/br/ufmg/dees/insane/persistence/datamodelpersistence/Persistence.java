@@ -96,7 +96,6 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreCha
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -194,6 +193,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -3425,13 +3425,7 @@ public abstract class Persistence extends Observable implements Observer {
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((JuMicropolarMaterial) mat).setDamageLaw(dl);
             }
-            // Read "<MazarsDamageLaw ...>" used in materials DamageLaw
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
-            if (!(xmlElement == null)) {
-              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
-              fillInelasticLaw(ns, xmlElement, mat, dl);
-              ((MazarsMaterial) mat).setDamageLaw(dl);
-            }
+
             // Read "<MazarsMicropolarDamageLaw ...>" used in materials
             // DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMicropolarDamageLaw"));

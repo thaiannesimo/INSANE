@@ -39,13 +39,12 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropola
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageElastic;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageLinearFocus;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -411,7 +410,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
     imats.add(new FmbmStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));
     imats.add(new FmbmTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));
-    imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
+    imats.add(new MazarsMaterial(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsDamageElastic(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsDamageLinearFocus(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsMicropolarDamage());
@@ -431,7 +430,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new IfiMaterial(20000.0, 0.2));
     imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
-    imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
+   // imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
     imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
     imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
     imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));
@@ -658,8 +657,8 @@ public abstract class Material implements Serializable, Documentable {
     if (PseudoRankineDamage.class.getSimpleName().equals(mat)) {
       material = new PseudoRankineDamage();
     }
-    if (MazarsDamage.class.getSimpleName().equals(mat)) {
-      material = new MazarsDamage();
+    if (MazarsMaterial.class.getSimpleName().equals(mat)) {
+      material = new MazarsMaterial();
     }
     if (MazarsDamageElastic.class.getSimpleName().equals(mat)) {
       material = new MazarsDamageElastic();
@@ -703,9 +702,9 @@ public abstract class Material implements Serializable, Documentable {
     if (JuMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMicropolarMaterial();
     }
-    if (MazarsMaterial.class.getSimpleName().equals(mat)) {
-      material = new MazarsMaterial();
-    }
+//    if (MazarsMaterial.class.getSimpleName().equals(mat)) {
+//      material = new MazarsMaterial();
+//    }
     if (MazarsMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new MazarsMicropolarMaterial();
     }
@@ -917,8 +916,8 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PseudoRankineDamage) {
       return PseudoRankineDamage.class.getSimpleName();
     }
-    if (mat instanceof MazarsDamage) {
-      return MazarsDamage.class.getSimpleName();
+    if (mat instanceof MazarsMaterial) {
+      return MazarsMaterial.class.getSimpleName();
     }
     if (mat instanceof MazarsDamageElastic) {
       return MazarsDamageElastic.class.getSimpleName();
@@ -956,9 +955,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof JuMicropolarMaterial) {
       return JuMicropolarMaterial.class.getSimpleName();
     }
-    if (mat instanceof MazarsMaterial) {
-      return MazarsMaterial.class.getSimpleName();
-    }
+//    if (mat instanceof MazarsMaterial) {
+//      return MazarsMaterial.class.getSimpleName();
+//    }
     if (mat instanceof MazarsMicropolarMaterial) {
       return MazarsMicropolarMaterial.class.getSimpleName();
     }
@@ -1215,7 +1214,7 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PseudoRankineDamage) {
       return false;
     }
-    if (mat instanceof MazarsDamage) {
+    if (mat instanceof MazarsMaterial) {
       return false;
     }
     if (mat instanceof MazarsDamageElastic) {
@@ -1257,9 +1256,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof JuMicropolarMaterial) {
       return true;
     }
-    if (mat instanceof MazarsMaterial) {
-      return true;
-    }
+//    if (mat instanceof MazarsMaterial) {
+//      return true;
+//    }
     if (mat instanceof MazarsMicropolarMaterial) {
       return true;
     }
