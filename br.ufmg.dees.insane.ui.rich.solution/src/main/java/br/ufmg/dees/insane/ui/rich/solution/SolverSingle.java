@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceTxtFile;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.ui.rich.solution.observers.ElementErosionObserver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
