@@ -2488,7 +2488,11 @@ public class DiscontinuityByGfem {
             double scale = 1.0 / (lastPoint.distance(lastFirstPoint));
             previousDirection.scale(scale);
             this.theta0 = this.getThetaOnPropagation(previousDirection);
-            directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
+            directionVector =
+                this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
+                this.getAllPoints().get(this.getAllPoints().size() - 2),
+                lastPoint);
+//            directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
           } else {
             directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
           }
@@ -2659,9 +2663,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-      ((DiscontinuousEnrichment) enrich).setStable(true);
-      enrich = new StableEnrichmentType(enrich);
-      ((StableEnrichmentType) enrich).setK(0.1);
+//      ((DiscontinuousEnrichment) enrich).setStable(true);
+//      enrich = new StableEnrichmentType(enrich);
+//      ((StableEnrichmentType) enrich).setK(0.1);
       if (this.isThisTheFirstCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
@@ -4069,10 +4073,19 @@ public class DiscontinuityByGfem {
       auxValue = ratio - parcial;
       auxValue = auxValue / 4.0;
       newTheta = 2.0 * Math.atan(auxValue);
+      
+
+      if (Math.abs(newTheta) > Math.PI/2) {
+        if (newTheta < 0) {
+          newTheta = -Math.PI/2;
+        } else {
+        newTheta = Math.PI/2;
+        }
+      }
 
       newTheta = this.theta0 + newTheta;
-
     }
+    
     IPoint3d discontinuityDirection = new IPoint3d();
     discontinuityDirection.setX(Math.cos(newTheta));
     discontinuityDirection.setY(Math.sin(newTheta));
