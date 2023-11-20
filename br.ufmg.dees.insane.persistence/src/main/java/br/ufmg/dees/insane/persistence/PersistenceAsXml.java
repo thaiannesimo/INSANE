@@ -11203,6 +11203,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
 
+        if (material instanceof DamageableMaterial) {
+            OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
+            elmTagDamLaw.addAttribute("class", "" + ((DamageableMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmTagDamLaw);
+
+            InelasticLaw damLaw = ((DamageableMaterial) material).getDamageLaw();
+            fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+          }
+        
         if (material instanceof LemaitreChabocheMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((LemaitreChabocheMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
