@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -65,6 +66,9 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  */
 public class StaticEquilibriumPath extends EquilibriumPath {
 
+  private ArrayList<String> nodeTXTPrintingLoadFactorVsDisplacement;
+  private ArrayList<String> directionTXTPrintingLoadFactorVsDisplacement;	
+  	
   private static final long serialVersionUID = 1L;
   protected Step step;
   protected IterativeStrategy[] iterativeStrategy;
@@ -277,4 +281,23 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     // TODO Auto-generated method stub
   }
 
+public ArrayList<String> getNodeTXTPrintingLoadFactorVsDisplacement() {
+	return nodeTXTPrintingLoadFactorVsDisplacement;
+}
+
+public void setNodeTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodeTXTPrintingLoadFactorVsDisplacement) {
+	this.nodeTXTPrintingLoadFactorVsDisplacement = nodeTXTPrintingLoadFactorVsDisplacement;
+}
+
+public ArrayList<String> getDirectionTXTPrintingLoadFactorVsDisplacement() {
+	return directionTXTPrintingLoadFactorVsDisplacement;
+}
+
+public void setDirectionTXTPrintingLoadFactorVsDisplacement(
+		ArrayList<String> directionTXTPrintingLoadFactorVsDisplacement) {
+	this.directionTXTPrintingLoadFactorVsDisplacement = directionTXTPrintingLoadFactorVsDisplacement;
+}
+
+  
+  
 }

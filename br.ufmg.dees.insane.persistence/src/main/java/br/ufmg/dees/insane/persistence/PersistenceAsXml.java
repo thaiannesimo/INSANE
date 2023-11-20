@@ -561,7 +561,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   
   private ArrayList<String> nodeTXTPrintingLoadFactorVsDisplacement;
   private ArrayList<String> directionTXTPrintingLoadFactorVsDisplacement;
-  
+ 
   /**
    * Initialize this persistence.
    */
@@ -1706,8 +1706,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   directions.add(token.nextToken());
               }
     	  }
-    	  this.setNodeForTXTPrintingLoadFactorVsDisplacement(nodes);
-    	  this.setDirectionNodeForTXTPrintingLoadFactorVsDisplacement(directions);
+    	  this.setNodeTXTPrintingLoadFactorVsDisplacement(nodes);
+    	  this.setDirectionTXTPrintingLoadFactorVsDisplacement(directions);
+    	  if (solution instanceof StaticEquilibriumPath) {
+    		  ((StaticEquilibriumPath) solution).setNodeTXTPrintingLoadFactorVsDisplacement(nodes);
+    		  ((StaticEquilibriumPath) solution).setDirectionTXTPrintingLoadFactorVsDisplacement(directions);
+    		  }
       }
 
       // Read "<ElementSectionsList ...>"
@@ -15860,7 +15864,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-      }
+      }      
     } else {
     
       DecimalFormat fmt = new DecimalFormat();
@@ -16812,10 +16816,10 @@ public void fillCsvFiniteElementsListFromInputData() {
 			bw.close();
 		} catch (IOException e) {
 			e.printStackTrace();
-		}
+		}		
   }
   
-  private void setNodeForTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
+  private void setNodeTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
 	  this.nodeTXTPrintingLoadFactorVsDisplacement = nodes;
   }
   
@@ -16823,12 +16827,12 @@ public void fillCsvFiniteElementsListFromInputData() {
 	  return this.nodeTXTPrintingLoadFactorVsDisplacement;
   }
   
-  private void setDirectionNodeForTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
+  private void setDirectionTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
 	  this.directionTXTPrintingLoadFactorVsDisplacement = nodes;
   }
   
   private ArrayList<String> getDirectionNodeForTXTPrintingLoadFactorVsDisplacement() {
 	  return this.directionTXTPrintingLoadFactorVsDisplacement;
   }
-      
+        
 }

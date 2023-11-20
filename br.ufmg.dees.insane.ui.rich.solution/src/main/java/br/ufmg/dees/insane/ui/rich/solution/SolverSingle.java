@@ -79,6 +79,9 @@ public class SolverSingle extends SolverClass{
    * Runs the solver.
    */
   public void run() {
+	
+	PersistenceTxtFile pTxt = new PersistenceTxtFile();  
+	  
     PersistenceAsXml p = this.getPersistence();
     Interface parent = this.getParent();
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
@@ -91,10 +94,18 @@ public class SolverSingle extends SolverClass{
       p.init();
       a.setModel(p.getModel());
       p.getModel().addObserver(p);
+      
+      pTxt.setPath(p.getPath());
+      pTxt.setFileName(p.getFileName());
+      pTxt.setModel(p.getModel());
+      pTxt.getModel().addObserver(pTxt);
+      pTxt.setSolution(p.getSolution());
+      
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
       p.getSolution().setAssembler(a);
+
 
       
       ElementErosionObserver eeObserver = new ElementErosionObserver();
