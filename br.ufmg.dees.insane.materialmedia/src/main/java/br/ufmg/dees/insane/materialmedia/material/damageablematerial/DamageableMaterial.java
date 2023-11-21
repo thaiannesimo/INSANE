@@ -33,9 +33,13 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
@@ -239,6 +243,18 @@ public class DamageableMaterial extends Material implements Damageable, PhaseFie
         return true;
       }
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazarsCrackCsda) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSimoJu) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazarsLemaitre) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmDeVree) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmLemaitreChaboche) {
         return true;
       }
     }

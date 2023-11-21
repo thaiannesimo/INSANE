@@ -282,14 +282,39 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     cv.put(UnifiedConstitutiveModelFilter.DAMAGE_CRACK, curSDamage);
     
 
-    double[] consVar = new double[3];
+    double[] dv = new double[1];
+    dv[0] = curSDamage;
+    IVector dam = new IVector(dv);
+    cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
-    consVar[2] = (Double) cv.get(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL);
+    consVar[1] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
 
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = SlfiCmDeVree.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL;
+    return labels;
+  }
+ 
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    String[] labels = new String[1];
+    labels[0] = SlfiCmSiDamageMazars.SDAMAGE;
+    return labels;
+  }
+  
   /**
    * Heavyside function.
    * @param x value
@@ -315,17 +340,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     return 9;
   }
 
-  /**
-   * Returns the constitutive variables labels.
-   * @return Returns the constitutive variables labels.
-   */
-  public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[3];
-    labels[0] = SlfiCmDeVree.EQUIVALENT_STRAIN;
-    labels[1] = SlfiCmDeVree.SDAMAGE;
-    labels[2] = SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL;
-    return labels;
-  }
+
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {

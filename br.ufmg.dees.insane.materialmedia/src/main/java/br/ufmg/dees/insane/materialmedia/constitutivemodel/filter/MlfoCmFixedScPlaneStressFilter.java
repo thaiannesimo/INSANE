@@ -79,6 +79,18 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   /** The loading function 1. */
   public static final String IS_FIRST_2 = "IS_FIRST_2";
   
+  public static final String D_1 = "D1";
+
+  public static final String D_2 = "D2";
+  
+  public static final String LOCAL_STRAIN_1 = "LOCAL_STRAIN_1";
+  
+  public static final String LOCAL_STRAIN_2 = "LOCAL_STRAIN_2";
+  
+  public static final String HARDENING_SOFTENING_POTENTIAL_1 = "HARDENING_SOFTENING_POTENTIAL_1";
+  
+  public static final String HARDENING_SOFTENING_POTENTIAL_2 = "HARDENING_SOFTENING_POTENTIAL_2";
+    
   private double tol = 0.000000001; 
 
   /** Constructs this Constitutive Model. */
@@ -499,8 +511,47 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     dv[1] = cW2;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+        
+    double[] constvar = new double[4];
+    constvar[0] = currentStrainEigenvalues.getValue(1, 1);
+    constvar[1] = currentStrainEigenvalues.getValue(2, 2);
+    constvar[2] = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.DW_1);
+    constvar[3] = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.DW_2);
+    IVector constvaraux = new IVector(constvar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, constvaraux);
+    
+    
   }
 
+  
+  
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[4];
+    labels[0] = MlfoCmFixedScPlaneStressFilter.LOCAL_STRAIN_1;
+    labels[1] = MlfoCmFixedScPlaneStressFilter.LOCAL_STRAIN_2;
+    labels[2] = MlfoCmFixedScPlaneStressFilter.HARDENING_SOFTENING_POTENTIAL_1;
+    labels[3] = MlfoCmFixedScPlaneStressFilter.HARDENING_SOFTENING_POTENTIAL_2;
+    return labels;
+  }
+ 
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getDamageVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = MlfoCmFixedScPlaneStressFilter.D_1;
+    labels[1] = MlfoCmFixedScPlaneStressFilter.D_2;
+    return labels;
+  }
+  
+  
   @Override
   public int getNumberOfPreviousVariables() {
     return 11;
