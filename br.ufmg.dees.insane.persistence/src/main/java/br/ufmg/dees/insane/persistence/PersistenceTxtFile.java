@@ -48,23 +48,23 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
   
   @Override
   public void update(Observable o, Object arg) {
-
-    System.out.println("Teste Observer persistence Txt");
     
+    if (solution instanceof StaticEquilibriumPath) {
+	    	 
+        
     File newdirPath = new File(path);
     if (newdirPath.mkdir()) {
-      // TODO
+        // TODO
     }
-    
+        
     DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-    
+    fmt.applyPattern("000");	
+    	
     this.setNodeTXTPrintingLoadFactorVsDisplacement(((StaticEquilibriumPath) this.getSolution()).getNodeTXTPrintingLoadFactorVsDisplacement());
     this.setDirectionTXTPrintingLoadFactorVsDisplacement(((StaticEquilibriumPath) this.getSolution()).getDirectionTXTPrintingLoadFactorVsDisplacement());
     
     //saving LoadFactor vs Displacement
     if(this.getNodeForTXTPrintingLoadFactorVsDisplacement()!=null) {
-   	     if (solution instanceof StaticEquilibriumPath) {
    	      String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacementTxt";
    	      String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacementTxt" + File.separator + fileName;
    	      File newdir3 = new File(path_1);
@@ -86,13 +86,13 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
 	    	        }
 	    	        fileLoadFactorVsDisplacement(path_2 + File.separator + "Node " + currentNode + " - Direction " + currentDirection  + ".txt",currentNode,currentDirection);  
 				}
-   	     }
+    }
     }
     
   }
   
   
-  public Model getModel() {
+public Model getModel() {
 	return model;
 }
 

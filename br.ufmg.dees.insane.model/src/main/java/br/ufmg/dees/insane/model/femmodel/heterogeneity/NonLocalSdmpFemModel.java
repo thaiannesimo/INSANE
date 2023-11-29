@@ -28,7 +28,6 @@ public class NonLocalSdmpFemModel extends NonLocalHeterogeneityFemModel implemen
 	    long tempoInicial = System.currentTimeMillis();
 		initHeteroneity();
 	    System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
-		System.exit(0);
 		setUpNonLocalDegenerations();
 		setUpNonLocalDataManager();
 	}

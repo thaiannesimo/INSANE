@@ -554,13 +554,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private File csvIntPointsOutputFile;
   final String NEW_LINE_SEPARATOR = "\n";
   final String COMMA_DELIMITER = ",";
-
-  /**
-   * Parameters for TXT printing
-   */
-  
-  private ArrayList<String> nodeTXTPrintingLoadFactorVsDisplacement;
-  private ArrayList<String> directionTXTPrintingLoadFactorVsDisplacement;
  
   /**
    * Initialize this persistence.
@@ -1706,8 +1699,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   directions.add(token.nextToken());
               }
     	  }
-    	  this.setNodeTXTPrintingLoadFactorVsDisplacement(nodes);
-    	  this.setDirectionTXTPrintingLoadFactorVsDisplacement(directions);
     	  if (solution instanceof StaticEquilibriumPath) {
     		  ((StaticEquilibriumPath) solution).setNodeTXTPrintingLoadFactorVsDisplacement(nodes);
     		  ((StaticEquilibriumPath) solution).setDirectionTXTPrintingLoadFactorVsDisplacement(directions);
@@ -9794,18 +9785,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmSolution.addChild(elmFinalLoadFactor);
 
         //Creating ParametersTXTPrinting
-        if(this.getNodeForTXTPrintingLoadFactorVsDisplacement()!=null) {
-            OMElement elmParametersTXTPrinting = fac.createOMElement("ParametersTXTPrinting", omNs);
-            elmSolution.addChild(elmParametersTXTPrinting);
-    		ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
-    		ListIterator<String> directions = this.getDirectionNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
-			while (nodes.hasNext()) {
-				String currentNode = nodes.next();
-				String currentDirection = directions.next();
-	            OMElement elmDataTXT = fac.createOMElement("TXTData", omNs);
-	            elmDataTXT.addChild(fac.createOMText(currentNode.concat(" ").concat(currentDirection)));
-	            elmParametersTXTPrinting.addChild(elmDataTXT);
-			}
+        if(solution instanceof StaticEquilibriumPath) {
+            if(((StaticEquilibriumPath) this.getSolution()).getNodeTXTPrintingLoadFactorVsDisplacement()!=null) {
+                OMElement elmParametersTXTPrinting = fac.createOMElement("ParametersTXTPrinting", omNs);
+                elmSolution.addChild(elmParametersTXTPrinting);
+                ListIterator<String> nodes = ((StaticEquilibriumPath) this.getSolution()).getNodeTXTPrintingLoadFactorVsDisplacement().listIterator();
+        		ListIterator<String> directions = ((StaticEquilibriumPath) this.getSolution()).getDirectionTXTPrintingLoadFactorVsDisplacement().listIterator();
+    			while (nodes.hasNext()) {
+    				String currentNode = nodes.next();
+    				String currentDirection = directions.next();
+    	            OMElement elmDataTXT = fac.createOMElement("TXTData", omNs);
+    	            elmDataTXT.addChild(fac.createOMText(currentNode.concat(" ").concat(currentDirection)));
+    	            elmParametersTXTPrinting.addChild(elmDataTXT);
+    			}
+            }
         }
         
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -15938,35 +15931,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
       }
-
-    //saving LoadFactor vs Displacement
-      if(this.getNodeForTXTPrintingLoadFactorVsDisplacement()!=null) {
-     	     if (solution instanceof StaticEquilibriumPath) {
-     	      String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacement";
-     	      String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacement" + File.separator + fileName;
-     	      File newdir3 = new File(path_1);
-     	      File newdir4 = new File(path_2);
-   	          ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
-   	          ListIterator<String> directions = this.getDirectionNodeForTXTPrintingLoadFactorVsDisplacement()
-						.listIterator();
-				while (nodes.hasNext()) {
-					String currentNode = nodes.next();
-					String currentDirection = directions.next();
-	    	        if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-	        	        if (newdir3.mkdir()) {
-	        	            // TODO
-	        	        }
-						if (newdir4.mkdir()) {
-							// TODO
-						} 
-						fileLoadFactorVsDisplacementHeader(path_2 + File.separator + "Node " + currentNode + " - Direction " + currentDirection  + ".txt");
-	    	        }
-	    	        fileLoadFactorVsDisplacement(path_2 + File.separator + "Node " + currentNode + " - Direction " + currentDirection  + ".txt",currentNode,currentDirection);  
-				}
-     	     }
-      }
-
-
       this.setChanged();
       this.notifyObservers();
     } // end of else
@@ -16776,63 +16740,5 @@ public void fillCsvFiniteElementsListFromInputData() {
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
     this.csvBaseFileName = csvBaseFileName;
-  }
-
-  private void fileLoadFactorVsDisplacementHeader(String pathAux) {
-
-		File path = new File(pathAux);
-		
-		try {
-			PrintWriter bw = new PrintWriter(new FileWriter(path));
-			bw.write("Displacement" + "    " + "Load");
-			bw.close();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-}
-  
-  private void fileLoadFactorVsDisplacement(String pathAux, String node, String direction) {
-	  
-      Node n = this.getSolution().getAssembler().getModel().getNode(node);
-      double displacement = 0;
-      
-      if(direction.equals("x")) {
-    	  displacement = ((DoublePointValues)n.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(0);
-      }
-      if(direction.equals("y")) {
-    	  displacement = ((DoublePointValues)n.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(1);
-      }
-      if(direction.equals("z")) {
-    	  displacement = ((DoublePointValues)n.getNodeValues(Node.STATE_VARIABLE)).getDoublePointValue(2);
-      }
-
-		File path = new File(pathAux);
-		
-		try {
-			PrintWriter bw = new PrintWriter(new FileWriter(path,true));
-			bw.write("\n");
-			double load = (((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
-			bw.write(displacement + "    " + String.valueOf(load));
-			bw.close();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}		
-  }
-  
-  private void setNodeTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
-	  this.nodeTXTPrintingLoadFactorVsDisplacement = nodes;
-  }
-  
-  private ArrayList<String> getNodeForTXTPrintingLoadFactorVsDisplacement() {
-	  return this.nodeTXTPrintingLoadFactorVsDisplacement;
-  }
-  
-  private void setDirectionTXTPrintingLoadFactorVsDisplacement(ArrayList<String> nodes) {
-	  this.directionTXTPrintingLoadFactorVsDisplacement = nodes;
-  }
-  
-  private ArrayList<String> getDirectionNodeForTXTPrintingLoadFactorVsDisplacement() {
-	  return this.directionTXTPrintingLoadFactorVsDisplacement;
-  }
-        
+  }        
 }
