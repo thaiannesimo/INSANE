@@ -1721,7 +1721,8 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="regionHeterogeneity" />
-        <xs:element minOccurs="0" ref="sectionPhase" />
+        <xs:element minOccurs="0" ref="inclusionPhase" />
+        <xs:element minOccurs="0" ref="matrixPhase" />
         <xs:element minOccurs="0" ref="percentage" />
         <xs:element minOccurs="0" ref="areaBasedSection" />
         <xs:element minOccurs="0" ref="aggregateDiameters" />
@@ -1735,7 +1736,8 @@
   </xs:element>
 
   <xs:element name="regionHeterogeneity" type="xs:string" />
-  <xs:element name="sectionPhase" type="xs:string" />
+  <xs:element name="inclusionPhase" type="xs:string" />
+  <xs:element name="matrixPhase" type="xs:string" />
   <xs:element name="percentage" type="xs:double" />
   <xs:element name="areaBasedSection" type="xs:double" />
   <xs:element name="aggregateDiameters" type="xs:string" />

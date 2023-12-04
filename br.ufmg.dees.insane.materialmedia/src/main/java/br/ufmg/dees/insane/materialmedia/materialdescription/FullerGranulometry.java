@@ -37,7 +37,12 @@ public class FullerGranulometry extends PhaseData {
         double valor = Math.round((Math.random() * (dAggregate.get(i) - dAggregate.get(i - 1)) + dAggregate.get(i - 1)) * 100) * Math.pow(100, -1);
         d1.add(valor);
         dArea = valor;
-        areaTotal1 = areaTotal1 + dArea * dArea * Math.PI * Math.pow(4, -1);
+        if(this.getShapePhase() instanceof ShapePhaseSphere) {
+        	areaTotal1 = areaTotal1 + 4* Math.pow(3, -1)* dArea * dArea * dArea  * Math.PI * Math.pow(8, -1);
+        }
+        else {
+        	areaTotal1 = areaTotal1 + dArea * dArea * Math.PI * Math.pow(4, -1);
+        }
       }
     }
 

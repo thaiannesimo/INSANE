@@ -138,6 +138,7 @@ public class Hexahedral extends ParametricElement {
           nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, m));
           Representation representation = new Representation();
           representation.setNaturalcoords(nc);
+          representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
           representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j) * ip.getWeight(this.getIntegrationOrder()[0] - 1, m));
           representation.setAnalysisModel(this.getAnalysisModel());
           representation.setCm(this.getConstitutiveModel());

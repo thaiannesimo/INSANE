@@ -98,7 +98,7 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 				if(currentDg.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity())) {
 					numberDgs = dgsPerSection.get(cc);
 				}
-				if(currentDg.getOriginalLabel().equals(currentPhase.getSectionPhase())) {
+				if(currentDg.getOriginalLabel().equals(currentPhase.getInclusionPhase())) {
 					degReference = currentDg;
 				}
 				cc++;

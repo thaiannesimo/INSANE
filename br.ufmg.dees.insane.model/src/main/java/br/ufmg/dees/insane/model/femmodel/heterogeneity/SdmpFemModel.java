@@ -27,8 +27,8 @@ public class SdmpFemModel extends HeterogeneityFemModel implements Serializable 
     // initializing the model
     super.init();   
     sdmpDataManager = new SdmpDataManager(this);
-    sdmpDataManager.initPhases(this.getPhases());
-    
+    sdmpDataManager.initPhases3D(this.getPhases());
+    System.exit(0);
   }
 
 

@@ -58,6 +58,9 @@ public abstract class ShapePhase {
 	    if (st.equals("RotatedElipse")){
 	        return new ShapePhaseRotatedElipse();
 	     } 
+	    if (st.equals("Sphere")){
+	        return new ShapePhaseSphere();
+	     } 
 	    if (st.equals(null)){
 	        return new ShapePhaseCircle();
 	     } 

@@ -44,7 +44,7 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalHeterogene
 	   */
     private void initHeteroneity() {
 			sdmpDataManager = new SdmpDataManager(this);     
-			sdmpDataManager.initPhases(this.getPhases());
+			sdmpDataManager.initPhases3(this.getPhases());
 	  }
 	  
     /**

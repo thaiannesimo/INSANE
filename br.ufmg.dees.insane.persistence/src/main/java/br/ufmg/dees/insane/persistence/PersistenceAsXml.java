@@ -2466,19 +2466,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   /**
-   * This method fill the nonlocal model parameters.
+   * This method fill the material distribuction parameters.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
    */
   public void fillMaterialDescription(String fileName) throws Exception {
     
-//	if (model instanceof NonLocalHeterogeneityFemModel) {
-		  
-//		NonLocalHeterogeneityFemModel nonLocalModel = (NonLocalHeterogeneityFemModel) this.getModel();
 		PhaseData phaseData;  
 		ArrayList<PhaseData> phasesData = new ArrayList<PhaseData>();
-
 	    
 	    try {
 	      String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -2529,11 +2525,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                    text = xmlElement.getText().trim();
 	                    phaseData.setRegionHeterogeneity(text);
 	                  }
-	                  // Read "< sectionPhase ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "sectionPhase"));
+	                  // Read "< inclusionPhase ...>"
+	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "inclusionPhase"));
 	                  if (!(xmlElement == null)) {
 	                    text = xmlElement.getText().trim();
-	                    phaseData.setSectionPhase(text);
+	                    phaseData.setInclusionPhase(text);
+	                  }
+	                  // Read "< matrixPhase ...>"
+	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "matrixPhase"));
+	                  if (!(xmlElement == null)) {
+	                    text = xmlElement.getText().trim();
+	                    phaseData.setMatrixPhase(text);
 	                  }
 	                  // Read "< percentage ...>"
 	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "percentage"));
@@ -2555,7 +2557,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                      text = xmlElement.getText().trim();
 	                      StringTokenizer token = new StringTokenizer(text, " ");    
 	                      ArrayList<Double> diameters = new ArrayList<Double>();
-	                      for (int i = 0; i < token.countTokens(); i++) {
+	                      int numberAgregattes = token.countTokens();
+	                      for (int i = 0; i < numberAgregattes; i++) {
 	                        diameters.add((Double.parseDouble(token.nextToken())));
 	                      }
 	                      ((FullerGranulometry) phaseData).setAggregateDiameters(diameters);
@@ -2575,7 +2578,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                        text = xmlElement.getText().trim();
 	                        StringTokenizer token = new StringTokenizer(text, " "); 
 	                        ArrayList<Double> diameters = new ArrayList<Double>();
-	                        for (int i = 0; i < token.countTokens(); i++) {
+		                    int numberAgregattes = token.countTokens();
+	                        for (int i = 0; i < numberAgregattes; i++) {
 	                          diameters.add((Double.parseDouble(token.nextToken())));
 	                        }
 	                        ((FixedAggregates) phaseData).setAggregateDiameters(diameters);
@@ -2586,7 +2590,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                          text = xmlElement.getText().trim();
 	                          StringTokenizer token = new StringTokenizer(text, " "); 
 	                          ArrayList<Double> percentageOfAreaPerDiameter = new ArrayList<Double>();
-	                          for (int i = 0; i < token.countTokens(); i++) {
+	                          int numberPercentages = token.countTokens();
+	                          for (int i = 0; i < numberPercentages; i++) {
 	                        	  percentageOfAreaPerDiameter.add((Double.parseDouble(token.nextToken())));
 	                          }
 	                          ((FixedAggregates) phaseData).setPercentageOfAreaPerDiameter(percentageOfAreaPerDiameter);
