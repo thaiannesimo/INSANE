@@ -137,10 +137,10 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropola
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
@@ -412,9 +412,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
-import java.io.IOException;
 import java.io.OutputStream;
-import java.io.PrintWriter;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -2494,16 +2492,41 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              OMElement materialDescription = materialDescriptionListIter.next();
 	             
 	              
-	              // Read "<MaterialPropertiesDraw ...>"
-	              if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("MaterialPropertiesDraw"))) {
-	                
-	                
-	                
-	                
-	                
-	                
-	                
-	              }
+	               
+                // Read "<MaterialPropertiesDraw ...>"
+                if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("MaterialPropertiesDrawList"))) {
+                  Iterator<OMElement> materialPropertiesDrawListIter = materialDescription.getChildElements();
+                  while (materialPropertiesDrawListIter.hasNext()) {
+                    OMElement materialPropertiesDrawElement = materialPropertiesDrawListIter.next();
+
+                    String materialLabel = materialPropertiesDrawElement.getAttributeValue(new QName(null, "MaterilaLabel")).trim();
+                    // settar no datamanager
+
+                    Iterator<OMElement> propertiesIter = materialPropertiesDrawElement.getChildElements();
+                    while (propertiesIter.hasNext()) {
+                      OMElement propertiesElement = propertiesIter.next();
+
+                      OMElement parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Parameter"));
+                      if (!(parameterElement == null)) {
+                        text = parameterElement.getText().trim();
+                        // //settar no datamanager
+                      }
+
+                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Max"));
+                      if (!(parameterElement == null)) {
+                        text = parameterElement.getText().trim();
+                        // //settar no datamanager
+                      }
+
+                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Min"));
+                      if (!(parameterElement == null)) {
+                        text = parameterElement.getText().trim();
+                        // //settar no datamanager
+                      }
+
+                    }
+                  }
+                } 
 	              
 	              
 	              
