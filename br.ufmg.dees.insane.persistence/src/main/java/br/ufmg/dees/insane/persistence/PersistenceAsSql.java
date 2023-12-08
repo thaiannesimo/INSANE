@@ -116,7 +116,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     while (elementList.hasNext()) {
       // This element
       Element element = elementList.next();
-      ElementDb elementDb = new ElementDb(Integer.parseInt(element.getLabel()));
+      ElementDb elementDb = new ElementDb(element.getLabel());
       this.fillElementNodesFromInputData(elementDb, element);
       this.fillElementGaussPointsFromInputData(elementDb, element);
       this.dbSession.persist(elementDb);

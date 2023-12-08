@@ -32,12 +32,12 @@ public class ElementDb {
     
   }
   
-  public ElementDb(int id) {
+  public ElementDb(String id) {
     this.id = id;
   }
   
   @Id
-  private int id;
+  private String id;
   
   @OneToMany(mappedBy = "element", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
   private List<ElementNodeDb> nodes = new ArrayList<>();
@@ -45,7 +45,7 @@ public class ElementDb {
   @OneToMany(mappedBy = "element", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
   private List<GaussPointDb> gaussPoints = new ArrayList<>();
   
-  public int getId() {
+  public String getId() {
     return id;
   }
 

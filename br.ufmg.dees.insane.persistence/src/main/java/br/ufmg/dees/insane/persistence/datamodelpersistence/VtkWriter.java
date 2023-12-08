@@ -296,7 +296,7 @@ public class VtkWriter {
         nodeCounter++;
       }
       this.elementsList.InsertNextCell(polygon);
-      this.elementsIndices.put(Integer.toString(element.getId()), finiteElementsCounter);
+      this.elementsIndices.put(element.getId(), finiteElementsCounter);
       finiteElementsCounter++;
     }
   }
