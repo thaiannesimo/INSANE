@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceTxtFile;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.ui.rich.solution.observers.ElementErosionObserver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
@@ -87,7 +88,13 @@ public class SolverClassMonteCarlo extends SolverClass {
           ElementErosionObserver eeObserver = new ElementErosionObserver();
           pMonteCarlo.getSolution().addObserver(eeObserver);
           
+          PersistenceTxtFile pTxt = new PersistenceTxtFile();  
           
+          pTxt.setPath(pMonteCarlo.getPath());
+          pTxt.setFileName(pMonteCarlo.getFileName());
+          pTxt.setModel(pMonteCarlo.getModel());
+          pTxt.getModel().addObserver(pTxt);
+          pTxt.setSolution(pMonteCarlo.getSolution());
           
           // Reading Local Models from file (local models files may be located at
           // the same folder where Global Model is located)

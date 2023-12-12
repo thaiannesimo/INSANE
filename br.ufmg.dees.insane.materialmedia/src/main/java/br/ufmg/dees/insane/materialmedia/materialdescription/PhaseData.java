@@ -36,13 +36,13 @@ import java.util.ArrayList;
  */
 public abstract class PhaseData {
 
-	private String regionHeterogeneity;
 	private String inclusionPhase;
 	private String matrixPhase;
 	private double percentage;
 	private double areaRegionHeterogeneity;
 	private String typePhaseData;
 	private String labelPhaseData;
+	private int distribuctionOrder;
 	private ShapePhase shapePhase;
 	
 	public PhaseData() {
@@ -74,16 +74,8 @@ public abstract class PhaseData {
 		return matrixPhase;
 	}
 
-	public void setMatrixPhase(String matrixPhase) {
-		this.matrixPhase = matrixPhase;
-	}
-
-	public String getRegionHeterogeneity() {
-		return regionHeterogeneity;
-	}
-
-	public void setRegionHeterogeneity(String regionHeterogeneity) {
-		this.regionHeterogeneity = regionHeterogeneity;
+	public void setMatrixPhase(String matrizPhase) {
+		this.matrixPhase = matrizPhase;
 	}
 
 	public double getPercentage() {
@@ -124,6 +116,14 @@ public abstract class PhaseData {
 
 	public void setShapePhase(ShapePhase shapePhase) {
 		this.shapePhase = shapePhase;
+	}
+	
+	public int getDistribuctionOrder() {
+		return distribuctionOrder;
+	}
+
+	public void setDistribuctionOrder(int distribuctionOrder) {
+		this.distribuctionOrder = distribuctionOrder;
 	}
 
 	public abstract ArrayList<Double> sizeGeneration();

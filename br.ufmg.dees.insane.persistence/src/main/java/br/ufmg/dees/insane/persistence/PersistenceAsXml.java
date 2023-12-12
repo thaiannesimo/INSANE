@@ -620,8 +620,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
-    if(model.getAnalysisType()!=null) {
-        if(model.getAnalysisType().equals("Heterogeneity")) {
+    if(solution.getSolverLabel()!=null) {
+        if(solution.getSolverLabel().equals("SolverClassMonteCarlo")) {
         	fillMaterialDescription(fileName);
         }
     }
@@ -2542,19 +2542,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                  
 	                  // Read PhaseData elements
 	                  
-	                  // Read "< regionHeterogeneity ...>"
-	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "regionHeterogeneity"));
-	                  if (!(xmlElement == null)) {
-	                    text = xmlElement.getText().trim();
-	                    phaseData.setRegionHeterogeneity(text);
-	                  }
+
 	                  // Read "< inclusionPhase ...>"
 	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "inclusionPhase"));
 	                  if (!(xmlElement == null)) {
 	                    text = xmlElement.getText().trim();
 	                    phaseData.setInclusionPhase(text);
 	                  }
-	                  // Read "< matrixPhase ...>"
+	                  // Read "< matrizPhase ...>"
 	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "matrixPhase"));
 	                  if (!(xmlElement == null)) {
 	                    text = xmlElement.getText().trim();
@@ -2620,6 +2615,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	                          ((FixedAggregates) phaseData).setPercentageOfAreaPerDiameter(percentageOfAreaPerDiameter);
 	                        }
 	                    }
+	                  
+	                  // Read "< distribuctionOrder ...>"
+	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "distribuctionOrder"));
+	                  if (!(xmlElement == null)) {
+	                    text = xmlElement.getText().trim();
+	                    phaseData.setDistribuctionOrder(Integer.parseInt(text));
+	                  }
 	                  
 	                  // Read "< shapePhase ...>"
 	                  xmlElement = materialDescription.getFirstChildWithName(new QName(ns, "shapePhase"));
@@ -6738,6 +6740,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             } // end of Read "<pmaterial ...>"
+            
+            // Read "<regionDefinition ...>"
+            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "regionDefinition"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              if (dg instanceof PrescribedDegeneration) {
+                dg.setRegionDefinition(text);
+              }
+            } // end of Read "<Thickness ...>"
+            
             model.add(dg);
           } // end of each Degeneration
         } // end of while (DegenerationListIter.hasNext())
@@ -15849,15 +15861,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (path.equals("")) {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
-     
+          
       //creating the input file again for further processing
-      if (solution instanceof StaticEquilibriumPath) {
-          if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-              this.init();
-              File newdirPath = new File("RESULTS");
-              this.fillFileFromModelInputData();
-              this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + "Backup" + ".xml");
-            }
+      if (solution instanceof StaticEquilibriumPath && solution.getSolverLabel()!=null) {
+    	  if (solution.getSolverLabel().equals("SolverClassMonteCarlo")){
+              if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+                  this.init();
+                  File newdirPath = new File("RESULTS");
+                  this.fillFileFromModelInputData();
+                  this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + " - Backup" + ".xml");
+                }
+    	  }
       }
       
       //creating the results output file
@@ -15892,13 +15906,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.applyPattern("000");
 
       //creating the input file again for further processing
-      if (solution instanceof StaticEquilibriumPath) {
-    	     if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-    	         this.init();
-    	         File newdirPath = new File(path);
-    	         this.fillFileFromModelInputData();
-    	         this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + "Backup" + ".xml");
-    	       }
+      if (solution instanceof StaticEquilibriumPath && solution.getSolverLabel()!=null) {
+    	  if (solution.getSolverLabel().equals("SolverClassMonteCarlo")){
+    	      if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+     	         this.init();
+     	         File newdirPath = new File(path);
+     	         this.fillFileFromModelInputData();
+     	         this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + " - Backup" + ".xml");
+     	       } 
+    	  }
       }
       
 

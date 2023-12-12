@@ -92,10 +92,10 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 			
 			while (degs.hasNext()) {
 				Degeneration currentDg = degs.next();
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(currentPhase.getMatrixPhase().equals("All")) {
 					numberDgs = dgsPerSection.get(cc) + numberDgs;
 				}
-				if(currentDg.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity())) {
+				if(currentDg.getOriginalLabel().equals(currentPhase.getMatrixPhase())) {
 					numberDgs = dgsPerSection.get(cc);
 				}
 				if(currentDg.getOriginalLabel().equals(currentPhase.getInclusionPhase())) {
@@ -118,11 +118,11 @@ public class HeterogeneityIndirectMethodDataManager extends ModelDataManager {
 						.nextInt(this.getModel().getElementsList().get(randomElm).getDegenerations().size());
 				// Check if the material drawn is still the reference material
 				boolean verifyDg = true;	
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(currentPhase.getMatrixPhase().equals("All")) {
 					verifyDg = true;
 				}
 				else {
-					verifyDg = this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
+					verifyDg = this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg).getOriginalLabel().equals(currentPhase.getMatrixPhase());
 				}
 				if (verifyDg) {
 					this.getModel().getElementsList().get(randomElm).getDegenerations().get(randomElmDg)

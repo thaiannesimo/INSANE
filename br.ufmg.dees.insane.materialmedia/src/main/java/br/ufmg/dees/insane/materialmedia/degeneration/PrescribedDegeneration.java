@@ -339,6 +339,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     PrescribedDegeneration pdg = new PrescribedDegeneration();
     pdg.setLabel(this.getLabel());
     pdg.setOriginalLabel(this.getOriginalLabel());
+    pdg.setRegionDefinition(this.getRegionDefinition());
     pdg.setRepresentation(this.getRepresentation());
     pdg.setMaterialPoints(this.getMaterialPoints());
     pdg.area = this.area;

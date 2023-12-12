@@ -1514,6 +1514,7 @@
         <xs:element minOccurs="0" ref="Position" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="MicroplaneDegenerationPoint" />
+        <xs:element minOccurs="0" ref="regionDefinition" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1533,6 +1534,7 @@
   <xs:element name="symmetric" type="xs:boolean" />
   <xs:element name="radius" type="xs:double" />
   <xs:element name="MPmaterial" type="xs:string" />
+  <xs:element name="regionDefinition" type="xs:string" />
 
   <xs:element name="MicroplaneDegenerationPoint">
     <xs:complexType>
@@ -1720,7 +1722,6 @@
   <xs:element name="PhaseData">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" ref="regionHeterogeneity" />
         <xs:element minOccurs="0" ref="inclusionPhase" />
         <xs:element minOccurs="0" ref="matrixPhase" />
         <xs:element minOccurs="0" ref="percentage" />
@@ -1728,6 +1729,7 @@
         <xs:element minOccurs="0" ref="aggregateDiameters" />
         <xs:element minOccurs="0" ref="fullerNumber" />
         <xs:element minOccurs="0" ref="percentageOfAreaPerDiameter" />
+        <xs:element minOccurs="0" ref="distribuctionOrder" />
         <xs:element minOccurs="0" ref="shapePhase" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -1735,7 +1737,6 @@
     </xs:complexType>
   </xs:element>
 
-  <xs:element name="regionHeterogeneity" type="xs:string" />
   <xs:element name="inclusionPhase" type="xs:string" />
   <xs:element name="matrixPhase" type="xs:string" />
   <xs:element name="percentage" type="xs:double" />
@@ -1743,6 +1744,7 @@
   <xs:element name="aggregateDiameters" type="xs:string" />
   <xs:element name="percentageOfAreaPerDiameter" type="xs:string" />
   <xs:element name="fullerNumber" type="xs:double" />
+  <xs:element name="distribuctionOrder" type="xs:integer" />
   
     <xs:element name="shapePhase">
     <xs:complexType>

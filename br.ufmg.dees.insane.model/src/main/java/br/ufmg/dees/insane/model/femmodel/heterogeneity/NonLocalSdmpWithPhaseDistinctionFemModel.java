@@ -32,9 +32,8 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalHeterogene
       // initializing the model
       this.initFemModel();
       long tempoInicial = System.currentTimeMillis();
-      initHeteroneity();
+      initHeterogeneity();
       System.out.println("o metodo executou em " + (System.currentTimeMillis() - tempoInicial));
-      System.exit(0);
       setUpNonLocalDegenerations();
       setUpNonLocalDataManager();
     }
@@ -42,9 +41,9 @@ public class NonLocalSdmpWithPhaseDistinctionFemModel extends NonLocalHeterogene
 	  /**
 	   * Init Heterogeneity
 	   */
-    private void initHeteroneity() {
+    private void initHeterogeneity() {
 			sdmpDataManager = new SdmpDataManager(this);     
-			sdmpDataManager.initPhases3(this.getPhases());
+			sdmpDataManager.initPhases2(this.getPhases());
 	  }
 	  
     /**

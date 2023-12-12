@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -47,47 +48,64 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
   }
   
   @Override
-  public void update(Observable o, Object arg) {
-    
-    if (solution instanceof StaticEquilibriumPath) {
-	    	 
-        
-    File newdirPath = new File(path);
-    if (newdirPath.mkdir()) {
-        // TODO
-    }
-        
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");	
-    	
-    this.setNodeTXTPrintingLoadFactorVsDisplacement(((StaticEquilibriumPath) this.getSolution()).getNodeTXTPrintingLoadFactorVsDisplacement());
-    this.setDirectionTXTPrintingLoadFactorVsDisplacement(((StaticEquilibriumPath) this.getSolution()).getDirectionTXTPrintingLoadFactorVsDisplacement());
-    
-    //saving LoadFactor vs Displacement
-    if(this.getNodeForTXTPrintingLoadFactorVsDisplacement()!=null) {
-   	      String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacementTxt";
-   	      String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + " - LoadFactorVsDisplacementTxt" + File.separator + fileName;
-   	      File newdir3 = new File(path_1);
-   	      File newdir4 = new File(path_2);
- 	          ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
- 	          ListIterator<String> directions = this.getDirectionNodeForTXTPrintingLoadFactorVsDisplacement()
+  public void update(Observable o, Object arg) {	  
+	  
+		if (solution instanceof StaticEquilibriumPath) {
+
+			File newdirPath = new File(path);
+			if (newdirPath.mkdir()) {
+				// TODO
+			}
+
+			DecimalFormat fmt = new DecimalFormat();
+			fmt.applyPattern("000");
+
+			this.setNodeTXTPrintingLoadFactorVsDisplacement(
+					((StaticEquilibriumPath) this.getSolution()).getNodeTXTPrintingLoadFactorVsDisplacement());
+			this.setDirectionTXTPrintingLoadFactorVsDisplacement(
+					((StaticEquilibriumPath) this.getSolution()).getDirectionTXTPrintingLoadFactorVsDisplacement());
+
+			// saving LoadFactor vs Displacement
+			if (this.getNodeForTXTPrintingLoadFactorVsDisplacement() != null) {
+				String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS"
+						+ " - LoadFactorVsDisplacementTxt";
+				String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS"
+						+ " - LoadFactorVsDisplacementTxt" + File.separator + fileName;
+				File newdir3 = new File(path_1);
+				File newdir4 = new File(path_2);
+				ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
+				ListIterator<String> directions = this.getDirectionNodeForTXTPrintingLoadFactorVsDisplacement()
 						.listIterator();
 				while (nodes.hasNext()) {
 					String currentNode = nodes.next();
 					String currentDirection = directions.next();
-	    	        if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-	        	        if (newdir3.mkdir()) {
-	        	            // TODO
-	        	        }
+					if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+						if (newdir3.mkdir()) {
+							// TODO
+						}
 						if (newdir4.mkdir()) {
 							// TODO
-						} 
-						fileLoadFactorVsDisplacementHeader(path_2 + File.separator + "Node " + currentNode + " - Direction " + currentDirection  + ".txt");
-	    	        }
-	    	        fileLoadFactorVsDisplacement(path_2 + File.separator + "Node " + currentNode + " - Direction " + currentDirection  + ".txt",currentNode,currentDirection);  
+						}
+						fileLoadFactorVsDisplacementHeader(path_2 + File.separator + "Node " + currentNode
+								+ " - Direction " + currentDirection + ".txt");
+					}
+					fileLoadFactorVsDisplacement(path_2 + File.separator + "Node " + currentNode + " - Direction "
+							+ currentDirection + ".txt", currentNode, currentDirection);
 				}
-    }
-    }
+				
+				// Printing materials from degenerations
+				if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+					if (model.getAnalysisType()!=null) {
+						if (model.getAnalysisType().equals("Heterogeneity")){
+							 printPointsMaterial(model,path_2 + File.separator + fileName + " - ");
+				    	  }
+					 }
+				}
+				
+				
+			}
+			
+		}
     
   }
   
@@ -197,6 +215,46 @@ private void fileLoadFactorVsDisplacement(String pathAux, String node, String di
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-}    
+}   
+
+private static void printPointsMaterial(Model model, String path) {
+
+	String Escrita;
+
+	try {
+		int numMaterials = model.getMaterialsList().size();
+		for (int l = 0; l < numMaterials; l++) {
+			String materialString = model.getMaterialsList().get(l).getLabel();
+			String extension = ".txt";
+			BufferedWriter bw = new BufferedWriter(new FileWriter(path.concat(materialString.concat(extension))));
+			bw.write("x    y    z\n");
+			int numElements = model.getNumberOfElements();
+			for (int i = 0; i < numElements; i++) {
+				int numDgsperElement = model.getElementsList().get(i).getDegenerations().size();
+				for (int j = 0; j < numDgsperElement; j++) {
+					if (model.getElementsList().get(i).getDegenerations().get(j).getMaterial().getLabel()
+							.equals(materialString)) {
+						Escrita = String.valueOf(model.getElementsList().get(i).getDegenerations().get(j)
+								.getRepresentation().getCartesianCoords().getX());
+						bw.write(Escrita);
+						bw.write("    ");
+						Escrita = String.valueOf(model.getElementsList().get(i).getDegenerations().get(j)
+								.getRepresentation().getCartesianCoords().getY());
+						bw.write(Escrita);
+						bw.write("    ");
+						Escrita = String.valueOf(model.getElementsList().get(i).getDegenerations().get(j)
+								.getRepresentation().getCartesianCoords().getZ());
+						bw.write(Escrita);
+						bw.newLine();
+					}
+				}
+			}
+			bw.close();
+		}
+	} catch (IOException e) {
+		e.printStackTrace();
+	}
+
+}
 
 }

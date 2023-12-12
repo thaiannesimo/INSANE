@@ -1388,14 +1388,20 @@ public class SdmpDataManager extends ModelDataManager {
 				// Get a random element
 				int randomElm = random.nextInt(numberElms);
 				// Get a random degeneration
-
+		
 				// Checking if the drawn element is in the Section that can have a draw, where
 				// the aggregates can be assigned. If not, go back and do a new draw.
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getRegionDefinition().equals("Heterogeneity")) {
+					continue;
+				}
+				
+				// Checking if the drawn element is in the Section that can have a draw, where
+				// the aggregates can be assigned. If not, go back and do a new draw.
+				if(currentPhase.getMatrixPhase().equals("All")) {
 				}
 				else {
 					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-							.equals(currentPhase.getRegionHeterogeneity()))) {
+							.equals(currentPhase.getMatrixPhase()))) {
 						continue;
 					}
 				}
@@ -1480,7 +1486,7 @@ public class SdmpDataManager extends ModelDataManager {
 		}
 
 		// Printing of results. Need to change method path on other computers
-		printPointsMaterial2(this.getModel());
+		//printPointsMaterial2(this.getModel());
 
 	}
 
@@ -1489,12 +1495,22 @@ public class SdmpDataManager extends ModelDataManager {
 	 * region
 	 */
 	public void initPhases2(ArrayList<PhaseData> phases) {
-	
-		ListIterator<PhaseData> itPhases = phases.listIterator();
-		while (itPhases.hasNext()) {
-			PhaseData currentPhase = itPhases.next();
 
+		int countDistribuctionOrder = 1;
+		
+		ListIterator<PhaseData> itPhases1 = phases.listIterator();
+		while (itPhases1.hasNext()) {
+		
+		itPhases1.next();
 			
+		ListIterator<PhaseData> itPhases2 = phases.listIterator();
+		while (itPhases2.hasNext()) {
+			PhaseData currentPhase = itPhases2.next();
+			
+			if(countDistribuctionOrder == currentPhase.getDistribuctionOrder()) {
+
+		    countDistribuctionOrder++;
+				
 			ListIterator<Degeneration> degs = this.getModel().getDegenerationsList().listIterator();		
 			Degeneration degReference = null;
 			
@@ -1526,14 +1542,20 @@ public class SdmpDataManager extends ModelDataManager {
 				// Get a random element
 				int randomElm = random.nextInt(numberElms);
 				// Get a random degeneration
+				
+				// Checking if the drawn element is in the Section that can have a draw, where
+				// the aggregates can be assigned. If not, go back and do a new draw.
+				if(!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getRegionDefinition().equals("Heterogeneity"))) {
+					continue;
+				}
 
 				// Checking if the drawn element is in the Section that can have a draw, where
 				// the aggregates can be assigned. If not, go back and do a new draw.
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(currentPhase.getMatrixPhase().equals("All")) {
 				}
 				else {
 					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-							.equals(currentPhase.getRegionHeterogeneity()))) {
+							.equals(currentPhase.getMatrixPhase()))) {
 						continue;
 					}
 				}
@@ -1577,7 +1599,7 @@ public class SdmpDataManager extends ModelDataManager {
 						Degeneration current = elmDgs.next();
 						if (currentPhase.getShapePhase().inShapePhase(randomDgchosen, current, d1)) {
 							boolean verifyDg;
-							if(currentPhase.getRegionHeterogeneity().equals("All")) {
+							if(currentPhase.getMatrixPhase().equals("All")) {
 								verifyDg = current.getOriginalLabel().equals(currentPhase.getInclusionPhase());
 								if (verifyDg) {
 									oktoput = false;
@@ -1585,7 +1607,7 @@ public class SdmpDataManager extends ModelDataManager {
 								}
 							}
 							else {
-								verifyDg = current.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
+								verifyDg = current.getOriginalLabel().equals(currentPhase.getMatrixPhase());
 								if (!verifyDg) {
 									oktoput = false;
 									continue;
@@ -1619,9 +1641,11 @@ public class SdmpDataManager extends ModelDataManager {
 				d1 = diametersIterator.next();
 			}
 		}
+		}
+		}
 
 		// Printing of results. Need to change method path on other computers
-		printPointsMaterial2(this.getModel());
+		//printPointsMaterial2(this.getModel());
 
 	}
 
@@ -1672,11 +1696,17 @@ public class SdmpDataManager extends ModelDataManager {
 	
 				// Checking if the drawn element is in the Section that can have a draw, where
 				// the aggregates can be assigned. If not, go back and do a new draw.
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getRegionDefinition().equals("Heterogeneity")) {
+					continue;
+				}
+				
+				// Checking if the drawn element is in the Section that can have a draw, where
+				// the aggregates can be assigned. If not, go back and do a new draw.
+				if(currentPhase.getMatrixPhase().equals("All")) {
 				}
 				else {
 					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-							.equals(currentPhase.getRegionHeterogeneity()))) {
+							.equals(currentPhase.getMatrixPhase()))) {
 						continue;
 					}
 				}
@@ -1721,7 +1751,7 @@ public class SdmpDataManager extends ModelDataManager {
 						Degeneration current = elmDgs.next();
 						if (currentPhase.getShapePhase().inShapePhase(randomDgchosen, current, d1)) {
 							boolean verifyDg;
-							if(currentPhase.getRegionHeterogeneity().equals("All")) {
+							if(currentPhase.getMatrixPhase().equals("All")) {
 								verifyDg = current.getOriginalLabel().equals(currentPhase.getInclusionPhase());
 								if (verifyDg) {
 									oktoput = false;
@@ -1729,7 +1759,7 @@ public class SdmpDataManager extends ModelDataManager {
 								}
 							}
 							else {
-								verifyDg = current.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
+								verifyDg = current.getOriginalLabel().equals(currentPhase.getMatrixPhase());
 								if (!verifyDg) {
 									oktoput = false;
 									continue;
@@ -1754,26 +1784,15 @@ public class SdmpDataManager extends ModelDataManager {
 						Degeneration current = elmDgs.next();
 						if (currentPhase.getShapePhase().inShapePhase(randomDgchosen, current, d1)) {
 							boolean verifyDg;
-							if(currentPhase.getRegionHeterogeneity().equals("All")) {
-								verifyDg = current.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
-								if (verifyDg) {
-									degListTagElementDiameter.add(elms4.nextIndex() - 1);
-									degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
-								}
-							}
-							else {
-								verifyDg = current.getOriginalLabel().equals(currentPhase.getRegionHeterogeneity());
-								if (verifyDg) {
-									degListTagElementDiameter.add(elms4.nextIndex() - 1);
-									degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
-								}
+							verifyDg = current.getOriginalLabel().equals(currentPhase.getMatrixPhase());
+							if (verifyDg) {
+								degListTagElementDiameter.add(elms4.nextIndex() - 1);
+								degListTagPositioninElementDiameter.add(elmDgs.nextIndex() - 1);
 							}
 						}
 					}	
 				}
 			    }
-			    
-			    
 			    
 				if (!oktoput) {
 					continue;
@@ -1796,7 +1815,7 @@ public class SdmpDataManager extends ModelDataManager {
 		}
 	
 		// Printing of results. Need to change method path on other computers
-		printPointsMaterial2(this.getModel());
+		//printPointsMaterial2(this.getModel());
 	
 	}
 
@@ -1850,11 +1869,11 @@ public class SdmpDataManager extends ModelDataManager {
 	
 				// Checking if the drawn element is in the Section that can have a draw, where
 				// the aggregates can be assigned. If not, go back and do a new draw.
-				if(currentPhase.getRegionHeterogeneity().equals("All")) {
+				if(currentPhase.getMatrixPhase().equals("All")) {
 				}
 				else {
 					if (!(this.getModel().getElementsList().get(randomElm).getDegenerations().get(0).getOriginalLabel()
-							.equals(currentPhase.getRegionHeterogeneity()))) {
+							.equals(currentPhase.getMatrixPhase()))) {
 						continue;
 					}
 				}
@@ -1952,7 +1971,7 @@ public class SdmpDataManager extends ModelDataManager {
 		}
 	
 		// Printing of results. Need to change method path on other computers
-		printPointsMaterial3D(this.getModel());
+		//printPointsMaterial3D(this.getModel());
 	
 	}
 
@@ -2561,7 +2580,7 @@ public class SdmpDataManager extends ModelDataManager {
 
 		boolean outDomain = false;
 
-		/*
+		
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);
 		p1.setY(0.0);
@@ -2586,8 +2605,9 @@ public class SdmpDataManager extends ModelDataManager {
 		p6.setX(0.0);
 		p6.setY(500.0);
 		p6.setZ(0.0);
-		*/
 		
+		
+		/*
 		IPoint3d p1 = new IPoint3d();
 		p1.setX(0.0);
 		p1.setY(0.0);
@@ -2604,7 +2624,8 @@ public class SdmpDataManager extends ModelDataManager {
 		p4.setX(0.0);
 		p4.setY(80.0);
 		p4.setZ(0.0);
-
+		*/
+		
 		if (intersection(center, d1, p1, p2)) {
 			outDomain = true;
 			return outDomain;
@@ -2619,8 +2640,6 @@ public class SdmpDataManager extends ModelDataManager {
 			outDomain = true;
 			return outDomain;
 		}
-
-		/*
 		
 		if (intersection(center, d1, p4, p5)) {
 			outDomain = true;
@@ -2631,8 +2650,6 @@ public class SdmpDataManager extends ModelDataManager {
 			outDomain = true;
 			return outDomain;
 		}
-
-		*/
 
 		if (intersection(center, d1, p4, p1)) {
 			outDomain = true;

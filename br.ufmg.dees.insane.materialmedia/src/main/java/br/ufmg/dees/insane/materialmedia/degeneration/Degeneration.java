@@ -138,7 +138,7 @@ public abstract class Degeneration implements Serializable {
 
   /** The form Factor in Y direction. */
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
-  
+    
   //BEGIN_CHANGE
   public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
   //END_CHANGE
@@ -153,6 +153,9 @@ public abstract class Degeneration implements Serializable {
 
   /** The original label of this Degeneration. */
   private String originalLabel;
+  
+  /** The region definition of this Degeneration. */
+  private String regionDefinition;
 
   /** The point which represents this Degeneration. */
   private Representation representation;
@@ -200,8 +203,25 @@ public abstract class Degeneration implements Serializable {
   public void setOriginalLabel(String a) {
     this.originalLabel = a;
   }
-
+  
   /**
+   * Returns the RegionDefinition of this Degeneration.
+   * @return The RegionDefinition of this Degeneration.
+   */
+
+  public String getRegionDefinition() {
+	return regionDefinition;
+  }
+  
+  /**
+   * Sets the RegionDefinition of this Degeneration.
+   * @param regionDefinition The RegionDefinition of this Degeneration.
+   */
+  public void setRegionDefinition(String regionDefinition) {
+	this.regionDefinition = regionDefinition;
+  }
+
+/**
    * Returns the representation of this Degeneration.
    * @return Returns the representation of this Degeneration.
    */
