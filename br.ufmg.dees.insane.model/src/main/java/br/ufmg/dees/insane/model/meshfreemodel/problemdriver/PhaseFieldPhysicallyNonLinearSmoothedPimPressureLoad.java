@@ -148,35 +148,24 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad extends PhaseF
 public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
   
   //The general support domain of the smoothing domain
-  SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
   
   int sizeOfResidualVector = generalSd.getNodesList().size();
-  IVector ePressureLoad = new IVector(2*sizeOfResidualVector);
-
-  // Phase-Field maior que 0.1
-  //double[] PfTest = new double[2*sizeOfResidualVector];
-  //PfTest = this.getAdditionalStateVariables(generalSd);
-  //IVector Copia = new IVector(PfTest);
-  //if (Copia.getMax()>0.1) { 
+    IVector ePressureLoad = new IVector(2*sizeOfResidualVector);
 
   //The shape functions
-  IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
+    IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
   
   //The matrix of nodal coordinates
-  IMatrix coords = generalSd.getLocalCartesianNodalCoordsMatrix();
+    IMatrix coords = generalSd.getLocalCartesianNodalCoordsMatrix();
   
   // Mounting the shape Functions
-  AnalysisModel analysisModel = generalSd.getAnalysisModel();
-  IVector shapeFunction = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeShapeFunctions(shape,coords);
+    AnalysisModel analysisModel = generalSd.getAnalysisModel();
+    IVector shapeFunction = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeShapeFunctions(shape,coords);
   
-  IVector def = this.calculatesPfDeformations(smoothDom);
-  IVector nablaPhi = this.getReducedPhaseFieldDeformations(analysisModel, def);
+    IVector def = this.calculatesPfDeformations(smoothDom);
+    IVector nablaPhi = this.getReducedPhaseFieldDeformations(analysisModel, def);
   
-      double norm = nablaPhi.norm();
-  
-      if (!(norm==0)) {
-        nablaPhi.scale(1/norm);
-      }
       
       IVector dirX = shapeFunction.scale2(nablaPhi.getElement(0));
       IVector dirY = shapeFunction.scale2(nablaPhi.getElement(1));
@@ -190,14 +179,12 @@ public IVector getSdPressureLoad(SmoothingDomain smoothDom) throws Exception {
       //The integration factor
       double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
           null, generalSd.getDegeneration().getGeometricProperties());
-      
+
       //The smoothing area
       double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
       
       dirXY.scale(smoothingArea * intFactor);
       ePressureLoad.add(dirXY);
-      
-  //} 
     
     ePressureLoad.scale(this.getPressureLoadValue());//Pressure
     ePressureLoad.scale(-1.0);

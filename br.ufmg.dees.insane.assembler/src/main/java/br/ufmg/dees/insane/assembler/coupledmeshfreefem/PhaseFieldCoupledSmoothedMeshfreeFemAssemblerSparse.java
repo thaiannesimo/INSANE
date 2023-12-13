@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -360,5 +361,17 @@ public class PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse extends PhaseFi
     return pressureLoad;
   }
   
+  public void setPressureLoadValue(Double value) throws Exception {
+    this.femAssembler.setPressureLoadValue(value);
+    ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) this.getModel().getProblemDriver()).setPressureLoadValue(value);
+  }
+  
+  public IVector getSelfWeight() throws Exception {
+    IVector selfWeight = this.femAssembler.getSelfWeight();
+    selfWeight.add(super.getSelfWeight());
+       
+    //IVector pressureLoad = super.getPressureLoad();
+    return selfWeight;
+  }
 
 }

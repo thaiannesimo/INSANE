@@ -45,7 +45,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	
 	@Override
 	public void init() throws Exception {
-		x = assembler.getXu();
+	    x = new IVector(assembler.getSizeOfXu());
+		  //x = assembler.getXu();
 	    initialX = x;
 	    dx = new IVector(x.getSize());
 	    dxp = new IVector(x.getSize());
@@ -62,10 +63,10 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	       
 	    r = new IVector(initialLoad);
 
-	    r.add(((PhaseFieldFemAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
+	    r.add(((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
 
 	    aux = new IVector(x.getSize()); //apply PressureLoad as ProportionalLoad
-	    aux.add(initialLoad,((PhaseFieldFemAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
+	    aux.add(initialLoad,((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
 	    this.setProportionalLoad(aux); //apply PressureLoad as ProportionalLoad 
 	    //r.scale(loadFactorTotal);
 	    
@@ -99,21 +100,24 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	    currentGlobalIteration = 1;
 	    
 	    for (int i = 0; i < numMaxIterations; i++) {
-	      //Converge displacement
+	      //Converge displacement (displacements for a unit pressure load)
 	      this.convergeDisplacements();
 	      if (!convResultDisp) {
 	        convResult = false;
 	        break;
 	      }
 	      
-	      // Volume of fracture due to pressure load
+	      // Volume of fracture due to unit pressure load
 	      Vfp = (((PhaseFieldFemAssembler) assembler).calculateVfp());
 	      
 	      // Update pressure
 	      Pressure = (FlowRate*loadFactorTotal)/Vfp;
+	      ProblemDriver probDriver = assembler.getModel().getProblemDriver();
+	      ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(Pressure);
 	      
 	      // Update displacement
 	      x = x.scale2(Pressure); //ERRADO!
+	      assembler.setXu(x);
 	      
 	      //Converge phase-field
 	      this.convergePhaseField();

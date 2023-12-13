@@ -187,4 +187,40 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
     return nablaPhi;
   }
   
+  
+ public IVector getElementSelfWeigth(Element e) throws Exception {
+    
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    Shape shape = e.getShape();
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    IVector eSW = new IVector(e.getNumberOfDegreesOfFreedom());
+    
+    while (gns.hasNext()) {
+
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      
+      IVector dirX = shapeFunction.scale2(0);
+      IVector dirY = shapeFunction.scale2(-1);
+      IVector dirXY = new IVector(dirX.getSize() + dirY.getSize());
+      
+      for (int i = 0; i < shapeFunction.getSize(); i++) {
+         dirXY.setElement(2*i, dirX.getElement(i));
+         dirXY.setElement(2*i+1, dirY.getElement(i));
+      }
+      
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        dirXY.scale(intFactor * weight * jac * coeff); //taking into account the thickness (volume integral)
+        eSW.add(dirXY);
+    }
+      eSW.scale(23520);
+      return eSW;
+  }
+  
 }

@@ -370,4 +370,10 @@ public class PhaseFieldMeshfreeAssembler extends MeshfreeAssembler implements Ph
     
   }
   
+  public IVector getSelfWeight() throws Exception{
+    IVector test = new IVector(this.getSizeOfXu());
+    return test;
+    
+  }
+  
 }

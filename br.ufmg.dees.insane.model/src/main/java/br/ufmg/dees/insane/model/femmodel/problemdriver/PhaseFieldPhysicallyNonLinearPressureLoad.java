@@ -153,12 +153,7 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		Shape shape = e.getShape();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		IVector ePressureLoad = new IVector(e.getNumberOfDegreesOfFreedom());
-		
-		// pf maior 0.1
-		//double[] PfTest = new double[e.getIncidence().size()];
-		//PfTest = this.getAdditionalStateVariables(e);
-		//IVector Copia = new IVector(PfTest);
-		//if (Copia.getMax()>0.1) {	
+
 		
 		while (gns.hasNext()) {
 
@@ -168,11 +163,6 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IVector def = calculatesPfGradients(e, degeneration, analysisModel);
 			IVector nablaPhi = getReducedPhaseFieldGradient(analysisModel, def);
-			
-			double norm = nablaPhi.norm();
-			if (!(norm==0)) {
-				nablaPhi.scale(1/norm);
-			}
 			
 			IVector dirX = shapeFunction.scale2(nablaPhi.getElement(0));
 			IVector dirY = shapeFunction.scale2(nablaPhi.getElement(1));
@@ -188,11 +178,8 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 		    double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		    double coeff = e.getElmCoefficient();
 		    dirXY.scale(intFactor * weight * jac * coeff); //taking into account the thickness (volume integral)
-//		    dirXY.scale(weight * jac * coeff); //not taking into account the thickness (area integral)
-			ePressureLoad.add(dirXY);
+		    ePressureLoad.add(dirXY);
 		}
-		
-		//}
 		
 		ePressureLoad.scale(getPressureLoadValue());//Pressure
 		ePressureLoad.scale(-1.0);

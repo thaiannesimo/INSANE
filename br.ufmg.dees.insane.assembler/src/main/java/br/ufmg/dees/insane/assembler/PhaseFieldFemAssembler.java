@@ -351,6 +351,15 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
     
     return pressureLoad;
   }
+  
+  public void setPressureLoadValue(Double value) throws Exception{
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    
+    while(elements.hasNext()) {
+      Element e = elements.next();
+      ((PhaseFieldPhysicallyNonLinearPressureLoad) e.getProblemDriver()).setPressureLoadValue(value);
+    }
+  }
 
 
 	public double calculateCrackLength() throws Exception{
@@ -387,4 +396,24 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
 		return volumeFp;
 
 	}
+	
+  public IVector getSelfWeight() throws Exception {
+    IVector sW = new IVector(this.getSizeOfXu());
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+
+    while (elements.hasNext()) {
+      Element e = elements.next();
+      int[] redEquations = this.getElementEquations(e);
+      IVector eSW = ((PhaseFieldPhysicallyNonLinear)e.getProblemDriver()).getElementSelfWeigth(e);
+         
+      for (int i = 0; i < e.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          sW.setElement(a - 1, sW.getElement(a - 1) + eSW.getElement(i));
+        }
+      }
+    }
+    
+    return sW;
+  }
 }
