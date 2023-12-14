@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunct
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;
@@ -47,7 +46,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class MazarsMaterial extends Material implements Damageable, Serializable {
+public class MazarsMaterial extends Material implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -191,68 +190,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
     ps.setElement(5, 5, g23);
 
     return ps;
-  }
-
-  /**
-   * Return an specified secant material properties.
-   * @param eps equivalente strain.
-   * @return an secant material properties
-   */
-  public double getDamage(double eps) {
-    double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
-    double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
-    double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
-    double w = 0;
-
-    if (eps > 0.0) {
-      if (eps <= ko) {
-        w = 0.0;
-      }
-      if (eps > ko) {
-        w = 1 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
-      }
-    }
-
-    if (eps < 0.0) {
-      w = 0.0;
-    }
-
-    if (eps == 0.0) {
-      w = 0.0;
-    }
-
-    return w;
-  }
-
-  /**
-   * Return an specified tangent material properties.
-   * @param eps equivalente strain.
-   * @return an tangent material properties
-   */
-  public double getInelasticModulus(double eps) {
-    double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
-    double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
-    double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
-    double w = 0;
-
-    if (eps > 0.0) {
-      if (eps <= ko) {
-        w = 0.0;
-      }
-      if (eps > ko) {
-        w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
-      }
-    }
-
-    if (eps < 0.0) {
-      w = 0.0;
-    }
-
-    if (eps == 0.0) {
-      w = 0.0;
-    }
-
-    return w;
   }
 
   /**

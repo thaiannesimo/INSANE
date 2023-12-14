@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -43,7 +42,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class MazarsModifiedDamage extends MazarsMaterial implements Damageable, Serializable {
+public class MazarsModifiedDamage extends MazarsMaterial implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
