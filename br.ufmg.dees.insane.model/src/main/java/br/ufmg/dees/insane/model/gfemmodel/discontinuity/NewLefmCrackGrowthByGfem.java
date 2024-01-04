@@ -2201,7 +2201,7 @@ public class NewLefmCrackGrowthByGfem {
     // this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
 
     // The change in direction angle is limited 15 degrees
-    double deltaThetaLimit = Math.toRadians(15);
+ //   double deltaThetaLimit = Math.toRadians(15);
 
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -2268,7 +2268,7 @@ public class NewLefmCrackGrowthByGfem {
           theta = value * (2 * Math.PI);
         }
 
-        if (firstOrLastPoint == 1) {
+/*        if (firstOrLastPoint == 1) {
           if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
             if (this.firstTheta0 >= 0) {
               if (theta > this.firstTheta0) {
@@ -2300,7 +2300,7 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
           }
-        }
+        }*/
 
         System.out.println("\nTheta (degrees) of " + pointName + ":  " + Math.toDegrees(theta));
 
