@@ -28,6 +28,10 @@ import org.hibernate.query.criteria.JpaCriteriaQuery;
 
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+import tech.tablesaw.api.DoubleColumn;
+import tech.tablesaw.api.IntColumn;
+import tech.tablesaw.api.StringColumn;
+import tech.tablesaw.api.Table;
 
 public class SqlToVtk {
 
@@ -63,13 +67,12 @@ public class SqlToVtk {
     vtk.setFiniteElementsListFromDb(elements);
 
     System.out.println("Reading element nodes");
-    List<ElementNodeDb> elementNodes = HibernateUtil.GetAllItems(session, ElementNodeDb.class);
+    Table elementNodes = GetElementNodesTable(session);
     
     List<StepDb> steps = HibernateUtil.GetAllItems(session, StepDb.class);
     for (StepDb step : steps) {
       System.out.println("Filling step " + step.getId());
       HashMap<String, Object> results = GetDatabaseResults(session, step, list);
-
       vtk.fillFemNodalResultsFromDb(results, step.getId(), elementNodes, nodes);
     }
     long endTime = System.currentTimeMillis();
@@ -90,8 +93,50 @@ public class SqlToVtk {
     }
     if (list.contains(GaussPointResult2DDb.class)) {
       List<GaussPointResult2DDb> result = GetResultsByStepIdAndClass(session, step.getId(), GaussPointResult2DDb.class);
-      results.put(GaussPointResult2DDb.class.getName(), result);
+      
+      String[] gpIds = new String[result.size()];
+      double[] x = new double[result.size()];
+      double[] y = new double[result.size()];
+      double[] z = new double[result.size()];
+      String[] elementIds = new String[result.size()];
+      double[] stressXX = new double[result.size()];
+      double[] stressYY = new double[result.size()];
+      double[] stressXY = new double[result.size()];
+      double[] strainXX = new double[result.size()];
+      double[] strainYY = new double[result.size()];
+      double[] strainXY = new double[result.size()];
+      for(int i = 0; i < result.size(); i++) {
+        var item = result.get(i);
+        gpIds[i] = item.getGaussPoint().getId();
+        x[i] = item.getGaussPoint().getX();
+        y[i] = item.getGaussPoint().getY();
+        z[i] = item.getGaussPoint().getZ();
+        elementIds[i] = item.getGaussPoint().getElement().getId();
+        stressXX[i] = item.getStress_xx();
+        stressYY[i] = item.getStress_yy();
+        stressXY[i] = item.getStress_xy();
+        strainXX[i] = item.getStrain_xx();
+        strainYY[i] = item.getStrain_yy();
+        strainXY[i] = item.getStrain_xy();
+      }
+      Table table = Table.create("IntegrationPoints")
+              .addColumns(
+                  StringColumn.create("integrationpoint_id", gpIds),
+                  DoubleColumn.create("x", x),
+                  DoubleColumn.create("y", y),
+                  DoubleColumn.create("z", z),
+                  StringColumn.create("element_id", elementIds),
+                  DoubleColumn.create("stress_xx", stressXX),
+                  DoubleColumn.create("stress_yy", stressYY),
+                  DoubleColumn.create("stress_xy", stressXY),
+                  DoubleColumn.create("strain_xx", strainXX),
+                  DoubleColumn.create("strain_yy", strainYY),
+                  DoubleColumn.create("strain_xy", strainXY)
+                  );
+      
+      results.put(GaussPointResult2DDb.class.getName(), table);
     }
+    
     return results;
   }
 
@@ -132,6 +177,23 @@ public class SqlToVtk {
     return classes;
   }
 
+  private static Table GetElementNodesTable(Session session) {
+    List<ElementNodeDb> elementNodes = HibernateUtil.GetAllItems(session, ElementNodeDb.class);
+    String[] elementId = new String[elementNodes.size()];
+    int[] nodeId = new int[elementNodes.size()];
+    for(int i = 0; i < elementNodes.size(); i++) {
+      var item = elementNodes.get(i);
+      elementId[i] = item.getElement().getId();
+      nodeId[i] = item.getNode().getId();
+    }
+    Table table = Table.create("ElementNodes")
+            .addColumns(
+                IntColumn.create("node_id", nodeId),
+                StringColumn.create("element_id", elementId)
+                );
+    return table;
+  }
+  
   private static String readFile() {
     fileChooser = new JFileChooser();
     fileChooser.requestFocus();

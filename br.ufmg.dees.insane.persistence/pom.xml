@@ -182,6 +182,29 @@
 	    <artifactId>hibernate-community-dialects</artifactId>
 	    <version>6.2.7.Final</version>
 	</dependency>
+	
+		<!-- https://mvnrepository.com/artifact/tech.tablesaw/tablesaw-core -->
+	<dependency>
+	    <groupId>tech.tablesaw</groupId>
+	    <artifactId>tablesaw-core</artifactId>
+	    <version>0.43.1</version>
+	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-api</artifactId>
+	    <version>2.1.0-alpha1</version>
+	</dependency>
+
+   <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-log4j12</artifactId>
+	    <version>2.1.0-alpha1</version>
+	    <type>pom</type>
+	    <scope>test</scope>
+	</dependency>
 
   </dependencies>
 

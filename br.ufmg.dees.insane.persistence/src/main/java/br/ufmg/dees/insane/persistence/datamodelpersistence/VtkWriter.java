@@ -5,14 +5,14 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.apache.poi.ss.formula.functions.T;
+import tech.tablesaw.api.Row;
+import tech.tablesaw.api.StringColumn;
+import tech.tablesaw.api.Table;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
@@ -457,66 +457,60 @@ public class VtkWriter {
    * @param analysisModel The analysis model.
    */
   @SuppressWarnings({ "unchecked" })
-  private void fillExtrapolatedFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results, List<ElementNodeDb> elementNodes, List<NodeDb> nodes) {
+  private void fillExtrapolatedFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results, Table elementNodes, List<NodeDb> nodes) {
     ValuesExtrapolator ve = new ValuesExtrapolator(3);
     if(results.containsKey(GaussPointResult2DDb.class.getName())) {
-      List<GaussPointResult2DDb> gpResults = (List<GaussPointResult2DDb>) results.get(GaussPointResult2DDb.class.getName());
+      Table gpResults = (Table) results.get(GaussPointResult2DDb.class.getName());
       
       vtkDoubleArray vtkStressXX = new vtkDoubleArray();
-      vtkStressXX.SetNumberOfTuples(gpResults.size());
+      vtkStressXX.SetNumberOfTuples(gpResults.rowCount());
       vtkStressXX.SetName("Stress_xx");
       
       vtkDoubleArray vtkStrainXX = new vtkDoubleArray();
-      vtkStrainXX.SetNumberOfTuples(gpResults.size());
+      vtkStrainXX.SetNumberOfTuples(gpResults.rowCount());
       vtkStrainXX.SetName("Strain_xx");
       
       vtkDoubleArray vtkStressYY = new vtkDoubleArray();
-      vtkStressYY.SetNumberOfTuples(gpResults.size());
+      vtkStressYY.SetNumberOfTuples(gpResults.rowCount());
       vtkStressYY.SetName("Stress_yy");
       
       vtkDoubleArray vtkStrainYY = new vtkDoubleArray();
-      vtkStrainYY.SetNumberOfTuples(gpResults.size());
+      vtkStrainYY.SetNumberOfTuples(gpResults.rowCount());
       vtkStrainYY.SetName("Strain_yy");
       
       vtkDoubleArray vtkStressXY = new vtkDoubleArray();
-      vtkStressXY.SetNumberOfTuples(gpResults.size());
+      vtkStressXY.SetNumberOfTuples(gpResults.rowCount());
       vtkStressXY.SetName("Stress_xy");
       
       vtkDoubleArray vtkStrainXY = new vtkDoubleArray();
-      vtkStrainXY.SetNumberOfTuples(gpResults.size());
+      vtkStrainXY.SetNumberOfTuples(gpResults.rowCount());
       vtkStrainXY.SetName("Strain_xy");
       
       for(NodeDb node : nodes) {
         // Getting a stream of elements with current node
-        Stream<ElementDb> elementStream = elementNodes.stream()
-            .filter(i -> i.getNode() == node)
-            .map(i -> i.getElement());
-
-        // Getting gauss points of elements
-        List<GaussPointDb> gaussPoints = elementStream.map(i -> i.getGaussPoints())
-            .flatMap(List::stream)
-            .collect(Collectors.toList());
+        List<String> elementIds = (List<String>) elementNodes
+            .where(t -> t.intColumn("node_id").isEqualTo(node.getId()))
+            .column("element_id").asList();
+        // Getting gauss points results
+        Table values = gpResults.where(t -> t.stringColumn("element_id").isIn(elementIds));
         
         // Defining interest point
         IPoint3d ip = new IPoint3d(node.getX(), node.getY(), node.getZ());
         
         // Defining interpolation points and values
-        IPoint3d[] points = new IPoint3d[gaussPoints.size()];
-        IMatrix pointValues = new IMatrix(gaussPoints.size(), 6);
-        for(int i = 0; i < gaussPoints.size(); i++) {
-          GaussPointDb gaussPoint = gaussPoints.get(i);
-          IPoint3d point3d = new IPoint3d(gaussPoint.getX(), gaussPoint.getY(), gaussPoint.getZ());
-          GaussPointResult2DDb gaussPointResult = gpResults.stream()
-              .filter(r -> r.getGaussPoint().getId() == gaussPoint.getId())
-              .collect(Collectors.toList()).get(0);
+        IPoint3d[] points = new IPoint3d[values.rowCount()];
+        IMatrix pointValues = new IMatrix(values.rowCount(), 6);
+        for(int i = 0; i < values.rowCount(); i++) {
+          Row row = values.row(i);
+          IPoint3d point3d = new IPoint3d(row.getDouble("x"), row.getDouble("y"), row.getDouble("z"));
           points[i] = point3d;
-          pointValues.setElement(i, 0, gaussPointResult.getStress_xx());
-          pointValues.setElement(i, 1, gaussPointResult.getStrain_xx());
-          pointValues.setElement(i, 2, gaussPointResult.getStress_yy());
-          pointValues.setElement(i, 3, gaussPointResult.getStrain_yy());
-          pointValues.setElement(i, 4, gaussPointResult.getStress_xy());
-          pointValues.setElement(i, 5, gaussPointResult.getStrain_xy());
-        }      
+          pointValues.setElement(i, 0, row.getDouble("stress_xx"));
+          pointValues.setElement(i, 1, row.getDouble("stress_yy"));
+          pointValues.setElement(i, 2, row.getDouble("stress_xy"));
+          pointValues.setElement(i, 3, row.getDouble("strain_xx"));
+          pointValues.setElement(i, 4, row.getDouble("strain_yy"));
+          pointValues.setElement(i, 5, row.getDouble("strain_xy"));
+        }
         
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));
         IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
@@ -666,23 +660,25 @@ public class VtkWriter {
    * @param analysisModel The analysis model.
    * @param step The current step.
    */
-  public void fillFemNodalResultsFromDb(HashMap<String, Object> results, int step, List<ElementNodeDb> elementNodes, List<NodeDb> nodes) {
+  public void fillFemNodalResultsFromDb(HashMap<String, Object> results, int step, Table elementNodes, List<NodeDb> nodes) {
     vtkPolyData femPolyData = new vtkPolyData();
     femPolyData.SetPoints(this.nodesList);
     femPolyData.SetPolys(this.elementsList);
     long t0 = System.currentTimeMillis();
     this.fillFemNodalFieldResultsFromDb(femPolyData, results);
     long t1 = System.currentTimeMillis();
-    System.out.println("Filling nodal results: " + (t1 - t0)/1000 + " seconds.");
+    System.out.println("Filling nodal results: " + (t1 - t0) + " ms.");
     t0 = System.currentTimeMillis();
     this.fillExtrapolatedFemNodalFieldResultsFromDb(femPolyData, results, elementNodes, nodes);
     t1 = System.currentTimeMillis();
-    System.out.println("Filling extrapolated nodal results: " + (t1 - t0)/1000 + " seconds.");
+    System.out.println("Filling extrapolated nodal results: " + (t1 - t0) + " ms.");
     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();
-
+    t0 = System.currentTimeMillis();
     writer.SetFileName(this.vtkPath + File.separator + "field-variables" + File.separator + this.rootName + "-step-" + step + ".vtp");
     writer.AddInputDataObject(femPolyData);
     writer.Write();
+    t1 = System.currentTimeMillis();
+    System.out.println("Writing vtk files: " + (t1 - t0) + " ms.");
   }
 
   /**
