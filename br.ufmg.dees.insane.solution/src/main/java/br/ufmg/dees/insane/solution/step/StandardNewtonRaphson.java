@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCohesiveCrackSurface;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
@@ -82,6 +84,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected ToleranceControl toleranceControl = new ToleranceControl(false);
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
+ 
+  protected double previousLoadFactor;
 
   protected int stepCount = 0;
   
@@ -171,6 +175,24 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       }
       
       this.assignStepState(lf);
+      
+      /*System.out.println("");
+      System.out.println("===================================================================");
+      System.out.println("Load factor = " + lf + " at step " + this.stepCount + " iteration " + this.getCurrentIteration());
+      System.out.println("===================================================================");
+      System.out.println("");
+      ProblemDriver pD = assembler.getModel().getProblemDriver();
+      if (pD instanceof GFemPhysicallyNonLinearForCohesiveCrackSurface) {
+        if (this.getCurrentIteration() == 1) {
+          this.previousLoadFactor = lf;
+          ((GFemPhysicallyNonLinearForCohesiveCrackSurface) pD).setUseSecantTangentConstitutiveModel(false);
+        } else {
+          if (lf * this.previousLoadFactor < 0) {
+            ((GFemPhysicallyNonLinearForCohesiveCrackSurface) pD).setUseSecantTangentConstitutiveModel(true);
+          } 
+          this.previousLoadFactor = lf;
+        }
+      } */
       
       //compute Q
       this.residue();

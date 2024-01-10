@@ -232,7 +232,6 @@ public class SignEnrichment3D extends EnrichmentType {
    * @param pointIsAbove the value for the provided point position: above or below the surface discontinuity
    * @return The enrichment multipliers for a point located on the surface discontinuity.
    */
-  @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber, int pointIsAbove) {
     // TODO Auto-generated method stub
@@ -520,7 +519,11 @@ public class SignEnrichment3D extends EnrichmentType {
       }
 
       double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
       double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
 
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
@@ -529,7 +532,7 @@ public class SignEnrichment3D extends EnrichmentType {
       int counter = this.polynomialEnrichmentDegree - 1;
       
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double xDev1 = currentFctValue * exponent * Math.pow((1 / h), exponent) * Math.pow((a - xi), (exponent - 1));
+        double xDev1 = currentFctValue * exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
         double xDev2 = 0;
         double xDev3 = 0;
         xDerivedMult.add(xDev1);
@@ -640,8 +643,12 @@ public class SignEnrichment3D extends EnrichmentType {
         }
       }
       
+      double a = naturalCoordsInGlobalCoords.getElement(0);
       double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+      double xi = currentNode.getX();
       double yi = currentNode.getY();
+      double zi = currentNode.getZ();
 
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
@@ -651,7 +658,7 @@ public class SignEnrichment3D extends EnrichmentType {
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
         double yDev1 = 0;
-        double yDev2 = currentFctValue * exponent * Math.pow((1 / h), exponent) * Math.pow((b - yi), (exponent - 1));
+        double yDev2 = currentFctValue * exponent * (1 / h) * Math.pow((b - yi) / h, (exponent - 1));
         double yDev3 = 0;
         yDerivedMult.add(yDev1);
         yDerivedMult.add(yDev2);
@@ -761,7 +768,11 @@ public class SignEnrichment3D extends EnrichmentType {
         }
       }
 
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
       double c = naturalCoordsInGlobalCoords.getElement(2);
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
       double zi = currentNode.getZ();
 
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
@@ -773,7 +784,7 @@ public class SignEnrichment3D extends EnrichmentType {
       for (int contParameter = 0; contParameter < counter; contParameter++) {
         double zDev1 = 0;
         double zDev2 = 0;
-        double zDev3 = currentFctValue * exponent * Math.pow((1 / h), exponent) * Math.pow((c - zi), (exponent - 1));
+        double zDev3 = currentFctValue * exponent * (1 / h) * Math.pow((c - zi) / h, (exponent - 1));
         zDerivedMult.add(zDev1);
         zDerivedMult.add(zDev2);
         zDerivedMult.add(zDev3);
@@ -927,6 +938,10 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
+      if (h < 0) {
+        System.out.println(" SCALING FACTOR NEGATIVE!!!= " + h);
+      }
+      
       int exponent = this.polynomialEnrichmentDegree - 1;
       int counter = this.polynomialEnrichmentDegree - 1;
 
@@ -937,6 +952,9 @@ public class SignEnrichment3D extends EnrichmentType {
         multipliers.add(mult1);
         multipliers.add(mult2);
         multipliers.add(mult3);
+        //multipliers.add(0.0);
+        //multipliers.add(0.0);
+        //multipliers.add(0.0);
         exponent++;
       }
     }
@@ -1070,6 +1088,173 @@ public class SignEnrichment3D extends EnrichmentType {
         multipliers.add(mult1);
         multipliers.add(mult2);
         multipliers.add(mult3);
+        exponent++;
+      }
+    }
+    
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
+  /**
+   * Returns the enrichment multipliers for a provided point located on/above the cohesive surface discontinuity tip.
+   * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
+   * @param currentNode The current node
+   * @param element The element that owns the provided point
+   * @param elmLocalNumber The local number of the element that owns the provided point
+   * @return The enrichment multipliers for a point located on the cohesive surface discontinuity.
+   */
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTipAbove(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    double currentFctValue = 1.0;
+    
+    multipliers.add(currentFctValue);
+    
+    if (polynomialEnrichmentDegree >= 2) {
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
+
+      PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+      double h = scf.getDoublePointValue(0);
+      
+      int exponent = this.polynomialEnrichmentDegree - 1;
+      int counter = this.polynomialEnrichmentDegree - 1;
+
+      for (int contParameter = 0; contParameter < counter; contParameter++) {
+        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
+        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
+        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult1);
+        multipliers.add(mult2);
+        multipliers.add(mult3);
+        exponent++;
+      }
+    }
+    
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
+  /**
+   * Returns the enrichment multipliers for a provided point located on/below the cohesive surface discontinuity tip.
+   * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
+   * @param currentNode The current node
+   * @param element The element that owns the provided point
+   * @param elmLocalNumber The local number of the element that owns the provided point
+   * @return The enrichment multipliers for a point located on the cohesive surface discontinuity.
+   */
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTipBelow(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    double currentFctValue = 0.0;
+    
+    multipliers.add(currentFctValue);
+    
+    if (polynomialEnrichmentDegree >= 2) {
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
+
+      PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+      double h = scf.getDoublePointValue(0);
+      
+      int exponent = this.polynomialEnrichmentDegree - 1;
+      int counter = this.polynomialEnrichmentDegree - 1;
+
+      for (int contParameter = 0; contParameter < counter; contParameter++) {
+        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
+        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
+        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult1);
+        multipliers.add(mult2);
+        multipliers.add(mult3);
+        exponent++;
+      }
+    }
+    
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
+  /**
+   * Returns the enrichment multipliers for a provided point located on the surface discontinuity.
+   * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
+   * @param currentNode The current node
+   * @param element The element that owns the provided point
+   * @param elmLocalNumber The local number of the element that owns the provided point
+   * @param pointIsAbove the value for the provided point position: above or below the surface discontinuity
+   * @return The enrichment multipliers for a point located on the surface discontinuity.
+   */
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersForCohesiveCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber, int pointIsAbove) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+
+    double currentFctValue = (double) pointIsAbove ;
+
+    multipliers.add(currentFctValue);
+
+    if (polynomialEnrichmentDegree >= 2) {
+      double a = naturalCoordsInGlobalCoords.getElement(0);
+      double b = naturalCoordsInGlobalCoords.getElement(1);
+      double c = naturalCoordsInGlobalCoords.getElement(2);
+
+      double xi = currentNode.getX();
+      double yi = currentNode.getY();
+      double zi = currentNode.getZ();
+
+      PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+      double h = scf.getDoublePointValue(0);
+      
+      if (h < 0) {
+        System.out.println(" SCALING FACTOR NEGATIVE!!!= " + h);
+      }
+
+      int exponent = this.polynomialEnrichmentDegree - 1;
+      int counter = this.polynomialEnrichmentDegree - 1;
+
+      for (int contParameter = 0; contParameter < counter; contParameter++) {
+        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
+        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
+        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent); 
+        multipliers.add(mult1);
+        multipliers.add(mult2);
+        multipliers.add(mult3); 
+        //multipliers.add(0.0);
+        //multipliers.add(0.0);
+        //multipliers.add(0.0);
         exponent++;
       }
     }

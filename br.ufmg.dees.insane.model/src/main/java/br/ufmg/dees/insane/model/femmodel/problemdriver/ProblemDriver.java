@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCohesiveCrackSurface;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
@@ -647,6 +648,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(GFemPhysicallyNonLinearForCrackSurface.class.getSimpleName())) {
       return new GFemPhysicallyNonLinearForCrackSurface();
+    }
+    if (s.equals(GFemPhysicallyNonLinearForCohesiveCrackSurface.class.getSimpleName())) {
+      return new GFemPhysicallyNonLinearForCohesiveCrackSurface();
     }
     if (s.equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) {
       return new MicromorphicMediaPhysicallyNonLinear();

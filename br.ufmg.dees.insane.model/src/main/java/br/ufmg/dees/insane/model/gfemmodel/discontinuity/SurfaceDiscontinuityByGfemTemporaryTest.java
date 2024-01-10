@@ -5,6 +5,7 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import CGAL.Kernel.Point_3;
+import CGAL.Kernel.Segment_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Polyhedron_3.Polyhedron_3;
 
@@ -26,11 +27,17 @@ import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem.PolygonSignedArea;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
@@ -38,6 +45,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Vector;
 
 import vtk.vtkCell;
 import vtk.vtkGenericDataObjectReader;
@@ -671,6 +679,176 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
       System.out.println("The file " + filenameOut + " was created.");
     }
   }
+  
+  /**
+   * Computes the transformation of the local coordinates of a Gauss Point in a child triangle to global coordinates of the child triangle.
+   */
+  private static void testGaussPointCoordsLocalToGlobalChildTriangle() {
+    IMatrix crackCoords = new IMatrix(3, 3);
+    crackCoords.setElement(0, 0, 0.0); // coordinates of first triangle's vertex
+    crackCoords.setElement(0, 1, 0.0);
+    crackCoords.setElement(0, 2, 0.5);
+    crackCoords.setElement(1, 0, 5.0); // coordinates of second triangle's vertex
+    crackCoords.setElement(1, 1, 0.0);
+    crackCoords.setElement(1, 2, 5.0);
+    crackCoords.setElement(2, 0, 0.0); // coordinates of third triangle's vertex
+    crackCoords.setElement(2, 1, 5.0);
+    crackCoords.setElement(2, 2, 5.0);
+
+    // get the gauss point coordinates for a Triangular Area Gauss Point defined in global coordinate system
+    Shape feInterpol = new T3();
+    IntegrationPoint standardQuad = new TriangularAreaGaussPoint();
+    int nPoints = 3;
+    
+    for (int gpIndex = 0; gpIndex < nPoints; gpIndex++) {
+      List<Double> gpCoordsList = new ArrayList<Double>();
+      for (int j = 0; j < 2; j++) {
+        double gpCoord = standardQuad.getCoord(nPoints - 1, ((2 * gpIndex) + j));
+        gpCoordsList.add(gpCoord);
+      }
+      //double gpWeight = standardQuad.getWeight(nPoints - 1, gpIndex);
+     
+      // transform this Gauss point to the global coord : \sum{N_i*x_i}
+      double[] gpCoords = new double[2];
+      for (int j = 0; j < 2; j++) {
+        gpCoords[j] = gpCoordsList.get(j);
+      }
+
+      IVector ni = feInterpol.getShapeFunction(gpCoords, null);
+
+      double xAux = 0.0;
+      double yAux = 0.0;
+      double zAux = 0.0;
+
+      for (int k = 0; k < 3; k++) {
+        double xCrackCoord = crackCoords.getElement(k, 0);
+        double yCrackCoord = crackCoords.getElement(k, 1);
+        double zCrackCoord = crackCoords.getElement(k, 2);
+        xAux += ni.getElement(k) * xCrackCoord;
+        yAux += ni.getElement(k) * yCrackCoord;
+        zAux += ni.getElement(k) * zCrackCoord;
+      }
+      System.out.println("Gauss Point " + (gpIndex + 1) + " Global coords: " + xAux + ", " + yAux + ", " + zAux);
+    }
+    System.out.println();
+  }
+  
+  /**
+   * Computes the inverse map of the global coordinates of a Gauss Point in a child triangle to local coordinates of the parent triangle.
+   */
+  private static void testInverseMapGaussPointCoordsGlobalToLocalParentTriangle() {
+    // nodal coordinates of parent element
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double z1 = 0.0;
+    
+    double x2 = 10.0;
+    double y2 = 0.0;
+    double z2 = 2.0;
+    
+    double x3 = 0.0;
+    double y3 = 10.0;
+    double z3 = 4.0;
+    
+    // provided global coordinates of a Gauss Point in child triangle
+    double x = 2.5;
+    double y = 2.5;
+    double z = 1.5;
+    
+    double A  = (x2-x1)*(y3-y1)-(x3-x1)*(y2-y1);
+    double A1 = (x-x1)*(y3-y1)-(x3-x1)*(y-y1);
+    double A2 = (x2-x1)*(y-y1)-(x-x1)*(y2-y1);
+
+    double csi = A1 / A;
+    double eta = A2 / A;
+    
+    System.out.println("Gauss Point in local coords of triangle: " + csi + ", " + eta);
+    System.out.println();
+  }
+  
+  /**
+   * Computes the inverse map of the global coordinates of a Gauss Point in a child triangle to local coordinates of the parent tetrahedron.
+   */
+  private static void testInverseMapGaussPointCoordsGlobalToLocalParentTetrahedron() {
+    // nodal coordinates of parent element
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double z1 = 0.0;
+    double[] nd1 = new double[3];
+    nd1[0] = x1;
+    nd1[1] = y1;
+    nd1[2] = z1;
+    
+    double x2 = 10.0;
+    double y2 = 0.0;
+    double z2 = 0.0;
+    double[] nd2 = new double[3];
+    nd2[0] = x2;
+    nd2[1] = y2;
+    nd2[2] = z2;
+    
+    double x3 = 0.0;
+    double y3 = 10.0;
+    double z3 = 0.0;
+    double[] nd3 = new double[3];
+    nd3[0] = x3;
+    nd3[1] = y3;
+    nd3[2] = z3;
+    
+    double x4 = 0.0;
+    double y4 = 0.0;
+    double z4 = 10.0;
+    double[] nd4 = new double[3];
+    nd4[0] = x4;
+    nd4[1] = y4;
+    nd4[2] = z4;
+    
+    // provided global coordinates of a Gauss Point in child triangle
+    double x = 2.5;
+    double y = 2.5;
+    double z = 5.0;
+    
+    // transform the GP in global coordinates to local coordinates of parent tetrahedron (3D) element
+    double[] newGlobalIntegrationPoint = new double[3];
+    newGlobalIntegrationPoint[0] = x;
+    newGlobalIntegrationPoint[1] = y;
+    newGlobalIntegrationPoint[2] = z;
+    
+    IMatrix nodesCoords = new IMatrix(4, 3);
+    nodesCoords.setRow(0, nd1);
+    nodesCoords.setRow(1, nd2);
+    nodesCoords.setRow(2, nd3);
+    nodesCoords.setRow(3, nd4);
+    Shape shape = new Tetra4();
+    double[] newLocalIntegrationPoint = ((Tetra4) shape).cartesianCoordsToNaturalCoords(newGlobalIntegrationPoint, nodesCoords);
+    
+    double csi1 = newLocalIntegrationPoint[0];
+    double csi2 = newLocalIntegrationPoint[1];
+    double csi3 = newLocalIntegrationPoint[2];
+    double csi4 = newLocalIntegrationPoint[3];
+    
+    System.out.println("Gauss Point in local coords of tetrahedron: " + csi1 + ", " + csi2 + ", " + csi3 + ", " + csi4);
+  }
+  
+  private static void testGetLineAndPlaneIntersectionPoint() {
+    // Plane
+    Point_3 p = new Point_3(0, 0, 0);
+    Point_3 q = new Point_3(1, 0, 0);
+    Point_3 r = new Point_3(0, 1, 0);
+    Triangle_3 triangle = new Triangle_3(p, q, r);
+    Vector<Triangle_3> vecTriangles = new Vector<Triangle_3>();
+    vecTriangles.add(triangle);
+    
+    // Line
+    Point_3 a = new Point_3(0.2, 0.2, -1.0);
+    Point_3 b = new Point_3(0.3, 0.35, 0.8);
+    Segment_3 segment = new Segment_3(a, b);
+    
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    Point_3 intersectionPoint = geoHand.getLineAndPlaneIntersectionPoint(segment, vecTriangles);
+    
+    System.out.println("Intersection point coords: " + intersectionPoint.x() + ", " + intersectionPoint.y() + ", " + intersectionPoint.z());
+  }
 
   /**
    * The main method of this class.
@@ -695,9 +873,17 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testGetSurfacePointsInsideElement();
     
-    testGetCrackTipPointsInsideElement();
+    //testGetCrackTipPointsInsideElement();
     
     //purgeTrianglesAndWriteSurface();
+    
+    //testGaussPointCoordsLocalToGlobalChildTriangle();
+    
+    //testInverseMapGaussPointCoordsGlobalToLocalParentTriangle();
+    
+    //testInverseMapGaussPointCoordsGlobalToLocalParentTetrahedron();
+    
+    testGetLineAndPlaneIntersectionPoint();
   }
 
 }

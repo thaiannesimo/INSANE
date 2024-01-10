@@ -144,9 +144,10 @@ public class FemModel1DSurfaceDiscontinuityTip {
    * The unknown vertical displacement for each vertex located at the surface discontinuity tip is computed from the provided crack deflection angle psi,
    * according to Schöllmann criterion for the prediction of crack direction in 3D problem.
    * @param prescribedAdvance the prescribed crack front advance
+   * @param standardAdvance the standard crack front advance
    * @see MATTHIAS SCHÖLLMANN, HANS A. RICHARD, GUNTER KULLMER and MARKUS FULLAND, A new criterion for the prediction of crack development in multiaxially loaded structures, International Journal of Fracture 117: 129–141, 2002. 
    */
-  public void solve(double prescribedAdvance) {
+  public void solve(double prescribedAdvance, double standardAdvance) {
     IVector d = this.getUnknownDisplacements();
     double wMax = Double.NEGATIVE_INFINITY;
     for (int i = 0; i < d.getSize(); i++) {
@@ -159,16 +160,7 @@ public class FemModel1DSurfaceDiscontinuityTip {
     ListIterator<FemModel1DNode> nodes;
     double deltaAmin;
     if (prescribedAdvance == 0) {
-      deltaAmin = Double.POSITIVE_INFINITY;
-      nodes = this.nodes.listIterator();
-      while (nodes.hasNext()) {
-        FemModel1DNode node = nodes.next();
-        Vertex vertex = node.getVertex();
-        double deltaA = vertex.getPrescribedCrackFrontAdvance();
-        if (deltaA < deltaAmin) {
-          deltaAmin = deltaA;
-        }
-      }
+      deltaAmin = standardAdvance;
     } else {
       deltaAmin = prescribedAdvance;
     }

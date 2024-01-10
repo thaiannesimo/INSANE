@@ -374,14 +374,17 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = Math.log(dkappa1 / dinit);
-    double t11 = -(Math.pow(ft, 2.0) / gf) * Math.exp(-(ft / gf) * kappa);
+    double hs = -1.0;
+    if (dinit != 0) {
+      hs = -1.0 * Math.log(dkappa1 / dinit);
+    } 
+    double t11 = -1.0 * (Math.pow(ft, 2.0) / gf) * Math.exp(-1.0 * (ft / gf) * kappa);
     double t22 = dinit * Math.exp(hs * kappa);
     double t33 = dinit * Math.exp(hs * kappa);
     double u_s = e.getElement(1);
     double u_t = e.getElement(2);
-    double t21 = hs * dinit * Math.exp(hs * kappa) * u_s;
-    double t31 = hs * dinit * Math.exp(hs * kappa) * u_t;
+    double t21 = -1.0 * hs * dinit * Math.exp(hs * kappa) * u_s;
+    double t31 = -1.0 * hs * dinit * Math.exp(hs * kappa) * u_t;
     t.setElement(0, 0, t11);
     t.setElement(1, 1, t22);
     t.setElement(2, 2, t33);
@@ -400,8 +403,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double kappa = this.getKapa(cv);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = Math.log(dkappa1 / dinit);
-    double t11 = (ft / kappa) * Math.exp((-ft / gf) * kappa);
+    double hs = -1.0;
+    if (dinit != 0) {
+      hs = -1.0 * Math.log(dkappa1 / dinit);
+    }
+    double t11 = (ft / kappa) * Math.exp(-ft / (gf * kappa));
     double t22 = dinit * Math.exp(hs * kappa);
     double t33 = dinit * Math.exp(hs * kappa);
     t.setElement(0, 0, t11);
@@ -418,13 +424,13 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
    * @return IMatrix cElastic
    */
   public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    IMatrix t = new IMatrix(2, 2);
+    IMatrix t = new IMatrix(3, 3);
+    t.setZero();
     double a = Double.MAX_VALUE;
     double t11 = a;
     t.setElement(0, 0, t11);
-    t.setElement(0, 1, t11);
-    t.setElement(1, 0, t11);
     t.setElement(1, 1, t11);
+    t.setElement(2, 2, t11);
     return t;
   }
   
@@ -437,10 +443,13 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     double ft = ((ConcreteCohesiveCrack)mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
     double dinit = this.getInitialCrackShearStiffness(cv);
     double dkappa1 = this.getIntermediateCrackShearStiffness(cv);
-    double hs = Math.log(dkappa1 / dinit);
-    double t11 = 0.0;
-    double t22 = 0.0;
-    double t33 = 0.0;
+    double hs = -1.0;
+    if (dinit != 0) {
+      hs = -1.0 * Math.log(dkappa1 / dinit);
+    }
+    double t1 = 0.0;
+    double t2 = 0.0;
+    double t3 = 0.0;
     double u_n = e.getElement(0);
     double u_s = e.getElement(1);
     double u_t = e.getElement(2);
@@ -454,11 +463,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
       this.setKapa(providedKapa, cv);
     }
     
-    t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
-    t22 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;
-    t33 = dinit * Math.exp(hs * this.getKapa(cv)) * u_t;
+    t1 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+    t2 = dinit * Math.exp(hs * this.getKapa(cv)) * u_s;
+    t3 = dinit * Math.exp(hs * this.getKapa(cv)) * u_t;
 
-    DecimalFormat exp = new DecimalFormat("0.00E00");
+    /*DecimalFormat exp = new DecimalFormat("0.00E00");
     String result = "";
     result += " PROV ";
     result += exp.format(providedKapa);
@@ -466,11 +475,11 @@ public class CohesiveCrackConstitutiveModel3D_Wells_Sluys extends CohesiveCrackC
     result += exp.format(previousKapa);
     result += " KAPA ";
     result += exp.format(this.getKapa(cv));
-    System.out.print(result);
+    System.out.print(result); */
 
-    t.setElement(0, t11);
-    t.setElement(1, t22);
-    t.setElement(2, t33);
+    t.setElement(0, t1);
+    t.setElement(1, t2);
+    t.setElement(2, t3);
     
     this.setLocalCohesiveForces(t, cv);
 

@@ -83,6 +83,11 @@ public class Facet {
   private boolean isBoundaryFacet;
   
   /**
+   * The surface 3D that owns this facet.
+   */
+  private Surface3d mySurface3d;
+  
+  /**
    * The default constructor of the Facet class.
    */
   public Facet() {
@@ -319,6 +324,12 @@ public class Facet {
       IVector crossProduct = u.cross(v);
       double norm = crossProduct.norm();
       IVector normal = crossProduct.scaleVector(1.0 / norm);
+      if (this.mySurface3d != null) {
+        IVector globalNormal = this.mySurface3d.getGlobalSurfaceNormalVector();
+        if (globalNormal != null && normal.dot(globalNormal) < 0) {
+          normal.negate();
+        }
+      }
       this.setNormalVector(normal);
     } else {
       System.out.println("The facet has to be a triangle");
@@ -626,7 +637,7 @@ public class Facet {
   /**
    * Computes the normal, conormal and tangent vectors of this facet.
    */
-  public void computeMyLocalVectors() {
+  /*public void computeMyLocalVectors() {
     // normal vector
     IVector normal = this.getNormalVector();
     Vertex tipVertex = this.getMyVertices().get(0);
@@ -658,44 +669,48 @@ public class Facet {
     // tangent vector
     IVector tangent = normal.cross(conormal);
     this.setTangentlVector(tangent);
-  }
+  }*/
   
   /**
    * Computes the normal and tangent vectors of this facet when the global conormal vector is provided.
-   * @param globalConormal The provided global conormal vector
    */
-  public void computeMyLocalVectors(IVector globalConormal) {
+  public void computeMyLocalVectors() {
     // normal vector
     IVector normal = this.getNormalVector();
-    Vertex tipVertex = this.getMyVertices().get(0);
-    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
-    boolean foundTipVertex = false;
-    while (vertices.hasNext() && !foundTipVertex) {
-      Vertex vertex = vertices.next();
-      if (vertex.isTipVertex()) {
-        tipVertex = vertex;
-        foundTipVertex = true;
-      }
-    }
-    IVector normalVertex = tipVertex.getNormalVector();
-    if (normal.dot(normalVertex) < 0) {
-      normal.negate();
-      this.setNormalVector(normal);
-    }
     
     // conormal vector computed by the projection of the provided global conormal vector over the facet surface
-    IVector u = globalConormal;
+    IVector u = this.getMySurface3d().getGlobalSurfaceConormalVector();
     IVector n = this.getNormalVector();
     double un = u.dot(n);
     double nn = Math.pow(n.norm(), 2.0);
     IVector aux = new IVector(n);
     aux.scale(un / nn);
     IVector conormal = u.sub2(aux);
+    IVector globalConormal = this.mySurface3d.getGlobalSurfaceConormalVector();
+    if (globalConormal != null && conormal.dot(globalConormal) < 0) {
+      conormal.negate();
+    }
     this.setConormalVector(conormal);
     
     // tangent vector
-    IVector tangent = normal.cross(conormal);
+    IVector tangent = conormal.cross(normal);
     this.setTangentlVector(tangent);
+  }
+
+  /**
+   * Return the surface 3D that owns this facet.
+   * @return the mySurface3d
+   */
+  public Surface3d getMySurface3d() {
+    return mySurface3d;
+  }
+
+  /**
+   * Set the surface 3D that owns this facet.
+   * @param mySurface3d the mySurface3d to set
+   */
+  public void setMySurface3d(Surface3d mySurface3d) {
+    this.mySurface3d = mySurface3d;
   }
 
 }

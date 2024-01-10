@@ -51,6 +51,8 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Vector;
 
+import org.netlib.util.doubleW;
+
 import CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle;
 import CGAL.AABB_tree.AABB_tree_Segment_3_soup;
 import CGAL.AABB_tree.AABB_tree_Triangle_3_soup;
@@ -74,6 +76,7 @@ import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Point_iterator;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
+import hep.aida.tfloat.ref.FloatHistogram1D;
 import vtk.vtkCellArray;
 import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
@@ -169,6 +172,11 @@ public class DiscontinuityGeometryHandler3D {
    * Surface Discontinuity.
    */
   private AABB_tree_Triangle_3_soup cutAaBbTree;
+  
+  /**
+   * The multiplication factor (+1.0) or (-1.0) associated to the CCW phi orientation in regard to the Above or below position of a point.
+   */
+  private double phiCCWAboveFactor;
  
   /* Load VTK shared libraries (.dll) on startup, print message if not found */
   static {        
@@ -187,6 +195,14 @@ public class DiscontinuityGeometryHandler3D {
 
   public DiscontinuityGeometryHandler3D() {
     
+  }
+  
+  public DiscontinuityGeometryHandler3D(double[] globalCrackFrontNormalVector, double phiCCWAboveFactor) {
+    this.surface3d = new Surface3d();
+    this.surface3d.setLabel("crack surface");
+    IVector globalNormalVector = new IVector(globalCrackFrontNormalVector);
+    this.surface3d.setGlobalSurfaceNormalVector(globalNormalVector);
+    this.phiCCWAboveFactor = phiCCWAboveFactor;
   }
   
   /**
@@ -388,6 +404,7 @@ public class DiscontinuityGeometryHandler3D {
     for (int i = 0; i < numberOfCutTriangles; i++) {
       Facet facet = new Facet();
       facet.setLabel(i);
+      facet.setMySurface3d(this.surface3d);
       Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
       Vertex b = this.surface3d.getMyVertices().get(cutConnectTriangle[i][1]);
       Vertex c = this.surface3d.getMyVertices().get(cutConnectTriangle[i][2]);
@@ -467,7 +484,7 @@ public class DiscontinuityGeometryHandler3D {
     } else {
       m_pointIdsAbove.clear();
     }
-    isPointAbove(this.m_objectPoints, cutAaBbTree, cutTriangles, pointsAbove, this.m_pointIdsAbove);
+    isPointAbove2(this.m_objectPoints, cutAaBbTree, cutTriangles, pointsAbove, this.m_pointIdsAbove);
     for (int nodeId = 0; nodeId < numberOfObjectPoints; nodeId++) {
       if (pointsAbove[nodeId] == -1) {
         System.out.println("WATCH OUT the node " + nodeId + " lies on cut - code can't handle that!");
@@ -835,9 +852,9 @@ public class DiscontinuityGeometryHandler3D {
               triangle.add(coords1);
               triangle.add(coords2);
               this.trianglesError1.put(objectTriangleId, triangle);
-              System.out.println("Vertex 0 coords: " + objectTriangle.vertex(0).x() + objectTriangle.vertex(0).y() + objectTriangle.vertex(0).z());
-              System.out.println("Vertex 1 coords: " + objectTriangle.vertex(1).x() + objectTriangle.vertex(1).y() + objectTriangle.vertex(1).z());
-              System.out.println("Vertex 2 coords: " + objectTriangle.vertex(2).x() + objectTriangle.vertex(2).y() + objectTriangle.vertex(2).z());
+              System.out.println("Vertex 0 coords: " + objectTriangle.vertex(0).x() + " " + objectTriangle.vertex(0).y() + " " + objectTriangle.vertex(0).z());
+              System.out.println("Vertex 1 coords: " + objectTriangle.vertex(1).x() + " " + objectTriangle.vertex(1).y() + " " + objectTriangle.vertex(1).z());
+              System.out.println("Vertex 2 coords: " + objectTriangle.vertex(2).x() + " " + objectTriangle.vertex(2).y() + " " + objectTriangle.vertex(2).z());
               this.setTreatGeometry1(true);
               return;
             }
@@ -855,7 +872,12 @@ public class DiscontinuityGeometryHandler3D {
               this.m_intersectionPointInObjectSegmentId.add(-1);
               this.m_intersectionPointInCutTriangleId.add(cutTriangleId);
               this.m_intersectionPointInCutSegmentId.add(cutSegmentId);
-              this.m_intersectionPointAbove.add(above);
+              if (this.phiCCWAboveFactor == -1) {
+                int a = (int) (Math.pow(2.0, above) - (2.0 * above));
+                this.m_intersectionPointAbove.add(a);
+              } else {
+                this.m_intersectionPointAbove.add(above);
+              } 
             }
           }
         }
@@ -902,7 +924,12 @@ public class DiscontinuityGeometryHandler3D {
               this.m_intersectionPointInObjectSegmentId.add(objectSegmentId);
               this.m_intersectionPointInCutTriangleId.add(cutTriangleId);
               this.m_intersectionPointInCutSegmentId.add(-1);
-              this.m_intersectionPointAbove.add(above);
+              if (this.phiCCWAboveFactor == -1) {
+                int a = (int) (Math.pow(2.0, above) - (2.0 * above));
+                this.m_intersectionPointAbove.add(a);
+              } else {
+                this.m_intersectionPointAbove.add(above);
+              }
             }
           }
         }
@@ -933,7 +960,12 @@ public class DiscontinuityGeometryHandler3D {
                 this.m_intersectionPointInObjectSegmentId.add(-1);
                 this.m_intersectionPointInCutTriangleId.add(cutTriangleId);
                 this.m_intersectionPointInCutSegmentId.add(-1);
-                this.m_intersectionPointAbove.add(above);
+                if (this.phiCCWAboveFactor == -1) {
+                  int a = (int) (Math.pow(2.0, above) - (2.0 * above));
+                  this.m_intersectionPointAbove.add(a);
+                } else {
+                  this.m_intersectionPointAbove.add(above);
+                }
               }
               for (int currentPointIdEdgeId = 0; currentPointIdEdgeId < 2; currentPointIdEdgeId++) {
                 if (cutNeighbours[cutTriangleId][edgesOnTriangleNodes[pointId][currentPointIdEdgeId]] == -1) {
@@ -1039,8 +1071,14 @@ public class DiscontinuityGeometryHandler3D {
 
       for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
         for (int above = 0; above < 2; above++) {
+          int isAbove;
+          if (this.phiCCWAboveFactor == -1) {
+            isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+          } else {
+            isAbove = above;
+          }
           Vector<Integer> ids = new Vector<Integer>();
-          getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -2, -2, cutTriangleId, -2, above,
+          getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -2, -2, cutTriangleId, -2, isAbove,
               this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
               this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
               this.m_intersectionPointAbove, ids);
@@ -1064,6 +1102,16 @@ public class DiscontinuityGeometryHandler3D {
             int chosenPointId = 0;
             Vector_3 cutNormal = new Vector_3();
             calculateNormalOfTriangle(cutTriangles.get(cutTriangleId), cutNormal);
+            
+            /////////////////////////////////////////////  18/04/2023
+            /*IVector globalNormal = surface3d.getGlobalSurfaceNormalVector();
+            IVector normalAux = new IVector(new IPoint3d(cutNormal.x(), cutNormal.y(), cutNormal.z()));
+            if (globalNormal != null && normalAux.dot(globalNormal) < 0) {
+              cutNormal.itimes(-1.0);
+            } */
+            /////////////////////////////////////////////
+            
+            
             for (int pointId1 = 1; pointId1 < numberOfCurrentPoints; pointId1++) {
               Point_3 pointA = currentIntersectionPointsOfCutTriangleWithObjectTetrahedronId.get(0);
               Point_3 pointB = currentIntersectionPointsOfCutTriangleWithObjectTetrahedronId.get(pointId1);
@@ -1141,7 +1189,7 @@ public class DiscontinuityGeometryHandler3D {
             secureThatTriangleNormalOfConnectTriangleTypeGoesInSameDirectionLikeTheNormalOfTriangle(cutTriangles.get(cutTriangleId), this.m_intersectionPoints, currentConnectTriangleType);
 
             this.m_triangulationOfCutObjectTetrahedronFacesConnectTriangle.add(currentConnectTriangleType);
-            this.m_TriangleOfTriangulationAbove.add(above);
+            this.m_TriangleOfTriangulationAbove.add(isAbove);
             this.m_TriangleOfTriangulationInObjectTriangleId.add(-1);
             this.m_TriangleOfTriangulationInObjectTetrahedronId.add(objectTetrahedronId);
           }
@@ -1209,6 +1257,12 @@ public class DiscontinuityGeometryHandler3D {
         // for each of those intersections with a segment of the object we add a triangle
         for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
           for (int above = 0; above < 2; above++) {
+            int isAbove;
+            if (this.phiCCWAboveFactor == -1) {
+              isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+            } else {
+              isAbove = above;
+            }
             int numberOfSplitEdgesByCut = (objectSegmentIds.get(cutTriangleId)).size();
             if (numberOfSplitEdgesByCut == 1) {
               int currentObjectSegmentId = (objectSegmentIds.get(cutTriangleId)).iterator().next();
@@ -1216,18 +1270,18 @@ public class DiscontinuityGeometryHandler3D {
               if (currentObjectSegmentIds.isEmpty() || currentObjectSegmentIds.lastElement() != currentObjectSegmentId) {
                 currentObjectSegmentIds.add(currentObjectSegmentId);
               }
-              if (above == 0) {
+              if (isAbove == 0) {
                 cutTriangleIdThatCutsObjectSegment.add(cutTriangleId);
               }
 
               Vector<Integer> ids = new Vector<Integer>();
-              getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -1, currentObjectSegmentId, cutTriangleId, -1, above,
+              getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -1, currentObjectSegmentId, cutTriangleId, -1, isAbove,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                   this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                   this.m_intersectionPointAbove, ids);
 
               Vector<Integer> ids2 = new Vector<Integer>();
-              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, above,
+              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, isAbove,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                   this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                   this.m_intersectionPointAbove, ids2);
@@ -1237,7 +1291,7 @@ public class DiscontinuityGeometryHandler3D {
                 int currentVertexId = objectConnectSegment[currentObjectSegmentId][pointId];
                 int currentVertexIsAbove = pointsAbove[currentVertexId];
 
-                if (above == currentVertexIsAbove) {
+                if (isAbove == currentVertexIsAbove) {
                   // new version
                   Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                   currentConnectTriangleType.add(ids2.get(0));
@@ -1261,7 +1315,7 @@ public class DiscontinuityGeometryHandler3D {
               }
               Vector<Integer> ids = new Vector<Integer>();
               for (int localSegmentId = 0; localSegmentId < 2; localSegmentId++) {
-                getVectorIdsOf6IntEntriesIn6Vectors(-2, -1, currentObjectSegmentIds.get(localSegmentId), cutTriangleId, -1, above,
+                getVectorIdsOf6IntEntriesIn6Vectors(-2, -1, currentObjectSegmentIds.get(localSegmentId), cutTriangleId, -1, isAbove,
                     this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                     this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                     this.m_intersectionPointAbove, ids);
@@ -1270,7 +1324,7 @@ public class DiscontinuityGeometryHandler3D {
                 int currentVertexId = objectConnectSegment[currentObjectSegmentIds.get(0)][pointId]; 
                 int currentVertexIsAbove = pointsAbove[currentVertexId];
 
-                if (above == currentVertexIsAbove) {
+                if (isAbove == currentVertexIsAbove) {
                   // new, better, version
                   Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                   currentConnectTriangleType.add(ids.get(0));
@@ -1288,9 +1342,9 @@ public class DiscontinuityGeometryHandler3D {
                 }
               }
 
-              if (above == (numberOfNodesAbove - 1)) {
+              if (isAbove == (numberOfNodesAbove - 1)) {
                 Vector<Integer> ids2 = new Vector<Integer>();
-                getVectorIdsOf6IntEntriesIn6Vectors(-2, -1, currentObjectSegmentIds.get(1), cutTriangleId, -1, above, 
+                getVectorIdsOf6IntEntriesIn6Vectors(-2, -1, currentObjectSegmentIds.get(1), cutTriangleId, -1, isAbove, 
                     this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                     this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                     this.m_intersectionPointAbove, ids2);
@@ -1349,7 +1403,7 @@ public class DiscontinuityGeometryHandler3D {
                   this.m_intersectionPoints.get(ids.get(1)), this.m_objectPoints.get(currentVertexId));
               area[temporaryTriangulationId] += Math.sqrt(currentTriangle.squared_area());
             }
-            if (cutTriangleIdThatCutsObjectSegment.size() == 2) {
+            if (cutTriangleIdThatCutsObjectSegment.size() == 2 && (numberOfNodesAbove == 1 || numberOfNodesAbove == 2)) {
               Vector<Integer> ids2 = new Vector<Integer>();
               getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleIdThatCutsObjectSegment.get(useObjectSegment[temporaryTriangulationId][1]), -2, numberOfNodesAbove - 1,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
@@ -1371,8 +1425,14 @@ public class DiscontinuityGeometryHandler3D {
         // get the triangulation which derives from cut triangles whos segments have two intersections with the object triangle
         for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
           for (int above = 0; above < 2; above++) {
+            int isAbove;
+            if (this.phiCCWAboveFactor == -1) {
+              isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+            } else {
+              isAbove = above;
+            }
             Vector<Integer> ids = new Vector<Integer>();
-            getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, above,
+            getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, isAbove,
                 this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                 this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                 this.m_intersectionPointAbove, ids);
@@ -1383,7 +1443,7 @@ public class DiscontinuityGeometryHandler3D {
                 int currentVertexId = objectConnectSegment[currentObjectSegmentIds.get(useObjectSegment[useObjectSegmentId][0])][pointId];
                 int currentVertexIsAbove = pointsAbove[currentVertexId];
 
-                if (above == currentVertexIsAbove) {
+                if (isAbove == currentVertexIsAbove) {
                   // new, better, version
                   Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                   currentConnectTriangleType.add(ids.get(0));
@@ -1405,10 +1465,16 @@ public class DiscontinuityGeometryHandler3D {
         }
 
         for (int above = 0; above < 2; above++) {
-          if (above == numberOfNodesAbove - 1) {  //if(above == m_intersectionPointAbove[currentPointIds[0]])//
+          int isAbove;
+          if (this.phiCCWAboveFactor == -1) {
+            isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+          } else {
+            isAbove = above;
+          }
+          if (isAbove == numberOfNodesAbove - 1) {  //if(above == m_intersectionPointAbove[currentPointIds[0]])//
             if (cutTriangleIdThatCutsObjectSegment.size() == 2) {
               Vector<Integer> ids2 = new Vector<Integer>();
-              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleIdThatCutsObjectSegment.get(useObjectSegment[useObjectSegmentId][1]), -2, above,
+              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleIdThatCutsObjectSegment.get(useObjectSegment[useObjectSegmentId][1]), -2, isAbove,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                   this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                   this.m_intersectionPointAbove, ids2);
@@ -1445,6 +1511,12 @@ public class DiscontinuityGeometryHandler3D {
         // for each of those intersections with a segment of the object we add a triangle
         for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
           for (int above = 0; above < 2; above++) {
+            int isAbove;
+            if (this.phiCCWAboveFactor == -1) {
+              isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+            } else {
+              isAbove = above;
+            }
             int numberOfSplitEdgesByCut = (objectSegmentIds.get(cutTriangleId)).size();
             if (numberOfSplitEdgesByCut == 1) {
               currentObjectSegmentIds = objectSegmentIds.get(cutTriangleId);
@@ -1453,13 +1525,13 @@ public class DiscontinuityGeometryHandler3D {
               cutTriangleIdThatCutsObjectSegment.add(cutTriangleId);
 
               Vector<Integer> ids = new Vector<Integer>();
-              getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -1, currentObjectSegmentId, cutTriangleId, -1, above,
+              getVectorIdsOf6IntEntriesIn6Vectors(objectTetrahedronId, -1, currentObjectSegmentId, cutTriangleId, -1, isAbove,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                   this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                   this.m_intersectionPointAbove, ids);
 
               Vector<Integer> ids2 = new Vector<Integer>();
-              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, above,
+              getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, isAbove,
                   this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                   this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                   this.m_intersectionPointAbove, ids2);
@@ -1469,7 +1541,7 @@ public class DiscontinuityGeometryHandler3D {
                 int currentVertexId = objectConnectSegment[currentObjectSegmentId][pointId];
                 int currentVertexIsAbove = pointsAbove[currentVertexId];
 
-                if (above == currentVertexIsAbove) {
+                if (isAbove == currentVertexIsAbove) {
                   // new, better, version
                   Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                   currentConnectTriangleType.add(ids2.get(0));
@@ -1493,8 +1565,14 @@ public class DiscontinuityGeometryHandler3D {
         // get the triangulation which derives from cut triangles whos segments have two intersections with the object triangle
         for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
           for (int above = 0; above < 2; above++) {
+            int isAbove;
+            if (this.phiCCWAboveFactor == -1) {
+              isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+            } else {
+              isAbove = above;
+            }
             Vector<Integer> ids = new Vector<Integer>();
-            getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, above,
+            getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, cutTriangleId, -2, isAbove,
                 this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                 this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                 this.m_intersectionPointAbove, ids);
@@ -1505,7 +1583,7 @@ public class DiscontinuityGeometryHandler3D {
                 int currentVertexId = objectConnectSegment[currentObjectSegmentIds.get(0)][pointId];
                 int currentVertexIsAbove = pointsAbove[currentVertexId];
 
-                if (above == currentVertexIsAbove) {
+                if (isAbove == currentVertexIsAbove) {
                   // new, better, version
                   Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                   currentConnectTriangleType.add(ids.get(0));
@@ -1528,12 +1606,18 @@ public class DiscontinuityGeometryHandler3D {
 
         for (int cutTriangleId = 0; cutTriangleId < numberOfCutTriangles; cutTriangleId++) {
           for (int above = 0; above < 2; above++) {
+            int isAbove;
+            if (this.phiCCWAboveFactor == -1) {
+              isAbove = (int) (Math.pow(2.0, above) - (2.0 * above));
+            } else {
+              isAbove = above;
+            }
             int idFirstPoint = 0;
             boolean theCurrentCutIsAtTheCutFront = false;
             for (int edgeId = 0; edgeId < 3; edgeId++) {
               if (cutNeighbours[cutTriangleId][edgeId] == -1) {
                 Vector<Integer> ids = new Vector<Integer>();
-                getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, -2, cutTriangleId * 3 + edgeId, above,
+                getVectorIdsOf6IntEntriesIn6Vectors(-2, objectTriangleId, -1, -2, cutTriangleId * 3 + edgeId, isAbove,
                     this.m_intersectionPointInObjectTetrahedronId, this.m_intersectionPointInObjectTriangleId, this.m_intersectionPointInObjectSegmentId,
                     this.m_intersectionPointInCutTriangleId, this.m_intersectionPointInCutSegmentId,
                     this.m_intersectionPointAbove, ids);
@@ -1570,7 +1654,7 @@ public class DiscontinuityGeometryHandler3D {
 
               int currentVertexIsAbove = pointsAbove[nodeId0];
 
-              if (above == currentVertexIsAbove) {
+              if (isAbove == currentVertexIsAbove) {
                 // new, better, version
                 Vector<Integer> currentConnectTriangleType = new Vector<Integer>();
                 currentConnectTriangleType.add(idFirstPoint);
@@ -1589,7 +1673,7 @@ public class DiscontinuityGeometryHandler3D {
 
               currentVertexIsAbove = pointsAbove[nodeId1];
 
-              if (above == currentVertexIsAbove) {
+              if (isAbove == currentVertexIsAbove) {
                 // new, better, version
                 Vector<Integer> currentConnectTriangleType2 = new Vector<Integer>();
                 currentConnectTriangleType2.add(idFirstPoint);
@@ -1881,7 +1965,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private static void isPointAbove(Vector<Point_3> points, AABB_tree_Triangle_3_soup cutAaBbTree, Vector<Triangle_3> cutTriangles, 
+  private void isPointAbove(Vector<Point_3> points, AABB_tree_Triangle_3_soup cutAaBbTree, Vector<Triangle_3> cutTriangles, 
       int[] pointsAbove, Vector<Integer> pointIdsAbove) {
     ListIterator<Point_3> pointsIterator = points.listIterator();
     int objectPointId = 0;
@@ -1895,31 +1979,54 @@ public class DiscontinuityGeometryHandler3D {
       Vector_3 currentNormal = new Vector_3();
       Triangle_3 currentTriangle = cutTriangles.get(primitiveIdOfClosestTriangleOfCut);
       calculateNormalOfTriangle(currentTriangle, currentNormal);
+      /*double squaredLengthCurrentNormal = currentNormal.squared_length();
+      Vector_3 currentNormalWithLengthOne = currentNormal.div(Math.sqrt(squaredLengthCurrentNormal)); */
+      
+      IVector globalNormal = surface3d.getGlobalSurfaceNormalVector();
+      IVector normalAux = new IVector(new IPoint3d(currentNormal.x(), currentNormal.y(), currentNormal.z()));
+      if (globalNormal != null && normalAux.dot(globalNormal) < 0) {
+        currentNormal.itimes(-1.0);
+      } 
 
       Vector_3 connectionVectorBetweenPointAndReferencePoint = currentPoint.minus(closestPointOnCut);
-      double test = currentNormal.times(connectionVectorBetweenPointAndReferencePoint);
-      if (test > 0) {
+      pointsAbove[objectPointId] = 0;
+      //double tolerance = 2e-008;
+      if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) >= 0) {
         pointsAbove[objectPointId] = 1;
-      } else {
-        pointsAbove[objectPointId] = 0;
-      }
+      } /* else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
+        pointsAbove[objectPointId] = 1;
+      }  */
+      if (pointsAbove[objectPointId] == 1) {
+        pointIdsAbove.add(objectPointId);
+      } 
+      //  -((currentNormal*connectionVectorBetweenPointAndReferencePoint)==0);
+      objectPointId++;
+    }
+  }
+  
+  private void isPointAbove2(Vector<Point_3> points, AABB_tree_Triangle_3_soup cutAaBbTree, Vector<Triangle_3> cutTriangles, 
+      int[] pointsAbove, Vector<Integer> pointIdsAbove) {
+    ListIterator<Point_3> pointsIterator = points.listIterator();
+    int objectPointId = 0;
+    while (pointsIterator.hasNext()) {
+      Point_3 currentPoint = pointsIterator.next(); 
+      int result = pointAbove(currentPoint);
+      pointsAbove[objectPointId] = result;
       if (pointsAbove[objectPointId] == 1) {
         pointIdsAbove.add(objectPointId);
       }
-      //  -((currentNormal*connectionVectorBetweenPointAndReferencePoint)==0);
       objectPointId++;
     }
   }
 
   private static void calculateNormalOfTriangle(Triangle_3 triangle, Vector_3 normalOfTriangle) {
-    /*Vector_3 vectorPoint0ToPoint1 = new Vector_3(triangle.vertex(0), triangle.vertex(1));
+    Vector_3 vectorPoint0ToPoint1 = new Vector_3(triangle.vertex(0), triangle.vertex(1));
     Vector_3 vectorPoint1ToPoint2 = new Vector_3(triangle.vertex(1), triangle.vertex(2));
 
     Vector_3 aux = CGAL_Kernel.cross_product(vectorPoint0ToPoint1, vectorPoint1ToPoint2);
-    normalOfTriangle.set_coordinates(aux.x(), aux.y(), aux.z());*/
-
-    Vector_3 aux = CGAL_Kernel.cross_product(new Vector_3(triangle.vertex(0), triangle.vertex(1)), new Vector_3(triangle.vertex(1), triangle.vertex(2)));
-    normalOfTriangle.set_coordinates(aux.x(), aux.y(), aux.z());
+    double squaredLengthCurrentNormal = aux.squared_length();
+    Vector_3 currentNormalWithLengthOne = aux.div(Math.sqrt(squaredLengthCurrentNormal));
+    normalOfTriangle.set_coordinates(currentNormalWithLengthOne.x(), currentNormalWithLengthOne.y(), currentNormalWithLengthOne.z());
   }
 
   private void getInformationAboutPartialAndCompleteCut(Vector<Segment_3> segments, AABB_tree_Triangle_3_soup cutAaBbTree, int[][] edgesOnTetrahedronFaces,
@@ -2087,17 +2194,39 @@ public class DiscontinuityGeometryHandler3D {
       Vector_3 currentNormal = new Vector_3();
       Triangle_3 currentTriangle = iteratorOfClosestTriangleOfCut; //primitiveIdOfClosestTriangleOfCut;
       calculateNormalOfTriangle(currentTriangle, currentNormal);
-      //double squaredLengthCurrentNormal = currentNormal.squared_length();
-      //Vector_3 currentNormalWithLengthOne = currentNormal.div(Math.sqrt(squaredLengthCurrentNormal));
+      /*double squaredLengthCurrentNormal = currentNormal.squared_length();
+      Vector_3 currentNormalWithLengthOne = currentNormal.div(Math.sqrt(squaredLengthCurrentNormal)); */
+      
+      IVector globalNormal = surface3d.getGlobalSurfaceNormalVector();
+      IVector normalAux = new IVector(new IPoint3d(currentNormal.x(), currentNormal.y(), currentNormal.z()));
+      if (globalNormal != null && normalAux.dot(globalNormal) < 0) {
+        currentNormal.itimes(-1.0); 
+      } 
 
       Vector_3 connectionVectorBetweenPointAndReferencePoint = currentPoint.minus(closestPointOnCut); //currentPoint-closestPointOnCut;
       int result = 0;
-      double tolerance = 2e-008;
+      //double tolerance = 2e-008;
       if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) >= 0) {
         result = 1;
-      } else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
+      } /*else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
         result = 1;
-      }
+      } */
+      pointsAbove.add(result);
+      currentPointId = currentPointId + 1;
+    }
+  }
+  
+  /**
+   * Sets the points located above the surface discontinuity in vector pointsAbove.
+   * @param points all points
+   * @param pointsAbove the points above surface discontinuity to set
+   */
+  public void pointsAbove2(Vector<Point_3> points, Vector<Integer> pointsAbove) {
+    ListIterator<Point_3> iter = points.listIterator();
+    int currentPointId = 0;
+    while (iter.hasNext()) {
+      Point_3 currentPoint = iter.next();
+      int result = pointAbove(currentPoint);
       pointsAbove.add(result);
       currentPointId = currentPointId + 1;
     }
@@ -2179,10 +2308,24 @@ public class DiscontinuityGeometryHandler3D {
       if (currentX != 0) {
         double auxV = (curXLessThanZero) * (Math.atan(currentY / currentX) + (-(curYLessThanZero) + (curYGreaterThanZero)
             + (curYEqualToZero) * (curXLessThanZero)) * Math.atan(1.0) * 4) + (curXGreaterThanZero) * Math.atan(currentY / currentX);
-        phi.set(currentPointId, auxV);
+        double phiPositive = Math.abs(auxV) * this.phiCCWAboveFactor;
+        if (pointAbove(point) == 1) {
+          phi.set(currentPointId, phiPositive);
+        } else {
+          phi.set(currentPointId, -1.0 * phiPositive);
+        } 
+        //phi.set(currentPointId, auxV);
+        
       } else {
         if (currentY != 0) {
-          phi.set(currentPointId, (curXEqualToZero) * (((curYGreaterThanZero) - (curYLessThanZero)) * Math.atan(1.0) * 2));
+          double auxW = (curXEqualToZero) * (((curYGreaterThanZero) - (curYLessThanZero)) * Math.atan(1.0) * 2);
+          double phiPositive = Math.abs(auxW) * this.phiCCWAboveFactor;
+          if (pointAbove(point) == 1) {
+            phi.set(currentPointId, phiPositive);
+          } else {
+            phi.set(currentPointId, -1.0 * phiPositive);
+          } 
+          //phi.set(currentPointId, auxW);
         } else {
           phi.set(currentPointId, 0.0);
           //std::cerr << "There exist integration points that lie ON the cut front" << std::endl;
@@ -2264,11 +2407,17 @@ public class DiscontinuityGeometryHandler3D {
         //std::cerr << "There exist integration points that lie ON the cut front" << std::endl;
       }
     }
-
+    
     HashMap<String, Double> rAndPhi = new HashMap<String, Double>();
     rAndPhi.put("r", r);
-    rAndPhi.put("phi", phi);
-
+    double phiPositive = Math.abs(phi) * this.phiCCWAboveFactor;
+    if (pointAbove(point) == 1) {
+      rAndPhi.put("phi", phiPositive);
+    } else {
+      rAndPhi.put("phi", -1.0 * phiPositive);
+    } 
+    //rAndPhi.put("phi", phi);
+    
     return rAndPhi;
   }
 
@@ -2306,15 +2455,23 @@ public class DiscontinuityGeometryHandler3D {
     Vector_3 currentNormal = new Vector_3();
     Triangle_3 currentTriangle = iteratorOfClosestTriangleOfCut;
     calculateNormalOfTriangle(currentTriangle, currentNormal);
+    /*double squaredLengthCurrentNormal = currentNormal.squared_length();
+    Vector_3 currentNormalWithLengthOne = currentNormal.div(Math.sqrt(squaredLengthCurrentNormal)); */
+    
+    IVector globalNormal = surface3d.getGlobalSurfaceNormalVector();
+    IVector normalAux = new IVector(new IPoint3d(currentNormal.x(), currentNormal.y(), currentNormal.z()));
+    if (globalNormal != null && normalAux.dot(globalNormal) < 0) {
+      currentNormal.itimes(-1.0);
+    } 
 
     Vector_3 connectionVectorBetweenPointAndReferencePoint = point.minus(closestPointOnCut);
     int result = 0;
-    double tolerance = 2e-008;
+    //double tolerance = 2e-008;
     if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) >= 0) {
       result = 1;
-    } else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
+    } /*else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
       result = 1;
-    }
+    } */
     return (result);
   }
 
@@ -2342,14 +2499,14 @@ public class DiscontinuityGeometryHandler3D {
     // compare to the matlab code of Christoph Paulus, in which the coordinate system is mostly called a,b,c
     Vector_3 b = new Vector_3();
     calculateNormalOfTriangle(cutBoundaryTriangle, b);
-    double squaredLengthOfVector = b.squared_length();
+    /*double squaredLengthOfVector = b.squared_length();
     double d1 = Math.sqrt(squaredLengthOfVector);
-    b = b.div(d1); 
+    b = b.div(d1); */
 
     Point_3 pointA = cutBoundaryTriangle.vertex(cutBoundarySegmentNodeIdsOfCutBoundaryTriangle[0]);
     Point_3 pointB = cutBoundaryTriangle.vertex(cutBoundarySegmentNodeIdsOfCutBoundaryTriangle[1]);
     Vector_3 c = pointA.minus(pointB);
-    squaredLengthOfVector = c.squared_length();
+    double squaredLengthOfVector = c.squared_length();
     double d2 = Math.sqrt(squaredLengthOfVector);
     c = c.div(d2);
     Vector_3 a = CGAL_Kernel.cross_product(b, c);
@@ -2755,7 +2912,7 @@ public class DiscontinuityGeometryHandler3D {
     }
 
 
-    pointsAbove(points, pointsReferenceSolutionAbove);
+    pointsAbove2(points, pointsReferenceSolutionAbove);
 
     for (int pointId = 0; pointId < numberOfPoints; pointId++) {
       if (pointsReferenceSolutionAbove.get(pointId) < -1 && (points.get(pointId)).x() <= 0.015) {
@@ -2801,6 +2958,15 @@ public class DiscontinuityGeometryHandler3D {
   public Vector<Segment_3> getM_cutBoundary() {
     return m_cutBoundary;
   }
+  
+  /**
+   * Set the m_cutBoundary tool for geometric computations of the
+   * Surface Discontinuity.
+   * @param m_cutBoundary the m_cutBoundary to set
+   */
+  public void setM_cutBoundary(Vector<Segment_3> m_cutBoundary) {
+    this.m_cutBoundary = m_cutBoundary;
+  }
 
   /**
    * Returns the m_cutBoundaryTransformationMatrices tool for geometric computations of the
@@ -2809,6 +2975,105 @@ public class DiscontinuityGeometryHandler3D {
    */
   public Vector<IMatrix> getM_cutBoundaryTransformationMatrices() {
     return m_cutBoundaryTransformationMatrices;
+  }
+  
+  /**
+   * Loads the provided Surface3d from the provided list of Polyhedron_3.
+   * @param surface the provided Surface3d to be loaded
+   * @param poly the provided Polyhedron_3
+   */
+  public void loadSurface3dFromPolyhedronList(Surface3d surface, List<Polyhedron_3> polyList) {
+    if (!surface.getMyVertices().isEmpty()) {
+      surface.clearAll();
+    }
+    List<Point_3> points3FromPolyList = new ArrayList<Point_3>();
+    ListIterator<Polyhedron_3> polyListIterator = polyList.listIterator();
+    while (polyListIterator.hasNext()) {
+      Polyhedron_3 poly = polyListIterator.next();
+      Iterator<Polyhedron_3_Vertex_handle> itVtx = poly.vertices().iterator();
+      while (itVtx.hasNext()) {
+        Polyhedron_3_Vertex_handle vtx = itVtx.next();
+        points3FromPolyList.add(vtx.point());
+      }
+    }
+
+    double tolerance = 1.0e-12;
+    this.removingDuplicatedPoints(points3FromPolyList, tolerance);
+    
+    HashMap<String, Integer> vIndex = new HashMap<String, Integer>();
+    ListIterator<Point_3> points3ListIterator = points3FromPolyList.listIterator();
+    Integer j = Integer.valueOf(0);
+    while (points3ListIterator.hasNext()) {
+      Point_3 point = points3ListIterator.next();
+      double x = point.x();
+      double y = point.y();
+      double z = point.z();
+      Vertex vertex = new Vertex();
+      vertex.setLabel(j);
+      vertex.setCoords(new IPoint3d(x, y, z));
+      surface.addVertex(vertex);
+      vIndex.put(point.toString(), j);
+      j++;
+    }
+     
+    polyListIterator = polyList.listIterator();
+    while (polyListIterator.hasNext()) {
+      Polyhedron_3 poly = polyListIterator.next();
+      Iterator<Polyhedron_3_Facet_handle> itFacets = poly.facets().iterator();
+      int i = 0;
+      while (itFacets.hasNext()) {
+        Polyhedron_3_Facet_handle facetP = itFacets.next();
+        if (facetP.is_triangle()) {
+          Polyhedron_3_Halfedge_around_facet_circulator halfEdges = facetP.facet_begin();
+          Point_3 vtx0 = halfEdges.next().vertex().point();
+          String vtx0Coords = vtx0.toString();
+          int vtx0Number = vIndex.get(vtx0Coords);
+          Point_3 vtx1 = halfEdges.next().vertex().point();
+          String vtx1Coords = vtx1.toString();
+          int vtx1Number = vIndex.get(vtx1Coords);
+          Point_3 vtx2 = halfEdges.next().vertex().point();
+          String vtx2Coords = vtx2.toString();
+          int vtx2Number = vIndex.get(vtx2Coords);
+          
+          Facet facet = new Facet();
+          facet.setLabel(i);
+          facet.setMySurface3d(surface);
+          Vertex a = surface.getMyVertices().get(vtx0Number);
+          Vertex b = surface.getMyVertices().get(vtx1Number);
+          Vertex c = surface.getMyVertices().get(vtx2Number);
+          facet.addVertex(a);
+          facet.addVertex(b);
+          facet.addVertex(c);
+          FacetEdge edgeAb = new FacetEdge();
+          edgeAb.addVertex(a);
+          edgeAb.addVertex(b);
+          FacetEdge edgeBc = new FacetEdge();
+          edgeBc.addVertex(b);
+          edgeBc.addVertex(c);
+          FacetEdge edgeCa = new FacetEdge();
+          edgeCa.addVertex(c);
+          edgeCa.addVertex(a);
+          facet.addEdge(edgeAb);
+          facet.addEdge(edgeBc);
+          facet.addEdge(edgeCa);
+          facet.computeNormalVector();
+          surface.addFacet(facet); 
+          if (!a.getFacetsIbelongTo().contains(facet)) {
+            a.addFacetIbelongTo(facet); 
+          }
+          if (!b.getFacetsIbelongTo().contains(facet)) {
+            b.addFacetIbelongTo(facet); 
+          }
+          if (!c.getFacetsIbelongTo().contains(facet)) {
+            c.addFacetIbelongTo(facet); 
+          }
+          i++;
+        } else {
+          System.out.println("Not triangle");
+        }
+      }
+    }  
+    
   }
   
   /**
@@ -2855,6 +3120,7 @@ public class DiscontinuityGeometryHandler3D {
         
         Facet facet = new Facet();
         facet.setLabel(i);
+        facet.setMySurface3d(surface);
         Vertex a = surface.getMyVertices().get(vtx0Number);
         Vertex b = surface.getMyVertices().get(vtx1Number);
         Vertex c = surface.getMyVertices().get(vtx2Number);
@@ -2936,6 +3202,7 @@ public class DiscontinuityGeometryHandler3D {
         
         Facet facet = new Facet();
         facet.setLabel(i);
+        facet.setMySurface3d(surface);
         Vertex a = surface.getMyVertices().get(vtx0Number);
         Vertex b = surface.getMyVertices().get(vtx1Number);
         Vertex c = surface.getMyVertices().get(vtx2Number);
@@ -3119,6 +3386,7 @@ public class DiscontinuityGeometryHandler3D {
     for (int i = 0; i < numberOfCutTriangles; i++) {
       Facet facet = new Facet();
       facet.setLabel(i);
+      facet.setMySurface3d(this.surface3d);
       Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
       Vertex b = this.surface3d.getMyVertices().get(cutConnectTriangle[i][1]);
       Vertex c = this.surface3d.getMyVertices().get(cutConnectTriangle[i][2]);
@@ -3530,7 +3798,7 @@ public class DiscontinuityGeometryHandler3D {
       }
       resultList.addAll(elementAndSurfaceIntersectionPoints);
       resultList.addAll(pointsFromSurfaceInsideOfElement);
-      removingDuplicatedPoints(resultList, 1.0e-6);
+      removingDuplicatedPoints(resultList, 1.0e-8);
     }
     return resultList;
   }
@@ -3554,7 +3822,7 @@ public class DiscontinuityGeometryHandler3D {
         Point_3 pRef = itRef.next();
         if (p.hashCode() != pRef.hashCode() && Math.abs(pRef.x() - p.x()) < tolerance 
             && Math.abs(pRef.y() - p.y()) < tolerance && Math.abs(pRef.z() - p.z()) < tolerance) {
-          listFinal.remove(pRef);
+          listFinal.remove(p);
           surfacePointsToBeRemoved.add(p);
         }
       }
@@ -3622,6 +3890,26 @@ public class DiscontinuityGeometryHandler3D {
       }
     }
     return result;
+  }
+  
+  public Point_3 getLineAndPlaneIntersectionPoint(Segment_3 segment, Vector<Triangle_3> triangles) {
+    AABB_tree_Triangle_3_soup lineAndPlaneAaBbTree = new AABB_tree_Triangle_3_soup(triangles.iterator());
+    Point_3 intersectionPoint = null;
+    if (lineAndPlaneAaBbTree.do_intersect(segment)) {
+      Vector<Object_and_Integer> intersectionsOfCutCurrentSegmentWithObjectTriangles = new Vector<Object_and_Integer>();
+      lineAndPlaneAaBbTree.all_intersections(segment, intersectionsOfCutCurrentSegmentWithObjectTriangles);
+
+      ListIterator<Object_and_Integer> intersectionIterator = intersectionsOfCutCurrentSegmentWithObjectTriangles.listIterator();
+      while (intersectionIterator.hasNext()) {
+        Object_and_Integer currentIntersectionObjectAndPrimitiveId = intersectionIterator.next();
+        Object currentIntersection = currentIntersectionObjectAndPrimitiveId.getFirst();
+
+        if (currentIntersection.is_Point_3()) {
+          intersectionPoint = currentIntersection.get_Point_3();
+        }
+      }  
+    }
+    return intersectionPoint;
   }
   
 }

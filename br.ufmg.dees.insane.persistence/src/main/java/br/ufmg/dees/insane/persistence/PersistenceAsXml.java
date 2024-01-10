@@ -8595,7 +8595,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
-    fillFileFromSolution();
+    /*fillFileFromSolution();
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
@@ -8621,7 +8621,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
-    }
+    }*/
 
     fillFileFromLoadings();
   }

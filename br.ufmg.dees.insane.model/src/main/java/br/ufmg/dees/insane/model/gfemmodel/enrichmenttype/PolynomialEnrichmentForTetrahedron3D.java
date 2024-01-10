@@ -49,11 +49,19 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
   private int polynomialEnrichmentDegree;
 
   /**
-   * Sets the provided polynomial enrichment degree.
+   * Set the provided polynomial enrichment degree.
    * @param polynomialEnrichmentDegree the polynomialEnrichmentDegree to set
    */
   public void setPolynomialEnrichmentDegree(int polynomialEnrichmentDegree) {
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
+  }
+  
+  /**
+   * Get the provided polynomial enrichment degree.
+   * @return the polynomial enrichment degree.
+   */
+  public int getPolynomialEnrichmentDegree() {
+    return this.polynomialEnrichmentDegree;
   }
 
   @Override
@@ -202,10 +210,14 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
 
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
     double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -214,7 +226,7 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     int counter = this.polynomialEnrichmentDegree - 1;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double xDev1 = exponent * Math.pow((1 / h), exponent) * Math.pow((a - xi), (exponent - 1));
+      double xDev1 = exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
       double xDev2 = 0;
       double xDev3 = 0;
       xDerivedMult.add(xDev1);
@@ -267,11 +279,15 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
 
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
+    double xi = currentNode.getX();
     double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -281,7 +297,7 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
       double yDev1 = 0;
-      double yDev2 = exponent * Math.pow((1 / h), exponent) * Math.pow((b - yi), (exponent - 1));
+      double yDev2 = exponent * (1 / h) * Math.pow((b - yi) / h, (exponent - 1));
       double yDev3 = 0;
       yDerivedMult.add(yDev1);
       yDerivedMult.add(yDev2);
@@ -333,10 +349,14 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
     double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
@@ -348,7 +368,7 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     for (int contParameter = 0; contParameter < counter; contParameter++) {
       double zDev1 = 0;
       double zDev2 = 0;
-      double zDev3 = exponent * Math.pow((1 / h), exponent) * Math.pow((c - zi), (exponent - 1));
+      double zDev3 = exponent * (1 / h) * Math.pow((c - zi) / h, (exponent - 1));
       zDerivedMult.add(zDev1);
       zDerivedMult.add(zDev2);
       zDerivedMult.add(zDev3);
@@ -425,6 +445,32 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
   public void setOriginalShape(Shape originalShape) {
     // TODO Auto-generated method stub
 
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersForCohesiveCrack(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+    // the nodal dofs have the same multiplier)
+    int counter = this.polynomialEnrichmentDegree - 1;
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double mult1 = 0.0;
+      double mult2 = 0.0;
+      double mult3 = 0.0;
+      multipliers.add(mult1);
+      multipliers.add(mult2);
+      multipliers.add(mult3);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    return generalMul;
   }
 
 }

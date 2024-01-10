@@ -158,7 +158,6 @@ public class GFemModel extends FemModel {
 
   @Override
   public void update() throws Exception {
-    super.update();
     if (withCrackPropagation) {
       this.evaluateCracksPropagation();
       if (!onlyOneCrack) {
@@ -167,6 +166,7 @@ public class GFemModel extends FemModel {
         this.evaluateCracksNucleation();
       }
     }
+    super.update();
   }
 
   /**

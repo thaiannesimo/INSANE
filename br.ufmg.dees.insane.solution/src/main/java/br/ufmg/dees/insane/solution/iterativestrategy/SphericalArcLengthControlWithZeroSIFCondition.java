@@ -96,7 +96,7 @@ public class SphericalArcLengthControlWithZeroSIFCondition extends IterativeStra
     //signControl = new StepIncrementSignControl(this.step, this.stepIncX); //size don't match when new DOFs are added
     signControl = new PivotSignControl(this.step.getCuu());
     double sign = signControl.getSign();
-    lambda = lambda * sign;
+    lambda = lambda * sign; 
     
     incXinicial.scale(lambda, xp);
     incX.add(incX, incXinicial);

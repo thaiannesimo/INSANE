@@ -184,14 +184,20 @@ public class XmlWritterVtkToFemModel {
       text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
       text.println("        <CrackTipVertices>" + "</CrackTipVertices>");
       text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + Integer.valueOf(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
-      text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + "true" + "</DiscardBranchEnrichedElementsOnDCMComputations>");
-      text.println("        <TreatBlendingElements>" + "false" + "</TreatBlendingElements>");
-      text.println("        <OffsetSurfaceDiscontinuity>" + "false" + "</OffsetSurfaceDiscontinuity>");
+      text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + Boolean.valueOf(true) + "</DiscardBranchEnrichedElementsOnDCMComputations>");
+      text.println("        <TreatBlendingElements>" + Boolean.valueOf(false) + "</TreatBlendingElements>");
+      text.println("        <OffsetSurfaceDiscontinuity>" + Boolean.valueOf(true) + "</OffsetSurfaceDiscontinuity>");
       text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
-      text.println("        <GlobalCrackFrontTangentVector>" + "</GlobalCrackFrontTangentVector>");
+      text.println("        <GlobalCrackFrontConormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</GlobalCrackFrontConormalVector>");
+      text.println("        <GlobalCrackFrontNormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontNormalVector>");
+      text.println("        <GlobalCrackFrontTangentVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontTangentVector>");
+      text.println("        <PhiCCWAboveFactor>" + Double.valueOf(1.0) + "</PhiCCWAboveFactor>");
       text.println("        <NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>" + Integer.valueOf(0) + "</NumberOfStepsUsingAveragedStressesForCrackDirectionComputation>");
-      text.println("        <IsCohesiveCrack>" + "false" + "</IsCohesiveCrack>");
+      text.println("        <IsCohesiveCrack>" + Boolean.valueOf(false) + "</IsCohesiveCrack>");
+      text.println("        <PrescribedCrackFrontAdvance>" + Double.valueOf(0.0) + "</PrescribedCrackFrontAdvance>");
+      text.println("        <CrackMustCompletelySplitTheSolid>" + Boolean.valueOf(false) + "</CrackMustCompletelySplitTheSolid>");
+      text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

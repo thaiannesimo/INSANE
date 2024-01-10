@@ -72,6 +72,16 @@ public class Surface3d {
    * The reference vertex picked from the previous crack tip of this 3D surface.
    */
   private Vertex referenceVertexFromPreviousTip;
+  
+  /**
+   * The global normal vector applied as a reference to this surface for cohesive crack computation.
+   */
+  private IVector globalSurfaceNormalVector;
+  
+  /**
+   * The global normal vector applied as a reference to this surface for cohesive crack computation.
+   */
+  private IVector globalSurfaceConormalVector;
 
   /**
    * The default constructor of the Surface3d class.
@@ -225,6 +235,9 @@ public class Surface3d {
       }
       dj.scale(sumAreas);
       IVector nj = dj.scale2(1.0 / dj.norm());
+      if (nj.dot(this.globalSurfaceNormalVector) < 0) {
+        nj.negate();
+      }
       vtx.setNormalVector(nj);
     }
   }
@@ -232,7 +245,7 @@ public class Surface3d {
   /**
    * Computes the normal vectors for each vertex
    * belonging to the provided list of vertices.
-   * @param vertices The provided list of vertices.
+   * @param vertices the provided list of vertices.
    */
   public void computeOffsetQuadricNormalVectors(List<Vertex> vertices) {
     ListIterator<Vertex> tipVertices = vertices.listIterator();
@@ -249,6 +262,11 @@ public class Surface3d {
         dj = this.getVectorD(lambdas, eis, vectorB);
       }
       IVector nj = dj.scale2(1.0 / dj.norm());
+      
+      if (nj.dot(this.globalSurfaceNormalVector) < 0) {
+        nj.negate();
+      }
+      
       vtx.setNormalVector(nj);
     }
   }
@@ -351,6 +369,11 @@ public class Surface3d {
       IVector nj = vtx.getNormalVector();
       IVector tj = vtx.getTangentVector();
       IVector bj = nj.cross(tj);
+      if (bj.dot(this.globalSurfaceConormalVector) < 0) {
+        bj.negate();
+        tj.negate();
+        vtx.setTangentVector(tj);
+      }
       vtx.setConormalVector(bj);
     }
   }
@@ -561,6 +584,38 @@ public class Surface3d {
    */
   public void setReferenceVertexFromPreviousTip(Vertex referenceVertexFromPreviousTip) {
     this.referenceVertexFromPreviousTip = referenceVertexFromPreviousTip;
+  }
+
+  /**
+   * Return the global normal vector applied as a reference to this surface for cohesive crack computation.
+   * @return the globalSurfaceNormalVector
+   */
+  public IVector getGlobalSurfaceNormalVector() {
+    return globalSurfaceNormalVector;
+  }
+
+  /**
+   * Set the global normal vector applied as a reference to this surface for cohesive crack computation.
+   * @param globalSurfaceNormalVector the globalSurfaceNormalVector to set
+   */
+  public void setGlobalSurfaceNormalVector(IVector globalSurfaceNormalVector) {
+    this.globalSurfaceNormalVector = globalSurfaceNormalVector;
+  }
+
+  /**
+   * Return the global conormal vector applied as a reference to this surface for cohesive crack computation.
+   * @return the globalSurfaceConormalVector
+   */
+  public IVector getGlobalSurfaceConormalVector() {
+    return globalSurfaceConormalVector;
+  }
+
+  /**
+   * Set the global conormal vector applied as a reference to this surface for cohesive crack computation.
+   * @param globalSurfaceConormalVector the globalSurfaceConormalVector to set
+   */
+  public void setGlobalSurfaceConormalVector(IVector globalSurfaceConormalVector) {
+    this.globalSurfaceConormalVector = globalSurfaceConormalVector;
   }
   
 }

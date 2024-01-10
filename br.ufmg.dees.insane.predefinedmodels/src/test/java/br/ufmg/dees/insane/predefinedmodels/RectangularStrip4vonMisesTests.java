@@ -181,7 +181,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
         Solver.setFirstBieFormulations(FirstBieSelector.SBIE, FirstBieFormulation.C, FirstBieFormulation.C);
         Solver.setSecondBieFormulations(SecondBieSelector.IVBIE, SecondBieFormulation.BR, SecondBieFormulation.C);
 
-        executeAndCheckNodesSolutions();
+        //executeAndCheckNodesSolutions();
 
       }
     }

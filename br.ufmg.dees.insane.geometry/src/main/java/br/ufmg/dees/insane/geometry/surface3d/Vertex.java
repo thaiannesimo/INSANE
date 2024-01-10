@@ -76,6 +76,11 @@ public class Vertex {
   private boolean isInsideBoundaries;
   
   /**
+   * The boolean flag that indicates if this Vertex will be kept inside boundaries after next propagation.
+   */
+  private boolean willBeKeptInsideBoundariesAfterNextPropagation;
+  
+  /**
    * The boolean flag that indicates if this Vertex is outside of a 3D volume boundaries.
    */
   private boolean isOutsideBoundaries;
@@ -143,7 +148,12 @@ public class Vertex {
   /**
    * The prescribed crack front advance used for propagation's computation.
    */
-  public static double prescribedCrackFrontAdvance;
+  private double prescribedCrackFrontAdvance;
+  
+  /**
+   * The standard crack front advance used for propagation's computation.
+   */
+  private double standardCrackFrontAdvance;
   
   
   /**
@@ -444,32 +454,35 @@ public class Vertex {
   
   /**
    * Returns the prescribed crack front advance computed for a vertex located at the tip of the surface discontinuity.
-   * This value is computed as the averaged squared root area of the facets that share the tip vertex.
    * @return the prescribed crack front advance
    */
   public double getPrescribedCrackFrontAdvance() {
-    if (Vertex.prescribedCrackFrontAdvance != 0) {
-      return Vertex.prescribedCrackFrontAdvance;
-    } else {
-      double totalArea = 0;
-      int numberOfFacets = 0;
-      ListIterator<Facet> facets = this.getFacetsIbelongTo().listIterator();
-      while (facets.hasNext()) {
-        Facet facet = facets.next();
-        double areaFacet = facet.getMyArea();
-        totalArea += areaFacet;
-        numberOfFacets++;
-      }
-      return (1.0 * Math.sqrt(totalArea / numberOfFacets));
-    }
+    return this.prescribedCrackFrontAdvance;
+  }
+  
+  /**
+   * Returns the prescribed crack front advance computed for a vertex located at the tip of the surface discontinuity.
+   * This value is computed as the averaged squared root area of the facets that share the tip vertex.
+   * @return the prescribed crack front advance
+   */
+  public double getStandardCrackFrontAdvance() {
+      return this.standardCrackFrontAdvance;
   }
 
   /**
    * Set the prescribed crack front advance used for propagation's computation.
    * @param prescribedCrackFrontAdvance the prescribedCrackFrontAdvance to set
    */
-  public static void setPrescribedCrackFrontAdvance(double prescribedCrackFrontAdvance) {
-    Vertex.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
+  public void setPrescribedCrackFrontAdvance(double prescribedCrackFrontAdvance) {
+    this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
+  }
+  
+  /**
+   * Set the standard crack front advance used for propagation's computation.
+   * @param standardCrackFrontAdvance the standardCrackFrontAdvance to set
+   */
+  public void setStandardCrackFrontAdvance(double standardCrackFrontAdvance) {
+    this.standardCrackFrontAdvance = standardCrackFrontAdvance;
   }
 
   /**
@@ -555,6 +568,21 @@ public class Vertex {
       result = true;
     } 
     return result;
+  }
+
+  /**
+   * Set true if this Vertex will be kept inside boundaries after next propagation.
+   * @param willBeKeptInside the willBeKeptInsideBoundariesAfterNextPropagation to set
+   */
+  public void setWillBeKeptInsideBoundariesAfterNextPropagation(boolean willBeKeptInside) {
+    this.willBeKeptInsideBoundariesAfterNextPropagation = willBeKeptInside;
+  }
+  
+  /**
+   * Return true if this Vertex will be kept inside boundaries after next propagation and false if it isn't.
+   */
+  public boolean willBeKeptInsideBoundariesAfterNextPropagation() {
+    return this.willBeKeptInsideBoundariesAfterNextPropagation;
   }
  
 }

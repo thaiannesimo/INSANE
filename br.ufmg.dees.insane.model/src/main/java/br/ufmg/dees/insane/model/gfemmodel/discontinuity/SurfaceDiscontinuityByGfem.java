@@ -54,10 +54,12 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.Displacemen
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethodLinearLeastSquare;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3DforCohesiveCracks;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3DforCohesiveCracks4;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.CompactTensionSpecimen;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.SingleEdgeNotchedTension;
@@ -80,6 +82,7 @@ import br.ufmg.dees.insane.util.numericalintegration.TriangularAreaGaussPoint2;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.BufferedWriter;
@@ -88,6 +91,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -102,6 +107,8 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
+
+import javax.swing.filechooser.FileSystemView;
 
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
@@ -256,6 +263,11 @@ public class SurfaceDiscontinuityByGfem {
   private List<double[]> integrationPointsForCrackInitiation;
   
   /**
+   * The list of Polyhedron_3 used to store the partial surface discontinuity at each step.
+   */
+  private List<Polyhedron_3> polyhedron3List;
+  
+  /**
    * The list of the Stress Intensity Factors computed at the tip of this surface discontinuity.
    */
   private Map<Vertex, double[]> sIFsAtVertices;
@@ -324,9 +336,14 @@ public class SurfaceDiscontinuityByGfem {
   private double[] globalCrackFrontTangentVector;
   
   /**
-   * The global conormal vector applied to each surface triangle of this surface discontinuity for cohesive crack computation.
+   * The global conormal vector applied asa reference to each surface triangle of this surface discontinuity for cohesive crack computation.
    */
   private IVector globalCrackFrontConormalVector;
+  
+  /**
+   * The global normal vector applied as a reference to each surface triangle of this surface discontinuity for cohesive crack computation.
+   */
+  private IVector globalCrackFrontNormalVector;
   
   /**
    * The file path defined by Insane PersistenceAsVtk.
@@ -412,6 +429,56 @@ public class SurfaceDiscontinuityByGfem {
    * cohesive crack tip and false if the nodal stresses vector is computed in a single point.
    */
   private boolean computeCohesiveCrackTipNodalStressesInMultiplePoints;
+  
+  /**
+   * Return true if there was crack propagation and false if there wasn't.
+   */
+  private boolean thereWasCrackPropagation;
+  
+  private List<Node> polyEnrichedNodes;
+  
+  private List<Node> signEnrichedNodes;
+  
+  private List<Node> branchEnrichedNodes;
+  
+  /**
+   * Returns true if the crack must completely split the solid, false if it don't must.
+   */
+  private boolean crackMustCompletelySplitTheSolid;
+  
+  /**
+   * Returns true if the crack has completely split the solid, false if it has not.
+   */
+  private boolean crackCompletelySplitTheSolid;
+  
+  /**
+   * Returns true if the crack is going to split the solid, but don't split yet. and return false if it has not.
+   */
+  private boolean crackAlmostSplitTheSolid;
+  
+  /**
+   * The multiplication factor (+1.0) or (-1.0) associated to the CCW phi orientation in regard to the Above or below position of a point.
+   */
+  private double phiCCWAboveFactor;
+  
+  /**
+   * The standard crack front advance
+   */
+  private double standardCrackFrontAdvance;
+  
+  /**
+   * The prescribed crack front advance
+   */
+  private double prescribedCrackFrontAdvance;
+  
+  private List<IVector> displacementJumpList;
+  private List<IPoint3d> integrationPointsList;
+  
+  /**
+   * The provided crack direction vector, used to build the ultimate crack tip edge, at the end of propagation, when the crack completely split the solid.
+   * The provided crack direction vector is a double array with length 3, defined by: [dirVectorX, dirVectorY, dirVectorZ].
+   */
+  private double[] fixedCrackDirectionVector;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -434,28 +501,34 @@ public class SurfaceDiscontinuityByGfem {
    * @param polynomialEnrichmentDegree the polynomial enrichment degree
    * @param globalCrackFrontTangentVector the global tangent vector applied to each vertex at the crack front for DCM computation
    * @param globalCrackFrontConormalVector the global conormal vector applied to each surface triangle of this surface discontinuity for cohesive crack computation
+   * @param globalCrackFrontNormalVector the global conormal vector applied to each surface triangle of this surface discontinuity for cohesive crack computation
    * @param numberOfStepsUsingAveragedStressesForCrackDirectionComputation the number of steps using averaged stresses for crack direction computation
    * @param isCohesiveCrack a marker defining if this Surface Discontinuity is a cohesive crack or not
+   * @param prescribedCrackFrontAdvance the prescribed crack front advance
+   * @param phiCCWAboveFactor the multiplication factor (+1.0) or (-1.0) associated to the CCW phi orientation in regard to the Above or below position of a point
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations,
       boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, 
       int polynomialEnrichmentDegree, double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector,
-      int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, boolean isCohesiveCrack) {
+      double[] globalCrackFrontNormalVector,int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, 
+      boolean isCohesiveCrack, double prescribedCrackFrontAdvance, double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid,
+      double[] fixedCrackDirectionVector) {
     if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
       this.computeCrackDirectionUsingSiFs = true;
     }
     if (isCohesiveCrack) {
-      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
-      ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
-      this.numberOfBranchFunctions = 1;
+      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks4();
+      ((BranchEnrichment3DforCohesiveCracks4) this.branchEnrichment).setDiscontinuity(this);
+      this.numberOfBranchFunctions = 4;
     } else {
       this.branchEnrichment = new BranchEnrichment3D();
       ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
       this.numberOfBranchFunctions = 4;
     }
+    this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -465,7 +538,7 @@ public class SurfaceDiscontinuityByGfem {
     this.nTipVertices = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
-    this.geometryHandler = new DiscontinuityGeometryHandler3D();
+    this.geometryHandler = new DiscontinuityGeometryHandler3D(globalCrackFrontNormalVector, phiCCWAboveFactor);
     try {
       this.geometryHandler.initSolid(this.solid);
       this.geometryHandler.initCut(this.initialSurface, numAddBranchEnrLayers, this.numberOfBranchFunctions);
@@ -473,6 +546,12 @@ public class SurfaceDiscontinuityByGfem {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    
+    this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+    this.updatedSurfaceVerticesOutside.addAll(this.geometryHandler.cutPointsList);
+    Polyhedron_3 initialSurfaceOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
+    this.polyhedron3List = new ArrayList<Polyhedron_3>();
+    this.polyhedron3List.add(initialSurfaceOutside);
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
     this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
@@ -494,31 +573,46 @@ public class SurfaceDiscontinuityByGfem {
     this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
-    this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
     this.globalCrackFrontConormalVector = new IVector(globalCrackFrontConormalVector); 
+    this.globalCrackFrontNormalVector = new IVector(globalCrackFrontNormalVector);
+    this.surfaceGeometry.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+    this.surfaceGeometry.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
     this.isCohesiveCrack = isCohesiveCrack;
     this.solidShape = new EnrichedShape3D();
     this.currentFacetsFront = new ArrayList<Facet>();
     this.storeOriginalInformationFromNodes();
+    this.polyEnrichedNodes = new ArrayList<Node>();
+    this.signEnrichedNodes = new ArrayList<Node>();
+    this.branchEnrichedNodes = new ArrayList<Node>();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
+    this.displacementJumpList = new ArrayList<IVector>();
+    this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
-      cohesiveCrackIntegrationOrder = 4;
+      cohesiveCrackIntegrationOrder = 3;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
       //this.buildInitialCohesiveCrack();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
     }
+    this.setThereWasCrackPropagation(false);
+    this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
+    Facet facet = this.surfaceGeometry.getMyFacets().get(0);
+    this.standardCrackFrontAdvance = 1.0 * Math.sqrt(facet.getMyArea());
+    this.crackMustCompletelySplitTheSolid = crackMustCompletelySplitTheSolid;
+    this.crackCompletelySplitTheSolid = false;
+    this.crackAlmostSplitTheSolid = false;
+    this.fixedCrackDirectionVector = fixedCrackDirectionVector;
   }
   
   /**
@@ -534,14 +628,20 @@ public class SurfaceDiscontinuityByGfem {
    * @param polynomialEnrichmentDegree the polynomial enrichment degree
    * @param globalCrackFrontTangentVector the global tangent vector applied to each vertex at the crack front for DCM computation
    * @param globalCrackFrontConormalVector the global conormal vector applied to each surface triangle of this surface discontinuity for cohesive crack computation
+   * @param globalCrackFrontNormalVector the global normal vector applied to each surface triangle of this surface discontinuity for cohesive crack computation
    * @param numberOfStepsUsingAveragedStressesForCrackDirectionComputation the number of steps using averaged stresses for crack direction computation
    * @param isCohesiveCrack a marker defining if this Surface Discontinuity is a cohesive crack or not
+   * @param standardCrackFrontAdvance the standard crack front advance
+   * @param prescribedCrackFrontAdvance the prescribed crack front advance
+   * @param phiCCWAboveFactor the multiplication factor (+1.0) or (-1.0) associated to the CCW phi orientation in regard to the Above or below position of a point
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements,
       boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, int polynomialEnrichmentDegree, 
-      double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, int numberOfStepsUsingAveragedStressesForCrackDirectionComputation,
-      boolean isCohesiveCrack) {
+      double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
+      int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, boolean isCohesiveCrack, double prescribedCrackFrontAdvance, 
+      double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector) {
+    this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -551,7 +651,7 @@ public class SurfaceDiscontinuityByGfem {
     this.nTipVertices = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
-    this.geometryHandler = new DiscontinuityGeometryHandler3D();
+    this.geometryHandler = new DiscontinuityGeometryHandler3D(globalCrackFrontNormalVector, phiCCWAboveFactor);
     try {
       this.geometryHandler.initSolid(this.solid);
       this.geometryHandler.initCut(this.initialSurface, numAddBranchEnrLayers, this.numberOfBranchFunctions);
@@ -559,6 +659,11 @@ public class SurfaceDiscontinuityByGfem {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+    this.updatedSurfaceVerticesOutside.addAll(this.geometryHandler.cutPointsList);
+    Polyhedron_3 initialSurfaceOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
+    this.polyhedron3List = new ArrayList<Polyhedron_3>();
+    this.polyhedron3List.add(initialSurfaceOutside);
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
     this.signEnrichment = new SignEnrichment3D();
     if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
@@ -567,12 +672,15 @@ public class SurfaceDiscontinuityByGfem {
       this.computeCrackDirectionUsingSiFs = true;
     }
     if (isCohesiveCrack) {
-      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks();
-      ((BranchEnrichment3DforCohesiveCracks) this.branchEnrichment).setDiscontinuity(this);
+      this.branchEnrichment = new BranchEnrichment3DforCohesiveCracks4();
+      ((BranchEnrichment3DforCohesiveCracks4) this.branchEnrichment).setDiscontinuity(this);
+      this.numberOfBranchFunctions = 4;
     } else {
       this.branchEnrichment = new BranchEnrichment3D();
-      ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this); 
+      ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);
+      this.numberOfBranchFunctions = 4;
     }
+    
     this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
@@ -592,31 +700,46 @@ public class SurfaceDiscontinuityByGfem {
     this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
-    this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.globalCrackFrontTangentVector = globalCrackFrontTangentVector;
     this.globalCrackFrontConormalVector = new IVector(globalCrackFrontConormalVector);
+    this.globalCrackFrontNormalVector = new IVector(globalCrackFrontNormalVector);
+    this.surfaceGeometry.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+    this.surfaceGeometry.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
     this.isCohesiveCrack = isCohesiveCrack;
     this.solidShape = new EnrichedShape3D();
     this.currentFacetsFront = new ArrayList<Facet>();
     this.storeOriginalInformationFromNodes();
+    this.polyEnrichedNodes = new ArrayList<Node>();
+    this.signEnrichedNodes = new ArrayList<Node>();
+    this.branchEnrichedNodes = new ArrayList<Node>();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
+    this.displacementJumpList = new ArrayList<IVector>();
+    this.integrationPointsList = new ArrayList<IPoint3d>();
     if (isCohesiveCrack) {
       cohesiveCrackAnalysisModel = new PlaneStress();
       //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D_Wells_Sluys();
-      cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
-      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
+      //cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
+      cohesiveCrackConstitutiveModel = new CohesiveCrackConstModel();
       cohesiveCrackShape = new T3();
       cohesiveCrackGaussPoint = new TriangularAreaGaussPoint();
-      cohesiveCrackIntegrationOrder = 4;
+      cohesiveCrackIntegrationOrder = 3;
       cohesiveCrackMaterial = this.elements.get(0).getParametricElm().getDegenerations().get(0).getMaterial();
       //this.buildInitialCohesiveCrack();
       cohesivePropagationWasStarted = false;
       computeCohesiveCrackTipNodalStressesInMultiplePoints = false;
     }
+    this.setThereWasCrackPropagation(false);
+    this.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
+    Facet facet = this.surfaceGeometry.getMyFacets().get(0);
+    this.standardCrackFrontAdvance = 1.0 * Math.sqrt(facet.getMyArea());
+    this.crackMustCompletelySplitTheSolid = crackMustCompletelySplitTheSolid;
+    this.crackCompletelySplitTheSolid = false;
+    this.crackAlmostSplitTheSolid = false;
+    this.fixedCrackDirectionVector = fixedCrackDirectionVector;
   }
   
   /**
@@ -692,6 +815,97 @@ public class SurfaceDiscontinuityByGfem {
         o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put("ORIGINAL_UNKNOWN_DUAL_VARIABLE", o);
       }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.DUAL_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_DUAL_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.EQUATIONS)) {
+        IntPointValues o = new IntPointValues(); 
+        o.setPointValueAsInt(((IntPointValues) nodeFromGfemModel.getNodeValues().get(Node.EQUATIONS)).getIntPointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_EQUATIONS", o);
+      }
+    }  
+  }
+  
+  /**
+   * Stores the previous information from model's nodes.
+   */
+  @SuppressWarnings("unchecked")
+  private void storePreviousInformationFromNodes() { 
+    ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
+    while (nodesFromGfemModel.hasNext()) {
+      Node nodeFromGfemModel = nodesFromGfemModel.next();
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ArrayList<EnrichmentType> o = new ArrayList<EnrichmentType>();
+        o.addAll((ArrayList<EnrichmentType>) nodeFromGfemModel.getNodeValues().get(Node.ENRICHMENT_TYPE));
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_ENRICHMENT_TYPE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DOF_LABELS)) {
+        StringPointValues o = new StringPointValues(); 
+        o.setPointValueAsString(((StringPointValues) nodeFromGfemModel.getNodeValues().get(Node.DOF_LABELS)).getStringPointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_DOF_LABELS", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        BooleanPointValues o = new BooleanPointValues(); 
+        o.setPointValueAsBoolean(((BooleanPointValues) nodeFromGfemModel.getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue());;
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_RESTRAINTS", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.COEFFICIENTS_A)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_COEFFICIENTS_A", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.COEFFICIENTS_B)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_COEFFICIENTS_B", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.COEFFICIENTS_C)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_COEFFICIENTS_C", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_PRE_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_ELEMENT_PRE_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_PRE_DERIVED_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_DERIVED_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_SECOND_DERIVED_STATE_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_UNKNOWN_DUAL_VARIABLE", o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.DUAL_VARIABLE)).getDoublePointValue());
+        nodeFromGfemModel.getNodeValues().put("ORIGINAL_DUAL_VARIABLE", o);
+      }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.EQUATIONS)) {
         IntPointValues o = new IntPointValues(); 
         o.setPointValueAsInt(((IntPointValues) nodeFromGfemModel.getNodeValues().get(Node.EQUATIONS)).getIntPointValue());
@@ -704,6 +918,7 @@ public class SurfaceDiscontinuityByGfem {
    * Builds a crack surface through the representation of an initial Discontinuity by the
    * nodal enrichment with discontinuous function.
    */
+  @SuppressWarnings("unchecked")
   private void buildCrack() {
     ListIterator<Element> elms = this.model.getElementsList().listIterator();
     while (elms.hasNext()) {
@@ -711,7 +926,6 @@ public class SurfaceDiscontinuityByGfem {
       ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
       while (nodes.hasNext()) {
         Node node = nodes.next().getNode();
-        @SuppressWarnings("unchecked")
         List<Element> elementsIBelongTo = (List<Element>) node.getNodeValues().get("ELEMENTS_I_BELONG_TO");
         if (elementsIBelongTo == null) {
           elementsIBelongTo = new ArrayList<Element>();
@@ -727,6 +941,7 @@ public class SurfaceDiscontinuityByGfem {
     for (int solidTetrahedronId = 0; solidTetrahedronId < numberOfSolidTetrahedra; solidTetrahedronId++) {
       Vector<IMatrix> pointsInCurrentTetrahedron = new Vector<IMatrix>();
       Vector<Integer> pointIds = new Vector<Integer>();
+      
       Vector<Integer> pointIsAbove = new Vector<Integer>();
       Vector<Integer> signEnrichedVertexIds = new Vector<Integer>();
       Vector<Integer> branchEnrichedVertexIds = new Vector<Integer>();
@@ -757,7 +972,7 @@ public class SurfaceDiscontinuityByGfem {
       Element currentTetrahedron = this.elements.get(solidTetrahedronId);
       this.initiateElement(currentTetrahedron, solidTetrahedronId, connect, neighboursOfFaces, pointsInCurrentTetrahedron, pointIsAbove, 
           signEnrichedVertexIds, branchEnrichedVertexIds, blendBranchEnrichedVertexIds, tetrahedronConnectTriangle, triangleInFaceId, triangleAbove);
-      this.addNewIntegrationPointsToElement(currentTetrahedron);
+      this.addNewIntegrationPointsToElement2(currentTetrahedron);
       // If the currentTetrahedron is separated or partially separated by discontinuity, then the associated element will be put into elemDiscontinuity list.
       int separated = (int) currentTetrahedron.getElementValues("mTetrahedronIsSeparated");
       int partSeparated = (int) currentTetrahedron.getElementValues("mTetrahedronIsPartiallySeparated");
@@ -765,6 +980,7 @@ public class SurfaceDiscontinuityByGfem {
         this.elemDiscontinuity.add(currentTetrahedron);
       }
     }
+
     this.enrichingNodes();
     elms = this.elements.listIterator();
     while (elms.hasNext()) {
@@ -840,6 +1056,16 @@ public class SurfaceDiscontinuityByGfem {
       }
       elm.getElementValues().put("ONLY_SIGN_ENRICHED", onlySignEnriched);
       elm.getElementValues().put("ONLY_BRANCH_ENRICHED", onlyBranchEnriched);
+      
+      /*if (onlySignEnriched == false && onlyBranchEnriched == false) {
+        System.out.print("ELEMENT " + elm.getLabel() + " ENRICHMENT LABELS : ");
+        ListIterator<String> elmLbls = elementEnrichmentLabels.listIterator();
+        while (elmLbls.hasNext()) {
+          String elmLbl = elmLbls.next();
+          System.out.print(elmLbl + "  ");
+        }
+        System.out.println();
+      } */
     }
   }
   
@@ -955,6 +1181,8 @@ public class SurfaceDiscontinuityByGfem {
     }
 
     // for each vertex on surface discontinuity tip verifies if vertex is on, inside or outside the solid boundaries
+    int nbOfTipVertices = this.surfaceTip.size();
+    int nbOfTipVerticesOutSide = 0;
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
     while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
@@ -979,7 +1207,11 @@ public class SurfaceDiscontinuityByGfem {
         tipVertex.setInsideBoundaries(false);
         tipVertex.setOutsideBoundaries(true);
         tipVertex.setOnBoundary(false);
+        nbOfTipVerticesOutSide++;
       }
+    }
+    if (nbOfTipVerticesOutSide == nbOfTipVertices && this.crackMustCompletelySplitTheSolid) {
+      this.crackCompletelySplitTheSolid = true;
     }
 
     // computes normal vector at vertices belonging to the surface tip
@@ -1122,6 +1354,15 @@ public class SurfaceDiscontinuityByGfem {
         if (neighborVertexInsideBoundary.getTangentVector().dot(tangent) < 0) {
           tangent.scale(-1.0); 
         }
+        
+        if (this.globalCrackFrontNormalVector.dot(normal) < 0) {
+          normal.scale(-1.0);
+        }
+        IVector glCrackFrontTangentVector = new IVector(this.globalCrackFrontTangentVector);
+        if (glCrackFrontTangentVector.dot(tangent) < 0) {
+          tangent.scale(-1.0);
+        }
+        
         IVector conormal = normal.cross(tangent);
         boundaryVertex.setNormalVector(normal);
         boundaryVertex.setTangentVector(tangent);
@@ -1383,7 +1624,7 @@ public class SurfaceDiscontinuityByGfem {
     Integer mNumberOfElementNodes = 4 + mTetrahedronIsSeparated * signEnrichedVertexIds.size() + this.numberOfBranchFunctions * branchEnrichedVertexIds.size() + this.numberOfBranchFunctions * blendBranchEnrichedVertexIds.size();
     elm.setElementValues("mNumberOfElementNodes", mNumberOfElementNodes);
     
-    getShapeFunctionsOf_m_points(mPoints, mGlobalToLocal, mSignEnrichedVertexIds, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointIsAbove, mPointsR, mPointsPhi, mShapeFunctions, mShapeFunctionsOriginal);
+    getShapeFunctionsOf_m_points(mPoints, mGlobalToLocal, mSignEnrichedVertexIds, mBranchEnrichedVertexIds, mBlendBranchEnrichedVertexIds, mPointIsAbove, mPointsR, mPointsPhi, mShapeFunctions, mShapeFunctionsOriginal, elm);
     elm.setElementValues("mPointsR", mPointsR);
     elm.setElementValues("mPointsPhi", mPointsPhi);
     elm.setElementValues("mShapeFunctions", mShapeFunctions);
@@ -1425,7 +1666,7 @@ public class SurfaceDiscontinuityByGfem {
     // check whether integration points are above or below
     Vector<Integer> mIntegrationPointIsAbove = new Vector<Integer>();
     if (signEnrichedVertexIds.size() != 0) {
-      this.geometryHandler.pointsAbove(integrationPointsCgal, mIntegrationPointIsAbove);
+      this.geometryHandler.pointsAbove2(integrationPointsCgal, mIntegrationPointIsAbove);
       for (int integrationPointId = 0; integrationPointId < mNumberOfIntegrationPoints; integrationPointId++) {
         if (mIntegrationPointIsAbove.get(integrationPointId) < -1) {
           System.out.println("WATCH OUT, in Element " +  mTetrahedronId + " the integration point with Id " + integrationPointId + " lies ON the cut!");
@@ -1795,13 +2036,58 @@ public class SurfaceDiscontinuityByGfem {
     
   }
   
+  private void getShapeFunctionPolyEnrichedNode(Element elm, IMatrix point, Vector<Double> ShapeFunctionIn, Vector<Double> ShapeFunctionOut) {
+    ListIterator<ElementNode> myNodes = elm.getIncidence().listIterator();
+    int currentNodeId = 0;
+    while (myNodes.hasNext()) {
+      Node myNode = myNodes.next().getNode();
+      double hMax;
+      /*if (myNode.getNodeValues().containsKey("SCALING_FACTOR")) {
+        PointValues scf = myNode.getNodeValues("SCALING_FACTOR");
+        hMax = scf.getDoublePointValue(0);
+      } else {
+        hMax = this.getScalingFactor(myNode);
+      } */
+      hMax = this.getScalingFactor(myNode);
+      double h = hMax;
+      double a = point.getElement(0, 0);
+      double b = point.getElement(1, 0);
+      double c = point.getElement(2, 0);
+
+      ArrayList<Double> multipliers = new ArrayList<Double>();
+
+      double xi = myNode.getX();
+      double yi = myNode.getY();
+      double zi = myNode.getZ();
+      
+      int exponent = this.polynomialEnrichmentDegree - 1;
+      int counter = this.polynomialEnrichmentDegree - 1;
+
+      for (int contParameter = 0; contParameter < counter; contParameter++) {
+        double mult1 = Math.pow(((a - xi) / h), exponent);
+        double mult2 = Math.pow(((b - yi) / h), exponent);
+        double mult3 = Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult1);
+        multipliers.add(mult2);
+        multipliers.add(mult3);
+        exponent++;
+      }
+      
+      for (int j = 0; j < multipliers.size(); j++) {
+        double currentShapeFctValue = multipliers.get(j) * ShapeFunctionIn.get(currentNodeId);
+        ShapeFunctionOut.add(currentShapeFctValue);
+      }
+      currentNodeId++;
+    }
+  }
+  
   
   /**
-   * Gets the shape functions for m_points.
+   * Get the shape functions for m_points.
    */
   private void getShapeFunctionsOf_m_points(Vector<IMatrix> mPoints, IMatrix mGlobalToLocal, Vector<Integer> mSignEnrichedVertexIds, Vector<Integer> mBranchEnrichedVertexIds, 
       Vector<Integer> mBlendBranchEnrichedVertexIds, Vector<Integer> mPointIsAbove, Vector<Double> mPointsR, Vector<Double> mPointsPhi, Vector<Vector<Double>> mShapeFunctions,
-      Vector<Vector<Double>> mShapeFunctionsOriginal) {
+      Vector<Vector<Double>> mShapeFunctionsOriginal, Element elm) {
     ListIterator<IMatrix> iter = mPoints.listIterator();
     int currentPointId = 0;
     while (iter.hasNext()) {
@@ -1812,13 +2098,18 @@ public class SurfaceDiscontinuityByGfem {
       
       Vector<Double> currentShapeFctOriginal = new Vector<Double>();
       getShapeFunction(currentPoint, currentShapeFctOriginal, mPoints, mGlobalToLocal);
-
+      
       Vector<Double> helper = new Vector<Double>();
       getShapeFunction(currentPoint, helper, mPoints, mGlobalToLocal);
+      
+      if (this.polynomialEnrichmentDegree >= 2) {
+        getShapeFunctionPolyEnrichedNode(elm, currentPoint, helper, currentShapeFct);
+      }
+      
       if (this.treatBlendingElements) {
         getShapeFunctionSignEnrichedNode2Shifted(mPointIsAbove.get(currentPointId), helper, currentShapeFct, mSignEnrichedVertexIds, mPointIsAbove, currentShapeFctOriginal);
       } else {
-        getShapeFunctionSignEnrichedNode2(mPointIsAbove.get(currentPointId), helper, currentShapeFct, mSignEnrichedVertexIds, mPointIsAbove);
+        getShapeFunctionSignEnrichedNode2(mPointIsAbove.get(currentPointId), helper, currentShapeFct, mSignEnrichedVertexIds, elm, currentPoint);
       }
       
       Point_3 currentPointCgal = new Point_3(currentPoint.getElement(0, 0), currentPoint.getElement(1, 0), currentPoint.getElement(2, 0));
@@ -1828,7 +2119,9 @@ public class SurfaceDiscontinuityByGfem {
         mPointsPhi.set(currentPointId, rAndPhi.get("phi"));
       } else if (mBranchEnrichedVertexIds.size() != 0) {
         mPointsR.set(currentPointId, this.geometryHandler.getROfPoint(currentPointCgal));
-        mPointsPhi.set(currentPointId, Math.atan(1.0) * 4 * (mPointIsAbove.get(currentPointId) * 2 - 1)); //  atan(1.0)*4 = pi = 3.1415...
+        double aux = Math.atan(1.0) * 4 * (mPointIsAbove.get(currentPointId) * 2 - 1); //  atan(1.0)*4 = pi = 3.1415...
+        double phi = this.phiCCWAboveFactor * aux;
+        mPointsPhi.set(currentPointId, phi); 
       }
       
       if (this.treatBlendingElements) {
@@ -1897,12 +2190,53 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   private void getShapeFunctionSignEnrichedNode2(int pointIsAbove, Vector<Double> ShapeFunctionIn, 
-      Vector<Double> ShapeFunctionOut, Vector<Integer> mSignEnrichedVertexIds, Vector<Integer> mPointIsAbove) {
+      Vector<Double> ShapeFunctionOut, Vector<Integer> mSignEnrichedVertexIds, Element elm, IMatrix point) {
     ListIterator<Integer> iter = mSignEnrichedVertexIds.listIterator();
     while (iter.hasNext()) {
       int currentNodeId = iter.next();
-      double currentShapeFctValue = (double) (pointIsAbove) * ShapeFunctionIn.get(currentNodeId);
+      double currentFctValue = (double) (pointIsAbove);
+      double currentShapeFctValue = currentFctValue * ShapeFunctionIn.get(currentNodeId);
       ShapeFunctionOut.add(currentShapeFctValue);
+      
+      if (this.polynomialEnrichmentDegree >= 2) {
+        Node myNode = ((ArrayList<ElementNode>) elm.getIncidence()).get(currentNodeId).getNode();
+        double hMax;
+        /*if (myNode.getNodeValues().containsKey("SCALING_FACTOR")) {
+          PointValues scf = myNode.getNodeValues("SCALING_FACTOR");
+          hMax = scf.getDoublePointValue(0);
+        } else {
+          hMax = this.getScalingFactor(myNode);
+        } */
+        hMax = this.getScalingFactor(myNode);
+        double h = hMax;
+        double a = point.getElement(0, 0);
+        double b = point.getElement(1, 0);
+        double c = point.getElement(2, 0);
+
+        ArrayList<Double> multipliers = new ArrayList<Double>();
+
+        double xi = myNode.getX();
+        double yi = myNode.getY();
+        double zi = myNode.getZ();
+        
+        int exponent = this.polynomialEnrichmentDegree - 1;
+        int counter = this.polynomialEnrichmentDegree - 1;
+
+        for (int contParameter = 0; contParameter < counter; contParameter++) {
+          double mult1 = Math.pow(((a - xi) / h), exponent);
+          double mult2 = Math.pow(((b - yi) / h), exponent);
+          double mult3 = Math.pow(((c - zi) / h), exponent);
+          multipliers.add(mult1);
+          multipliers.add(mult2);
+          multipliers.add(mult3);
+          exponent++;
+        }
+        
+        for (int j = 0; j < multipliers.size(); j++) {
+          currentShapeFctValue = currentFctValue * multipliers.get(j) * ShapeFunctionIn.get(currentNodeId);
+          ShapeFunctionOut.add(currentShapeFctValue);
+        }    
+      }
     }
   }
   
@@ -2034,20 +2368,26 @@ public class SurfaceDiscontinuityByGfem {
     if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
       actfs.setSize(1);
       actfs.set(0, r * Math.sin(phi / 2.0));
+    } else if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks4) {
+      actfs.setSize(4);
+      actfs.set(0, r * Math.sin(phi / 2.0));
+      actfs.set(1, r * Math.cos(phi / 2.0));
+      actfs.set(2, r * Math.sin(phi) * Math.sin(phi / 2.0));
+      actfs.set(3, r * Math.sin(phi) * Math.cos(phi / 2.0));
     } else {
       actfs.setSize(4);
       actfs.set(0, Math.sqrt(r) * Math.sin(phi / 2.0));
       actfs.set(1, Math.sqrt(r) * Math.cos(phi / 2.0));
       actfs.set(2, Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2.0));
       actfs.set(3, Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2.0));
-    } 
+    }
   }
   
   /**
    * Enriching the nodes to represent this surface discontinuity through GFEM.
    */
   @SuppressWarnings("unchecked")
-  private void enrichingNodes() {
+  private void enrichingNodesOld() {
     ArrayList<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
     if (this.polynomialEnrichmentDegree > 1) {
       nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
@@ -2278,7 +2618,7 @@ public class SurfaceDiscontinuityByGfem {
 
       List<Element> elmsList = ((List<Element>) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get("ELEMENTS_I_BELONG_TO"));
       ListIterator<Element> elms = elmsList.listIterator();
-      double hMax = Double.NEGATIVE_INFINITY;
+      double hMax = -1.0;
       while (elms.hasNext()) {
         Element elmNeighbor = elms.next();
         double hCurrent = Math.sqrt(this.getVolumeOfTetra4(elmNeighbor));
@@ -3142,102 +3482,1032 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Undo the enrichment of the nodes and sets the original information existing before enrichment to each node.
+   * Enriching the nodes to represent this surface discontinuity through GFEM.
    */
   @SuppressWarnings("unchecked")
-  private void unenrichingNodes() {
+  private void enrichingNodes() {
+    List<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
+    if (this.polynomialEnrichmentDegree > 1 && this.polyEnrichedNodes.isEmpty()) {
+      this.polyEnrichedNodes.addAll(model.getNodesList());
+      nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
+    }
+    polyEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    signEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    
+    List<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
+    List<Node> nodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
+    
+    Vector<Integer> signEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_signEnrichedObjectPoints();
+    Vector<Integer> branchEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_branchEnrichedObjectPoints();
+    
     ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
     while (nodesFromGfemModel.hasNext()) {
       Node nodeFromGfemModel = nodesFromGfemModel.next();
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        ((ArrayList<EnrichmentType>) nodeFromGfemModel.getNodeValues().get(Node.ENRICHMENT_TYPE)).clear();
-        ArrayList<EnrichmentType> o = new ArrayList<EnrichmentType>();
-        nodeFromGfemModel.getNodeValues().put(Node.ENRICHMENT_TYPE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DOF_LABELS)) {
-        StringPointValues o = new StringPointValues();
-        o.setPointValueAsString(((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS")).getStringPointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.DOF_LABELS, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
-        BooleanPointValues o = new BooleanPointValues();
-        o.setPointValueAsBoolean(((BooleanPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_RESTRAINTS")).getBooleanPointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.RESTRAINTS, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_A")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_A, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_B")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_B, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_C")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_C, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_STATE_VARIABLE")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.PRE_STATE_VARIABLE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_ELEMENT_PRE_STATE_VARIABLE")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues();
-        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_DERIVED_STATE_VARIABLE")).getDoublePointValue());
-        nodeFromGfemModel.getNodeValues().put(Node.PRE_DERIVED_STATE_VARIABLE, o);
-      }
-      int dofs = ((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS")).getSize();
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0.0);
+      ListIterator<Integer> signIterator = signEnrichedNodesIdsFromGeometry.listIterator();
+      while (signIterator.hasNext()) {
+        int signEnrichedNodeId = signIterator.next() + 1; 
+        if (nodeFromGfemModel.getLabel().equals(Integer.toString(signEnrichedNodeId)) && !this.signEnrichedNodes.contains(nodeFromGfemModel)) {
+          this.signEnrichedNodes.add(nodeFromGfemModel);
+          nodesToBeEnrichedWithSignFunction.add(nodeFromGfemModel);
         }
-        nodeFromGfemModel.getNodeValues().put(Node.STATE_VARIABLE, o);
       }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0.0);
-        } 
-        nodeFromGfemModel.getNodeValues().put(Node.DERIVED_STATE_VARIABLE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0.0);
-        } 
-        nodeFromGfemModel.getNodeValues().put(Node.SECOND_DERIVED_STATE_VARIABLE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0.0);
-        } 
-        nodeFromGfemModel.getNodeValues().put(Node.UNKNOWN_DUAL_VARIABLE, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.EQUATIONS)) {
-        IntPointValues o = new IntPointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0);
-        } 
-        nodeFromGfemModel.getNodeValues().put(Node.EQUATIONS, o);
-      }
-      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues(); 
-        for (int i = 0; i < dofs; i++) {
-          o.addPointValue(0.0);
-        } 
-        nodeFromGfemModel.getNodeValues().put(Node.DUAL_VARIABLE, o);
+      ListIterator<Integer> branchIterator = branchEnrichedNodesIdsFromGeometry.listIterator();
+      while (branchIterator.hasNext()) {
+        int branchEnrichedNodeId = branchIterator.next() + 1;
+        if (nodeFromGfemModel.getLabel().equals(Integer.toString(branchEnrichedNodeId)) && !this.branchEnrichedNodes.contains(nodeFromGfemModel)) {
+          this.branchEnrichedNodes.add(nodeFromGfemModel);
+          nodesToBeEnrichedWithBranchFunction.add(nodeFromGfemModel);
+        }
       }
     }
+    
+    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();  
+    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+    int nAdditionalPolyDofs = 0;
+    int nAdditionalSignDofs = 0;
+    if (this.polynomialEnrichmentDegree > 1) {
+      // Quadratic enrichment
+      if (this.polynomialEnrichmentDegree == 2) {
+        nAdditionalPolyDofs = 3;
+        nAdditionalSignDofs = 3;
+      }
+    }
+    
+    // find the nodes enriched by both branch and sign enrichment functions, then, remove branch enrichment and keep only the poly and sign enrichment
+    List<Node> twiceEnrichedNodes = new ArrayList<Node>();
+    ListIterator<Node> branchFunctionNodesIterator = this.branchEnrichedNodes.listIterator();
+    while (branchFunctionNodesIterator.hasNext()) {
+      Node branchFunctionNode = branchFunctionNodesIterator.next();
+      if (nodesToBeEnrichedWithSignFunction.contains(branchFunctionNode)) {
+        twiceEnrichedNodes.add(branchFunctionNode);
+      }
+    }
+    
+    ListIterator<Node> twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
+    while (twiceEnrichedNodesIterator.hasNext()) {
+      Node twiceFunctionNode = twiceEnrichedNodesIterator.next();
+      if (this.branchEnrichedNodes.contains(twiceFunctionNode)) {
+        this.branchEnrichedNodes.remove(twiceFunctionNode);
+      }
+    }
+    
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // applies the information from the branch enriched nodes to that ones that will be enriched with sign function
+    /*List<Node> twiceEnrichedNodesToBeTreated = new ArrayList<Node>();
+    ListIterator<Element> splittedElms = this.elemDiscontinuity.listIterator();
+    while (splittedElms.hasNext()) {
+      Element splittedElm = splittedElms.next();
+      ListIterator<ElementNode> nodesFromSplittedElm = splittedElm.getIncidence().listIterator();
+      while (nodesFromSplittedElm.hasNext()) {
+        Node nodeFromSplittedElm = nodesFromSplittedElm.next().getNode();
+        if (twiceEnrichedNodes.contains(nodeFromSplittedElm) && !twiceEnrichedNodesToBeTreated.contains(nodeFromSplittedElm)) {
+          twiceEnrichedNodesToBeTreated.add(nodeFromSplittedElm);
+        }
+      }
+    }
+    List<Node> twiceEnrichedNodesAlreadyTreated = new ArrayList<Node>();
+    splittedElms = this.elemDiscontinuity.listIterator();
+    while (splittedElms.hasNext()) {
+      Element splittedElm = splittedElms.next();
+      ListIterator<ElementNode> nodesFromSplittedElm = splittedElm.getIncidence().listIterator();
+      while (nodesFromSplittedElm.hasNext()) {
+        Node nodeFromSplittedElm = nodesFromSplittedElm.next().getNode();
+        if (twiceEnrichedNodesToBeTreated.contains(nodeFromSplittedElm) && !twiceEnrichedNodesAlreadyTreated.contains(nodeFromSplittedElm)) {
+          Point_3 point = new Point_3(nodeFromSplittedElm.getPoint().getX(), nodeFromSplittedElm.getPoint().getY(), nodeFromSplittedElm.getPoint().getZ());
+          int pointIsAbove = this.getGeometryHandler().pointAbove(point);
+          IVector branchDisplacement = ((GFemElement) splittedElm).getBranchEnrichmentDisplacementJumpOnNode(nodeFromSplittedElm, pointIsAbove);
+          nodeFromSplittedElm.setNodeValues("BRANCH_DISPLACEMENT_IVECTOR", branchDisplacement);
+          twiceEnrichedNodesAlreadyTreated.add(nodeFromSplittedElm);
+        }
+      }
+    } */
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    twiceEnrichedNodesIterator = twiceEnrichedNodes.listIterator();
+    while (twiceEnrichedNodesIterator.hasNext()) {
+      Node twiceEnrichedNode = twiceEnrichedNodesIterator.next();
+      int numberOfPositionsToBeRemoved = 0;
+      
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ArrayList<EnrichmentType> enrichmentTypeList = (ArrayList<EnrichmentType>) twiceEnrichedNode.getNodeValues().get(Node.ENRICHMENT_TYPE);
+        ArrayList<EnrichmentType> enrichmentTypeListAux = new ArrayList<EnrichmentType>();
+        enrichmentTypeListAux.addAll(enrichmentTypeList);
+        ListIterator<EnrichmentType> iterator = enrichmentTypeListAux.listIterator();
+        while (iterator.hasNext()) {
+          EnrichmentType enrichmentType = iterator.next();
+          if (enrichmentType instanceof BranchEnrichment3D || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks4) {
+            enrichmentTypeList.remove(enrichmentType);
+            if (enrichmentType instanceof BranchEnrichment3D || enrichmentType instanceof BranchEnrichment3DforCohesiveCracks4) {
+              numberOfPositionsToBeRemoved = 12;
+            } else {
+              numberOfPositionsToBeRemoved = 3;
+            }
+          }
+        }
+        twiceEnrichedNode.getNodeValues().put(Node.ENRICHMENT_TYPE, enrichmentTypeList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DOF_LABELS)) {
+        StringPointValues list = ((StringPointValues) twiceEnrichedNode.getNodeValues().get(Node.DOF_LABELS));
+        ArrayList<String> listAux = new ArrayList<String>();
+        listAux.addAll(list.getStringPointValue());
+        ListIterator<String> listIterator = listAux.listIterator();
+        while (listIterator.hasNext()) {
+          String o = listIterator.next();
+          if (o.startsWith("BranchFunction")) {
+            list.getStringPointValue().remove(o);
+          }
+        }
+        twiceEnrichedNode.getNodeValues().put(Node.DOF_LABELS, list);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.RESTRAINTS)) {
+        BooleanPointValues list = ((BooleanPointValues) twiceEnrichedNode.getNodeValues().get(Node.RESTRAINTS));
+        BooleanPointValues trimList = new BooleanPointValues();
+        int finalPosition = list.getBooleanPointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getBooleanPointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.RESTRAINTS, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_A));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_A, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_B));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_B, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.COEFFICIENTS_C));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.COEFFICIENTS_C, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.PRE_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.PRE_STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(ElementNode.ELEMENT_PRE_STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.PRE_DERIVED_STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.DERIVED_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.DERIVED_STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.SECOND_DERIVED_STATE_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.UNKNOWN_DUAL_VARIABLE, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.EQUATIONS)) {
+        IntPointValues list = ((IntPointValues) twiceEnrichedNode.getNodeValues().get(Node.EQUATIONS));
+        IntPointValues trimList = new IntPointValues();
+        int finalPosition = list.getIntPointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getIntPointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.EQUATIONS, trimList);
+      }
+      if (twiceEnrichedNode.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        DoublePointValues list = ((DoublePointValues) twiceEnrichedNode.getNodeValues().get(Node.DUAL_VARIABLE));
+        DoublePointValues trimList = new DoublePointValues();
+        int finalPosition = list.getDoublePointValue().size() - numberOfPositionsToBeRemoved;
+        for (int i = 0; i < finalPosition; i++) {
+          trimList.addPointValue(list.getDoublePointValue().get(i));
+        }
+        twiceEnrichedNode.getNodeValues().replace(Node.DUAL_VARIABLE, trimList);
+      }
+    }
+    
+    /////////////////////////////////////////////POLYNOMIAL ENRICHMENT////////////////////////////////////////////////////
+    
+    for (int i = 0; i < nodesToBeEnrichedWithPolynomialFunction.size(); i++) {
+      // Assigns polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+        .add(polyEnrichment);
+      } else {
+        enrich.add(polyEnrichment);
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        StringPointValues originalDofLabels = new StringPointValues((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS));
+        //((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS)).clearPointValue();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          //((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+          //.addPointValue(originalDofLabels.getPointValue(j));
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("PolynomialFunction" + "-" + label + "-" + originalDofLabels.getPointValue(j) + "-" + k);
+          }
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            spvDofLabels.addPointValue("PolynomialFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
+        }
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
+        for (int j = 0; j < dofLabels.size(); j++) {
+          boolean newRestraint = originalRestraints.getBooleanPointValue(j);
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
+          }
+        }
+      }
+      
+      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
+        boolean IsRestrained = false;
+        for (int j = 0; j < dofLabels.size(); j++) {
+          boolean originalRestraint = originalRestraints.getBooleanPointValue(j);
+          if (originalRestraint == true) {
+            IsRestrained = true;
+          }
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          boolean newRestraint = false;
+          if (IsRestrained == true) {
+            newRestraint = true;
+          }
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
+          }
+        }
+      } */
+
+      // Includes mass relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes damping relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes spring relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes element pre state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre derivede state variable relating to polynomial enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes state variable relating to polynomial enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes derived state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes second derived state variable relating to polynomial enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes unknown dual variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes EQUATIONS relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((IntPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+          }
+        }
+      }
+
+      // Includes nodal loads relating to polynomial enrichment, if the node requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithPolynomialFunction.get(i))) {
+          for (int k = 0; k < dofLabels.size(); k++) {
+            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithPolynomialFunction.get(i)).addPointValue(0.0);
+            for (int l = 0; l < nAdditionalPolyDofs; l++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithPolynomialFunction.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+      }
+      
+      // Includes SCALING_FACTOR relating to polynomial enrichment, if the node
+      // requires this information.
+
+      double hMax = this.getScalingFactor(nodesToBeEnrichedWithPolynomialFunction.get(i));
+      DoublePointValues dpv = new DoublePointValues();
+      dpv.addPointValue(hMax);
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey("SCALING_FACTOR")) {
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues("SCALING_FACTOR", dpv);
+      } else {
+        nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().put("SCALING_FACTOR", dpv);
+      }
+      //System.out.println(" NODE " + nodesToBeEnrichedWithPolynomialFunction.get(i).getLabel() + " SCALING FACTOR = " + dpv.getDoublePointValue(0));
+    }
+    
+    /////////////////////////////////////////////SIGN ENRICHMENT////////////////////////////////////////////////////
+    
+    for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {
+      // Assigns linear sign enrichment.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+        .add(signEnrichment);
+      } else {
+        enrich.add(signEnrichment);
+        nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+      
+      // Includes DOFLabels relating to sign function enrichment.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+          .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + "main");
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
+        }
+
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
+        }
+        nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to sign enrichment.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        }
+      }
+
+      // Includes mass relating to sign enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes damping relating to sign enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes spring relating to sign enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre state variable relating to sign enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes element pre state variable relating to sign enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre derivede state variable relating to sign enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes state variable relating to sign enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes derived state variable relating to sign enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes second derived state variable relating to sign enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes unknown dual variable relating to sign enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+          .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes EQUATIONS relating to sign enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((IntPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+          .addPointValue(0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((IntPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+          }
+        }
+      }
+
+      // Includes nodal loads relating to sign enrichment, if the node requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithSignFunction.get(i))) {
+          for (int k = 0; k < dofLabels.size(); k++) {
+            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithSignFunction.get(i)).addPointValue(0.0);
+            for (int l = 0; l < nAdditionalSignDofs; l++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithSignFunction.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+      }
+    }
+    
+    /*for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey("BRANCH_DISPLACEMENT_IVECTOR")) {
+        IVector branchDisplacement = (IVector) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get("BRANCH_DISPLACEMENT_IVECTOR");
+        DoublePointValues stateVariables = ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE));
+        int countDofs = 0;
+        StringPointValues list = ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS));
+        ArrayList<String> listAux = new ArrayList<String>();
+        listAux.addAll(list.getStringPointValue());
+        ListIterator<String> listIterator = listAux.listIterator();
+        while (listIterator.hasNext()) {
+          String o = listIterator.next();
+          if (o.startsWith("SignFunction") && o.contains("Dx-main")) {
+            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(0));
+          }
+          if (o.startsWith("SignFunction") && o.contains("Dy-main")) {
+            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(1));
+          }
+          if (o.startsWith("SignFunction") && o.contains("Dz-main")) {
+            stateVariables.setPointValueAsDouble(countDofs, branchDisplacement.getElement(2));
+          }
+          countDofs++;
+        }
+        //stateVariables.setPointValueAsDouble(0, stateVariables.getDoublePointValue(0) + branchDisplacement.getElement(0));
+        //stateVariables.setPointValueAsDouble(1, stateVariables.getDoublePointValue(1) + branchDisplacement.getElement(1));
+        //stateVariables.setPointValueAsDouble(2, stateVariables.getDoublePointValue(2) + branchDisplacement.getElement(2));
+        nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.STATE_VARIABLE, stateVariables); 
+      }
+    } */
+    
+    /////////////////////////////////////////////BRANCH ENRICHMENT////////////////////////////////////////////////////
+    
+    for (int i = 0; i < nodesToBeEnrichedWithBranchFunction.size(); i++) {
+      // Assigns enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+            .add(branchEnrichment);
+      } else {
+        enrich.add(branchEnrichment);
+        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to branch function enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+                .addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+                .addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
+            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("BranchFunction2" + "-" + label + "-" + dofLabels.get(j));
+            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("BranchFunction3" + "-" + label + "-" + dofLabels.get(j));
+            ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("BranchFunction4" + "-" + label + "-" + dofLabels.get(j));
+          }
+        }
+        
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            spvDofLabels.addPointValue("BranchFunction1" + "-" + label + "-" + dofLabels.get(j));
+            spvDofLabels.addPointValue("BranchFunction2" + "-" + label + "-" + dofLabels.get(j));
+            spvDofLabels.addPointValue("BranchFunction3" + "-" + label + "-" + dofLabels.get(j));
+            spvDofLabels.addPointValue("BranchFunction4" + "-" + label + "-" + dofLabels.get(j));
+          }
+        }
+        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+            ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        } 
+      }
+
+      // Includes mass relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes damping relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes spring relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes element pre state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre derivede state variable relating to enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes state variable relating to enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes derived state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        } 
+      }
+
+      // Includes second derived state variable relating to enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        } 
+      }
+
+      // Includes unknown dual variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+            ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes EQUATIONS relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS)).addPointValue(0);
+          }
+        } else {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+            ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0);
+          }
+        }
+      }
+
+      // Includes nodal loads relating to enrichment, if the node requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (this.branchEnrichment instanceof BranchEnrichment3DforCohesiveCracks) {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithBranchFunction.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+            }
+          }
+        } else {
+          if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithBranchFunction.get(i))) {
+            for (int k = 0; k < dofLabels.size(); k++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+      }
+    }
+
+    /*System.out.println(" POLY ENRICHED NODES: " + " STEP " + this.getnStep());
+    ListIterator<Node> polyList = nodesToBeEnrichedWithPolynomialFunction.listIterator();
+    while (polyList.hasNext()) {
+      Node node = polyList.next();
+      System.out.print(node.getLabel()+ "  ");
+    }
+    System.out.println();
+    System.out.println(" SIGN ENRICHED NODES: " + " STEP " + this.getnStep());
+    ListIterator<Node> signList = nodesToBeEnrichedWithSignFunction.listIterator();
+    while (signList.hasNext()) {
+      Node node = signList.next();
+      System.out.print(node.getLabel()+ "  ");
+    }
+    System.out.println();
+    System.out.println(" BRANCH ENRICHED NODES: " + " STEP " + this.getnStep());
+    ListIterator<Node> branchList = nodesToBeEnrichedWithBranchFunction.listIterator();
+    while (branchList.hasNext()) {
+      Node node = branchList.next();
+      System.out.print(node.getLabel()+ "  ");
+    }
+    System.out.println();
+    System.out.println(" TWICE ENRICHED NODES: " + " STEP " + this.getnStep());
+    ListIterator<Node> twiceList = twiceEnrichedNodes.listIterator();
+    while (twiceList.hasNext()) {
+      Node node = twiceList.next();
+      System.out.print(node.getLabel()+ "  ");
+    }
+    System.out.println(); */
   }
   
   /**
@@ -3245,26 +4515,43 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception the exception
    */
   public void update() throws Exception {
+    /*if (this.nStep == 0) {
+      //////////////////////////////////////////////////////////////////////////////////////////////////////////
+      List<Point_3> initialCrackPoints = new ArrayList<Point_3>();
+      initialCrackPoints.addAll(this.geometryHandler.cutPointsList);
+      Polyhedron_3 initialCrack = this.geometryHandler.advancingFrontSurfaceReconstruction(initialCrackPoints);
+      buildInitialCohesiveCrack(initialCrack); 
+      //////////////////////////////////////////////////////////////////////////////////////////////////////////
+    } */
     if (this.nStep != 0) {
       if (this.computeCrackDirectionUsingSiFs == false) {
-        if (this.nStep > this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation) {
+        if (this.nStep > this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation /*&& this.cohesivePropagationWasStarted*/) {
           this.computeCrackDirectionUsingSiFs = true;
-          /*this.branchEnrichment = new BranchEnrichment3D();
-          ((BranchEnrichment3D) this.branchEnrichment).setDiscontinuity(this);*/
         }
       }
+      this.setMeshDisplacedPoints();
+      int countLoopPropagation = 0;
       boolean propagation = true;
       while (propagation) {
-        Double capacity = 1.2 * this.getSurfaceGeometry().getMyVertices().size();
-        ((ArrayList<Point_3>) this.updatedSurfaceVerticesOutside).ensureCapacity(capacity.intValue());
-        ((ArrayList<Point_3>) this.surfaceTipPointsInsideBoundaries).ensureCapacity(capacity.intValue());
-        List<Point_3> currentCrackTipPointsInside = new ArrayList<Point_3>();
-        List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
-        double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
         double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+        double currentCrackFrontAdvance = this.standardCrackFrontAdvance;
         // verifies the propagation criteria
         // if propagation is false, exit this loop
-        if (verifiesPropagationCriterion(ft)) {          
+        if ((!this.crackCompletelySplitTheSolid && verifiesPropagationCriterion(ft, currentCrackFrontAdvance, propagation)) /*|| this.crackAlmostSplitTheSolid*/) {
+          /*if (this.crackAlmostSplitTheSolid && this.crackMustCompletelySplitTheSolid) {
+            this.crackCompletelySplitTheSolid = true;
+            propagation = false;
+          } */
+          Double capacity = 1.2 * this.getSurfaceGeometry().getMyVertices().size();
+          ((ArrayList<Point_3>) this.surfaceTipPointsInsideBoundaries).ensureCapacity(capacity.intValue());
+          List<Point_3> currentCrackTipPointsInside = new ArrayList<Point_3>();
+          List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
+          double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
+          if (this.prescribedCrackFrontAdvance > 0) {
+            currentCrackFrontAdvance = this.prescribedCrackFrontAdvance;
+          }
+          this.setThereWasCrackPropagation(true); 
+          countLoopPropagation++;
           int outsideVerticesCounter = 0;
           double initialBeta = 0;
           int numberOfInitialBeta = 0;
@@ -3278,6 +4565,10 @@ public class SurfaceDiscontinuityByGfem {
             if (this.computeCrackDirectionUsingSiFs == true) {
               // Computation of SIFs
               double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
+              if (sIFsAtVertex == null) {
+                computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+                sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
+              }
               double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
               double psi = this.getCrackDeflectionAnglePsi(phi, sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2], nu);
               currentTipVertex.setCrackDeflectionAnglePhi(phi);
@@ -3286,8 +4577,10 @@ public class SurfaceDiscontinuityByGfem {
               numberOfInitialBeta++;
             }
 
-            currentCrackTipPointsOutside.add(curentTipPoint);
-
+            if (!currentTipVertex.isOnBoundary()) {
+              currentCrackTipPointsOutside.add(curentTipPoint);
+            }
+            
             if (currentTipVertex.isOutsideBoundaries()) {
               outsideVerticesCounter++;
             } else {
@@ -3295,18 +4588,23 @@ public class SurfaceDiscontinuityByGfem {
             }
           }
           
-          if (this.propagationCounter % 2 == 0) {
-            this.setPointsInDescendingOrder(currentCrackTipPointsInside);
-          } else {
-            this.setPointsInAscendingOrder(currentCrackTipPointsInside);
+          if (!currentCrackTipPointsInside.isEmpty()) {
+            if (this.propagationCounter % 2 == 0) {
+              this.setPointsInAscendingOrder(currentCrackTipPointsInside);
+            } else {
+              this.setPointsInDescendingOrder(currentCrackTipPointsInside);
+            }
           }
-          
+           
           if (this.surfaceTipPointsInsideBoundaries.isEmpty()) {
             this.surfaceTipPointsInsideBoundaries.addAll(currentCrackTipPointsInside);
           }
-          if (this.updatedSurfaceVerticesOutside.isEmpty()) {
+          
+          /*if (this.updatedSurfaceVerticesOutside.isEmpty()) {
             this.updatedSurfaceVerticesOutside.addAll(this.geometryHandler.cutPointsList);
-          }
+          }*/
+          this.updatedSurfaceVerticesOutside.clear();
+          this.updatedSurfaceVerticesOutside.addAll(currentCrackTipPointsOutside);
           
           System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
           System.out.print("Current surface tip vertices labels: ");
@@ -3326,55 +4624,93 @@ public class SurfaceDiscontinuityByGfem {
           List<FacetEdge> currentSurfaceTipEdges = this.getSurfaceTipEdges();
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
           femModel1D.init(currentSurfaceTipEdges, currentTipVertices);
-          double currentPrescribedCrackFrontAdvance = Vertex.prescribedCrackFrontAdvance;
-          int loopCounter = 0;
+          
+          int loopCounter = 1;
           // updates this surface geometry
           do {
             List<Point_3> previousSurfaceTipPoints = new ArrayList<Point_3>();
             previousSurfaceTipPoints.addAll(this.surfaceTipPointsAll);
             if (this.computeCrackDirectionUsingSiFs == true) {
-              femModel1D.solve(currentPrescribedCrackFrontAdvance);
-              computeAdvanceVectors(currentPrescribedCrackFrontAdvance);
-              System.out.println("=== The crack direction is being computed WITH SIFs ===");
+              femModel1D.solve(currentCrackFrontAdvance, this.standardCrackFrontAdvance);
+              computeAdvanceVectors(currentCrackFrontAdvance);
+              System.out.println("=== The crack direction is being computed WITH SIFs in loop " + loopCounter + " ===");
             } else {
-              int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(ft);
+              int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(ft, currentCrackFrontAdvance);
               if (numberOfDegenerations == 0) {
-                numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors();
+                numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(currentCrackFrontAdvance);
                 if (numberOfDegenerations == 0) {
-                  System.out.println("=======================================");
-                  System.out.println("PROBLEM IN CRACK DIRECTION COMPUTATION");
-                  System.out.println("=======================================");
+                  System.out.println("============================================================================================");
+                  System.out.println("There is no degenerations ahead of crack tip: The crack has split the solid almost entirely");
+                  System.out.println("============================================================================================");
+                  this.crackAlmostSplitTheSolid = true;
+                  IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
+                  computeAdvanceVectorsByProvidedCrackDirection(providedCrackDirectionVector, currentCrackFrontAdvance);
                 }
               }
-              System.out.println("=== The crack direction is being computed WITHOUT SIFs ===");
+              System.out.println("=== The crack direction is being computed WITHOUT SIFs in loop " + loopCounter + " ===");
             }
             updateCrackFrontPosition(femModel1D.getNodes());
             
             if (this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) {
               this.removePointsFromList(this.updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
+              int lastPosition = this.polyhedron3List.size() - 1;
+              this.polyhedron3List.remove(lastPosition);
+              System.out.println("There was treatment of the surface discontinuity geometry!!!");
             }
+            
             this.updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
             Polyhedron_3 newSurfaceOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
-            this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceOutside);
+            this.polyhedron3List.add(newSurfaceOutside);
+            //this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceOutside);
+            this.geometryHandler.loadSurface3dFromPolyhedronList(this.surfaceAuxiliary, this.polyhedron3List);
             this.surfaceAuxiliary.setMyBoundaries();
-            this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+            this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+            this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
+            //this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
             this.writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceOutsideBoundaries);
             
-            this.geometryHandler.initCut(this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers, this.numberOfBranchFunctions);
+            this.geometryHandler.initCut(this.totalUpdatedSurfaceOutsideBoundaries, this.numAddBranchEnrLayers, this.numberOfBranchFunctions);
             
             if (this.geometryHandler.treatGeometry1()) {
-              currentPrescribedCrackFrontAdvance = 1.5 * currentPrescribedCrackFrontAdvance;
+              currentCrackFrontAdvance = 1.5 * currentCrackFrontAdvance;
             }
             loopCounter++;
-          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 5);
+          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 2 /*&& this.cohesivePropagationWasStarted*/);
+          
+          if (this.checkIfCrackHasSplitSolidAlmostEntirely() == true && this.crackCompletelySplitTheSolid == false) {
+            System.out.println("=================================================================");
+            System.out.println("Checked: The crack has split the solid almost entirely");
+            this.crackAlmostSplitTheSolid = true;
+          }
           
           this.setSurfaceGeometry(this.geometryHandler.getSurface3d());
-          this.unenrichingNodes();
           this.clearCrackTipInformationFromElementValues();
           this.buildCrack();
           int[] cTipLabels = this.findCrackTipVerticesLabelsCloser(this.surfaceTipVerticesCoords);
           this.buildSurfaceDiscontinuityTip(cTipLabels);
           this.updateVerticesStatus();
+          
+          if (this.crackAlmostSplitTheSolid == true) {
+            if (this.crackCompletelySplitTheSolid == false) {
+              System.out.println();
+              System.out.println("After next propagation, the crack will split the solid completely");
+              System.out.println("=================================================================");
+            } else {
+              System.out.println();
+              System.out.println("=================================================================");
+              System.out.println("THE CRACK HAS SPLIT THE SOLID COMPLETELY");
+              System.out.println("=================================================================");
+              this.crackAlmostSplitTheSolid = false;
+            }
+            if (this.crackMustCompletelySplitTheSolid == false) {
+              propagation = false;
+            }
+          }
+          
+          List<Point_3> lastCrackTipPoints = null;
+          if (this.crackCompletelySplitTheSolid) {
+            lastCrackTipPoints = this.buildLastCrackTip(currentCrackTipPointsInside, currentTipVertices);
+          }
           
           double epsilon = 0.001;
           List<Point_3> newCrackTipPointsInside = new ArrayList<Point_3>();
@@ -3406,53 +4742,81 @@ public class SurfaceDiscontinuityByGfem {
             }
           }
           
-          if (this.propagationCounter % 2 == 0) {
-            this.setPointsInAscendingOrder(newCrackTipPointsInside);
-          } else {
-            this.setPointsInDescendingOrder(newCrackTipPointsInside);
+          if (newCrackTipPointsInside.isEmpty() && lastCrackTipPoints != null) { 
+            newCrackTipPointsInside.addAll(lastCrackTipPoints);
+          }
+          
+          if (!newCrackTipPointsInside.isEmpty()) {
+            if (this.propagationCounter % 2 == 0) {
+              this.setPointsInAscendingOrder(newCrackTipPointsInside);
+            } else {
+              this.setPointsInDescendingOrder(newCrackTipPointsInside);
+            }
           }
           
           List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
           orderedCrackTipPointsInside.addAll(currentCrackTipPointsInside);
           orderedCrackTipPointsInside.addAll(newCrackTipPointsInside);
-          
+
           Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsInside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
-          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
-          
+          //this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+          DecimalFormat fmt = new DecimalFormat();
+          fmt.applyPattern("000");
+          /*StringBuilder partialSurfaceFrontInsideFilename = new StringBuilder(this.partialSurfaceFrontInsideBoundaries);
+          partialSurfaceFrontInsideFilename.append("-propagation-");
+          partialSurfaceFrontInsideFilename.append(fmt.format(countLoopPropagation));
+          partialSurfaceFrontInsideFilename.append(".vtk");
+          writeSurface3dToVtkFile(surfaceAuxiliary, partialSurfaceFrontInsideFilename.toString());*/
+
           /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
-          Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
-          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
-          this.surfaceAuxiliary.setMyBoundaries();
-          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
-          
+            Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
+            this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
+            this.surfaceAuxiliary.setMyBoundaries();
+            this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+            writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
+
           List<Point_3> orderedCrackTipPointsOutside = new ArrayList<Point_3>();
           orderedCrackTipPointsOutside.addAll(currentCrackTipPointsOutside);
           orderedCrackTipPointsOutside.addAll(this.surfaceTipPointsAll);
-          
+
           Polyhedron_3 newCrackFrontOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsOutside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontOutside);
-          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontOutsideBoundaries);
+          //this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+          /*StringBuilder partialSurfaceFrontOutsideFilename = new StringBuilder(this.partialSurfaceFrontOutsideBoundaries);
+          partialSurfaceFrontOutsideFilename.append("-propagation-");
+          partialSurfaceFrontOutsideFilename.append(fmt.format(countLoopPropagation));
+          partialSurfaceFrontOutsideFilename.append(".vtk");
+          writeSurface3dToVtkFile(surfaceAuxiliary, partialSurfaceFrontOutsideFilename.toString()); */
           this.currentCrackFront = newCrackFrontOutside;
           this.currentFacetsFront.clear();
           this.currentFacetsFront.addAll(surfaceAuxiliary.getMyFacets());
-          
+
           if (this.isCohesiveCrack) {
-            //buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside); // used only for testing
-            buildCohesiveCrack(newCrackFrontOutside);
-            propagation = false;
+            buildCohesiveCrack(newCrackFrontOutside, countLoopPropagation);
+            //propagation = false;
           }
-          
+
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             System.out.print(currentTipVertex.getLabel() + " ");
           }
+
+          ////////////temporary test - begin 
+          //propagation = false;
+          ////////////temporary test - end
+          
+          if (this.isCohesiveCrack() /*&& !this.cohesivePropagationWasStarted*/) {
+            this.cohesivePropagationWasStarted = true;
+            //propagation = false;
+          }
+          ////////////////
+          this.cohesivePropagationWasStarted = true;
+          ////////////////
           System.out.println();
+          System.out.println("Step: " + nStep + "  - crack propagation: " + countLoopPropagation);
           this.propagationCounter++;
         } else {
           propagation = false;
@@ -3487,10 +4851,10 @@ public class SurfaceDiscontinuityByGfem {
       representation.setWeight(((Vector<Double>)elm.getElementValues("mIntegrationWeights")).get(i));
       representation.setAnalysisModel(elm.getAnalysisModel());
       representation.setCm(elm.getConstitutiveModel());
-      /*double x = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(0, 0);
+      double x = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(0, 0);
       double y = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(1, 0);
       double z = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(2, 0);
-      representation.setCartesianCoords(new IPoint3d(x, y, z));*/
+      representation.setCartesianCoords(new IPoint3d(x, y, z));
       PrescribedDegeneration newDgn = new PrescribedDegeneration();
       newDgn.setRepresentation(representation);
       newDgn.setLabel("IP-" + k);
@@ -3499,6 +4863,91 @@ public class SurfaceDiscontinuityByGfem {
       elm.getParametricElm().getDegenerations().add(newDgn);
       k++;
     }
+  }
+  
+  /**
+   * Adds new integration point to an Insane element due to surface discontinuity.
+   * @param elm The Insane Element
+   */
+  @SuppressWarnings("unchecked")
+  public void addNewIntegrationPointsToElement2(Element elm) {
+    List<Degeneration> degenerationsList = elm.getParametricElm().getDegenerations();
+    if (degenerationsList.isEmpty() || degenerationsList.size() <=1 ) {
+      Material mat = elm.getParametricElm().getDegenerations().get(0).getMaterial();
+      elm.getParametricElm().getDegenerations().clear();
+      int numberOfDgns = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).size();
+      int k = 1;
+      for (int i = 0; i < numberOfDgns; i++) {
+        Vector<IMatrix> localIntPoints = ((Vector<IMatrix>)elm.getElementValues("mLocalIntegrationPoints"));
+        double csi1 = localIntPoints.get(i).getElement(0, 0);
+        double csi2 = localIntPoints.get(i).getElement(1, 0);
+        double csi3 = localIntPoints.get(i).getElement(2, 0);
+        INaturalCoords nc = new INaturalCoords();
+        nc.setCsi1(csi1);
+        nc.setCsi2(csi2);
+        nc.setCsi3(csi3);
+        nc.setCsi4((1.0 - csi1 - csi2 - csi3));
+        Representation representation = new Representation();
+        representation.setNaturalcoords(nc);
+        representation.setWeight(((Vector<Double>)elm.getElementValues("mIntegrationWeights")).get(i));
+        representation.setAnalysisModel(elm.getAnalysisModel());
+        representation.setCm(elm.getConstitutiveModel());
+        double x = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(0, 0);
+        double y = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(1, 0);
+        double z = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(2, 0);
+        representation.setCartesianCoords(new IPoint3d(x, y, z));
+        /////////////////////////////////////////////////////////////////////
+        // Testing if cartesian coords are the same
+        /*Point_3 point1 = new Point_3(x, y, z);
+        IVector point2Vector = elm.getCartesianPointCoords(nc.toDouble());
+        Point_3 point2 = new Point_3(point2Vector.getElement(0), point2Vector.getElement(1), point2Vector.getElement(2));
+        if (point1.equals(point2)) {
+          System.out.println("points ARE equal");      
+        } else {
+          System.out.println("points ARE NOT equal");
+        } 
+        System.out.println(point1.toString());
+        System.out.println(point2.toString()); */
+        /////////////////////////////////////////////////////////////////////
+        PrescribedDegeneration newDgn = new PrescribedDegeneration();
+        newDgn.setRepresentation(representation);
+        newDgn.setLabel("IP-" + k);
+        newDgn.setMaterial(mat);
+        newDgn.init();
+        elm.getParametricElm().getDegenerations().add(newDgn);
+        k++;
+      }
+    }
+    Vector<Integer> mSignEnrichedVertexIds = (Vector<Integer>) elm.getElementValues().get("mSignEnrichedVertexIds");
+    Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) elm.getElementValues().get("mBranchEnrichedVertexIds");
+    if (!mSignEnrichedVertexIds.isEmpty() || !mBranchEnrichedVertexIds.isEmpty()) {
+      //System.out.println(" Element " + elm.getLabel() + " Integration Points:");
+      int i = 0;
+      ListIterator<Degeneration> dgns = elm.getParametricElm().getDegenerations().listIterator();
+      while (dgns.hasNext()) {
+        Degeneration dg = dgns .next();
+        IPoint3d point = dg.getRepresentation().getCartesianCoords();
+        Point_3 gPoint = new Point_3(point.getX(), point.getY(), point.getZ());
+        int pointAbove = 0;
+        Vector<Integer> mIntegrationPointIsAbove = (Vector<Integer>) elm.getElementValues().get("mIntegrationPointIsAbove");
+        if (!mIntegrationPointIsAbove.isEmpty()) {
+          pointAbove = mIntegrationPointIsAbove.get(i);
+          int poinAbove2 = pointAbove = this.geometryHandler.pointAbove(gPoint);
+          if (pointAbove != poinAbove2) {
+            pointAbove = poinAbove2;
+            System.out.println("    pointIsAbove was corrected at IP " + i + ": " + " pointAbove: " + pointAbove + "   poinAbove2: " + poinAbove2);
+          }
+        } else {
+          pointAbove = this.geometryHandler.pointAbove(gPoint);
+        }
+        dg.addMeshFreeValue("mGlobalIntegrationPointIsAbove", pointAbove);
+        /*double x = point.getX();
+        double y = point.getY();
+        double z = point.getZ();
+        System.out.println("    IP " + i + ": " + x + "  " + y + "  " + z + "  " + " pointAbove: " + pointAbove); */
+        i++;
+      }
+    } 
   }
 
   /**
@@ -4195,6 +5644,96 @@ public class SurfaceDiscontinuityByGfem {
     writer.Update();
     writer.Write();
   }
+  
+  /**
+   * Write the displacement jump vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
+  public void writeDisplacementJumpVectorToVtkFile(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    for (int i = 0; i < this.displacementJumpList.size(); i++) {
+      IVector dispJump = this.displacementJumpList.get(i);
+      
+      // Compute a basis
+      // The Z axis is an arbitrary vector cross X
+      vtkMath math = new vtkMath();
+      double[] arbitrary = new double[3];
+      arbitrary[0] = math.Random(-10,10);
+      arbitrary[1] = math.Random(-10,10);
+      arbitrary[2] = math.Random(-10,10);
+      
+      double norm = dispJump.norm();
+      double[] n = dispJump.getVector();
+      double[] normalizedX = n;
+      math.Normalize(normalizedX);
+      double[] normalizedZ = new double[3];
+      math.Cross(normalizedX, arbitrary, normalizedZ);
+      math.Normalize(normalizedZ);
+      
+      // The Y axis is Z cross X
+      double[] normalizedY = new double[3];
+      math.Cross(normalizedZ, normalizedX, normalizedY);
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int j = 0; j < 3; j++) {
+        matrix.SetElement(j, 0, normalizedX[j]);
+        matrix.SetElement(j, 1, normalizedY[j]);
+        matrix.SetElement(j, 2, normalizedZ[j]);
+      }
+      
+      // Generate a start point
+      double[] p = this.integrationPointsList.get(i).toVector().toDoubleArray();
+      double[] startPoint = p;
+
+      // Apply the transforms
+      vtkTransform transform1 = new vtkTransform();
+      transform1.Translate(startPoint);
+      transform1.Concatenate(matrix);
+      transform1.Scale(norm, norm, norm);
+      
+      // Create arrow.
+      // Transform the polydata
+      vtkArrowSource displacementVector = new vtkArrowSource();
+      vtkTransformPolyDataFilter transformPD1 = new vtkTransformPolyDataFilter();
+      transformPD1.SetTransform(transform1);
+      transformPD1.SetInputConnection(displacementVector.GetOutputPort());
+      transformPD1.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper1 = new vtkPolyDataMapper();
+      mapper1.SetInputData(transformPD1.GetOutput());
+      vtkActor actor1 = new vtkActor();
+      actor1.SetMapper(mapper1); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor1);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD1.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+    this.displacementJumpList.clear();
+    this.integrationPointsList.clear();
+  }
 
   /**
    * Returns the list of vertices located at the tip of this surface discontinuity.
@@ -4816,16 +6355,16 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Test if the provided point is on the dominion boundaries (tetrahedral mesh).
+   * Test if the provided point is inside the dominion boundaries (tetrahedral mesh).
    * @param point The provided point.
-   * @return True if the provided point is on the dominion boundaries (tetrahedral mesh) and false if it isn't.
+   * @return True if the provided point is inside the dominion boundaries (tetrahedral mesh) and false if it isn't.
    */
-  public boolean pointLiesOnDominionBoundaries(double[] point) {
+  public boolean pointLiesInsideDominionBoundaries(double[] point) {
     boolean result = false;
-    ListIterator<Element> elms = this.elemDiscontinuity.listIterator();
+    ListIterator<Element> elms = this.elements.listIterator();
     while (elms.hasNext() && !result) {
       Element elm = elms.next();
-      if (this.isOnTetrahedronBoundaries(point, elm)) {
+      if (this.isInsideTetrahedron(point, elm) || this.isOnTetrahedronBoundaries(point, elm)) {
         result = true;
       }
     }
@@ -5112,7 +6651,8 @@ public class SurfaceDiscontinuityByGfem {
             //IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga, currentElmThatHasPga);
             GFemElement elm = (GFemElement) currentElmThatHasPga;
             double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(pga)).getCoords();
-            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnSurfaceDiscontinuity2(new IPoint3d(naturalCoords), raTotal);
+            //IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnSurfaceDiscontinuity2(new IPoint3d(naturalCoords), raTotal);
+            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal);
             // test - 25/12/2020 - end
             Facet currentFacet = getFacetThatContainsPoint(pga);
             IVector currentFacetNormalVector = null;
@@ -5346,16 +6886,16 @@ public class SurfaceDiscontinuityByGfem {
    * Returns the List of branch function enriched nodes to represent this discontinuity.
    * @return The List of branch function enriched nodes to represent this discontinuity.
    */
-  public ArrayList<Node> getBranchFunctionEnrichedNodes() {
-    return branchFunctionEnrichedNodes;
+  public List<Node> getBranchFunctionEnrichedNodes() {
+    return this.branchEnrichedNodes;
   }
 
   /**
    * Returns the List of sign function enriched nodes to represent this discontinuity.
    * @return The List of sign function enriched nodes to represent this discontinuity.
    */
-  public ArrayList<Node> getSignFunctionEnrichedNodes() {
-    return signFunctionEnrichedNodes;
+  public List<Node> getSignFunctionEnrichedNodes() {
+    return this.signEnrichedNodes;
   }
 
   /**
@@ -5712,7 +7252,7 @@ public class SurfaceDiscontinuityByGfem {
       Vertex currentTipVertex = currentTipVertices.next();
       double deltaAj;
       if (prescribedAdvance == 0) {
-        deltaAj = currentTipVertex.getPrescribedCrackFrontAdvance();
+        deltaAj = this.standardCrackFrontAdvance;
       } else {
         deltaAj = prescribedAdvance;
       } 
@@ -5731,6 +7271,7 @@ public class SurfaceDiscontinuityByGfem {
       rotation.setColumn(2, currentTipVertex.getTangentVector());
       IVector djGlobal = rotation.mul(djLocal);
       currentTipVertex.setAdvanceVectorDj(djGlobal);
+      this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
     }
   }
   
@@ -5909,14 +7450,18 @@ public class SurfaceDiscontinuityByGfem {
             points.add(point);
           }
         }
-        if (this.propagationCounter % 2 == 0) {
-          this.setPointsInDescendingOrder(newCrackFrontAll);
-        } else {
-          this.setPointsInAscendingOrder(newCrackFrontAll);
+        if (!newCrackFrontAll.isEmpty()) {
+          if (this.propagationCounter % 2 == 0) {
+            this.setPointsInAscendingOrder(newCrackFrontAll);
+          } else {
+            this.setPointsInDescendingOrder(newCrackFrontAll);
+          }
+          this.surfaceTipPointsAll.addAll(newCrackFrontAll);
         }
-        this.surfaceTipPointsAll.addAll(newCrackFrontAll);
-        this.surfaceTipVerticesCoords.clear();
-        this.surfaceTipVerticesCoords.addAll(points);
+        if (!points.isEmpty()) {
+          this.surfaceTipVerticesCoords.clear();
+          this.surfaceTipVerticesCoords.addAll(points);
+        }
       }
     } else {
       System.out.println("Error in class SurfaceDiscontinuityByGfem, at method updateCrackFrontPosition:");
@@ -5925,20 +7470,66 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
+   * Checks if the crack has split the solid almost entirely. From the current crack tip vertices, simulates the advance 
+   * of the current crack tip and verifies whether the crack tip will be kept inside the solid on the next crack tip advance.
+   */
+  private boolean checkIfCrackHasSplitSolidAlmostEntirely() {
+    int nVertices = this.surfaceTip.size();
+    int numberOfVerticesOutsideBoundaries = 0;
+    for (int i = 0; i < nVertices; i++) {
+      Vertex currentVertex = this.surfaceTip.get(i);
+      boolean advancedVertexIsInsideDominion = currentVertex.willBeKeptInsideBoundariesAfterNextPropagation();
+      if (!advancedVertexIsInsideDominion) {
+        numberOfVerticesOutsideBoundaries++;
+      }
+    }
+    return (numberOfVerticesOutsideBoundaries == nVertices);
+  }
+  
+  /**
+   * Check in advance if provided crack tip vertex will be kept inside solid boundaries (solid mesh).
+   * @param currentVertex The provided crack tip vertex
+   */
+  private void checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(Vertex currentVertex) {
+    IVector p = currentVertex.getCoords().toVector();
+    IVector dj = currentVertex.getAdvanceVectorDj();
+    IVector newPosition = p.add2(dj.scale2(2.0));
+    boolean advancedVertexIsInsideDominion = pointLiesInsideDominionBoundaries(newPosition.getVector());
+    currentVertex.setWillBeKeptInsideBoundariesAfterNextPropagation(advancedVertexIsInsideDominion);
+  }
+  
+  /**
    * Verifies the propagation criterion. The propagation criterion is reached when the maximum 
    * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
    * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
    * criterion isn't reached.
    * @param ft the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack front advance
+   * @param propagation way out for external loop
    * @return true if the propagation criterion is reached and false if it isn't.
    * @throws Exception throws the exception
    */
-  public boolean verifiesPropagationCriterion(double ft) throws Exception {
+  public boolean verifiesPropagationCriterion(double ft, double currentCrackFrontAdvance, boolean propagation) throws Exception {
     boolean result = false;
     if (this.isCohesiveCrack) {
-      result = verifiesPropagationCriterionAtCrackFront(ft);
+      result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+      /*if (this.nStep >= 10) {
+        result = true;
+      } */
+      if (this.crackAlmostSplitTheSolid) {
+        if (this.crackMustCompletelySplitTheSolid) {
+          this.crackCompletelySplitTheSolid = true;
+          propagation = false;
+        } else {
+          result = false;
+        }
+      }
+      
+      /*if (this.cohesivePropagationWasStarted) {
+        result = true;
+      }*/
     } else {
-      result = verifiesPropagationCriterionAheadOfCrackFront(ft);
+      result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
     }
     return result;
   }
@@ -5949,22 +7540,28 @@ public class SurfaceDiscontinuityByGfem {
    * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
    * criterion isn't reached.
    * @param ft the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack froont advance
    * @return true if the propagation criterion is reached and false if it isn't.
    * @throws Exception throws the exception
    */
-  private boolean verifiesPropagationCriterionAheadOfCrackFront(double ft) throws Exception {
+  private boolean verifiesPropagationCriterionAheadOfCrackFront(double ft, double currentCrackFrontAdvance) throws Exception {
     boolean result = false;
     List<double[]> iPointsList = new ArrayList<double[]>();
     double tensileStrength = ft;
     int numberOfTipVertices = 0;
     int numberOfTipVerticesThatReachedPropagationCriteria = 0;
+    double sigma1 = 0;
+    double sumSigma1 = 0;
+    double weight = 0;
+    double sumOfWeights = 0;
+    Point_3 dgPoint = null;
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
       if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         Element elmThatOwnsVertex = this.getElementThatOwnsPoint(currentTipVertex.getCoords().getCoords());
         currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
-        Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
+        Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex, currentCrackFrontAdvance);
         int countIntegrationPointsThatReachedPropagationCriteria = 0;
         if (!integrationPointsMap.isEmpty()) {
           for (Element elm : integrationPointsMap.keySet()) {
@@ -5982,7 +7579,7 @@ public class SurfaceDiscontinuityByGfem {
               }
               IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
               IMatrix principalStresses = eigenValues.getD();
-              double sigma1 = Double.NEGATIVE_INFINITY;
+              sigma1 = Double.NEGATIVE_INFINITY;
               for (int i = 0; i < principalStresses.getNumRow(); i++) {
                 for (int j = 0; j < principalStresses.getNumCol(); j++) {
                   if (i == j) {
@@ -5995,26 +7592,38 @@ public class SurfaceDiscontinuityByGfem {
               if (sigma1 >= tensileStrength) {
                 countIntegrationPointsThatReachedPropagationCriteria++;
                 stopDgns = true;
+                System.out.println("Crack tip vertex " + currentTipVertex.getLabel());
                 System.out.println("Maximum traction stress = " + Double.toString(sigma1));
                 System.out.println("Tensile strength = " + Double.toString(tensileStrength));
+                System.out.println("======================================");
               }
               INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
               IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
               iPointsList.add(cCoords.getVector());
+              
+              dgPoint = new Point_3(cCoords.getElement(0), cCoords.getElement(1), cCoords.getElement(2));
+              weight = 1.0 / this.geometryHandler.getROfPoint(dgPoint);
             }
+            sumSigma1 = sumSigma1 + (weight * sigma1);
+            sumOfWeights = sumOfWeights + weight;
           }
         }
         numberOfTipVertices++;
         if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
           numberOfTipVerticesThatReachedPropagationCriteria++;
-        }
+        } 
       }
     }
     if (numberOfTipVerticesThatReachedPropagationCriteria > 0) {
       System.out.println("number of tip vertices = " + numberOfTipVertices);
       System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
     }
-    result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+    double averagedSigma1 = sumSigma1 / sumOfWeights;
+    System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
+    result = averagedSigma1 >= tensileStrength;
+    //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
+    //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+    //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
 
     if (result == true) {
       if (!iPointsList.isEmpty()) {
@@ -6087,8 +7696,8 @@ public class SurfaceDiscontinuityByGfem {
         System.out.println("number of tip vertices = " + numberOfTipVertices);
         System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
       }
-      result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
       //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices); 
+      result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
     }
 
     if (result == true) {
@@ -6114,9 +7723,10 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Returns a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points.
    * @param crackTipVertex the provided crack tip vertex
+   * @param currentCrackFrontAdvance the current crack front advance
    * @return a map containing a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points
    */
-  private Map<Element, List<Degeneration>> getClosestIntegrationPointsAheadOfCrackTipVertex(Vertex crackTipVertex) {
+  private Map<Element, List<Degeneration>> getClosestIntegrationPointsAheadOfCrackTipVertex(Vertex crackTipVertex, double currentCrackFrontAdvance) {
     Map<Element, List<Degeneration>> map = new HashMap<Element, List<Degeneration>>();
     double multFactor = 0.5;
     boolean stop = false;
@@ -6124,10 +7734,10 @@ public class SurfaceDiscontinuityByGfem {
       IVector p = crackTipVertex.getCoords().toVector();
       IVector dj = new IVector(3);
       dj.set(crackTipVertex.getConormalVector());
-      dj.scale(crackTipVertex.getPrescribedCrackFrontAdvance());
+      dj.scale(currentCrackFrontAdvance);
       IVector refPosition = p.add2(dj.scale2(multFactor));
       IPoint3d refPoint = new IPoint3d(refPosition.getVector());
-      double radius = multFactor * crackTipVertex.getPrescribedCrackFrontAdvance();
+      double radius = multFactor * currentCrackFrontAdvance;
       List<Degeneration> dgList = new ArrayList<Degeneration>();
       List<Element> elmsList = new ArrayList<Element>();
       Element elm = this.getElementThatOwnsPoint(refPoint.getCoords());
@@ -6144,9 +7754,9 @@ public class SurfaceDiscontinuityByGfem {
         ListIterator<Degeneration> dgns = el.getDegenerations().listIterator();
         while (dgns.hasNext()) {
           Degeneration dg = (Degeneration) dgns.next();
-          INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
-          IVector cCoords = el.getCartesianPointCoords(nCoords.toDouble());
-          IPoint3d iPoint = new IPoint3d(cCoords.getVector());
+          //INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+          //IVector cCoords = el.getCartesianPointCoords(nCoords.toDouble()); 
+          IPoint3d iPoint = dg.getRepresentation().getCartesianCoords();
           if (pointIsInsideSphere(iPoint, refPoint, radius) && 
               pointIsAbovePlane(iPoint.getX(), iPoint.getY(), iPoint.getZ(), p.getVector(), crackTipVertex.getConormalVector().getVector())) {
             dgList.add(dg);
@@ -6871,13 +8481,15 @@ public class SurfaceDiscontinuityByGfem {
    * @param b global coordinates of the provided point
    * @param e1 is the element that owns the provided point
    * @param pointIsAbove the value for the provided point position: above or below the surface discontinuity 
+   * @param r the radius, in local system of the surface discontinuity tip, measured from the provided point to the surface discontinuity tip.
+   * @param phi the angle, in local system of the surface discontinuity tip, measured from the provided point to the surface discontinuity tip.
    * @return the displacement for the provided point
    */
-  public IMatrix giveMeDisplacement(double[] b, Element e1, Integer pointIsAbove) {
+  public IMatrix giveMeDisplacement(double[] b, Element e1, Integer pointIsAbove, double r, double phi) {
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();
     IVector displacement = null;
-    IMatrix shapeFunction = ((EnrichedShape3D) e1.getShape()).getShapeFunction(g, e1, pointIsAbove);
+    IMatrix shapeFunction = ((EnrichedShape3D) e1.getShape()).getShapeFunctionForDisplacedMesh(g, e1, pointIsAbove, r, phi);
     IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
     IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
     IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
@@ -6977,6 +8589,8 @@ public class SurfaceDiscontinuityByGfem {
         if (crack.size_of_facets() > 0) {
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crack);
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
+          this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+          this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
           StringBuilder fileName = new StringBuilder(path);
           fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
           writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
@@ -7035,6 +8649,8 @@ public class SurfaceDiscontinuityByGfem {
         if (crackSurface.size_of_facets() > 0) {
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crackSurface);
           //this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
+          this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+          this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
           StringBuilder fileName = new StringBuilder(path);
           fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
           writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
@@ -7074,6 +8690,7 @@ public class SurfaceDiscontinuityByGfem {
       Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElement);
       if (crackSurface.size_of_facets() > 0) {
         this.geometryHandler.loadSurface3dFromPolyhedron(triangles, crackSurface, crackTipVertices);
+        this.geometryHandler.purgeFaultyTrianglesFromSurface3d(triangles, 0.2 , Math.PI / 2.4, null);
       }
     } 
   }
@@ -7084,6 +8701,10 @@ public class SurfaceDiscontinuityByGfem {
    */
   public void setFilePathFromPersistence(StringBuilder filePathFromPersistence) {
     this.filePathFromPersistence = filePathFromPersistence;
+  }
+  
+  public StringBuilder getFilePathFromPersistence() {
+    return this.filePathFromPersistence;
   }
    
   /**
@@ -7171,8 +8792,9 @@ public class SurfaceDiscontinuityByGfem {
    * point of each element close to crack tip point. Only traction stresses are computed. If negative values of
    * principal stresses at a gauss point is found then this stress tensor is not included in computation.
    * @param tensileStrengthFactor the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack front advance
    */
-  private int computeAdvanceVectorsByWeightedAverageOfEigenVectors(double tensileStrengthFactor) throws Exception {
+  private int computeAdvanceVectorsByWeightedAverageOfEigenVectors(double tensileStrengthFactor, double currentCrackFrontAdvance) throws Exception {
     int numberOfDegenerations = 0;
     Map<Vertex,  Map<Element, List<Degeneration>>> verticesIntegrationPointsMap = new HashMap<Vertex,  Map<Element, List<Degeneration>>>();
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
@@ -7198,8 +8820,16 @@ public class SurfaceDiscontinuityByGfem {
             IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), p.getElement(2));
             IPoint3d crackTipPoint = currentTipVertex.getCoords();
             double distanceCTipToGp = crackTipPoint.distance(gPoint);
-            if (distanceCTipToGp <= radius) {
-              if (this.hasTractionPrincipalStress(elm, dg, tensileStrengthFactor) && !degenerations.contains(dg)) {
+            // test if degeneration point is ahead of the crack tip
+            double pX = gPoint.getX();
+            double pY = gPoint.getY();
+            double pZ = gPoint.getZ();
+            double[] cTipPoint = crackTipPoint.getCoords();
+            double[] conormalCTipVector = currentTipVertex.getConormalVector().getVector(); 
+            boolean gPointIsAheadOfCrackTipPoint = this.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector); 
+            //
+            if (distanceCTipToGp <= radius && gPointIsAheadOfCrackTipPoint) {
+              if (/*this.hasTractionPrincipalStress(elm, dg, tensileStrengthFactor) &&*/ !degenerations.contains(dg)) {
                 degenerations.add(dg);
               }
             }
@@ -7290,11 +8920,49 @@ public class SurfaceDiscontinuityByGfem {
           if (testConormalDirectionVector < 0) {
             crackDirectionVector = tangentDirectionVector.cross(normalDirectionVector);
           }
-          double prescribedAdvance = vertex.getPrescribedCrackFrontAdvance();
+          
+          ////////////////////////////////////////////
+          IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
+          if (!providedCrackDirectionVector.isZero(1.0e-8)) {
+            crackDirectionVector = providedCrackDirectionVector;
+            // ONLY FOR L-SHAPED PANEL EXAMPLE
+            /*if (this.nStep > 5) {
+              crackDirectionVector.setElement(0, 0.0);
+              crackDirectionVector.setElement(1, 0.984807753012);
+              crackDirectionVector.setElement(2, 0.173648177667);
+            }
+            if (this.nStep > 8) {
+              crackDirectionVector.setElement(0, 0.0);
+              crackDirectionVector.setElement(1, 1.0);
+              crackDirectionVector.setElement(2, 0.0);
+            } */
+          } 
+          //crackDirectionVector.setElement(0, 1.0);
+          //crackDirectionVector.setElement(1, 0.0);
+          //crackDirectionVector.setElement(2, 0.0);
+          
+          //crackDirectionVector.setElement(0, -0.13898863);
+          //crackDirectionVector.setElement(1, 0.990294);
+          //crackDirectionVector.setElement(2, 0.0);
+          
+          //crackDirectionVector.setElement(0, -0.13898863);
+          //crackDirectionVector.setElement(1, 0.990294);
+          //crackDirectionVector.setElement(2, 0.0);
+          
+          //crackDirectionVector.setElement(0, 0.0);
+          //crackDirectionVector.setElement(1, 1.0);
+          //crackDirectionVector.setElement(2, 0.0);
+          
+          //crackDirectionVector.setElement(0, 0.0);
+          //crackDirectionVector.setElement(1, 0.96424);
+          //crackDirectionVector.setElement(2, 0.265034);
+          ////////////////////////////////////////////
+          
           IVector djGlobal = new IVector(3);
           djGlobal.set(crackDirectionVector);
-          djGlobal.scale(prescribedAdvance);
+          djGlobal.scale(currentCrackFrontAdvance);
           vertex.setAdvanceVectorDj(djGlobal);
+          this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(vertex);
         }
       }
     } 
@@ -7354,8 +9022,9 @@ public class SurfaceDiscontinuityByGfem {
    * point of each element close to crack tip point. Only traction stresses are computed. If negative values of
    * principal stresses at a gauss point is found then this stress tensor is not included in computation.
    * @param tensileStrengthFactor the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack front advance
    */
-  private int computeAdvanceVectorsByWeightedAverageOfEigenVectors() throws Exception {
+  private int computeAdvanceVectorsByWeightedAverageOfEigenVectors(double currentCrackFrontAdvance) throws Exception {
     int numberOfDegenerations = 0;
     Map<Vertex,  Map<Element, List<Degeneration>>> verticesIntegrationPointsMap = new HashMap<Vertex,  Map<Element, List<Degeneration>>>();
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
@@ -7363,7 +9032,7 @@ public class SurfaceDiscontinuityByGfem {
       Vertex currentTipVertex = currentTipVertices.next();
       if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         Map<Element, List<Degeneration>> vertexTractionIntegrationPointsMap = new HashMap<Element, List<Degeneration>>();
-        Map<Element, List<Degeneration>> vertexIntegrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
+        Map<Element, List<Degeneration>> vertexIntegrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex, currentCrackFrontAdvance);
         for (Element elm : vertexIntegrationPointsMap.keySet()) {
           double typicalElementSize = Math.pow(this.getVolumeOfTetra4(elm), (1.0 / 3.0));
           double radius = 3.0 * typicalElementSize;
@@ -7375,8 +9044,16 @@ public class SurfaceDiscontinuityByGfem {
             IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), p.getElement(2));
             IPoint3d crackTipPoint = currentTipVertex.getCoords();
             double distanceCTipToGp = crackTipPoint.distance(gPoint);
-            if (distanceCTipToGp <= radius) {
-              if (this.hasTractionPrincipalStress(elm, dg) && !degenerations.contains(dg)) {
+            // test if degeneration point is ahead of the crack tip
+            double pX = gPoint.getX();
+            double pY = gPoint.getY();
+            double pZ = gPoint.getZ();
+            double[] cTipPoint = crackTipPoint.getCoords();
+            double[] conormalCTipVector = currentTipVertex.getConormalVector().getVector(); 
+            boolean gPointIsAheadOfCrackTipPoint = this.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector);
+            //
+            if (distanceCTipToGp <= radius && gPointIsAheadOfCrackTipPoint) {
+              if (/*this.hasTractionPrincipalStress(elm, dg) &&*/ !degenerations.contains(dg)) {
                 degenerations.add(dg);
               }
             }
@@ -7472,11 +9149,15 @@ public class SurfaceDiscontinuityByGfem {
           if (testConormalDirectionVector < 0) {
             crackDirectionVector = tangentDirectionVector.cross(normalDirectionVector);
           }
-          double prescribedAdvance = vertex.getPrescribedCrackFrontAdvance();
+          IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
+          if (!providedCrackDirectionVector.isZero(1.0e-8)) {
+            crackDirectionVector = providedCrackDirectionVector;
+          } 
           IVector djGlobal = new IVector(3);
           djGlobal.set(crackDirectionVector);
-          djGlobal.scale(prescribedAdvance);
+          djGlobal.scale(currentCrackFrontAdvance);
           vertex.setAdvanceVectorDj(djGlobal);
+          this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(vertex);
         }
       }
     } 
@@ -7521,6 +9202,7 @@ public class SurfaceDiscontinuityByGfem {
       boolean stop = false;
       while (currentTipVertices.hasNext()) {
         Vertex currentTipVertex = currentTipVertices.next();
+        this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
         if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary() && !stop) {
           this.surfaceGeometry.setReferenceVertexFromPreviousTip(currentTipVertex);
           stop = true;
@@ -7528,6 +9210,23 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     return numberOfDegenerations;
+  }
+  
+  /**
+   * For each crack tip vertex, computes the crack advance by the provided crack direction vector and the current crack front advance. 
+   * @param providedCrackDirectionVector the provided crack direction vector
+   * @param currentCrackFrontAdvance the current crack front advance
+   */
+  private void computeAdvanceVectorsByProvidedCrackDirection(IVector providedCrackDirectionVector, double currentCrackFrontAdvance) {
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      IVector djGlobal = new IVector(3);
+      djGlobal.set(providedCrackDirectionVector);
+      djGlobal.scale(currentCrackFrontAdvance);
+      currentTipVertex.setAdvanceVectorDj(djGlobal);
+      this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
+    }  
   }
   
   private double getWeightedFunction(IVector gaussPoint, IPoint3d crackTipPoint, double declineL) {
@@ -7652,15 +9351,35 @@ public class SurfaceDiscontinuityByGfem {
    * This method builds new integration points for the provided crack surface mesh in order to allow the 
    * computation of the cohesive forces over the surface.  
    * @param crackSurface the provided crack surface mesh
+   * @param loop the number of propagation inside a step
    */
-  public void buildCohesiveCrack(Polyhedron_3 crackSurface) {
-    double areaRef = this.surfaceGeometry.getMyFacets().get(0).getMyArea();
+  public void buildInitialCohesiveCrack(Polyhedron_3 crackSurface) {
+    StringBuilder sbBaseFileName = new StringBuilder(this.filePathFromPersistence);
+    sbBaseFileName.append("SUBTRIANGLES_COHESIVE_CRACK_INTEGRATION").append(File.separator);
+    File directory = new File(String.valueOf(sbBaseFileName));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    DecimalFormat fmt = new DecimalFormat();
+    fmt.applyPattern("000");
+    
     ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
     //ListIterator<Element> elements = this.model.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      this.surfaceAuxiliary.clearAll();
+      this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+      this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
+      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary, this.surfaceTip);
+      
+      StringBuilder triangleFilename = new StringBuilder(sbBaseFileName);
+      triangleFilename.append("subtriangles_for_Element-" + element.getLabel());
+      triangleFilename.append("-loop-" + fmt.format(0));
+      triangleFilename.append(".vtk");
+      writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
+      
       int k = 1;
-      HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
+      /*HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
       if (!crackIntegrationPointsMap.isEmpty()) {
         ArrayList<String> keys = new ArrayList<String>();
         keys.addAll(crackIntegrationPointsMap.keySet());
@@ -7672,30 +9391,25 @@ public class SurfaceDiscontinuityByGfem {
             PrescribedDegeneration dg = (PrescribedDegeneration) dgs.next();
             double wc = dg.getMaterial().getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING);
             double kappa = ((CohesiveCrackConstModel) dg.getRepresentation().getCm()).getKapa(dg.getRepresentation().getConstitutiveVariables());
-            if (kappa >= wc) {
+            if (wc > 0 && kappa >= wc) {
               dg.addMeshFreeValue("IS_TRACTION_FREE", true);
             }
           }
         }
-      }
-      this.surfaceAuxiliary.clearAll();
-      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary, this.surfaceTip);
+      } */
+      
       List<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
+      double areaRef = this.surfaceGeometry.getMyFacets().get(0).getMyArea();
       ListIterator<Facet> triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
-      /*System.out.println("=====================================================");
-      System.out.print("NUMBER OF TRIANGLES IN ELEMENT " + element.getLabel() + " IN STEP " + this.nStep + " = ");
-      System.out.println(this.surfaceAuxiliary.getMyFacets().size());
-      System.out.println("=====================================================");*/
       while(triangles.hasNext()) {
         Facet triangle = triangles.next();
         double areaTriangle = triangle.getMyArea();
-        if (areaTriangle >= (0.2 / 100.0) * areaRef) {
+        if (areaTriangle >= (0.0 / 100.0) * areaRef) {
           for (int i = 0; i < cohesiveCrackIntegrationOrder; i++) {
             Representation representation = new Representation();
-            triangle.computeMyLocalVectors(this.globalCrackFrontConormalVector);
+            triangle.computeMyLocalVectors();
             set2dIntegrationPointIn3dDomain(triangle, element, i, representation);
             representation.setAnalysisModel(cohesiveCrackAnalysisModel);
-            //ConstitutiveModel cohesiveCrackConstitutiveModel = new CohesiveCrackConstitutiveModel3D();
             representation.setCm(cohesiveCrackConstitutiveModel);
             PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
             cohesiveCrackIntegrationPoint.setRepresentation(representation);
@@ -7704,7 +9418,8 @@ public class SurfaceDiscontinuityByGfem {
             cohesiveCrackIntegrationPoint.init();
             // Setting of the triangular facet into the mesh free map of this integration point
             cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
-            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", false);
+            /*Boolean b = false;
+            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); */
             crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
             
             k++;
@@ -7716,7 +9431,7 @@ public class SurfaceDiscontinuityByGfem {
       }
       if (!crackIntegrationPoints.isEmpty()) {
         StringBuilder content = new StringBuilder();
-        content.append("CRACK_SURFACE_IPs_OF_ELEMENT-").append(element.getLabel()).append("-Step-").append(nStep);
+        content.append("CRACK_SURFACE_IPs_OF_ELEMENT-").append(element.getLabel()).append("-Step-").append(fmt.format(nStep)).append("-loop-").append("000");
         String crackSurfaceIPsKey = new String(content.toString());
         ((GFemElement) element).addCohesiveCrackSurfaceIntegrationPoints(crackSurfaceIPsKey, crackIntegrationPoints);
         
@@ -7727,6 +9442,112 @@ public class SurfaceDiscontinuityByGfem {
           System.out.println("Element " + element.getLabel() + " has no CRACK_TIP_POINTS");
         }
       }
+    }
+  }
+  
+  @SuppressWarnings("unchecked")
+  public void buildCohesiveCrack(Polyhedron_3 crackSurface, int loop) {
+    StringBuilder sbBaseFileName = new StringBuilder(this.filePathFromPersistence);
+    sbBaseFileName.append("SUBTRIANGLES_COHESIVE_CRACK_INTEGRATION").append(File.separator);
+    File directory = new File(String.valueOf(sbBaseFileName));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    DecimalFormat fmt = new DecimalFormat();
+    fmt.applyPattern("000");
+    
+    double areaRef = this.surfaceGeometry.getMyFacets().get(0).getMyArea();
+    ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
+    //ListIterator<Element> elements = this.model.getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int k = 1;
+      /* HashMap<String, ArrayList<Degeneration>> crackIntegrationPointsMap = ((GFemElement) element).getCracksIntegrationPoints();
+      if (!crackIntegrationPointsMap.isEmpty()) {
+        ArrayList<String> keys = new ArrayList<String>();
+        keys.addAll(crackIntegrationPointsMap.keySet());
+        for (int i = 0; i < keys.size(); i++) {
+          List<Degeneration> dgsList = crackIntegrationPointsMap.get(keys.get(i));
+          k = k + dgsList.size();
+          ListIterator<Degeneration> dgs = dgsList.listIterator();
+          while (dgs.hasNext()) {
+            PrescribedDegeneration dg = (PrescribedDegeneration) dgs.next();
+            double wc = dg.getMaterial().getMaterialValues(ConcreteCohesiveCrack.CRITICAL_OPENING);
+            double kappa = ((CohesiveCrackConstModel) dg.getRepresentation().getCm()).getKapa(dg.getRepresentation().getConstitutiveVariables());
+            if (wc > 0 && kappa >= wc) {
+              dg.addMeshFreeValue("IS_TRACTION_FREE", true);
+              System.out.println(" DG " + dg.getLabel() + " IS TRACTION FREE!!! " + " KAPPA = " + kappa);
+            } else {
+              dg.addMeshFreeValue("IS_TRACTION_FREE", false);
+            }
+          }
+        }
+      } */
+      this.surfaceAuxiliary.clearAll();
+      this.surfaceAuxiliary.setGlobalSurfaceNormalVector(this.globalCrackFrontNormalVector);
+      this.surfaceAuxiliary.setGlobalSurfaceConormalVector(this.globalCrackFrontConormalVector);
+      buildTrianglesInElementForCrackSurfaceIntegration(crackSurface, element, this.surfaceAuxiliary, this.surfaceTip);
+      List<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>();
+      
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
+      if (!this.surfaceAuxiliary.getMyFacets().isEmpty()) {
+        StringBuilder triangleFilename = new StringBuilder(sbBaseFileName);
+        triangleFilename.append("subtriangles_for_Element-" + element.getLabel());
+        triangleFilename.append("-loop-" + fmt.format(loop));
+        triangleFilename.append(".vtk");
+        writeSurface3dToVtkFile(this.surfaceAuxiliary, triangleFilename.toString());
+      }
+      //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      
+      
+      /*System.out.println("=====================================================");
+      System.out.print("NUMBER OF TRIANGLES IN ELEMENT " + element.getLabel() + " IN STEP " + this.nStep + " = ");
+      System.out.println(this.surfaceAuxiliary.getMyFacets().size());
+      System.out.println("=====================================================");*/
+      ListIterator<Facet> triangles = this.surfaceAuxiliary.getMyFacets().listIterator();
+      while(triangles.hasNext()) {
+        Facet triangle = triangles.next();
+        double areaTriangle = triangle.getMyArea();
+        if (areaTriangle >= (0.0 / 100.0) * areaRef) {
+          for (int i = 0; i < cohesiveCrackIntegrationOrder; i++) {
+            Representation representation = new Representation();
+            triangle.computeMyLocalVectors();
+            set2dIntegrationPointIn3dDomain(triangle, element, i, representation);
+            representation.setAnalysisModel(cohesiveCrackAnalysisModel);
+            representation.setCm(cohesiveCrackConstitutiveModel);
+            PrescribedDegeneration cohesiveCrackIntegrationPoint = new PrescribedDegeneration();
+            cohesiveCrackIntegrationPoint.setRepresentation(representation);
+            cohesiveCrackIntegrationPoint.setLabel("Element-" + element.getLabel() + "-Crack_IP-" + k);
+            cohesiveCrackIntegrationPoint.setMaterial(cohesiveCrackMaterial);
+            cohesiveCrackIntegrationPoint.init();
+            // Setting of the triangular facet into the mesh free map of this integration point
+            cohesiveCrackIntegrationPoint.addMeshFreeValue("DG_TRIANGULAR_FACET", triangle);
+            /*Boolean b = false;
+            cohesiveCrackIntegrationPoint.addMeshFreeValue("IS_TRACTION_FREE", b); */
+            crackIntegrationPoints.add(cohesiveCrackIntegrationPoint);
+            
+            k++;
+          }
+        } else {
+          System.out.println("Triangle area is very small!!! The cohesive crack triangle was discarded - the reference area is " + areaRef);
+          System.out.println("Area of discarded triangle in element " + element.getLabel() + " = " + areaTriangle);
+        }
+      }
+      if (!crackIntegrationPoints.isEmpty()) {
+        StringBuilder content = new StringBuilder();
+        content.append("CRACK_SURFACE_IPs_OF_ELEMENT-").append(element.getLabel()).append("-Step-").append(fmt.format(nStep)).append("-loop-").append(fmt.format(loop));
+        String crackSurfaceIPsKey = new String(content.toString());
+        ((GFemElement) element).addCohesiveCrackSurfaceIntegrationPoints(crackSurfaceIPsKey, crackIntegrationPoints); 
+      }
+      if (element.getElementValues().containsKey("CRACK_TIP_POINTS")) {
+        ((List<Point_3>) element.getElementValues().get("CRACK_TIP_POINTS")).clear();
+      }
+      List<Point_3> crackTipPoints = this.geometryHandler.getCrackTipPointsInsideElement(element, getSurfaceTipEdges());
+      if (!crackTipPoints.isEmpty()) {
+        element.getElementValues().put("CRACK_TIP_POINTS", crackTipPoints);
+      } else {
+        //System.out.println("Element " + element.getLabel() + " has no CRACK_TIP_POINTS");
+      } 
     }
   }
   
@@ -7793,7 +9614,7 @@ public class SurfaceDiscontinuityByGfem {
     //Setting the cartesian coordinates of the integration point
     representation.setCartesianCoords(new IPoint3d(xAux, yAux, zAux));
     
-    // transform the GP in global coords to local coords of parent plane (2D) element
+    // transform the GP in global coords to local coords of parent plane (2D) element/ parent tetrahedron (3D) element
     double[] newGlobalIntegrationPoint = new double[3];
     newGlobalIntegrationPoint[0] = xAux;
     newGlobalIntegrationPoint[1] = yAux;
@@ -7819,7 +9640,7 @@ public class SurfaceDiscontinuityByGfem {
     
     double area = triangle.getMyArea();
     double jac = 2.0 * area;
-    double newWeight = jac * gpWeight;
+    double newWeight = 0.5 * jac * gpWeight;
     representation.setWeight(newWeight);
   }
   
@@ -7884,6 +9705,206 @@ public class SurfaceDiscontinuityByGfem {
   public boolean isComputeCohesiveCrackTipNodalStressesInMultiplePoints() {
     return computeCohesiveCrackTipNodalStressesInMultiplePoints;
   }
+
+  /**
+   * Return the global normal vector applied as a reference to each surface triangle of this surface discontinuity for cohesive crack computation.
+   * @return the global normal vector applied as a reference to each surface triangle of this surface discontinuity for cohesive crack computation.
+   */
+  public IVector getGlobalCrackFrontNormalVector() {
+    return globalCrackFrontNormalVector;
+  }
+
+  /**
+   * Return true if there was crack propagation and false if there wasn't.
+   * @return true if there was crack propagation and false if there wasn't.
+   */
+  public boolean getThereWasCrackPropagation() {
+    return thereWasCrackPropagation;
+  }
+
+  /**
+   * Return true if there was crack propagation and false if there wasn't.
+   * @param thereWasCrackPropagation the thereWasCrackPropagation to set
+   */
+  public void setThereWasCrackPropagation(boolean thereWasCrackPropagation) {
+    this.thereWasCrackPropagation = thereWasCrackPropagation;
+  }
+  
+  /**
+   * Set the displaced points for each element (splitted or not by surface discontinuity) in order to allow the persistence of the displaced mesh
+   */
+  @SuppressWarnings("unchecked")
+  private void setMeshDisplacedPoints() {
+    ListIterator<Element> elms = this.getModel().getElementsList().listIterator();
+    while (elms.hasNext()) {
+      Element elm = elms.next();
+      Vector<IMatrix> points = ((Vector<IMatrix>)elm.getElementValues("mPoints"));
+      Vector<Integer> pointIsAbove = (Vector<Integer>) elm.getElementValues("mPointIsAbove");
+      Vector<Double> mPointsR = (Vector<Double>) elm.getElementValues("mPointsR");
+      Vector<Double> mPointsPhi = (Vector<Double>) elm.getElementValues("mPointsPhi");
+      for (int i = 0; i < points.size(); i++) {
+        IMatrix initialPosition = points.get(i);   
+        double r = mPointsR.get(i);
+        double phi = mPointsPhi.get(i);
+        int pointAbove = pointIsAbove.get(i);
+        /*if (initialPosition.getElement(0, 0) == 5.03) {
+          System.out.println("Point " + i + " : " + "  x = " + initialPosition.getElement(0, 0) + "  y = " + initialPosition.getElement(1, 0) + "  z = " + initialPosition.getElement(2, 0) + "    r = " + r + "    phi = " + phi + "    isAbove = " + pointAbove);
+        } */
+        double[] pointGlobalCoords = {initialPosition.getElement(0, 0), initialPosition.getElement(1, 0), initialPosition.getElement(2, 0)};
+        IMatrix pointDisplacement = this.giveMeDisplacement(pointGlobalCoords, elm, pointAbove, r, phi);
+        IMatrix xDisplaced = initialPosition.add2(pointDisplacement.scale2(this.getDisplacedMeshScaleFactor()));
+        ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).set(i, xDisplaced);
+        
+        /*if (initialPosition.getElement(0, 0) == 5.03) {
+          System.out.println("Point displacement: " + pointDisplacement.toString());
+        } */
+      }
+      
+      elm.setElementValues("previous_mPointsDisplaced", ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")));
+      elm.setElementValues("previous_mTriangleAbove", ((Vector<Integer>) elm.getElementValues("mTriangleAbove")));
+      elm.setElementValues("previous_mConnectTriangle", (Vector<IMatrix>) elm.getElementValues("mConnectTriangle"));
+      elm.setElementValues("previous_mPoints", (Vector<IMatrix>) elm.getElementValues("mPoints"));
+      elm.setElementValues("previous_mTriangleInFaceId", (Vector<Integer>) elm.getElementValues("mTriangleInFaceId"));
+      elm.setElementValues("previous_mNeighboursOfFaces", (int[][]) elm.getElementValues("mNeighboursOfFaces"));
+      elm.setElementValues("previous_mTetrahedronIsSeparated", (int)elm.getElementValues("mTetrahedronIsSeparated"));
+      elm.setElementValues("previous_mTetrahedronIsPartiallySeparated", (int)elm.getElementValues("mTetrahedronIsPartiallySeparated")); 
+    }
+  }
+
+  /**
+   * Return the multiplication factor (+1.0) or (-1.0) associated to the CCW phi orientation in regard to the Above or below position of a point.
+   * @return the phiCCWAboveFactor
+   */
+  public double getPhiCCWAboveFactor() {
+    return phiCCWAboveFactor;
+  }
+
+  /**
+   * @return the displacementJumpList
+   */
+  public List<IVector> getDisplacementJumpList() {
+    return displacementJumpList;
+  }
+
+  /**
+   * @param displacementJumpList the displacementJumpList to set
+   */
+  public void addDisplacementJumpList(IVector displacementJump) {
+    this.displacementJumpList.add(displacementJump);
+  }
+
+  /**
+   * @return the integrationPointsList
+   */
+  public List<IPoint3d> getIntegrationPointsList() {
+    return integrationPointsList;
+  }
+
+  /**
+   * @param integrationPointsList the integrationPointsList to set
+   */
+  public void addIntegrationPointsList(IPoint3d integrationPoint) {
+    this.integrationPointsList.add(integrationPoint);
+  }
+  
+  /**
+   * Return the scaling factor for a provided node. The scaling factor is computed as an element diameter, i.e.,
+   * the largest distance between any two vertices of the largest element that shares the provided node. Tested only 
+   * for tetrahedron element.
+   * @param node the provided node
+   * @return the scaling factor for the provided node
+   */
+  @SuppressWarnings("unchecked")
+  private double getScalingFactor (Node node) {
+    List<Element> elmsList = ((List<Element>) node.getNodeValues().get("ELEMENTS_I_BELONG_TO"));
+    ListIterator<Element> elms = elmsList.listIterator();
+    double hMax = -1.0;
+    while (elms.hasNext()) {
+      Element elmNeighbor = elms.next();
+      double hMaxElm = -1.0;
+      ArrayList<ElementNode> nodes = elmNeighbor.getIncidence();
+      for (int i = 0; i < nodes.size() - 1; i++) {
+        for (int j = i + 1; j < nodes.size(); j++) {
+          double d = nodes.get(i).getNode().getPoint().distance(nodes.get(j).getNode().getPoint());
+          if (d > hMaxElm) {
+            hMaxElm = d;
+          }
+        }
+      }
+      if (hMaxElm > hMax) {
+        hMax = hMaxElm;
+      }
+    }
+    return hMax;
+  }
+  
+  private List<Point_3> buildLastCrackTip(List<Point_3> crackTipPointsInside, List<Vertex> crackTipVerticesOutside) {
+    this.setPointsInAscendingOrder(crackTipPointsInside);
+    List<Point_3> crackTipPointsOutside = new ArrayList<Point_3>();
+    ListIterator<Vertex> verticesIt = crackTipVerticesOutside.listIterator();
+    while (verticesIt.hasNext()) {
+      Vertex vtx = verticesIt.next();
+      Point_3 point = new Point_3(vtx.getCoords().getX(), vtx.getCoords().getY(), vtx.getCoords().getZ());
+      crackTipPointsOutside.add(point);
+    }
+    this.setPointsInAscendingOrder(crackTipPointsOutside);
+    List<Point_3> lastCrackTipPoints = new ArrayList<Point_3>();
+    Vector<Triangle_3> triangles = this.geometryHandler.getM_objectTriangles();
+    int nPointsIn = crackTipPointsInside.size();
+    int nPointsOut = crackTipPointsOutside.size();
+    int nPoints0 = nPointsIn;
+    int nPoints1 = nPointsOut;
+    List<Point_3> crackTipPoints0 = crackTipPointsInside;
+    List<Point_3> crackTipPoints1 = crackTipPointsOutside;
+    if (nPointsIn != nPointsOut) {
+      if (nPointsIn > nPointsOut) {
+        nPoints0 = nPointsOut;
+        nPoints1 = nPointsIn;
+        crackTipPoints0 = crackTipPointsOutside;
+        crackTipPoints1 = crackTipPointsInside;
+      } 
+      for (int i = 0; i < nPoints0; i++) {
+        Point_3 a0 = crackTipPoints0.get(i);
+        Point_3 b0 = null;
+        Point_3 b1 = null;
+        if ((i + 1) <= nPoints1) {
+          b0 = crackTipPoints1.get(i); 
+          b1 = crackTipPoints1.get(i + 1);
+          Segment_3 s0 = new Segment_3(a0, b0);
+          Segment_3 s1 = new Segment_3(a0, b1);
+          Point_3 intP1 = this.geometryHandler.getLineAndPlaneIntersectionPoint(s0, triangles);
+          Point_3 intP2 = this.geometryHandler.getLineAndPlaneIntersectionPoint(s1, triangles);
+          if (intP1 != null && !lastCrackTipPoints.contains(intP1)) {
+            lastCrackTipPoints.add(intP1);
+          }
+          if (intP2 != null && !lastCrackTipPoints.contains(intP2)) {
+            lastCrackTipPoints.add(intP2);
+          }
+        } 
+      }
+    } else {
+      for (int i = 0; i < nPoints0; i++) {
+        Point_3 a0 = crackTipPoints0.get(i);
+        Point_3 b0 = crackTipPoints1.get(i);
+        Segment_3 s0 = new Segment_3(a0, b0);
+        Point_3 intP1 = this.geometryHandler.getLineAndPlaneIntersectionPoint(s0, triangles);
+        if (intP1 != null && !lastCrackTipPoints.contains(intP1)) {
+          lastCrackTipPoints.add(intP1);
+        }
+      } 
+    }
+    this.geometryHandler.removingDuplicatedPoints(lastCrackTipPoints, 1.0e-8);
+    Vector<Segment_3> lastCrackTipSegments = new Vector<Segment_3>();
+    for (int i = 0; i < lastCrackTipPoints.size() - 1; i++) {
+      Point_3 p1 = lastCrackTipPoints.get(i);
+      Point_3 p2 = lastCrackTipPoints.get(i + 1);
+      Segment_3 seg = new Segment_3(p1, p2);
+      lastCrackTipSegments.add(seg);
+    }
+    this.geometryHandler.setM_cutBoundary(lastCrackTipSegments);
+    return lastCrackTipPoints;
+  }
   
 }
+  
   

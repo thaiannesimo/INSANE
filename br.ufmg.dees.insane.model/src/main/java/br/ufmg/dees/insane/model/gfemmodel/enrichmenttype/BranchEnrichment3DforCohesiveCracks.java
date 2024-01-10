@@ -169,6 +169,61 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
     return multipliers;
   }
   
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int pointIsAbove) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point, pointIsAbove);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    
+    double b1 = r * Math.sin(phi / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersForDisplacedMesh(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, double r, double phi) {
+    // TODO Auto-generated method stub
+    
+    double b1 = r * Math.sin(phi / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
   /**
    * Returns the enrichment multipliers shifted.
    * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
@@ -350,6 +405,105 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
     //double r = (double) rAndPhi.get("r");
     
     double b1 = 0.0;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTipAbove(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    
+    double b1 = r * Math.sin(phi / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTipBelow(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = -1.0 * (double) rAndPhi.get("phi");
+    
+    double b1 = r * Math.sin(phi / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int PointIsAbove) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    if (this.pointIsOnSurfaceDiscontinuity(phi) && PointIsAbove == 0) {
+      phi = -1.0 * (double) rAndPhi.get("phi");
+    }
+    
+    double b1 = r * Math.sin(phi / 2);
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);
@@ -1604,10 +1758,109 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
     if (currentX != 0) {
       double auxV = (curXLessThanZero) * (Math.atan(currentY / currentX) + (-(curYLessThanZero) + (curYGreaterThanZero)
           + (curYEqualToZero) * (curXLessThanZero)) * Math.atan(1.0) * 4) + (curXGreaterThanZero) * Math.atan(currentY / currentX);
-      phi = auxV;
+      double phiPositive = Math.abs(auxV); // * this.discontinuity.getPhiCCWAboveFactor();
+      if (this.discontinuity.getGeometryHandler().pointAbove(point) == 1) {
+        phi = phiPositive;
+      } else {
+        phi = -1.0 * phiPositive;
+      }
     } else {
       if (currentY != 0) {
-        phi = (curXEqualToZero) * (((curYGreaterThanZero) - (curYLessThanZero)) * Math.atan(1.0) * 2);
+        double auxW = (curXEqualToZero) * (((curYGreaterThanZero) - (curYLessThanZero)) * Math.atan(1.0) * 2);
+        double phiPositive = Math.abs(auxW); // * this.discontinuity.getPhiCCWAboveFactor();
+        if (this.discontinuity.getGeometryHandler().pointAbove(point) == 1) {
+          phi = phiPositive;
+        } else {
+          phi = -1.0 * phiPositive;
+        }
+      } else {
+        phi = 0.0;
+      }
+    }
+
+    rAndPhiAndXAndY.put("phi", phi);
+    
+    return rAndPhiAndXAndY;
+  }
+  
+  private HashMap<String, Object> getRAndPhiAndXAndY(Point_3 point, int pointIsAbove) {
+    AABB_tree_Segment_3_soup cutBoundaryAaBbTree = new AABB_tree_Segment_3_soup(this.discontinuity.getGeometryHandler().getM_cutBoundary().listIterator());
+    Point_and_Integer closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary = cutBoundaryAaBbTree.closest_point_and_primitive(point);
+    Point_3 closestPoint = closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary.getFirst();
+
+    Vector_3 connectionVectorBetweenPointAndReferencePoint = point.minus(closestPoint);
+    double squaredLengthOfVector = connectionVectorBetweenPointAndReferencePoint.squared_length();
+    double r = Math.sqrt(squaredLengthOfVector);
+    
+    HashMap<String, Object> rAndPhiAndXAndY = new HashMap<String, Object>();
+    rAndPhiAndXAndY.put("r", r);
+
+    int primitiveIdOfClosestSegmentOfCutBoundary = closestPointToCutBoundaryAndIdOfClosestSegmentOfCutBoundary.getSecond();
+    Segment_3 iteratorOfClosestSegmentOfCutBoundary = this.discontinuity.getGeometryHandler().getM_cutBoundary().elementAt(primitiveIdOfClosestSegmentOfCutBoundary);
+    int idOfClosestSegmentOfCutBoundary = this.discontinuity.getGeometryHandler().getM_cutBoundary().indexOf(iteratorOfClosestSegmentOfCutBoundary);
+
+    int idClosest = idOfClosestSegmentOfCutBoundary;
+    rAndPhiAndXAndY.put("idClosest", idClosest);
+
+    double currentX = 0;
+    for (int i = 0; i < 3; i++) {
+      currentX += connectionVectorBetweenPointAndReferencePoint.cartesian(i)
+          * (this.discontinuity.getGeometryHandler().getM_cutBoundaryTransformationMatrices().get(idOfClosestSegmentOfCutBoundary)).getElement(i, 0);
+    }
+    double x = currentX;
+    rAndPhiAndXAndY.put("x", x);
+
+    double currentY = 0;
+    for (int i = 0; i < 3; i++) {
+      currentY += connectionVectorBetweenPointAndReferencePoint.cartesian(i)
+          * (this.discontinuity.getGeometryHandler().getM_cutBoundaryTransformationMatrices().get(idOfClosestSegmentOfCutBoundary)).getElement(i, 1);
+    }
+    double y = currentY;
+    rAndPhiAndXAndY.put("y", y);
+
+    double curXLessThanZero = 0;
+    if (currentX < 0) {
+      curXLessThanZero = 1;
+    }
+    double curXGreaterThanZero = 0;
+    if (currentX > 0) {
+      curXGreaterThanZero = 1;
+    }
+    double curXEqualToZero = 0;
+    if (currentX == 0) {
+      curXEqualToZero = 1;
+    }
+    double curYLessThanZero = 0;
+    if (currentY < 0) {
+      curYLessThanZero = 1;
+    }
+    double curYGreaterThanZero = 0;
+    if (currentY > 0) {
+      curYGreaterThanZero = 1;
+    }
+    double curYEqualToZero = 0;
+    if (currentY == 0) {
+      curYEqualToZero = 1;
+    }
+    double phi = 0;
+    if (currentX != 0) {
+      double auxV = (curXLessThanZero) * (Math.atan(currentY / currentX) + (-(curYLessThanZero) + (curYGreaterThanZero)
+          + (curYEqualToZero) * (curXLessThanZero)) * Math.atan(1.0) * 4) + (curXGreaterThanZero) * Math.atan(currentY / currentX);
+      double phiPositive = Math.abs(auxV); // * this.discontinuity.getPhiCCWAboveFactor();
+      if (pointIsAbove == 1) {
+        phi = phiPositive;
+      } else {
+        phi = -1.0 * phiPositive;
+      }
+    } else {
+      if (currentY != 0) {
+        double auxW = (curXEqualToZero) * (((curYGreaterThanZero) - (curYLessThanZero)) * Math.atan(1.0) * 2);
+        double phiPositive = Math.abs(auxW); // * this.discontinuity.getPhiCCWAboveFactor();
+        if (pointIsAbove == 1) {
+          phi = phiPositive;
+        } else {
+          phi = -1.0 * phiPositive;
+        }
       } else {
         phi = 0.0;
       }
@@ -1761,6 +2014,43 @@ public class BranchEnrichment3DforCohesiveCracks extends EnrichmentType {
       rampFunction += currentDerivedShapeXi.getElement(id);
     }
     return rampFunction;
+  }
+  
+  private boolean pointIsOnSurfaceDiscontinuity(double providedAngle) {
+    double tolerance = 1.0E-4;
+    double difference = Math.abs(Math.PI - providedAngle);
+    return difference < tolerance;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityForCohesiveCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int PointIsAbove) {
+    // TODO Auto-generated method stub
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    //double phi = (double) rAndPhi.get("phi");
+    
+    double b1 = 2.0 * r;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
   }
 
 }
