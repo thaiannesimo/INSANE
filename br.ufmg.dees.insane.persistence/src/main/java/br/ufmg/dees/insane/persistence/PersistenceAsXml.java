@@ -25,6 +25,39 @@
  */
 
 package br.ufmg.dees.insane.persistence;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -298,6 +331,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.MaterialPropertiesDrawDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -407,40 +441,6 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -2495,37 +2495,56 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	               
                 // Read "<MaterialPropertiesDraw ...>"
                 if (!(materialDescription == null) && (materialDescription.getLocalName().trim().equals("MaterialPropertiesDrawList"))) {
-                  Iterator<OMElement> materialPropertiesDrawListIter = materialDescription.getChildElements();
+                  MaterialPropertiesDrawDataManager matPropDrawDataManager = new MaterialPropertiesDrawDataManager();
+                  matPropDrawDataManager.setMaterialPropertiesDrawIsEnable(true);
+                  HashMap<String, double[]> parameterLimits = null;
+                	Iterator<OMElement> materialPropertiesDrawListIter = materialDescription.getChildElements();
                   while (materialPropertiesDrawListIter.hasNext()) {
                     OMElement materialPropertiesDrawElement = materialPropertiesDrawListIter.next();
 
                     String materialLabel = materialPropertiesDrawElement.getAttributeValue(new QName(null, "MaterilaLabel")).trim();
+                    matPropDrawDataManager.getMateriallabelList().add(materialLabel);
                     // settar no datamanager
 
+                   parameterLimits = new HashMap<String, double[]>();
                     Iterator<OMElement> propertiesIter = materialPropertiesDrawElement.getChildElements();
                     while (propertiesIter.hasNext()) {
                       OMElement propertiesElement = propertiesIter.next();
 
+                      String parameterLabel = null;
                       OMElement parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Parameter"));
                       if (!(parameterElement == null)) {
-                        text = parameterElement.getText().trim();
+                        text = parameterElement.getText().trim();   
+	                    parameterLabel = text.trim();
+
                         // //settar no datamanager
                       }
 
-                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Max"));
-                      if (!(parameterElement == null)) {
-                        text = parameterElement.getText().trim();
-                        // //settar no datamanager
-                      }
-
+                      double min = 0.0;
                       parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Min"));
                       if (!(parameterElement == null)) {
+                    	  
                         text = parameterElement.getText().trim();
+                        min = Double.parseDouble(text);
                         // //settar no datamanager
                       }
+
+                      double max = 0.0;
+                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Max"));
+                      if (!(parameterElement == null)) {
+                    	  text = parameterElement.getText().trim();
+                          max = Double.parseDouble(text);
+                      }
+                     
+	                    double[] minMax = new double[2];
+	                    minMax[0] = min;
+	                    minMax[1] = max;
+                      parameterLimits.put(parameterLabel, minMax);
 
                     }
                   }
+                  matPropDrawDataManager.getParameterLimits().add(parameterLimits);
+                  ((NonLocalFemModelContinuousDiscontinuousDiscreteCrack) this.getModel()).setMaterialPropertiesDrawDataManager(matPropDrawDataManager);
                 } 
 	              
 	              

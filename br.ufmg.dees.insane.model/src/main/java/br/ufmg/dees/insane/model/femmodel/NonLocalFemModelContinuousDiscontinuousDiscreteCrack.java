@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.DiscreteCrackDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.MaterialPropertiesDrawDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
 
 /**
@@ -96,6 +97,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   /**
    * Data manager that informs if the current node must be duplicated;
    */
+  private MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager;
   private DiscreteCrackDataManager dataManager;
   private ErosionDataManager erosionDataManager;
   private ArrayList<String> nucleationNode = new ArrayList<String>();
@@ -104,7 +106,9 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   private boolean isMaxPfErosion = false;
   private boolean isMaxStrainErosion = false;
   private boolean isErosion2 = false;
-  private int propagDirection = 1;
+
+
+private int propagDirection = 1;
   private boolean cohesion = false;
   private double maxStrainErosion = 0.0;
   
@@ -204,6 +208,11 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
     	erosionDataManager.init();
     	this.setErosionDataManager(erosionDataManager);
     }
+    if(materialPropertiesDrawDataManager.isMaterialPropertiesDrawIsEnable()) {
+        materialPropertiesDrawDataManager.setModel(this);
+        materialPropertiesDrawDataManager.init();
+    }
+
   }
   
   public void startCrackTipsNodes() {
@@ -556,6 +565,16 @@ public ArrayList<Element> getWithDuplicateNodeElementList() {
 public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
 	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
 }
+
+public MaterialPropertiesDrawDataManager getMaterialPropertiesDrawDataManager() {
+	return materialPropertiesDrawDataManager;
+}
+
+public void setMaterialPropertiesDrawDataManager(MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager) {
+	this.materialPropertiesDrawDataManager = materialPropertiesDrawDataManager;
+}
+
+
   
   
 }

@@ -1714,7 +1714,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" maxOccurs="unbounded" ref="PhaseData" />
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="MaterialPropertiesDraw" />
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="MaterialPropertiesDrawList" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1732,7 +1732,7 @@
         <xs:element minOccurs="0" ref="distribuctionOrder" />
         <xs:element minOccurs="0" ref="shapePhase" />
       </xs:sequence>
-      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="class" type="xs:NCName" use="required" /> 
       <xs:attribute name="label" type="xs:string" use="required" />
     </xs:complexType>
   </xs:element>
@@ -1757,13 +1757,25 @@
   
   <xs:element name="proportionElipse" type="xs:double" />
   
-  <xs:element name="MaterialPropertiesDraw">
+  <xs:element name="MaterialPropertiesDrawList">
     <xs:complexType>
       <xs:sequence>
+        <xs:element minOccurs="0" ref="MaterilaLabel" />
+        <xs:element minOccurs="0" ref="Parameter" />
+        <xs:element minOccurs="0" ref="Max" />
+        <xs:element minOccurs="0" ref="Min" />
       </xs:sequence>
-      <xs:attribute name="label" type="xs:string" use="required" />
+     <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" /> <!--o que é isso?-->
     </xs:complexType>
   </xs:element>
+  
+    <xs:element name="MaterilaLabel" type="xs:string" />
+  <xs:element name="Parameter" type="xs:string" />
+  <xs:element name="Max" type="xs:double" />
+  <xs:element name="Min" type="xs:double" />
+  
+  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->

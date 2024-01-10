@@ -26,13 +26,17 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.Line2DCohesive;
 import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackUnidimensionalConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PhaseFieldPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import  br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveMaterial;
@@ -57,21 +61,13 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
-
-
-
 public class NodalDuplicationDataManager extends ModelDataManager implements Cloneable {
    
   private ArrayList<Node> nucleationNode = new ArrayList<Node>();
   private ArrayList<Node> previousNode = new ArrayList<Node>();
   private ArrayList<Node> currentNode = new ArrayList<Node>();
   private ArrayList<Node> nextNode = new ArrayList<Node>();
-  
-  
+    
   /**
    * This integer indicates the position of a node inside the crack tip node list 
    */
@@ -129,7 +125,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * The constructor of this class.
    */
   public NodalDuplicationDataManager() {
-
   }
 
   /** Constructor of this class
@@ -143,7 +138,6 @@ public class NodalDuplicationDataManager extends ModelDataManager implements Clo
    * Initialize.
    */
   public void init() {
-
   }  
   
   /** This method is responsible to call the processes of nodal duplication and element erosion.
