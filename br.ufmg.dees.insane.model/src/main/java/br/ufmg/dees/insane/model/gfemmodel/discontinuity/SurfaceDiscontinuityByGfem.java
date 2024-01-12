@@ -3486,10 +3486,29 @@ public class SurfaceDiscontinuityByGfem {
    */
   @SuppressWarnings("unchecked")
   private void enrichingNodes() {
+    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
     List<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
+    ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
     if (this.polynomialEnrichmentDegree > 1 && this.polyEnrichedNodes.isEmpty()) {
-      this.polyEnrichedNodes.addAll(model.getNodesList());
-      nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
+      while (nodesFromGfemModel.hasNext()) {
+        Node nodeFromGfemModel = nodesFromGfemModel.next();
+        boolean nodeIsRestrained = false;
+        if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodeFromGfemModel.getNodeValues().get(Node.RESTRAINTS));
+          for (int j = 0; j < dofLabels.size(); j++) {
+            boolean originalRestraint = originalRestraints.getBooleanPointValue(j);
+            if (originalRestraint == true) {
+              nodeIsRestrained = true;
+            }
+          }
+        }
+        if (!nodeIsRestrained) {
+          this.polyEnrichedNodes.add(nodeFromGfemModel);
+          nodesToBeEnrichedWithPolynomialFunction.add(nodeFromGfemModel);
+        }
+      }
+      //this.polyEnrichedNodes.addAll(model.getNodesList());
+      //nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
     }
     polyEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
     signEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
@@ -3500,7 +3519,7 @@ public class SurfaceDiscontinuityByGfem {
     Vector<Integer> signEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_signEnrichedObjectPoints();
     Vector<Integer> branchEnrichedNodesIdsFromGeometry = this.geometryHandler.getM_branchEnrichedObjectPoints();
     
-    ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
+    nodesFromGfemModel = model.getNodesList().listIterator();
     while (nodesFromGfemModel.hasNext()) {
       Node nodeFromGfemModel = nodesFromGfemModel.next();
       ListIterator<Integer> signIterator = signEnrichedNodesIdsFromGeometry.listIterator();
@@ -3521,7 +3540,7 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     
-    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();  
+      
     ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
     int nAdditionalPolyDofs = 0;
     int nAdditionalSignDofs = 0;
@@ -3777,6 +3796,14 @@ public class SurfaceDiscontinuityByGfem {
 
       // Includes restraint relating to polynomial enrichment.
       if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        }
+      }
+      
+      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
         for (int j = 0; j < dofLabels.size(); j++) {
           boolean newRestraint = originalRestraints.getBooleanPointValue(j);
@@ -3784,7 +3811,7 @@ public class SurfaceDiscontinuityByGfem {
             ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
           }
         }
-      }
+      }*/
       
       /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
@@ -7512,7 +7539,8 @@ public class SurfaceDiscontinuityByGfem {
   public boolean verifiesPropagationCriterion(double ft, double currentCrackFrontAdvance, boolean propagation) throws Exception {
     boolean result = false;
     if (this.isCohesiveCrack) {
-      result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+      //result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+      result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
       /*if (this.nStep >= 10) {
         result = true;
       } */
@@ -7530,6 +7558,7 @@ public class SurfaceDiscontinuityByGfem {
       }*/
     } else {
       result = verifiesPropagationCriterionAheadOfCrackFront(ft, currentCrackFrontAdvance);
+      //result = verifiesPropagationCriterionAheadOfCrackFront2(ft, currentCrackFrontAdvance);
     }
     return result;
   }
@@ -7634,6 +7663,110 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
+   * Verifies the propagation criterion ahead of the crack front. The propagation criterion is reached when the maximum 
+   * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
+   * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
+   * criterion isn't reached.
+   * @param ft the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack froont advance
+   * @return true if the propagation criterion is reached and false if it isn't.
+   * @throws Exception throws the exception
+   */
+  private boolean verifiesPropagationCriterionAheadOfCrackFront2(double ft, double currentCrackFrontAdvance) throws Exception {
+    boolean result = false;
+    List<double[]> iPointsList = new ArrayList<double[]>();
+    double tensileStrength = ft;
+    int numberOfTipVertices = 0;
+    int numberOfTipVerticesThatReachedPropagationCriteria = 0;
+    double sigma1 = 0;
+    double sumSigma1 = 0;
+    double weight = 0;
+    double sumOfWeights = 0;
+    Point_3 dgPoint = null;
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+        Element elmThatOwnsVertex = this.getElementThatOwnsPoint(currentTipVertex.getCoords().getCoords());
+        currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
+        Map<Element, List<Degeneration>> integrationPointsMap = getIntegrationPointsAheadOfCrackTipVertex(currentTipVertex, currentCrackFrontAdvance);
+        int countIntegrationPointsThatReachedPropagationCriteria = 0;
+        if (!integrationPointsMap.isEmpty()) {
+          //System.out.println("Crack tip vertex " + currentTipVertex.getLabel());
+          //System.out.println("Tensile strength = " + Double.toString(tensileStrength));
+          //System.out.println("======================================");
+          for (Element elm : integrationPointsMap.keySet()) {
+            ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
+            boolean stopDgns = false;
+            while (dgns.hasNext() && !stopDgns) {
+              Degeneration dg = dgns.next();
+              IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
+              IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+              IMatrix stressTensor3d = new IMatrix(3, 3);
+              for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                  stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+                }
+              }
+              IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+              IMatrix principalStresses = eigenValues.getD();
+              sigma1 = Double.NEGATIVE_INFINITY;
+              for (int i = 0; i < principalStresses.getNumRow(); i++) {
+                for (int j = 0; j < principalStresses.getNumCol(); j++) {
+                  if (i == j) {
+                    if (principalStresses.getElement(i, j) > sigma1) {
+                      sigma1 = principalStresses.getElement(i, j);
+                    }
+                  }
+                }
+              }
+              if (sigma1 >= tensileStrength) {
+                countIntegrationPointsThatReachedPropagationCriteria++;
+                //stopDgns = true; 
+              }
+              //System.out.println("Maximum traction stress = " + Double.toString(sigma1));
+              INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+              IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
+              iPointsList.add(cCoords.getVector());
+              if (sigma1 > 0) {
+                dgPoint = new Point_3(cCoords.getElement(0), cCoords.getElement(1), cCoords.getElement(2));
+                weight = 1.0 / this.geometryHandler.getROfPoint(dgPoint);
+                sumSigma1 = sumSigma1 + (weight * sigma1);
+                sumOfWeights = sumOfWeights + weight;
+              }
+            }
+          }
+          //System.out.println("======================================");
+        }
+        numberOfTipVertices++;
+        if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
+          numberOfTipVerticesThatReachedPropagationCriteria++;
+        } 
+      }
+    }
+    if (numberOfTipVerticesThatReachedPropagationCriteria > 0) {
+      System.out.println("number of tip vertices = " + numberOfTipVertices);
+      System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
+    }
+    double averagedSigma1 = 0;
+    if (sumOfWeights > 0) {
+      averagedSigma1 = sumSigma1 / sumOfWeights;
+    } 
+    System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
+    result = averagedSigma1 >= tensileStrength;
+    //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
+    //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+    //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
+
+    if (result == true) {
+      if (!iPointsList.isEmpty()) {
+        this.setIntegrationPointsForCrackInitiation(iPointsList);
+      }
+    }
+    return result;
+  }
+  
+  /**
    * Verifies the propagation criterion at crack front. The propagation criterion is reached when the maximum 
    * principal stress computed at all tip vertices is greater than or equal to the tensile strength of material. 
    * So, if the propagation criterion is reached, this method returns true, and returns false if the propagation 
@@ -7711,13 +7844,82 @@ public class SurfaceDiscontinuityByGfem {
     return result;
   }
   
-  private boolean pointIsAbovePlane(double px, double py, double pz, double[] p, double[] m) {
-    double planeEq = m[0] * (px - p[0]) + m[1] * (py - p[1]) + m[2] * (pz - p[2]);
-    if (planeEq > 0) {
-      return true;
-    } else {
-      return false;
+  /**
+   * Returns a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points.
+   * @param crackTipVertex the provided crack tip vertex
+   * @param currentCrackFrontAdvance the current crack front advance
+   * @return a map containing a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points
+   */
+  private Map<Element, List<Degeneration>> getIntegrationPointsAheadOfCrackTipVertex(Vertex crackTipVertex, double currentCrackFrontAdvance) {
+    Map<Element, List<Degeneration>> map = new HashMap<Element, List<Degeneration>>();
+    double multFactor = 0.5;
+    boolean stop = false;
+    while (map.isEmpty() && !stop) {
+      // plane 1
+      IPoint3d pointPlane1 = crackTipVertex.getCoords(); 
+      IVector normalPlane1 = crackTipVertex.getConormalVector().scale2(-1.0);
+      //plane 2
+      IVector p2 = crackTipVertex.getCoords().toVector();
+      IVector dj2 = new IVector(3);
+      dj2.set(crackTipVertex.getConormalVector());
+      dj2.scale(currentCrackFrontAdvance);
+      IVector refPosition2 = p2.add2(dj2.scale2(2.0 * multFactor));
+      IPoint3d pointPlane2 = new IPoint3d(refPosition2.getVector());
+      IVector normalPlane2 = crackTipVertex.getConormalVector();
+      //plane 3
+      IVector p3 = crackTipVertex.getCoords().toVector();
+      IVector dj3 = new IVector(3);
+      dj3.set(crackTipVertex.getNormalVector());
+      dj3.scale(currentCrackFrontAdvance);
+      IVector refPosition3 = p3.add2(dj3.scale2(-1.0 * multFactor));
+      IPoint3d pointPlane3 = new IPoint3d(refPosition3.getVector());
+      IVector normalPlane3 = crackTipVertex.getNormalVector().scale2(-1.0);
+      //plane 4
+      IVector p4 = crackTipVertex.getCoords().toVector();
+      IVector dj4 = new IVector(3);
+      dj4.set(crackTipVertex.getNormalVector());
+      dj4.scale(currentCrackFrontAdvance);
+      IVector refPosition4 = p4.add2(dj4.scale2(multFactor));
+      IPoint3d pointPlane4 = new IPoint3d(refPosition4.getVector());
+      IVector normalPlane4 = crackTipVertex.getNormalVector();
+      
+      IVector p = crackTipVertex.getCoords().toVector();
+      IVector dj = new IVector(3);
+      dj.set(crackTipVertex.getConormalVector());
+      dj.scale(currentCrackFrontAdvance);
+      IVector refPosition = p.add2(dj.scale2(multFactor));
+      IPoint3d refPoint = new IPoint3d(refPosition.getVector());
+      List<Degeneration> dgList = new ArrayList<Degeneration>();
+      List<Element> elmsList = new ArrayList<Element>();
+      Element elm = this.getElementThatOwnsPoint(refPoint.getCoords());
+      if (elm == null) {
+        stop = true;
+      } else {
+        elmsList.addAll(getNeighborsOf(elm));
+        elmsList.add(0, elm);
+      }
+      boolean stopElms = false;
+      ListIterator<Element> elms = elmsList.listIterator();
+      while (elms.hasNext() && !stopElms) {
+        Element el = elms.next();
+        ListIterator<Degeneration> dgns = el.getDegenerations().listIterator();
+        while (dgns.hasNext()) {
+          Degeneration dg = (Degeneration) dgns.next(); 
+          IPoint3d iPoint = dg.getRepresentation().getCartesianCoords();
+          if (this.geometryHandler.pointIsInside4Planes(pointPlane1, normalPlane1, pointPlane2, normalPlane2, pointPlane3, normalPlane3, pointPlane4, normalPlane4, iPoint)) {
+            dgList.add(dg);
+          }
+        }
+        if (!dgList.isEmpty()) {
+          map.put(el, dgList);
+          stopElms = true;
+        }
+      }
+      if (map.isEmpty()) {
+        multFactor = multFactor * 2.0;
+      }
     }
+    return map;
   }
   
   /**
@@ -7757,8 +7959,8 @@ public class SurfaceDiscontinuityByGfem {
           //INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
           //IVector cCoords = el.getCartesianPointCoords(nCoords.toDouble()); 
           IPoint3d iPoint = dg.getRepresentation().getCartesianCoords();
-          if (pointIsInsideSphere(iPoint, refPoint, radius) && 
-              pointIsAbovePlane(iPoint.getX(), iPoint.getY(), iPoint.getZ(), p.getVector(), crackTipVertex.getConormalVector().getVector())) {
+          if (this.geometryHandler.pointIsInsideSphere(iPoint, refPoint, radius) && 
+              this.geometryHandler.pointIsAbovePlane(iPoint.getX(), iPoint.getY(), iPoint.getZ(), p.getVector(), crackTipVertex.getConormalVector().getVector())) {
             dgList.add(dg);
           }
         }
@@ -7772,20 +7974,6 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     return map;
-  }
-  
-  /**
-   * Test if a provided point in inside the provided sphere.
-   * @param point the provided point
-   * @param spherecenter the center of the provided sphere
-   * @param sphereRadius the radius of the provided sphere
-   * @return true if the provided point is inside the provided sphere and false if it isn't
-   */
-  private boolean pointIsInsideSphere(IPoint3d point, IPoint3d spherecenter, double sphereRadius) {
-    double x1 = Math.pow((point.getX() - spherecenter.getX()), 2); 
-    double y1 = Math.pow((point.getY() - spherecenter.getY()), 2); 
-    double z1 = Math.pow((point.getZ() - spherecenter.getZ()), 2);
-    return ((x1 + y1 + z1) <= Math.pow(sphereRadius, 2));
   }
 
   /**
@@ -8826,7 +9014,7 @@ public class SurfaceDiscontinuityByGfem {
             double pZ = gPoint.getZ();
             double[] cTipPoint = crackTipPoint.getCoords();
             double[] conormalCTipVector = currentTipVertex.getConormalVector().getVector(); 
-            boolean gPointIsAheadOfCrackTipPoint = this.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector); 
+            boolean gPointIsAheadOfCrackTipPoint = this.geometryHandler.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector); 
             //
             if (distanceCTipToGp <= radius && gPointIsAheadOfCrackTipPoint) {
               if (/*this.hasTractionPrincipalStress(elm, dg, tensileStrengthFactor) &&*/ !degenerations.contains(dg)) {
@@ -9050,7 +9238,7 @@ public class SurfaceDiscontinuityByGfem {
             double pZ = gPoint.getZ();
             double[] cTipPoint = crackTipPoint.getCoords();
             double[] conormalCTipVector = currentTipVertex.getConormalVector().getVector(); 
-            boolean gPointIsAheadOfCrackTipPoint = this.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector);
+            boolean gPointIsAheadOfCrackTipPoint = this.geometryHandler.pointIsAbovePlane(pX, pY, pZ, cTipPoint, conormalCTipVector);
             //
             if (distanceCTipToGp <= radius && gPointIsAheadOfCrackTipPoint) {
               if (/*this.hasTractionPrincipalStress(elm, dg) &&*/ !degenerations.contains(dg)) {

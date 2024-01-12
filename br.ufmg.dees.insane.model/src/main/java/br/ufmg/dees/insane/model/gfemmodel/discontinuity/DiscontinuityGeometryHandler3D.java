@@ -3912,6 +3912,61 @@ public class DiscontinuityGeometryHandler3D {
     return intersectionPoint;
   }
   
+  public boolean pointIsAbovePlane(double px, double py, double pz, double[] p, double[] m) {
+    double planeEq = m[0] * (px - p[0]) + m[1] * (py - p[1]) + m[2] * (pz - p[2]);
+    if (planeEq > 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  
+  /**
+   * Test if a provided point in inside the provided sphere.
+   * @param point the provided point
+   * @param spherecenter the center of the provided sphere
+   * @param sphereRadius the radius of the provided sphere
+   * @return true if the provided point is inside the provided sphere and false if it isn't
+   */
+  public boolean pointIsInsideSphere(IPoint3d point, IPoint3d spherecenter, double sphereRadius) {
+    double x1 = Math.pow((point.getX() - spherecenter.getX()), 2); 
+    double y1 = Math.pow((point.getY() - spherecenter.getY()), 2); 
+    double z1 = Math.pow((point.getZ() - spherecenter.getZ()), 2);
+    return ((x1 + y1 + z1) <= Math.pow(sphereRadius, 2));
+  }
+  
+  /**
+   * Returns true if the provided point is inside the provided 4 planes and false if it isn't.
+   * @param 
+   * @param point the provided point to be tested if it lies inside of region formed by the 4 planes
+   * @return true if the provided point is inside the provided 4 planes and false if it isn't
+   */
+  public boolean pointIsInside4Planes(IPoint3d pointPlane1, IVector normalPlane1, IPoint3d pointPlane2, IVector normalPlane2,
+      IPoint3d pointPlane3, IVector normalPlane3, IPoint3d pointPlane4, IVector normalPlane4, IPoint3d point) {
+    boolean result = false;
+    // point
+    double px = point.getX();
+    double py = point.getY();
+    double pz = point.getZ();
+    //plane 1
+    double[] p1 = pointPlane1.getCoords();
+    double[] m1 = normalPlane1.getVector();
+    //plane 2
+    double[] p2 = pointPlane2.getCoords();
+    double[] m2 = normalPlane2.getVector();
+    //plane 3
+    double[] p3 = pointPlane3.getCoords();
+    double[] m3 = normalPlane3.getVector();
+    //plane 4
+    double[] p4 = pointPlane4.getCoords();
+    double[] m4 = normalPlane4.getVector();
+    if (!this.pointIsAbovePlane(px, py, pz, p1, m1) && !this.pointIsAbovePlane(px, py, pz, p2, m2) && 
+        !this.pointIsAbovePlane(px, py, pz, p3, m3) && !this.pointIsAbovePlane(px, py, pz, p4, m4)) {
+      result = true;
+    }
+    return result;
+  }
+  
 }
 
 
