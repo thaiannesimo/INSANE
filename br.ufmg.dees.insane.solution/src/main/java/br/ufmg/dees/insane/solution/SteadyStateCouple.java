@@ -618,8 +618,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
       ArrayList<Node> nodeList = this.getAssembler().getModel().getNodesList();
       for (int j = 0; j < nodeList.size(); j++) {
         Node nodei = nodeList.get(j);
-//        if (nodei.getY() == middle.getY() && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//viga
-        if (nodei.getY() == (middle.getY() + 270) && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//portico         
+        if (nodei.getY() == middle.getY() && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//viga
+//        if (nodei.getY() == (middle.getY() + 270) && nodei.nodeValuesContainsKey(Node.SLAVE_DOF)) {//portico         
           //zerando
          // nodei.getNodeValues(Node.MASTER_DOF_CONST).getDoublePointValue().clear();                  
           int count1 = 0;         
@@ -957,10 +957,10 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
  //       if (coordX == 60.0 && nodeList.size() == 4) {//interface lado esquerdo MFN
  //         if (coordX == 200.0 && nodeList.size() == 8) {         
 //        if (coordY == 10.0 && nodeList.size() == 4) { //Modelo viga simplificado
-        if (coordX == 40.0 && nodeList.size() == 4) { //Modelo portico multi
+ //       if (coordX == 40.0 && nodeList.size() == 4) { //Modelo portico multi
  //       if (coordY == 260.0 && nodeList.size() == 4) { //Modelo portico multi invertido
-   //     if (coordX == 200.0 && nodeList.size() == 4) { // padrão viga
-//        if (coordX == 180.0 && nodeList.size() == 4) { // padrão viga 12 eleemntos
+ //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão viga
+        if (coordX == 165.0 && nodeList.size() == 4) { // padrão viga 12 eleemntos
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
           }
