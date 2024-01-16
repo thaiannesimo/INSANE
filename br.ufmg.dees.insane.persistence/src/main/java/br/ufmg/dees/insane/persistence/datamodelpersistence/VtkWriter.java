@@ -499,17 +499,17 @@ public class VtkWriter {
         
         // Defining interpolation points and values
         IPoint3d[] points = new IPoint3d[values.rowCount()];
-        IMatrix pointValues = new IMatrix(values.rowCount(), 6);
+        IMatrix pointValues = new IMatrix(values.rowCount(), 1);
         for(int i = 0; i < values.rowCount(); i++) {
           Row row = values.row(i);
           IPoint3d point3d = new IPoint3d(row.getDouble("x"), row.getDouble("y"), row.getDouble("z"));
           points[i] = point3d;
           pointValues.setElement(i, 0, row.getDouble("stress_xx"));
-          pointValues.setElement(i, 1, row.getDouble("stress_yy"));
-          pointValues.setElement(i, 2, row.getDouble("stress_xy"));
-          pointValues.setElement(i, 3, row.getDouble("strain_xx"));
-          pointValues.setElement(i, 4, row.getDouble("strain_yy"));
-          pointValues.setElement(i, 5, row.getDouble("strain_xy"));
+//          pointValues.setElement(i, 1, row.getDouble("stress_yy"));
+//          pointValues.setElement(i, 2, row.getDouble("stress_xy"));
+//          pointValues.setElement(i, 3, row.getDouble("strain_xx"));
+//          pointValues.setElement(i, 4, row.getDouble("strain_yy"));
+//          pointValues.setElement(i, 5, row.getDouble("strain_xy"));
         }
         
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));
