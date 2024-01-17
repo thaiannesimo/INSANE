@@ -82,7 +82,7 @@
         <artifactId>maven-clean-plugin</artifactId>
         <version>2.3</version>
       </plugin>
-      <plugin>
+       <!--<plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>cobertura-maven-plugin</artifactId>
         <version>2.3</version>
@@ -93,7 +93,7 @@
             </goals>
           </execution>
         </executions>
-      </plugin>
+      </plugin> -->
       <!-- <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-site-plugin</artifactId> 
         <configuration> <locales>en,pt</locales> </configuration> </plugin> -->
       <!-- <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-resources-plugin</artifactId> 
@@ -136,7 +136,7 @@
       </plugin>
       <!-- <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-checkstyle-plugin</artifactId> 
         </plugin> -->
-      <plugin>
+     <!--  <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>jdepend-maven-plugin</artifactId>
       </plugin>
@@ -152,7 +152,7 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>cobertura-maven-plugin</artifactId>
         <version>2.3</version>
-      </plugin>
+      </plugin>-->
     </plugins>
   </reporting>
 
