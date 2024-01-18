@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 
 /**
  * Represents an Element in Database Persistence
- * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro, Roque Pitangueira
  * @since October 2023
  *
  */
