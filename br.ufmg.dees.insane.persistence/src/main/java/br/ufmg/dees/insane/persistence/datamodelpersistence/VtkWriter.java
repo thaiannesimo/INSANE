@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
+import br.ufmg.dees.insane.persistence.sqlentity.ExtrapolatedNodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
@@ -449,6 +450,62 @@ public class VtkWriter {
   }
 
   /**
+   * This method fills the vtkPolyData of a FEM model with the
+   * extrapolated nodal field results.
+   * 
+   * @param femPolyData The vtkPolyData.
+   * @param nodesList The list of node, stored in INSANE model.
+   * @param analysisModel The analysis model.
+   */
+  @SuppressWarnings({ "unchecked" })
+  private void fillFemExtrapolatedResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results) {
+    if(results.containsKey(ExtrapolatedNodeResult2DDb.class.getName())) {
+      List<ExtrapolatedNodeResult2DDb> nodeResults = (List<ExtrapolatedNodeResult2DDb>) results.get(ExtrapolatedNodeResult2DDb.class.getName());
+      
+      vtkDoubleArray stress_xx = new vtkDoubleArray();
+      stress_xx.SetNumberOfTuples(nodeResults.size());
+      stress_xx.SetName("Stress_xx");
+      
+      vtkDoubleArray stress_yy = new vtkDoubleArray();
+      stress_yy.SetNumberOfTuples(nodeResults.size());
+      stress_yy.SetName("Stress_yy");
+      
+      vtkDoubleArray stress_xy = new vtkDoubleArray();
+      stress_xy.SetNumberOfTuples(nodeResults.size());
+      stress_xy.SetName("Stress_xy");
+      
+      vtkDoubleArray strain_xx = new vtkDoubleArray();
+      strain_xx.SetNumberOfTuples(nodeResults.size());
+      strain_xx.SetName("Strain_xx");
+      
+      vtkDoubleArray strain_yy = new vtkDoubleArray();
+      strain_yy.SetNumberOfTuples(nodeResults.size());
+      strain_yy.SetName("Strain_yy");
+      
+      vtkDoubleArray strain_xy = new vtkDoubleArray();
+      strain_xy.SetNumberOfTuples(nodeResults.size());
+      strain_xy.SetName("Strain_xy");
+      
+      for(ExtrapolatedNodeResult2DDb node : nodeResults) {
+        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
+        stress_xx.SetValue(nodeIndex, node.getStress_xx());
+        stress_yy.SetValue(nodeIndex, node.getStress_yy());
+        stress_xy.SetValue(nodeIndex, node.getStress_xy());
+        strain_xx.SetValue(nodeIndex, node.getStrain_xx());
+        strain_yy.SetValue(nodeIndex, node.getStrain_yy());
+        strain_xy.SetValue(nodeIndex, node.getStrain_xy());
+      }
+      femPolyData.GetPointData().AddArray(stress_xx);
+      femPolyData.GetPointData().AddArray(stress_yy);
+      femPolyData.GetPointData().AddArray(stress_xy);
+      femPolyData.GetPointData().AddArray(strain_xx);
+      femPolyData.GetPointData().AddArray(strain_yy);
+      femPolyData.GetPointData().AddArray(strain_xy);
+    }
+  }
+
+  
+  /**
    * This method fills the vtkPolyData of a FEM model with the internal
    * variables, extrapolated to the nodes.
    * 
@@ -587,6 +644,7 @@ public class VtkWriter {
     long t1 = System.currentTimeMillis();
     System.out.println("Filling nodal results: " + (t1 - t0) + " ms.");
     t0 = System.currentTimeMillis();
+    this.fillFemExtrapolatedResultsFromDb(femPolyData, results);
     t1 = System.currentTimeMillis();
     System.out.println("Filling extrapolated nodal results: " + (t1 - t0) + " ms.");
     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();

@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
 import br.ufmg.dees.insane.persistence.sqlentity.DatabaseInfoDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
+import br.ufmg.dees.insane.persistence.sqlentity.ExtrapolatedNodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
@@ -91,52 +92,10 @@ public class SqlToVtk {
       List<NodeResultPfDb> result = GetResultsByStepIdAndClass(session, step.getId(), NodeResultPfDb.class);
       results.put(NodeResultPfDb.class.getName(), result);
     }
-    if (list.contains(GaussPointResult2DDb.class)) {
-      List<GaussPointResult2DDb> result = GetResultsByStepIdAndClass(session, step.getId(), GaussPointResult2DDb.class);
-      
-      String[] gpIds = new String[result.size()];
-      double[] x = new double[result.size()];
-      double[] y = new double[result.size()];
-      double[] z = new double[result.size()];
-      String[] elementIds = new String[result.size()];
-      double[] stressXX = new double[result.size()];
-      double[] stressYY = new double[result.size()];
-      double[] stressXY = new double[result.size()];
-      double[] strainXX = new double[result.size()];
-      double[] strainYY = new double[result.size()];
-      double[] strainXY = new double[result.size()];
-      for(int i = 0; i < result.size(); i++) {
-        var item = result.get(i);
-        gpIds[i] = item.getGaussPoint().getId();
-        x[i] = item.getGaussPoint().getX();
-        y[i] = item.getGaussPoint().getY();
-        z[i] = item.getGaussPoint().getZ();
-        elementIds[i] = item.getGaussPoint().getElement().getId();
-        stressXX[i] = item.getStress_xx();
-        stressYY[i] = item.getStress_yy();
-        stressXY[i] = item.getStress_xy();
-        strainXX[i] = item.getStrain_xx();
-        strainYY[i] = item.getStrain_yy();
-        strainXY[i] = item.getStrain_xy();
-      }
-      Table table = Table.create("IntegrationPoints")
-              .addColumns(
-                  StringColumn.create("integrationpoint_id", gpIds),
-                  DoubleColumn.create("x", x),
-                  DoubleColumn.create("y", y),
-                  DoubleColumn.create("z", z),
-                  StringColumn.create("element_id", elementIds),
-                  DoubleColumn.create("stress_xx", stressXX),
-                  DoubleColumn.create("stress_yy", stressYY),
-                  DoubleColumn.create("stress_xy", stressXY),
-                  DoubleColumn.create("strain_xx", strainXX),
-                  DoubleColumn.create("strain_yy", strainYY),
-                  DoubleColumn.create("strain_xy", strainXY)
-                  );
-      
-      results.put(GaussPointResult2DDb.class.getName(), table);
+    if (list.contains(ExtrapolatedNodeResult2DDb.class)) {
+      List<ExtrapolatedNodeResult2DDb> result = GetResultsByStepIdAndClass(session, step.getId(), ExtrapolatedNodeResult2DDb.class);
+      results.put(ExtrapolatedNodeResult2DDb.class.getName(), result);
     }
-    
     return results;
   }
 
