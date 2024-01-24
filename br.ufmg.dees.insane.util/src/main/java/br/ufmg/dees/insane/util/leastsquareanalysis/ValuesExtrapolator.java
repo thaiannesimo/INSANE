@@ -34,11 +34,9 @@ public class ValuesExtrapolator {
    * at position 'i'.
    * @return Extrapolated value.
    */  
-  public IMatrix recoverExtrapolatedValue(IPoint3d interestPoint, IPoint3d[] pointsToInterpolate, IMatrix values) {
+  public IMatrix recoverExtrapolatedValue(IPoint3d interestPoint, IPoint3d[] pointsToInterpolate, IMatrix[] values) {
     // Validating data entering
-    if(pointsToInterpolate.length != values.getNumRow()) {
-      throw (new MismatchedSizeException("The sizes of variables \"pointsToInterpolate\" and \"values\" don't match."));
-    }
+    validateInput(pointsToInterpolate, values);
     
     IMatrix A = new IMatrix(this.numberOfMonomials, this.numberOfMonomials);
     A.setZero();
@@ -47,18 +45,48 @@ public class ValuesExtrapolator {
       A.add(p.transpose3().mul2(p));
     }
     
-    IMatrix b = new IMatrix(this.numberOfMonomials, values.getNumCol() * values.getNumRow());
+    int cols = values[0].getNumCol();
+    int rows = values[0].getNumRow();
+    
+    IMatrix b = new IMatrix(this.numberOfMonomials, cols * rows);
     b.setZero();
     for(int i = 0; i < pointsToInterpolate.length; i++) {
       IPoint3d point = pointsToInterpolate[i];
-      IMatrix valuesVector = values.toVectorByRow().toMatrix().transpose3();
+      IMatrix value = values[i].toVectorByRow().toMatrix().transpose3();
       IMatrix p = this.getPolynomialP(point.getX(), point.getY());
-      b.add(p.transpose3().mul2(valuesVector));
+      b.add(p.transpose3().mul2(value));
     }
     IMatrix a = A.inverseJama().mul2(b);
     IMatrix p = this.getPolynomialP(interestPoint.getX(), interestPoint.getY());
-    IMatrix ans = p.mul2(a);
-    return ans.transpose3().toVector().toMatrix().transpose3();
+    IMatrix pa = p.mul2(a);
+    
+    IMatrix ans = new IMatrix(rows, cols);
+    int cont = 0;
+    for(int i = 0; i < rows; i++) {
+      for(int j = 0; j < cols; j++) {
+        ans.setElement(i, j, pa.getElement(0, cont));
+        cont++;
+      }
+    }
+    return ans;
+  }
+  
+  /**
+   * Validate if the sizes matches
+   * @param pointsToInterpolate Array with points to interpolate.
+   * @param values Array with matrix values.
+   */
+  private void validateInput(IPoint3d[] pointsToInterpolate, IMatrix[] values) {
+    if(pointsToInterpolate.length != values.length) {
+      throw (new MismatchedSizeException("The sizes of variables \"pointsToInterpolate\" and \"values\" don't match."));
+    }
+    int rows = values[0].getNumRow();
+    int cols = values[0].getNumCol();
+    for(int i = 0; i < values.length; i++) {
+      if(values[i].getNumCol() != cols || values[i].getNumRow() != rows) {
+        throw (new MismatchedSizeException("The sizes of matrices does not match."));
+      }
+    }
   }
   
    /**

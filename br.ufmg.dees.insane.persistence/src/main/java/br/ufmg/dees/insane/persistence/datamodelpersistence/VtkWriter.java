@@ -447,88 +447,6 @@ public class VtkWriter {
       femPolyData.GetPointData().AddArray(variableField);
     }
   }
-  
-  /**
-   * This method fills the vtkPolyData of a FEM model with the nodal field
-   * results.
-   * 
-   * @param femPolyData The vtkPolyData.
-   * @param nodesList The list of node, stored in INSANE model.
-   * @param analysisModel The analysis model.
-   */
-  @SuppressWarnings({ "unchecked" })
-  private void fillExtrapolatedFemNodalFieldResultsFromDb(vtkPointSet femPolyData, HashMap<String, Object> results, Table elementNodes, List<NodeDb> nodes) {
-    ValuesExtrapolator ve = new ValuesExtrapolator(3);
-    if(results.containsKey(GaussPointResult2DDb.class.getName())) {
-      Table gpResults = (Table) results.get(GaussPointResult2DDb.class.getName());
-      
-      vtkDoubleArray vtkStressXX = new vtkDoubleArray();
-      vtkStressXX.SetNumberOfTuples(gpResults.rowCount());
-      vtkStressXX.SetName("Stress_xx");
-      
-      vtkDoubleArray vtkStrainXX = new vtkDoubleArray();
-      vtkStrainXX.SetNumberOfTuples(gpResults.rowCount());
-      vtkStrainXX.SetName("Strain_xx");
-      
-      vtkDoubleArray vtkStressYY = new vtkDoubleArray();
-      vtkStressYY.SetNumberOfTuples(gpResults.rowCount());
-      vtkStressYY.SetName("Stress_yy");
-      
-      vtkDoubleArray vtkStrainYY = new vtkDoubleArray();
-      vtkStrainYY.SetNumberOfTuples(gpResults.rowCount());
-      vtkStrainYY.SetName("Strain_yy");
-      
-      vtkDoubleArray vtkStressXY = new vtkDoubleArray();
-      vtkStressXY.SetNumberOfTuples(gpResults.rowCount());
-      vtkStressXY.SetName("Stress_xy");
-      
-      vtkDoubleArray vtkStrainXY = new vtkDoubleArray();
-      vtkStrainXY.SetNumberOfTuples(gpResults.rowCount());
-      vtkStrainXY.SetName("Strain_xy");
-      
-      for(NodeDb node : nodes) {
-        // Getting a stream of elements with current node
-        List<String> elementIds = (List<String>) elementNodes
-            .where(t -> t.intColumn("node_id").isEqualTo(node.getId()))
-            .column("element_id").asList();
-        // Getting gauss points results
-        Table values = gpResults.where(t -> t.stringColumn("element_id").isIn(elementIds));
-        
-        // Defining interest point
-        IPoint3d ip = new IPoint3d(node.getX(), node.getY(), node.getZ());
-        
-        // Defining interpolation points and values
-        IPoint3d[] points = new IPoint3d[values.rowCount()];
-        IMatrix pointValues = new IMatrix(values.rowCount(), 1);
-        for(int i = 0; i < values.rowCount(); i++) {
-          Row row = values.row(i);
-          IPoint3d point3d = new IPoint3d(row.getDouble("x"), row.getDouble("y"), row.getDouble("z"));
-          points[i] = point3d;
-          pointValues.setElement(i, 0, row.getDouble("stress_xx"));
-//          pointValues.setElement(i, 1, row.getDouble("stress_yy"));
-//          pointValues.setElement(i, 2, row.getDouble("stress_xy"));
-//          pointValues.setElement(i, 3, row.getDouble("strain_xx"));
-//          pointValues.setElement(i, 4, row.getDouble("strain_yy"));
-//          pointValues.setElement(i, 5, row.getDouble("strain_xy"));
-        }
-        
-        int nodeIndex = this.nodesIndices.get(Integer.toString(node.getId()));
-        IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
-        vtkStressXX.SetValue(nodeIndex, interpolatedValues.getElement(0, 0));
-        vtkStrainXX.SetValue(nodeIndex, interpolatedValues.getElement(0, 1));
-        vtkStressYY.SetValue(nodeIndex, interpolatedValues.getElement(0, 2));
-        vtkStrainYY.SetValue(nodeIndex, interpolatedValues.getElement(0, 3));
-        vtkStressXY.SetValue(nodeIndex, interpolatedValues.getElement(0, 4));
-        vtkStrainXY.SetValue(nodeIndex, interpolatedValues.getElement(0, 5));
-      }
-      femPolyData.GetPointData().AddArray(vtkStressXX);
-      femPolyData.GetPointData().AddArray(vtkStrainXX);
-      femPolyData.GetPointData().AddArray(vtkStressYY);
-      femPolyData.GetPointData().AddArray(vtkStrainYY);
-      femPolyData.GetPointData().AddArray(vtkStressXY);
-      femPolyData.GetPointData().AddArray(vtkStrainXY);
-    }
-  }
 
   /**
    * This method fills the vtkPolyData of a FEM model with the internal
@@ -669,7 +587,6 @@ public class VtkWriter {
     long t1 = System.currentTimeMillis();
     System.out.println("Filling nodal results: " + (t1 - t0) + " ms.");
     t0 = System.currentTimeMillis();
-    this.fillExtrapolatedFemNodalFieldResultsFromDb(femPolyData, results, elementNodes, nodes);
     t1 = System.currentTimeMillis();
     System.out.println("Filling extrapolated nodal results: " + (t1 - t0) + " ms.");
     vtkXMLPolyDataWriter writer = new vtkXMLPolyDataWriter();

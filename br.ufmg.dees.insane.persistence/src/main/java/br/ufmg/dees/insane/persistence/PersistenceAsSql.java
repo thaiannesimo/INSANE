@@ -193,6 +193,9 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     return 1;
   }
   
+  /**
+   * Fill nodes results
+   */
   private void fillNodesResults() {
     ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
     
@@ -223,6 +226,9 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     }
   }
   
+  /**
+   * Fills the integration point results
+   */
   private void fillIntegrationPointsResults() {
     ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
     while(elementList.hasNext()) {
@@ -247,30 +253,40 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     }
   }
   
-  
+  /**
+   * Fills extrapolated results in database
+   */
   private void fillExtrapolatedResuts() {
     ValuesExtrapolator ve = new ValuesExtrapolator(3);
     Table elmNodes = getElementNodesTable();
     Table integrationPoints = getIntegrationPointsTable();
     for(Node node : model.getNodesList()) {
-      IVector values = calculateExtrapolatedResults(node, elmNodes, integrationPoints, ve);
+      IMatrix values = calculateExtrapolatedResults(node, elmNodes, integrationPoints, ve);
       ExtrapolatedNodeResult2DDb result = new ExtrapolatedNodeResult2DDb();
       StepDb stepDb = this.dbSession.get(StepDb.class, getStep());
       result.setStep(stepDb);
       NodeDb nodeDb = new NodeDb(Integer.parseInt(node.getLabel()));
       result.setNode(nodeDb);
-      result.setStrain_xx(values.getElement(0));
-      result.setStrain_yy(values.getElement(1));
-      result.setStrain_xy(values.getElement(2));
-      result.setStress_xx(values.getElement(3));
-      result.setStress_yy(values.getElement(4));
-      result.setStress_xy(values.getElement(5));
+      result.setStrain_xx(values.getElement(0, 0));
+      result.setStrain_yy(values.getElement(1, 0));
+      result.setStrain_xy(values.getElement(2, 0));
+      result.setStress_xx(values.getElement(0, 1));
+      result.setStress_yy(values.getElement(1, 1));
+      result.setStress_xy(values.getElement(2, 1));
       this.dbSession.persist(result);
     }
   }
   
+  /**
+   * Calculates the extrapolated results.
+   * @param node Interest node.
+   * @param elmNodes Relation between nodes and elements.
+   * @param integrationPoints Integration points list.
+   * @param ve Values extrapolator.
+   * @return IMatrix with extrapolated results.
+   */
   @SuppressWarnings("unchecked")
-  private IVector calculateExtrapolatedResults(Node node, Table elmNodes, Table integrationPoints, ValuesExtrapolator ve) {
+  private IMatrix calculateExtrapolatedResults(Node node, Table elmNodes, Table integrationPoints, ValuesExtrapolator ve) {
     AnalysisModel am = model.getGlobalAnalysisModel();
     String[] intVarLabels = am.getInternalVariablesLabels();
     String[] dualIntVarLabels = am.getDualInternalVariablesLabels();
@@ -288,27 +304,24 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     
     // Defining interpolation points and values
     IPoint3d[] points = new IPoint3d[values.rowCount()];
-    IMatrix pointValues = new IMatrix(values.rowCount(), intVarLabels.length + dualIntVarLabels.length);
+    IMatrix[] pointValues = new IMatrix[values.rowCount()];
     for(int i = 0; i < values.rowCount(); i++) {
       Row row = values.row(i);
       IPoint3d point3d = new IPoint3d(row.getDouble("x"), row.getDouble("y"), row.getDouble("z"));
       points[i] = point3d;
       
-      // Saving internal variable values
+      IMatrix matrix = new IMatrix(intVarLabels.length, 2);
+      // Saving variable values
       for(int j = 0; j < intVarLabels.length; j++) {
-        pointValues.setElement(i, j, row.getDouble(intVarLabels[j]));
+        matrix.setElement(j, 0, row.getDouble(intVarLabels[j]));
+        matrix.setElement(j, 1, row.getDouble(dualIntVarLabels[j]));
       }
-      
-      // Saving dual internal variable values
-      for(int j = 0; j < dualIntVarLabels.length; j++) {
-        int position = dualIntVarLabels.length - 1 + j;
-        pointValues.setElement(i, position, row.getDouble(dualIntVarLabels[j]));
-      }
+      pointValues[i] = matrix;
     }
     
     IMatrix interpolatedValues = ve.recoverExtrapolatedValue(ip, points, pointValues);
     
-    return interpolatedValues.transpose3().toVector();
+    return interpolatedValues;
   }
   
   private Table getElementNodesTable() {
