@@ -3937,7 +3937,14 @@ public class DiscontinuityGeometryHandler3D {
   
   /**
    * Returns true if the provided point is inside the provided 4 planes and false if it isn't.
-   * @param 
+   * @param pointPlane1 the point of plane 1
+   * @param normalPlane1 the vector normal to plane 1
+   * @param pointPlane2 the point of plane 2
+   * @param normalPlane2 the vector normal to plane 2
+   * @param pointPlane3 the point of plane 3
+   * @param normalPlane3 the vector normal to plane 3
+   * @param pointPlane4 the point of plane 4
+   * @param normalPlane4 the vector normal to plane 4
    * @param point the provided point to be tested if it lies inside of region formed by the 4 planes
    * @return true if the provided point is inside the provided 4 planes and false if it isn't
    */
@@ -3964,6 +3971,123 @@ public class DiscontinuityGeometryHandler3D {
         !this.pointIsAbovePlane(px, py, pz, p3, m3) && !this.pointIsAbovePlane(px, py, pz, p4, m4)) {
       result = true;
     }
+    return result;
+  }
+  
+  /**
+   * Returns true if the provided point is inside the provided 6 planes and false if it isn't.
+   * @param pointPlane1 the point of plane 1
+   * @param normalPlane1 the vector normal to plane 1
+   * @param pointPlane2 the point of plane 2
+   * @param normalPlane2 the vector normal to plane 2
+   * @param pointPlane3 the point of plane 3
+   * @param normalPlane3 the vector normal to plane 3
+   * @param pointPlane4 the point of plane 4
+   * @param normalPlane4 the vector normal to plane 4
+   * @param pointPlane5 the point of plane 5
+   * @param normalPlane5 the vector normal to plane 5
+   * @param pointPlane6 the point of plane 6
+   * @param normalPlane6 the vector normal to plane 6
+   * @param point the provided point to be tested if it lies inside of region formed by the 4 planes
+   * @return true if the provided point is inside the provided 4 planes and false if it isn't
+   */
+  private boolean pointIsInside6Planes(IPoint3d pointPlane1, IVector normalPlane1, IPoint3d pointPlane2, IVector normalPlane2,
+      IPoint3d pointPlane3, IVector normalPlane3, IPoint3d pointPlane4, IVector normalPlane4,
+      IPoint3d pointPlane5, IVector normalPlane5, IPoint3d pointPlane6, IVector normalPlane6, IPoint3d point) {
+    boolean result = false;
+    // point
+    double px = point.getX();
+    double py = point.getY();
+    double pz = point.getZ();
+    //plane 1
+    double[] p1 = pointPlane1.getCoords();
+    double[] m1 = normalPlane1.getVector();
+    //plane 2
+    double[] p2 = pointPlane2.getCoords();
+    double[] m2 = normalPlane2.getVector();
+    //plane 3
+    double[] p3 = pointPlane3.getCoords();
+    double[] m3 = normalPlane3.getVector();
+    //plane 4
+    double[] p4 = pointPlane4.getCoords();
+    double[] m4 = normalPlane4.getVector();
+    //plane 5
+    double[] p5 = pointPlane5.getCoords();
+    double[] m5 = normalPlane5.getVector();
+    //plane 6
+    double[] p6 = pointPlane6.getCoords();
+    double[] m6 = normalPlane6.getVector();
+    if (this.pointIsAbovePlane(px, py, pz, p1, m1) && this.pointIsAbovePlane(px, py, pz, p2, m2) &&
+        this.pointIsAbovePlane(px, py, pz, p3, m3) && this.pointIsAbovePlane(px, py, pz, p4, m4) &&
+        this.pointIsAbovePlane(px, py, pz, p5, m5) && this.pointIsAbovePlane(px, py, pz, p6, m6)) {
+      result = true;
+    }
+    return result;
+  }
+  
+  /**
+   * Returns true if the provided point is inside the provided cuboid and false if it isn't.
+   * @param vertex1 the first vertex of the cuboid
+   * @param vertex2 the second vertex of the cuboid
+   * @param point the provided point to be tested if it lies inside of cuboid region 
+   * @return true if the provided point is inside the provided cuboid region and false if it isn't
+   */
+  public boolean pointIsInsideCuboid(IPoint3d vertex1, IPoint3d vertex2, IPoint3d point) {
+    double a1 = vertex2.getX() - vertex1.getX();
+    double a2 = vertex2.getY() - vertex1.getY();
+    double a3 = vertex2.getZ() - vertex1.getZ();
+    
+    IVector nX = new IVector(3);
+    nX.setElement(0, 1.0);
+    nX.setElement(1, 0.0);
+    nX.setElement(2, 0.0);
+    IVector nY = new IVector(3);
+    nY.setElement(0, 0.0);
+    nY.setElement(1, 1.0);
+    nY.setElement(2, 0.0);
+    IVector nZ = new IVector(3);
+    nZ.setElement(0, 0.0);
+    nZ.setElement(1, 0.0);
+    nZ.setElement(2, 1.0);
+    
+    if (a1 < 0 && a2 < 0 && a3 < 0) {
+      nX.negate();
+      nY.negate();
+      nZ.negate();
+      a1 = Math.abs(a1);
+      a2 = Math.abs(a2);
+      a3 = Math.abs(a3);
+    }
+    
+    IVector vtx1 = new IVector(vertex1);
+    IVector vecPx = vtx1.add2(nX.scale2(a1 / 2));
+    IVector vecPxz = vecPx.add2(nZ.scale2(a3 / 2));
+    IVector vecPxy = vecPx.add2(nY.scale2(a2 / 2));
+    IVector vecPy = vtx1.add2(nY.scale2(a2 / 2));
+    IVector vecPyz = vecPy.add2(nZ.scale2(a3 / 2));
+    
+    IPoint3d pointPlane1 = new IPoint3d(vecPxy.getVector());
+    IVector normalPlane1 = nZ;
+    
+    IPoint3d pointPlane2 = new IPoint3d(vecPxz.getVector());
+    IVector normalPlane2 = nY;
+    
+    IPoint3d pointPlane3 = new IPoint3d(vecPyz.getVector());
+    IVector normalPlane3 = nX;
+    
+    IVector vecPxyz = vecPxy.add2(nZ.scale2(a3));
+    IPoint3d pointPlane4 = new IPoint3d(vecPxyz.getVector());
+    IVector normalPlane4 = nZ.scale2(-1.0);
+    
+    IVector vecPxzy = vecPxz.add2(nY.scale2(a2));
+    IPoint3d pointPlane5 = new IPoint3d(vecPxzy.getVector());
+    IVector normalPlane5 = nY.scale2(-1.0);
+    
+    IVector vecPyzx = vecPyz.add2(nX.scale2(a1));
+    IPoint3d pointPlane6 = new IPoint3d(vecPyzx.getVector());
+    IVector normalPlane6 = nX.scale2(-1.0);
+    
+    boolean result = this.pointIsInside6Planes(pointPlane1, normalPlane1, pointPlane2, normalPlane2, pointPlane3, normalPlane3, pointPlane4, normalPlane4, pointPlane5, normalPlane5, pointPlane6, normalPlane6, point);
     return result;
   }
   

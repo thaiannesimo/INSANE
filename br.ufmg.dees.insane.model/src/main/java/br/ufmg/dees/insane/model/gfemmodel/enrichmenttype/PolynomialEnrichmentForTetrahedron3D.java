@@ -105,16 +105,11 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     double h = scf.getDoublePointValue(0);
     
     int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult1 = Math.pow(((a - xi) / h), exponent);
-      double mult2 = Math.pow(((b - yi) / h), exponent);
-      double mult3 = Math.pow(((c - zi) / h), exponent);
-      multipliers.add(mult1);
-      multipliers.add(mult2);
-      multipliers.add(mult3);
-      exponent++;
+      double mult = Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent) * Math.pow(((c - zi) / h), exponent);
+      multipliers.add(mult);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -133,15 +128,11 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
     // the nodal dofs have the same multiplier)
     
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult1 = 0.0;
-      double mult2 = 0.0;
-      double mult3 = 0.0;
-      multipliers.add(mult1);
-      multipliers.add(mult2);
-      multipliers.add(mult3);
+      double mult = 0.0;
+      multipliers.add(mult);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -160,15 +151,11 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
     // the nodal dofs have the same multiplier)
     
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult1 = 0.0;
-      double mult2 = 0.0;
-      double mult3 = 0.0;
-      multipliers.add(mult1);
-      multipliers.add(mult2);
-      multipliers.add(mult3);
+      double mult = 0.0;
+      multipliers.add(mult);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -223,16 +210,13 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     double h = scf.getDoublePointValue(0);
     
     int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double xDev1 = exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
-      double xDev2 = 0;
-      double xDev3 = 0;
-      xDerivedMult.add(xDev1);
-      xDerivedMult.add(xDev2);
-      xDerivedMult.add(xDev3);
-      exponent++;
+      double xDev = exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
+      xDev = ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
+          * (Math.pow(((b - yi) / h), exponent)) * (Math.pow(((c - zi) / h), exponent));
+      xDerivedMult.add(xDev);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -293,16 +277,12 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     double h = scf.getDoublePointValue(0);
     
     int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double yDev1 = 0;
-      double yDev2 = exponent * (1 / h) * Math.pow((b - yi) / h, (exponent - 1));
-      double yDev3 = 0;
-      yDerivedMult.add(yDev1);
-      yDerivedMult.add(yDev2);
-      yDerivedMult.add(yDev3);
-      exponent++;
+      double yDev = Math.pow(((a - xi) / h), exponent) * exponent * (Math.pow((1 / h), exponent))
+          * Math.pow(((b - yi)), (exponent - 1)) * Math.pow(((c - zi) / h), exponent);
+      yDerivedMult.add(yDev);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -363,16 +343,12 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     double h = scf.getDoublePointValue(0);
     
     int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double zDev1 = 0;
-      double zDev2 = 0;
-      double zDev3 = exponent * (1 / h) * Math.pow((c - zi) / h, (exponent - 1));
-      zDerivedMult.add(zDev1);
-      zDerivedMult.add(zDev2);
-      zDerivedMult.add(zDev3);
-      exponent++;
+      double zDev = Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent)
+          * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((c - zi)), (exponent - 1))));
+      zDerivedMult.add(zDev);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -451,14 +427,10 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     
     ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
     // the nodal dofs have the same multiplier)
-    int counter = this.polynomialEnrichmentDegree - 1;
+    int counter = 3;
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult1 = 0.0;
-      double mult2 = 0.0;
-      double mult3 = 0.0;
-      multipliers.add(mult1);
-      multipliers.add(mult2);
-      multipliers.add(mult3);
+      double mult = 0.0;
+      multipliers.add(mult);
     }
 
     // all nodal dofs have the same multiplier, then:

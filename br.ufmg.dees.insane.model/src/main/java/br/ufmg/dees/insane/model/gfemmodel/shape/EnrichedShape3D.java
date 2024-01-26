@@ -1123,6 +1123,9 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
     if (e.elementValuesContainsKey("mTreatBlendingElements")) {
       treatBlendingElements = (boolean) e.getElementValues("mTreatBlendingElements");
     }
+    
+    SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+    double phiCCWAboveFactor = sD.getPhiCCWAboveFactor();
 
     // verifying if is global-local step 3 analysis - if is step 3, now the
     // element is global - to verify if the element is in step 3, observe if
@@ -1208,7 +1211,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
             /*nodalParcialMultipliers = ((BranchEnrichment3D) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersBlended(nCgC, g,
             incidence.get(contNode), elementSon);*/
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
-                incidence.get(contNode), elementSon, r);
+                incidence.get(contNode), elementSon, r, phiCCWAboveFactor);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersForDisplacedMesh(nCgC,
                 incidence.get(contNode), elementSon, r, phi);
@@ -1550,7 +1553,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
    * @return GFEM shape function
    **/
   @SuppressWarnings("unchecked")
-  public IMatrix getShapeFunctionOnCohesiveSurfaceDiscontinuity(double[] g, Element e, double r) {
+  public IMatrix getShapeFunctionOnCohesiveSurfaceDiscontinuity(double[] g, Element e, double r, double phiCCWAboveFactor) {
 
     Element elementSon = e;
     boolean treatBlendingElements = false;
@@ -1651,7 +1654,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
                 incidence.get(contNode), elementSon, r);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
-                incidence.get(contNode), elementSon, r);
+                incidence.get(contNode), elementSon, r, phiCCWAboveFactor);
           } 
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks) {
           if (treatBlendingElements) {
@@ -2042,6 +2045,9 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
     if (e.elementValuesContainsKey("mTreatBlendingElements")) {
       treatBlendingElements = (boolean) e.getElementValues("mTreatBlendingElements");
     }
+    
+    SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+    double phiCCWAboveFactor = sD.getPhiCCWAboveFactor();
 
     // verifying if is global-local step 3 analysis - if is step 3, now the
     // element is global - to verify if the element is in step 3, observe if
@@ -2126,7 +2132,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
-                incidence.get(contNode), elementSon, r);
+                incidence.get(contNode), elementSon, r, phiCCWAboveFactor);
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks) {
           if (treatBlendingElements) {
@@ -2391,6 +2397,9 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
     if (e.elementValuesContainsKey("mTreatBlendingElements")) {
       treatBlendingElements = (boolean) e.getElementValues("mTreatBlendingElements");
     }
+    
+    SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) e.getElementValues("mSurfaceDiscontinuity");
+    double phiCCWAboveFactor = sD.getPhiCCWAboveFactor();
 
     // verifying if is global-local step 3 analysis - if is step 3, now the
     // element is global - to verify if the element is in step 3, observe if
@@ -2475,7 +2484,7 @@ public class EnrichedShape3D extends EnrichedShape implements Serializable {
             incidence.get(contNode), elementSon);
           } else {
             nodalParcialMultipliers = ((BranchEnrichment3DforCohesiveCracks4) enrichmentArray.get(contEnrich)).getEnrichmentMultipliersOnSurfaceDiscontinuity(nCgC,
-                incidence.get(contNode), elementSon, r);
+                incidence.get(contNode), elementSon, r, phiCCWAboveFactor);
           }
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3DforCohesiveCracks) {
           if (treatBlendingElements) {

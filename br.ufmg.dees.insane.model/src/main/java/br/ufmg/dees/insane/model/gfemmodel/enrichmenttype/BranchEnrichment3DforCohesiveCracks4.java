@@ -464,19 +464,8 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element, double r) {
-    // TODO Auto-generated method stub
-    
-    //IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-    
-    //Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-    
-    //HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
-    
-    //double r = (double) rAndPhi.get("r");
-    
-    //double b1 = r;
-    double b1 = 2.0 * r;
+      ElementNode currentNode, Element element, double r, double phiCCWAboveFactor) {
+    double b1 =  phiCCWAboveFactor * 2.0 * r;
     double b2 = 0.0;
     double b3 = 0.0;
     double b4 = 0.0;
@@ -2246,7 +2235,7 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
   }
   
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityForCohesiveCrack(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element, int pointIsAbove) {
+      ElementNode currentNode, Element element, double phiCCWAboveFactor) {
     // TODO Auto-generated method stub
     IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
     
@@ -2255,14 +2244,11 @@ public class BranchEnrichment3DforCohesiveCracks4 extends EnrichmentType {
     HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
     
     double r = (double) rAndPhi.get("r");
-    //double phi = (double) rAndPhi.get("phi");
     
-    double b1 = 2.0 * r; // r * Math.sin(phi / 2);
-    //double b1 = r; // r * Math.sin(phi / 2);
-    //double b1 = 1.0;
-    double b2 = 0.0; //r * Math.cos(phi / 2);
-    double b3 = 0.0; //r * Math.sin(phi) * Math.sin(phi / 2);
-    double b4 = 0.0; //r * Math.sin(phi) * Math.cos(phi / 2); 
+    double b1 =  phiCCWAboveFactor * 2.0 * r;
+    double b2 = 0.0; 
+    double b3 = 0.0; 
+    double b4 = 0.0;  
     
     ArrayList<Double> multipliersB1 = new ArrayList<Double>();
     multipliersB1.add(b1);

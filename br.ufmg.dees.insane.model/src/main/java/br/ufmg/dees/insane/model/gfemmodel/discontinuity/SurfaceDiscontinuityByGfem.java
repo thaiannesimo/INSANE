@@ -3490,19 +3490,32 @@ public class SurfaceDiscontinuityByGfem {
     List<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
     ListIterator<Node> nodesFromGfemModel = model.getNodesList().listIterator();
     if (this.polynomialEnrichmentDegree > 1 && this.polyEnrichedNodes.isEmpty()) {
+      ///////////////////////
+      //CUBOID REGION FOR POLYNOMIAL ENRICHMENT
+      // vertices defining a cuboid region
+      IPoint3d vtx1 = new IPoint3d(-1.0, -1.0, -1.0);
+      IPoint3d vtx2 = new IPoint3d(41.0, 26.0, 101.0);
+      ///////////////////////
       while (nodesFromGfemModel.hasNext()) {
         Node nodeFromGfemModel = nodesFromGfemModel.next();
         boolean nodeIsRestrained = false;
+        boolean restraintWasFound = false;
         if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
           BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodeFromGfemModel.getNodeValues().get(Node.RESTRAINTS));
           for (int j = 0; j < dofLabels.size(); j++) {
             boolean originalRestraint = originalRestraints.getBooleanPointValue(j);
-            if (originalRestraint == true) {
+            if (originalRestraint == true && restraintWasFound == false) {
               nodeIsRestrained = true;
+              restraintWasFound = true;
             }
           }
         }
-        if (!nodeIsRestrained) {
+        ////////////////////
+        // Point to be tested if it is inside cuboid region
+        IPoint3d point = nodeFromGfemModel.getPoint();
+        boolean pointIsInsideCuboid = this.getGeometryHandler().pointIsInsideCuboid(vtx1, vtx2, point);
+        ////////////////////
+        if (!nodeIsRestrained && pointIsInsideCuboid) {
           this.polyEnrichedNodes.add(nodeFromGfemModel);
           nodesToBeEnrichedWithPolynomialFunction.add(nodeFromGfemModel);
         }
@@ -6679,7 +6692,7 @@ public class SurfaceDiscontinuityByGfem {
             GFemElement elm = (GFemElement) currentElmThatHasPga;
             double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(pga)).getCoords();
             //IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnSurfaceDiscontinuity2(new IPoint3d(naturalCoords), raTotal);
-            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal);
+            IVector globalDispJumpRa = elm.getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(new IPoint3d(naturalCoords), raTotal, (int)this.getPhiCCWAboveFactor());
             // test - 25/12/2020 - end
             Facet currentFacet = getFacetThatContainsPoint(pga);
             IVector currentFacetNormalVector = null;

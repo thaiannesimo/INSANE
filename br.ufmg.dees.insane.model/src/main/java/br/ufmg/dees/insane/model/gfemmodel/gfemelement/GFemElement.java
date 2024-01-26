@@ -1461,12 +1461,14 @@ public class GFemElement extends ParametricElement {
    * @param r the radius, in local system of the crack tip, measured from the provided point to the crack tip.
    * @return The displacement jump vector at provided point.
    */
-  public IVector getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(IPoint3d pointInLocalCoord, double r) {
+  public IVector getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(IPoint3d pointInLocalCoord, double r, Integer pointIsAbove) {
     IVector globalDisplacementJump = null;
     if (this.getDiscontinuityType().equals("SurfaceDiscontinuityByGfem")) {
+      SurfaceDiscontinuityByGfem  sD = (SurfaceDiscontinuityByGfem) this.getElm().getElementValues("mSurfaceDiscontinuity");
+      double phiCCWAboveFactor = sD.getPhiCCWAboveFactor();
       //IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, (Integer) 1, r);
       //IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r);
-      IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnCohesiveSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r);
+      IMatrix shapeOnCrack = ((EnrichedShape3D) this.getShape()).getShapeFunctionOnCohesiveSurfaceDiscontinuity(pointInLocalCoord.getCoords(), this, r, phiCCWAboveFactor);
       IMatrix nOnCrack = this.getAnalysisModel().getStateVariablesOperator(null, shapeOnCrack, null);
       IVector discontinuousVariables = new IVector(nOnCrack.getNumCol());
       discontinuousVariables.zero();

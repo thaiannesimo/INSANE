@@ -849,6 +849,18 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     System.out.println("Intersection point coords: " + intersectionPoint.x() + ", " + intersectionPoint.y() + ", " + intersectionPoint.z());
   }
+  
+  private static void testPointIsInsideCuboid() {
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    // vertices defining a cuboid region
+    IPoint3d vtx1 = new IPoint3d(5.0,5.0,5.0);
+    IPoint3d vtx2 = new IPoint3d(15.0,15.0,30.0);
+    // Point to be tested if it is inside cuboid region
+    IPoint3d point = new IPoint3d(6.0, 6.0, 29.0);
+    // Test
+    boolean result = geoHand.pointIsInsideCuboid(vtx1, vtx2, point);
+    System.out.println("The point is inside cuboid? Answer: " + result);
+  }
 
   /**
    * The main method of this class.
@@ -883,7 +895,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testInverseMapGaussPointCoordsGlobalToLocalParentTetrahedron();
     
-    testGetLineAndPlaneIntersectionPoint();
+    //testGetLineAndPlaneIntersectionPoint();
+    
+    testPointIsInsideCuboid();
   }
 
 }

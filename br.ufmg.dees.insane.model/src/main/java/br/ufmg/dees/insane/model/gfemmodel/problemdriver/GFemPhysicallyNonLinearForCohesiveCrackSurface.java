@@ -184,7 +184,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ));  
           //double r = 0;
           
-          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r);
+          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
           
           //////////////////////////////////////////////////////////////////////////////////////////////////
           if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
@@ -403,7 +403,7 @@ public class GFemPhysicallyNonLinearForCohesiveCrackSurface extends GFemParametr
           double r = sD.getGeometryHandler().getROfPoint(new Point_3(iPglobalX, iPglobalY, iPglobalZ)); 
           //double r = 0;
           
-          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r);
+          IVector globalDisplacementJump = ((GFemElement) e).getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity(pLocal, r, (int) sD.getPhiCCWAboveFactor());
           
           /////////////////////////////////////////////////////////////
           if (globalDisplacementJump.dot(triangleNormalVector) < 0) {
