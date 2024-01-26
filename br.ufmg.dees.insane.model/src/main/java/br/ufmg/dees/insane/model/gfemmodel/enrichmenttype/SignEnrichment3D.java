@@ -200,16 +200,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -268,16 +263,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -336,16 +326,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -405,16 +390,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -529,16 +509,12 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
       
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double xDev1 = currentFctValue * exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
-        double xDev2 = 0;
-        double xDev3 = 0;
-        xDerivedMult.add(xDev1);
-        xDerivedMult.add(xDev2);
-        xDerivedMult.add(xDev3);
-        exponent++;
+        double xDev = currentFctValue * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
+            * (Math.pow(((b - yi) / h), exponent)) * (Math.pow(((c - zi) / h), exponent));
+        xDerivedMult.add(xDev);
       }
     }
 
@@ -654,16 +630,12 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double yDev1 = 0;
-        double yDev2 = currentFctValue * exponent * (1 / h) * Math.pow((b - yi) / h, (exponent - 1));
-        double yDev3 = 0;
-        yDerivedMult.add(yDev1);
-        yDerivedMult.add(yDev2);
-        yDerivedMult.add(yDev3);
-        exponent++;
+        double yDev = currentFctValue * Math.pow(((a - xi) / h), exponent) * exponent * (Math.pow((1 / h), exponent))
+            * Math.pow(((b - yi)), (exponent - 1)) * Math.pow(((c - zi) / h), exponent);
+        yDerivedMult.add(yDev);
       }
     }  
     
@@ -779,16 +751,12 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
 
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double zDev1 = 0;
-        double zDev2 = 0;
-        double zDev3 = currentFctValue * exponent * (1 / h) * Math.pow((c - zi) / h, (exponent - 1));
-        zDerivedMult.add(zDev1);
-        zDerivedMult.add(zDev2);
-        zDerivedMult.add(zDev3);
-        exponent++;
+        double zDev = currentFctValue * Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent)
+            * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((c - zi)), (exponent - 1))));
+        zDerivedMult.add(zDev);
       }
     }
 
@@ -886,16 +854,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
 
@@ -943,19 +906,11 @@ public class SignEnrichment3D extends EnrichmentType {
       }
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        //multipliers.add(0.0);
-        //multipliers.add(0.0);
-        //multipliers.add(0.0);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
 
@@ -1014,16 +969,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -1079,16 +1029,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -1132,16 +1077,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -1185,16 +1125,11 @@ public class SignEnrichment3D extends EnrichmentType {
       double h = scf.getDoublePointValue(0);
       
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+        multipliers.add(mult);
       }
     }
     
@@ -1243,19 +1178,11 @@ public class SignEnrichment3D extends EnrichmentType {
       }
 
       int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = this.polynomialEnrichmentDegree - 1;
+      int counter = 3;
 
       for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult1 = currentFctValue * Math.pow(((a - xi) / h), exponent);
-        double mult2 = currentFctValue * Math.pow(((b - yi) / h), exponent);
-        double mult3 = currentFctValue * Math.pow(((c - zi) / h), exponent); 
-        multipliers.add(mult1);
-        multipliers.add(mult2);
-        multipliers.add(mult3); 
-        //multipliers.add(0.0);
-        //multipliers.add(0.0);
-        //multipliers.add(0.0);
-        exponent++;
+        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent); 
+        multipliers.add(mult);
       }
     }
 

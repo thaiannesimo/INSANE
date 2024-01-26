@@ -239,6 +239,8 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               double prescribedCrackFrontAdvance = 0.0;
               double phiCCWAboveFactor = 0.0;
               double[] fixedCrackDirectionVector = null;
+              double[] polynomialEnrichmentRegionVertex1 = null;
+              double[] polynomialEnrichmentRegionVertex2 = null;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -311,6 +313,32 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 polynomialEnrichmentDegree = Integer.parseInt(stk.nextToken());
               } // end of Read "<PolynomialEnrichmentDegree ...>"
+              
+              // Read "<PolynomialEnrichmentRegionVertex1 ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "PolynomialEnrichmentRegionVertex1"));
+              if (!(xmlElement == null)) {
+                String perv1 = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(perv1, " ");
+                polynomialEnrichmentRegionVertex1 = new double[stk.countTokens()];
+                int i = 0;
+                while (stk.hasMoreTokens()) {
+                  polynomialEnrichmentRegionVertex1[i] = Double.parseDouble(stk.nextToken());
+                  i++;
+                }
+              } // end of Read "<PolynomialEnrichmentRegionVertex1 ...>"
+              
+              // Read "<PolynomialEnrichmentRegionVertex2 ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "PolynomialEnrichmentRegionVertex2"));
+              if (!(xmlElement == null)) {
+                String perv2 = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(perv2, " ");
+                polynomialEnrichmentRegionVertex2 = new double[stk.countTokens()];
+                int i = 0;
+                while (stk.hasMoreTokens()) {
+                  polynomialEnrichmentRegionVertex2[i] = Double.parseDouble(stk.nextToken());
+                  i++;
+                }
+              } // end of Read "<PolynomialEnrichmentRegionVertex2 ...>"
               
               // Read "<GlobalCrackFrontConormalVector ...>"
               xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "GlobalCrackFrontConormalVector"));
@@ -411,13 +439,13 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                       discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
                       polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, globalCrackFrontNormalVector, 
                       nOfStepsUsingAvgdStressesForCrackDirComputation, isCohesiveCrack, prescribedCrackFrontAdvance, phiCCWAboveFactor,
-                      crackMustCompletelySplitTheSolid, fixedCrackDirectionVector);
+                      crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
                       numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
                       displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector, globalCrackFrontConormalVector, 
                       globalCrackFrontNormalVector, nOfStepsUsingAvgdStressesForCrackDirComputation, isCohesiveCrack, prescribedCrackFrontAdvance,
-                      phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector);
+                      phiCCWAboveFactor, crackMustCompletelySplitTheSolid, fixedCrackDirectionVector, polynomialEnrichmentRegionVertex1, polynomialEnrichmentRegionVertex2);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 ((GFemModel) super.getModel()).setDiscontinuityType(DiscontinuityType);

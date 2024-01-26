@@ -189,6 +189,8 @@ public class XmlWritterVtkToFemModel {
       text.println("        <OffsetSurfaceDiscontinuity>" + Boolean.valueOf(true) + "</OffsetSurfaceDiscontinuity>");
       text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
+      text.println("        <PolynomialEnrichmentRegionVertex1>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex1>");
+      text.println("        <PolynomialEnrichmentRegionVertex2>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</PolynomialEnrichmentRegionVertex2>");
       text.println("        <GlobalCrackFrontConormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) +  "</GlobalCrackFrontConormalVector>");
       text.println("        <GlobalCrackFrontNormalVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontNormalVector>");
       text.println("        <GlobalCrackFrontTangentVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</GlobalCrackFrontTangentVector>");

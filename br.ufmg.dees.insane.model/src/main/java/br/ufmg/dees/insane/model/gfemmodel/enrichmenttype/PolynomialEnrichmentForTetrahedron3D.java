@@ -213,8 +213,7 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     int counter = 3;
 
     for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double xDev = exponent * (1 / h) * Math.pow((a - xi) / h, (exponent - 1));
-      xDev = ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
+      double xDev = ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
           * (Math.pow(((b - yi) / h), exponent)) * (Math.pow(((c - zi) / h), exponent));
       xDerivedMult.add(xDev);
     }

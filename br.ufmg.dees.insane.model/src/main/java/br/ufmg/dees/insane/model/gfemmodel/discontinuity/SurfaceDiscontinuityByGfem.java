@@ -479,6 +479,10 @@ public class SurfaceDiscontinuityByGfem {
    * The provided crack direction vector is a double array with length 3, defined by: [dirVectorX, dirVectorY, dirVectorZ].
    */
   private double[] fixedCrackDirectionVector;
+  
+  private IPoint3d polyEnrichRegionVertex1;
+  
+  private IPoint3d polyEnrichRegionVertex2;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -513,7 +517,7 @@ public class SurfaceDiscontinuityByGfem {
       int polynomialEnrichmentDegree, double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector,
       double[] globalCrackFrontNormalVector,int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, 
       boolean isCohesiveCrack, double prescribedCrackFrontAdvance, double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid,
-      double[] fixedCrackDirectionVector) {
+      double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, double[] polynomialEnrichmentRegionVertex2) {
     if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
@@ -588,6 +592,8 @@ public class SurfaceDiscontinuityByGfem {
     this.polyEnrichedNodes = new ArrayList<Node>();
     this.signEnrichedNodes = new ArrayList<Node>();
     this.branchEnrichedNodes = new ArrayList<Node>();
+    this.polyEnrichRegionVertex1 = new IPoint3d(polynomialEnrichmentRegionVertex1);
+    this.polyEnrichRegionVertex2 = new IPoint3d(polynomialEnrichmentRegionVertex2);
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
     this.displacementJumpList = new ArrayList<IVector>();
@@ -640,7 +646,8 @@ public class SurfaceDiscontinuityByGfem {
       boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, int polynomialEnrichmentDegree, 
       double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
       int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, boolean isCohesiveCrack, double prescribedCrackFrontAdvance, 
-      double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector) {
+      double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, 
+      double[] polynomialEnrichmentRegionVertex2) {
     this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
@@ -715,6 +722,8 @@ public class SurfaceDiscontinuityByGfem {
     this.polyEnrichedNodes = new ArrayList<Node>();
     this.signEnrichedNodes = new ArrayList<Node>();
     this.branchEnrichedNodes = new ArrayList<Node>();
+    this.polyEnrichRegionVertex1 = new IPoint3d(polynomialEnrichmentRegionVertex1);
+    this.polyEnrichRegionVertex2 = new IPoint3d(polynomialEnrichmentRegionVertex2);
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
     this.displacementJumpList = new ArrayList<IVector>();
@@ -3493,12 +3502,12 @@ public class SurfaceDiscontinuityByGfem {
       ///////////////////////
       //CUBOID REGION FOR POLYNOMIAL ENRICHMENT
       // vertices defining a cuboid region
-      IPoint3d vtx1 = new IPoint3d(-1.0, -1.0, -1.0);
-      IPoint3d vtx2 = new IPoint3d(41.0, 26.0, 101.0);
+      IPoint3d vtx1 = this.polyEnrichRegionVertex1;
+      IPoint3d vtx2 = this.polyEnrichRegionVertex2;
       ///////////////////////
       while (nodesFromGfemModel.hasNext()) {
         Node nodeFromGfemModel = nodesFromGfemModel.next();
-        boolean nodeIsRestrained = false;
+        /*boolean nodeIsRestrained = false;
         boolean restraintWasFound = false;
         if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
           BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodeFromGfemModel.getNodeValues().get(Node.RESTRAINTS));
@@ -3509,13 +3518,13 @@ public class SurfaceDiscontinuityByGfem {
               restraintWasFound = true;
             }
           }
-        }
+        } */
         ////////////////////
         // Point to be tested if it is inside cuboid region
         IPoint3d point = nodeFromGfemModel.getPoint();
         boolean pointIsInsideCuboid = this.getGeometryHandler().pointIsInsideCuboid(vtx1, vtx2, point);
         ////////////////////
-        if (!nodeIsRestrained && pointIsInsideCuboid) {
+        if (/*!nodeIsRestrained && */ pointIsInsideCuboid) {
           this.polyEnrichedNodes.add(nodeFromGfemModel);
           nodesToBeEnrichedWithPolynomialFunction.add(nodeFromGfemModel);
         }
@@ -3785,10 +3794,7 @@ public class SurfaceDiscontinuityByGfem {
       // Includes DOFLabels relating to polynomial enrichment.
       if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
         StringPointValues originalDofLabels = new StringPointValues((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS));
-        //((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS)).clearPointValue();
         for (int j = 0; j < dofLabels.size(); j++) {
-          //((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
-          //.addPointValue(originalDofLabels.getPointValue(j));
           for (int k = 0; k < nAdditionalPolyDofs; k++) {
             ((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
             .addPointValue("PolynomialFunction" + "-" + label + "-" + originalDofLabels.getPointValue(j) + "-" + k);
@@ -3808,15 +3814,15 @@ public class SurfaceDiscontinuityByGfem {
       }
 
       // Includes restraint relating to polynomial enrichment.
-      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           for (int k = 0; k < nAdditionalPolyDofs; k++) {
             ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           }
         }
-      }
+      }*/
       
-      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
         for (int j = 0; j < dofLabels.size(); j++) {
           boolean newRestraint = originalRestraints.getBooleanPointValue(j);
@@ -3824,27 +3830,7 @@ public class SurfaceDiscontinuityByGfem {
             ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
           }
         }
-      }*/
-      
-      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
-        BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
-        boolean IsRestrained = false;
-        for (int j = 0; j < dofLabels.size(); j++) {
-          boolean originalRestraint = originalRestraints.getBooleanPointValue(j);
-          if (originalRestraint == true) {
-            IsRestrained = true;
-          }
-        }
-        for (int j = 0; j < dofLabels.size(); j++) {
-          boolean newRestraint = false;
-          if (IsRestrained == true) {
-            newRestraint = true;
-          }
-          for (int k = 0; k < nAdditionalPolyDofs; k++) {
-            ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
-          }
-        }
-      } */
+      }
 
       // Includes mass relating to polynomial enrichment, if the node requires this
       // information.
