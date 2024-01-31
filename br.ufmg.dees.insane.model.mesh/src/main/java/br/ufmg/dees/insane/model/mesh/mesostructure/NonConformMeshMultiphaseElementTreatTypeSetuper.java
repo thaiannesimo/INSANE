@@ -115,6 +115,53 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
     
     System.out.println(getSetUpSummary());
   } // end setUp
+  
+  /**
+   * Checks whether a element integration point is inside a particle or not; if
+   * it is, the method adds to the face a key to its hashmap informing that it
+   * contains a particle. 
+   * 
+   * Specific method for the case in which the user enters
+   * a list of particles coordinates.
+   * 
+   * @param heds The halfedge data structure that contains the mesh of the mesostructure.
+   * @param particlesList List of particles informed by the user (X,Y,R)
+   * 
+   * @author Humberto Monteiro, adapted by Pamela Nogueira
+   */
+  public void setUp(HalfEdgeDataStructure heds, ArrayList<ArrayList<Double>> particlesList) {
+    
+    String summary = "\n% ****** LIST OF PARTICLES ENTERED BY THE USER ******\n";
+
+    summary += "\n% Number of particles: " + particlesList.size() + "\n";
+    
+    summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
+    summary += "\np=[";
+    for (int i = 0; i < particlesList.size(); i++) {
+      ArrayList<Double> p = particlesList.get(i);
+      summary += "\n " + p.get(0) + " "
+          + p.get(1) + " " + p.get(2);
+    }
+    summary += "];";
+    
+    System.out.println(summary);
+
+    long startTime = System.currentTimeMillis();
+
+    setNumberOfFaces(heds.getFacesList().size());
+    
+    // Picking faces
+    for (Face face : heds.getFacesList()) {
+
+      // Adding a string to faces inside particles
+      this.addStringParticleToFaceInMultiphaseApproach(heds, particlesList, face);
+
+    } // end for each face
+
+    long endTime = System.currentTimeMillis();
+    
+    System.out.println(getSetUpSummary());
+  } // end setUp
 
   /**
    * Checks whether a element integration point is inside a particle or not; if
@@ -158,6 +205,61 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Heteroge
     } // end for each particle
 
   } // end changeParticleDegenerationInMultiphaseApproach
+  
+  /**
+   * Checks whether a element integration point is inside a particle or not; if
+   * it is, adds a key to the hashmap of the face informing that it contains a
+   * particle.
+   * 
+   * Specific method for the case in which the user enters
+   * with a list of particles coordinates.
+   * 
+   * @param heds The halfedge data structure that contains the mesh of the mesostructure.
+   * @param particlesList List of particles informed by the user (X,Y,R)
+   * @param face The current face
+   * 
+   * @author Humberto Monteiro, adapted by Pamela Nogueira
+   */
+  private void addStringParticleToFaceInMultiphaseApproach(HalfEdgeDataStructure heds, ArrayList<ArrayList<Double>> particlesList,
+      Face face) {
+
+    // Getting integration point Cartesian coordinates
+    ArrayList<Vertex> verticesList = face.getVertices();
+    Vertex intPoint = ComputationalGeometry.barycentre(verticesList);
+    IPoint3d intPointCoord = intPoint.getCoords();
+
+    // Checking whether the integration point is inside a particle
+    
+    boolean isInsideParticle = false;
+    IPoint3d particleCenter;
+    double x;
+    double y;
+    double particleRadius;
+  
+    
+    for (int i = 0; i < particlesList.size(); i++) {
+      
+      x = particlesList.get(i).get(0);
+      y = particlesList.get(i).get(1);
+      
+      particleCenter = new IPoint3d(x,y);
+      
+      particleRadius = particlesList.get(i).get(2);
+      
+      isInsideParticle = ComputationalGeometry.isPointInOrOnCircle(intPointCoord, particleCenter,
+          particleRadius);
+      
+      if (isInsideParticle) {
+        face.setValue(MesoModelTags.IS_PARTICLE, isInsideParticle);
+        numberOfFacesWithParticles++;
+        
+        facesWithParticleList.add(face);
+
+        break;
+
+      }
+    }
+  } 
 
   /**
    * Checks whether a point is inside a particle or not.

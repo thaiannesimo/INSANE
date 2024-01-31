@@ -84,6 +84,9 @@ public class GranularMaterial extends Material {
   /** Matrix material. */
   private Material matrixMaterial;
   
+  /** List of particle (the user enters with the particles to be considered) */
+  private ArrayList<ArrayList<Double>> particlesList;
+  
   
   /**
    * Constructs a granular biphasic material.
@@ -93,7 +96,7 @@ public class GranularMaterial extends Material {
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(1));
   }
-  
+   
   /**
    * Constructs a granular biphasic material applying the take-and-place algorithm.
    * 
@@ -134,7 +137,35 @@ public class GranularMaterial extends Material {
 
     this.generateGranularStructure();
   }
+  
+  /**
+   * Constructs a granular biphasic material applying the take-and-place algorithm.
+   * 
+   * @param rveSize RVE (representative volume element) size
+   * @param mappingType Mapping type for the generation of the RVE mesh ("Transfinite" or "Random")
+   * @param elementSize Element size for the definition of the RVE mesh
+   * @param particlesList List containing the x and y coordinates of the particle's center and its radius.
+   * @param particleMaterial Particle material
+   * @param matrixMaterial Matrix material
+   */
+  public GranularMaterial(double rveSize, String mappingType, double elementSize, ArrayList<ArrayList<Double>> particlesList,
+      Material particleMaterial, Material matrixMaterial) {
 
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
+
+    // setting the variables
+    this.setRveSize(rveSize);
+    this.setMappingType(mappingType);
+    this.setElementSize(elementSize);
+    this.setParticlesList(particlesList);
+
+    this.setParticleMaterial(particleMaterial);
+    this.setMatrixMaterial(matrixMaterial);
+
+    this.generateGranularStructure2();
+  }
+  
   /**
    * This method constructs the granular half-edge data structure and associates each face with its specific material 
    */
@@ -143,6 +174,28 @@ public class GranularMaterial extends Material {
     // constructing the granular data structure
     this.granularDataStructure = MesostructureFactory.generateMesostructure(rveSize, distributionType, mappingType,
         minSieveSize, maxSieveSize, elementSize, fullerExp, particleFraction, distributionFactor, particleType);
+
+    // setting the materials to the faces
+    for (Face face : granularDataStructure.getFacesList()) {
+      try {
+        if ((boolean) face.getValues().get(MesoModelTags.IS_PARTICLE)) {
+          face.setValue(MesoModelTags.AGGREGATE, particleMaterial);
+        }
+      } catch (Exception e) {
+        face.setValue(MesoModelTags.MATRIX, matrixMaterial);
+      }
+    }
+  }
+  
+  /**
+   * This method constructs the granular half-edge data structure and associates each face with its specific material.
+   * 
+   *  Specially created for the case in which the user enters a list of particles.
+   */
+  public void generateGranularStructure2() {
+    
+    // constructing the granular data structure based on a list of particles entered by the user
+    this.granularDataStructure = MesostructureFactory.generateMesostructure(rveSize, mappingType, elementSize, particlesList);
 
     // setting the materials to the faces
     for (Face face : granularDataStructure.getFacesList()) {
@@ -389,6 +442,24 @@ public class GranularMaterial extends Material {
   public void setMatrixMaterial(Material matrixMaterial) {
     this.matrixMaterial = matrixMaterial;
   }
+  
+  /**
+   * Return the list of particles.
+   * 
+   * @return The list of particles.
+   */
+  public ArrayList<ArrayList<Double>> getParticlesList() {
+    return particlesList;
+  }
+
+  /**
+   * Set the list of particles.
+   * 
+   * @param particlesList The list of particles specified by the user (xml)
+   */
+  public void setParticlesList(ArrayList<ArrayList<Double>> particlesList) {
+    this.particlesList = particlesList;
+  }
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
@@ -401,5 +472,6 @@ public class GranularMaterial extends Material {
     // TODO Auto-generated method stub
     return false;
   }
+
 
 }

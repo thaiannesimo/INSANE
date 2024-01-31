@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mesh.mesostructure;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -138,6 +139,79 @@ public class MesostructureFactory {
     
     NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
     setuper.setUp(heds, pdm);
+    
+    return heds;
+    
+  }
+  
+  /**
+   * Method that generates the mesostructure of a heterogeneous material based on a list of particles (coordinates and radius) given by the user.
+   * 
+   * @param mappingType Mapping type for the generation of the RVE mesh ("Transfinite" or "Random")
+   * @param elementSize Element size for the definition of the RVE mesh
+   * @param particlesList List containing the x and y coordinates of the particle's center and its radius.
+   * @return The mesostructure half-edge data structure
+   */
+  public static HalfEdgeDataStructure generateMesostructure(double rveSize, String mappingType, double elementSize, 
+      ArrayList<ArrayList<Double>> particlesList) {
+    
+    //Setting the half-edge data structure
+    
+    //1 - Setting the half-edge boundary
+    double xmax = rveSize / 2;
+    double ymax = rveSize / 2;
+    double xmin = - rveSize / 2;
+    double ymin = - rveSize / 2;
+    
+    IPoint3d pointA = new IPoint3d(xmin, ymin, 0.0);
+    Vertex vertexA = new Vertex("a", pointA);
+
+    IPoint3d pointB = new IPoint3d(xmax, ymin, 0.0);
+    Vertex vertexB = new Vertex("b", pointB);
+
+    IPoint3d pointC = new IPoint3d(xmax, ymax, 0.0);
+    Vertex vertexC = new Vertex("c", pointC);
+
+    IPoint3d pointD = new IPoint3d(xmin, ymax, 0.0);
+    Vertex vertexD = new Vertex("d", pointD);
+    
+    LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+    verticesList.add(vertexA);
+    verticesList.add(vertexB);
+    verticesList.add(vertexC);
+    verticesList.add(vertexD);
+    
+    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+    boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
+        
+    // 2 - Filling the RVE half-edge data structure
+
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+
+    if (mappingType.equals(MesoModelTags.RANDOM)) { // Random distribution
+      RandomMesh randomMesh = new RandomMesh(boundary, elementSize);
+      randomMesh.generateMesh();
+      heds = randomMesh.getNewDataStructure();
+
+    } else if (mappingType.equals(MesoModelTags.TRANSFINITE)) { // Transfinite mapping
+      int numberOfDivisions = (int) (rveSize / elementSize);
+      Divisions.setNumberOfDivisions(
+          boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(),
+          numberOfDivisions);
+      Divisions.setNumberOfDivisions(
+          boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(),
+          numberOfDivisions);
+      Divisions.setNumberOfDivisions(
+          boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(),
+          numberOfDivisions);
+      TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
+      transfiniteMapping.generateMesh();
+      heds = transfiniteMapping.getNewDataStructure();
+
+    }
+    
+    NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
+    setuper.setUp(heds, particlesList);
     
     return heds;
     

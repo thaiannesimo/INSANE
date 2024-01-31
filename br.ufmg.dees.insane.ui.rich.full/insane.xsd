@@ -615,6 +615,7 @@
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
         <xs:element minOccurs="0" ref="RveSize" />
+        <xs:element minOccurs="0" ref="ParticlesList" />
         <xs:element minOccurs="0" ref="DistributionType" />
         <xs:element minOccurs="0" ref="MappingType" />
         <xs:element minOccurs="0" ref="MinSieveSize" />
@@ -813,6 +814,7 @@
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
   <xs:element name="RveSize" type="xs:double" />
+  <xs:element name="ParticlesList" type="xs:string" />
   <xs:element name="DistributionType" type="xs:string" />
   <xs:element name="MappingType" type="xs:string" />
   <xs:element name="MinSieveSize" type="xs:double" />

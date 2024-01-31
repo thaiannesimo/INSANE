@@ -4467,6 +4467,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               ((GranularMaterial) mat).setElementSize(Double.parseDouble(text));
             }
+            
+            // Read "<ParticlesList ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ParticlesList"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, "\n");
+              ArrayList<ArrayList<Double>> particlesList = new ArrayList<ArrayList<Double>>();
+              while (stk.hasMoreTokens()) {
+                String aux = stk.nextToken();
+                StringTokenizer stk2 = new StringTokenizer(aux, " ");
+                ArrayList<Double> particle = new ArrayList<Double>();
+                particle.add(Double.parseDouble(stk2.nextToken()));
+                particle.add(Double.parseDouble(stk2.nextToken()));
+                particle.add(Double.parseDouble(stk2.nextToken()));
+
+                particlesList.add(particle);
+              }
+              ((GranularMaterial) mat).setParticlesList(particlesList);
+            }                                      
 
             // Read "<FullerExp ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FullerExp"));
@@ -4513,7 +4532,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // If it is a granular material, generate the granular half edge
             // data structure
             if (mat instanceof GranularMaterial) {
+              if (((GranularMaterial) mat).getParticlesList() == null) {
               ((GranularMaterial) mat).generateGranularStructure();
+              } else {
+                ((GranularMaterial) mat).generateGranularStructure2();
+              }
             }
 
             // Read "<MacroscaleMaterial ...>"
@@ -10806,6 +10829,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmElementSize = fac.createOMElement("ElementSize", omNs);
           elmElementSize.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getElementSize())));
           elmMaterial.addChild(elmElementSize);
+          
+          OMElement elmElementParticles = fac.createOMElement("ParticlesList", omNs);
+          elmElementParticles.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticlesList())));
+          elmMaterial.addChild(elmElementParticles);
 
           OMElement elmFullerExp = fac.createOMElement("FullerExp", omNs);
           elmFullerExp.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getFullerExp())));
