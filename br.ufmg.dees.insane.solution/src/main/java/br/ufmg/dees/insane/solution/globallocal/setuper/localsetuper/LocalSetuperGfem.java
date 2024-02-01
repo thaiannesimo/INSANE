@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManage
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.IGLGlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -59,6 +60,7 @@ import errorEstimation.ZZBDErrorEstimator;
  */
 public class LocalSetuperGfem extends LocalSetuper {
 
+	boolean isInitialNotch; ////(ACPB)
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
@@ -2052,7 +2054,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
-
+    
     return globalElementsForLocalModel;
 
   }
@@ -2414,13 +2416,13 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void addAllCracks() {
 
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
-    if (this.simulationManager.getCrackPropagationSteps() > 1) {
+    /*if (this.simulationManager.getCrackPropagationSteps() > 1) {
       if (this.simulationManager.getStepNumber() < 2) {
         simulationManager.setInteractIntegRadiusMultiplier(2.0);
       } else {
         simulationManager.setInteractIntegRadiusMultiplier(3.0);
       }
-    }
+    }*/
 
     for (int i = 0; i < this.simulationManager.getListOfFirstPoints().size(); i++) { // All
                                                                                      // the
@@ -2428,7 +2430,11 @@ public class LocalSetuperGfem extends LocalSetuper {
                                                                                      // lists
                                                                                      // have
       // the same size!
-
+     
+      if(i == 0) {
+    	  this.isInitialNotch = true;
+      }
+      
       String label = "D" + (i + 1);
       System.out.println(label);
 
@@ -2438,7 +2444,7 @@ public class LocalSetuperGfem extends LocalSetuper {
           this.simulationManager.getListOfLastAngles().get(i), this.simulationManager.getFracModes(), this.simulationManager.getInteractIntegRadiusMultiplier(), 1,
           this.simulationManager.getCrackIncrement(), this.simulationManager.isSubdivisionIntegration(), this.simulationManager.isGeometricalEnrichment(), this.simulationManager.getEnrichmentRadius(),
           this.simulationManager.isOnlyODenrichments(), this.simulationManager.isLins2019(), false, this.simulationManager.getLinsMinimal1Edge(),
-          this.simulationManager.isStableCrackEnrichmentsStrategy());
+          this.simulationManager.isStableCrackEnrichmentsStrategy(), this.isInitialNotch);
 
       // if (i == listOfFirstPoints.size() - 1) {
       // newCrack.setLastCrack(true);
@@ -2458,6 +2464,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
       listOfCracks.add(newCrack);
+      
+      this.isInitialNotch = false;
     }
 
     // Adds all the cracks to the local model:
@@ -2700,19 +2708,20 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     System.out.println("Adding initial notch");
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
-
-    if (this.simulationManager.getCrackPropagationSteps() > 1) {
+    this.isInitialNotch = true; //// (ACPB)
+    
+    /*if (this.simulationManager.getCrackPropagationSteps() > 1) {
       if (this.simulationManager.getStepNumber() < 2) {
         simulationManager.setInteractIntegRadiusMultiplier(2.0);
       } else {
         simulationManager.setInteractIntegRadiusMultiplier(3.0);
       }
-    }
+    }*/
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement(), simulationManager.isSubdivisionIntegration(), simulationManager.isGeometricalEnrichment(),
         simulationManager.getEnrichmentRadius(), simulationManager.isOnlyODenrichments(), simulationManager.isLins2019(), false, simulationManager.getLinsMinimal1Edge(),
-        simulationManager.isStableCrackEnrichmentsStrategy());
+        simulationManager.isStableCrackEnrichmentsStrategy(), this.isInitialNotch);
 
     if (this.simulationManager.isRadiusMesh20()) {
       firstCrack.setRadiusMesh20(true);
@@ -2734,7 +2743,8 @@ public class LocalSetuperGfem extends LocalSetuper {
     } else {
       firstCrack.buildNotch();
     }
-
+    
+    this.isInitialNotch = false; ////(ACPB)
   }
 
   /**

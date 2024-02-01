@@ -65,7 +65,8 @@ import errorEstimation.ZZBDErrorEstimator;
 public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSimulationManager {
 
   // BEGIN ATTRIBUTES
-
+	private int count = 0; ////ACPB
+	
   // END ATTRIBUTES
 
   // # BEGIN METHODS #
@@ -320,7 +321,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // ***********************************
 
     // Builds a new local model at the beginning of each global-local cycle:
-    localSetuper.buildLocalProblem();
+    localSetuper.buildLocalProblem();   
 
     this.setUpLocalProblem();
 
@@ -1768,38 +1769,47 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     System.out.println("\n***** Solving Global Problem *****");
 
     this.setUpGlobalProblem();
+    
+    if(count == 0) {
 
-    Model globalModel = globalLocalDataManager.getGlobalModel();
+    	Model globalModel = globalLocalDataManager.getGlobalModel();
 
-    if (this.globalSolverType == 1) {
-      globalAssembler = new GFemAssembler();
-    } else {
-      globalAssembler = new GFemAssemblerSparse();
+    	if (this.globalSolverType == 1) {
+    		globalAssembler = new GFemAssembler();
+    	} else {
+    		globalAssembler = new GFemAssemblerSparse();
+    	}
+
+    	globalAssembler.setModel(globalModel);
+
+    	globalSolution.setAssembler(globalAssembler);
     }
 
-    globalAssembler.setModel(globalModel);
+    	// Used in cauchy b.c:
+    	int sizeofglobalXu = globalAssembler.getSizeOfXu();
+    	this.setSizeOfGlobalXu(sizeofglobalXu);
 
-    globalSolution.setAssembler(globalAssembler);
+    	globalSolution.setLoadCombination(globalAssembler.getModel().getLoadCombination("LoadCombination1"));
 
-    // Used in cauchy b.c:
-    int sizeofglobalXu = globalAssembler.getSizeOfXu();
-    this.setSizeOfGlobalXu(sizeofglobalXu);
+    	globalSolution.setSolverType(this.getGlobalSolverType());
 
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
+    	try {
 
-    globalSolution.setSolverType(this.getGlobalSolverType());
+    		globalSolution.execute();
 
-    try {
+    		if (this.isWriteOutputFile()) {
+    			globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+    		}
 
-      globalSolution.execute();
+    	} catch (Exception e) {
+    		e.printStackTrace();
+    	}
+    	
+    	if(this.isTransferRecovSolution()) {
+        	this.calculateGlobalProblemError();
+    	}
 
-      if (this.isWriteOutputFile()) {
-        globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-      }
-
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+    	count++;
 
   }
 
@@ -1921,7 +1931,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     this.nglGlobal.add(((SteadyState) globalSolution).getNgl());
 
-    // this.calculateEnrichedGlobalProblemError();
+    if(this.isTransferRecovSolution()) {
+    	this.calculateEnrichedGlobalProblemError();
+    }
 
   }
 
@@ -3948,7 +3960,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   public void setCycleNumber(int cycleNumber) {
     this.cycleNumber = cycleNumber;
   }
-
   // # END METHODS #
 
 }

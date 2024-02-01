@@ -83,7 +83,6 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	NumberFormat formatter; 
 	private int iglIterator;
 	private int iterator;
-	private int stepNumber;
 	private boolean nextStep;
 	private boolean firstCycle;
 	private boolean updateRNormRef;
@@ -111,7 +110,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	    iterator = 0;
 	    q = 0;
 	    qAnt = 0;
-	    nextStep = true;
+	    nextStep = false;
 	    formatter = new DecimalFormat("000");
 	}
 	
@@ -151,15 +150,16 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		
 		for(stepNumber=0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {		
 			this.printCrackPropStepMsg();
+			this.firstCycle = true;
 			
 			((IGLGlobalLocal) this.solution).setIglAcceleration(u); //// inicializa igl acceleration
 			
 			while (true) {			
 				this.printIterationMsg();
 				
-				if(this.iterator > 0) {
+				if(this.iterator > 0 && !nextStep) {
 					
-					if(!nextStep) {/////<<
+					//if(!nextStep) {/////<<
 						
 						this.sendToGlobal(r);
 						this.solveGlobalModel();
@@ -168,8 +168,10 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 						u = ((IGLGlobalLocal) this.solution).getIglAcceleration().relaxation(u, du, r);
 						dfG = this.getGlobalReactions();
 						fG = this.updateVar(fG, dfG);	
-					}	
+					//}	
 				}
+				
+				nextStep = false;
 				
 				this.setDisplacementsToMesoModel(u);
 				this.solveGlobalLocalMesoModel(); ////////// <<<< verificar 
@@ -216,19 +218,20 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		fG = this.getGlobalReactions();
 		
 		for(stepNumber=0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {		
-			this.printCrackPropStepMsg();
-			
-			((IGLGlobalLocal) this.solution).setIglAcceleration(u); //// inicializa igl acceleration
+			this.printCrackPropStepMsg();		
+			this.firstCycle = true;
+			//((IGLGlobalLocal) this.solution).setIglAcceleration(u); 
 			
 			while (true) {			
 				this.printIterationMsg();
+				((IGLGlobalLocal) this.solution).setIglAcceleration(u); //// inicializa igl acceleration
 				
 				while (true) {
 					this.printIGLIterationMsg();
 					
-					if(this.iterator > 0) {
+					if(this.iglIterator > 0 && !nextStep) {
 						
-						if(!nextStep) {
+						//if(!nextStep) {
 						
 							this.sendToGlobal(r);
 							this.solveGlobalModel();
@@ -237,8 +240,10 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 							u = ((IGLGlobalLocal) this.solution).getIglAcceleration().relaxation(u, du, r);
 							dfG = this.getGlobalReactions();
 							fG = this.updateVar(fG, dfG);
-						}
+						//}
 					}
+					
+					nextStep = false;
 					
 					this.setDisplacementsToMesoModel(u);
 			        this.solveMesoModel();
@@ -570,10 +575,11 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 		long parcialStartTime = System.currentTimeMillis();
 		this.cycleNumber = 0;
 		
-		if(nextStep) {		
+		
+		/*if(iterator == 0 || nextStep) {		
 			this.firstCycle = true;
 			this.nextStep = false;
-		}
+		}*/
 		
 		//Solves the global problem
 		if (iterator == 0) { 
@@ -583,7 +589,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	        	sendMessage();
 	        }
 	      }else {// iterator > 0
-	    	  ((GlobalSetuperGfem) this.globalSetuper).eraseGlobalLocalDofs();
+	    	  //((GlobalSetuperGfem) this.globalSetuper).eraseGlobalLocalDofs();
 	    	  this.solveEnrichedGlobalProblem();
 	    	  
 	    	  if (this.isWriteOutputFile()) {
@@ -611,7 +617,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	        	sendMessage();
 	        }
 	      }else {// iterator > 0
-	    	  ((GlobalSetuperGfem) this.globalSetuper).eraseGlobalLocalDofs();
+	    	  //((GlobalSetuperGfem) this.globalSetuper).eraseGlobalLocalDofs();
 	    	  this.solveEnrichedGlobalProblem();
 	    	  ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(); ///
 	    	  
@@ -664,7 +670,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 
 				// Adds the initial notch for the first crack propagation step:
 				// Adding the cracks:
-				if (this.stepNumber == 0) {
+				if (this.iterator == 0) {
 					((LocalSetuperGfem) localSetuper).addInitialNotch();
 				} else {
 					((LocalSetuperGfem) this.localSetuper).addAllCracks();
@@ -778,6 +784,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	      
 	      r.put(idGNode, aux);
 	    }  
+	    
 	    return r;    
 	}
 	
@@ -849,7 +856,7 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 	      itConverge = true;
 	    }
 	    
-	    txt += String.format("Absolute residual: %2.3E \n", (rNorm/this.rNormRef));
+	    txt += String.format("Relative residual: %2.3E \n", (rNorm/this.rNormRef));
 	    IConsole.print(txt);
 	    IConsole.setShow(true);
 	    
@@ -1372,14 +1379,6 @@ public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocal
 
 	public void setSolution(Solution solution) {
 		this.solution = solution;
-	}
-
-	public int getStepNumber() {
-		return stepNumber;
-	}
-
-	public void setStepNumber(int stepNumber) {
-		this.stepNumber = stepNumber;
 	}
 	
 	/*public String getType() {

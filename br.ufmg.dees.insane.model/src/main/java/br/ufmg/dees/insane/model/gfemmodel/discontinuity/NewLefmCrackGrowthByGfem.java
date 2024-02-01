@@ -1,8 +1,11 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -15,7 +18,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -23,9 +25,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * A class representing a crack propagation procedure by GFEM. It is written
@@ -241,8 +240,9 @@ public class NewLefmCrackGrowthByGfem {
    */
   public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult,
       int singleOrDoubleCrackTip, double crackInc, boolean isSubdivisionIntegration, boolean geometricalEnrichment, double enrichmentRadius, boolean onlyOD, boolean lins2019, boolean buildNotch,
-      boolean linsMinimal1Edge, boolean stableEnrichmentStrategy) {
+      boolean linsMinimal1Edge, boolean stableEnrichmentStrategy, boolean isInitialNotch) {
 
+	this.isInitialNotch = isInitialNotch; //// (ACPB)
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
     this.label = label;
@@ -310,9 +310,9 @@ public class NewLefmCrackGrowthByGfem {
 
     }
 
-    // Integration by Bruna Caroline
+    // Integration by Bruna Caroline  ///(ACPB)
 
-    this.subdivisionIntegration = true;
+    this.subdivisionIntegration = isSubdivisionIntegration;
 
     if (this.isBuildNotch()) {
       this.buildNotch();
@@ -465,6 +465,7 @@ public class NewLefmCrackGrowthByGfem {
 
         // Sets the other elements that interact with this discontinuity.
         for (int i = 0; i < elements.size(); i++) {
+        	String id = elements.get(i).getLabel(); /////
           for (int j = 0; j < elements.get(i).getVertices().size(); j++) {
             pIni = elements.get(i).getVertices().get(j);
             if ((j + 1) != elements.get(i).getVertices().size()) {
@@ -768,8 +769,9 @@ public class NewLefmCrackGrowthByGfem {
           }
 
           for (int i = 0; i < elemDiscontinuity.get(0).getIncidence().size(); i++) {
-            if (!interceptedEdge.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i))
-                || edgeInterceptedByExtension.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i))) {
+            //if (!interceptedEdge.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i))
+               // || edgeInterceptedByExtension.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i)))  //// (ACPB)
+        	  if (edgeInterceptedByExtension.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i)) && !interceptedEdge.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i))){
               if (!nodesNotEnrichedWithHeaviside.contains(elemDiscontinuity.get(0).getIncidence().get(i).getNode())) {
                 nodesNotEnrichedWithHeaviside.add(elemDiscontinuity.get(0).getIncidence().get(i).getNode());
               }
@@ -779,7 +781,31 @@ public class NewLefmCrackGrowthByGfem {
         } else {
           ElementLine edgeDiscontinuityTip = new ElementLine();
           boolean isOuterContourEdge = true;
-          for (int i = 0; i < firstElementEdges.size(); i++) {
+          
+          if(!(this.isInitialNotch && this.SingleOrDoubleCrackTip == 1)) { ////(ACPB) start
+        	  
+        	  for (int i = 0; i < firstElementEdges.size(); i++) {
+                  pIni = firstElementEdges.get(i).getNodes().get(0);
+                  pFin = firstElementEdges.get(i).getNodes().get(firstElementEdges.get(i).getNodes().size() - 1);
+                  if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
+                    edgeDiscontinuityTip = firstElementEdges.get(i);
+                    break;
+                  }
+                }
+                pIni = edgeDiscontinuityTip.getNodes().get(0);
+                pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
+                int cont = 0;
+                for (int i = 0; i < elements.size(); i++) {
+                  if (elements.get(i).getIncidence().contains(pIni) && elements.get(i).getIncidence().contains(pFin)) {
+                  	cont++;
+                    if (cont == 2) {
+                      isOuterContourEdge = false;
+                      break;
+                    }
+                  }
+                }
+          }
+          /*for (int i = 0; i < firstElementEdges.size(); i++) {
             pIni = firstElementEdges.get(i).getNodes().get(0);
             pFin = firstElementEdges.get(i).getNodes().get(firstElementEdges.get(i).getNodes().size() - 1);
             if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
@@ -792,15 +818,16 @@ public class NewLefmCrackGrowthByGfem {
           int cont = 0;
           for (int i = 0; i < elements.size(); i++) {
             if (elements.get(i).getIncidence().contains(pIni) && elements.get(i).getIncidence().contains(pFin)) {
-              cont++;
+            	String id = elements.get(i).getLabel();
+            	cont++;
               if (cont == 2) {
                 isOuterContourEdge = false;
                 break;
               }
             }
-          }
+          }*/ ////(ACPB) end
 
-          if (!isOuterContourEdge) {
+          if (!isOuterContourEdge) { 
             for (int i = 0; i < elemDiscontinuity.get(0).getIncidence().size(); i++) {
               if (edgeDiscontinuityTip.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(i))) {
                 if (!nodesNotEnrichedWithHeaviside.contains(elemDiscontinuity.get(0).getIncidence().get(i).getNode())) {
@@ -832,13 +859,13 @@ public class NewLefmCrackGrowthByGfem {
               if (extendedIntersection != null) {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   edgeInterceptedByExtension = lastElementEdges.get(i);
-                  break;
-                }
+                  break; 
+                }			
               }
             }
           }
 
-          for (int i = 0; i < elemDiscontinuity.get(1).getIncidence().size(); i++) {
+          for (int i = 0; i < elemDiscontinuity.get(1).getIncidence().size(); i++) { 
             if (!interceptedEdge.getNodes().contains(elemDiscontinuity.get(1).getIncidence().get(i))
                 || edgeInterceptedByExtension.getNodes().contains(elemDiscontinuity.get(1).getIncidence().get(i))) {
               if (!nodesNotEnrichedWithHeaviside.contains(elemDiscontinuity.get(1).getIncidence().get(i).getNode())) {
@@ -889,11 +916,25 @@ public class NewLefmCrackGrowthByGfem {
         for (int j = 0; j < elemDiscontinuity.get(i).getIncidence().size(); j++) {
           if (!nodesNotEnrichedWithHeaviside.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode())
               && !nodesToBeEnrichedWithHeaviside.contains(elemDiscontinuity.get(i).getIncidence().get(j).getNode())) {
-            nodesToBeEnrichedWithHeaviside.add(elemDiscontinuity.get(i).getIncidence().get(j).getNode());
+        	  /// (ACPB) start: alteração para evitar enriquecimentos duplicados com funções de heaviside
+        	  ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) elemDiscontinuity.get(i).getIncidence().get(j).getNode().getNodeValues().get(Node.ENRICHMENT_TYPE);
+        	  
+        	  if(previousEnrichment.isEmpty()) {
+        		  nodesToBeEnrichedWithHeaviside.add(elemDiscontinuity.get(i).getIncidence().get(j).getNode()); 
+        	  }else { /// verificação para o caso do nó ser enriquecido com funções polinomiais
+        		  for (EnrichmentType enrichmentType : previousEnrichment) {
+        			  
+        			  if (!EnrichmentType.getNameOfInstance(enrichmentType).equals(DiscontinuousEnrichment.class.getSimpleName()))
+        			  {
+        				  nodesToBeEnrichedWithHeaviside.add(elemDiscontinuity.get(i).getIncidence().get(j).getNode()); 
+        			  }
+        		  }
+        	  }
+        	   /// (ACPB) end 	  
           }
         }
       }
-
+      
       // Sets the nodes to be enriched with Crack Enrichment functions (if the
       // crack tip is inside one
       // element):
@@ -2714,7 +2755,7 @@ public class NewLefmCrackGrowthByGfem {
     // this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
 
     // The change in direction angle is limited 15 degrees
-    double deltaThetaLimit = Math.toRadians(15);
+    //double deltaThetaLimit = Math.toRadians(15);
 
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -2776,7 +2817,7 @@ public class NewLefmCrackGrowthByGfem {
           theta = value * (2 * Math.PI);
         }
 
-        if (firstOrLastPoint == 1) {
+        /*if (firstOrLastPoint == 1) {
           if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
             if (this.firstTheta0 >= 0) {
               if (theta > this.firstTheta0) {
@@ -2808,7 +2849,7 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
           }
-        }
+        }*/
 
         System.out.println("\nTheta (degrees) of " + pointName + ":  " + Math.toDegrees(theta));
 
@@ -3020,12 +3061,12 @@ public class NewLefmCrackGrowthByGfem {
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
         ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
-
+        
         ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithHeaviside.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
         // CHECAR? GMF 14-09-21
         // Se o nó já tiver Heaviside, tiro para colocar um novo
         for (EnrichmentType enrichmentType : previousEnrichment) {
-          // if
+          // if 
           // (!EnrichmentType.getNameOfInstance(enrichmentType).equals(DiscontinuousEnrichment.class.getSimpleName()))
           // {
           newEnrichment.add(enrichmentType);
