@@ -773,12 +773,14 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(point, this.regionForReplacement);
     }
     
-    Iterator<ElementNode> nodeListAux = elm.getIncidence().iterator();
-    while (nodeListAux.hasNext() && isInsideRegion) {
-      Node node = nodeListAux.next();
-      double pf = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(2);
-      if(pf == 0.0) {
-        node.getNodeValues(Node.RESTRAINTS).setPointValueAsBoolean(2,false);
+    if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+      Iterator<ElementNode> nodeListAux = elm.getIncidence().iterator();
+      while (nodeListAux.hasNext() && isInsideRegion) {
+        Node node = nodeListAux.next();
+        double pf = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(2);
+        if (pf == 0.0) {
+          node.getNodeValues(Node.RESTRAINTS).setPointValueAsBoolean(2,false);
+        }
       }
     }
     
@@ -1215,6 +1217,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       		this.getDiscreteModel().getIntegrationCellsVertices(), 
       		this.getDiscreteModel().getIntegrationDomains());
     }
+    
+    //this.getVtkWriter().setBackgroundCellsList(this.getDiscreteModel().getDomainTopologies());
     
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
