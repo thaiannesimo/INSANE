@@ -29,15 +29,25 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonL
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
+//CLASSE EM FASE DE TESTES
 public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven extends PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver{
 	
 	protected IVector initialLoad;
 	protected IVector initialLoadConst;
 	protected IVector aux;
 	double Vfp;
-	double Pressure;
-	double FlowRate=1e-3;
+	double pressure;
+	double flowRate=1e-3;
+	
+  protected IVector xFiInit;
+  protected IVector xFiFinal;
+  protected IVector xInit;
+  protected IVector xFinal;
+  protected IVector dxGlobalIteration;
+  protected double pressureInit;
+  protected double pressureFinal;
+  protected double checkPConvergence;
+  //protected boolean convResultVolDriven;
 	
 	public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven() {
 		super();
@@ -45,8 +55,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	
 	@Override
 	public void init() throws Exception {
-	    x = new IVector(assembler.getSizeOfXu());
-		  //x = assembler.getXu();
+	    //x = new IVector(assembler.getSizeOfXu());
+		  x = assembler.getXu();
 	    initialX = x;
 	    dx = new IVector(x.getSize());
 	    dxp = new IVector(x.getSize());
@@ -54,23 +64,14 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	    
 	    ProblemDriver probDriver = assembler.getModel().getProblemDriver();
 	    ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(1.0);
-	    if (stepCount==0) {
-	    	
-	    	initialLoad = getProportionalLoad();
-	    	initialLoadConst = getConstantLoad();
-
-	    }
 	       
-	    r = new IVector(initialLoad);
-
-	    r.add(((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
+	    r = new IVector((((PhaseFieldAssembler) assembler).getPressureLoad()));
 
 	    aux = new IVector(x.getSize()); //apply PressureLoad as ProportionalLoad
-	    aux.add(initialLoad,((PhaseFieldAssembler) assembler).getPressureLoad()); //apply PressureLoad as ProportionalLoad
-	    this.setProportionalLoad(aux); //apply PressureLoad as ProportionalLoad 
-	    //r.scale(loadFactorTotal);
-	    
-	    r.add(initialLoadConst);
+	    aux.set((((PhaseFieldAssembler) assembler).getPressureLoad())); //apply PressureLoad as ProportionalLoad
+	    this.setProportionalLoad(aux); //apply PressureLoad as ProportionalLoad  
+	    r.scale(loadFactorTotal);
+
 	    
 //	    r.add(((PhaseFieldFemAssembler) assembler).getPressureLoad());//apply PressureLoad as ConstantLoad
 //	    aux = new IVector(x.getSize()); //apply PressureLoad as ConstantLoad
@@ -96,12 +97,16 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 		stageXFi = ((PhaseFieldAssembler) assembler).getXufi();
 		
 	    this.init();
+	    pressure = 1;
 	    this.setPredictorState();
 	    currentGlobalIteration = 1;
 	    
 	    for (int i = 0; i < numMaxIterations; i++) {
+	      
 	      //Converge displacement (displacements for a unit pressure load)
+	      xInit = assembler.getXu();
 	      this.convergeDisplacements();
+	      xFinal = assembler.getXu();
 	      if (!convResultDisp) {
 	        convResult = false;
 	        break;
@@ -111,16 +116,24 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	      Vfp = (((PhaseFieldFemAssembler) assembler).calculateVfp());
 	      
 	      // Update pressure
-	      Pressure = (FlowRate*loadFactorTotal)/Vfp;
+	      pressureInit = pressure;
+	      pressure = (flowRate*loadFactorTotal)/Vfp;
+	      pressureFinal = pressure;
+	      
+	      this.setProportionalLoad(p.scale2(pressure));
 	      ProblemDriver probDriver = assembler.getModel().getProblemDriver();
-	      ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(Pressure);
+	      ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(pressure);
 	      
 	      // Update displacement
-	      x = x.scale2(Pressure); //ERRADO!
-	      assembler.setXu(x);
+	      dxGlobalIteration = new IVector(xFinal);
+	      dxGlobalIteration.sub(xInit);   
+	      dxGlobalIteration = dxGlobalIteration.scale2(pressure); //ERRADO!
+	      assembler.setXu(xInit.add2(dxGlobalIteration));
 	      
 	      //Converge phase-field
+	      xFiInit = ((PhaseFieldAssembler) assembler).getXufi();
 	      this.convergePhaseField();
+	      xFiFinal = ((PhaseFieldAssembler) assembler).getXufi();
 	      if (!convResultFi) {
 	        convResult = false;
 	        break;
@@ -130,17 +143,56 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverVolumeDriven 
 	      this.residue();
 	      this.getXpAndXq();
 	      this.assignStepState(is.getCorrector());
-	      this.setBothConvergence();
+	      //this.assignStepState(1);
+	      //this.setBothConvergence();
+	      
+	      this.setVolDrivenConvergence();
 	      currentGlobalIteration++;
 	      if (bothConvergence) {
 	        convResult = true;
-	        currentGlobalIteration = 1;
+	        this.displayPressureVolume();
+	        //currentGlobalIteration = 1;
 	        return;
 	      }
+	      
+	      //this.init();
+	      //this.setPredictorState();
+	      //stepCount--;
+	      
 	    }
 	    if (!bothConvergence) {
 	      convResult = false;
 	    }
 	  }
-	
+  /**
+   * Sets the global convergence.
+   */
+  public void setVolDrivenConvergence() {
+    checkPConvergence = Math.abs((pressureFinal-pressureInit)/pressureFinal);
+    //Convergence conv = new Convergence(globalTolerance);
+    //bothConvergence = conv.checkConvergence(xFiInit, xFiFinal);
+    if(checkPConvergence < globalTolerance) {
+      bothConvergence = true;
+    }else {
+      bothConvergence = false;
+    }
+    
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.0000E00");
+    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + ", G. Error = " + fmt.format(checkPConvergence));
+  }
+  
+  public void displayPressureVolume() {
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.0000E00");
+    System.out.println("Pressure = " + fmt.format(pressure));
+    System.out.println("Volume = " + fmt.format(flowRate*loadFactorTotal));
+    System.out.println("Vfp = " + fmt.format(Vfp));
+  }
 }

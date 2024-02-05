@@ -283,7 +283,7 @@ public class PhaseFieldPhysicallyNonLinearPressureLoad extends PhaseFieldPhysica
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			
-			//Crack Volume due to P
+			//Crack Volume due to aplication of unit fluid pressure
 		
 			
 			double volumePartial=0.0;

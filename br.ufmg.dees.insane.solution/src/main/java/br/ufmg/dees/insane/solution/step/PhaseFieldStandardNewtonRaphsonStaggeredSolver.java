@@ -228,7 +228,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       currentGlobalIteration++;
       if (bothConvergence) {
         convResult = true;
-        currentGlobalIteration = 1;
+        //currentGlobalIteration = 1;
         return;
       }
     }
