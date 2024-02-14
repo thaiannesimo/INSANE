@@ -200,6 +200,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <PrescribedCrackFrontAdvance>" + Double.valueOf(0.0) + "</PrescribedCrackFrontAdvance>");
       text.println("        <CrackMustCompletelySplitTheSolid>" + Boolean.valueOf(false) + "</CrackMustCompletelySplitTheSolid>");
       text.println("        <FixedCrackDirectionVector>" + Double.valueOf(0.0) + Double.valueOf(0.0) + Double.valueOf(0.0) + "</FixedCrackDirectionVector>");
+      text.println("        <ApplyAveragedAdvanceVector>" + Boolean.valueOf(false) + "</ApplyAveragedAdvanceVector>");
       text.println("      </SurfaceDiscontinuity>");
       text.println("    </SurfaceDiscontinuityList>");
     }

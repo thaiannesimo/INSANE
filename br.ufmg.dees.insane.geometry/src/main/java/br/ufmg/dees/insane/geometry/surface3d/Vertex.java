@@ -136,6 +136,11 @@ public class Vertex {
   private IVector advanceVectorDj;
   
   /**
+   * The averaged previous advance vector dj computed for all tip vertex.
+   */
+  private IVector averagedPreviousAdvanceVectorDj;
+  
+  /**
    * The label of the FEM Element that owns this vertex.
    */
   private String elementThatOwnsMe;
@@ -499,6 +504,22 @@ public class Vertex {
    */
   public void setAdvanceVectorDj(IVector advanceVectorDj) {
     this.advanceVectorDj = advanceVectorDj;
+  }
+  
+  /**
+   * Returns the averaged previous advance vector dj computed for all tip vertex during crack propagation.
+   * @return the averaged previous advance vector dj
+   */
+  public IVector getAveragedPreviousAdvanceVectorDj() {
+    return averagedPreviousAdvanceVectorDj;
+  }
+
+  /**
+   * Sets the averaged previous advance vector dj computed for all tip vertex during crack propagation.
+   * @param advanceVectorDj the advance vector dj to set
+   */
+  public void setAveragedPreviousAdvanceVectorDj(IVector advanceVectorDj) {
+    this.averagedPreviousAdvanceVectorDj = advanceVectorDj;
   }
 
   /**

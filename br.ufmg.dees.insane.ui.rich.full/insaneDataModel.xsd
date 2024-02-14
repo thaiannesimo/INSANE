@@ -1373,6 +1373,7 @@
 	    <xs:element maxOccurs="1" minOccurs="0" ref="PrescribedCrackFrontAdvance" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="CrackMustCompletelySplitTheSolid" />
 	    <xs:element maxOccurs="1" minOccurs="0" ref="FixedCrackDirectionVector" />
+	    <xs:element maxOccurs="1" minOccurs="0" ref="ApplyAveragedAdvanceVector" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1398,6 +1399,7 @@
   <xs:element name="PrescribedCrackFrontAdvance" type="xs:string" />
   <xs:element name="CrackMustCompletelySplitTheSolid" type="xs:string" />
   <xs:element name="FixedCrackDirectionVector" type="xs:string" />
+  <xs:element name="ApplyAveragedAdvanceVector" type="xs:string" />
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

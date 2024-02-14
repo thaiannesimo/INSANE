@@ -483,6 +483,8 @@ public class SurfaceDiscontinuityByGfem {
   private IPoint3d polyEnrichRegionVertex1;
   
   private IPoint3d polyEnrichRegionVertex2;
+  
+  private boolean applyAveragedAdvanceVector;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -517,7 +519,8 @@ public class SurfaceDiscontinuityByGfem {
       int polynomialEnrichmentDegree, double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector,
       double[] globalCrackFrontNormalVector,int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, 
       boolean isCohesiveCrack, double prescribedCrackFrontAdvance, double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid,
-      double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, double[] polynomialEnrichmentRegionVertex2) {
+      double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, double[] polynomialEnrichmentRegionVertex2,
+      boolean applyAveragedAdvanceVector) {
     if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
@@ -619,6 +622,7 @@ public class SurfaceDiscontinuityByGfem {
     this.crackCompletelySplitTheSolid = false;
     this.crackAlmostSplitTheSolid = false;
     this.fixedCrackDirectionVector = fixedCrackDirectionVector;
+    this.applyAveragedAdvanceVector = applyAveragedAdvanceVector;
   }
   
   /**
@@ -647,7 +651,7 @@ public class SurfaceDiscontinuityByGfem {
       double[] globalCrackFrontTangentVector, double[] globalCrackFrontConormalVector, double[] globalCrackFrontNormalVector,
       int numberOfStepsUsingAveragedStressesForCrackDirectionComputation, boolean isCohesiveCrack, double prescribedCrackFrontAdvance, 
       double phiCCWAboveFactor, boolean crackMustCompletelySplitTheSolid, double[] fixedCrackDirectionVector, double[] polynomialEnrichmentRegionVertex1, 
-      double[] polynomialEnrichmentRegionVertex2) {
+      double[] polynomialEnrichmentRegionVertex2, boolean applyAveragedAdvanceVector) {
     this.phiCCWAboveFactor = phiCCWAboveFactor;
     this.label = label;
     this.solid = solid;
@@ -749,6 +753,7 @@ public class SurfaceDiscontinuityByGfem {
     this.crackCompletelySplitTheSolid = false;
     this.crackAlmostSplitTheSolid = false;
     this.fixedCrackDirectionVector = fixedCrackDirectionVector;
+    this.applyAveragedAdvanceVector = applyAveragedAdvanceVector;
   }
   
   /**
@@ -3814,15 +3819,15 @@ public class SurfaceDiscontinuityByGfem {
       }
 
       // Includes restraint relating to polynomial enrichment.
-      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           for (int k = 0; k < nAdditionalPolyDofs; k++) {
             ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           }
         }
-      }*/
+      }
       
-      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+      /*if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         BooleanPointValues originalRestraints = new BooleanPointValues((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS));
         for (int j = 0; j < dofLabels.size(); j++) {
           boolean newRestraint = originalRestraints.getBooleanPointValue(j);
@@ -3830,7 +3835,7 @@ public class SurfaceDiscontinuityByGfem {
             ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(newRestraint);
           }
         }
-      }
+      }*/
 
       // Includes mass relating to polynomial enrichment, if the node requires this
       // information.
@@ -4662,6 +4667,7 @@ public class SurfaceDiscontinuityByGfem {
               System.out.println("=== The crack direction is being computed WITH SIFs in loop " + loopCounter + " ===");
             } else {
               int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(ft, currentCrackFrontAdvance);
+              //int numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors2(ft, currentCrackFrontAdvance);
               if (numberOfDegenerations == 0) {
                 numberOfDegenerations = computeAdvanceVectorsByWeightedAverageOfEigenVectors(currentCrackFrontAdvance);
                 if (numberOfDegenerations == 0) {
@@ -4681,6 +4687,11 @@ public class SurfaceDiscontinuityByGfem {
               this.removePointsFromList(this.updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
               int lastPosition = this.polyhedron3List.size() - 1;
               this.polyhedron3List.remove(lastPosition);
+              if (this.geometryHandler.treatGeometry1()) {
+                currentCrackFrontAdvance = 1.5 * currentCrackFrontAdvance;
+              }
+              this.geometryHandler.setTreatGeometry1(false);
+              this.geometryHandler.setTreatGeometry2(false);
               System.out.println("There was treatment of the surface discontinuity geometry!!!");
             }
             
@@ -4697,11 +4708,8 @@ public class SurfaceDiscontinuityByGfem {
             
             this.geometryHandler.initCut(this.totalUpdatedSurfaceOutsideBoundaries, this.numAddBranchEnrLayers, this.numberOfBranchFunctions);
             
-            if (this.geometryHandler.treatGeometry1()) {
-              currentCrackFrontAdvance = 1.5 * currentCrackFrontAdvance;
-            }
             loopCounter++;
-          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 2 /*&& this.cohesivePropagationWasStarted*/);
+          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) /*&& loopCounter <= 2*/);
           
           if (this.checkIfCrackHasSplitSolidAlmostEntirely() == true && this.crackCompletelySplitTheSolid == false) {
             System.out.println("=================================================================");
@@ -7233,7 +7241,8 @@ public class SurfaceDiscontinuityByGfem {
   private double getCrackDeflectionAnglePhi(double k1, double k2, double k3) {
     UnivariateFunction fct = new SchollmannFunction(k1, k2, k3);
     BrentSolver solver = new BrentSolver(1.0e-16);
-    double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.0, 1.0 * Math.PI / 2.0);
+    //double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.0, 1.0 * Math.PI / 2.0);
+    double phi = solver.solve(100, fct, -1.0 * Math.PI, 1.0 * Math.PI);
     return phi;
   }
   
@@ -7298,6 +7307,9 @@ public class SurfaceDiscontinuityByGfem {
       IVector djGlobal = rotation.mul(djLocal);
       currentTipVertex.setAdvanceVectorDj(djGlobal);
       this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
+    }
+    if (applyAveragedAdvanceVector) {
+      averageAdvanceVectorForAllTipVertices();
     }
   }
   
@@ -7752,7 +7764,7 @@ public class SurfaceDiscontinuityByGfem {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= tensileStrength;
+    result = averagedSigma1 >= 0.95 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
@@ -9154,6 +9166,10 @@ public class SurfaceDiscontinuityByGfem {
       }
     } 
     
+    if (applyAveragedAdvanceVector) {
+      averageAdvanceVectorForAllTipVertices();
+    }
+    
     //System.out.println("Reference Vertex from previous crack tip: " + this.surfaceGeometry.getReferenceVertexFromPreviousTip().getLabel());
     
     if (numberOfDegenerations > 0) {
@@ -9201,6 +9217,176 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     
+    return numberOfDegenerations;
+  }
+  
+  /**
+   * For each crack tip vertex, computes the crack direction vector obtained from average calculus of all eigen-vector relative to each gauss
+   * point of each element close to crack tip point. Only traction stresses are computed. If negative values of
+   * principal stresses at a gauss point is found then this stress tensor is not included in computation.
+   * @param tensileStrengthFactor the tensile strength of the material
+   * @param currentCrackFrontAdvance the current crack front advance
+   */
+  private int computeAdvanceVectorsByWeightedAverageOfEigenVectors2(double tensileStrengthFactor, double currentCrackFrontAdvance) throws Exception {
+    int numberOfDegenerations = 0;
+    Map<Vertex,  Map<Element, List<Degeneration>>> verticesIntegrationPointsMap = new HashMap<Vertex,  Map<Element, List<Degeneration>>>();
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+        Map<Element, List<Degeneration>> vertexIntegrationPointsMap = this.getIntegrationPointsAheadOfCrackTipVertex(currentTipVertex, currentCrackFrontAdvance);
+        for (Element key: vertexIntegrationPointsMap.keySet()) {
+          numberOfDegenerations = numberOfDegenerations + vertexIntegrationPointsMap.get(key).size();
+        }
+        verticesIntegrationPointsMap.put(currentTipVertex, vertexIntegrationPointsMap);
+      }
+    }  
+    
+    if (!verticesIntegrationPointsMap.isEmpty() && numberOfDegenerations > 0) {
+      for (Vertex vertex : verticesIntegrationPointsMap.keySet()) {
+        IPoint3d cTp = vertex.getCoords();
+        double sumW = 0.0;
+        Map<Element, List<Degeneration>> vertexIntegrationPointsMap = verticesIntegrationPointsMap.get(vertex);
+        if (!vertexIntegrationPointsMap.isEmpty()) {
+          for (Element elm : vertexIntegrationPointsMap.keySet()) {
+            double typicalElementSize = Math.pow(this.getVolumeOfTetra4(elm), (1.0 / 3.0));    
+            double declineL = 3.0 * typicalElementSize; //approximately three times the typical element size
+            double area = (Math.PI * Math.pow(declineL, 2.0)) / 4.0;
+            ListIterator<Degeneration> dgns = vertexIntegrationPointsMap.get(elm).listIterator();
+            while (dgns.hasNext()) {
+              Degeneration dg = (Degeneration) dgns.next();
+              IVector p = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+              double w = this.getWeightedFunction(p, cTp, declineL);
+              sumW = sumW + (w * area);
+            }
+          }
+        }
+        vertexIntegrationPointsMap = verticesIntegrationPointsMap.get(vertex);
+        if (!vertexIntegrationPointsMap.isEmpty()) {
+          IVector sumNormalVector = new IVector(3);
+          sumNormalVector.zero();
+          for (Element elm : vertexIntegrationPointsMap.keySet()) {
+            double typicalElementSize = Math.pow(this.getVolumeOfTetra4(elm), (1.0 / 3.0));    
+            double declineL = 3.0 * typicalElementSize; //approximately three times the typical element size
+            double area = (Math.PI * Math.pow(declineL, 2.0)) / 4.0;
+            ListIterator<Degeneration> dgns = vertexIntegrationPointsMap.get(elm).listIterator();
+            while (dgns.hasNext()) {
+              Degeneration dg = (Degeneration) dgns.next();
+              IVector p = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+              double w = this.getWeightedFunction(p, cTp, declineL);
+              w = w / sumW;
+              IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
+              IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+              IMatrix stressTensor3d = new IMatrix(3, 3);
+              for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                  stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+                }
+              }
+              IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+              IMatrix principalStresses = eigenValues.getD();
+              double majorValue = Double.NEGATIVE_INFINITY;
+              int a = 0;
+              for (int i = 0; i < principalStresses.getNumRow(); i++) {
+                for (int j = 0; j < principalStresses.getNumCol(); j++) {
+                  if (i == j) {
+                    if (principalStresses.getElement(i, j) > majorValue) {
+                      majorValue = principalStresses.getElement(i, j);
+                      a = i;
+                    }
+                  }
+                }
+              }
+              IMatrix eVectors = eigenValues.getV();
+              IVector normalVector = new IVector(3);
+              eVectors.getColumn(a, normalVector);
+              normalVector.scale(w * area);
+              sumNormalVector.add(normalVector);
+            }
+          }
+          IVector eigenVector = new IVector(3);
+          for (int i = 0; i < 3; i++) {
+            eigenVector.setElement(i, sumNormalVector.getElement(i));
+          }
+          double eigenVectorNorm = Math.sqrt(Math.pow(eigenVector.getElement(0), 2.0) + Math.pow(eigenVector.getElement(1), 2.0) + Math.pow(eigenVector.getElement(2), 2.0));
+          IVector normalDirectionVector = eigenVector.scale2(1.0 / eigenVectorNorm);
+          /*computation of the direction vector for the crack tip vertex j, based on the theory that crack extension 
+          initiates in the plane perpendicular to the direction of greatest tension */
+          IVector tangentDirectionVector = vertex.getTangentVector();
+          IVector crackDirectionVector = normalDirectionVector.cross(tangentDirectionVector);
+          IVector previousConormalDirectionVector = this.surfaceGeometry.getReferenceVertexFromPreviousTip().getConormalVector();
+          if (previousConormalDirectionVector.isZero(1.0e-8)) {
+            previousConormalDirectionVector = this.globalCrackFrontConormalVector;
+          }
+          double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
+          if (testConormalDirectionVector < 0) {
+            crackDirectionVector = tangentDirectionVector.cross(normalDirectionVector);
+          }
+          
+          IVector providedCrackDirectionVector = new IVector(this.fixedCrackDirectionVector);
+          if (this.fixedCrackDirectionVector.length > 0 && !providedCrackDirectionVector.isZero(1.0e-8)) {
+            crackDirectionVector = providedCrackDirectionVector;
+          } 
+          
+          IVector djGlobal = new IVector(3);
+          djGlobal.set(crackDirectionVector);
+          djGlobal.scale(currentCrackFrontAdvance);
+          vertex.setAdvanceVectorDj(djGlobal);
+          this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(vertex);
+        }
+      }
+    }
+    
+    if (applyAveragedAdvanceVector) {
+      averageAdvanceVectorForAllTipVertices();
+    }
+   
+    //System.out.println("Reference Vertex from previous crack tip: " + this.surfaceGeometry.getReferenceVertexFromPreviousTip().getLabel());
+    
+    if (numberOfDegenerations > 0) {
+      List<Vertex> tipVertices = new ArrayList<Vertex>();
+      tipVertices.addAll(this.getSurfaceTip());
+      ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
+      while (vertices.hasNext()) {
+        Vertex vtx = vertices.next();
+        if (vtx.isOnBoundary()) {
+          tipVertices.remove(vtx);
+          Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+          while (neighbor.isOutsideBoundaries() || neighbor.isOnBoundary()) {
+            tipVertices.remove(neighbor);
+            neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+          }
+          if (neighbor != null) {
+            vtx.setAdvanceVectorDj(neighbor.getAdvanceVectorDj());
+          }
+        }
+      }
+      tipVertices.clear();
+      tipVertices.addAll(this.getSurfaceTip());
+      vertices = this.getSurfaceTip().listIterator();
+      while (vertices.hasNext()) {
+        Vertex vtx = vertices.next();
+        if (vtx.isOutsideBoundaries()) {
+          tipVertices.remove(vtx);
+          Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+          while (neighbor.isOutsideBoundaries()) {
+            tipVertices.remove(neighbor);
+            neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+          }
+          vtx.setAdvanceVectorDj(neighbor.getAdvanceVectorDj());
+        }
+      }
+      
+      currentTipVertices = this.getSurfaceTip().listIterator();
+      boolean stop = false;
+      while (currentTipVertices.hasNext()) {
+        Vertex currentTipVertex = currentTipVertices.next();
+        if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary() && !stop) {
+          this.surfaceGeometry.setReferenceVertexFromPreviousTip(currentTipVertex);
+          stop = true;
+        }
+      }
+    }
     return numberOfDegenerations;
   }
   
@@ -10090,6 +10276,43 @@ public class SurfaceDiscontinuityByGfem {
     }
     this.geometryHandler.setM_cutBoundary(lastCrackTipSegments);
     return lastCrackTipPoints;
+  }
+  
+  private void averageAdvanceVectorForAllTipVertices() {
+    IVector averagedDjGlobal = new IVector(3);
+    averagedDjGlobal.setAllElements(0.0);
+    int nVertices = 0;
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+        IVector currentDjGlobal = currentTipVertex.getAdvanceVectorDj();
+        averagedDjGlobal.set(averagedDjGlobal.add2(currentDjGlobal));
+        nVertices++;
+      }
+    }
+    averagedDjGlobal.set(averagedDjGlobal.scale2(1.0 / (double) nVertices));
+    
+    boolean shiftAdvanceVector = false;
+
+    currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+        if (this.geometryHandler.treatGeometry2() && currentTipVertex.getAveragedPreviousAdvanceVectorDj() != null) {
+          IVector previousVector = currentTipVertex.getAveragedPreviousAdvanceVectorDj();
+          averagedDjGlobal.set(averagedDjGlobal.add2(previousVector.scale2(0.1)));
+          shiftAdvanceVector = true;
+        }
+        currentTipVertex.setAdvanceVectorDj(averagedDjGlobal);
+        currentTipVertex.setAveragedPreviousAdvanceVectorDj(averagedDjGlobal);
+      }
+    }
+    if (shiftAdvanceVector) {
+      System.out.println();
+      System.out.println("The averaged Advance vector was shifted in an attempt to fix the geometry issue");
+      System.out.println();
+    }
   }
   
 }
