@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.model.mesh.mesostructure.MesostructureFactory;
 /**
  * A class representing a heterogeneous biphasic material.
  * @author Pamela Nogueira
- * @since October, 2020
+ * @since October 2020, last modified February 2024
  */
 public class GranularMaterial extends Material {
 

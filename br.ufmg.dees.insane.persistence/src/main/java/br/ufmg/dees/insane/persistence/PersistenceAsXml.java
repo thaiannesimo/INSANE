@@ -10831,8 +10831,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmElementSize);
           
           OMElement elmElementParticles = fac.createOMElement("ParticlesList", omNs);
-          elmElementParticles.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticlesList())));
-          elmMaterial.addChild(elmElementParticles);
+          for (int i = 0; i < ((GranularMaterial) material).getParticlesList().size(); i++) {
+            elmElementParticles.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticlesList().get(i).get(0)+" ")));
+            elmElementParticles.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticlesList().get(i).get(1)+" ")));
+            elmElementParticles.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getParticlesList().get(i).get(2)+"\n         ")));
+            elmMaterial.addChild(elmElementParticles);
+          }
 
           OMElement elmFullerExp = fac.createOMElement("FullerExp", omNs);
           elmFullerExp.addChild(fac.createOMText(String.valueOf(((GranularMaterial) material).getFullerExp())));

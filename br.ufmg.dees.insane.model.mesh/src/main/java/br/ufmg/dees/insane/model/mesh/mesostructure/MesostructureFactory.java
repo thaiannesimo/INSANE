@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * A class representing a factory for the mesostructure of a heterogeneous material.
  * @author Pamela Nogueira
- * @since October 2020
+ * @since October 2020, last modified February 2024
  */
 
 public class MesostructureFactory {

@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
  * </pre>
  * 
  * @author Humberto Monteiro, adapted by Pamela Nogueira
+ * @since last modified February 2024
  *
  */
 public class NonConformMeshMultiphaseElementTreatTypeSetuper implements HeterogeneitySetuper {
