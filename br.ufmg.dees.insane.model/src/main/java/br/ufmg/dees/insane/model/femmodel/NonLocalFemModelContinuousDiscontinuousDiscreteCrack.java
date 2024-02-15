@@ -97,7 +97,7 @@ public class NonLocalFemModelContinuousDiscontinuousDiscreteCrack extends NonLoc
   /**
    * Data manager that informs if the current node must be duplicated;
    */
-  private MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager;
+
   private DiscreteCrackDataManager dataManager;
   private ErosionDataManager erosionDataManager;
   private ArrayList<String> nucleationNode = new ArrayList<String>();
@@ -208,9 +208,9 @@ private int propagDirection = 1;
     	erosionDataManager.init();
     	this.setErosionDataManager(erosionDataManager);
     }
-    if(materialPropertiesDrawDataManager.isMaterialPropertiesDrawIsEnable()) {
-        materialPropertiesDrawDataManager.setModel(this);
-        materialPropertiesDrawDataManager.init();
+    if(this.getMaterialPropertiesDrawDataManager().isMaterialPropertiesDrawIsEnable()) {//subir isso para o model
+    	this.getMaterialPropertiesDrawDataManager().setModel(this);
+    	this.getMaterialPropertiesDrawDataManager().init();
     }
 
   }
@@ -565,16 +565,5 @@ public ArrayList<Element> getWithDuplicateNodeElementList() {
 public void setWithDuplicateNodeElementList(ArrayList<Element> withDuplicateNodeElementList) {
 	this.withDuplicateNodeElementList = withDuplicateNodeElementList;
 }
-
-public MaterialPropertiesDrawDataManager getMaterialPropertiesDrawDataManager() {
-	return materialPropertiesDrawDataManager;
-}
-
-public void setMaterialPropertiesDrawDataManager(MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager) {
-	this.materialPropertiesDrawDataManager = materialPropertiesDrawDataManager;
-}
-
-
-  
-  
+ 
 }

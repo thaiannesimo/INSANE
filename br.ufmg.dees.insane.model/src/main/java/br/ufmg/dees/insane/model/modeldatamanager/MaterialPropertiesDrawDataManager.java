@@ -15,7 +15,7 @@ public class MaterialPropertiesDrawDataManager extends ModelDataManager implemen
 	private boolean materialPropertiesDrawIsEnable = false;
 
 	  /** The values of the parameters and their maximum and minimum value*/
-	  private ArrayList<HashMap<String, double[]>> parameterLimits;
+	  private ArrayList<HashMap<String, double[]>> parameterLimits = new ArrayList<HashMap<String, double[]>>();
 	
 	/**
 	   * The constructor of this class..
@@ -36,9 +36,10 @@ public class MaterialPropertiesDrawDataManager extends ModelDataManager implemen
 	   */
 	  public void init() {
 		  ListIterator<Material> materialList = this.getModel().getMaterialsList().listIterator();
+		  int aux = 0;
 		  while (materialList.hasNext()) {
 			  Material mat = materialList.next();
-			  HashMap<String, double[]> parameters = parameterLimits.get(0); //ampliar para um for para mais materiais
+			  HashMap<String, double[]> parameters = parameterLimits.get(aux); 
 			  String[] keys = (String[]) parameters.keySet().toArray();
 			  for(int i = 0; i < keys.length ;i++) {
 				  String currentKey = keys[i];
@@ -48,6 +49,7 @@ public class MaterialPropertiesDrawDataManager extends ModelDataManager implemen
 				  double parameterDrawn = this.generateRandonNumbers(min, max);
 				  mat.getMaterialValues().put(currentKey, parameterDrawn);			  
 			  }
+			  aux = aux +1;
 		  }
 	  }
 	  

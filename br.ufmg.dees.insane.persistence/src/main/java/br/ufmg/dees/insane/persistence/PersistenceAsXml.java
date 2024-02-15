@@ -621,7 +621,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
     if(solution.getSolverLabel()!=null) {
-        if(solution.getSolverLabel().equals("SolverClassMonteCarlo")) {
+        if(solution.getSolverLabel().equals("SolverClassMonteCarlo")) { // como tratar?
         	fillMaterialDescription(fileName);
         }
     }
@@ -2499,52 +2499,56 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   matPropDrawDataManager.setMaterialPropertiesDrawIsEnable(true);
                   HashMap<String, double[]> parameterLimits = null;
                 	Iterator<OMElement> materialPropertiesDrawListIter = materialDescription.getChildElements();
-                  while (materialPropertiesDrawListIter.hasNext()) {
+                  while (materialPropertiesDrawListIter.hasNext() ) {
                     OMElement materialPropertiesDrawElement = materialPropertiesDrawListIter.next();
+                    if(materialPropertiesDrawElement.getLocalName().trim().equals("MaterialPropertiesDraw")) {
+                        String materialLabel = materialPropertiesDrawElement.getAttributeValue(new QName(null, "MaterialLabel")).trim();
+                        matPropDrawDataManager.getMateriallabelList().add(materialLabel); //adding at datamanager materialLabelList
+                        
+                       parameterLimits = new HashMap<String, double[]>();
+                        Iterator<OMElement> propertiesIter = materialPropertiesDrawElement.getChildElements();
 
-                    String materialLabel = materialPropertiesDrawElement.getAttributeValue(new QName(null, "MaterilaLabel")).trim();
-                    matPropDrawDataManager.getMateriallabelList().add(materialLabel);
-                    // settar no datamanager
+                        while (propertiesIter.hasNext()) {
+                          OMElement propertiesElement = propertiesIter.next();
+                          int cont = 0;
+                          if(propertiesElement.getLocalName().trim().equals("Parameter")) {
+                              String parameterLabel = propertiesElement.getAttributeValue(new QName(null, "ParameterLabel")).trim();
+                              //matPropDrawDataManager.getMateriallabelList().add(materialLabel); //adding at datamanager materialLabelList
 
-                   parameterLimits = new HashMap<String, double[]>();
-                    Iterator<OMElement> propertiesIter = materialPropertiesDrawElement.getChildElements();
-                    while (propertiesIter.hasNext()) {
-                      OMElement propertiesElement = propertiesIter.next();
+                          OMElement parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Parameter"));
+ 
+                          double min = 0.0;
+                          parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Min")); // min limit of a parameter
+                          if (!(parameterElement == null)) {
+                        	  
+                            text = parameterElement.getText().trim();
+                            min = Double.parseDouble(text);
+                            // //settar no datamanager
+                          }
 
-                      String parameterLabel = null;
-                      OMElement parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Parameter"));
-                      if (!(parameterElement == null)) {
-                        text = parameterElement.getText().trim();   
-	                    parameterLabel = text.trim();
+                          double max = 0.0;
+                          parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Max")); // max limit of a parameter
+                          if (!(parameterElement == null)) {
+                        	  text = parameterElement.getText().trim();
+                              max = Double.parseDouble(text);
+                          }
+                         
+    	                    double[] minMax = new double[2];
+    	                    minMax[0] = min;
+    	                    minMax[1] = max;
+                          parameterLimits.put(parameterLabel, minMax); //adding the material label and its minimum and maximum value
 
-                        // //settar no datamanager
+                        }
+                          matPropDrawDataManager.getParameterLimits().add(parameterLimits);
+                          cont = cont + 1;
                       }
-
-                      double min = 0.0;
-                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Min"));
-                      if (!(parameterElement == null)) {
-                    	  
-                        text = parameterElement.getText().trim();
-                        min = Double.parseDouble(text);
-                        // //settar no datamanager
-                      }
-
-                      double max = 0.0;
-                      parameterElement = propertiesElement.getFirstChildWithName(new QName(ns, "Max"));
-                      if (!(parameterElement == null)) {
-                    	  text = parameterElement.getText().trim();
-                          max = Double.parseDouble(text);
-                      }
-                     
-	                    double[] minMax = new double[2];
-	                    minMax[0] = min;
-	                    minMax[1] = max;
-                      parameterLimits.put(parameterLabel, minMax);
-
                     }
                   }
-                  matPropDrawDataManager.getParameterLimits().add(parameterLimits);
-                  ((NonLocalFemModelContinuousDiscontinuousDiscreteCrack) this.getModel()).setMaterialPropertiesDrawDataManager(matPropDrawDataManager);
+
+
+
+                  //matPropDrawDataManager.getParameterLimits().add(parameterLimits);
+                  (this.getModel()).setMaterialPropertiesDrawDataManager(matPropDrawDataManager);
                 } 
 	              
 	              

@@ -1757,21 +1757,33 @@
   
   <xs:element name="proportionElipse" type="xs:double" />
   
-  <xs:element name="MaterialPropertiesDrawList">
+    <xs:element name="MaterialPropertiesDrawList">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" ref="MaterilaLabel" />
-        <xs:element minOccurs="0" ref="Parameter" />
-        <xs:element minOccurs="0" ref="Max" />
-        <xs:element minOccurs="0" ref="Min" />
+        <xs:element maxOccurs="unbounded" ref="MaterialPropertiesDraw" />
       </xs:sequence>
-     <xs:attribute name="class" type="xs:NCName" use="required" />
-      <xs:attribute name="label" type="xs:string" use="required" /> <!--o que é isso?-->
     </xs:complexType>
   </xs:element>
   
-    <xs:element name="MaterilaLabel" type="xs:string" />
-  <xs:element name="Parameter" type="xs:string" />
+      <xs:element name="MaterialPropertiesDraw">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="Parameter" />
+      </xs:sequence>
+      <xs:attribute name="MaterialLabel" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Parameter">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="Max" />
+        <xs:element minOccurs="0" ref="Min" />
+      </xs:sequence>
+       <xs:attribute name="ParameterLabel" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
   <xs:element name="Max" type="xs:double" />
   <xs:element name="Min" type="xs:double" />
   
