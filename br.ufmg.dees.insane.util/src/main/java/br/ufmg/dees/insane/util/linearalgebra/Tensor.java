@@ -2777,7 +2777,7 @@ public class Tensor implements Serializable {
    * @return the trace of this tensor
    */
   public double trace() {
-    double tr = 0;
+    double tr = 0.0;
     for (int i = 1; i < this.getDimension()[0] + 1; i++) {
       tr += this.getValue(i, i);
     }
