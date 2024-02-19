@@ -98,8 +98,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param solid heds.
    */
   // Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando
-  // arestas
-  // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
+  // arestas por exemplo, pode ser feito via atributo do xml ou uma nova tag.
   public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, Solid solid) {
     int edgesIDcounter = this.getEdgesList().size() + 1;
 
@@ -128,8 +127,7 @@ public class HalfEdgeDataStructure implements Serializable {
         Vertex ve = vertices.getFirst();
 
         // Check if the edge exist. If it does, search the respective
-        // edge and put it on the
-        // list.
+        // edge and put it on the list.
         // If it doesn't create the edge and put it on the list.
         if (checkEdge(vs, ve, this.getEdgesList())) {
           // The halfEdegs are added in the loop list of
