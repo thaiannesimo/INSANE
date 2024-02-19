@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.MaterialPropertiesDrawDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -104,6 +105,8 @@ public abstract class Model extends Observable {
 
   /** This Model's ConstitutiveModel list. */
   private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
+  
+  private MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager;
 
   /**
    * This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method. Empty for Standard
@@ -1103,5 +1106,15 @@ public abstract class Model extends Observable {
   public void setAnalysisType(String analysisType) {
     this.analysisType = analysisType;
   }
+
+public MaterialPropertiesDrawDataManager getMaterialPropertiesDrawDataManager() {
+	return materialPropertiesDrawDataManager;
+}
+
+public void setMaterialPropertiesDrawDataManager(MaterialPropertiesDrawDataManager materialPropertiesDrawDataManager) {
+	this.materialPropertiesDrawDataManager = materialPropertiesDrawDataManager;
+}
+  
+  
 
 }
