@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmBimodularPrincipalStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -44,12 +43,11 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-
 /**
- * @author Samuel Silva Penna e Natalia de Oliveira Assis
- * @since 25/01/2022
+ * @author Lívia Ramos Santos Pereira, Matheus Moreno Fortes e Samuel Silva Penna
+ * @since 19/02/2024
  */
-public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodularPrincipalStrainFilter  implements Serializable, NonLocalApproach  {
+public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodularPrincipalStrainFilter implements Serializable, NonLocalApproach {
 
   private static final long serialVersionUID = 1L;
 
@@ -58,7 +56,6 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
   public SlfiCmNonLocalBimodularPrincipalStrainFilter() {
 
   }
-
 
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -75,12 +72,11 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
 
-    IVector active_principalStrains = new IVector(e.getSize());
-    active_principalStrains.addElement(0, strainEigenvalues.getValue(1, 1));
-    active_principalStrains.addElement(1, strainEigenvalues.getValue(2, 2));
-    IMatrix aux = am.getInternalVariablesTensor(active_principalStrains, mat.getPs());
-
-    strainEigenvalues.setTensor(aux);
+//    IVector active_principalStrains = new IVector(e.getSize());
+//    active_principalStrains.addElement(0, strainEigenvalues.getValue(1, 1));
+//    active_principalStrains.addElement(1, strainEigenvalues.getValue(2, 2));
+//    IMatrix aux = am.getInternalVariablesTensor(active_principalStrains, mat.getPs());
+//    strainEigenvalues.setTensor(aux);
 
     cv.put(UnifiedConstitutiveModelFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
@@ -95,6 +91,15 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
     double eqvs = this.getEquivalentStrain(strainEigenvalues, cv);
     cv.put(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN, eqvs);
 
+  }
+
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    this.updateNonLocalVariables(e, am, mat, cv, previous);
+
+    double eqvs =(Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
+    double fInvariant = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT);
+
     // Computing the historical variable.
     if (fInvariant >= 0) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
@@ -103,83 +108,56 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
       } else {
         cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(preMaxStrain));
       }
-    }
-
-    if (fInvariant < 0) {
+    } else if (fInvariant < 0) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
       if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(eqvs));
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, eqvs);
       } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(preMaxStrain));
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, preMaxStrain);
       }
     }
 
-  }
-
-  @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    this.updateNonLocalVariables(e, am, mat, cv, previous);
-
-    double fInvariant = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT);
-    double eqvStrain = (Double) cv.get(SlfiCmDeVree.EQUIVALENT_STRAIN);
-    // Computing the historical variable.
-    if (fInvariant >= 0) {
-      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
-      if (Math.abs(preMaxStrain) <= Math.abs(eqvStrain)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(eqvStrain));
-      } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(preMaxStrain));
-      }
-    }
-
-    if (fInvariant < 0) {
-      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
-      if (Math.abs(preMaxStrain) <= Math.abs(eqvStrain)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(eqvStrain));
-      } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(preMaxStrain));
-      }
-    }
-    
     this.unLoadLaw(e, am, mat, cv, previous, fInvariant);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
+  
 
   @SuppressWarnings("unchecked")
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    if( (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
-    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-    ArrayList<Object> values = new ArrayList<Object>();
-    ArrayList<Object> weights = new ArrayList<Object>();
-    ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-    for (int i = 0; i < degenerations.size(); i++) {
-      Degeneration dg = degenerations.get(i);
-      points.add(i, dg.getRepresentation().getCartesianCoords());
+    if ((ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN) != null) {
+      ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+      ArrayList<Object> values = new ArrayList<Object>();
+      ArrayList<Object> weights = new ArrayList<Object>();
+      ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+      for (int i = 0; i < degenerations.size(); i++) {
+        Degeneration dg = degenerations.get(i);
+        points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
+        double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
 
-      double[] vec = new double[1];
-      vec[0] = eqvStrain;
+        double[] vec = new double[1];
+        vec[0] = eqvStrain;
 
-      IVector localValues = new IVector(vec);
-      values.add(i, localValues);
+        IVector localValues = new IVector(vec);
+        values.add(i, localValues);
 
-      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-      weights.add(i, w * j);
-    }
-    SpatialAverage nlocal = new SpatialAverage();
-    nlocal.setPoints(points);
-    nlocal.setValues(values);
-    nlocal.setWeight(weights);
-    nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-    nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-    IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+        double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+        double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+        weights.add(i, w * j);
+      }
+      SpatialAverage nlocal = new SpatialAverage();
+      nlocal.setPoints(points);
+      nlocal.setValues(values);
+      nlocal.setWeight(weights);
+      nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+      nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+      IVector nonLocalValues = nlocal.getSpatialAverageVector();
+      cv.put(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
     } else {
       this.updateLocalVariables(e, am, mat, cv, previous);
     }
   }
-
 
 }
