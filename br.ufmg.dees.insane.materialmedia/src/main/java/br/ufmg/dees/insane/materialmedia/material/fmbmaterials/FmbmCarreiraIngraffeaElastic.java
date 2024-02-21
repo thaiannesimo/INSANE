@@ -67,7 +67,7 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
@@ -78,7 +78,7 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
   public double getSigmaMonotonic(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -223,7 +223,7 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;
@@ -274,7 +274,7 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;

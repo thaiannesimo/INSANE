@@ -70,7 +70,7 @@ public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implement
     this.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, d02);
     this.setMaterialValues(FractureMechanicsBasedMaterials.T_U, tu);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, gfs);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
@@ -81,7 +81,7 @@ public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implement
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
     double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gammaL = tauMax / e0;
     double gammaUt = gammaL + (2.0 * gsf) / (tauMax * h);
     double x = 0.0;
@@ -114,7 +114,7 @@ public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implement
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
     double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gammaL = tauMax / e0;
     double gammaUt = gammaL + (2.0 * gsf) / (tauMax * h);
     double x = 0.0;
@@ -147,7 +147,7 @@ public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implement
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
     double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gammaL = tauMax / e0;
     double gammaUt = gammaL + (2.0 * gsf) / (tauMax * h);
     double x = 0.0;
@@ -183,7 +183,7 @@ public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implement
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
     double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double gammaL = tauMax / e0;
     double gammaUt = gammaL + (2.0 * gsf) / (tauMax * h);
     double x = 0.0;

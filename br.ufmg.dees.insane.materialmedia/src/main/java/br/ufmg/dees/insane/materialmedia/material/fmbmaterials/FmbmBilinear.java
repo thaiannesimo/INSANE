@@ -73,7 +73,7 @@ public class FmbmBilinear extends FractureMechanicsBasedMaterials implements Ser
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);

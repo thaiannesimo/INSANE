@@ -2539,7 +2539,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                           parameterLimits.put(parameterLabel, minMax); //adding the material label and its minimum and maximum value
 
                         }
-                          matPropDrawDataManager.getParameterLimits().add(parameterLimits);
+                         // matPropDrawDataManager.getParameterLimits().add(parameterLimits);
                           cont = cont + 1;
                       }
                     }
@@ -2547,7 +2547,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
 
 
-                  //matPropDrawDataManager.getParameterLimits().add(parameterLimits);
+                  matPropDrawDataManager.getParameterLimits().add(parameterLimits);
                   (this.getModel()).setMaterialPropertiesDrawDataManager(matPropDrawDataManager);
                 } 
 	              
@@ -4177,7 +4177,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.LC, Double.parseDouble(text));
             }
             // Read "<Bth ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
@@ -10536,10 +10536,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.H)) {
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.LC)) {
           // Creating element "LC" comprimento caracteristico
           OMElement elmgf = fac.createOMElement("LC", omNs);
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.LC))));
           elmMaterial.addChild(elmgf);
         }
 

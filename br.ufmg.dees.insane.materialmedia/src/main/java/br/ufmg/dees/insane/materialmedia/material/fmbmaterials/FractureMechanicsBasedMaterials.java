@@ -97,7 +97,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String GF = "gf";
 
   /** The characteristic length of this Material . */
-  public static final String H = "h";
+  public static final String LC = "LC";
 
   /** The Retention Coeficient . */
   public static final String BTH = "Bth";

@@ -578,7 +578,7 @@ public class FillHedsFromMaterialsData {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+              heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.LC, Double.parseDouble(text));
             }
             // Read "<Bth ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));

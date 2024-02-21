@@ -76,7 +76,7 @@ public class FmbmPopovicsIngraffeaModifiedElastic extends FractureMechanicsBased
     this.setMaterialValues(new HashMap<String, Double>(10));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
@@ -133,7 +133,7 @@ public class FmbmPopovicsIngraffeaModifiedElastic extends FractureMechanicsBased
       //Tension - Ingraffea
     } else if (eps > 0.0) {
       double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-      double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+      double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
       double et = ft / e0;
       double kIngraffea = (h * ft) / gf;
       double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
@@ -161,7 +161,7 @@ public class FmbmPopovicsIngraffeaModifiedElastic extends FractureMechanicsBased
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double kSigma = 1 / kRef;
     double kEps = bethaRef;
     double k = e0 * ec / fc;

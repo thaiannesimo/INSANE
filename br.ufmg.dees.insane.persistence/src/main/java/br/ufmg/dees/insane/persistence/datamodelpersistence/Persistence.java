@@ -2970,7 +2970,7 @@ public abstract class Persistence extends Observable implements Observer {
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.LC, Double.parseDouble(text));
             }
             // Read "<Bth ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));

@@ -2189,10 +2189,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmMaterial.addChild(elmgf);
         }
 
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.H)) {
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.LC)) {
           // Creating element "LC" comprimento caracteristico
           OMElement elmgf = fac.createOMElement("LC", Persistence.getOmNs());
-          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.LC))));
           elmMaterial.addChild(elmgf);
         }
 

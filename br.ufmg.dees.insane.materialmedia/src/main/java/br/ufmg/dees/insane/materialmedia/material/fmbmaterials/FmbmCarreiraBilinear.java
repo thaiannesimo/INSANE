@@ -71,7 +71,7 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
@@ -85,7 +85,7 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double eut = et + (2.0 * gf) / (ft * h);
     double x = 0.0;
 
@@ -132,7 +132,7 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double eut = et + (2.0 * gf) / (ft * h);
     double x = 0.0;
 
@@ -181,7 +181,7 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double eut = et + (2.0 * gf) / (ft * h);
     double x = 0;
 
@@ -227,7 +227,7 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double eut = et + (2.0 * gf) / (ft * h);
     double x = 0.0;
 

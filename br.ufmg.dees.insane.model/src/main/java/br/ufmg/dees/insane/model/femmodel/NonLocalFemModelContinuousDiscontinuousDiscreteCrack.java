@@ -208,11 +208,10 @@ private int propagDirection = 1;
     	erosionDataManager.init();
     	this.setErosionDataManager(erosionDataManager);
     }
-    if(this.getMaterialPropertiesDrawDataManager().isMaterialPropertiesDrawIsEnable()) {//subir isso para o model
+    /*if(this.getMaterialPropertiesDrawDataManager().isMaterialPropertiesDrawIsEnable()) {//subir isso para o model
     	this.getMaterialPropertiesDrawDataManager().setModel(this);
     	this.getMaterialPropertiesDrawDataManager().init();
-    }
-
+    }*/
   }
   
   public void startCrackTipsNodes() {

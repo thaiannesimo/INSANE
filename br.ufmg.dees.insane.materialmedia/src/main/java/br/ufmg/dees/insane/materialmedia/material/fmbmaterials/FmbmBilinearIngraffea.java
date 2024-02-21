@@ -69,7 +69,7 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, h);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, h);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
@@ -81,7 +81,7 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double ec = fc / e0;
@@ -137,7 +137,7 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double ec = fc / e0;
@@ -191,7 +191,7 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double ec = fc / e0;
@@ -236,7 +236,7 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double ec = fc / e0;

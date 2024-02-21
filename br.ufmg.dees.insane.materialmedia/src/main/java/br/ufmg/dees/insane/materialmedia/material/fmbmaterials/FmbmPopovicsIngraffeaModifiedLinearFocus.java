@@ -74,7 +74,7 @@ public class FmbmPopovicsIngraffeaModifiedLinearFocus extends FractureMechanicsB
     this.setMaterialValues(new HashMap<String, Double>(10));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.LC, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
@@ -132,7 +132,7 @@ public class FmbmPopovicsIngraffeaModifiedLinearFocus extends FractureMechanicsB
       double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
       double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-      double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+      double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
       double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
       double et = ft / e0;
       double kIngraffea = (h * ft) / gf;
@@ -159,7 +159,7 @@ public class FmbmPopovicsIngraffeaModifiedLinearFocus extends FractureMechanicsB
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
     double kSigma = 1 / kRef;
     double kEps = bethaRef;
@@ -300,7 +300,7 @@ public class FmbmPopovicsIngraffeaModifiedLinearFocus extends FractureMechanicsB
     //double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.LC).doubleValue();
     double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
     double et = ft / e0;
     double kIngraffea = (h * ft) / gf;

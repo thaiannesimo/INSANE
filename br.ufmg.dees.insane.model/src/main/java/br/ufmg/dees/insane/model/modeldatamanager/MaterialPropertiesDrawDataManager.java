@@ -40,9 +40,9 @@ public class MaterialPropertiesDrawDataManager extends ModelDataManager implemen
 		  while (materialList.hasNext()) {
 			  Material mat = materialList.next();
 			  HashMap<String, double[]> parameters = parameterLimits.get(aux); 
-			  String[] keys = (String[]) parameters.keySet().toArray();
+			  Object[] keys = parameters.keySet().toArray();
 			  for(int i = 0; i < keys.length ;i++) {
-				  String currentKey = keys[i];
+				  String currentKey = (String) keys[i];
 				  double[] limits = parameters.get(currentKey);
 				  double min = limits[0];
 				  double max = limits[1];

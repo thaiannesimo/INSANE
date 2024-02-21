@@ -302,7 +302,7 @@ public class MaterialSelector {
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
     model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.E0, de);
     model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.GF, params[0]);
-    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.H, params[1]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.LC, params[1]);
     model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.BTH, params[2]);
     model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.F_C, params[3]);
     model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.F_T, params[4]);
