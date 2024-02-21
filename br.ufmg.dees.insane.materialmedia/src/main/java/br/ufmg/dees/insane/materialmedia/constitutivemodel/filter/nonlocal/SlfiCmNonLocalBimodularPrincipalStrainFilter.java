@@ -104,16 +104,16 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
     if (fInvariant >= 0) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
       if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(eqvs));
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T,eqvs);
       } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(preMaxStrain));
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, preMaxStrain);
       }
     } else if (fInvariant < 0) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
       if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, eqvs);
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(eqvs));
       } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, preMaxStrain);
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(preMaxStrain));
       }
     }
 
