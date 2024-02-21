@@ -190,6 +190,7 @@ public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     double k = (h * ft) / gf;
     double x = 0.0;
     double et = ft / e0;
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
 
     double kc;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
