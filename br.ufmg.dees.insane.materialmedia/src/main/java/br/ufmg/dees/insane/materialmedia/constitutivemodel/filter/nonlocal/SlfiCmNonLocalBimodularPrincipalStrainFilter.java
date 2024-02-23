@@ -71,13 +71,6 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
-
-//    IVector active_principalStrains = new IVector(e.getSize());
-//    active_principalStrains.addElement(0, strainEigenvalues.getValue(1, 1));
-//    active_principalStrains.addElement(1, strainEigenvalues.getValue(2, 2));
-//    IMatrix aux = am.getInternalVariablesTensor(active_principalStrains, mat.getPs());
-//    strainEigenvalues.setTensor(aux);
-
     cv.put(UnifiedConstitutiveModelFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
     IMatrix eigenvectors = new IMatrix(3, 3);
@@ -85,6 +78,14 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
     eigenvectors.transpose();
     cv.put(UnifiedConstitutiveModelFilter.STRAIN_EIGENVECTORS, eigenvectors);
 
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+    cv.put(SlfiCmBimodularPrincipalStrainFilter.STRESS_TENSOR_TRIAL, stress);
+
+    Tensor principalStress = new Tensor(2);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+    cv.put(SlfiCmBimodularPrincipalStrainFilter.STRESS_EIGENVALUES, principalStress);
+    
     double fInvariant = strainTensor.trace();
     cv.put(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT, fInvariant);
 
@@ -96,24 +97,28 @@ public class SlfiCmNonLocalBimodularPrincipalStrainFilter extends SlfiCmBimodula
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
-
+    
     double eqvs =(Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
     double fInvariant = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT);
 
+    Tensor principalStress =  (Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRESS_EIGENVALUES);
+    double s1 = principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
+
     // Computing the historical variable.
-    if (fInvariant >= 0) {
-      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
-      if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T,eqvs);
-      } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, preMaxStrain);
-      }
-    } else if (fInvariant < 0) {
+    if (s1 <= tol & s2 <= tol) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
       if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
         cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(eqvs));
       } else {
         cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(preMaxStrain));
+      }
+    } else {
+      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
+      if (preMaxStrain <= eqvs) {
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(eqvs));
+      } else {
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(preMaxStrain));
       }
     }
 

@@ -54,6 +54,9 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
   public static final String KAPPA_T = "KAPPA_T";
 
   public static final String F_INVARIANT = "F_INVARIANT";
+  
+  public static final String STRESS_TENSOR_TRIAL = "STRESS_TENSOR_TRIAL";
+  public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 
   protected double tol = 0.000000001;
 
@@ -74,7 +77,7 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double eqvs = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
-    Tensor strainEigenvalues = ((Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRAIN_EIGENVALUES));
+    //Tensor strainEigenvalues = ((Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRAIN_EIGENVALUES));
     IMatrix eigenVectors = (IMatrix) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRAIN_EIGENVECTORS);
     Tensor n = new Tensor(2);
     if (Math.abs(eqvs) != 0) {
@@ -105,44 +108,54 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
    * @param strainTensor strain.
    * @return eqv strain.
    */
-  protected double getEquivalentStrain(Tensor strainTensor, HashMap<Object, Object> cv) {
+  protected double getEquivalentStrain(Tensor strainEingenValueTensor, HashMap<Object, Object> cv) {
+    Tensor strainEingenValue =  strainEingenValueTensor;
+    double e1 =  strainEingenValue.getValue(1, 1);
+    double e2 = strainEingenValue.getValue(2, 2);
+    
+    Tensor principalStress =  (Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRESS_EIGENVALUES);
+    double s1 =  principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
+
     double equivalenteStrain = 0.0;
-
-    Tensor principalStrains = new Tensor(2);
-    principalStrains = (Tensor) cv.get(UnifiedConstitutiveModelFilter.STRAIN_EIGENVALUES);
-    double e1 = principalStrains.getValue(1, 1);
-    double e2 = principalStrains.getValue(2, 2);
-
-    if (e1 >= -tol & e2 >= -tol) {
-      if (e1 > e2) {
+    if (s1 >= -tol & s2 >= -tol) {
+      if (s1 > s2) {
         equivalenteStrain = e1;
       } else {
         equivalenteStrain = e2;
       }
-    } else if (e1 <= tol & e2 <= tol) {
-      if (Math.abs(e1) > Math.abs(e2)) {
+    } else if (s1 <= tol & s2 <= tol) {
+      if (Math.abs(s1) > Math.abs(s2)) {
         equivalenteStrain = e1;
       } else {
         equivalenteStrain = e2;
       }
     } else {
-      double fInvariant = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT);
-
-      if (fInvariant >= 0 & e1 >= 0) {
+//      double fInvariant = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT);
+//
+//      if (fInvariant >= 0 & s1 >= 0) {
+//        equivalenteStrain = e1;
+//      }
+//
+//      if (fInvariant >= 0 & s2 >= 0) {
+//        equivalenteStrain = e2;
+//      }
+//
+//      if (fInvariant < 0 & s1 < 0) {
+//        equivalenteStrain = e1;
+//      }
+//
+//      if (fInvariant < 0 & s2 < 0) {
+//        equivalenteStrain = e2;
+//      }
+      
+      if(s1>=0) {
         equivalenteStrain = e1;
       }
-
-      if (fInvariant >= 0 & e2 >= 0) {
+      if(s2>=0) {
         equivalenteStrain = e2;
       }
-
-      if (fInvariant < 0 & e1 < 0) {
-        equivalenteStrain = e1;
-      }
-
-      if (fInvariant < 0 & e2 < 0) {
-        equivalenteStrain = e2;
-      }
+      
     }
 
     return equivalenteStrain;
@@ -177,26 +190,54 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
     eigenvectors.transpose();
     cv.put(UnifiedConstitutiveModelFilter.STRAIN_EIGENVECTORS, eigenvectors);
 
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+    cv.put(SlfiCmBimodularPrincipalStrainFilter.STRESS_TENSOR_TRIAL, stress);
+
+    Tensor principalStress = new Tensor(2);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+    cv.put(SlfiCmBimodularPrincipalStrainFilter.STRESS_EIGENVALUES, principalStress);
+    
     double fInvariant = strainTensor.trace();
     cv.put(SlfiCmBimodularPrincipalStrainFilter.F_INVARIANT, fInvariant);
 
     double eqvs = this.getEquivalentStrain(strainEigenvalues, cv);
     cv.put(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN, eqvs);
 
+    // // Computing the historical variable.
+    // if (fInvariant >= 0) {
+    // double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
+    // if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+    // cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, eqvs);
+    // } else {
+    // cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, preMaxStrain);
+    // }
+    // } else if (fInvariant < 0) {
+    // double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
+    // if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
+    // cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, eqvs);
+    // } else {
+    // cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, preMaxStrain);
+    // }
+    // }
+    
+    double s1 = principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
+
     // Computing the historical variable.
-    if (fInvariant >= 0) {
-      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
-      if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, eqvs);
-      } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, preMaxStrain);
-      }
-    } else if (fInvariant < 0) {
+    if (s1 <= tol & s2 <= tol) {
       double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C);
       if (Math.abs(preMaxStrain) <= Math.abs(eqvs)) {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, eqvs);
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(eqvs));
       } else {
-        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, preMaxStrain);
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, Math.abs(preMaxStrain));
+      }
+    } else {
+      double preMaxStrain = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
+      if (preMaxStrain <= eqvs) {
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(eqvs));
+      } else {
+        cv.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, Math.abs(preMaxStrain));
       }
     }
 
@@ -214,7 +255,7 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous, double fInvariant) {
+  protected void unLoadLaw1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous, double fInvariant) {
     double curEqvStrain = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
     double curSDamage = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.TDAMAGE);
@@ -290,7 +331,7 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
 
     double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
-    consVar[1] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
+    consVar[1] = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
@@ -308,18 +349,17 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous, double fInvariant) {
+  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous, double fInvariant) {
     double curEqvStrain = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN);
     double curSDamage = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.TDAMAGE);
     double prevSDamage = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.SDAMAGE);
 
-    Tensor principalStrain = new Tensor(2);
-    principalStrain = (Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRAIN_EIGENVALUES);
-    double e1 = principalStrain.getValue(1, 1);
-    double e2 = principalStrain.getValue(2, 2);
+    Tensor principalStress =  (Tensor) cv.get(SlfiCmBimodularPrincipalStrainFilter.STRESS_EIGENVALUES);
+    double s1 = principalStress.getValue(1, 1);
+    double s2 = principalStress.getValue(2, 2);
 
-    if (e1 >= -tol & e2 >= -tol) {
+    if (s1 >= -tol & s2 >= -tol) {
       double k0 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
       double kcur = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
       double kprev = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
@@ -349,27 +389,35 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
       }
       cv.put(SlfiCmBimodularPrincipalStrainFilter.LOADING_FUNCTION, f);
 
-    } else if (e1 <= tol & e2 <= tol) {
+    } else if (s1 <= tol & s2 <= tol) {
       double k0 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
       double kcur = Math.abs((Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C));
       double kprev = Math.abs((Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C));
 
       double f = Math.abs(curEqvStrain) - kcur;
       double kp = kcur - kprev;
-      double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
-      if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
+      double fp = f -  ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+      
+      if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && (fp > 0.0 || Math.abs(fp) < tol) && Math.abs(kcur - k0) < tol)  {
+      //if (f <= tol && Math.abs(kp) <= tol && Math.abs(fp) < tol && Math.abs(kcur - k0) <= tol) {
         // Elastic behavior
-        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(curEqvStrain);
+        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage( curEqvStrain);
         curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(curEqvStrain);
-      } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
+      } 
+      else if ((Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol) || (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0)) {
+      //else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
         // Loading with damage
         curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(curEqvStrain);
         curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(curEqvStrain);
-      } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
+      } 
+      else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
+      //else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
         // Unloading
         curSDamage = prevSDamage;
         curTDamage = prevSDamage;
-      } else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
+      } 
+      else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
+     // else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
         // Reloading
         curSDamage = prevSDamage;
         curTDamage = prevSDamage;
@@ -390,17 +438,17 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
       double kcur = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
       double kprev = (Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T);
 
-      double f = curEqvStrain - kcur;
+      double f = Math.abs(curEqvStrain) - kcur;
       double kp = kcur - kprev;
       double fp = f - ((Double) previous.get(SlfiCmBimodularPrincipalStrainFilter.LOADING_FUNCTION));
       if (f <= tol && Math.abs(kp) <= tol && fp >= -tol && Math.abs(kcur - k0) <= tol) {
         // Elastic behavior
-        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(curEqvStrain);
-        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(curEqvStrain);
+        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(Math.abs(curEqvStrain));
+        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(Math.abs(curEqvStrain));
       } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
         // Loading with damage
-        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(curEqvStrain);
-        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(curEqvStrain);
+        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(Math.abs(curEqvStrain));
+        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(Math.abs(curEqvStrain));
       } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
         // Unloading
         curSDamage = prevSDamage;
@@ -410,8 +458,8 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
         curSDamage = prevSDamage;
         curTDamage = prevSDamage;
       } else {
-        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(curEqvStrain);
-        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(curEqvStrain);
+        curSDamage = ((FractureMechanicsBasedMaterials) mat).getDamage(Math.abs(curEqvStrain));
+        curTDamage = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(Math.abs(curEqvStrain));
       }
       cv.put(SlfiCmBimodularPrincipalStrainFilter.LOADING_FUNCTION, f);
 
@@ -422,7 +470,7 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
 
     double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
-    consVar[1] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
+    consVar[1] = (Double) cv.get(SlfiCmBimodularPrincipalStrainFilter.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
@@ -438,8 +486,8 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[2];
-    labels[0] = SlfiCmDeVree.EQUIVALENT_STRAIN;
-    labels[1] = SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL;
+    labels[0] = SlfiCmBimodularPrincipalStrainFilter.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmBimodularPrincipalStrainFilter.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
@@ -449,18 +497,18 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
    */
   public String[] getDamageVariablesLabels() {
     String[] labels = new String[1];
-    labels[0] = SlfiCmSiDamageMazars.SDAMAGE;
+    labels[0] = SlfiCmBimodularPrincipalStrainFilter.SDAMAGE;
     return labels;
   }
 
   @Override
   public int getNumberOfPreviousVariables() {
-    return 0;
+    return 8;
   }
 
   @Override
   public int getNumberOfVariables() {
-    return 0;
+    return 15;
   }
 
   @Override
@@ -469,12 +517,12 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
     previous.put(SlfiCmBimodularPrincipalStrainFilter.SDAMAGE, 0.0);
     previous.put(SlfiCmBimodularPrincipalStrainFilter.TDAMAGE, 0.0);
     previous.put(SlfiCmBimodularPrincipalStrainFilter.DAMAGE_CRACK, 0.0);
-
-    previous.put(SlfiCmBimodularPrincipalStrainFilter.LOADING_FUNCTION, 0.0);
+    
     // double k0 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     // previous.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA, k0);
     previous.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_T, ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
     previous.put(SlfiCmBimodularPrincipalStrainFilter.KAPPA_C, ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+    previous.put(SlfiCmBimodularPrincipalStrainFilter.LOADING_FUNCTION, -((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
 
     previous.put(SlfiCmBimodularPrincipalStrainFilter.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
