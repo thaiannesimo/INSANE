@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GeneralizedContinuum;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -513,7 +514,7 @@ public class VtkWriter {
       writerTopoDebug.Delete();
       
    // Write vtk files in case of 2D analysis
-    } else if (analysisModel instanceof Plane) {
+    } else if (analysisModel instanceof Plane || analysisModel instanceof GeneralizedContinuum) {
       vtkPolyData femPolyData = new vtkPolyData();
       femPolyData.SetPoints(this.nodesList);
       femPolyData.SetPolys(this.elementsList);

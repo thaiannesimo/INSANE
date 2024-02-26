@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import br.ufmg.dees.insane.analysismodel.GeneralizedContinuum;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
@@ -194,7 +195,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
        * smoothing domain for phase field constitutive models.
        */
       
-			if (this.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree) {
+			if (this.getGlobalAnalysisModel() instanceof PlaneStressPhaseFieldStaggeredSolverMeshfree || this.getGlobalAnalysisModel() instanceof PlaneStrainPhaseFieldStaggeredSolverMeshfree || this.getGlobalAnalysisModel() instanceof GeneralizedContinuum) {
 			  IMatrix centralShape = shapeFunction.getShapeFunction(
         degeneration.getRepresentation().getCartesianCoords(), 
           ((SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
