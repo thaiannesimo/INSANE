@@ -141,7 +141,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Adds the initial notch for the first crack propagation step:
     if (this.stepNumber == 0) {
-      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+//      ((LocalSetuperGfem) localSetuper).addInitialNotch();
 
     } else if (this.stepNumber != 0) {
       // Adds all the crack segments for the current propagation step:
@@ -150,14 +150,14 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    sendMessage();
+//    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
-    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
-    this.allkI.add(sifsFirstCycle.get(0));
-    this.allkII.add(sifsFirstCycle.get(1));
-    System.out.println(
-        "kI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(0));
+//    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
+//    this.allkI.add(sifsFirstCycle.get(0));
+//    this.allkII.add(sifsFirstCycle.get(1));
+//    System.out.println(
+//        "kI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(0));
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();

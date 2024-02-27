@@ -320,7 +320,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
       for (Element localElement : localModel.getElementsList()) {
 
-        for (Element globalElement : this.getGlobalElementsForLocalModelIrregularMesh()) {
+        for (Element globalElement : this.getGlobalElementsForLocalModel()) {
           int cont = 0;
 
           ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();

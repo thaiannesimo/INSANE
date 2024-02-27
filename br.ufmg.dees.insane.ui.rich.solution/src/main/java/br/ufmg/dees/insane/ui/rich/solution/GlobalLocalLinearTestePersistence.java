@@ -3,13 +3,16 @@ package br.ufmg.dees.insane.ui.rich.solution;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
@@ -22,11 +25,11 @@ import java.util.ArrayList;
 public class GlobalLocalLinearTestePersistence {
 
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalLinearNotNestedIntegration";
-  static String globalSetUpType = "GlobalSetuperGfem2";
+  static String glsmType = "GlobalLocalLinearSimulationManager";
+  static String globalSetUpType = "GlobalSetuperGfem";
 
-  static String localSetUpType = "LocalSetuperGfem2";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosLinear";
+  static String localSetUpType = "LocalSetuperGfem";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -48,22 +51,17 @@ public class GlobalLocalLinearTestePersistence {
    * checking what needs to be checked.
    * 
    * @param args string
+   * @throws Exception 
    */
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
     // The class test
     GlobalLocalLinearTestePersistence smTest = new GlobalLocalLinearTestePersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
 
-    // Configuring persistence
-    String path = System.getProperty("user.home") + File.separator + "InsaneSimulations";
-    p.setPath(path);
-    p.setModel(smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel());
-    p.getModel().addObserver(p);
-    p.setSolution(smTest.simulationManager.getGlobalSolution());
-
-    // Setei o datamanager na persistencia
+    // // Configuring persistence
     p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+
     // Running tests
     smTest.testGlobalLocal();
   }
@@ -81,60 +79,52 @@ public class GlobalLocalLinearTestePersistence {
     simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-    // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(2.0, 1.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(0.5);
-    simulationManager.setLocalProblemWidth(0.5);
+    // BEGIN Local Model properties
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(2.0, 8.0, 0.0)); 
+    simulationManager.setLocalProblemHeight(2.0);
+    simulationManager.setLocalProblemWidth(4.0);
     simulationManager.setDivisionsNumber(1);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setMeshRefinementType(TransfiniteMapping.class.getSimpleName());
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
-    // AnalysisModel
+ // AnalysisModel
     AnalysisModel am = new GFemPlaneStress();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GFemParametric();
     simulationManager.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
-    ConstitutiveModel cm = ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel());
+    ConstitutiveModel cm = new LinearElasticConstModel();
     simulationManager.setLocalConstitutiveModel(cm);
 
-    // Pega o material do global
-    Material mat = this.global.getMaterialsList().get(0);
+    // Material
+    Material mat = global.getMaterialsList().get(0);
+    simulationManager.setLocalMaterial(mat);
 
     // Degenerations
-    GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
+    PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
-    deg.setOriginalLabel("dMatrix");
+    deg.setOriginalLabel("deg");
+    deg.setLabel("deg");
     simulationManager.setLocalDegeneration(deg);
 
     // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
     simulationManager.setLocalEnrichmentsList(enrichList);
 
-    // SimilationManager - GlobalLocalLinearNotNestedIntegration
+    // SimilationManager - GlobalLocalLinear
     simulationManager.setGlobalSolverType(1);
     simulationManager.setLocalSolverType(1);
+    
+    // END Local Model properties
 
   } // end setUp
 

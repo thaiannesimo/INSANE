@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Gabriela\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\OneDrive\\Documentos\\ArquivoDeEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -125,24 +125,24 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    EnrichmentType enrich = new PolynomialEnrichment();
-    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-    enrichmentParametersX.add(1);
-    enrichmentParametersX.add(0);
-
-    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(1);
-
-    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-
-    enrich.setEnrichmentParameterX(enrichmentParametersX);
-    enrich.setEnrichmentParameterY(enrichmentParametersY);
-    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-
-    enrichList.add(enrich);
+//    EnrichmentType enrich = new PolynomialEnrichment();
+//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//    enrichmentParametersX.add(1);
+//    enrichmentParametersX.add(0);
+//
+//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//    enrichmentParametersY.add(0);
+//    enrichmentParametersY.add(1);
+//
+//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//    enrichmentParametersZ.add(0);
+//    enrichmentParametersZ.add(0);
+//
+//    enrich.setEnrichmentParameterX(enrichmentParametersX);
+//    enrich.setEnrichmentParameterY(enrichmentParametersY);
+//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//
+//    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -154,17 +154,17 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.43301270, 0.25, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.52359878;
+    double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(-0.43301270, -0.25, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.45, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.66519143;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;

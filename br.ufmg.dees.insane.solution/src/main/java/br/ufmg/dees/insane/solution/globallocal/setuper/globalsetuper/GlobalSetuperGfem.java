@@ -28,18 +28,14 @@ import java.util.ListIterator;
 /**
  * This class prepares (sets-up) a particularly GFEM model, known as global
  * model, in the so-called Global-Local Analysis.
- * 
  * <p>
  * Different methods are called for the first and third stages of Global-Local
  * Analysis.
- * 
  * <p>
  * *NOTE*: Works only for two-dimensional problems.
  *
  * @see GlobalSetuper
- * 
  * @author Humberto Monteiro and Gabriela Fonseca
- *
  */
 public class GlobalSetuperGfem extends GlobalSetuper {
 
@@ -80,7 +76,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * first stage of Global-Local analysis. Each global element is defined as his
    * own local element.
    * 
-   * 
    * @author Gabriela Fonseca
    */
   public void setLocalElementsStage1() {
@@ -100,7 +95,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * third stage of Global-Local analysis. If the global element has local
    * elements associated with it, the global element is no longer defined as his
    * own local element.
-   * 
    * <p>
    * *NOTE*: This method does not consider the possibility of overlapping local
    * problems.
@@ -123,7 +117,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           if (globalElement.getLabel().equals(global.getLabel())) {
             cont++;
             localElements.add(localElement);
-            global.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
 
           }
         }
@@ -131,9 +124,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       }
       if (cont == 0) {
         localElements.add(global);
-        global.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
 
       }
+      global.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
 
     }
 
@@ -142,12 +135,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   /**
    * Returns the global nodes to be enriched with the Global-Local enrichement
    * function.
-   * 
    * <p>
    * *NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
    * @author Gabriela Fonseca
-   * 
    */
   public void getAllEnrichedGlobalNodes() {
 
@@ -159,19 +150,16 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-      if (simulationManager.getClass().getSimpleName()
-          .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+      if (simulationManager.getClass().getSimpleName().equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
 
-        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-            .getLocalProblemPolygonCrackPropagation();
+        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygonCrackPropagation();
 
       } else {
 
         polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
       }
 
-      ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-          .getGlobalElementsForLocalModel();
+      ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getGlobalElementsForLocalModel();
 
       for (Element globalElement : globalElementsForLocalModel) {
 
@@ -218,7 +206,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   /**
    * Creates two additional degrees of freedom for the global nodes enriched
    * with the Global-Local enrichment function.
-   * 
    * <p>
    * *NOTE*: Works only for two-dimensional models.
    * 
@@ -290,13 +277,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
           // Nodal Loads
 
-          for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList()
-              .size(); j++) {
-            if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues()
-                .containsKey(globalNode)) {
+          for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().size(); j++) {
+            if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(globalNode)) {
               for (int k = 0; k < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); k++) {
-                simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues()
-                    .get(globalNode).addPointValue(0.0);
+                simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().get(globalNode).addPointValue(0.0);
               }
             }
           }
@@ -312,12 +296,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * nodal displacements - @see eraseGlobalLocalDofs().
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
    */
   public void eraseGlobalLocalDofs2() {
 
-    GFemElement e = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()
-        .get(0);
+    GFemElement e = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
 
@@ -325,10 +307,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       ArrayList<Node> globalEnrichedNodes = simulationManager.getGlobalEnrichedNodes();
 
       for (int j = 0; j < globalEnrichedNodes.size(); j++) {
-        if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(i).getLabel()
-            .equals(globalEnrichedNodes.get(j).getLabel())) {
-          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel()
-              .getNode(globalEnrichedNodes.get(j).getLabel());
+        if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(i).getLabel().equals(globalEnrichedNodes.get(j).getLabel())) {
+          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNodes.get(j).getLabel());
 
           // Storing the enrichment matrix:
 
@@ -337,14 +317,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
           GFemElement auxElemGlobal = null;
           boolean stop = false;
-          for (int k = 0; k < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()
-              .size(); k++) {
-            for (int l = 0; l < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k)
-                .getIncidence().size(); l++) {
-              if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k).getIncidence()
-                  .get(l).getNode().equals(currentNode)) {
-                auxElemGlobal = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel()
-                    .getElementsList().get(k);
+          for (int k = 0; k < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().size(); k++) {
+            for (int l = 0; l < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k).getIncidence().size(); l++) {
+              if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k).getIncidence().get(l).getNode().equals(currentNode)) {
+                auxElemGlobal = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k);
                 stop = true;
                 break;
               }
@@ -354,8 +330,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             }
           }
 
-          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal
-              .getElementValues(GFemElement.LOCAL_ELEMENTS)).listIterator();
+          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues(GFemElement.LOCAL_ELEMENTS)).listIterator();
           stop = false;
           GFemElement auxElement = null;
           do {
@@ -364,8 +339,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
               double x = currentNode.getCoords()[0];
               double y = currentNode.getCoords()[1];
               double z = currentNode.getCoords()[2];
-              if (auxElement.getIncidence().get(k).getNode().getCoords()[0] == x
-                  && auxElement.getIncidence().get(k).getNode().getCoords()[1] == y
+              if (auxElement.getIncidence().get(k).getNode().getCoords()[0] == x && auxElement.getIncidence().get(k).getNode().getCoords()[1] == y
                   && auxElement.getIncidence().get(k).getNode().getCoords()[2] == z) {
                 stop = true;
                 break;
@@ -400,15 +374,13 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
               double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
               // nodal enriched displacement
-              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
               double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               stateVariable.addDoublePointValue(0, finalNodalDisp);
 
               // 2nd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
               stateVariable.addDoublePointValue(1, finalNodalDisp);
 
@@ -432,22 +404,19 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
               double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
               // nodal enriched displacement
-              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 3);
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
               double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               stateVariable.addDoublePointValue(0, finalNodalDisp);
 
               // 2nd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
               stateVariable.addDoublePointValue(1, finalNodalDisp);
 
               // 3rd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
               stateVariable.addDoublePointValue(2, finalNodalDisp);
 
@@ -474,8 +443,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
               newDofLabel.addPointValue(dof1);
               newDofLabel.addPointValue(dof2);
               for (int k = 2; k < numberOfNodalDofLabels; k++) {
-                if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1")
-                    && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
+                if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1") && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
                   newDofLabel.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
                 }
               }
@@ -484,21 +452,18 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
               double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
               // nodal enriched displacement
-              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
               double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               stateVariable.addDoublePointValue(0, finalNodalDisp);
 
               // 2nd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
               stateVariable.addDoublePointValue(1, finalNodalDisp);
 
               for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-                stateVariable.addDoublePointValue(k,
-                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               }
 
               currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
@@ -519,8 +484,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
               newDofLabel.addPointValue(dof2);
               newDofLabel.addPointValue(dof3);
               for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1")
-                    && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")
+                if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1") && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")
                     && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl3")) {
                   newDofLabel.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
                 }
@@ -529,28 +493,24 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
               double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
               // nodal enriched displacement
-              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 3);
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
               double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               stateVariable.addDoublePointValue(0, finalNodalDisp);
 
               // 2nd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
               stateVariable.addDoublePointValue(1, finalNodalDisp);
 
               // 3rd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
               stateVariable.addDoublePointValue(2, finalNodalDisp);
 
               for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
-                stateVariable.addDoublePointValue(k,
-                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
               }
 
               currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
@@ -565,8 +525,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
             ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
             for (int k = 0; k < numberOfEnrichTypes; k++) {
-              if (!enrichmentArray.get(k).getLabel().equals(GlobalLocalEnrichment.class.getSimpleName())
-                  && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
+              if (!enrichmentArray.get(k).getLabel().equals(GlobalLocalEnrichment.class.getSimpleName()) && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
                 newEnrichmentArray.add(enrichmentArray.get(k));
               }
             }
@@ -582,7 +541,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * at the point of interest "b".
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
-   * 
    * @param b Cartesian coordinates of the point of interest.
    * @param e The element.
    * @return IVector containing the displacements.
@@ -627,7 +585,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   /**
    * Erases the additional degreees of freedom for the global nodes enriched
    * with the Global-Local enrichment function.
-   * 
    * <p>
    * This method must be called before the start of a new Global-Local cycle.
    * 
@@ -642,8 +599,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       for (Node globalEnrichedNode : globalEnrichedNodes) {
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
-          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel()
-              .getNode(globalEnrichedNode.getLabel());
+          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNode.getLabel());
 
           ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
           int numberOfEnrichTypes = enrichmentArray.size();
@@ -693,8 +649,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             newDofLabel.addPointValue(dof2);
 
             for (int k = 2; k < numberOfNodalDofLabels; k++) {
-              if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1")
-                  && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
+              if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1") && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
                 newDofLabel.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
               }
             }
@@ -710,8 +665,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             ;
 
             for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-              stateVariable.addDoublePointValue(k,
-                  currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
             }
 
             currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
@@ -782,7 +736,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * of Global-Local analysis.
    * 
    * @author Gabriela Fonseca
-   *
    */
   public void setStep3() {
 
@@ -823,7 +776,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * of Global-Local analysis.
    * 
    * @author Gabriela Fonseca
-   *
    */
   public void setStep2() {
 
@@ -869,13 +821,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * evaluated at the point of interest using not nested integration.
    * 
    * @author Phillipe Alves - modified by Larissa Novelli
-   * 
    * @param coords Coordinates of the point where the displacements will be
    *          evaluated.
-   * 
    * @param localElement The local element from with the displacementes are
    *          taken.
-   * 
    * @return displacement A displacement vector.
    */
   public IVector giveMeDisplacement2(double[] coords, Element localElement) {
@@ -902,15 +851,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * node.
    * 
    * @author Larissa Novelli
-   * 
    * @param globalNode Global node.
-   * 
    * @return displacement A displacement vector.
    */
   public IVector getLocalDisplacementsOfGlobalNode(Node globalNode) {
 
-    ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager()
-        .getLocalElementsOfGlobalNode(globalNode);
+    ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager().getLocalElementsOfGlobalNode(globalNode);
     Element localElement = localElements.get(0);
     IVector displacement = giveMeDisplacement2(globalNode.getCoords(), localElement);
 
@@ -922,16 +868,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * = N*d + N*L*b, where L is the local displacement.
    * 
    * @author Larissa Novelli
-   * 
    * @param vector Not physical vector.
-   * 
    * @return v2 Physical Vector.
-   * 
    */
   public IVector getPhysicalVector(IVector vector) {
     ArrayList<Double> physicalV = new ArrayList<Double>();
-    ListIterator<Node> nodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()
-        .listIterator();
+    ListIterator<Node> nodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node globalNode = nodes.next();
 
@@ -977,15 +919,13 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
    * GlobalLocalDegeneration.
    * 
-   * 
    * @author Larissa Novelli
    */
   public void setLocalandGlobalElementInTheDegenerationGlobal() {
 
     for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
       for (Degeneration globalLocaldegeneration : globalElement.getDegenerations()) {
-        IVector nCgC = globalElement
-            .getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
+        IVector nCgC = globalElement.getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
         IPoint3d point = new IPoint3d();
         double x = nCgC.getElement(0);
         double y = nCgC.getElement(1);
@@ -993,16 +933,13 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         point.setX(x);
         point.setY(y);
         point.setZ(z);
-        ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager()
-            .getLocalElementsOfPoint3D(point);
+        ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager().getLocalElementsOfPoint3D(point);
         if (localElements.size() != 0) {
           Element localElement = localElements.get(0);
-          ((GlobalLocalDegeneration) globalLocaldegeneration)
-              .setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
+          ((GlobalLocalDegeneration) globalLocaldegeneration).setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
         }
 
-        ((GlobalLocalDegeneration) globalLocaldegeneration)
-            .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
+        ((GlobalLocalDegeneration) globalLocaldegeneration).setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
       }
     }
   }
@@ -1024,8 +961,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       ArrayList<Degeneration> degList = globalElement.getDegenerations();
       ArrayList<Degeneration> newDegList = new ArrayList<Degeneration>();
 
-      int numberDegOriginal = ((GFemElement) globalElement).getIntegrationOrder()[0]
-          * ((GFemElement) globalElement).getIntegrationOrder()[1];
+      int numberDegOriginal = ((GFemElement) globalElement).getIntegrationOrder()[0] * ((GFemElement) globalElement).getIntegrationOrder()[1];
       for (int i = 0; i < numberDegOriginal; i++) {
         newDegList.add(degList.get(i));
       }
