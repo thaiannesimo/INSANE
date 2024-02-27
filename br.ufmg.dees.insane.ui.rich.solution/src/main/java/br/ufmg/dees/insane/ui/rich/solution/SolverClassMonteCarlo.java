@@ -1,20 +1,12 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.PersistenceTxtFile;
-import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.persistence.PersistenceXyzPlotFile;
 import br.ufmg.dees.insane.ui.rich.solution.observers.ElementErosionObserver;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -53,148 +45,78 @@ public class SolverClassMonteCarlo extends SolverClass {
     Interface parent = this.getParent();
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-    	
-      
+
       for (int m = 1; m < p.getSolution().getNumberSamples() + 1; m++) {
-    	  
-    	  // creating new persistence for new processing
-    	  
-          PersistenceAsXml pMonteCarlo = new PersistenceAsXml();
-          
-          String savePath = p.getPath();
-          String saveName = p.getFileName();
-          
-          String aux3 = Integer.toString(m);
-          String aux4 = saveName.concat(" - MonteCarlo - " + aux3);
-          
-          pMonteCarlo.setPath(savePath);
-          pMonteCarlo.setSubPath(aux4);
-          pMonteCarlo.setFileName(aux4);
-          pMonteCarlo.fillInsaneFromFile(pMonteCarlo.getPath() + File.separator + saveName.concat(".xml"));
-          
-          //normal solver class now on
-      	
-          Assembler a = Assembler.AssemblerFactory.createInstance(pMonteCarlo.getModel(), pMonteCarlo.getSolution().getSolverType(), pMonteCarlo.getSolution().getClass().getSimpleName());
-          
-          ArrayList<Assembler> al = new ArrayList<Assembler>();
 
-          pMonteCarlo.setId("Main");
-          pMonteCarlo.init();
-          a.setModel(pMonteCarlo.getModel());
-          pMonteCarlo.getModel().addObserver(pMonteCarlo);
-          pMonteCarlo.getSolution().setAssembler(a);
+        // creating new persistence for new processing
 
-          
-          ElementErosionObserver eeObserver = new ElementErosionObserver();
-          pMonteCarlo.getSolution().addObserver(eeObserver);
-          
-          PersistenceTxtFile pTxt = new PersistenceTxtFile();  
-          
-          pTxt.setPath(pMonteCarlo.getPath());
-          pTxt.setFileName(pMonteCarlo.getFileName());
-          pTxt.setModel(pMonteCarlo.getModel());
-          pTxt.getModel().addObserver(pTxt);
-          pTxt.setSolution(pMonteCarlo.getSolution());
-          
-          // Reading Local Models from file (local models files may be located at
-          // the same folder where Global Model is located)
-          // Local Models are: Global model name + "local name read at global model
-          // file "
-          if (pMonteCarlo.getSolution() instanceof GlobalLocal) {
+        PersistenceAsXml pMonteCarlo = new PersistenceAsXml();
 
-            // directory where is located the global Model
-            String globalPath = ((GlobalLocal) pMonteCarlo.getSolution()).getGlobalPath();
-            String s = globalPath.replace(".xml", "");
+        String savePath = p.getPath();
+        String saveName = p.getFileName();
 
-            for (int i = 0; i < ((GlobalLocal) pMonteCarlo.getSolution()).getLocalPath().size(); i++) {
-              String currentLocalPath = s + ((GlobalLocal) pMonteCarlo.getSolution()).getLocalPath().get(i) + ".xml";
+        String aux3 = Integer.toString(m);
+        String aux4 = saveName.concat("-MonteCarlo-" + aux3);
 
-              File file = new File(currentLocalPath);
+        pMonteCarlo.setPath(savePath);
+        pMonteCarlo.setSubPath(aux4);
+        pMonteCarlo.setFileName(aux4);
+        pMonteCarlo.fillInsaneFromFile(pMonteCarlo.getPath() + File.separator + saveName.concat(".xml"));
 
-              PersistenceAsXml pl = new PersistenceAsXml();
-              pl.setId("local");
-              pl.setPath(pMonteCarlo.getPath());
-              pl.setSubPath(pMonteCarlo.getSubPath());
-              String aux2 = file.getName().replace(".xml", "");
-              pl.setFileName(aux2);
-              pl.fillInsaneFromFile(currentLocalPath);
+        // normal solver class now on
+        Assembler a = Assembler.AssemblerFactory.createInstance(pMonteCarlo.getModel(), pMonteCarlo.getSolution().getSolverType(), pMonteCarlo.getSolution().getClass().getSimpleName());
 
-              Assembler currentLocalAssembler;
+        pMonteCarlo.setId("Main");
+        pMonteCarlo.init();
+        a.setModel(pMonteCarlo.getModel());
+        pMonteCarlo.getModel().addObserver(pMonteCarlo);
+        pMonteCarlo.getSolution().setAssembler(a);
 
-              if (pl.getModel() instanceof XFemModel) {
-                currentLocalAssembler = new XFemAssembler();
-              } else if (pl.getModel() instanceof NonLocalFemModel) {
-                currentLocalAssembler = new NonLocalFemAssembler();
-              } else if (pl.getModel() instanceof GFemModel) {
-                if (pMonteCarlo.getSolution().getLocalSolverType().equals(SolverType.SuiteSparse) || pMonteCarlo.getSolution().getLocalSolverType().equals(SolverType.BabuskaSuiteSparse)) {
-                  currentLocalAssembler = new GFemAssemblerSparse();
-                } else {
-                  currentLocalAssembler = new GFemAssembler();
-                }
-              } else {
-                currentLocalAssembler = new FemAssembler();
-              }
+        ElementErosionObserver eeObserver = new ElementErosionObserver();
+        pMonteCarlo.getSolution().addObserver(eeObserver);
 
-              pl.init();
-              currentLocalAssembler.setModel(pl.getModel());
-              pl.getModel().addObserver(pl);
+        PersistenceTxtFile pTxt = new PersistenceTxtFile();
+        pTxt.setPath(pMonteCarlo.getPath());
+        pTxt.setFileName(pMonteCarlo.getFileName());
+        pTxt.setModel(pMonteCarlo.getModel());
+        pTxt.getModel().addObserver(pTxt);
+        pTxt.setSolution(pMonteCarlo.getSolution());
+        
+        
+        
+        PersistenceXyzPlotFile pXyPlot = new PersistenceXyzPlotFile();
+        pXyPlot.setPath(pMonteCarlo.getPath());
+        pXyPlot.setFileName(pMonteCarlo.getFileName());
+        pXyPlot.setModel(pMonteCarlo.getModel());
+        pXyPlot.getModel().addObserver(pXyPlot);
+        pXyPlot.setSolution(pMonteCarlo.getSolution());
 
-              // adding local name
-              pl.getModel().setLabel(((GlobalLocal) pMonteCarlo.getSolution()).getLocalPath().get(i));
+        Iterator<LoadCombination> it = pMonteCarlo.getModel().getLoadCombinationsList().iterator();
 
-              al.add(currentLocalAssembler);
+        while (it.hasNext()) {
+          LoadCombination loadCombination = it.next();
+          pMonteCarlo.getSolution().setLoadCombination(loadCombination);
 
-              // adding load and restraint combination from local element
-              Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
-
-              while (itl.hasNext()) {
-                LoadCombination loadCombination = itl.next();
-                ((GlobalLocal) pMonteCarlo.getSolution()).addLoadCombinationList(loadCombination);
-                Iterator<ValueCombination> ite;
-                ValueCombination restraintCombination;
-
-                // adding restraints (related with penalty method)
-                if ((pl.getModel() instanceof GFemModel)
-                    && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
-                  ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
-                  restraintCombination = ite.next();
-                } else {
-                  restraintCombination = null;
-                }
-                ((GlobalLocal) pMonteCarlo.getSolution()).addRestraintCombinationList(restraintCombination);
-              }
-              // finish adding load and restraint
-            }
-            ((GlobalLocal) pMonteCarlo.getSolution()).setLocalAssemblerList(al);
+          // applying penalty method (only in GFemModel)
+          if ((pMonteCarlo.getModel() instanceof GFemModel) && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
+            Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
+            ValueCombination restraintCombination = ite.next();
+            pMonteCarlo.getSolution().setRestraintCombination(restraintCombination);
           }
 
-          Iterator<LoadCombination> it = pMonteCarlo.getModel().getLoadCombinationsList().iterator();
-
-          while (it.hasNext()) {
-            LoadCombination loadCombination = it.next();
-            pMonteCarlo.getSolution().setLoadCombination(loadCombination);
-
-            // applying penalty method (only in GFemModel)
-            if ((pMonteCarlo.getModel() instanceof GFemModel)
-                && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
-              Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
-              ValueCombination restraintCombination = ite.next();
-              pMonteCarlo.getSolution().setRestraintCombination(restraintCombination);
-            }
-
-            try {
-            	pMonteCarlo.getSolution().execute();
-            } catch (Exception e) {
-              e.printStackTrace();
-            }
+          try {
+            pMonteCarlo.getSolution().execute();
+            pXyPlot.fileLoadFactorVsDisplacementFootXYPlot();
+          } catch (Exception e) {
+            e.printStackTrace();
           }
+        }
 
-          
       }
+
     } catch (Exception e) {
       Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
-          bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
   }
 

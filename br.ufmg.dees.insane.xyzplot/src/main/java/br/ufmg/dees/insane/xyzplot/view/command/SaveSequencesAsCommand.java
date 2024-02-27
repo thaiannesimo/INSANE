@@ -42,10 +42,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is a implementation of the interface Command. Its unabled to undo
- * or redo. Its "execute" method verify the existence of a model, and if that is
- * one, it calls a file chooser to set the models name and the save routine is
- * called.
+ * This class is a implementation of the interface Command. Its unabled to undo or redo. Its "execute" method verify the existence of a model, and if
+ * that is one, it calls a file chooser to set the models name and the save routine is called.
  * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 05/07/2006
@@ -69,20 +67,17 @@ public class SaveSequencesAsCommand implements Command {
   }
 
   /**
-   * Saves the current model accordding to ModelState name. Prompts a dialog to
-   * choose another model name.
+   * Saves the current model accordding to ModelState name. Prompts a dialog to choose another model name.
    * 
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    this.parent = ((InternalInterfaceXyzPlot) (((InsaneInterface) parent.getOwner()).getDesktop())
-        .getSelectedFrame());
+    this.parent = ((InternalInterfaceXyzPlot) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
     if (this.parent instanceof InternalInterfaceXyzPlot) {
       if (this.parent.getPlotModel() != null) {
         validFile = false;
         while (!validFile) {
-          fileChooser
-              .setCurrentDirectory(new File((this.parent).getView().getViewState().getPath()));
+          fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewState().getPath()));
           fileChooser.setDialogTitle("Save as");
           int retVal = fileChooser.showSaveDialog(parent);
           if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -103,15 +98,12 @@ public class SaveSequencesAsCommand implements Command {
             }
             // Checks if the file exists
             if (fileChooser.getSelectedFile().exists()) {
-              if ((this.parent).getView().getViewState().getPath()
-                  .equals(fileChooser.getSelectedFile().getPath())) {
+              if ((this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
                 validFile = true;
               } else {
                 int value = 10;
-                value = JOptionPane.showConfirmDialog(parent,
-                    "File \"" + fileChooser.getSelectedFile().getPath()
-                        + "\" exists.\nDo you want to replace it?",
-                    "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
                 if (value == JOptionPane.YES_OPTION) {
                   validFile = true;
                 }
@@ -149,8 +141,7 @@ public class SaveSequencesAsCommand implements Command {
         System.out.print(exc);
 
         Toolkit.getDefaultToolkit().beep();
-        JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message",
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
       }
     }
   }

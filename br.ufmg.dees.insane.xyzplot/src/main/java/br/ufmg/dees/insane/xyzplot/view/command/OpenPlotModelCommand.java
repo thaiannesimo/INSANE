@@ -64,18 +64,56 @@ public class OpenPlotModelCommand implements Command {
       @Override
       public void run() {
         fileChooser.setFileFilter(filter);
+        fileChooser.setMultiSelectionEnabled(true);
         int returnVal = fileChooser.showOpenDialog(parent);
         if (returnVal == JFileChooser.APPROVE_OPTION) {
-          File inputFile = fileChooser.getSelectedFile();
+          File[] files = fileChooser.getSelectedFiles();
+          
+          //Criando o modelo com o primeiro arquivo
+          PlotModel initialModel = null;
+          File inputFile = files[0];
           FileReader reader = InputOutputFiles.getReader(inputFile.getPath());
-          PlotModel model = null;
+          
           try {
-            model = XyzPlotFile.fillModelFromFile(reader);
+            initialModel = XyzPlotFile.fillModelFromFile(reader);
           } catch (Exception exc) {
             exc.printStackTrace();
           }
+          
+          //Adicionando as sequencias dos outros arquivos no modelo criado
+          for (int i = 1; i < files.length; i++) {
+            inputFile = files[i];
+            reader = InputOutputFiles.getReader(inputFile.getPath());
+            
+            PlotModel model = null;
+            try {
+              model = XyzPlotFile.fillModelFromFile(reader);
+            } catch (Exception exc) {
+              exc.printStackTrace();
+            }
+            
+            if (model.getAxis(0).getP1().getX() > initialModel.getAxis(0).getP1().getX()) {
+              model.getAxis(0).getP1().setX(initialModel.getAxis(0).getP1().getX());
+            }
+            if (model.getAxis(0).getP2().getX() < initialModel.getAxis(0).getP2().getX()) {
+              model.getAxis(0).getP2().setX(initialModel.getAxis(0).getP2().getX());
+            }
+
+            if (model.getAxis(1).getP1().getY() > initialModel.getAxis(1).getP1().getY()) {
+              model.getAxis(1).getP1().setY(initialModel.getAxis(1).getP1().getY());
+            }
+            if (model.getAxis(1).getP2().getY() < initialModel.getAxis(1).getP2().getY()) {
+              model.getAxis(1).getP2().setY(initialModel.getAxis(1).getP2().getY());
+            }
+
+            for (int j = 0; j < model.getSequencesList().size(); j++) {
+              initialModel.getSequencesList().add(model.getSequencesList().get(j));
+            }
+            
+          }
+          
           InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
-          xyPlotIntFrame.setPlotModel(model);
+          xyPlotIntFrame.setPlotModel(initialModel);
           xyPlotIntFrame.validate();
           xyPlotIntFrame.show();
           xyPlotIntFrame.setTitle("Values for: " + inputFile.getName());

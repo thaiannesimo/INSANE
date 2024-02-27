@@ -58,9 +58,10 @@ public class FemModel extends Model implements java.io.Serializable {
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
     }
-    if(this.getMaterialPropertiesDrawDataManager().isMaterialPropertiesDrawIsEnable()) {//subir isso para o model
-    	this.getMaterialPropertiesDrawDataManager().setModel(this);
-    	this.getMaterialPropertiesDrawDataManager().init();
+    // subir isso para o model
+    if (this.getMaterialPropertiesDrawDataManager() != null && this.getMaterialPropertiesDrawDataManager().isMaterialPropertiesDrawIsEnable()) {
+      this.getMaterialPropertiesDrawDataManager().setModel(this);
+      this.getMaterialPropertiesDrawDataManager().init();
     }
   }
 

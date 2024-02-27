@@ -582,10 +582,10 @@ public class XyzPlotController extends Controller {
 
       gl.glBegin(GL2.GL_LINES);
       float[] colors = new float[3];
-      if (cont > ColorSelection.colorList().length) {
+      if (cont > (ColorSelection.colorList().length-1)) {
         cont = 0;
       }
-      (ColorSelection.colorList()[cont]).getRGBColorComponents(colors);
+      (ColorSelection.colorList(cont)).getRGBColorComponents(colors);
       gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 
       ISequence seq = model.getSequencesList().get(i);
@@ -637,7 +637,7 @@ public class XyzPlotController extends Controller {
     gl.glLineWidth(1.5f);
     for (int i = 0; i < model.getSequencesList().size(); i++) {
       float[] colors = new float[3];
-      if (cont > ColorSelection.colorList().length) {
+      if (cont > (ColorSelection.colorList().length-1)) {
         cont = 0;
       }
       if (mark > 10) {

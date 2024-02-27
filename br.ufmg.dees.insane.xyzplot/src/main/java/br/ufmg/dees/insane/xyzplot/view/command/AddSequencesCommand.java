@@ -63,37 +63,44 @@ public class AddSequencesCommand implements Command {
   @Override
   public void execute() {
     fileChooser.setFileFilter(filter);
+    fileChooser.setMultiSelectionEnabled(true);
+
     int returnVal = fileChooser.showOpenDialog(parent);
     if (returnVal == JFileChooser.APPROVE_OPTION) {
       File inputFile = fileChooser.getSelectedFile();
-      FileReader reader = InputOutputFiles.getReader(inputFile.getPath());
-      PlotModel currentModel = ((InternalInterfaceXyzPlot) parent).getPlotModel();
-      PlotModel model = null;
-      try {
-        model = XyzPlotFile.fillModelFromFile(reader);
-      } catch (Exception exc) {
-        exc.printStackTrace();
-      }
 
-      if (model.getAxis(0).getP1().getX() > currentModel.getAxis(0).getP1().getX()) {
-        model.getAxis(0).getP1().setX(currentModel.getAxis(0).getP1().getX());
-      }
-      if (model.getAxis(0).getP2().getX() < currentModel.getAxis(0).getP2().getX()) {
-        model.getAxis(0).getP2().setX(currentModel.getAxis(0).getP2().getX());
-      }
+      File[] files = fileChooser.getSelectedFiles();
 
-      if (model.getAxis(1).getP1().getY() > currentModel.getAxis(1).getP1().getY()) {
-        model.getAxis(1).getP1().setY(currentModel.getAxis(1).getP1().getY());
-      }
-      if (model.getAxis(1).getP2().getY() < currentModel.getAxis(1).getP2().getY()) {
-        model.getAxis(1).getP2().setY(currentModel.getAxis(1).getP2().getY());
-      }
+      for (int i = 0; i < files.length; i++) {
+        inputFile = files[i];
 
-      for (int i = 0; i < model.getSequencesList().size(); i++) {
-        ((InternalInterfaceXyzPlot) parent).getPlotModel().getSequencesList()
-            .add(model.getSequencesList().get(i));
-      }
+        FileReader reader = InputOutputFiles.getReader(inputFile.getPath());
+        PlotModel currentModel = ((InternalInterfaceXyzPlot) parent).getPlotModel();
+        PlotModel model = null;
+        try {
+          model = XyzPlotFile.fillModelFromFile(reader);
+        } catch (Exception exc) {
+          exc.printStackTrace();
+        }
 
+        if (model.getAxis(0).getP1().getX() > currentModel.getAxis(0).getP1().getX()) {
+          model.getAxis(0).getP1().setX(currentModel.getAxis(0).getP1().getX());
+        }
+        if (model.getAxis(0).getP2().getX() < currentModel.getAxis(0).getP2().getX()) {
+          model.getAxis(0).getP2().setX(currentModel.getAxis(0).getP2().getX());
+        }
+
+        if (model.getAxis(1).getP1().getY() > currentModel.getAxis(1).getP1().getY()) {
+          model.getAxis(1).getP1().setY(currentModel.getAxis(1).getP1().getY());
+        }
+        if (model.getAxis(1).getP2().getY() < currentModel.getAxis(1).getP2().getY()) {
+          model.getAxis(1).getP2().setY(currentModel.getAxis(1).getP2().getY());
+        }
+
+        for (int j = 0; j < model.getSequencesList().size(); j++) {
+          ((InternalInterfaceXyzPlot) parent).getPlotModel().getSequencesList().add(model.getSequencesList().get(j));
+        }
+      }
     }
     ((InternalInterfaceXyzPlot) parent).getView().getController().fit();
     ((InternalInterfaceXyzPlot) parent).getView().getViewState().setLimitsHasChanged(true);

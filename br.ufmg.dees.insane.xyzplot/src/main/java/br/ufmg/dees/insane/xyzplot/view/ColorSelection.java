@@ -76,5 +76,10 @@ public class ColorSelection {
 
     return colors;
   }
+  
+  public static Color colorList(int i) {
+    Color color =  colorList()[i];
+    return color;
+  }
 
 }
