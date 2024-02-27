@@ -53,6 +53,9 @@ public class XyzPlotViewState extends ViewState implements Serializable {
   private TitleVisualizable titleViewState = new TitleVisualizable();
   private CaptionVisualizable captionState = new CaptionVisualizable();
   
+  
+  
+  
   private char decimalSeparator = ',';
 
   /**

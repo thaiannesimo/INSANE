@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.xyzplot.view.command.BackwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ControlSequencesDialogCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ForwardIndexCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.ListDataCommand;
+import br.ufmg.dees.insane.xyzplot.view.command.MediaCurveCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenMaxValuesCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.OpenPlotModelCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.SavePlotModelCommand;
@@ -104,6 +105,9 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
   private final Command addSequencesCmd = new AddSequencesCommand(this);
   private final Command controlSeqsCmd = new ControlSequencesDialogCommand(this);
   private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
+  
+  private final Command mediaCurveCmd = new MediaCurveCommand(this);
+  
   private final Command listDataCmd = new ListDataCommand(this);
 
   private final Command forwardIndexCmd = new ForwardIndexCommand(this);
@@ -129,6 +133,8 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
   private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
   private static CmdButton addSeqs = new CmdButton("AddSequences");
   private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
+  
+  private static CmdButton mediaCurve = new CmdButton("mediaCurve");
   
   //Navigation buttons
   private static JToolBar indexModeToolBar = new JToolBar();
@@ -457,6 +463,13 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
     openMaxValues.removeListeners();
     openMaxValues.addActionListener(this);
 
+    
+    settingsBar.add(mediaCurve);
+    mediaCurve.setToolTipText("MediaCurve");
+    mediaCurve.setCommand(mediaCurveCmd);
+    mediaCurve.removeListeners();
+    mediaCurve.addActionListener(this);
+    
     settingsBar.add(listData);
     listData.setToolTipText("List Data");
     listData.setCommand(listDataCmd);
