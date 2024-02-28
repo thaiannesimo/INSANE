@@ -2558,4 +2558,10 @@ public class GeneralInternalInterfaceGeoJogl extends InternalInterfaceGeoJogl im
 
   }
 
+  @Override
+  public void setView(IView view) {
+    // TODO Auto-generated method stub
+    
+  }
+
 } // end of this class

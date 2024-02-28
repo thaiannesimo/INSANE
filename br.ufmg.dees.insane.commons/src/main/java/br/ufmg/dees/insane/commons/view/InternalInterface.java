@@ -58,7 +58,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   private static final long serialVersionUID = 1L;
 
   private Interface owner;
-  private IView view;
+//  private IView view;
   private JPanel drawArea = new JPanel();
   private boolean keyboardState = false;
   private boolean isGhost = false;
@@ -152,9 +152,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
    * Returns the current view.
    * @return The current view.
    */
-  public IView getView() {
-    return this.view;
-  }
+  public abstract IView getView();
 
   /**
    * Sets the initial Interface.
@@ -288,9 +286,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
    * Sets View.
    * @param view the view to set
    */
-  public void setView(IView view) {
-    this.view = view;
-  }
+  public abstract void setView(IView view);
 
   /**
    * Returns the combinable.

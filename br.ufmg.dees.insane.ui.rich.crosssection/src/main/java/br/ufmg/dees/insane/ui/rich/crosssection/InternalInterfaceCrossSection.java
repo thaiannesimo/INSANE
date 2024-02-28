@@ -1981,4 +1981,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     return null;
   }
 
+  @Override
+  public void setView(IView view) {
+    // TODO Auto-generated method stub
+    
+  }
+
 }

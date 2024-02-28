@@ -27,13 +27,13 @@
 package br.ufmg.dees.insane.xyzplot.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.plotmodel.ISequence;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
-import br.ufmg.dees.insane.xyzplot.controller.XyzPlotController;
 import br.ufmg.dees.insane.xyzplot.view.InternalInterfaceXyzPlot;
+import br.ufmg.dees.insane.xyzplot.view.SequenceVisualizable;
 import br.ufmg.dees.insane.xyzplot.view.XyzPlotViewState;
 
+import java.awt.Color;
 import java.util.ArrayList;
 
 import javax.swing.JInternalFrame;
@@ -59,13 +59,24 @@ public class MediaCurveCommand implements Command {
   @Override
   public void execute() {
     PlotModel plotModel = this.intFrame.getPlotModel();
-    ArrayList<ISequence> seqs = plotModel.getSequencesList();
+    ArrayList<ISequence> sequences = plotModel.getSequencesList();
    
     PlotModel newPlotModel = new PlotModel();
-    newPlotModel.add(seqs.get(0));
+//    for (int i = 0; i < sequences.size(); i++) {
+      newPlotModel.add(sequences.get(0));
+//    }
 
     InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
     xyPlotIntFrame.setPlotModel(newPlotModel);
+    
+    ArrayList<SequenceVisualizable> sequencesVisualizable = ((XyzPlotViewState)xyPlotIntFrame.getView().getViewState()).getSequencesView();
+    for (int i = 0; i < sequences.size(); i++) {
+      SequenceVisualizable vs = sequencesVisualizable.get(i);
+      vs.setLineColor(new Color(200,200,200));
+      vs.setMarkColor(new Color(200,200,200));
+    }
+    
+    
     xyPlotIntFrame.validate();
     xyPlotIntFrame.show();
    // xyPlotIntFrame.setTitle("Values for: " + inputFile.getName());

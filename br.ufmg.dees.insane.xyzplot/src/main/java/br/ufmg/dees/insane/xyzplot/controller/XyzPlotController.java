@@ -78,9 +78,14 @@ public class XyzPlotController extends Controller {
 
   private double scaleX = 1.0;
   private double scaleY = 1.0;
-  
-  //Index to navigate in sequence Steps
+
+  // Index to navigate in sequence Steps
   private int index = 0;
+
+  // Controladores das CallLists
+  private boolean first = true;
+  private boolean sequencesFirst = true;
+  private boolean pointsFirst = true;
 
   /**
    * The constructor of this class.
@@ -94,7 +99,7 @@ public class XyzPlotController extends Controller {
    * Creates all drawings necessary to display the model.
    */
   public synchronized void compose() {
-   
+
   }
 
   /**
@@ -106,17 +111,59 @@ public class XyzPlotController extends Controller {
 
     gl.glNewList(1, GL2.GL_COMPILE);
     drawBackground(dr);
+    gl.glEndList();
+
+    gl.glNewList(2, GL2.GL_COMPILE);
     drawSecondaryGrid(dr);
+    gl.glEndList();
+
+    gl.glNewList(3, GL2.GL_COMPILE);
     drawPrimaryGrid(dr);
-    drawSequences(dr);
-    drawPoints(dr);
+    gl.glEndList();
+
+    if (sequencesFirst) {
+      gl.glNewList(4, GL2.GL_COMPILE);
+      drawSequences(dr);
+      gl.glEndList();
+      sequencesFirst = false;
+    }
+
+    if (pointsFirst) {
+      gl.glNewList(5, GL2.GL_COMPILE);
+      drawPoints(dr);
+      gl.glEndList();
+      pointsFirst = false;
+    }
+
+    gl.glNewList(6, GL2.GL_COMPILE);
     drawMainMarks(dr);
+    gl.glEndList();
+
+    gl.glNewList(7, GL2.GL_COMPILE);
     drawSeondaryMarks(dr);
+    gl.glEndList();
+
+    gl.glNewList(8, GL2.GL_COMPILE);
     drawAxis(dr);
+    gl.glEndList();
+
+    gl.glNewList(9, GL2.GL_COMPILE);
     drawData(dr);
     gl.glEndList();
 
     gl.glCallList(1);
+    gl.glCallList(2);
+    gl.glCallList(3);
+    gl.glCallList(4);
+    gl.glCallList(5);
+    gl.glCallList(6);
+    gl.glCallList(7);
+    gl.glCallList(8);
+    gl.glCallList(9);
+
+    // first = false;
+    // }
+
   }
 
   @Override
@@ -133,22 +180,22 @@ public class XyzPlotController extends Controller {
     for (int i = 0; i < sequences.size(); i++) {
       ISequence seq = sequences.get(i);
       List<IPoint3d> points = seq.getPointsList();
-      
+
       int count = index;
-      if((points.size()+index)>points.size()) {
+      if ((points.size() + index) > points.size()) {
         count = 0;
-        index-=1;
-        if(index<0) {
+        index -= 1;
+        if (index < 0) {
           index = 0;
         }
-      } 
-      
-      if((points.size()+index)<0) {
+      }
+
+      if ((points.size() + index) < 0) {
         count = -(points.size());
         index = 0;
-      } 
-      
-      for (int j = 0; j < points.size()+count; j++) {
+      }
+
+      for (int j = 0; j < points.size() + count; j++) {
         IPoint3d point = points.get(j);
         if (point.getX() >= xmx) {
           xmx = point.getX();
@@ -582,8 +629,9 @@ public class XyzPlotController extends Controller {
     for (int i = 0; i < model.getSequencesList().size(); i++) {
 
       gl.glBegin(GL2.GL_LINES);
+
       float[] colors = new float[3];
-      if (cont > (ColorSelection.colorList().length-1)) {
+      if (cont > (ColorSelection.colorList().length - 1)) {
         cont = 0;
       }
       (ColorSelection.colorList(cont)).getRGBColorComponents(colors);
@@ -591,23 +639,23 @@ public class XyzPlotController extends Controller {
 
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
-      
+
       int count = index;
-      if((points.size()+index)>points.size()) {
+      if ((points.size() + index) > points.size()) {
         count = 0;
-        index-=1;
-        if(index<0) {
+        index -= 1;
+        if (index < 0) {
           index = 0;
         }
-      } 
-      
-      if((points.size()+index)<0) {
-        count = -(points.size()+1);
+      }
+
+      if ((points.size() + index) < 0) {
+        count = -(points.size() + 1);
         index = 0;
-      } 
-      
-      for (int j = 0; j < ((points.size()+count) - 1); j++) {
-//      for (int j = 0; j < points.size() - 1; j++) {
+      }
+
+      for (int j = 0; j < ((points.size() + count) - 1); j++) {
+        // for (int j = 0; j < points.size() - 1; j++) {
         IPoint3d pi = toView(points.get(j));
         IPoint3d pf = toView(points.get(j + 1));
 
@@ -638,7 +686,7 @@ public class XyzPlotController extends Controller {
     gl.glLineWidth(1.5f);
     for (int i = 0; i < model.getSequencesList().size(); i++) {
       float[] colors = new float[3];
-      if (cont > (ColorSelection.colorList().length-1)) {
+      if (cont > (ColorSelection.colorList().length - 1)) {
         cont = 0;
       }
       if (mark > 10) {
@@ -649,22 +697,22 @@ public class XyzPlotController extends Controller {
 
       ISequence seq = model.getSequencesList().get(i);
       List<IPoint3d> points = seq.getPointsList();
-      
+
       int count = index;
-      if((points.size()+index)>points.size()) {
+      if ((points.size() + index) > points.size()) {
         count = 0;
-        index-=1;
-        if(index<0) {
+        index -= 1;
+        if (index < 0) {
           index = 0;
         }
-      } 
-      
-      if((points.size()+index)<0) {
+      }
+
+      if ((points.size() + index) < 0) {
         count = -(points.size());
         index = 0;
-      } 
-      
-      for (int j = 0; j < points.size()+count; j++) {
+      }
+
+      for (int j = 0; j < points.size() + count; j++) {
         IPoint3d pi = toView(points.get(j));
         MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte) mark, view, pi);
         draw.setSize(5.0);
@@ -836,7 +884,7 @@ public class XyzPlotController extends Controller {
   public void setIndex(int index) {
     this.index = index;
   }
-  
+
   /**
    * Plot Model.
    * @return the xyPlotModel

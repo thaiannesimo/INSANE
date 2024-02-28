@@ -2654,4 +2654,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     GeneralInternalInterfacePostp.itemBackground = itemBackground;
   }
 
+  @Override
+  public void setView(IView view) {
+    // TODO Auto-generated method stub
+    
+  }
+
 } // end of this class

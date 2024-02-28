@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvas;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.util.plotmodel.ISequence;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import br.ufmg.dees.insane.xyzplot.controller.XyzPlotController;
 import br.ufmg.dees.insane.xyzplot.view.command.AddSequencesCommand;
@@ -95,6 +96,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
   private Locale currentLocale;
   private InsaneProperties properties = new InsaneProperties();
   private IView view = new XyzPlotView(this);
+  private XyzPlotController controller;
   private JPanel drawArea = new JPanel();
   private PlotModel model;
   private NumberFormat numberFormat;
@@ -203,6 +205,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
     this.model = mdl;
     ((XyzPlotController) ((XyzPlotView) this.view).getController()).setPlotModel(mdl);
     ((XyzPlotController) ((XyzPlotView) this.view).getController()).setView(view);
+    initViewState(mdl);
     ((IView) this.view).getController().init();
     Rectangle2D.Double limits = ((IView) this.view).getController().findMinMax();
     double width = Math.abs(limits.width - limits.x);
@@ -224,6 +227,16 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
     ((XyzPlotView) this.view).getDrawingArea().display();
   }
 
+  
+  private void initViewState(PlotModel mdl) {
+    ArrayList<ISequence> sequences = mdl.getSequencesList();
+    ArrayList<SequenceVisualizable> sequencesVisualizable = new ArrayList<SequenceVisualizable>();
+    for (int i = 0; i < sequences.size(); i++) {
+      sequencesVisualizable.add(new SequenceVisualizable());
+    }
+    ((XyzPlotViewState) this.view.getViewState()).setSequenceVisualizable(sequencesVisualizable);
+  }
+  
   /**
    * Returns the properties.
    * 
@@ -676,6 +689,20 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
   @Override
   public void setModel(HalfEdgeDataStructure model) {
 
+  }
+
+  public XyzPlotController getController() {
+    return controller;
+  }
+
+  public void setController(XyzPlotController controller) {
+   this.getView().setController(controller);
+    this.controller = controller;
+  }
+  
+  @Override
+  public void setView(IView view) {
+   this.view = view;
   }
 
 }

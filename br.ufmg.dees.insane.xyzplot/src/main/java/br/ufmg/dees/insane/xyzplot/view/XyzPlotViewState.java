@@ -235,6 +235,16 @@ public class XyzPlotViewState extends ViewState implements Serializable {
   public void setSequenceVisualizable(int seq, SequenceVisualizable visualizable) {
     this.sequencesView.add(seq, visualizable);
   }
+  
+  /**
+   * Set the ArrayList of SequenceViewState.
+   * 
+   * @param seq int
+   * @param visualizable the sequencesView to set.
+   */
+  public void setSequenceVisualizable(ArrayList<SequenceVisualizable> visualizables) {
+    this.sequencesView = visualizables;
+  }
 
   /**
    * Set the ArrayList of SequenceViewState.

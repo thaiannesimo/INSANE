@@ -2531,4 +2531,10 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJogl implemen
 
   }
 
+  @Override
+  public void setView(IView view) {
+    // TODO Auto-generated method stub
+    
+  }
+
 } // end of this class
