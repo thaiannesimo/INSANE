@@ -953,9 +953,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
               fileWriter.append(COMMA_DELIMITER);
             }
 
-            // Verificar
-            //IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-            IVector stressVector = dg.mountDualInternalVariableVector(defVector);
+            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
             
             // Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
