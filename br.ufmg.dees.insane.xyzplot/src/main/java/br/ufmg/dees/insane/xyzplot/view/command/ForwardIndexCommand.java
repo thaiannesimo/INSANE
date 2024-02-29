@@ -70,7 +70,8 @@ public class ForwardIndexCommand implements Command {
     ((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
     ((IView) intFrame.getView()).getDrawingArea().display();
     
-    
+    ((XyzPlotController) this.intFrame.getView().getController()).setSequencesFirst(true);
+    ((XyzPlotController) this.intFrame.getView().getController()).setPointsFirst(true);
     this.intFrame.getView().getDrawingArea().recompose();
     this.intFrame.getView().getDrawingArea().display();
   }

@@ -917,4 +917,20 @@ public class XyzPlotController extends Controller {
     this.view = view;
   }
 
+  public boolean isSequencesFirst() {
+    return sequencesFirst;
+  }
+
+  public void setSequencesFirst(boolean sequencesFirst) {
+    this.sequencesFirst = sequencesFirst;
+  }
+
+  public boolean isPointsFirst() {
+    return pointsFirst;
+  }
+
+  public void setPointsFirst(boolean pointsFirst) {
+    this.pointsFirst = pointsFirst;
+  }
+
 }

@@ -69,12 +69,12 @@ public class MediaCurveCommand implements Command {
     InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
     xyPlotIntFrame.setPlotModel(newPlotModel);
     
-    ArrayList<SequenceVisualizable> sequencesVisualizable = ((XyzPlotViewState)xyPlotIntFrame.getView().getViewState()).getSequencesView();
-    for (int i = 0; i < sequences.size(); i++) {
-      SequenceVisualizable vs = sequencesVisualizable.get(i);
-      vs.setLineColor(new Color(200,200,200));
-      vs.setMarkColor(new Color(200,200,200));
-    }
+//    ArrayList<SequenceVisualizable> sequencesVisualizable = ((XyzPlotViewState)xyPlotIntFrame.getView().getViewState()).getSequencesView();
+//    for (int i = 0; i < sequences.size(); i++) {
+//      SequenceVisualizable vs = sequencesVisualizable.get(i);
+//      vs.setLineColor(new Color(200,200,200));
+//      vs.setMarkColor(new Color(200,200,200));
+//    }
     
     
     xyPlotIntFrame.validate();
