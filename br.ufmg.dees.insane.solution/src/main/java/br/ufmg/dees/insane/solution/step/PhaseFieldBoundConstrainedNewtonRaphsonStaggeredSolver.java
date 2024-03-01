@@ -305,16 +305,16 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     inactiveDxFi = sel.getXVector();
   }
 
-  @Override
-  public void setFiConvergence() {
-    convResultFi = restrictedFFi.norm() < tolerance;
-    DecimalFormat fmt = new DecimalFormat();
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
-    fmt.applyPattern("0.0000E00");
-    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
-        ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(restrictedFFi.norm()));
-  }
+//  @Override
+//  public void setFiConvergence() {
+//    convResultFi = restrictedFFi.norm() < tolerance;
+//    DecimalFormat fmt = new DecimalFormat();
+//    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//    fsym.setDecimalSeparator('.');
+//    fmt.setDecimalFormatSymbols(fsym);
+//    fmt.applyPattern("0.0000E00");
+//    System.out.println("LF = " + fmt.format(loadFactorTotal) + ", G. Ite. = " + currentGlobalIteration + 
+//        ", PF Ite.    = " + currentIterationFi + ", PF. Error = " + fmt.format(restrictedFFi.norm()));
+//  }
  
 }

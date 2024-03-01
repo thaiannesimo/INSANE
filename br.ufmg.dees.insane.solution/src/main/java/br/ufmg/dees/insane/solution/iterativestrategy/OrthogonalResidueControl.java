@@ -44,6 +44,8 @@ public class OrthogonalResidueControl  extends IterativeStrategyAdapter implemen
   private double lambda;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -108,5 +110,12 @@ public class OrthogonalResidueControl  extends IterativeStrategyAdapter implemen
   public Step getStep() {
     return step;
   }
-
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
+  }
 }

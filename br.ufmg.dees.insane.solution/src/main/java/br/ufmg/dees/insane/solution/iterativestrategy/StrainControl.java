@@ -54,6 +54,9 @@ public class StrainControl  extends IterativeStrategyAdapter  implements Iterati
   private IVector mC;
 
   private double lambda;
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
+
 
   /**
    * Creates new Displacement Control with given attributes.
@@ -174,6 +177,14 @@ public class StrainControl  extends IterativeStrategyAdapter  implements Iterati
   @Override
   public Step getStep() {
     return step;
+  }
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }

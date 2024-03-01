@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.step.ToleranceControl;
 
 import java.io.Serializable;
 import java.util.HashMap;
@@ -93,5 +94,9 @@ public interface IterativeStrategy extends Serializable {
    * @return keys
    */
   public String[] getKeys();
+  
+  public LoadFactorChange getLoadFactorChange();
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange);
 
 }

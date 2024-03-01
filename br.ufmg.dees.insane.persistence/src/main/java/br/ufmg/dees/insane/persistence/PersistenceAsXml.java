@@ -328,6 +328,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementCon
 import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadFactorChange;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
@@ -1035,6 +1036,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ArrayList<IterativeStrategy> isList;
     ToleranceControl toleranceControl;
     ComputeInteractionIntegral interacInteg;
+    LoadFactorChange loadFactorChange;
 
     try {
       String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -1446,6 +1448,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
+            // Read "<LoadFactorChange ...>"
+            OMElement loadFactorChangeElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactorChange"));
+            if (!(loadFactorChangeElement == null)) {
+              loadFactorChange = new LoadFactorChange();
+              //toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
+              loadFactorChange.setControled(true);
+
+              // Read "<IncrementalFactor ...>"
+              xmlElement = loadFactorChangeElement.getFirstChildWithName(new QName(ns, "StepOfChange"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                loadFactorChange.setStepOfChange(Integer.parseInt(text));
+              }
+
+              // Read "<NewLoadFactor ...>"
+              xmlElement = loadFactorChangeElement.getFirstChildWithName(new QName(ns, "NewLoadFactor"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                loadFactorChange.setNewLoadFactor(Double.parseDouble(text));
+              }
+              is.setLoadFactorChange(loadFactorChange);
+            }
+            // End of "<LoadFactorChange ...>"
+            
             String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
             is.setLoadFactor(Double.parseDouble(isLoadFactor));
             isList.add(is);
@@ -1459,7 +1485,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
       } // end of if (!(iterStragListElement==null)){
-
+      
       // Read "<ReturnMappingAlgorithm ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
       returnMappingAlgorithm = new ClosestPointProjection();

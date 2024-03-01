@@ -110,6 +110,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   
 //  private boolean isLocalization;
   private boolean isAdaptive;
+  
+  private boolean isRestricted;
 
   private String saveName;  
   
@@ -170,6 +172,12 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Read the element <DiscreteModel>
     OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
     OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
+    
+    OMElement additionalVariableRestricted = omElement.getFirstChildWithName(new QName(ns, "AdditionalVariableRestrictedtoRegionForReplacement"));
+    if(additionalVariableRestricted != null) {
+      this.isRestricted = Boolean.parseBoolean(additionalVariableRestricted.getText().trim());
+    }
+
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     
     //Fill the adaptive analysis
@@ -773,14 +781,11 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       isInsideRegion = ComputationalGeometry.isPointInOrOnPolygon(point, this.regionForReplacement);
     }
     
-    if (((CoupledSmoothedPimMeshfreeFemModel) this.getDiscreteModel()).getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+    if(isRestricted && !isInsideRegion) {
       Iterator<ElementNode> nodeListAux = elm.getIncidence().iterator();
-      while (nodeListAux.hasNext() && isInsideRegion) {
+      while(nodeListAux.hasNext()) {
         Node node = nodeListAux.next();
-        double pf = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(2);
-        if (pf == 0.0) {
-          node.getNodeValues(Node.RESTRAINTS).setPointValueAsBoolean(2,false);
-        }
+        node.getNodeValues(Node.RESTRAINTS).setPointValueAsBoolean(2,true);
       }
     }
     

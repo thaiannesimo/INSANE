@@ -52,6 +52,8 @@ public abstract class ArcLengthControl  extends IterativeStrategyAdapter impleme
   private SignControl signControl;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -243,6 +245,14 @@ public abstract class ArcLengthControl  extends IterativeStrategyAdapter impleme
    */
   public void setSignControl(SignControl signControl) {
     this.signControl = signControl;
+  }
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }

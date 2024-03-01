@@ -57,6 +57,8 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
   private int eqCtrl;
   private double lambda;
   
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
+  
   /**
    * Constructor method.
    */
@@ -197,6 +199,14 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
     } else {
       return eqNumber;
     }
+  }
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }
