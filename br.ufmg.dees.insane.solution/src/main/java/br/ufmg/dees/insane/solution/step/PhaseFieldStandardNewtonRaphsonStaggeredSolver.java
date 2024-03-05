@@ -65,11 +65,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
-    
-//    if (stepCount==0) {
-//      this.setConstantLoad(((PhaseFieldAssembler) assembler).getSelfWeight());
-//    }
-    
+
     r.add(getConstantLoad());
 
     f = new IVector(r.getSize());

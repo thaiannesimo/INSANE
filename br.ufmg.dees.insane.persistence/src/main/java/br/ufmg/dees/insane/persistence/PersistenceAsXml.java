@@ -6726,6 +6726,36 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 elmLoad.initShape();
                 load.addAreaLoad(elm, elmLoad);
               } // end of Read each "<AreaLoad ...>"
+              
+              // Read each "<AreaLoadSelfWeight>"
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoadSelfWeight"))) {
+                
+                text = xmlElement.getText().trim();
+
+                ListIterator<Element> elementList = model.getElementsList().listIterator();
+                while (elementList.hasNext()) {
+                  elmLoad = new ElementAreaLoad();
+                  //This element
+                  Element element = elementList.next();
+                  ListIterator<ElementNode> nodes = element.getIncidence().listIterator();                
+                  while (nodes.hasNext()) {
+                    node = nodes.next();
+                    ptLoad = new PointLoad();
+                    ptLoad.setCoord(node.getPoint());
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    DoublePointValues dpv = new DoublePointValues();
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                    }
+                    ptLoad.setLoad(dpv);
+                    elmLoad.add(ptLoad);
+                  }
+                  elmLoad.initShape();
+                  load.addAreaLoad(element, elmLoad);
+                }
+              }
+              // end of Read each "<AreaLoadSelfWeight>"
 
               // Read each "<VolumeLoad ...>"
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {

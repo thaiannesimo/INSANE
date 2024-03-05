@@ -66,7 +66,6 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad 
 	    
 	    if (stepCount==0) {
 	    	initialLoad = getProportionalLoad();
-//	    	this.setConstantLoad(((PhaseFieldAssembler) assembler).getSelfWeight());
 	    	
 //	    	initialPressure = ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).getPressureLoadValue();
 //	    	((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(0.0);

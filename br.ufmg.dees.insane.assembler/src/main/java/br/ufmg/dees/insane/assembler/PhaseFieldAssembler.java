@@ -48,7 +48,5 @@ public interface PhaseFieldAssembler {
    * @throws Exception
    */
   public IVector getPressureLoad() throws Exception; 
-  
-  public IVector getSelfWeight() throws Exception; 
 
 }

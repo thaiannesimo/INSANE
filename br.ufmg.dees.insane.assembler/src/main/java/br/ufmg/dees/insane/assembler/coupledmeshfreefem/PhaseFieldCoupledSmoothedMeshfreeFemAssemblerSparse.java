@@ -365,13 +365,5 @@ public class PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse extends PhaseFi
     this.femAssembler.setPressureLoadValue(value);
     ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) this.getModel().getProblemDriver()).setPressureLoadValue(value);
   }
-  
-  public IVector getSelfWeight() throws Exception {
-    IVector selfWeight = this.femAssembler.getSelfWeight();
-    selfWeight.add(super.getSelfWeight());
-       
-    //IVector pressureLoad = super.getPressureLoad();
-    return selfWeight;
-  }
 
 }

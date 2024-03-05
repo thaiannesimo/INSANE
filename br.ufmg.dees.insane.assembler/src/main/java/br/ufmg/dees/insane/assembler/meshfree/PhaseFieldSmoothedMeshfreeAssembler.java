@@ -379,36 +379,5 @@ public class PhaseFieldSmoothedMeshfreeAssembler extends SmoothedMeshfreeAssembl
     }    
     return pressureLoad;    
   }
-  
- public IVector getSelfWeight() throws Exception {
-    
-    IVector sW = new IVector(this.getSizeOfXu());
-    SmoothingDomain smoothingDomain;
-    //Loop over the smoothing domains
-    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
-    
-    while (smoothingDomains.hasNext()) {
-      
-      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
-      
-      //The support domain of this smoothing domain
-      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-      
-      //The vector of pressure load of this support domain
-      IVector eSW = ((PhaseFieldPhysicallyNonLinearSmoothedPim) sd.getProblemDriver()).getSdSelfWeight(smoothingDomain);
-      
-      //The equations of the nodes of this support domain
-      int[] redEquations = this.getSupportDomainEquations(sd);
-      //Mapping the components to the global vector
-      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];
-        if (a > 0) {
-          sW.setElement(a - 1, sW.getElement(a - 1) + eSW.getElement(i));
-        }
-      } //End mapping
-    }    
-    return sW;    
-  }
-  
 
 }
