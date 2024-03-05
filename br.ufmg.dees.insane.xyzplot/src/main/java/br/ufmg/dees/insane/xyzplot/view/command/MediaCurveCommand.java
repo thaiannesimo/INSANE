@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.xyzplot.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotmodel.ISequence;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import br.ufmg.dees.insane.xyzplot.view.InternalInterfaceXyzPlot;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.xyzplot.view.SequenceVisualizable;
 import br.ufmg.dees.insane.xyzplot.view.XyzPlotViewState;
 
 import java.awt.Color;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 import javax.swing.JInternalFrame;
@@ -62,9 +64,7 @@ public class MediaCurveCommand implements Command {
     ArrayList<ISequence> sequences = plotModel.getSequencesList();
    
     PlotModel newPlotModel = new PlotModel();
-//    for (int i = 0; i < sequences.size(); i++) {
-      newPlotModel.add(sequences.get(0));
-//    }
+    newPlotModel.add(sequences.get(0));
 
     InternalInterfaceXyzPlot xyPlotIntFrame = new InternalInterfaceXyzPlot();
     xyPlotIntFrame.setPlotModel(newPlotModel);
