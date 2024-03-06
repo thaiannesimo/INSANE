@@ -139,8 +139,7 @@ public final class LoadXmlFileDialog extends JDialog {
    */
   public void init() {
 
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     setUpFormat();
@@ -159,8 +158,7 @@ public final class LoadXmlFileDialog extends JDialog {
     // ***StepConut panel***
     JPanel stepCountPane = new JPanel();
     stepCountPane.setLayout(null);
-    stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"),
-        BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+    stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
     stepCountPane.setBounds(0, 0, 355, 90);
     mainPanel.add(stepCountPane);
 
@@ -357,8 +355,7 @@ public final class LoadXmlFileDialog extends JDialog {
   }
 
   /**
-   * Reads the Insane.properties file and returns the specified Locale. If there
-   * is an error reading the file, returns the system default Locale.
+   * Reads the Insane.properties file and returns the specified Locale. If there is an error reading the file, returns the system default Locale.
    * 
    * @return The Locale specified in the properties file.
    */
@@ -514,19 +511,16 @@ public final class LoadXmlFileDialog extends JDialog {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
 
-      int indexName = Integer
-          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
-      int cont = Integer
-          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
-      int loadCont = Integer
-          .parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
+      int indexName = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
+      int cont = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
+      int loadCont = Integer.parseInt(name.substring(name.indexOf("LOAD_COMBINATION-") + 17, name.indexOf("LOAD_COMBINATION-") + 20));
       postpModel = new PostpModel();
       postpModel.setLabel(name.replaceAll("-LOAD_COMBINATION-" + fmt.format(indexName), ""));
 
       int contFiles = 0;
 
       File file = new File("");
-      
+
       if (!name.contains(".xml")) {
         name += ".xml";
       }

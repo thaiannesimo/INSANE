@@ -308,7 +308,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
   /**
    * Returns the constitutive variables labels.
    * @return Returns the constitutive variables labels.
-   */
+   */             
   public String[] getDamageVariablesLabels() {
     String[] labels = new String[1];
     labels[0] = SlfiCmSiDamageMazars.SDAMAGE;

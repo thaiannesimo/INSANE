@@ -358,4 +358,8 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
     return damageFilter.getConstitutiveVariablesLabels();
   }
 
+  public String[] getDamageVariablesLabels() {
+    return damageFilter.getDamageVariablesLabels();
+  }
+  
 }
