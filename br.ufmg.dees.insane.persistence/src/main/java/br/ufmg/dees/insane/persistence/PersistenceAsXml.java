@@ -14511,7 +14511,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
             // Creating elements "DamageVarLabels"
         	 
-            if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+           // if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+              if (!(elm.getDegenerations().get(0).getRepresentation() == null)) {
               OMElement damageVarLabels = fac.createOMElement("DamageVarLabels", omNs);
               
               String[] labelsD = elm.getConstitutiveModel().getDamageVariablesLabels();
@@ -14521,15 +14522,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 for (int i = 0; i < size; i++) {
                   labelsD[i] = "D_" + (i + 1);
                 }
-              }
-          
-              for (int i = 0; i < labelsD.length; i++) {
-                damageVarLabels.addChild(fac.createOMText(labelsD[i]));
-                if (i != labelsD.length - 1) {
-                  damageVarLabels.addChild(fac.createOMText(" "));
+              } 
+//              else {
+                for (int i = 0; i < labelsD.length; i++) {
+                  damageVarLabels.addChild(fac.createOMText(labelsD[i]));
+                  if (i != labelsD.length - 1) {
+                    damageVarLabels.addChild(fac.createOMText(" "));
+                  }
                 }
-              }
-              elmInternalValues.addChild(damageVarLabels);
+                elmInternalValues.addChild(damageVarLabels);
+//              }
+              
             }
 
             elmElement.addChild(elmInternalValues);

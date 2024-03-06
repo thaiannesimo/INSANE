@@ -389,6 +389,7 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+    cv.put(Degeneration.DAMAGE_VALUES, new IVector(this.getDamageVariablesLabels().length));
   }
 
   @Override

@@ -266,9 +266,6 @@ public class SlfCmBrittleCrackFilter extends UnifiedConstitutiveModelFilter impl
         }
         
       }
-        
-        
-      
       
       // ------------------------------------------------------------------
       // CRITÉRIOS DE EROSÃO
