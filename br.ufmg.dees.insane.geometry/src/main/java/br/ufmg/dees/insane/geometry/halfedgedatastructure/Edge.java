@@ -513,5 +513,21 @@ public class Edge implements Serializable, Comparable<Edge> {
       return null;
     }
   }
+  
+  
+  /**
+   * Returns the vertices of this edge.
+   * 
+   * @return edgeVertices List containing the start and end vertices
+   *         of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList() {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(this.getVStart());
+    edgeVertices.add(this.getVEnd());
+    
+    return edgeVertices;
+  }
+
 
 }

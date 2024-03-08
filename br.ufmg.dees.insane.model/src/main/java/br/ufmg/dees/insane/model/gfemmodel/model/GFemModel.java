@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -67,7 +68,8 @@ public class GFemModel extends FemModel {
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
   private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
   private final ArrayList<SurfaceDiscontinuityByGfem> discontinuities2 = new ArrayList<SurfaceDiscontinuityByGfem>();
-
+  private ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
+  
   /** DiscontinuityType. */
   private String discontinuityType;
   GFemElement element;
@@ -422,4 +424,11 @@ public class GFemModel extends FemModel {
     // this.element.setDiscontinuityType(discontinuityType);
   }
 
+  public ArrayList<NewLefmCrackGrowthByGfem> getDiscontinuitiesNewLefmCrack() {
+    return discontinuitiesNewLefmCrack;
+  }
+  
+  public void setDiscontinuitiesNewLefmCrack(ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack) {
+    this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
+  }
 }

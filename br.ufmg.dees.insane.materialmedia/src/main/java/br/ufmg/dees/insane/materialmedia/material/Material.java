@@ -184,6 +184,8 @@ public abstract class Material implements Serializable, Documentable {
   /** The bulk modulus of this Material. */
   public static final String BULK_MODULUS = "BULK_MODULUS";
 
+  //GMF
+  public static final String FRACTURE_TOUGHNESS = "FRACTURE_TOUGHNESS";
 
   /**
    * Returns a matrix with the tangent material properties at zero internal
