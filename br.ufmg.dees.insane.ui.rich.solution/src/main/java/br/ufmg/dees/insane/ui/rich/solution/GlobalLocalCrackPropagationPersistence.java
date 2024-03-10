@@ -31,9 +31,9 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaMulti\\ReduzindoChapaGlobal\\5elementosChapa";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaMulti\\ReduzindoChapaGlobal\\5elementosChapa";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoChapaGlobal\\12elementosChapa";
+  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ModeloApenaIteracaoRigida\\ModeloMultiCompletoSemZerar";
 //    static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaTracionadaRefinadaGFEMTamanho1_6";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloCompletoPlaneStress\\CompletoChapaTamanho1_6Trinca";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";

@@ -26,6 +26,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -413,5 +414,18 @@ public abstract class EnrichmentType {
    * @param originalShape original shape.
    */
   public abstract void setOriginalShape(Shape originalShape);
+
+public PlaneSurfaceDiscontinuityOnCentroid getDiscontinuityPlane() {
+	// TODO Auto-generated method stub
+	return null;
+}
+  
+  /**
+   * @return the number of dofs added by the enrichment multipliers
+   */
+ 
+//  public abstract int getAddedDofs ();
+
+
 
 }

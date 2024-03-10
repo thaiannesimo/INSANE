@@ -207,7 +207,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
    //     } out2.close();
 
  //     }
-      
        
 
       // Choice of the solver:

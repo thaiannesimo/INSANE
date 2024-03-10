@@ -122,5 +122,13 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     matrixT.setIdentity();
     return matrixT;
   }
+  
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 
 }

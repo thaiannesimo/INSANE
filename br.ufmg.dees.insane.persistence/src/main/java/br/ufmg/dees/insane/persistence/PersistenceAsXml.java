@@ -239,6 +239,9 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6Qp;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeI;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -246,6 +249,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
@@ -324,6 +329,7 @@ import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.GlobalLocalCouple;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -1057,6 +1063,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
+        //lorena
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalCouple")) {
+    	  solution = new GlobalLocalCouple();
+          ((GlobalLocalCouple) solution).setGlobalPath(fileName);
+          //lorena
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
       } else {
@@ -1147,6 +1158,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocal) solution).setLocalPath(gen);
       }
       //
+      
+    //Karla doutorado
+      // Read "<GlobalLocalEnrichmentType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalEnrichmentType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (solution instanceof GlobalLocal) {
+        ((GlobalLocal) solution).setEnrichmentType(text);
+        } 
+      }
+      
+      // Read "<StableGlobalLocal ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "Approach"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        String approach = stk.nextToken();
+        ((GlobalLocal) solution).setApproach(approach);
+      }
+
+      //Karla doutorado
+
 
       // Read "<PrintSteps ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "PrintSteps"));
@@ -2221,6 +2254,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   StringPointValues spv = new StringPointValues();
                   node.setNodeValues(Node.LOCAL_ENRICHER, spv);
                   // end of ini LOCENRI
+                 
+                  //Karla Doutorado
+                  StringPointValues app = new StringPointValues();
+                  node.setNodeValues(Node.APPROACH, app);
+                  //Karla Doutorado
 
                 }
                 // enrichment for H-p cloud method
@@ -7280,6 +7318,289 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             }
             // ---------------------------------------------------------
+            
+//Karla doutorado
+            
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("SignEnrichment3D")) {
+              enrich = new SignEnrichment3D();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Normal"));
+              IVector normal= new IVector(3);
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+             
+               // ArrayList<Double> normal = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  normal.setElement(i, Double.parseDouble(stk.nextToken()));    
+                //  normal.add(Double.parseDouble(stk.nextToken()));
+                }                
+            //    ((SignEnrichment3D) enrich).setInitialPoint(initialPointCoordinates);
+              }
+    
+              //xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
+      
+           //   String raiz = "Enrichment";
+              IPoint3d coord;
+              ArrayList<Node> vertices = new ArrayList<Node>();
+  
+              OMElement listaVertices = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
+      
+              /*
+               OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+              if (!(enrichListElement == null)) {
+                Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
+                while (enrichListIter.hasNext()) {
+                  OMElement enrichNode = enrichListIter.next();
+                  if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
+                    enrich = null;
+                    if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
+                */
+              
+              if (!(listaVertices == null)) {
+                Iterator<OMElement> iteradorVertice = listaVertices.getChildElements();
+                while (iteradorVertice.hasNext()) {
+                  OMElement noEnriquecido = iteradorVertice.next();
+                  if (!(noEnriquecido == null) && (noEnriquecido.getLocalName().trim().equals("Vertice"))) {
+                    text = noEnriquecido.getText().trim();
+                    Node node = new Node();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+              //      int cont = stk.countTokens();
+                    coord = new IPoint3d();
+                    coord.setX(Double.parseDouble(stk.nextToken()));
+                    coord.setY(Double.parseDouble(stk.nextToken()));
+                    if (stk.hasMoreTokens()) {
+                      coord.setZ(Double.parseDouble(stk.nextToken()));
+                    }
+                    node.setPoint(coord);
+                    vertices.add(node);
+                }
+              }
+              }
+                  
+               PlaneSurfaceDiscontinuityOnCentroid discontinuity = new PlaneSurfaceDiscontinuityOnCentroid(vertices, normal);          
+               ((SignEnrichment3D) enrich).setDiscontinuityPlane(discontinuity);
+
+              }
+
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeII")) {
+              enrich = new CrackEnrichment3DModeII();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setQ(q.get(0));
+              }     
+              ArrayList<ArrayList<Double>> direction = new ArrayList<ArrayList<Double>>();
+ 
+              OMElement directionList = enrichNode.getFirstChildWithName(new QName(ns, "DirectionList"));
+           
+              if (!(directionList == null)) {
+                Iterator<OMElement> iteradorDirection = directionList.getChildElements();
+                while (iteradorDirection.hasNext()) {
+                  OMElement directionGL = iteradorDirection.next();
+                  if (!(directionGL == null) && (directionGL.getLocalName().trim().equals("Direction"))) {
+                    text = directionGL.getText().trim();
+                   // ArrayList<Double> cos = new ArrayList<Double>();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                    
+                    ArrayList<Double> directionAux = new ArrayList<Double>();
+                    
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    
+                    direction.add(directionAux);                 
+                 }
+                }
+              }
+ 
+               ((CrackEnrichment3DModeII) enrich).setDirection(direction);
+            }
+            
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeI")) {
+              enrich = new CrackEnrichment3DModeI();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setQ(q.get(0));
+              }
+           
+              ArrayList<ArrayList<Double>> direction = new ArrayList<ArrayList<Double>>();
+ 
+              OMElement directionList = enrichNode.getFirstChildWithName(new QName(ns, "DirectionList"));
+                
+              if (!(directionList == null)) {
+                Iterator<OMElement> iteradorDirection = directionList.getChildElements();
+                while (iteradorDirection.hasNext()) {
+                  OMElement directionGL = iteradorDirection.next();
+                  if (!(directionGL == null) && (directionGL.getLocalName().trim().equals("Direction"))) {
+                    text = directionGL.getText().trim();
+                   // ArrayList<Double> cos = new ArrayList<Double>();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                    
+                    ArrayList<Double> directionAux = new ArrayList<Double>();
+                    
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    
+                    direction.add(directionAux);                     
+                 }
+
+                }
+              }
+               
+               ((CrackEnrichment3DModeI) enrich).setDirection(direction);
+            }
+           
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("SignEnrichment")) {
+                enrich = new SignEnrichment();
+                enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+                xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Normal"));
+                IVector normal = new IVector(3);
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+
+                  // ArrayList<Double> normal = new ArrayList<Double>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    normal.setElement(i, Double.parseDouble(stk.nextToken()));
+                    // normal.add(Double.parseDouble(stk.nextToken()));
+                  }
+                  // ((SignEnrichment3D)
+                  // enrich).setInitialPoint(initialPointCoordinates);
+                }
+
+                // xmlElement = enrichNode.getFirstChildWithName(new QName(ns,
+                // "VerticesList"));
+
+                // String raiz = "Enrichment";
+                IPoint3d coord;
+                ArrayList<Node> vertices = new ArrayList<Node>();
+
+                OMElement listaVertices = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
+
+                /*
+                 * OMElement enrichListElement = modelElement.getFirstChildWithName(new
+                 * QName(ns, "EnrichmentList")); if (!(enrichListElement == null)) {
+                 * Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
+                 * while (enrichListIter.hasNext()) { OMElement enrichNode =
+                 * enrichListIter.next(); if (!(enrichNode == null) &&
+                 * (enrichNode.getLocalName().trim().equals("Enrichment"))) { enrich = null; if
+                 * (enrichNode.getAttributeValue(new QName(null,
+                 * "class")).trim().equals("PolynomialEnrichment")) {
+                 */
+
+                if (!(listaVertices == null)) {
+                  Iterator<OMElement> iteradorVertice = listaVertices.getChildElements();
+                  while (iteradorVertice.hasNext()) {
+                    OMElement noEnriquecido = iteradorVertice.next();
+                    if (!(noEnriquecido == null) && (noEnriquecido.getLocalName().trim().equals("Vertice"))) {
+                      text = noEnriquecido.getText().trim();
+                      Node node = new Node();
+                      StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                      // int cont = stk.countTokens();
+                      coord = new IPoint3d();
+                      coord.setX(Double.parseDouble(stk.nextToken()));
+                      coord.setY(Double.parseDouble(stk.nextToken()));
+                      if (stk.hasMoreTokens()) {
+                        coord.setZ(Double.parseDouble(stk.nextToken()));
+                      }
+                      node.setPoint(coord);
+                      vertices.add(node);
+                    }
+                  }
+                }
+
+                PlaneSurfaceDiscontinuityOnCentroid discontinuity = new PlaneSurfaceDiscontinuityOnCentroid(vertices,
+                    normal);
+
+                ((SignEnrichment) enrich).setDiscontinuityPlane(discontinuity);
+
+/*                if (model instanceof XigaModel) {
+
+                  xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "NodesEnriched"));
+                  if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    ArrayList<Node> enrichNodes = new ArrayList<Node>();
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      Node nodeAux = new Node();
+
+                      enrichNodes.add(model.getNode(stk.nextToken()));
+                    }
+                    enrich.setNodesEnriched(enrichNodes);
+
+                  }
+
+                }*/
+
+              }
+
+            
+            //Karla doutorado
+
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
               enrich = new CrackEnrichmentMode1();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
@@ -12547,6 +12868,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (model instanceof GFemModel) {
               auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
               auxElm = ((GFemElement) elm).getElm().getClass().getSimpleName();
+           // GMF BEGIN: Correcting enrichedShape in the output file:
+             // auxShape = "Q4";
+              // GMF END
             }
             if (model instanceof XFemModel) {
               auxShape = auxElm;

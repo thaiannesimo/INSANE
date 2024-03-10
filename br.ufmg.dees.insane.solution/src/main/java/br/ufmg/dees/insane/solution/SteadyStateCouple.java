@@ -365,9 +365,9 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
   //tem que retornar uma matriz de coeficientes para o modelo global
   public IMatrix iterationMfn(IMatrix reducedCuu) throws Exception {
     IMatrix firstCoef = this.firstIteration(reducedCuu);
-    IMatrix reduCoef = this.othersIteration(firstCoef, reducedCuu);
- //   return firstCoef;
-    return reduCoef;
+ //   IMatrix reduCoef = this.othersIteration(firstCoef, reducedCuu);
+    return firstCoef;
+ //   return reduCoef;
   }
   
   
@@ -475,7 +475,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         
     //zerando os coeficientes y de Fx e M 
     //Zerando os coeficientes x de Fy
-    this.zeroCoef(coefReduced);
+ //   this.zeroCoef(coefReduced);
 
     return coefReduced;
 

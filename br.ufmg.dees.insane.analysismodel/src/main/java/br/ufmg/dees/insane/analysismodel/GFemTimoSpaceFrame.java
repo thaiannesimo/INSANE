@@ -152,4 +152,12 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return n1;
   }
   
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  
 }

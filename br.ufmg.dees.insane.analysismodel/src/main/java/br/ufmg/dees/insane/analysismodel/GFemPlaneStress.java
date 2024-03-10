@@ -102,5 +102,13 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     matrixT.setIdentity();
     return matrixT;
   }
+  
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 
 }

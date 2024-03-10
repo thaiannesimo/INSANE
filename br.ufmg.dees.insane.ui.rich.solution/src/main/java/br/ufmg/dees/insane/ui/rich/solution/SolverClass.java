@@ -58,6 +58,8 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.GlobalLocalCouple;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.CoupleGlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -81,6 +83,7 @@ public class SolverClass implements Runnable {
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
+  private boolean isMultiDimensional = false; 
 
   /**
    * Constructor method.
@@ -267,6 +270,13 @@ public class SolverClass implements Runnable {
         }
         ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
       }
+      
+    //lorena
+
+           
+      if (isMultiDimensional) {
+        this.fillMFNModel();
+      }
 
       Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 
@@ -295,6 +305,75 @@ public class SolverClass implements Runnable {
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
   }
+  
+  //lorena
+  
+  public void fillMFNModel() throws Exception {
+    
+	  
+	  String globalPath = ((GlobalLocalCouple) p.getSolution()).getGlobalPath();
+      String s = globalPath.replace(".xml", "");
+
+      String currentLocalPath = s + "-2" + ".xml";
+
+      File file = new File(currentLocalPath);
+
+    PersistenceAsXml pl = new PersistenceAsXml();
+    
+    pl.setId("local");
+    pl.setPath(p.getPath());
+    pl.setSubPath(p.getSubPath());
+    String aux2 = file.getName().replace(".xml", "");
+    pl.setFileName(aux2);
+    
+    try {
+      pl.fillInsaneFromFile(currentLocalPath);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    
+
+    Assembler currentLocalAssembler= new FemAssembler();
+//    Assembler currentLocalAssembler = new GFemAssembler();
+
+    pl.init();
+    currentLocalAssembler.setModel(pl.getModel());
+    pl.getModel().addObserver(pl);
+ // adding local name
+    pl.getModel().setLabel("-2");
+
+
+ //   al.add(currentLocalAssembler);
+
+    // adding load and restraint combination from local element
+//    Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+
+  //  while (itl.hasNext()) {
+  //    LoadCombination loadCombination = itl.next();
+  //    ((GlobalLocal) p.getSolution()).addLoadCombinationList(loadCombination);
+  //    Iterator<ValueCombination> ite;
+  //    ValueCombination restraintCombination;
+
+     
+ //     ((GlobalLocalCouple) p.getSolution()).addRestraintCombinationList(restraintCombination);
+ //   }
+    // finish adding load and restraint
+  
+  ((GlobalLocalCouple) p.getSolution()).setNodalForceAssembler(currentLocalAssembler);
+    
+    
+    
+   // Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
+    
+   // while (itl.hasNext()) {
+   //   LoadCombination loadCombination = itl.next();
+   //   pl.getSolution().setLoadCombination(loadCombination);
+   // }  
+    
+   // ((CoupleGlobalLocalSimulationManager) simulationManager).setNodalForceAssembler(currentLocalAssembler);
+    
+    
+  }
 
   /**
    * .
@@ -311,5 +390,13 @@ public class SolverClass implements Runnable {
   public void setSynchSolver(boolean isSynchSolver) {
     this.isSynchSolver = isSynchSolver;
   }
+
+public boolean isMultiDimensional() {
+	return isMultiDimensional;
+}
+
+public void setMultiDimensional(boolean isMultiDimensional) {
+	this.isMultiDimensional = isMultiDimensional;
+}
 
 }

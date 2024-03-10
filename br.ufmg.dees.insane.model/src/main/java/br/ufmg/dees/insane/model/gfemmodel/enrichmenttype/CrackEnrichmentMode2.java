@@ -295,6 +295,8 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double dPHIetaDeps = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
         - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
+	double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+	
     dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect
                                                    // to eta
     dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2.0);
@@ -304,6 +306,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double dPHIetaDeta = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
         - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
+    double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
 
     double phiI = 0.0;
     double dPHIdx = 0.0;
@@ -325,12 +328,21 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
       dPHIdx = dPHIdx / phiI; // !Normalizing ad make zero on the point x_i,y_i
     }
     xDerivedMult2.add(dPHIdx);
+	
+	// em Z
+	ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
+	dPHIdx = dPHIzetaDeps * cost - dPHIzetaDeta * sint ;
+	//	if (phiIZeta != 0) {
+	//		dPHIdx = dPHIdx / phiIZeta; 
+	//	}
+	xDerivedMult3.add(dPHIdx);
 
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
     xDerivedMult.add(xDerivedMult1);
     xDerivedMult.add(xDerivedMult2);
+	xDerivedMult.add(xDerivedMult3);
 
     return xDerivedMult;
   }
@@ -393,6 +405,8 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     double dPHIetaDeps = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
         - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
 
+	double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+	
     dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect
                                                    // to eta
     dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2.0);
@@ -402,7 +416,8 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
 
     double dPHIetaDeta = -1.0 / (2.0 * g) * lambda * Math.pow(r, (lambda - 1.0)) * dr * ((k + q * (lambda + 1.0)) * Math.cos(lambda * theta) + lambda * Math.cos((lambda - 2.0) * theta))
         - Math.pow(r, lambda) / (2.0 * g) * ((k + q * (lambda + 1.0)) * (-lambda * Math.sin(lambda * theta)) - lambda * (lambda - 2.0) * Math.sin((lambda - 2.0) * theta)) * dtheta;
-
+	double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+	
     double phiI = 0.0;
     double dPHIdy = 0.0;
 
@@ -424,11 +439,20 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     }
     yDerivedMult2.add(dPHIdy);
 
+    // em Z	
+ 	ArrayList<Double> yDerivedMult3 = new ArrayList<Double>();
+	dPHIdy = dPHIzetaDeps * sint + dPHIzetaDeta * cost ;
+ 	//	if (phiIZeta != 0) {
+ 	//		dPHIdx = dPHIdx / phiIZeta; 
+ 	//	}
+ 	yDerivedMult3.add(dPHIdy);
+
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
     yDerivedMult.add(yDerivedMult1);
     yDerivedMult.add(yDerivedMult2);
+	yDerivedMult.add(yDerivedMult3);
 
     return yDerivedMult;
   }
@@ -635,7 +659,22 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
-    return null;
+	 double dPHIdz = 0;
+	ArrayList<Double> zDerivedMult1 = new ArrayList<Double>();
+	zDerivedMult1.add(dPHIdz);
+	ArrayList<Double> zDerivedMult2 = new ArrayList<Double>();
+	zDerivedMult2.add(dPHIdz);
+	ArrayList<Double> zDerivedMult3 = new ArrayList<Double>();
+	zDerivedMult3.add(dPHIdz);
+
+	ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+		
+	zDerivedMult.add(zDerivedMult1);
+	zDerivedMult.add(zDerivedMult2);
+	zDerivedMult.add(zDerivedMult3);
+
+	return zDerivedMult;
+    
   }
 
   @Override

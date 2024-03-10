@@ -365,6 +365,41 @@ public class GFemElement extends ParametricElement {
    * @return sigma The IVector containing the dual internal variables in a provided point
    */
   public IVector getPointTraction(double[] a, IVector directionVector) {
+	   // Novo Karla Incio
+	  
+	   if(directionVector.getSize()==3){
+		
+		 IVector traction = new IVector(3);
+
+		 // dualInternalVariable
+		IVector dualVariable = new IVector(3);
+		try {
+			IVector strain = this.getPointInternalVariables(a);
+			dualVariable = this.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+			} catch (Exception e) {
+			      // TODO Auto-generated catch block
+			  e.printStackTrace();
+			}// only for linear case
+
+			 // mounting stress tensor
+			 IMatrix stressTensor = new IMatrix(3, 3);
+			 stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigmaxx
+			 stressTensor.setElement(0, 1, dualVariable.getElement(3)); // tauxy
+			 stressTensor.setElement(0, 2, dualVariable.getElement(4)); // tauxz
+			 stressTensor.setElement(1, 0, dualVariable.getElement(3)); // tauxy
+			 stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigmayy
+			 stressTensor.setElement(1, 2, dualVariable.getElement(5)); // tauyz
+			 stressTensor.setElement(2, 0, dualVariable.getElement(4)); // tauxz
+			 stressTensor.setElement(2, 1, dualVariable.getElement(5)); // tauyz
+			 stressTensor.setElement(2, 2, dualVariable.getElement(2)); // sigmazz
+			    // calculing traction vector
+			traction.mult(directionVector, stressTensor);
+			return traction;
+		}
+		  
+		else{  
+			
+	// Fim novo Karla
 
     // dualInternalVariable
     IVector dualVariable = new IVector(3);
@@ -388,6 +423,7 @@ public class GFemElement extends ParametricElement {
     traction.mult(directionVector, stressTensor);
 
     return traction;
+		}
   }
 
   /**
@@ -1364,6 +1400,27 @@ public class GFemElement extends ParametricElement {
     // }
     return answer;
   }
+  
+  //branch karla inicio
+  /**
+   * Verifies if the element is in step 3 from Local-SubLocal Analysis.
+   * 
+   * @return true = element in step 3, false = element in step 2.
+   */
+  public boolean isStep3SubLocal() {
+    boolean answer = false;
+    if ((this.elementValuesContainsKey("SUB_GLOBAL_ELEMENT"))) {
+      if (((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL_SUB")) {
+        int step = ((Integer) ((GFemElement) this.getElementValues("SUB_GLOBAL_ELEMENT"))
+            .getElementValues("STEP_GL_SUB"));
+        if (step == 3) {
+          answer = true;
+        }
+      }
+    }
+    return answer;
+  }
+  //branch karla fim
 
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
