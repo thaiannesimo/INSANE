@@ -546,6 +546,7 @@ public class SlfiCmBimodularPrincipalStrainFilter extends IsotropicConstitutiveM
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
     cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+    cv.put(Degeneration.DAMAGE_VALUES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
   @Override
