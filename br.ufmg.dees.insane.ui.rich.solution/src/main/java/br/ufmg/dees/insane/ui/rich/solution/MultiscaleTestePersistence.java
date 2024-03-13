@@ -36,7 +36,7 @@ public class MultiscaleTestePersistence {
     dataManager.init();
     dataManager.setModel(getMacroscaleModel());
     setMicroscaleModels(dataManager);
-
+    var a=0;
   }
 
   private static Model getMacroscaleModel() throws Exception {
