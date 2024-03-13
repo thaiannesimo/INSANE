@@ -193,6 +193,7 @@ public class ParticleGenerator {
           // Computing the area of particles to be generated in the grading
           // segment
           double segmentArea = 0.0;
+          
           switch (distributionType) { 
             case ParticleGenerator.CONTINUOUS:
 
@@ -276,6 +277,7 @@ public class ParticleGenerator {
 
                 // First particle (just add it to the list and start again)
                 if (this.particleList.size() == 0) {
+                  particle.setLabel(1);
                   this.particleList.add(particle);
                   remainingArea -= particleArea;
 
@@ -307,6 +309,7 @@ public class ParticleGenerator {
                  * from the remaining area
                  */
                 remainingArea -= particleArea;
+                particle.setLabel(this.particleList.size()+1);
                 this.particleList.add(particle);
 
               } else {

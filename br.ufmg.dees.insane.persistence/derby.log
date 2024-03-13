@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Mon Aug 28 07:50:56 BRT 2023:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-018a-3bc4-a0fe-0000619a8718 
+on database directory C:\temp\Derby with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5c29bfd 
+Loaded from file:/C:/Users/saull/.m2/repository/org/apache/derby/derby/10.14.2.0/derby-10.14.2.0.jar
+java.vendor=Oracle Corporation
+java.runtime.version=11.0.17+10-LTS-269
+user.dir=C:\Users\saull\git\insane\br.ufmg.dees.insane.persistence
+os.name=Windows 10
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

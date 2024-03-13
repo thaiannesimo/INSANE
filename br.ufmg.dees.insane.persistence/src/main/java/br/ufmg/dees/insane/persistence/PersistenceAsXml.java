@@ -552,9 +552,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception An Exception can be thrown
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
+    
     elementRoot = readXmlFile(fileName);
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
+    
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
@@ -583,9 +585,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillMfreeNodesListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
     }
+    
     fillMaterialsListFromFile(fileName);
     fillDegenerationListFromFile(fileName);
     fillElementsListFromFile(fileName);
+    
     if (model instanceof XFemModel) {
       fillGeometryDescriptionFromFile(fileName);
       fillGeometryEntityListFromFile(fileName);
@@ -6059,6 +6063,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   @SuppressWarnings("unchecked")
   public void fillElementsListFromFile(String fileName) throws Exception {
+    
     Element elm;
     Shape shp;
     ConstitutiveModel cm;
@@ -6234,6 +6239,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
 
               cm = ConstitutiveModel.createInstance(text, anlModel);
+              
               if (cm instanceof UnifiedConstitutiveModel) {
                 if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
                   ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
