@@ -14156,6 +14156,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } else {
                 dgs = elm.getDegenerations();
               }
+            } else {
+              dgs = elm.getDegenerations();
             }
 
             if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
@@ -14200,7 +14202,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   int nCols = ((BemConstantElement) elm).getGeometricIncidences().size();
                   constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
                 } else {
-                  int nCols = elm.getDegenerations().size();
+                  int nCols = dgs.size();
                   constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
                 }
               }
@@ -14212,7 +14214,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // intVar = elm.getNodalPointInternalVariables();
                 // intDualVar = elm.getNodalPointDualInternalVariables();
                 int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                int nCols = elm.getDegenerations().size();
+                int nCols = dgs.size();
                 intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
                 intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
               } else {
