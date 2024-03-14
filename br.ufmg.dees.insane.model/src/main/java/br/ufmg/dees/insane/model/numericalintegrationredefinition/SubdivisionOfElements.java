@@ -7,8 +7,10 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -21,6 +23,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
+import br.ufmg.dees.insane.model.gfemmodel.model.NonLocalGFemModelDiscreteCrack;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -97,7 +100,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // fillBarycentreVertices();
     fillTriangulationData();
     createFictitiousElements();
-    if (!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
+    if (!(this.getElementToRedefine().getConstitutiveModel() instanceof LinearElasticConstModel)
+        || (this.getElementToRedefine().getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
       extrapolateNonLinearData();
     }
     ((GFemElementDiscreteCrack) getElementToRedefine()).setRedefined(true);
@@ -112,7 +116,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
     int k = 1;
     ListIterator<DiscontinuityByGfem> discList = ((GFemModelDiscreteCrack) this.getModel()).getDiscontinuities().listIterator();
-//    if (!((GFemElementDiscreteCrack) this.getElementToRedefine()).getListOfCracks().isEmpty()) {
+    // if (!((GFemElementDiscreteCrack)
+    // this.getElementToRedefine()).getListOfCracks().isEmpty()) {
     while (discList.hasNext()) {
       DiscontinuityByGfem discItem = discList.next();
       IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
@@ -131,29 +136,33 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         intersectionPoints.add(intersectionVertex);
         k++;
       }
-    } 
-//    } else {
-//      EnrichmentType aux = ((GFemModelDiscreteCrack) this.getModel()).getEnrichList().get(0);
-//      if (aux instanceof StableEnrichmentType){
-//        aux = ((StableEnrichmentType) aux).getEnrich();
-//      }
-//      IPoint3d int1 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getCrackIntersectionPoint());
-//      IPoint3d int2 = new IPoint3d(((CohesiveCrackTipEnrichment) aux).getInitialPoint());
-//      Vertex intersectionVertex = new Vertex();
-//      intersectionVertex.setId("I-" + k);
-//      intersectionVertex.setCoords(int1);
-//      intersectionPoints.add(intersectionVertex);
-//      k++;
-//      intersectionVertex = new Vertex();
-//      intersectionVertex.setId("I-" + k);
-//      intersectionVertex.setCoords(int2);
-//      intersectionPoints.add(intersectionVertex);
-//      k++;
-//      intersectionVertex = new Vertex();
-//      intersectionVertex.setId("I-" + k);
-//      intersectionVertex.setCoords(((GFemElementDiscreteCrack) this.getElementToRedefine()).getCrackIntersection());
-//      intersectionPoints.add(intersectionVertex);
-//    }
+    }
+    // } else {
+    // EnrichmentType aux = ((GFemModelDiscreteCrack)
+    // this.getModel()).getEnrichList().get(0);
+    // if (aux instanceof StableEnrichmentType){
+    // aux = ((StableEnrichmentType) aux).getEnrich();
+    // }
+    // IPoint3d int1 = new IPoint3d(((CohesiveCrackTipEnrichment)
+    // aux).getCrackIntersectionPoint());
+    // IPoint3d int2 = new IPoint3d(((CohesiveCrackTipEnrichment)
+    // aux).getInitialPoint());
+    // Vertex intersectionVertex = new Vertex();
+    // intersectionVertex.setId("I-" + k);
+    // intersectionVertex.setCoords(int1);
+    // intersectionPoints.add(intersectionVertex);
+    // k++;
+    // intersectionVertex = new Vertex();
+    // intersectionVertex.setId("I-" + k);
+    // intersectionVertex.setCoords(int2);
+    // intersectionPoints.add(intersectionVertex);
+    // k++;
+    // intersectionVertex = new Vertex();
+    // intersectionVertex.setId("I-" + k);
+    // intersectionVertex.setCoords(((GFemElementDiscreteCrack)
+    // this.getElementToRedefine()).getCrackIntersection());
+    // intersectionPoints.add(intersectionVertex);
+    // }
 
     // adding intersections points to nodes to triangulation on both sides of
     // the crack
@@ -167,7 +176,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public void fillCrackVerticesForCohesivePropagation() {
     intersectionPoints = new LinkedList<Vertex>();
     ArrayList<IPoint3d> allElementCrackPoints = new ArrayList<IPoint3d>();
-    
+
     ListIterator<DiscontinuityByGfem> discList = ((GFemElementDiscreteCrack) this.getElementToRedefine()).getListOfCracks().listIterator();
     while (discList.hasNext()) {
       DiscontinuityByGfem discItem = discList.next();
@@ -267,78 +276,37 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
     double elementArea = ComputationalGeometry.getPolygonArea(this.getElementToRedefine().getVertices(), this.getElementToRedefine().getVertices().size());
 
-//    LinkedList<Vertex> orderedVerticesSide1 = ComputationalGeometry.sortVertices(nodesSide1Crack);
-//
-//    double area1 = ComputationalGeometry.getPolygonArea(orderedVerticesSide1, orderedVerticesSide1.size());
-//    double area2 = elementArea - area1;
-//
-//    if (area1 < 0.07 * elementArea) {
-//
-//      triangulationSide2 = new Triangulation(nodesSide2Crack);
-//      Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
-//      triangulationSide2.setDelaunay(delaunay2);
-//      triangulationSide2.compute();
-//      triangulationSide2.fillHalfEdge();
-//      triangulationSide2.getHalfEdge().setId("HE-Side 2");
-//      triangulationSide2.getHalfEdge().getSummary();
-//
-//      for (int i = 0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
-//        Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
-//        face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
-//      }
-//
-//      facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
-//
-//    } else if (area2 < 0.07 * elementArea) {
-//
-//      triangulationSide1 = new Triangulation(nodesSide1Crack);
-//      Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
-//      triangulationSide1.setDelaunay(delaunay1);
-//      triangulationSide1.compute();
-//      triangulationSide1.fillHalfEdge();
-//      triangulationSide1.getHalfEdge().setId("HE-Side 1");
-//      triangulationSide1.getHalfEdge().getSummary();
-//
-//      for (int i = 0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
-//        Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
-//        face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
-//      }
-//
-//      facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
-//
-//    } else {
+    triangulationSide1 = new Triangulation(nodesSide1Crack);
+    Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
+    triangulationSide1.setDelaunay(delaunay1);
+    triangulationSide1.compute();
+    triangulationSide1.fillHalfEdge();
+    triangulationSide1.getHalfEdge().setId("HE-Side 1");
+    triangulationSide1.getHalfEdge().getSummary();
 
-      triangulationSide1 = new Triangulation(nodesSide1Crack);
-      Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
-      triangulationSide1.setDelaunay(delaunay1);
-      triangulationSide1.compute();
-      triangulationSide1.fillHalfEdge();
-      triangulationSide1.getHalfEdge().setId("HE-Side 1");
-      triangulationSide1.getHalfEdge().getSummary();
+    triangulationSide2 = new Triangulation(nodesSide2Crack);
+    Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
+    triangulationSide2.setDelaunay(delaunay2);
+    triangulationSide2.compute();
+    triangulationSide2.fillHalfEdge();
+    triangulationSide2.getHalfEdge().setId("HE-Side 2");
+    triangulationSide2.getHalfEdge().getSummary();
 
-      triangulationSide2 = new Triangulation(nodesSide2Crack);
-      Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
-      triangulationSide2.setDelaunay(delaunay2);
-      triangulationSide2.compute();
-      triangulationSide2.fillHalfEdge();
-      triangulationSide2.getHalfEdge().setId("HE-Side 2");
-      triangulationSide2.getHalfEdge().getSummary();
-
-      for (int i = 0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
-        Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
-        face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
-      }
-
-      for (int i = 0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
-        Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
-        face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
-      }
-
-      facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
-      facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
+    for (int i = 0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
     }
 
-//  }
+    for (int i = 0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
+    }
+
+    facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
+    facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
+  }
+
+  // }
 
   /**
    * Computes the triangulation from a vertices list and stores data on a half
@@ -485,9 +453,19 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       repr.setNaturalcoords(nc);
 
       repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
-      repr.setCm(this.getElementToRedefine().getConstitutiveModel());
-      repr.init();
-      repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), elm.getDegenerations().get(i).getMaterial());
+      
+      if (!(this.getElementToRedefine().getConstitutiveModel() instanceof LinearElasticConstModel)
+          || (this.previousDegenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+        repr.setCm(((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousCm());
+        repr.init();
+        repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), ((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousMat());
+        repr.setCm(this.previousDegenerations.get(0).getRepresentation().getCm());
+      } else {
+
+        repr.setCm(this.getElementToRedefine().getConstitutiveModel());
+        repr.init();
+        repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), elm.getDegenerations().get(i).getMaterial());
+      }
 
       (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" + elm.getLabel());
@@ -501,10 +479,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    */
   public void extrapolateNonLinearData() {
 
+    double elmArea = ComputationalGeometry.getPolygonArea(this.getElementToRedefine().getVertices(), this.getElementToRedefine().getVertices().size());
+    double dim = Math.sqrt(elmArea);
+    
     // Storing data from the distribution function
     DistributionFunction distributionFunction = new GaussianDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(20.0);
+    distributionFunction.setDiml(10.0);
 
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
@@ -514,7 +495,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       IVector v = this.getElementToRedefine().getCartesianPointCoords(coords);
       IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
       currentDgn.getRepresentation().setCartesianCoords(cartesianCoords);
-      currentDgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, distributionFunction);
+      currentDgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA_NUM_INTEGRATION, distributionFunction);
     }
 
     // Storing data on previous degenerations
@@ -527,7 +508,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       IVector v = this.getElementToRedefine().getCartesianPointCoords(coords);
       IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
       dgn.getRepresentation().setCartesianCoords(cartesianCoords);
-      dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, distributionFunction);
+      dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA_NUM_INTEGRATION, distributionFunction);
       double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
       double weight = dgn.getRepresentation().getWeight();
       double jac = this.getElementToRedefine().getAnalysisModel().getJacobianTransformation(shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
@@ -538,7 +519,12 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // Getting degeneration average values
     for (int i = 0; i < this.getElementToRedefine().getDegenerations().size(); i++) {
       Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
-      UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
+      UnifiedConstitutiveModelFilter filter;
+      if (this.getElementToRedefine().getConstitutiveModel() instanceof LinearElasticConstModel) {
+        filter = ((UnifiedConstitutiveModel) ((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousCm()).getFilter();
+      } else {
+        filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
+      }
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
     }
   }
@@ -570,7 +556,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IPoint3d referencePoint = new IPoint3d(vertexList.get(this.intersectionPoints.size() - 1).getCoords().getX(), vertexList.get(this.intersectionPoints.size() - 1).getCoords().getY(),
         vertexList.get(this.intersectionPoints.size() - 1).getCoords().getZ());
     IPoint3d secondPoint;
-//    ArrayList<Double> distances = new ArrayList<Double>();
+    // ArrayList<Double> distances = new ArrayList<Double>();
     ArrayList<Double> angles = new ArrayList<Double>();
 
     // Only one element vertex
@@ -584,8 +570,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       for (int i = this.intersectionPoints.size(); i < vertexList.size(); i++) {
         secondPoint = new IPoint3d(vertexList.get(i).getCoords().getX(), vertexList.get(i).getCoords().getY(), vertexList.get(i).getCoords().getZ());
         double angle = Math.atan2(secondPoint.getY() - referencePoint.getY(), secondPoint.getX() - referencePoint.getX());
-//        double dist = referencePoint.distance(secondPoint);
-//        distances.add(dist);
+        // double dist = referencePoint.distance(secondPoint);
+        // distances.add(dist);
         angles.add(angle);
         if (i > this.intersectionPoints.size()) {
           if (angle > angles.get(0)) {
