@@ -2177,7 +2177,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         OMElement crackLimitElement = nodalcrackElement.getFirstChildWithName(new QName(ns, "CrackLimitValue"));
         if (!(crackLimitElement == null)) {
           text = crackLimitElement.getText().trim();
-
           double crackLimitValue = Double.parseDouble(text);
           ((DiscreteCrack) this.model).setCrackLimitValue(crackLimitValue);
         }

@@ -100,7 +100,7 @@ public final class SplashScreen extends Window {
   private void initSplash() {
     ResourceBundle bundle = ResourceBundle.getBundle("Commons", currentLocale);
     versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
-    message = bundle.getString("gLoading") + " INSANE";
+    message = bundle.getString("gLoading") + " PROGRAM";
 
     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     setBackground(Color.white);
@@ -112,11 +112,10 @@ public final class SplashScreen extends Window {
 
     // Loads image into memory
     MediaTracker media = new MediaTracker(this);
-    splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
+    //splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
     if (splashImage != null) {
       media.addImage(splashImage, 0);
-
       try {
         media.waitForID(0);
       } catch (InterruptedException ie) {
