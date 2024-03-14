@@ -362,11 +362,11 @@ public class GFemPhysicallyNonLinearDiscreteCrack extends GFemParametric {
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
-      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
       if (((GFemElementDiscreteCrack) e).isRedefined()) {
         jac = 1.0;
       }
+      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);
