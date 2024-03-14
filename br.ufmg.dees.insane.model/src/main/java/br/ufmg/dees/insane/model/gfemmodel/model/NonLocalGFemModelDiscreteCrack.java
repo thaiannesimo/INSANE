@@ -85,6 +85,34 @@ public class NonLocalGFemModelDiscreteCrack extends GFemModelDiscreteCrack imple
     domain.setDimL(distributionFunction.getDimL());
     domain.init();
   }
+  
+  public void update() throws Exception {
+    super.update();
+    ListIterator<Element> j = this.getElementsList().listIterator();
+    while (j.hasNext()) {
+      Element elem = j.next();
+      IMatrix cartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
+      Shape shape = elem.getShape();
+      ListIterator<Degeneration> dgs = elem.getDegenerations().listIterator();
+      while (dgs.hasNext()) {
+        Degeneration dgn = dgs.next();
+        double[] coords = dgn.getRepresentation().getNaturalcoords().toDouble();
+        IVector v = elem.getCartesianPointCoords(coords);
+        IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
+        dgn.getRepresentation().setCartesianCoords(cartesianCoords);
+        dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
+        double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+        double weight = dgn.getRepresentation().getWeight();
+        double jac = elem.getAnalysisModel().getJacobianTransformation(shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
+        dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
+        dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
+      }
+    }
+    // initializing the nonlocal domain
+    domain = new NonLocalDataManager(this);
+    domain.setDimL(distributionFunction.getDimL());
+    domain.init();    
+  }
 
   /**
    * Return the Alpha.
