@@ -27,13 +27,18 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.statistics.SpatialAverage;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -325,6 +330,65 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SlfiCmDeVree.LOADING_FUNCTION, cv.get(SlfiCmDeVree.LOADING_FUNCTION));
     previous.put(SlfiCmDeVree.KAPPA, cv.get(SlfiCmDeVree.KAPPA));
     previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL)); ///////
+  }
+  
+  @Override
+  public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    
+    for (int i = 0; i<previousDegenerations.size(); i++) {
+      Degeneration dg = previousDegenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
+      double eqvStrain = (Double) dg.getRepresentation().getPreviousVariables(SlfiCmDeVree.EQUIVALENT_STRAIN);
+      double sdamage = (Double) dg.getRepresentation().getPreviousVariables(SlfiCmDeVree.SDAMAGE);
+      double tdamage = (Double) dg.getRepresentation().getPreviousVariables(SlfiCmDeVree.TDAMAGE);
+      double kappa = (Double) dg.getRepresentation().getPreviousVariables(SlfiCmDeVree.KAPPA);
+      double loadingFunction = (Double) dg.getRepresentation().getPreviousVariables(SlfiCmDeVree.LOADING_FUNCTION);
+      //double sdamageCurrent = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmDeVree.SDAMAGE);
+      
+      double[] vec = new double[5];
+      vec[0] = eqvStrain;
+      vec[1] = sdamage;
+      vec[2] = tdamage;
+      vec[3] = kappa;
+      vec[4] = loadingFunction;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) dgn.getRepresentation().getCartesianCoords());
+    nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA_NUM_INTEGRATION));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    
+    if (previousDegenerations.get(0).getRepresentation().getCm() instanceof LinearElasticConstModel) {
+      double sDamage = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("SDAMAGE");
+      nonLocalValues.setElement(1, sDamage);
+      double eqvStrain = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+      nonLocalValues.setElement(0, eqvStrain);
+      double kappa = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("KAPPA");
+      nonLocalValues.setElement(3, kappa);
+    }
+   
+    dgn.getRepresentation().getPreviousVariables().put(SlfiCmDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getPreviousVariables().put(SlfiCmDeVree.SDAMAGE, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getPreviousVariables().put(SlfiCmDeVree.TDAMAGE, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getPreviousVariables().put(SlfiCmDeVree.KAPPA, nonLocalValues.getElement(3));
+    dgn.getRepresentation().getPreviousVariables().put(SlfiCmDeVree.LOADING_FUNCTION, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getConstitutiveVariables().put(SlfiCmDeVree.SDAMAGE, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getConstitutiveVariables().put(SlfiCmDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getConstitutiveVariables().put(SlfiCmDeVree.KAPPA, nonLocalValues.getElement(3));
+    
+
   }
 
 }

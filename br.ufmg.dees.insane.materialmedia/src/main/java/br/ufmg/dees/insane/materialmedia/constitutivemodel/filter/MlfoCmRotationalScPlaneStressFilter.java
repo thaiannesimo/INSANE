@@ -535,7 +535,7 @@ public class MlfoCmRotationalScPlaneStressFilter extends MlfConstitutiveModelFil
     nlocal.setValues(values);
     nlocal.setWeight(weights);
     nlocal.setOrigin((IPoint3d) dgn.getRepresentation().getCartesianCoords());
-    nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA));
+    nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA_NUM_INTEGRATION));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
     
     dgn.getRepresentation().getPreviousVariables().put(MlfoCmFixedScPlaneStressFilter.W_1, nonLocalValues.getElement(0));
