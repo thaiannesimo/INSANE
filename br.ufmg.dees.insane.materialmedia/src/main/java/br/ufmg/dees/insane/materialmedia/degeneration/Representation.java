@@ -64,7 +64,8 @@ public class Representation implements Serializable {
   private HashMap<Object, Object> constitutiveVariables;
 
   /**
-   * The map with previous variables of this Representation used in nonlinear analysis.
+   * The map with previous variables of this Representation used in nonlinear
+   * analysis.
    */
   private HashMap<Object, Object> previousVariables;
 
@@ -190,16 +191,19 @@ public class Representation implements Serializable {
   }
 
   /**
-   * Asks to the constitutive model to update the internal variables of this material point.
+   * Asks to the constitutive model to update the internal variables of this
+   * material point.
    */
   public void update() {
     this.cm.update(this.previousVariables, this.constitutiveVariables);
   }
 
   /**
-   * Returns true if the Representation has the previous variables object for the key.
+   * Returns true if the Representation has the previous variables object for
+   * the key.
    * @param key The key of the previous variables object.
-   * @return True if the Representation has the previous variables object for the key.
+   * @return True if the Representation has the previous variables object for
+   * the key.
    */
   public boolean previousVariablesContainsKey(String key) {
     return previousVariables.containsKey(key);
@@ -224,7 +228,8 @@ public class Representation implements Serializable {
 
   /**
    * Returns the Constitutive variables object of this Representation.
-   * @param key The key of the Constitutive variables object of this Representation.
+   * @param key The key of the Constitutive variables object of this
+   * Representation.
    * @return The Constitutive variables object of this Representation.
    */
   public Object getConstitutiveVariables(String key) {
@@ -240,9 +245,11 @@ public class Representation implements Serializable {
   }
 
   /**
-   * Returns true if the Representation has the Constitutive variables object for the key.
+   * Returns true if the Representation has the Constitutive variables object
+   * for the key.
    * @param key The key of the Constitutive variables object.
-   * @return True if the Representation has the Constitutive variables object for the key.
+   * @return True if the Representation has the Constitutive variables object
+   * for the key.
    */
   public boolean constitutiveContainsKey(String key) {
     return constitutiveVariables.containsKey(key);
@@ -264,6 +271,7 @@ public class Representation implements Serializable {
   public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {
     this.constitutiveVariables = constitutiveVariables;
   }
+
 
   /**
    * Inits a Representation's HashMap.
