@@ -319,7 +319,10 @@ public class GFemModelDiscreteCrack extends GFemModel {
 
   public void update() throws Exception {
     super.update();
+//    ((GFemElementDiscreteCrack) this.getElement("1778")).setConverged(true);
+//    ((GFemElementDiscreteCrack) this.getElement("1811")).setConverged(true);
 //     ((GFemElementDiscreteCrack) this.getElement("885")).setConverged(true);
+//    ((GFemElementDiscreteCrack) this.getElement("703")).setConverged(true);
 //     ((GFemElementDiscreteCrack) this.getElement("228")).setConverged(true);
 //     ((GFemElementDiscreteCrack) this.getElement("491")).setConverged(true);
     if (withCrackPropagation) {
@@ -405,7 +408,5 @@ public class GFemModelDiscreteCrack extends GFemModel {
   public void setNumberOfTrigonometricCohesiveFunctions(int numberOfTrigonometricCohesiveFunctions) {
     this.numberOfTrigonometricCohesiveFunctions = numberOfTrigonometricCohesiveFunctions;
   }
-  
-  
 
 }
