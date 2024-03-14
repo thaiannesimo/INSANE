@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.gfemelement;
 
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -44,7 +43,6 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -112,6 +110,12 @@ public class GFemElementDiscreteCrack extends GFemElement {
    */
 
   public boolean isConverged = false;
+  
+  /** The Previous ConstitutiveModel of this Element in C-D models. */
+  private ConstitutiveModel previousCm;  
+  
+  /** The Previous Material of this Element in C-D models. */
+  private Material previousMat;
 
   /**
    * Inits this element.
@@ -133,17 +137,21 @@ public class GFemElementDiscreteCrack extends GFemElement {
         degeneration.update();
       }
     }
-//    if ((this.getLabel().equals("885")) && isConverged) {
-//      if ((this.getLabel().equals("228")) && isConverged) {
-//      if ((this.getLabel().equals("491")) && isConverged) {
-//      IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
-//      IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
-//      IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
-//      IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
-//      double cMSD = statesVariable1.getElement(1, 1) - statesVariable2.getElement(1, 1);
-//      IConsole.println("CMSD is " + cMSD);
-//      isConverged = false;
-//    }
+//    if ((this.getLabel().equals("1778")) && isConverged) { 
+//     if ((this.getLabel().equals("885")) && isConverged) {
+//       if ((this.getLabel().equals("1811")) && isConverged) {
+//       if ((this.getLabel().equals("703")) && isConverged) {
+//     if ((this.getLabel().equals("228")) && isConverged) {
+//     if ((this.getLabel().equals("491")) && isConverged) {
+//     IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
+//     IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
+//     IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
+//     IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
+//     double cMSD = statesVariable1.getElement(1, 1) -
+//     statesVariable2.getElement(1, 1);
+//     IConsole.println("CMSD is " + cMSD);
+//     isConverged = false;
+//     }
   }
 
   /**
@@ -186,29 +194,24 @@ public class GFemElementDiscreteCrack extends GFemElement {
         }
       }
       return false;
-    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial) {
-      double sumDamage = 0.0;
+    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (this.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
       double dcrit = 0.5;
       while (mps.hasNext()) {
         Degeneration degeneration = mps.next();
-        double damage = 0.0;
-        damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
-        // sumDamage += damage;
-        // }
-        // if (sumDamage / this.getDegenerations().size() > dcrit) {
+        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
         if (damage > dcrit) {
           this.currentDamageForCohesiveLaw = dcrit;
-          // this.criticalEquivalentStrain = (double)
-          // degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
-          // this.criticalEquivalentStrain = 0.00028519697;
-          // this.criticalEquivalentStrain = 0.000307723355742402;
-          this.criticalEquivalentStrain = ((DamageableMaterial) this.getDegenerations().get(0).getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+          degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+          this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
           // this.criticalEquivalentStrain = 0.000302015548072136;
+          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+            this.changeElmMaterialForCohesivePropagation();
+          }
           return true;
-
         }
       }
       return false;
+
     } else {
       while (mps.hasNext()) {
 
@@ -285,9 +288,10 @@ public class GFemElementDiscreteCrack extends GFemElement {
           // this.criticalEquivalentStrain = 0.000307723355742402;
           this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
           // this.criticalEquivalentStrain = 0.000302015548072136;
-//          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
-//            this.changeElmMaterialForCohesivePropagation();
-//          }
+           if (!(this.getDegenerations().get(0).getMaterial() instanceof
+           ConcreteCohesiveCrack)) {
+           this.changeElmMaterialForCohesivePropagation();
+           }
           return true;
         }
       }
@@ -311,7 +315,7 @@ public class GFemElementDiscreteCrack extends GFemElement {
     }
   }
 
-   /**
+  /**
    * Mounts states variables operator matrix for representing the jump produced
    * by the crack in a cohesive model of a 2-D problem. This method is limited
    * to one cohesive enrichment per node (i. e. it is not possible to use, par
@@ -617,8 +621,8 @@ public class GFemElementDiscreteCrack extends GFemElement {
    */
 
   public void changeElmMaterialForCohesivePropagation() {
-    double gf = 0.12;
-    double ft = 3.4;
+    double gf = 0.0775;
+    double ft = 2.7;
     double dinit = 0.0;
     double e = 0.0;
     if (this.getDegenerations().get(0).getMaterial().materialValuesContainsKey(Material.ELASTICITY)) {
@@ -628,16 +632,6 @@ public class GFemElementDiscreteCrack extends GFemElement {
     }
     double v = this.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 
-//    ListIterator<Degeneration> dgsAux = this.getDegenerations().listIterator();
-//    double sumDamage = 0.0;
-//    while (dgsAux.hasNext()) {
-//      Degeneration dgn = dgsAux.next();
-//      double damage = (double) dgn.getRepresentation().getConstitutiveVariables("SDAMAGE");
-//      sumDamage += damage;
-//    }
-//
-//    this.currentDamageForCohesiveLaw = sumDamage / this.getDegenerations().size();
-//    this.criticalEquivalentStrain = (this.getDegenerations().get(0).getMaterial()).getDamageLaw().getEpsCrBisection(this.currentDamageForCohesiveLaw);
 
     ft = ft * (1 - this.currentDamageForCohesiveLaw);
     // gf = gf * (1 - this.currentDamageForCohesiveLaw);
@@ -650,6 +644,9 @@ public class GFemElementDiscreteCrack extends GFemElement {
     mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
     mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
     mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dinit);
+    
+    this.previousCm = this.getConstitutiveModel();
+    this.previousMat = this.getDegenerations().get(0).getMaterial();
 
     ConstitutiveModel cm = new LinearElasticConstModel();
     this.setConstitutiveModel(cm);
@@ -814,5 +811,46 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public void setCriticalEquivalentStrain(double criticalEquivalentStrain) {
     this.criticalEquivalentStrain = criticalEquivalentStrain;
   }
+  
+  /**
+   * Returns the previous ConstitutiveModel in C-D models of this
+   * Element.
+   * @return The PreviousConstitutiveModelof this Element.
+   */
+
+  public ConstitutiveModel getPreviousCm() {
+    return previousCm;
+  }
+
+  /**
+   * Sets the PreviousConstitutiveModel of this Element in C-D models.
+   * @param previousCm The PreviousConstitutiveModel of this Element.
+   */
+
+  public void setPreviousCm(ConstitutiveModel previousCm) {
+    this.previousCm = previousCm;
+  }
+  
+  /**
+   * Returns the previous Material in C-D models of this
+   * Element.
+   * @return The Material of this Element.
+   */
+
+  public Material getPreviousMat() {
+    return previousMat;
+  }
+
+  /**
+   * Sets the the previous Material of this Element in C-D models.
+   * @param previousMat The previous Material of this Element.
+   */
+  
+  public void setPreviousMat(Material previousMat) {
+    this.previousMat = previousMat;
+  }
+  
+  
+
 
 }
