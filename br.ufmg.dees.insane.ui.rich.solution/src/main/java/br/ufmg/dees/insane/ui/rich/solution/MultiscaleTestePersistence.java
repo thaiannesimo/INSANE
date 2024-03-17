@@ -1,45 +1,35 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
-import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
-import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.MultiscaleSimulationManager;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
+import java.util.Iterator;
 
 public class MultiscaleTestePersistence {
 
-  static final String MICROSCALE_PATH = "C:\\Users\\eduar\\OneDrive\\Documentos\\AnalysisNovo\\Multiscale\\Microscale.xml";
-  static final String MACROSCALE_PATH = "C:\\Users\\eduar\\OneDrive\\Documentos\\AnalysisNovo\\Multiscale\\Macroscale.xml";
+  static final String MICROSCALE_PATH = "C:\\temp\\Microscale.xml";
+  static final String MACROSCALE_PATH = "C:\\temp\\Macroscale.xml";
 
   public static void main(String[] args) throws Exception {
     MultiscaleDataManager dataManager = new MultiscaleDataManager();
-    dataManager.init();
-    dataManager.setModel(getMacroscaleModel());
+    MultiscaleSimulationManager simulationManager = new MultiscaleSimulationManager();
+    simulationManager.setDataManager(dataManager);
+    setMacroscaleModel(dataManager, simulationManager);
     setMicroscaleModels(dataManager);
+    dataManager.init();
+    simulationManager.init();
+    simulationManager.execute();
     var a=0;
   }
 
-  private static Model getMacroscaleModel() throws Exception {
+  private static void setMacroscaleModel(MultiscaleDataManager dataManager, MultiscaleSimulationManager simulationManager) {
 
     PersistenceAsXml p = new PersistenceAsXml();
 
@@ -48,17 +38,27 @@ public class MultiscaleTestePersistence {
 
     p.setPath(file.getParentFile().getAbsolutePath());
     p.setFileName(file.getName());
-    p.fillInsaneFromFile(MACROSCALE_PATH);
-
-    Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
-    p.setId("Main");
-    p.init();
-    a.setModel(p.getModel());
-    p.getModel().addObserver(p);
-    p.getSolution().setAssembler(a);
-
-    return p.getModel();
-
+    
+    try {
+      
+      p.fillInsaneFromFile(MACROSCALE_PATH);
+      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+      p.setId("Main");
+      p.init();
+      a.setModel(p.getModel());
+      p.getModel().addObserver(p);
+      p.getSolution().setAssembler(a);
+      
+      LoadCombination lc = p.getModel().getLoadCombinationsList().get(0);
+      p.getSolution().setLoadCombination(lc);
+      
+      dataManager.setModel(p.getModel());
+      simulationManager.setMacroscaleSolution(p.getSolution());
+      
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
   }
 
   private static Model getMicroscaleModel() throws Exception {
@@ -71,6 +71,11 @@ public class MultiscaleTestePersistence {
     p.setPath(file.getParentFile().getAbsolutePath());
     p.setFileName(file.getName());
     p.fillInsaneFromFile(MICROSCALE_PATH);
+    
+    Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+    a.setModel(p.getModel());
+    p.init();
+    p.getSolution().setAssembler(a);
     return p.getModel();
 
   }
@@ -82,7 +87,7 @@ public class MultiscaleTestePersistence {
     for (Element element : macroModel.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
         Model microModel = getMicroscaleModel();
-        String key = "E-" + element.getLabel() + "," + dg.getLabel();
+        String key = dg.getLabel();
         dataManager.setMicroscaleModel(key, microModel);
       }
     }
