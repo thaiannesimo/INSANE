@@ -47,6 +47,10 @@ import java.util.ArrayList;
 public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
   
   private int polynomialEnrichmentDegree;
+  private ArrayList<Integer> enrichmentParametersX;
+  private ArrayList<Integer> enrichmentParametersY;
+  private ArrayList<Integer> enrichmentParametersZ;
+  private String label;
 
   /**
    * Set the provided polynomial enrichment degree.
@@ -66,26 +70,24 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersX = parX;
+    this.enrichmentParametersY = parY;
+    this.enrichmentParametersZ = parZ;
   }
 
   @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersX = parX;
   }
 
   @Override
   public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersY = parY;
   }
 
   @Override
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersZ = parZ;
   }
 
   @Override
@@ -104,60 +106,17 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
     
-    int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = 3;
+    double multResult = 1.0;
 
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult = Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent) * Math.pow(((c - zi) / h), exponent);
-      multipliers.add(mult);
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+          * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+      multResult = multResult * mult;
     }
-
-    // all nodal dofs have the same multiplier, then:
-    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalMul.add(multipliers);
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      multipliers.add(multResult);
     }
-
-    return generalMul;
-  }
   
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
-    // the nodal dofs have the same multiplier)
-    
-    int counter = 3;
-
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult = 0.0;
-      multipliers.add(mult);
-    }
-
-    // all nodal dofs have the same multiplier, then:
-    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalMul.add(multipliers);
-    }
-
-    return generalMul;
-  }
-  
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
-    // the nodal dofs have the same multiplier)
-    
-    int counter = 3;
-
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double mult = 0.0;
-      multipliers.add(mult);
-    }
-
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
@@ -209,15 +168,22 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
     
-    int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = 3;
-
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double xDev = ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
-          * (Math.pow(((b - yi) / h), exponent)) * (Math.pow(((c - zi) / h), exponent));
-      xDerivedMult.add(xDev);
+    double multResult = 1.0;
+    
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { 
+      double xDev;
+      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
+        xDev = 0;
+      } else {
+        xDev = ((enrichmentParametersX.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersX.get(contParameter))) * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
+            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))) * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
+      }
+      multResult = multResult * xDev;
     }
-
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      xDerivedMult.add(multResult);
+    }
+    
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -275,15 +241,23 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
     
-    int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = 3;
+    double multResult = 1.0;
 
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double yDev = Math.pow(((a - xi) / h), exponent) * exponent * (Math.pow((1 / h), exponent))
-          * Math.pow(((b - yi)), (exponent - 1)) * Math.pow(((c - zi) / h), exponent);
-      yDerivedMult.add(yDev);
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {
+      double yDev;
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case
+        // of Q8 with a odd number of gp
+        yDev = 0;
+      } else {
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+      }
+      multResult = multResult * yDev;
     }
-
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {
+      yDerivedMult.add(multResult);
+    }
+    
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -341,15 +315,22 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
     
-    int exponent = this.polynomialEnrichmentDegree - 1;
-    int counter = 3;
-
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
-      double zDev = Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent)
-          * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((c - zi)), (exponent - 1))));
-      zDerivedMult.add(zDev);
+    double multResult = 1.0;
+    
+    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {
+      double zDev;
+      if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
+        zDev = 0;
+      } else {
+        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * ((enrichmentParametersZ.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter))) * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
+      }
+      multResult = multResult * zDev;
     }
-
+    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {
+      zDerivedMult.add(multResult);
+    }
+    
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -394,20 +375,17 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public void setLabel(String label) {
-    // TODO Auto-generated method stub
-
+    this.label = label;
   }
 
   @Override
   public String getLabel() {
-    // TODO Auto-generated method stub
-    return null;
+    return this.label;
   }
 
   @Override
   public int getNumberOfParameters() {
-    // TODO Auto-generated method stub
-    return 0;
+    return enrichmentParametersX.size();
   }
 
   @Override
@@ -423,13 +401,16 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
   }
   
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersForCohesiveCrack(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    double multResult = 1.0;
     
     ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
     // the nodal dofs have the same multiplier)
-    int counter = 3;
-    for (int contParameter = 0; contParameter < counter; contParameter++) {
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
       double mult = 0.0;
-      multipliers.add(mult);
+      multResult = multResult * mult;
+    }
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+      multipliers.add(multResult);
     }
 
     // all nodal dofs have the same multiplier, then:

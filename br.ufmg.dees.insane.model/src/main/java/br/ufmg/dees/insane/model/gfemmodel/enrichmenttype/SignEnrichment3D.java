@@ -54,6 +54,10 @@ public class SignEnrichment3D extends EnrichmentType {
   private SurfaceDiscontinuityByGfem discontinuity;
   
   private int polynomialEnrichmentDegree;
+  private ArrayList<Integer> enrichmentParametersX;
+  private ArrayList<Integer> enrichmentParametersY;
+  private ArrayList<Integer> enrichmentParametersZ;
+  private String label;
 
   /**
    * The default constructor of the class SignEnrichment3D.
@@ -75,8 +79,9 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersX = parX;
+    this.enrichmentParametersY = parY;
+    this.enrichmentParametersZ = parZ;
   }
 
   /* (non-Javadoc)
@@ -84,8 +89,7 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersX = parX;
   }
 
   /* (non-Javadoc)
@@ -93,8 +97,7 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersY = parY;
   }
 
   /* (non-Javadoc)
@@ -102,8 +105,7 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-    // TODO Auto-generated method stub
-
+    this.enrichmentParametersZ = parZ;
   }
 
   /* (non-Javadoc)
@@ -199,12 +201,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -262,12 +267,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -325,12 +333,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -389,12 +400,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -508,13 +522,20 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-      
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double xDev = currentFctValue * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((a - xi)), (exponent - 1))))
-            * (Math.pow(((b - yi) / h), exponent)) * (Math.pow(((c - zi) / h), exponent));
-        xDerivedMult.add(xDev);
+      double multResult = 1.0;
+
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { 
+        double xDev;
+        if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
+          xDev = 0;
+        } else {
+          xDev = currentFctValue * ((enrichmentParametersX.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersX.get(contParameter))) * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
+              * currentFctValue * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))) * currentFctValue * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
+        }
+        multResult = multResult * xDev;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        xDerivedMult.add(multResult);
       }
     }
 
@@ -629,13 +650,21 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double yDev = currentFctValue * Math.pow(((a - xi) / h), exponent) * exponent * (Math.pow((1 / h), exponent))
-            * Math.pow(((b - yi)), (exponent - 1)) * Math.pow(((c - zi) / h), exponent);
-        yDerivedMult.add(yDev);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {
+        double yDev;
+        if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case
+          // of Q8 with a odd number of gp
+          yDev = 0;
+        } else {
+          yDev = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+              * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        }
+        multResult = multResult * yDev;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {
+        yDerivedMult.add(multResult);
       }
     }  
     
@@ -750,13 +779,20 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
 
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
+      double multResult = 1.0;
 
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double zDev = currentFctValue * Math.pow(((a - xi) / h), exponent) * Math.pow(((b - yi) / h), exponent)
-            * ((exponent) * (Math.pow((1 / h), exponent)) * (Math.pow(((c - zi)), (exponent - 1))));
-        zDerivedMult.add(zDev);
+      for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {
+        double zDev;
+        if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
+          zDev = 0;
+        } else {
+          zDev = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+              * currentFctValue * ((enrichmentParametersZ.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter))) * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
+        }
+        multResult = multResult * zDev;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {
+        zDerivedMult.add(multResult);
       }
     }
 
@@ -794,8 +830,7 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   @Override
   public int getNumberOfParameters() {
-    // TODO Auto-generated method stub
-    return 0;
+    return enrichmentParametersX.size();
   }
 
   /* (non-Javadoc)
@@ -832,7 +867,7 @@ public class SignEnrichment3D extends EnrichmentType {
    * @param elmLocalNumber The local number of the element that owns the provided point
    * @return The enrichment multipliers for a point located on the surface discontinuity.
    */
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
+  /*public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
@@ -853,11 +888,9 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliers.add(mult);
       }
     }
@@ -870,7 +903,7 @@ public class SignEnrichment3D extends EnrichmentType {
       generalMul.add(multipliers);
     }
     return generalMul;
-  }
+  } */
   
   /**
    * Returns the enrichment multipliers for a provided point located on the cohesive surface discontinuity.
@@ -905,12 +938,15 @@ public class SignEnrichment3D extends EnrichmentType {
         System.out.println(" SCALING FACTOR NEGATIVE!!!= " + h);
       }
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
 
@@ -932,7 +968,7 @@ public class SignEnrichment3D extends EnrichmentType {
    * @param elmLocalNumber The local number of the element that owns the provided point
    * @return The enrichment multipliers for a point located on the cohesive surface discontinuity.
    */
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
+  /*public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnCohesiveSurfaceDiscontinuityTip(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
@@ -968,11 +1004,9 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliers.add(mult);
       }
     }
@@ -985,7 +1019,7 @@ public class SignEnrichment3D extends EnrichmentType {
       generalMul.add(multipliers);
     }
     return generalMul;
-  }
+  } */
   
   /**
    * Returns the shifted enrichment multipliers for a provided point located on the surface discontinuity.
@@ -996,7 +1030,7 @@ public class SignEnrichment3D extends EnrichmentType {
    * @return The enrichment multipliers for a point located on the surface discontinuity.
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityShifted(IVector naturalCoordsInGlobalCoords,
+  /* public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
@@ -1028,11 +1062,9 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // percorre a coluna de enriquecimento
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliers.add(mult);
       }
     }
@@ -1045,7 +1077,7 @@ public class SignEnrichment3D extends EnrichmentType {
       generalMul.add(multipliers);
     }
     return generalMul;
-  }
+  } */
   
   /**
    * Returns the enrichment multipliers for a provided point located on/above the cohesive surface discontinuity tip.
@@ -1076,12 +1108,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -1124,12 +1159,15 @@ public class SignEnrichment3D extends EnrichmentType {
       PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
       double h = scf.getDoublePointValue(0);
       
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent);
-        multipliers.add(mult);
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
     
@@ -1176,13 +1214,16 @@ public class SignEnrichment3D extends EnrichmentType {
       if (h < 0) {
         System.out.println(" SCALING FACTOR NEGATIVE!!!= " + h);
       }
-
-      int exponent = this.polynomialEnrichmentDegree - 1;
-      int counter = 3;
-
-      for (int contParameter = 0; contParameter < counter; contParameter++) {
-        double mult = currentFctValue * Math.pow(((a - xi) / h), exponent) * currentFctValue * Math.pow(((b - yi) / h), exponent) * currentFctValue * Math.pow(((c - zi) / h), exponent); 
-        multipliers.add(mult);
+      
+      double multResult = 1.0;
+      
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        double mult = currentFctValue * Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * currentFctValue * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * currentFctValue * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+        multResult = multResult * mult;
+      }
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {
+        multipliers.add(multResult);
       }
     }
 

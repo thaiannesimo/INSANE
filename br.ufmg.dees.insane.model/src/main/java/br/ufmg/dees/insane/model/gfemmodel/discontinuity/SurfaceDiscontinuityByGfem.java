@@ -59,7 +59,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.CompactTensionSpecimen;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.SingleEdgeNotchedTension;
@@ -195,7 +194,7 @@ public class SurfaceDiscontinuityByGfem {
   /** The tool box for geometric handling between solid 3D mesh and surface discontinuity. */
   private DiscontinuityGeometryHandler3D geometryHandler;
   
-  private PolynomialEnrichmentForTetrahedron3D polyEnrichment;
+  private EnrichmentType polyEnrichment;
   
   /** The sign enrichment. */
   private SignEnrichment3D signEnrichment;
@@ -560,7 +559,57 @@ public class SurfaceDiscontinuityByGfem {
     this.polyhedron3List = new ArrayList<Polyhedron_3>();
     this.polyhedron3List.add(initialSurfaceOutside);
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
+    ArrayList<Integer> parX = new ArrayList<Integer>();
+    parX.add(1);
+    parX.add(0);
+    parX.add(0);
+    /*parX.add(2);
+    parX.add(1);
+    parX.add(1);
+    parX.add(0);
+    parX.add(0);
+    parX.add(0);*/
+    /*parX.add(1);
+    parX.add(0);
+    parX.add(0);
+    parX.add(2);
+    parX.add(0);
+    parX.add(0);*/
+    ArrayList<Integer> parY = new ArrayList<Integer>();
+    parY.add(0);
+    parY.add(1);
+    parY.add(0);
+    /*parY.add(0);
+    parY.add(1);
+    parY.add(0);
+    parY.add(2);
+    parY.add(1);
+    parY.add(0);*/
+    /*parY.add(0);
+    parY.add(1);
+    parY.add(0);
+    parY.add(0);
+    parY.add(2);
+    parY.add(0);*/
+    ArrayList<Integer> parZ = new ArrayList<Integer>();
+    parZ.add(0);
+    parZ.add(0);
+    parZ.add(1);
+    /*parZ.add(0);
+    parZ.add(0);
+    parZ.add(1);
+    parZ.add(0);
+    parZ.add(1);
+    parZ.add(2);*/
+    /*parZ.add(0);
+    parZ.add(0);
+    parZ.add(1);
+    parZ.add(0);
+    parZ.add(0);
+    parZ.add(2);*/
+    this.polyEnrichment.setEnrichmentParameters(parX, parY, parZ);
     this.signEnrichment = new SignEnrichment3D();
+    this.signEnrichment.setEnrichmentParameters(parX, parY, parZ);
     this.numberOfStepsUsingAveragedStressesForCrackDirectionComputation = numberOfStepsUsingAveragedStressesForCrackDirectionComputation;
     this.elemDiscontinuity = new ArrayList<Element>();
     this.signFunctionEnrichedNodes = new ArrayList<Node>();
@@ -676,7 +725,39 @@ public class SurfaceDiscontinuityByGfem {
     this.polyhedron3List = new ArrayList<Polyhedron_3>();
     this.polyhedron3List.add(initialSurfaceOutside);
     this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
+    ArrayList<Integer> parX = new ArrayList<Integer>();
+    parX.add(1);
+    parX.add(0);
+    parX.add(0);
+    /*parX.add(2);
+    parX.add(1);
+    parX.add(1);
+    parX.add(0);
+    parX.add(0);
+    parX.add(0);*/
+    ArrayList<Integer> parY = new ArrayList<Integer>();
+    parY.add(0);
+    parY.add(1);
+    parY.add(0); 
+    /*parY.add(0);
+    parY.add(1);
+    parY.add(0);
+    parY.add(2);
+    parY.add(1);
+    parY.add(0);*/
+    ArrayList<Integer> parZ = new ArrayList<Integer>();
+    parZ.add(0);
+    parZ.add(0);
+    parZ.add(1);
+    /*parZ.add(0);
+    parZ.add(0);
+    parZ.add(1);
+    parZ.add(0);
+    parZ.add(1);
+    parZ.add(2);*/
+    this.polyEnrichment.setEnrichmentParameters(parX, parY, parZ);
     this.signEnrichment = new SignEnrichment3D();
+    this.signEnrichment.setEnrichmentParameters(parX, parY, parZ);
     if (numberOfStepsUsingAveragedStressesForCrackDirectionComputation > 0) {
       this.computeCrackDirectionUsingSiFs = false;
     } else {
@@ -2406,7 +2487,9 @@ public class SurfaceDiscontinuityByGfem {
     if (this.polynomialEnrichmentDegree > 1) {
       nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
     }
-    polyEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    if (this.polyEnrichment instanceof PolynomialEnrichmentForTetrahedron3D) {
+      ((PolynomialEnrichmentForTetrahedron3D) polyEnrichment).setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    }
     signEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
     
     ArrayList<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
@@ -3537,7 +3620,9 @@ public class SurfaceDiscontinuityByGfem {
       //this.polyEnrichedNodes.addAll(model.getNodesList());
       //nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
     }
-    polyEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    if (this.polyEnrichment instanceof PolynomialEnrichmentForTetrahedron3D) {
+      ((PolynomialEnrichmentForTetrahedron3D) polyEnrichment).setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    }
     signEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
     
     List<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
@@ -3574,8 +3659,10 @@ public class SurfaceDiscontinuityByGfem {
     if (this.polynomialEnrichmentDegree > 1) {
       // Quadratic enrichment
       if (this.polynomialEnrichmentDegree == 2) {
-        nAdditionalPolyDofs = 3;
-        nAdditionalSignDofs = 3;
+        //nAdditionalPolyDofs = 3; //this.polyEnrichment.getNumberOfParameters();
+        //nAdditionalSignDofs = 3; //this.signEnrichment.getNumberOfParameters();
+        nAdditionalPolyDofs = this.polyEnrichment.getNumberOfParameters();
+        nAdditionalSignDofs = this.signEnrichment.getNumberOfParameters();
       }
     }
     
@@ -4602,6 +4689,7 @@ public class SurfaceDiscontinuityByGfem {
               }
               double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
               double psi = this.getCrackDeflectionAnglePsi(phi, sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2], nu);
+              System.out.println("Tip Vertex " + currentTipVertex.getLabel() + " phi = " + phi + " psi = " + psi);
               currentTipVertex.setCrackDeflectionAnglePhi(phi);
               currentTipVertex.setCrackDeflectionAnglePsi(psi);
               initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
@@ -4709,7 +4797,7 @@ public class SurfaceDiscontinuityByGfem {
             this.geometryHandler.initCut(this.totalUpdatedSurfaceOutsideBoundaries, this.numAddBranchEnrLayers, this.numberOfBranchFunctions);
             
             loopCounter++;
-          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) /*&& loopCounter <= 2*/);
+          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 2);
           
           if (this.checkIfCrackHasSplitSolidAlmostEntirely() == true && this.crackCompletelySplitTheSolid == false) {
             System.out.println("=================================================================");
@@ -7242,7 +7330,8 @@ public class SurfaceDiscontinuityByGfem {
     UnivariateFunction fct = new SchollmannFunction(k1, k2, k3);
     BrentSolver solver = new BrentSolver(1.0e-16);
     //double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.0, 1.0 * Math.PI / 2.0);
-    double phi = solver.solve(100, fct, -1.0 * Math.PI, 1.0 * Math.PI);
+    //double phi = solver.solve(100, fct, -1.0 * Math.PI / 2.4, Math.PI / 2.4);
+    double phi = solver.solve(100, fct, 0.0);
     return phi;
   }
   
@@ -7304,12 +7393,32 @@ public class SurfaceDiscontinuityByGfem {
       rotation.setColumn(0, currentTipVertex.getConormalVector());
       rotation.setColumn(1, currentTipVertex.getNormalVector());
       rotation.setColumn(2, currentTipVertex.getTangentVector());
-      IVector djGlobal = rotation.mul(djLocal);
-      currentTipVertex.setAdvanceVectorDj(djGlobal);
+      IVector crackDirectionVector = rotation.mul(djLocal);
+      Vertex referenceVertex = this.surfaceGeometry.getReferenceVertexFromPreviousTip();
+      IVector previousConormalDirectionVector;
+      if (referenceVertex == null) {
+        previousConormalDirectionVector = this.globalCrackFrontConormalVector;
+      } else {
+        previousConormalDirectionVector = referenceVertex.getConormalVector();
+      }
+      double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
+      if (testConormalDirectionVector < 0) {
+        crackDirectionVector = crackDirectionVector.scale2(-1.0);
+      } 
+      currentTipVertex.setAdvanceVectorDj(crackDirectionVector);
       this.checkIfAdvancedCrackTipVertexWillBeKeptInsideBoundaries(currentTipVertex);
     }
     if (applyAveragedAdvanceVector) {
       averageAdvanceVectorForAllTipVertices();
+    }
+    currentTipVertices = this.getSurfaceTip().listIterator();
+    boolean stop = false;
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary() && !stop) {
+        this.surfaceGeometry.setReferenceVertexFromPreviousTip(currentTipVertex);
+        stop = true;
+      }
     }
   }
   
@@ -7658,9 +7767,12 @@ public class SurfaceDiscontinuityByGfem {
       System.out.println("number of tip vertices = " + numberOfTipVertices);
       System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
     }
-    double averagedSigma1 = sumSigma1 / sumOfWeights;
+    double averagedSigma1 = 0.0;
+    if (sumOfWeights > 0 && sumSigma1 != Double.NaN && sumOfWeights != Double.NaN) {
+      averagedSigma1 = sumSigma1 / sumOfWeights;
+    } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
-    result = averagedSigma1 >= tensileStrength;
+    result = averagedSigma1 >= 0.95 * tensileStrength || numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria > (0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
     //result = numberOfTipVerticesThatReachedPropagationCriteria >= 1;
@@ -7759,8 +7871,8 @@ public class SurfaceDiscontinuityByGfem {
       System.out.println("number of tip vertices = " + numberOfTipVertices);
       System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
     }
-    double averagedSigma1 = 0;
-    if (sumOfWeights > 0) {
+    double averagedSigma1 = 0.0;
+    if (sumOfWeights > 0 && sumSigma1 != Double.NaN && sumOfWeights != Double.NaN) {
       averagedSigma1 = sumSigma1 / sumOfWeights;
     } 
     System.out.println("Averaged Maximum traction stress = " + averagedSigma1);
@@ -9114,7 +9226,13 @@ public class SurfaceDiscontinuityByGfem {
           initiates in the plane perpendicular to the direction of greatest tension */
           IVector tangentDirectionVector = vertex.getTangentVector();
           IVector crackDirectionVector = normalDirectionVector.cross(tangentDirectionVector);
-          IVector previousConormalDirectionVector = this.surfaceGeometry.getReferenceVertexFromPreviousTip().getConormalVector();
+          Vertex referenceVertex = this.surfaceGeometry.getReferenceVertexFromPreviousTip();
+          IVector previousConormalDirectionVector;
+          if (referenceVertex == null) {
+            previousConormalDirectionVector = this.globalCrackFrontConormalVector;
+          } else {
+            previousConormalDirectionVector = referenceVertex.getConormalVector();
+          }
           double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
           if (testConormalDirectionVector < 0) {
             crackDirectionVector = tangentDirectionVector.cross(normalDirectionVector);
@@ -9314,9 +9432,12 @@ public class SurfaceDiscontinuityByGfem {
           initiates in the plane perpendicular to the direction of greatest tension */
           IVector tangentDirectionVector = vertex.getTangentVector();
           IVector crackDirectionVector = normalDirectionVector.cross(tangentDirectionVector);
-          IVector previousConormalDirectionVector = this.surfaceGeometry.getReferenceVertexFromPreviousTip().getConormalVector();
-          if (previousConormalDirectionVector.isZero(1.0e-8)) {
+          Vertex referenceVertex = this.surfaceGeometry.getReferenceVertexFromPreviousTip();
+          IVector previousConormalDirectionVector;
+          if (referenceVertex == null) {
             previousConormalDirectionVector = this.globalCrackFrontConormalVector;
+          } else {
+            previousConormalDirectionVector = referenceVertex.getConormalVector();
           }
           double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
           if (testConormalDirectionVector < 0) {
@@ -9517,7 +9638,13 @@ public class SurfaceDiscontinuityByGfem {
           initiates in the plane perpendicular to the direction of greatest tension */
           IVector tangentDirectionVector = vertex.getTangentVector();
           IVector crackDirectionVector = normalDirectionVector.cross(tangentDirectionVector);
-          IVector previousConormalDirectionVector = this.surfaceGeometry.getReferenceVertexFromPreviousTip().getConormalVector();
+          Vertex referenceVertex = this.surfaceGeometry.getReferenceVertexFromPreviousTip();
+          IVector previousConormalDirectionVector;
+          if (referenceVertex == null) {
+            previousConormalDirectionVector = this.globalCrackFrontConormalVector;
+          } else {
+            previousConormalDirectionVector = referenceVertex.getConormalVector();
+          }
           double testConormalDirectionVector = previousConormalDirectionVector.dot(crackDirectionVector);
           if (testConormalDirectionVector < 0) {
             crackDirectionVector = tangentDirectionVector.cross(normalDirectionVector);
@@ -10298,7 +10425,7 @@ public class SurfaceDiscontinuityByGfem {
     currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
-      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
+      //if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         if (this.geometryHandler.treatGeometry2() && currentTipVertex.getAveragedPreviousAdvanceVectorDj() != null) {
           IVector previousVector = currentTipVertex.getAveragedPreviousAdvanceVectorDj();
           averagedDjGlobal.set(averagedDjGlobal.add2(previousVector.scale2(0.1)));
@@ -10306,7 +10433,7 @@ public class SurfaceDiscontinuityByGfem {
         }
         currentTipVertex.setAdvanceVectorDj(averagedDjGlobal);
         currentTipVertex.setAveragedPreviousAdvanceVectorDj(averagedDjGlobal);
-      }
+      //}
     }
     if (shiftAdvanceVector) {
       System.out.println();

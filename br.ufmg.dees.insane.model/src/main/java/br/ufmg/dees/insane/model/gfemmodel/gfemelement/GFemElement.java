@@ -1487,10 +1487,6 @@ public class GFemElement extends ParametricElement {
       }
       //globalDisplacementJump = nOnCrack.mul(discontinuousVariables); 
       globalDisplacementJump = nOnCrack.mul(totalVariables);
-      
-      if (globalDisplacementJump.norm() > 5.0) {
-        System.out.println(" Huge displacement jump!!! " + globalDisplacementJump.norm() + "See GFemElement class, method getGlobalDisplacementJumpOnCohesiveSurfaceDiscontinuity");
-      }
     }
     return globalDisplacementJump;
   }

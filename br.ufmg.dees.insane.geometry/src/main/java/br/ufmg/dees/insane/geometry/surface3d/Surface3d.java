@@ -90,7 +90,7 @@ public class Surface3d {
     this.myFacets = new ArrayList<Facet>();
     this.myVertices = new ArrayList<Vertex>();
     this.myTip = new ArrayList<FacetEdge>();
-    this.referenceVertexFromPreviousTip = new Vertex();
+    this.referenceVertexFromPreviousTip = null;
   }
 
   /**
