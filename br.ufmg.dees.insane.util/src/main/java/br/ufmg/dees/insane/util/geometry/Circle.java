@@ -44,7 +44,6 @@ public class Circle extends Curve implements Serializable {
   private int drawPlane = 1;
   private double radius;
 
-
   /** The default constructor. */
   public Circle() {
   }
@@ -75,7 +74,7 @@ public class Circle extends Curve implements Serializable {
     this.pStart.setZ(this.pCenter.getZ());
     this.makeAuxiliarPoints();
   }
-
+  
   /**
    * Constructor.
    * @param center central point

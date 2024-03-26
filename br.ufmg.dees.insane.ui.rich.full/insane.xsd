@@ -549,6 +549,7 @@
         <xs:element minOccurs="0" ref="SimoJuMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="JuMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw" />
@@ -559,6 +560,7 @@
         <xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="LemaitreChabocheMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw" />
         <xs:element minOccurs="0" ref="TensionDamageLaw" />
         <xs:element minOccurs="0" ref="CompressionDamageLaw" />
@@ -618,7 +620,21 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
-      </xs:choice>
+        <xs:element minOccurs="0" ref="RveSize" />
+        <xs:element minOccurs="0" ref="ParticlesList" />
+        <xs:element minOccurs="0" ref="DistributionType" />
+        <xs:element minOccurs="0" ref="MappingType" />
+        <xs:element minOccurs="0" ref="MinSieveSize" />
+        <xs:element minOccurs="0" ref="MaxSieveSize" />
+        <xs:element minOccurs="0" ref="ElementSize" />
+        <xs:element minOccurs="0" ref="FullerExp" />
+        <xs:element minOccurs="0" ref="ParticleFraction" />
+        <xs:element minOccurs="0" ref="DistributionFactor" />
+        <xs:element minOccurs="0" ref="ParticleType" />
+        <xs:element minOccurs="0" ref="ParticleMaterial" />
+        <xs:element minOccurs="0" ref="MatrixMaterial" />
+        <xs:element minOccurs="0" ref="MacroscaleMaterial" />
+        <xs:element minOccurs="0" ref="MicroscaleMaterial" /></xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -803,7 +819,21 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
-  
+  <xs:element name="RveSize" type="xs:double" />
+  <xs:element name="ParticlesList" type="xs:string" />
+  <xs:element name="DistributionType" type="xs:string" />
+  <xs:element name="MappingType" type="xs:string" />
+  <xs:element name="MinSieveSize" type="xs:double" />
+  <xs:element name="MaxSieveSize" type="xs:double" />
+  <xs:element name="ElementSize" type="xs:double" />
+  <xs:element name="FullerExp" type="xs:double" />
+  <xs:element name="ParticleFraction" type="xs:double" />
+  <xs:element name="DistributionFactor" type="xs:double" />
+  <xs:element name="ParticleType" type="xs:string" />
+  <xs:element name="ParticleMaterial" type="xs:string" />
+  <xs:element name="MatrixMaterial" type="xs:string" />
+  <xs:element name="MacroscaleMaterial" type="xs:string" />
+  <xs:element name="MicroscaleMaterial" type="xs:string" />
   <xs:element name="EnergeticDegradationFunction">
   	<xs:complexType>
   	  <xs:all>
@@ -837,7 +867,6 @@
   </xs:element> 
   <xs:element name="GCFClass" type="xs:string"/>
   <xs:element name="XI" type="xs:double"/>
-
 
   <xs:element name="ShearProperties">
     <xs:complexType>
@@ -952,6 +981,17 @@
     </xs:complexType>
   </xs:element>
 
+	<xs:element name="JuMicromorphicDamageLaw">
+		<xs:complexType>
+			<xs:choice>
+				<xs:element minOccurs="0" ref="DamageLawVariables" />
+				<xs:element minOccurs="0" ref="HardeningVariables" />
+			</xs:choice>
+			<xs:attribute name="class" type="xs:NCName"
+				use="required" />
+		</xs:complexType>
+	</xs:element>
+
   <xs:element name="MazarsLemaitreDamageLaw">
     <xs:complexType>
       <xs:choice>
@@ -1042,6 +1082,16 @@
   </xs:element>
 
   <xs:element name="LemaitreChabocheMicropolarDamageLaw">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="LemaitreChabocheMicromorphicDamageLaw">
     <xs:complexType>
       <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
