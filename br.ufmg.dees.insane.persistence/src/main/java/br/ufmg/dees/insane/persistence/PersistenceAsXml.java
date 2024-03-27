@@ -70,8 +70,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelO
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -236,6 +234,7 @@ import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -333,6 +332,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementCon
 import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadFactorChange;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
@@ -342,10 +342,13 @@ import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.MfcPhaseFieldStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.MfcStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
@@ -1038,6 +1041,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ArrayList<IterativeStrategy> isList;
     ToleranceControl toleranceControl;
     ComputeInteractionIntegral interacInteg;
+    LoadFactorChange loadFactorChange;
 
     try {
       String ns = elementRoot.getNamespace().getNamespaceURI();
@@ -1236,6 +1240,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         step = null;
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfcStandardNewtonRaphson")) {
+          step = new MfcStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
@@ -1246,10 +1252,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
-    } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldStandardNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldStandardNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfcPhaseFieldStandardNewtonRaphson")) {
+          step = new MfcPhaseFieldStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad")) {
+          step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks")) {
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
@@ -1324,7 +1334,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(1.0);
         }
     
-    // Read "<GlobalTolerance ...>" -- In phase-field models
+        // Read "<GlobalTolerance ...>" -- In phase-field models
         xmlElement = stepElement.getFirstChildWithName(new QName(ns, "GlobalTolerance"));
         if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
@@ -1403,7 +1413,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               is = new OrthogonalResidueControl();
             } else if (isClass.equals("WorkControl")) {
               is = new WorkControl();
-      } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
+            } else if (isClass.equals("SphericalArcLengthControlWithZeroSIFCondition")) {
               is = new SphericalArcLengthControlWithZeroSIFCondition();      
             } else {
               throw new Exception("Invalid IterativeStrategy Class");
@@ -1441,6 +1451,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
+            // Read "<LoadFactorChange ...>"
+            OMElement loadFactorChangeElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactorChange"));
+            if (!(loadFactorChangeElement == null)) {
+              loadFactorChange = new LoadFactorChange();
+              //toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
+              loadFactorChange.setControled(true);
+
+              // Read "<IncrementalFactor ...>"
+              xmlElement = loadFactorChangeElement.getFirstChildWithName(new QName(ns, "StepOfChange"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                loadFactorChange.setStepOfChange(Integer.parseInt(text));
+              }
+
+              // Read "<NewLoadFactor ...>"
+              xmlElement = loadFactorChangeElement.getFirstChildWithName(new QName(ns, "NewLoadFactor"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                loadFactorChange.setNewLoadFactor(Double.parseDouble(text));
+              }
+              is.setLoadFactorChange(loadFactorChange);
+            }
+            // End of "<LoadFactorChange ...>"
+            
             String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
             is.setLoadFactor(Double.parseDouble(isLoadFactor));
             isList.add(is);
@@ -1892,7 +1926,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(modelElement == null)) {
         mfs = null;
         if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
-      model = new FemModel();                
+          model = new FemModel();                
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
@@ -1999,6 +2033,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           IConsole.println(e.getMessage());
         }
       }
+      
+      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "MultifreedomConstraintModel"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (text.equals("true")) {
+          model.setMultifreedomConstraint(true);
+        }
+      }
+      
     } catch (Exception e) {
       IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
       IConsole.println("Exception:\n" + e.getMessage());
@@ -2154,6 +2197,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           throw new Exception("Invalid ProblemDriver");
         }
         model.setProblemDriver(probDriver);
+        if(text.equals(PhaseFieldPhysicallyNonLinearPressureLoad.class.getSimpleName())) {
+          OMElement pLoad = xmlElement.getFirstChildWithName(new QName(ns, "PressureLoad"));
+          text = pLoad.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+              ((PhaseFieldPhysicallyNonLinearPressureLoad)probDriver).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            }
+        }
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Problem Driver!");
@@ -6209,7 +6261,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
 
             if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinearForCrackSurface) {                                                                       
-        Element oldElm = elm;
+              Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
             }
@@ -6717,7 +6769,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 load.addPointLoad(elm, ptLoad);
               } // end of Read each "<PointLoad ...>"
-
+              
+              // Read each "<LineLoad ...>"
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
                 String boundaryElem = "";
                 text = xmlElement.getText().trim();
@@ -6816,7 +6869,37 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 elmLoad.initShape();
                 load.addAreaLoad(elm, elmLoad);
-              } // end of Read each "<AreaLoad ...>"
+              } // end of Read each "<AreaLoad ...>"  
+              
+              // Read each "<AreaLoadSelfWeight>"
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoadSelfWeight"))) {
+                
+                text = xmlElement.getText().trim();
+
+                ListIterator<Element> elementList = model.getElementsList().listIterator();
+                while (elementList.hasNext()) {
+                  elmLoad = new ElementAreaLoad();
+                  //This element
+                  Element element = elementList.next();
+                  ListIterator<ElementNode> nodes = element.getIncidence().listIterator();                
+                  while (nodes.hasNext()) {
+                    node = nodes.next();
+                    ptLoad = new PointLoad();
+                    ptLoad.setCoord(node.getPoint());
+                    StringTokenizer stk = new StringTokenizer(text, " ");
+                    DoublePointValues dpv = new DoublePointValues();
+                    int cont = stk.countTokens();
+                    for (int i = 0; i < cont; i++) {
+                      dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                    }
+                    ptLoad.setLoad(dpv);
+                    elmLoad.add(ptLoad);
+                  }
+                  elmLoad.initShape();
+                  load.addAreaLoad(element, elmLoad);
+                }
+              }
+              // end of Read each "<AreaLoadSelfWeight>"
 
               // Read each "<VolumeLoad ...>"
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
@@ -12360,6 +12443,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmRestraints.addChild(fac.createOMText(" "));
             }
           }
+          
+          //Additional Restraints for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_RESTRAINTS)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getSize(); i++) {
+              elmRestraints.addChild(fac.createOMText(" "));
+              elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_RESTRAINTS).getBooleanPointValue(i))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+          }
+         
           elmNodeValues.addChild(elmRestraints);
         }
     
@@ -12371,6 +12464,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmMasterSlaveDofs.addChild(fac.createOMText(" "));
             }
           }
+          
+          //Additional MasterDofs for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_MASTER_SLAVE_DOF)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_MASTER_SLAVE_DOF).getSize(); i++) {
+              elmMasterSlaveDofs.addChild(fac.createOMText(" "));
+              elmMasterSlaveDofs.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_MASTER_SLAVE_DOF).getStringPointValue(i))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+          }
+          
           elmNodeValues.addChild(elmMasterSlaveDofs);
         }
 
@@ -12384,6 +12487,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmMySpring.addChild(fac.createOMText(" "));
             }
           }
+          
+          //Additional Stiffness variable for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDIITONAL_COEFFICIENTS_C)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDIITONAL_COEFFICIENTS_C).getSize(); i++) {
+              elmMySpring.addChild(fac.createOMText(" "));
+              elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.ADDIITONAL_COEFFICIENTS_C).getDoublePointValue(i)))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+          }
+          
           elmNodeValues.addChild(elmMySpring);
         }
 
@@ -12423,6 +12536,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmPreDisplacements.addChild(fac.createOMText(" "));
             }
           }
+          
+          //Additional Pre-State variable for PhaseField Staggered constitutive model
+          if (node.nodeValuesContainsKey(Node.ADDITIONAL_PRE_STATE_VARIABLE)) {
+            for (int i = 0; i < node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getSize(); i++) {
+              elmPreDisplacements.addChild(fac.createOMText(" "));
+              elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE).getDoublePointValue(i)))));
+              positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
+            }
+          }
+          
           elmNodeValues.addChild(elmPreDisplacements);
         }
 
