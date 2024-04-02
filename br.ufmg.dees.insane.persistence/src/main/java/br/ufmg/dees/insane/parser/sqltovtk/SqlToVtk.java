@@ -141,7 +141,7 @@ public class SqlToVtk {
     String[] elementId = new String[elementNodes.size()];
     int[] nodeId = new int[elementNodes.size()];
     for(int i = 0; i < elementNodes.size(); i++) {
-      var item = elementNodes.get(i);
+      ElementNodeDb item = elementNodes.get(i);
       elementId[i] = item.getElement().getId();
       nodeId[i] = item.getNode().getId();
     }
