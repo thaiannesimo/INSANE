@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.PersistenceTxtFile;
 import br.ufmg.dees.insane.persistence.PersistenceXyzPlotFile;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.solution.observers.ElementErosionObserver;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -46,8 +47,12 @@ public class SolverClassMonteCarlo extends SolverClass {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
 
-      for (int m = 1; m < p.getSolution().getNumberSamples() + 1; m++) {
+      //for (int m = 1; m < p.getSolution().getNumberSamples() + 1; m++) {
 
+      int cont = 1;
+      while (cont <= p.getSolution().getNumberSamples()) {
+        
+      
         // creating new persistence for new processing
 
         PersistenceAsXml pMonteCarlo = new PersistenceAsXml();
@@ -55,7 +60,7 @@ public class SolverClassMonteCarlo extends SolverClass {
         String savePath = p.getPath();
         String saveName = p.getFileName();
 
-        String aux3 = Integer.toString(m);
+        String aux3 = Integer.toString(cont);
         String aux4 = saveName.concat("-MonteCarlo-" + aux3);
 
         pMonteCarlo.setPath(savePath);
@@ -92,7 +97,7 @@ public class SolverClassMonteCarlo extends SolverClass {
         pXyPlot.setSolution(pMonteCarlo.getSolution());
 
         Iterator<LoadCombination> it = pMonteCarlo.getModel().getLoadCombinationsList().iterator();
-
+        
         while (it.hasNext()) {
           LoadCombination loadCombination = it.next();
           pMonteCarlo.getSolution().setLoadCombination(loadCombination);
@@ -107,6 +112,13 @@ public class SolverClassMonteCarlo extends SolverClass {
           try {
             pMonteCarlo.getSolution().execute();
             pXyPlot.fileLoadFactorVsDisplacementFootXYPlot();
+            
+            int currentStep = ((StaticEquilibriumPath) pMonteCarlo.getSolution()).getCurrentStep();
+            int numMaxStep = ((StaticEquilibriumPath) pMonteCarlo.getSolution()).getNumMaxSteps();
+            if (currentStep == numMaxStep) {
+              cont++;
+            }
+            
           } catch (Exception e) {
             e.printStackTrace();
           }
