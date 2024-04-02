@@ -319,5 +319,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
     }
     return despilacement;
   }
+  
+  
+  public String getOutputFileIdentifier() {
+    return "-LOAD_COMBINATION-";
+  }
+  
 
 }

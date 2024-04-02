@@ -122,5 +122,9 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
     }
     return eqType;
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-STEP-";
+  }
 
 }

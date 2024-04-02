@@ -18,6 +18,11 @@
     <!-- Insane dependencies -->
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>simulationmanager</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>analysismodel</artifactId>
       <version>${project.version}</version>
     </dependency>

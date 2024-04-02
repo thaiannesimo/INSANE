@@ -1741,4 +1741,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     return desloca;
   }
 
+  public String getOutputFileIdentifier() {
+    return "-LOAD_COMBINATION-";
+  }
 }

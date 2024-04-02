@@ -301,6 +301,8 @@ import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
+import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
+import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
@@ -452,6 +454,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** The Model of this persistence. */
   protected Model model;
+  
+  /** The Analysis Manager of this persistence. */
+  private SimulationManager simulationManager;
 
   private int q = 0;
 
@@ -619,6 +624,42 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
+    }
+    
+    fillSimulationManagerFromFile(fileName);
+  }
+  
+  /**
+   * This method fill the simulation manager.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillSimulationManagerFromFile(String fileName) throws Exception {
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+      
+      // Read "<SimulationManager ...>"
+      OMElement simulationManagerElement = elementRoot.getFirstChildWithName(new QName(ns, "SimulationManager"));
+      if (!(simulationManagerElement == null)) {       
+        text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();                        
+        simulationManager = SimulationManager.createInstance(text);
+      //end of if (!(xmlElement==null))  
+      } else {
+      //********************************************************************** 
+      // BEGIN <<  COMPATIBILITY SIMULATION MANAGER >>        
+      //**********************************************************************      
+        simulationManager = new CompatibilitySimulationManager();
+        ((CompatibilitySimulationManager)simulationManager).getDataManager().setModel(model);
+        ((CompatibilitySimulationManager)simulationManager).setSolution(solution);
+      }
+      //********************************************************************** 
+      // END <<  COMPATIBILITY SIMULATION MANAGER >>        
+      //**********************************************************************          
+    } catch (Exception e) {
+      System.out.println("Error fill Simulation Manager!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
 

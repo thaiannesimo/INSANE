@@ -220,5 +220,9 @@ public class SteadyStateSecant extends Solution {
   public LinearEquationSystems getSel() {
     return sel;
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-LOAD_COMBINATION-";
+  }
 
 }

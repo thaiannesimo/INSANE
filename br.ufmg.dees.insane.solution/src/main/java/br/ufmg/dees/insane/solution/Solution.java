@@ -310,4 +310,10 @@ public abstract class Solution extends Observable {
   public void addPropertyChangeListener(PropertyChangeListener pcl) {
     eventNotifier.addPropertyChangeListener(pcl);
   }
+  
+  /**
+   * Returns a string identifying the type of the solution.
+   */
+  public abstract String getOutputFileIdentifier();
+  
 }
