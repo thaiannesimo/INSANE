@@ -529,5 +529,5 @@ public class Edge implements Serializable, Comparable<Edge> {
     return edgeVertices;
   }
 
+ }
 
-}

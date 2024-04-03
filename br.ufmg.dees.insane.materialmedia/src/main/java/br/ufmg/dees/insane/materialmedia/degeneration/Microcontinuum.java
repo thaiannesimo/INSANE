@@ -28,6 +28,10 @@ package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
+import br.ufmg.dees.insane.materialmedia.material.GranularMaterial;
+import br.ufmg.dees.insane.materialmedia.material.HomogenizedMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.mesh.mesostructure.MesoModelTags;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -39,20 +43,20 @@ import java.util.ListIterator;
 /**
  * A class representing a microcontinuum (RVE) assigned to the material particle.
  * @author Leandro Lopes
- * @since 16/03/2019, last modified April 2019
+ * @since 16/03/2019, last modified November 2020
  */
 public abstract class Microcontinuum extends PrescribedDegeneration implements Serializable {
 
   private static final long serialVersionUID = 1L;
   
   /** The internal (micro)degeneration list of this microcontinuum. */
-  private final ArrayList<Degeneration> internalDegenerations = new ArrayList<Degeneration>();
+  protected final ArrayList<Degeneration> internalDegenerations = new ArrayList<Degeneration>();
   
   /** The contour (micro)degeneration list of this microcontinuum. */
   private final ArrayList<Degeneration> contourDegenerations = new ArrayList<Degeneration>();
   
   /** The initial constitutive module of this microcontinuum. */
-  private IMatrix initialConstitutiveModule;
+  protected IMatrix initialConstitutiveModule;
   
   @Override
   public IMatrix mountC() throws Exception {
@@ -122,7 +126,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * @return The constitutive module column by homogenization from an elementary state of a particular set of internal variables: v = [epsilon, phi, gamma].
    * @throws Exception An Exception can be thrown
    */
-  private IVector mountConstitutiveModuleColumnByHomogenization(IVector v, byte equilibriumType) throws Exception {
+  protected IVector mountConstitutiveModuleColumnByHomogenization(IVector v, byte equilibriumType) throws Exception {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
@@ -214,6 +218,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     return am.getDualInternalVariablesVector(tkl, skl, mklm);
   }
   
+  
   /**
    * Return the "dual internal variables" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
    * Note: Suitable only for (macro)internal variable elementary states.
@@ -224,7 +229,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * 
    * @return The "dual internal variables" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
    */
-  private Tensor getMicroDualInternalVariables(Degeneration dgn, IVector v, byte equilibriumType) throws Exception {
+  protected Tensor getMicroDualInternalVariables(Degeneration dgn, IVector v, byte equilibriumType) throws Exception {
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
     v = this.getMicroInternalVariables(dgn, v);
@@ -300,9 +305,12 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     IMatrix intVariables = displacementGradient.getTensor();
     intVariables.add(intVariables.transpose3());
-    for (int i = 0; i < dimension; i++) {
-      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
-    }
+    
+//    for (int i = 0; i < dimension; i++) {
+//      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+//    }
+    
+    intVariables.scale(0.5);
     
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
@@ -359,9 +367,12 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     IMatrix intVariables = displacementGradient.getTensor();
     intVariables.add(intVariables.transpose3());
-    for (int i = 0; i < dimension; i++) {
-      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
-    }
+    
+//    for (int i = 0; i < dimension; i++) {
+//      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+//    }
+    
+    intVariables.scale(0.5);
     
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
@@ -620,6 +631,15 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     }
     if (CubicMicrocontinuum.DESCRIPTION.equals(description)) {
       microcontinuum = new CubicMicrocontinuum(dgnMacro, 2, 3);
+    }
+    if (GranularSquareMicrocontinuum.DESCRIPTION.equals(description)) {
+      Material granularMat = ((HomogenizedMaterial) ((PrescribedDegeneration) dgnMacro).getMaterial()).getMicroscaleMat();
+      String mappingType = ((GranularMaterial) granularMat).getMappingType();
+      if (MesoModelTags.TRANSFINITE.equals(mappingType)) {
+        microcontinuum = new GranularSquareMicrocontinuum(dgnMacro, 2, 3);
+      } else if (MesoModelTags.RANDOM.equals(mappingType)) {
+        microcontinuum = new GranularSquareMicrocontinuum(dgnMacro, 3, 3);
+      }
     }
     return microcontinuum;
   }

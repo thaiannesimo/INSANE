@@ -1088,112 +1088,177 @@ public final class ComputationalGeometry {
   }
   
   /**
-   * Returns the AABB (axis aligned bounding box) of a polygon, i.e., the minimum and maximum X and
-   * Y coordinates of the polygon. 2D Only (XY).
-   * 
-   * <p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param polygon List containing the boundary vertices of a polygon.
-   * @return List containing the extremum coords (Xmin, Xmax, Ymin, Ymax) of the boundary.
+   * This method check if a point is inside of a line segment. Works just for a 2D case.
+   * @param linePoint1 The initial point of the line segment.
+   * @param linePoint2 The final point of the line segment.
+   * @param point The point to verify if it is inside the line segment.
+   * @author Hugo Mouro Leão
+   * @return <code>true</code> if point is inside 'line segment' or <code>false</code> otherwise.
    */
-  public static double[] getAxisAlignedBoundingBox(ArrayList<Vertex> polygon) {
-
-    // Creating two auxiliary list because sorting methods modify the original object
-    // TODO 'fix' the sorting methods
-    ArrayList<Vertex> auxX = new ArrayList<Vertex>(polygon);
-    ArrayList<Vertex> auxY = new ArrayList<Vertex>(polygon);
-
-    // Sort by X
-    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(auxX);
-
-    // Sort by Y
-    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(auxY);
-
-    // Min. and max. X coord.
-    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
-    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1).getCoords().toVector().getElement(0);
-
-    // Min. and max. Y coord.
-    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
-    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1).getCoords().toVector().getElement(1);
-
-    // List containing the extreme coordinates
-    double[] extremeVertices = { minX, maxX, minY, maxY };
-
-    return extremeVertices;
-  }
-  
-  /**
-   * Returns the area of a generic polygon. Will find the area of any polygon, given the coordinates
-   * of each vertex. This will work for triangles, regular and irregular polygons, convex or concave
-   * polygons. This method will produce the wrong answer for self-intersecting polygons, where one
-   * side crosses over another.
-   * 
-   * <p>(This method is equivalent to IPolygon.getArea()).
-   * 
-   * <p>ADAPTED FROM: http://www.mathopenref.com/coordpolygonarea.html
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param polygon An ordered list containing the vertices of a polygon.
-   * @return The area of this polygon.
-   * @see IPolygon
-   */
-  public static double getPolygonArea(ArrayList<IPoint3d> polygon) {
-    int numPoints = polygon.size();
-    double cumulativeArea = 0.0;
-    for (int i = 0; i < numPoints; i++) {
-      int nextIndex = i + 1;
-      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY()
-          - polygon.get(nextIndex % numPoints).getX() * polygon.get(i).getY();
-    }
-
-    double area = Math.abs(cumulativeArea) / 2.0;
-
-    return area;
-  }
-  
-  /**
-   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
-   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
-   * 
-   * <p>ADAPTED FROM: Achin Kumar
-   * 
-   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
-   * 
-   * <p>https://github.com/Infernus666/RayCast-android
-   * 
-   * @author Humberto Monteiro
-   *
-   * @param polygon List with the polygon edges.
-   * @param point The point which one would like to check
-   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
-   */
-  public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
-
-    // Shooting a horizontal ray from the given point to +infinity
-    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
-    int intersectionCount = 0;
-
-    // Picking an edge and checking the intersection between the ray and the edge.
-    for (Edge edge : polygon) {
-      IPoint3d initialPoint1 = edge.getVStart().getCoords();
-      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
-
-      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
-        intersectionCount++;
+  public static boolean checkPointOnLineSegment(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
+    if (!checkColinearPoints(linePoint1, linePoint2, point)) {
+      return false;
+    } else {
+      double minimumY = Math.min(linePoint1.getY(), linePoint2.getY());
+      double maximumY = Math.max(linePoint1.getY(), linePoint2.getY());
+      if ((point.getY() >= minimumY) && (point.getY() <= maximumY)) {
+        return true;
+      } else {
+        return false;
       }
     }
+  }
+  
+  /**
+   * This method returns the intersection points of a circle and a line.
+   * Works just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param linePoint1 The initial point of the line.
+   * @param linePoint2 The final point of the line.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>null</code> if there is no intersection and, if there is,
+   * returns a an array of IPoint3d with the nodes intersection.
+   */
+  public static IPoint3d[] getLineCircleIntersection(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
+    IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+    double distance = projectionPoint.distance(center);
+    IPoint3d[] resp;
+    if (distance > radius) {
+      resp = null;
+      ;
+    } else if (distance == radius) {
+      resp = new IPoint3d[1];
+      resp[0] = projectionPoint;
+    } else {
+      resp = new IPoint3d[2];
+      
+      // Getting the center of the circle
+      double x0 = center.getX();
+      double y0 = center.getY();
+      
+      /*
+       *  If we are in a vertical line, the intersections have the coordinates
+       *  xi of that line and to find the coordinates y the following equation
+       *  has to be solved (xi - x0)^2 + (y - y0)^2 = r^2.
+       */
+      if (linePoint1.getX() == linePoint2.getX()) {
+        double xl = linePoint1.getX();
+        // Getting the coeficients of the Bháskara Equation: 
+        double A = 1;
+        double B = -2*y0;
+        double C = (xl-x0)*(xl-x0) + y0*y0 - radius*radius;
+        // Solving the Bháskara Equation and getting the intersection points
+        double delta = B * B - 4 * A * C;
+        double y1 = (-B + Math.sqrt(delta)) / (2 * A);
+        double y2 = (-B - Math.sqrt(delta)) / (2 * A);
+        resp[0] = new IPoint3d(xl, y1);
+        resp[1] = new IPoint3d(xl, y2);
+        
+      /*
+       * Now it will be calculated the coordinates x and y for the intersections
+       * points for a non-vertical line
+       */
+      } else {
+        // Getting the line equation: y = ax + b
+        double a = (linePoint2.getY() - linePoint1.getY()) / (linePoint2.getX() - linePoint1.getX());
+        double b = linePoint1.getY() - a * linePoint1.getX();
 
-    // System.out.println("Intersections: " + intersectionCount);
+        // Getting the coeficients of the Bháskara Equation: Ax^2 + Bx + C = 0
+        double A = 1 + a * a;
+        double B = 2 * a * b - 2 * a * y0 - 2 * x0;
+        double C = x0 * x0 + b * b + y0 * y0 - 2 * b * y0 - radius * radius;
 
-    /*
-     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
-     * inside the polygon.
-     */
-    return (intersectionCount % 2 != 0);
+        // Solving the Bháskara Equation and getting the intersection points
+        double delta = B * B - 4 * A * C;
+        double x1 = (-B + Math.sqrt(delta)) / (2 * A);
+        double x2 = (-B - Math.sqrt(delta)) / (2 * A);
+        resp[0] = new IPoint3d(x1, a * x1 + b);
+        resp[1] = new IPoint3d(x2, a * x2 + b);
+      }
+
+    }
+    return resp;
+  }
+  
+  /**
+   * This method verifies if a line segment intersects a circle. That works
+   * just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param linePoint1 The initial point of the line segment.
+   * @param linePoint2 The final point of the line segment.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle
+   * @return <code>true</code> if the line segment intersects the circle and
+   * <code>false</code> otherwise. 
+   */
+  public static boolean checkLineSegmentIntersectsCircle(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
+    IPoint3d [] points = ComputationalGeometry.getLineCircleIntersection(linePoint1, linePoint2, center, radius);
+    if (points == null) {
+      return false;
+    }
+    for (int i = 0; i < points.length; i++) {
+      IPoint3d point = points[i];
+      if (ComputationalGeometry.checkPointOnLineSegment(linePoint1, linePoint2, point)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  
+  /**
+   * This method verifies if 3 points are colinear. 
+   * Works just for a 2D case.
+   * @author Hugo Mouro Leão
+   * @param point1 The first point.
+   * @param point2 The second point.
+   * @param point3 The third point.
+   * @return <code>true</code> if the points are colinear or <code>false<\code> otherwise. 
+   */
+  public static boolean checkColinearPoints(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
+    double ZERO = 0.0000000001;
+    // Calculating the area of the triangle formed by points.
+    double x = point1.getX()*point2.getY() + point1.getY()*point3.getX() + point2.getX()*point3.getY();
+    x = x -(point3.getX()*point2.getY() + point1.getX()*point3.getY() + point2.getX()*point1.getY());
+    if (Math.abs(x) < ZERO) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+ 
+  /**
+   * Returns the area of a polygon.
+   * @param points list of vertices of a polygon
+   * @return area 
+   */
+  public static double polygonArea(ArrayList<IPoint3d> points) {
+    points.add(points.get(0));
+    double sum = 0.0;
+    for (int i = 0; i < points.size() - 1; ++i) {
+      sum += (points.get(i).getX() * points.get(i + 1).getY()) - (points.get(i + 1).getX() * points.get(i).getY());
+    }
+    double area = Math.abs(sum / 2);
+    return area;
+  }
+
+  /**
+   * Checks whether a given point is inside or on the boundary of a circle or not.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The investigated point.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
+   */
+  public static boolean isPointInOrOnCircle(IPoint3d point, IPoint3d center, double radius) {
+    boolean isInside = false;
+    double distance = point.distance(center);
+    if (distance <= radius) {
+      isInside = true;
+    }
+    return isInside;
   }
   
   /**
@@ -1404,7 +1469,7 @@ public final class ComputationalGeometry {
 
     return intersect;
   }
-  
+
   /**
    * Returns an indicator of where the specified point (PX,PY) lies with respect to the line segment
    * from (X1,Y1) to (X2,Y2). The return value can be either 1, -1, or 0 and indicates in which
@@ -1475,6 +1540,119 @@ public final class ComputationalGeometry {
       }
     }
     return (check < 0) ? -1 : ((check > 0) ? 1 : 0);
+  }
+
+  /**
+   * Returns the AABB (axis aligned bounding box) of a polygon, i.e., the minimum and maximum X and
+   * Y coordinates of the polygon. 2D Only (XY).
+   * 
+   * <p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param polygon List containing the boundary vertices of a polygon.
+   * @return List containing the extremum coords (Xmin, Xmax, Ymin, Ymax) of the boundary.
+   */
+  public static double[] getAxisAlignedBoundingBox(ArrayList<Vertex> polygon) {
+
+    // Creating two auxiliary list because sorting methods modify the original object
+    // TODO 'fix' the sorting methods
+    ArrayList<Vertex> auxX = new ArrayList<Vertex>(polygon);
+    ArrayList<Vertex> auxY = new ArrayList<Vertex>(polygon);
+
+    // Sort by X
+    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(auxX);
+
+    // Sort by Y
+    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(auxY);
+
+    // Min. and max. X coord.
+    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
+    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1).getCoords().toVector().getElement(0);
+
+    // Min. and max. Y coord.
+    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
+    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1).getCoords().toVector().getElement(1);
+
+    // List containing the extreme coordinates
+    double[] extremeVertices = { minX, maxX, minY, maxY };
+
+    return extremeVertices;
+  }
+
+  /**
+   * Returns the area of a generic polygon. Will find the area of any polygon,
+   * given the coordinates of each vertex. This will work for triangles, regular
+   * and irregular polygons, convex or concave polygons. This method will
+   * produce the wrong answer for self-intersecting polygons, where one side
+   * crosses over another.
+   * 
+   * <p>
+   * (This method is equivalent to IPolygon.getArea()).
+   * 
+   * <p>
+   * ADAPTED FROM: http://www.mathopenref.com/coordpolygonarea.html
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param polygon
+   *          An ordered list containing the vertices of a polygon.
+   * @return The area of this polygon.
+   * @see IPolygon
+   */
+  public static double getPolygonArea(ArrayList<IPoint3d> polygon) {
+    int numPoints = polygon.size();
+    double cumulativeArea = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      int nextIndex = i + 1;
+      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY()
+          - polygon.get(nextIndex % numPoints).getX() * polygon.get(i).getY();
+    }
+
+    double area = Math.abs(cumulativeArea) / 2.0;
+
+    return area;
+  }
+  
+  /**
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
+   * 
+   * <p>ADAPTED FROM: Achin Kumar
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android
+   * 
+   * @author Humberto Monteiro
+   *
+   * @param polygon List with the polygon edges.
+   * @param point The point which one would like to check
+   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
+   */
+  public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+
+    // Shooting a horizontal ray from the given point to +infinity
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+
+    // Picking an edge and checking the intersection between the ray and the edge.
+    for (Edge edge : polygon) {
+      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+
+      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+        intersectionCount++;
+      }
+    }
+
+    // System.out.println("Intersections: " + intersectionCount);
+
+    /*
+     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+     * inside the polygon.
+     */
+    return (intersectionCount % 2 != 0);
   }
   
   /**
@@ -1586,6 +1764,24 @@ public final class ComputationalGeometry {
       }
     }
 
+    // TODO CHANGE TO EDGE INTERSECTION
+    // boolean intersect = false;
+    // // Checking if there are intersections between 'poly1' and 'poly2' edges
+    // for (int i = 0; i < poly1.size(); i++) {
+    // int nextIndex1 = i + 1;
+    // IPoint3d curr1 = poly1.get(i);
+    // IPoint3d next1 = poly1.get(nextIndex1 % poly1.size());
+    // for (int j = 0; j < poly2.size(); j++) {
+    // int nextIndex2 = j + 1;
+    // IPoint3d curr2 = poly1.get(i);
+    // IPoint3d next2 = poly1.get(nextIndex2 % poly2.size());
+    // intersect = intersects2(curr1, next1, curr2, next2);
+    // if (intersect) {
+    // return intersect;
+    // }
+    // }
+    // }
+
     /*
      * If 'poly1' points aren't inside 'poly2', check whether 'poly2' points are inside 'poly1'. If
      * 'poly2' points aren't inside 'poly1', then check the minimum distance criterion.
@@ -1636,6 +1832,19 @@ public final class ComputationalGeometry {
 
     return overlap;
   }
+
+  public static boolean isTwoLineParallel(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+    double y1 = pInitialL1.getX(), y2 = pFinalL1.getX(), y3 = pInitialL2.getX(), y4 = pFinalL2.getX();
+
+    double d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+    if (d == 0) {
+      return true;
+    }
+
+    return false;
+  }
   
   /**
    * Returns the closest point to 'inputPoint' on the segment 'linePoint1-to-linePoint2'. 2D only
@@ -1679,71 +1888,7 @@ public final class ComputationalGeometry {
 
     return closestPoint;
   }
-  
-  /**
-   * Checks whether a circle (represented by its center and radius) is completely inside a polygon.
-   * The distances between the circle and the polygon edges are limited by a factor which sets some
-   * minimal distance within those geometric entities.
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param center The circle center.
-   * @param radius The circle radio.
-   * @param polygon List of boundary edges of the polygon.
-   * @param minDistLimiter Factor which acts as a limiter of minimum distance.
-   * @return <code>true</code> if the circle is completely inside or <code>false</code> otherwise.
-   */
-  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon,
-      double minDistLimiter) {
-    boolean isInside = false;
-    // If the center is inside the polygon, perform other checks
-    if (isPointInPolygonByRayCast(polygon, center)) {
-      for (int i = 0; i < polygon.size(); i++) {
-        Edge boundaryEdge = polygon.get(i);
-        IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
-        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
-        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
-        double distance = center.distance(projectionPoint);
-        if (distance > (1 + minDistLimiter) * radius) {
-          isInside = true;
-        } else {
-          isInside = false;
-          break;
-        }
-      }
-    }
-    return isInside;
-  }
-  
-  /**
-   * Returns the orthogonal projection of a point on a line.
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param linePoint1 First point of the line.
-   * @param linePoint2 Second point of the line.
-   * @param externalPoint The external point which one would project on the line.
-   * @return The projection of the external point on the line.
-   */
-  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
-    IVector p1 = new IVector(linePoint1);
-    IVector p2 = new IVector(linePoint2);
-    IVector p3 = new IVector(externalPoint);
 
-    IVector p1p2 = p2.sub2(p1);
-    IVector p1p3 = p3.sub2(p1);
-
-    double dot1 = p1p2.dot(p1p3);
-    double dot2 = p1p2.dot(p1p2);
-    IVector proj = p1p2.scale2(dot1 / dot2);
-
-    IVector p4 = p1.add2(proj);
-
-    IPoint3d pp = new IPoint3d(p4);
-
-    return pp;
-  }
-  
   /**
    * Checks whether a polygon is inside another one or not. The distance between the two polygons is
    * limited by a tolerance which sets some minimal distance within them.
@@ -1812,6 +1957,70 @@ public final class ComputationalGeometry {
 
     } // end for each pt
 
+    return isInside;
+  }
+  
+  /**
+   * Returns the orthogonal projection of a point on a line.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param linePoint1 First point of the line.
+   * @param linePoint2 Second point of the line.
+   * @param externalPoint The external point which one would project on the line.
+   * @return The projection of the external point on the line.
+   */
+  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
+    IVector p1 = new IVector(linePoint1);
+    IVector p2 = new IVector(linePoint2);
+    IVector p3 = new IVector(externalPoint);
+
+    IVector p1p2 = p2.sub2(p1);
+    IVector p1p3 = p3.sub2(p1);
+
+    double dot1 = p1p2.dot(p1p3);
+    double dot2 = p1p2.dot(p1p2);
+    IVector proj = p1p2.scale2(dot1 / dot2);
+
+    IVector p4 = p1.add2(proj);
+
+    IPoint3d pp = new IPoint3d(p4);
+
+    return pp;
+  }
+
+  /**
+   * Checks whether a circle (represented by its center and radius) is completely inside a polygon.
+   * The distances between the circle and the polygon edges are limited by a factor which sets some
+   * minimal distance within those geometric entities.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param center The circle center.
+   * @param radius The circle radio.
+   * @param polygon List of boundary edges of the polygon.
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance.
+   * @return <code>true</code> if the circle is completely inside or <code>false</code> otherwise.
+   */
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon,
+      double minDistLimiter) {
+    boolean isInside = false;
+    // If the center is inside the polygon, perform other checks
+    if (isPointInPolygonByRayCast(polygon, center)) {
+      for (int i = 0; i < polygon.size(); i++) {
+        Edge boundaryEdge = polygon.get(i);
+        IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
+        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
+        IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
+        double distance = center.distance(projectionPoint);
+        if (distance > (1 + minDistLimiter) * radius) {
+          isInside = true;
+        } else {
+          isInside = false;
+          break;
+        }
+      }
+    }
     return isInside;
   }
   
@@ -1956,7 +2165,7 @@ public final class ComputationalGeometry {
     qha.hullSet(pointB, pointA, leftSet, convexHull);
 
     return convexHull;
-  } // End of Quick Hull
+  }
   
   /**
    * This method computes the minimum bounding box (MBB), also known as oriented bounding box (OBB),
@@ -2076,162 +2285,7 @@ public final class ComputationalGeometry {
     }
 
     return minimumBoundBox;
-  }
-  
-  /**
-   * This method check if a point is inside of a line segment. Works just for a 2D case.
-   * @param linePoint1 The initial point of the line segment.
-   * @param linePoint2 The final point of the line segment.
-   * @param point The point to verify if it is inside the line segment.
-   * @author Hugo Mouro Leão
-   * @return <code>true</code> if point is inside 'line segment' or <code>false</code> otherwise.
-   */
-  public static boolean checkPointOnLineSegment(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
-    if (!checkColinearPoints(linePoint1, linePoint2, point)) {
-      return false;
-    } else {
-      double minimumY = Math.min(linePoint1.getY(), linePoint2.getY());
-      double maximumY = Math.max(linePoint1.getY(), linePoint2.getY());
-      if ((point.getY() >= minimumY) && (point.getY() <= maximumY)) {
-        return true;
-      } else {
-        return false;
-      }
-    }
-  }
-  
-  /**
-   * This method returns the intersection points of a circle and a line.
-   * Works just for a 2D case.
-   * @author Hugo Mouro Leão
-   * @param linePoint1 The initial point of the line.
-   * @param linePoint2 The final point of the line.
-   * @param center The center of the circle.
-   * @param radius The radius of the circle.
-   * @return <code>null</code> if there is no intersection and, if there is,
-   * returns a an array of IPoint3d with the nodes intersection.
-   */
-  public static IPoint3d[] getLineCircleIntersection(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
-    IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
-    double distance = projectionPoint.distance(center);
-    IPoint3d[] resp;
-    if (distance > radius) {
-      resp = null;
-      ;
-    } else if (distance == radius) {
-      resp = new IPoint3d[1];
-      resp[0] = projectionPoint;
-    } else {
-      resp = new IPoint3d[2];
-      
-      // Getting the center of the circle
-      double x0 = center.getX();
-      double y0 = center.getY();
-      
-      /*
-       *  If we are in a vertical line, the intersections have the coordinates
-       *  xi of that line and to find the coordinates y the following equation
-       *  has to be solved (xi - x0)^2 + (y - y0)^2 = r^2.
-       */
-      if (linePoint1.getX() == linePoint2.getX()) {
-        double xl = linePoint1.getX();
-        // Getting the coeficients of the Bháskara Equation: 
-        double A = 1;
-        double B = -2*y0;
-        double C = (xl-x0)*(xl-x0) + y0*y0 - radius*radius;
-        // Solving the Bháskara Equation and getting the intersection points
-        double delta = B * B - 4 * A * C;
-        double y1 = (-B + Math.sqrt(delta)) / (2 * A);
-        double y2 = (-B - Math.sqrt(delta)) / (2 * A);
-        resp[0] = new IPoint3d(xl, y1);
-        resp[1] = new IPoint3d(xl, y2);
-        
-      /*
-       * Now it will be calculated the coordinates x and y for the intersections
-       * points for a non-vertical line
-       */
-      } else {
-        // Getting the line equation: y = ax + b
-        double a = (linePoint2.getY() - linePoint1.getY()) / (linePoint2.getX() - linePoint1.getX());
-        double b = linePoint1.getY() - a * linePoint1.getX();
 
-        // Getting the coeficients of the Bháskara Equation: Ax^2 + Bx + C = 0
-        double A = 1 + a * a;
-        double B = 2 * a * b - 2 * a * y0 - 2 * x0;
-        double C = x0 * x0 + b * b + y0 * y0 - 2 * b * y0 - radius * radius;
-
-        // Solving the Bháskara Equation and getting the intersection points
-        double delta = B * B - 4 * A * C;
-        double x1 = (-B + Math.sqrt(delta)) / (2 * A);
-        double x2 = (-B - Math.sqrt(delta)) / (2 * A);
-        resp[0] = new IPoint3d(x1, a * x1 + b);
-        resp[1] = new IPoint3d(x2, a * x2 + b);
-      }
-
-    }
-    return resp;
-  }
-  
-  /**
-   * This method verifies if a line segment intersects a circle. That works
-   * just for a 2D case.
-   * @author Hugo Mouro Leão
-   * @param linePoint1 The initial point of the line segment.
-   * @param linePoint2 The final point of the line segment.
-   * @param center The center of the circle.
-   * @param radius The radius of the circle
-   * @return <code>true</code> if the line segment intersects the circle and
-   * <code>false</code> otherwise. 
-   */
-  public static boolean checkLineSegmentIntersectsCircle(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d center, double radius) {
-    IPoint3d [] points = ComputationalGeometry.getLineCircleIntersection(linePoint1, linePoint2, center, radius);
-    if (points == null) {
-      return false;
-    }
-    for (int i = 0; i < points.length; i++) {
-      IPoint3d point = points[i];
-      if (ComputationalGeometry.checkPointOnLineSegment(linePoint1, linePoint2, point)) {
-        return true;
-      }
-    }
-    return false;
-  }
-  
-  /**
-   * This method verifies if 3 points are colinear. 
-   * Works just for a 2D case.
-   * @author Hugo Mouro Leão
-   * @param point1 The first point.
-   * @param point2 The second point.
-   * @param point3 The third point.
-   * @return <code>true</code> if the points are colinear or <code>false<\code> otherwise. 
-   */
-  public static boolean checkColinearPoints(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
-    double ZERO = 0.0000000001;
-    // Calculating the area of the triangle formed by points.
-    double x = point1.getX()*point2.getY() + point1.getY()*point3.getX() + point2.getX()*point3.getY();
-    x = x -(point3.getX()*point2.getY() + point1.getX()*point3.getY() + point2.getX()*point1.getY());
-    if (Math.abs(x) < ZERO) {
-      return true;
-    } else {
-      return false;
-    }
-  }
- 
-  
-  /**
-   * Returns the area of a polygon.
-   * @param points list of vertices of a polygon
-   * @return area 
-   */
-  public static double polygonArea(ArrayList<IPoint3d> points) {
-    points.add(points.get(0));
-    double sum = 0.0;
-    for (int i = 0; i < points.size() - 1; ++i) {
-      sum += (points.get(i).getX() * points.get(i + 1).getY()) - (points.get(i + 1).getX() * points.get(i).getY());
-    }
-    double area = Math.abs(sum / 2);
-    return area;
   }
   
   /**
@@ -2248,25 +2302,6 @@ public final class ComputationalGeometry {
     boolean isInside = false;
     double distance = point.distance(center);
     if (distance < radius) {
-      isInside = true;
-    }
-    return isInside;
-  }
-  
-  /**
-   * Checks whether a given point is inside or on the boundary of a circle or not.
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param point The investigated point.
-   * @param center The center of the circle.
-   * @param radius The radius of the circle.
-   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
-   */
-  public static boolean isPointInOrOnCircle(IPoint3d point, IPoint3d center, double radius) {
-    boolean isInside = false;
-    double distance = point.distance(center);
-    if (distance <= radius) {
       isInside = true;
     }
     return isInside;
