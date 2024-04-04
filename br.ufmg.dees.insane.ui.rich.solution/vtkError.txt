@@ -1,0 +1,1980 @@
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFED2AF90): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-0.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFED2AF90): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD2F40): Algorithm vtkXMLPolyDataWriter(0000026EFED2AF90) returned failure for request: vtkInformation (0000026E923BAE50)
+  Debug: Off
+  Modified Time: 3412629
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFED2BB30): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-0.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFED2BB30): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD1CE0): Algorithm vtkXMLPolyDataWriter(0000026EFED2BB30) returned failure for request: vtkInformation (0000026E923BC7A0)
+  Debug: Off
+  Modified Time: 3412857
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF98721A0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-1.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF98721A0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD1C00): Algorithm vtkXMLPolyDataWriter(0000026EF98721A0) returned failure for request: vtkInformation (0000026E926E2770)
+  Debug: Off
+  Modified Time: 3413123
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9BB7AF0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-1.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9BB7AF0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD25A0): Algorithm vtkXMLPolyDataWriter(0000026EF9BB7AF0) returned failure for request: vtkInformation (0000026E926E47F0)
+  Debug: Off
+  Modified Time: 3413345
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9BB80C0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-2.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9BB80C0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD1340): Algorithm vtkXMLPolyDataWriter(0000026EF9BB80C0) returned failure for request: vtkInformation (0000026E926E5060)
+  Debug: Off
+  Modified Time: 3413611
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEAA85C0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-2.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEAA85C0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD17A0): Algorithm vtkXMLPolyDataWriter(0000026EFEAA85C0) returned failure for request: vtkInformation (0000026E926E4BB0)
+  Debug: Off
+  Modified Time: 3413833
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEAA83D0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-3.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEAA83D0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD2680): Algorithm vtkXMLPolyDataWriter(0000026EFEAA83D0) returned failure for request: vtkInformation (0000026E926E8D50)
+  Debug: Off
+  Modified Time: 3414099
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF98719E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-3.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF98719E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD2760): Algorithm vtkXMLPolyDataWriter(0000026EF98719E0) returned failure for request: vtkInformation (0000026E926E8800)
+  Debug: Off
+  Modified Time: 3414321
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9872390): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-4.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9872390): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD2920): Algorithm vtkXMLPolyDataWriter(0000026EF9872390) returned failure for request: vtkInformation (0000026EF99DB550)
+  Debug: Off
+  Modified Time: 3414587
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9871FB0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-4.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9871FB0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFACD2A00): Algorithm vtkXMLPolyDataWriter(0000026EF9871FB0) returned failure for request: vtkInformation (0000026E929197D0)
+  Debug: Off
+  Modified Time: 3414809
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEAA81E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-5.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEAA81E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0270): Algorithm vtkXMLPolyDataWriter(0000026EFEAA81E0) returned failure for request: vtkInformation (0000026E93048ED0)
+  Debug: Off
+  Modified Time: 3415075
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9BB6B70): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-5.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9BB6B70): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF710): Algorithm vtkXMLPolyDataWriter(0000026EF9BB6B70) returned failure for request: vtkInformation (0000026E85FA2020)
+  Debug: Off
+  Modified Time: 3415297
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9BB7140): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-6.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9BB7140): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAEAD0): Algorithm vtkXMLPolyDataWriter(0000026EF9BB7140) returned failure for request: vtkInformation (0000026E928A66A0)
+  Debug: Off
+  Modified Time: 3415563
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EF9872960): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-6.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EF9872960): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF010): Algorithm vtkXMLPolyDataWriter(0000026EF9872960) returned failure for request: vtkInformation (0000026E93062A00)
+  Debug: Off
+  Modified Time: 3415785
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AE170): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-7.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AE170): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE210): Algorithm vtkXMLPolyDataWriter(0000026E930AE170) returned failure for request: vtkInformation (0000026E926E9CA0)
+  Debug: Off
+  Modified Time: 3416051
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AFC90): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-7.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AFC90): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFB70): Algorithm vtkXMLPolyDataWriter(0000026E930AFC90) returned failure for request: vtkInformation (0000026E926EB5F0)
+  Debug: Off
+  Modified Time: 3416273
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AFE80): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-8.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AFE80): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF8D0): Algorithm vtkXMLPolyDataWriter(0000026E930AFE80) returned failure for request: vtkInformation (0000026E88ACB3E0)
+  Debug: Off
+  Modified Time: 3416539
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AEF00): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-8.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AEF00): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFC50): Algorithm vtkXMLPolyDataWriter(0000026E930AEF00) returned failure for request: vtkInformation (0000026E930B01D0)
+  Debug: Off
+  Modified Time: 3416761
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AE740): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-9.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AE740): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAED70): Algorithm vtkXMLPolyDataWriter(0000026E930AE740) returned failure for request: vtkInformation (0000026E926EB410)
+  Debug: Off
+  Modified Time: 3417027
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AED10): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-9.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AED10): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAEBB0): Algorithm vtkXMLPolyDataWriter(0000026E930AED10) returned failure for request: vtkInformation (0000026E926EC4F0)
+  Debug: Off
+  Modified Time: 3417249
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AF0F0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-10.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AF0F0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE050): Algorithm vtkXMLPolyDataWriter(0000026E930AF0F0) returned failure for request: vtkInformation (0000026EFE971A80)
+  Debug: Off
+  Modified Time: 3417515
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AE930): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-10.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AE930): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF550): Algorithm vtkXMLPolyDataWriter(0000026E930AE930) returned failure for request: vtkInformation (0000026EFEC21010)
+  Debug: Off
+  Modified Time: 3417737
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AF4D0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-11.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AF4D0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE590): Algorithm vtkXMLPolyDataWriter(0000026E930AF4D0) returned failure for request: vtkInformation (0000026EFE949DF0)
+  Debug: Off
+  Modified Time: 3418003
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AF8B0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-11.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AF8B0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE670): Algorithm vtkXMLPolyDataWriter(0000026E930AF8B0) returned failure for request: vtkInformation (0000026EFE9788A0)
+  Debug: Off
+  Modified Time: 3418225
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AF2E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-12.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AF2E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE130): Algorithm vtkXMLPolyDataWriter(0000026E930AF2E0) returned failure for request: vtkInformation (0000026E86232570)
+  Debug: Off
+  Modified Time: 3418491
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AEB20): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-12.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AEB20): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF0F0): Algorithm vtkXMLPolyDataWriter(0000026E930AEB20) returned failure for request: vtkInformation (0000026E88057260)
+  Debug: Off
+  Modified Time: 3418713
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AFAA0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-13.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AFAA0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1690): Algorithm vtkXMLPolyDataWriter(0000026E930AFAA0) returned failure for request: vtkInformation (0000026E92D758F0)
+  Debug: Off
+  Modified Time: 3418979
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFED2B750): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-13.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFED2B750): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF7F0): Algorithm vtkXMLPolyDataWriter(0000026EFED2B750) returned failure for request: vtkInformation (0000026EFEAA6CA0)
+  Debug: Off
+  Modified Time: 3419201
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AE550): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-14.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AE550): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAEE50): Algorithm vtkXMLPolyDataWriter(0000026E930AE550) returned failure for request: vtkInformation (0000026E864A78E0)
+  Debug: Off
+  Modified Time: 3419467
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFED2B940): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-14.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFED2B940): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE9F0): Algorithm vtkXMLPolyDataWriter(0000026EFED2B940) returned failure for request: vtkInformation (0000026EFECACB90)
+  Debug: Off
+  Modified Time: 3419689
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E930AF6C0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-15.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E930AF6C0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0B30): Algorithm vtkXMLPolyDataWriter(0000026E930AF6C0) returned failure for request: vtkInformation (0000026E93CE25C0)
+  Debug: Off
+  Modified Time: 3419955
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95D870): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-15.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95D870): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE3D0): Algorithm vtkXMLPolyDataWriter(0000026EFE95D870) returned failure for request: vtkInformation (0000026E93CE3280)
+  Debug: Off
+  Modified Time: 3420177
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95D490): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-16.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95D490): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0510): Algorithm vtkXMLPolyDataWriter(0000026EFE95D490) returned failure for request: vtkInformation (0000026E88ACAA90)
+  Debug: Off
+  Modified Time: 3420443
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95D680): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-16.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95D680): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0430): Algorithm vtkXMLPolyDataWriter(0000026EFE95D680) returned failure for request: vtkInformation (0000026EFEE08530)
+  Debug: Off
+  Modified Time: 3420665
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEAA7C10): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-17.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEAA7C10): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB05F0): Algorithm vtkXMLPolyDataWriter(0000026EFEAA7C10) returned failure for request: vtkInformation (0000026EFEE08AD0)
+  Debug: Off
+  Modified Time: 3420931
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95DC50): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-17.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95DC50): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAEC90): Algorithm vtkXMLPolyDataWriter(0000026EFE95DC50) returned failure for request: vtkInformation (0000026EFAD91740)
+  Debug: Off
+  Modified Time: 3421153
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2D500): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-18.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2D500): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE4B0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2D500) returned failure for request: vtkInformation (0000026EFAD288B0)
+  Debug: Off
+  Modified Time: 3421419
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2CD40): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-18.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2CD40): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAEF30): Algorithm vtkXMLPolyDataWriter(0000026EFEE2CD40) returned failure for request: vtkInformation (0000026EFA8C4B90)
+  Debug: Off
+  Modified Time: 3421641
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2D6F0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-19.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2D6F0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1150): Algorithm vtkXMLPolyDataWriter(0000026EFEE2D6F0) returned failure for request: vtkInformation (0000026EFA8C5790)
+  Debug: Off
+  Modified Time: 3421907
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2C1A0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-19.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2C1A0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1230): Algorithm vtkXMLPolyDataWriter(0000026EFEE2C1A0) returned failure for request: vtkInformation (0000026EFA8C50B0)
+  Debug: Off
+  Modified Time: 3422129
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2DCC0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-20.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2DCC0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFD30): Algorithm vtkXMLPolyDataWriter(0000026EFEE2DCC0) returned failure for request: vtkInformation (0000026EFF37A760)
+  Debug: Off
+  Modified Time: 3422395
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2D310): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-20.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2D310): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB06D0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2D310) returned failure for request: vtkInformation (0000026E935B4380)
+  Debug: Off
+  Modified Time: 3422617
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2C390): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-21.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2C390): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE750): Algorithm vtkXMLPolyDataWriter(0000026EFEE2C390) returned failure for request: vtkInformation (0000026E935B4510)
+  Debug: Off
+  Modified Time: 3422883
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2C770): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-21.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2C770): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF1D0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2C770) returned failure for request: vtkInformation (0000026E8622FF60)
+  Debug: Off
+  Modified Time: 3423105
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2C960): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-22.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2C960): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFEF0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2C960) returned failure for request: vtkInformation (0000026EFF7AF160)
+  Debug: Off
+  Modified Time: 3423371
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2DEB0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-22.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2DEB0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB13F0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2DEB0) returned failure for request: vtkInformation (0000026EFF7AF970)
+  Debug: Off
+  Modified Time: 3423593
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2D120): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-23.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2D120): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE830): Algorithm vtkXMLPolyDataWriter(0000026EFEE2D120) returned failure for request: vtkInformation (0000026EFF736860)
+  Debug: Off
+  Modified Time: 3423859
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2CF30): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-23.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2CF30): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAE910): Algorithm vtkXMLPolyDataWriter(0000026EFEE2CF30) returned failure for request: vtkInformation (0000026E92646580)
+  Debug: Off
+  Modified Time: 3424081
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2CB50): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-24.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2CB50): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB14D0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2CB50) returned failure for request: vtkInformation (0000026E92646800)
+  Debug: Off
+  Modified Time: 3424347
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2D8E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-24.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2D8E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF630): Algorithm vtkXMLPolyDataWriter(0000026EFEE2D8E0) returned failure for request: vtkInformation (0000026EFF5BC880)
+  Debug: Off
+  Modified Time: 3424569
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95DA60): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-25.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95DA60): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0890): Algorithm vtkXMLPolyDataWriter(0000026EFE95DA60) returned failure for request: vtkInformation (0000026E863D7360)
+  Debug: Off
+  Modified Time: 3424835
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95DE40): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-25.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95DE40): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1770): Algorithm vtkXMLPolyDataWriter(0000026EFE95DE40) returned failure for request: vtkInformation (0000026E863D8200)
+  Debug: Off
+  Modified Time: 3425057
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4BF60): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-26.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4BF60): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF470): Algorithm vtkXMLPolyDataWriter(0000026E92E4BF60) returned failure for request: vtkInformation (0000026EFE95A960)
+  Debug: Off
+  Modified Time: 3425323
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4C150): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-26.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4C150): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0C10): Algorithm vtkXMLPolyDataWriter(0000026E92E4C150) returned failure for request: vtkInformation (0000026E927437A0)
+  Debug: Off
+  Modified Time: 3425545
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4BD70): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-27.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4BD70): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1070): Algorithm vtkXMLPolyDataWriter(0000026E92E4BD70) returned failure for request: vtkInformation (0000026E927440D0)
+  Debug: Off
+  Modified Time: 3425811
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4B990): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-27.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4B990): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB07B0): Algorithm vtkXMLPolyDataWriter(0000026E92E4B990) returned failure for request: vtkInformation (0000026E87F2EB00)
+  Debug: Off
+  Modified Time: 3426033
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4C340): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-28.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4C340): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF2B0): Algorithm vtkXMLPolyDataWriter(0000026E92E4C340) returned failure for request: vtkInformation (0000026E8611C4A0)
+  Debug: Off
+  Modified Time: 3426299
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4BB80): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-28.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4BB80): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF390): Algorithm vtkXMLPolyDataWriter(0000026E92E4BB80) returned failure for request: vtkInformation (0000026E8AE2E710)
+  Debug: Off
+  Modified Time: 3426521
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4C720): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-29.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4C720): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFFD0): Algorithm vtkXMLPolyDataWriter(0000026E92E4C720) returned failure for request: vtkInformation (0000026E8823C9F0)
+  Debug: Off
+  Modified Time: 3426787
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2DAD0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-29.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2DAD0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAF9B0): Algorithm vtkXMLPolyDataWriter(0000026EFEE2DAD0) returned failure for request: vtkInformation (0000026E8823D340)
+  Debug: Off
+  Modified Time: 3427009
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E92E4C530): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-30.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E92E4C530): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFA90): Algorithm vtkXMLPolyDataWriter(0000026E92E4C530) returned failure for request: vtkInformation (0000026E8B25C4D0)
+  Debug: Off
+  Modified Time: 3427275
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFE95E220): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-30.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFE95E220): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECAFE10): Algorithm vtkXMLPolyDataWriter(0000026EFE95E220) returned failure for request: vtkInformation (0000026E8B25CCE0)
+  Debug: Off
+  Modified Time: 3427497
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF45F0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-31.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF45F0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB00B0): Algorithm vtkXMLPolyDataWriter(0000026E93AF45F0) returned failure for request: vtkInformation (0000026E85D19380)
+  Debug: Off
+  Modified Time: 3427763
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF4020): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-31.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF4020): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0190): Algorithm vtkXMLPolyDataWriter(0000026E93AF4020) returned failure for request: vtkInformation (0000026E85D19A10)
+  Debug: Off
+  Modified Time: 3427985
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF47E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-32.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF47E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0A50): Algorithm vtkXMLPolyDataWriter(0000026E93AF47E0) returned failure for request: vtkInformation (0000026E85D1AAA0)
+  Debug: Off
+  Modified Time: 3428251
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF49D0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-32.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF49D0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0CF0): Algorithm vtkXMLPolyDataWriter(0000026E93AF49D0) returned failure for request: vtkInformation (0000026EFF609A80)
+  Debug: Off
+  Modified Time: 3428473
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF3E30): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-33.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF3E30): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0DD0): Algorithm vtkXMLPolyDataWriter(0000026E93AF3E30) returned failure for request: vtkInformation (0000026E8642A2D0)
+  Debug: Off
+  Modified Time: 3428739
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF4400): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-33.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF4400): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0EB0): Algorithm vtkXMLPolyDataWriter(0000026E93AF4400) returned failure for request: vtkInformation (0000026E8642A550)
+  Debug: Off
+  Modified Time: 3428961
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF4BC0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-34.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF4BC0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB0F90): Algorithm vtkXMLPolyDataWriter(0000026E93AF4BC0) returned failure for request: vtkInformation (0000026EFE99DC40)
+  Debug: Off
+  Modified Time: 3429227
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E93AF4210): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-34.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E93AF4210): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB15B0): Algorithm vtkXMLPolyDataWriter(0000026E93AF4210) returned failure for request: vtkInformation (0000026EFE96B410)
+  Debug: Off
+  Modified Time: 3429449
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642C780): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-35.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642C780): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1A10): Algorithm vtkXMLPolyDataWriter(0000026E8642C780) returned failure for request: vtkInformation (0000026E93517EF0)
+  Debug: Off
+  Modified Time: 3429715
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642C1B0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-35.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642C1B0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1BD0): Algorithm vtkXMLPolyDataWriter(0000026E8642C1B0) returned failure for request: vtkInformation (0000026E93517D60)
+  Debug: Off
+  Modified Time: 3429937
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642C970): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-36.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642C970): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1CB0): Algorithm vtkXMLPolyDataWriter(0000026E8642C970) returned failure for request: vtkInformation (0000026E88A2FD70)
+  Debug: Off
+  Modified Time: 3430203
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642C3A0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-36.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642C3A0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1D90): Algorithm vtkXMLPolyDataWriter(0000026E8642C3A0) returned failure for request: vtkInformation (0000026E85B6DC40)
+  Debug: Off
+  Modified Time: 3430425
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642BDD0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-37.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642BDD0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1AF0): Algorithm vtkXMLPolyDataWriter(0000026E8642BDD0) returned failure for request: vtkInformation (0000026E85B6E2D0)
+  Debug: Off
+  Modified Time: 3430691
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642C590): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-37.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642C590): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1E70): Algorithm vtkXMLPolyDataWriter(0000026E8642C590) returned failure for request: vtkInformation (0000026E864EDB20)
+  Debug: Off
+  Modified Time: 3430913
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642BFC0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-38.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642BFC0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFECB1930): Algorithm vtkXMLPolyDataWriter(0000026E8642BFC0) returned failure for request: vtkInformation (0000026E864EEC70)
+  Debug: Off
+  Modified Time: 3431179
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026E8642CB60): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-38.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026E8642CB60): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFAA26CE0): Algorithm vtkXMLPolyDataWriter(0000026E8642CB60) returned failure for request: vtkInformation (0000026EFF14DE60)
+  Debug: Off
+  Modified Time: 3431401
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFEE2C580): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-39.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFEE2C580): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026EFE949660): Algorithm vtkXMLPolyDataWriter(0000026EFEE2C580) returned failure for request: vtkInformation (0000026E85EC62A0)
+  Debug: Off
+  Modified Time: 3431667
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E53E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-39.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E53E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AF8E0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E53E0) returned failure for request: vtkInformation (0000026E85EC6980)
+  Debug: Off
+  Modified Time: 3431889
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E57C0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-40.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E57C0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AEAE0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E57C0) returned failure for request: vtkInformation (0000026EFA380F80)
+  Debug: Off
+  Modified Time: 3432155
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E6170): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-40.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E6170): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AF3A0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E6170) returned failure for request: vtkInformation (0000026EFA382460)
+  Debug: Off
+  Modified Time: 3432377
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E51F0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-41.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E51F0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887B07C0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E51F0) returned failure for request: vtkInformation (0000026EFA381590)
+  Debug: Off
+  Modified Time: 3432643
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E34E0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-41.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E34E0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AFF00): Algorithm vtkXMLPolyDataWriter(0000026EFF6E34E0) returned failure for request: vtkInformation (0000026EFA382170)
+  Debug: Off
+  Modified Time: 3432865
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E4080): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-42.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E4080): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AF640): Algorithm vtkXMLPolyDataWriter(0000026EFF6E4080) returned failure for request: vtkInformation (0000026E934F9E80)
+  Debug: Off
+  Modified Time: 3433131
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E32F0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-42.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E32F0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887B1A20): Algorithm vtkXMLPolyDataWriter(0000026EFF6E32F0) returned failure for request: vtkInformation (0000026E93665D00)
+  Debug: Off
+  Modified Time: 3433353
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E3100): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-43.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E3100): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AFB80): Algorithm vtkXMLPolyDataWriter(0000026EFF6E3100) returned failure for request: vtkInformation (0000026E93160F90)
+  Debug: Off
+  Modified Time: 3433619
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E36D0): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-43.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E36D0): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AFFE0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E36D0) returned failure for request: vtkInformation (0000026E93161170)
+  Debug: Off
+  Modified Time: 3433841
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E4270): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\field-variables\granulometric_curve_d_originalEVR0002_interface-step-44.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E4270): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887B00C0): Algorithm vtkXMLPolyDataWriter(0000026EFF6E4270) returned failure for request: vtkInformation (0000026E86466030)
+  Debug: Off
+  Modified Time: 3434107
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 861
+vtkXMLPolyDataWriter (0000026EFF6E4C20): Error opening output file "C:\Users\Saulo\UFMG\doc\experiments_mef\interface_test\granulometric_curve_d_original\granulometric_curve_d_original\CSV_RESULTS\granulometric_curve_d_originalEVR0002_interface\vtk-files\internal-variables\granulometric_curve_d_originalEVR0002_interface-step-44.vtp"
+
+
+ERROR: In c:\vtk\src\io\xml\vtkxmlwriter.cxx, line 864
+vtkXMLPolyDataWriter (0000026EFF6E4C20): Error code "No such file or directory"
+
+
+ERROR: In c:\vtk\src\common\executionmodel\vtkexecutive.cxx, line 784
+vtkCompositeDataPipeline (0000026E887AE920): Algorithm vtkXMLPolyDataWriter(0000026EFF6E4C20) returned failure for request: vtkInformation (0000026E93B3D1B0)
+  Debug: Off
+  Modified Time: 3434329
+  Reference Count: 1
+  Registered Events: (none)
+  Request: REQUEST_DATA
+  FORWARD_DIRECTION: 0
+  ALGORITHM_AFTER_FORWARD: 1
+  FROM_OUTPUT_PORT: -1
+
+
+
+

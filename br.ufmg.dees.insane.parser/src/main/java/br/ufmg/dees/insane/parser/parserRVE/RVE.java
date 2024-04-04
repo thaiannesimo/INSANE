@@ -40,6 +40,8 @@ public class RVE {
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
+  private double itzParticleMeshSize;
+  private double itzThickness;
   private double evrSizeFactor;
   private HashMap<String, Double> spEVR;
   private HashMap<String, Double> spCurve;
@@ -116,6 +118,10 @@ public class RVE {
     updateSpacingBetweenAggregates();
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    double t = (1 + distributionFactor) * minAggregateSize*0.5;
+    setItzParticleMeshSize(t/6);
+    setItzThickness(t/2);
+    
   }
 
 
@@ -187,8 +193,11 @@ public class RVE {
     
     updateSpacingBetweenAggregates();
     
+    double t = ((distributionFactor) * this.minAggregateSizeCurve*0.5)*0.95*0.5;
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
-    particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
+    particleMeshSize = t;
+    setItzParticleMeshSize(t/3);
+    setItzThickness(t);
     
   }
  
@@ -452,6 +461,18 @@ public class RVE {
     String[] poinstId = Arrays.stream(IntStream.rangeClosed(1, pg.getParticleList().size()).toArray())
         .mapToObj(String::valueOf)
         .toArray(String[]::new);
+    
+    return poinstId;
+  };
+  
+  public String[] getItzIdList() {
+    
+    String[] poinstId = new String[pg.getParticleList().size()];
+    int nParticles = pg.getParticleList().size();
+    
+    for (int i = 0; i< nParticles; i++) {
+      poinstId[i] = Integer.toString(nParticles+1+i);
+    }
     
     return poinstId;
   };
@@ -1083,6 +1104,26 @@ public class RVE {
     BigDecimal bd = new BigDecimal(Double.toString(value));
     bd = bd.setScale(places, RoundingMode.HALF_UP);
     return bd.doubleValue();
+  }
+
+
+  public double getItzParticleMeshSize() {
+    return itzParticleMeshSize;
+  }
+
+
+  public void setItzParticleMeshSize(double itzParticleMeshSize) {
+    this.itzParticleMeshSize = itzParticleMeshSize;
+  }
+
+
+  public double getItzThickness() {
+    return itzThickness;
+  }
+
+
+  public void setItzThickness(double itzThickness) {
+    this.itzThickness = itzThickness;
   }
 }
 

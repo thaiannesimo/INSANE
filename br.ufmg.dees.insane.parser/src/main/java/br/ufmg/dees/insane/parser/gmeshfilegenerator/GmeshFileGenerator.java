@@ -32,6 +32,7 @@ public class GmeshFileGenerator {
       File file = new File(path);
       FileWriter fileWriter = new FileWriter(file);
       String tagDegAgregate ="Degeneration: " + setup.getAgregateDegLabel();
+      String tagDegItz ="Degeneration: " + setup.getItzDegLabel();
       String tagDegMatrix ="Degeneration: " + setup.getMatrixDegLabel();
       
       // Filling head of the file
@@ -42,9 +43,11 @@ public class GmeshFileGenerator {
       fileWriter.append("SetFactory(\"OpenCASCADE\");\n");
       
       insertParticles(rve, fileWriter);
+      insertParticlesITZ(rve, fileWriter);
       insertBoundary(rve, fileWriter);               
       insertPhysicalGroupSurface(rve.getAgregatesIdList(),fileWriter, tagDegAgregate);
-      insertPhysicalGroupSurface(Integer.toString(rve.getNumberOfParticles()+1), fileWriter, tagDegMatrix);
+      insertPhysicalGroupSurface(rve.getItzIdList(), fileWriter, tagDegItz);
+      insertPhysicalGroupSurface(Integer.toString(rve.getNumberOfParticles()*2+1), fileWriter, tagDegMatrix);
       
       insertPhysicalGroupBoundaryConditions(fileWriter, rve, test);
       insertPhysicalGroupEVRLoad(fileWriter, rve, test, setup);
@@ -93,7 +96,7 @@ public class GmeshFileGenerator {
       
       case GmeshFileGenerator.SIGMA_X:
         
-        // Condições de contorno nodal
+        // Condiï¿½ï¿½es de contorno nodal
         idNodes[0][0] = Integer.toString((ref+1));
         idNodes[0][1] = Integer.toString((ref+7));
         idNodes[1][0] = Integer.toString((ref+8));
@@ -116,7 +119,7 @@ public class GmeshFileGenerator {
         
       case GmeshFileGenerator.SIGMA_Y:
         
-        // Condições de contorno nodal
+        // Condiï¿½ï¿½es de contorno nodal
         idNodes[0][0] = Integer.toString((ref+1));
         idNodes[0][1] = Integer.toString((ref+3));
         idNodes[1][0] = Integer.toString((ref+2));
@@ -152,7 +155,7 @@ public class GmeshFileGenerator {
         insertPhysicalGroupCurve(idCurves[0], fileWriter, tagRest[0]);
         
         
-     // Condições de contorno nodal
+     // Condiï¿½ï¿½es de contorno nodal
         idNodes[0][0] = Integer.toString((ref+1));
         idNodes[0][1] = Integer.toString((ref+3));
         idNodes[1][0] = Integer.toString((ref+2));
@@ -400,13 +403,61 @@ public class GmeshFileGenerator {
     }
   }
   
+  public static void insertParticlesITZ(RVE rve, FileWriter fileWriter) {
+    
+    try {
+      
+      ArrayList<Particle> particles = rve.getParticleList();
+      double itzParticleMeshSize = rve.getItzParticleMeshSize();
+      int itz = particles.size();
+          
+      for (int i = 0; i<particles.size(); i++) {
+        Particle particle = particles.get(i);
+        fileWriter.append("//+ \n");
+        int particleLabel = i+1;
+        itz += 1;
+        particle.setLabel(particleLabel);
+        
+        double xc = particle.getPosition().getX();
+        double yc = particle.getPosition().getY();
+        double zc = particle.getPosition().getZ();
+        double radius = particle.getCharacteristicDimension() + rve.getItzThickness();
+        
+        String text = "Circle(" + itz + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius + ", 0, 2*Pi};\n";
+        fileWriter.append(text);
+        fileWriter.append("//+ \n");
+        
+        text = "Curve Loop(" + itz + ") = {" + itz + "};\n";
+        fileWriter.append(text);
+        fileWriter.append("//+ \n");
+        
+        text = "Plane Surface(" + itz + ") = {" + itz + ", " + particleLabel + "};\n";
+        fileWriter.append(text);
+      }
+      
+      itz = particles.size();
+      fileWriter.append("//+ \n");
+      String text = "Characteristic Length {";
+      for (int i = 0; i<particles.size(); i++) {
+        itz += 1;
+        text += itz + ",";
+      }
+      text = text.substring(0,text.length()-1);
+      text += "} = " + itzParticleMeshSize + ";\n";
+      fileWriter.append(text);
+    } catch (IOException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+    }
+  }
+  
   public static void insertBoundary(RVE rve, FileWriter fileWriter) {
     
     LinkedList<Vertex> vertexes = rve.getVerticesList();
     ArrayList<Particle> particles = rve.getParticleList();
     ArrayList<Edge> edges = rve.getBoundaryEdges();
-    double matrixMeshSize = rve.getMatrixMeshSize();
     
+    double matrixMeshSize = rve.getMatrixMeshSize();
     int numberOfParticles = rve.getNumberOfParticles();
     
     try {
@@ -415,7 +466,7 @@ public class GmeshFileGenerator {
       // Inserting vertexes
       for (int i = 0; i < vertexes.size(); i++) {
         Vertex vertex = vertexes.get(i);
-        String vertexId = "" + (i + numberOfParticles + 1);
+        String vertexId = "" + (i + numberOfParticles*2 + 1);
         vertex.setId(vertexId);
           fileWriter.append("//+ \n");
           String text = "Point(" + vertex.getId() + ") = {" + vertex.getCoords().getX() + 
@@ -426,7 +477,7 @@ public class GmeshFileGenerator {
       // Inserting lines
       
       for (int i = 0; i < edges.size(); i++) {
-        String lineId = "" + (i + numberOfParticles+ 1);
+        String lineId = "" + (i + numberOfParticles*2+ 1);
         Edge edge = edges.get(i);
         edge.setId(lineId);
         String initialNode = edge.getVStart().getId();
@@ -438,8 +489,9 @@ public class GmeshFileGenerator {
       }
       
       // Curve loop of the boundary
+      
       fileWriter.append("//+ \n");
-      String text = "Curve Loop(" + (numberOfParticles + 1) + ") = {";
+      String text = "Curve Loop(" + (numberOfParticles*2 + 1) + ") = {";
       fileWriter.append(text);
       text = "";
       for (int i = 0; i < edges.size(); i++) {
@@ -450,14 +502,16 @@ public class GmeshFileGenerator {
       fileWriter.append(text);
       
       // Plane surface of the boundary
+      int itz = particles.size();
       fileWriter.append("//+ \n");
-      text = "Plane Surface(" + (numberOfParticles + 1) + ") = {";
+      text = "Plane Surface(" + (numberOfParticles*2 + 1) + ") = {" + (numberOfParticles*2 + 1) + ",";
       
-      for (int i = 0; i<particles.size(); i++) {
-        Particle particle = particles.get(i);
-        text += particle.getLabel() + ", ";
+      for (int i = 0; i<particles.size()-1; i++) {
+        itz += 1;
+        text += itz + ", ";
       }
-      text += (numberOfParticles + 1) + "};\n";
+      itz += 1;
+      text += itz + "};\n";
       fileWriter.append(text);
     
     } catch (IOException e) {

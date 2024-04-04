@@ -108,7 +108,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     ArrayList<Element> elementsList = this.getModel().getElementsList();
     AnalysisModel am = this.getModel().getGlobalAnalysisModel();
     this.vtkWriter.fillFemNodalResults(nodesList, elementsList, am, step);
-    //this.vtkWriter.fillFemIntegrationPointsResults(elementsList, am, step);
+    this.vtkWriter.fillFemIntegrationPointsResults(elementsList, am, step);
   }
   
   @Override
@@ -150,7 +150,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
     this.vtkWriter = new VtkWriter(this.csvPath, this.csvBaseFileName);
     this.vtkWriter.SetNodesList(this.getModel().getNodesList());
     this.vtkWriter.setFiniteElementsList(model.getElementsList());
-    //this.vtkWriter.setIntegrationPointsList(model.getElementsList());
+    this.vtkWriter.setIntegrationPointsList(model.getElementsList());
   }
   
   @Override

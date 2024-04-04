@@ -391,7 +391,7 @@ public class ModelManager {
     coord.setZ(gmshNode.getZ());
     node.setPoint(coord);
            
-    // Restrições Nodais
+    // Restriï¿½ï¿½es Nodais
     String text = getNodeRestraints(gmshNode);
     
     BooleanPointValues bpv = new BooleanPointValues();
@@ -661,7 +661,7 @@ public class ModelManager {
     int insaneNodeLabel=1;
     double loadFactor=1;
     int directionControl=1;
-    // Encontrando o nó de controle
+    // Encontrando o nï¿½ de controle
     for (int i = 0; i < pointList.length; i++) {
       
       GmshPoint point = pointList[i];
@@ -696,7 +696,7 @@ public class ModelManager {
      
      solution = SolutionFactory.createInstance(setup.getSolution());
     
-    // Configurando número de passos
+    // Configurando nï¿½mero de passos
     ((EquilibriumPath) solution).setNumMaxSteps(setup.getNumMaxSteps());
     
     // Configurando o tipo de solver
