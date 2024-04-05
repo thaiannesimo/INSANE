@@ -74,7 +74,18 @@ public class PersistenceXyzPlotFile extends Observable implements Persistence, O
       // saving LoadFactor vs Displacement
       if (this.getNodeForTXTPrintingLoadFactorVsDisplacement() != null) {
         String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-EquilibriumPath_XyzPlot";
+        
+        int numberCharsFileName = fileName.length();                 
+        String fileNameOriginal = fileName;                  
+        for(int i = (numberCharsFileName-12);i>(-1);i--) {
+            if(fileName.substring(i,i+12).equals("-MonteCarlo-")) {
+                fileNameOriginal = fileName.substring(0,i);
+            }
+        }
+        String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-EquilibriumPath_XyzPlot" + File.separator + fileNameOriginal;
         File newdir3 = new File(path_1);
+        File newdir4 = new File(path_2);
+        
         ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
         ListIterator<String> directions = this.getDirectionNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
         String currentNode = "";
@@ -82,11 +93,19 @@ public class PersistenceXyzPlotFile extends Observable implements Persistence, O
         while (nodes.hasNext()) {
           currentNode = nodes.next();
           currentDirection = directions.next();
+          String path_3 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-EquilibriumPath_XyzPlot" + File.separator + fileNameOriginal + File.separator + "Node " + currentNode + "-Direction-" + currentDirection;
+          File newdir5 = new File(path_3);
           if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
             if (newdir3.mkdir()) {
               // TODO
             }
-            pathAux = path_1 + File.separator + "Node " + currentNode + "-Direction-" + currentDirection + fileName + ".iplot";
+            if (newdir4.mkdir()) {
+                //  TODO
+            }
+               if (newdir5.mkdir()) {
+                   //  TODO
+            }
+            pathAux = path_3 + File.separator + fileName +  ".iplot";
             fileLoadFactorVsDisplacementHeaderXYPlot(pathAux, fileName);
           }
           fileLoadFactorVsDisplacementXYPlot(pathAux, currentNode, currentDirection);

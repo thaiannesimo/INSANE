@@ -115,7 +115,7 @@ public class SolverClassMonteCarlo extends SolverClass {
             
             int currentStep = ((StaticEquilibriumPath) pMonteCarlo.getSolution()).getCurrentStep();
             int numMaxStep = ((StaticEquilibriumPath) pMonteCarlo.getSolution()).getNumMaxSteps();
-            if (currentStep == numMaxStep) {
+            if ((currentStep-1) == numMaxStep) {
               cont++;
             }
             

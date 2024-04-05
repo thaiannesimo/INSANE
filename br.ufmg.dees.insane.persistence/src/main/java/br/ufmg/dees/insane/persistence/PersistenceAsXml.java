@@ -15892,9 +15892,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     	  if (solution.getSolverLabel().equals("SolverClassMonteCarlo")){
               if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
                   this.init();
-                  File newdirPath = new File("RESULTS");
+                  File newdirPath = new File(path);
                   this.fillFileFromModelInputData();
-                  this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + " - Backup" + ".xml");
+                  String path_1 = newdirPath.getAbsolutePath() + File.separator + "Backups";
+                  File newdir2 = new File(path_1);
+                  if (newdir2.mkdir()) {
+                      // TODO
+                    }
+                  
+                  int numberCharsFileName = fileName.length();                 
+                  String fileNameOriginal = fileName;                  
+                  for(int i = (numberCharsFileName-12);i>(-1);i--) {
+                      if(fileName.substring(i,i+12).equals("-MonteCarlo-")) {
+                          fileNameOriginal = fileName.substring(0,i);
+                      }
+                  }
+                  
+                  String path_3 = newdirPath.getAbsolutePath() + File.separator + "Backups" + File.separator + fileNameOriginal;
+                  File newdir4 = new File(path_3);
+                  if (newdir4.mkdir()) {
+                      // TODO
+                  }
+                  this.serializeTreeIntoXmlDocument(path_3 + File.separator + fileName + " - Backup" + ".xml");
+                  
                 }
     	  }
       }
@@ -15933,12 +15953,31 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //creating the input file again for further processing
       if (solution instanceof StaticEquilibriumPath && solution.getSolverLabel()!=null) {
     	  if (solution.getSolverLabel().equals("SolverClassMonteCarlo")){
-    	      if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
-     	         this.init();
-     	         File newdirPath = new File(path);
-     	         this.fillFileFromModelInputData();
-     	         this.serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + File.separator + fileName + " - Backup" + ".xml");
-     	       } 
+              if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
+                  this.init();
+                  File newdirPath = new File(path);
+                  this.fillFileFromModelInputData();
+                  String path_1 = newdirPath.getAbsolutePath() + File.separator + "Backups";
+                  File newdir2 = new File(path_1);
+                  if (newdir2.mkdir()) {
+                      // TODO
+                  }
+                  
+                  int numberCharsFileName = fileName.length();                 
+                  String fileNameOriginal = fileName;                  
+                  for(int i = (numberCharsFileName-12);i>(-1);i--) {
+                      if(fileName.substring(i,i+12).equals("-MonteCarlo-")) {
+                          fileNameOriginal = fileName.substring(0,i);
+                      }
+                  }
+                  
+                  String path_3 = newdirPath.getAbsolutePath() + File.separator + "Backups" + File.separator + fileNameOriginal;
+                  File newdir4 = new File(path_3);
+                  if (newdir4.mkdir()) {
+                      // TODO
+                  }
+                  this.serializeTreeIntoXmlDocument(path_3 + File.separator + fileName + " - Backup" + ".xml");
+                }
     	  }
       }
       
