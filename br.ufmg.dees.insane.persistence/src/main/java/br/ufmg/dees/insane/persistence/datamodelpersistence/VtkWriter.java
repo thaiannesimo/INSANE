@@ -472,12 +472,12 @@ public class VtkWriter {
     if(results.containsKey(NodeResult2DDb.class.getName())) {
       List<NodeResult2DDb> nodeResults = (List<NodeResult2DDb>) results.get(NodeResult2DDb.class.getName());
       vtkDoubleArray displacements = new vtkDoubleArray();
-      displacements.SetNumberOfComponents(2);
+      displacements.SetNumberOfComponents(3);
       displacements.SetName("displacements");
       displacements.SetNumberOfTuples(nodeResults.size());
       for(NodeResult2DDb node : nodeResults) {
         int nodeIndex = this.nodesIndices.get(Integer.toString(node.getNode().getId()));
-        displacements.SetTuple2(nodeIndex, node.getDisplacementX(), node.getDisplacementY());
+        displacements.SetTuple3(nodeIndex, node.getDisplacementX(), node.getDisplacementY(), 0);
       }
       femPolyData.GetPointData().AddArray(displacements);
     }
