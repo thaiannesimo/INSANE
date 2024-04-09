@@ -279,4 +279,8 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     return "-MODE-";
   }
 
+  public int getOutputSeqNumber() {
+    return this.getCurrentMode();
+  }
+  
 }

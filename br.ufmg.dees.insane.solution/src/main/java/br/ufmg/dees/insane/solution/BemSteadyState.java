@@ -146,4 +146,9 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     return "-LOAD_COMBINATION-";
   }
 
+  public int getOutputSeqNumber() {
+    return ((this.getAssembler().getModel().getLoadCombinationsList()
+        .indexOf(this.loadCombination)) + 1);
+  }
+  
 }

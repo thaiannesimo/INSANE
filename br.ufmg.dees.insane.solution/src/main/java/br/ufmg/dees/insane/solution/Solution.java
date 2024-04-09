@@ -250,6 +250,11 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
+  /**
+   * Returns an int identifying the sequential number of the solved file.
+   */
+  public abstract int getOutputSeqNumber();
+  
 
   /** Assembler Factory class.
    * @author gabriela

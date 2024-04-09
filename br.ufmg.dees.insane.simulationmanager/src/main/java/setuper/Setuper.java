@@ -26,9 +26,8 @@
 
 package setuper;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.Assembler.AssemblerFactory;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
@@ -60,8 +59,9 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+
+import java.io.Serializable;
 
 /**
  * The Setuper is responsible for setting up the analysis parameters.
@@ -110,66 +110,7 @@ public abstract class Setuper  implements Serializable {
    * @return The appropriate Assembler instance.
    */
   public static Assembler initAssembler(Model model, Solution solution) {    
-    Assembler assembler = null;
-    
-    if (model instanceof XFemModel) {
-      assembler = new XFemAssembler();
-    } else if (model instanceof NonLocalFemModel) {
-      if (solution.getSolverType() == SolverType.SuiteSparse) {
-        assembler = new NonLocalFemAssemblerSparce();
-      } else {
-        assembler = new NonLocalFemAssembler();
-      }
-    } else if (model instanceof GFemModel) {
-      if (solution instanceof GlobalLocal) {
-        if (solution.getGlobalSolverType() == SolverType.SuiteSparse || solution.getGlobalSolverType() == SolverType.BabuskaSuiteSparse
-            || solution.getLocalSolverType() == SolverType.SuiteSparse || solution.getLocalSolverType() == SolverType.BabuskaSuiteSparse
-            || solution.getGlobalLocalSolverType() == SolverType.SuiteSparse
-            || solution.getGlobalLocalSolverType() == SolverType.BabuskaSuiteSparse) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      } else {
-        if (solution.getSolverType() == SolverType.Flame) {
-          assembler = new GFemAssemblerFlameMatrix();
-        } else if (solution.getSolverType() == SolverType.PreConditionedConjugateGradientIncompleteCholesky) {
-          assembler = new GFemAssemblerSkyline();
-        } else if (solution.getSolverType() == SolverType.SuiteSparse || solution.getSolverType() == SolverType.BabuskaSuiteSparse) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      }
-    } else if (model instanceof HpCloudModel) {
-      assembler = new HpCloudAssembler();
-    } else if (model instanceof MfreeModel) {
-      if (solution.getSolverType() == SolverType.PreConditionedConjugateGradientIncompleteCholesky) {
-        assembler = new MfreeAssemblerSkyline();
-      } else if (solution.getSolverType() == SolverType.Flame) {
-        assembler = new MfreeAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == SolverType.SuiteSparse) {
-        assembler = new MfreeAssemblerSparse();
-      } else {
-        assembler = new MfreeAssembler();
-      }
-    } else if (model instanceof BemModel) {
-      if (solution instanceof BemSteadyState) {
-        assembler = new BemExplicit();
-      } else {
-        assembler = new BemImplicit();
-      }
-    } else if (model instanceof FemModel) {
-      if (solution.getSolverType() == SolverType.PreConditionedConjugateGradientIncompleteCholesky) {
-        assembler = new FemAssemblerSkyline();
-      } else if (solution.getSolverType() == SolverType.Flame) {
-        assembler = new FemAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == SolverType.SuiteSparse) {
-        assembler = new FemAssemblerSparse();
-      } else {
-        assembler = new FemAssembler();
-      }
-    }    
+    Assembler assembler = AssemblerFactory.createInstance(model, solution.getSolverType(), solution.getClass().getSimpleName());
     assembler.setModel(model);    
     return assembler;
   }
