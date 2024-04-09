@@ -74,6 +74,10 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
   @Override
   public void update(Observable o, Object arg) {
 
+    if(this.getStep() == 0) {
+      this.fillDatabaseByModelInputData();
+    }
+    
     this.fillFileFromModelOutputData();
     
     this.setChanged();

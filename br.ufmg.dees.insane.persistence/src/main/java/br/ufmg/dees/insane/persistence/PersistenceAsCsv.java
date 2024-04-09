@@ -78,6 +78,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   @Override
   public void update(Observable o, Object arg) {
 
+    if(this.getStep() == 0) {
+      this.initVtkWriter();
+    }
+    
     //Writing csv files
     this.fillFileFromModelOutputData();
     
@@ -1028,6 +1032,12 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
 
   }
   
+  private int getStep() {
+    if (this.getSolution() instanceof StaticEquilibriumPath) {
+      return ((StaticEquilibriumPath)this.getSolution()).getStep().getLabel();
+    }
+    return 0;
+  }
 
   /**
    * Return the csv file path.

@@ -18,7 +18,7 @@ public class DatabaseInfoDb {
   @GeneratedValue(generator="kaugen")
   private int id;
   
-  @Column(name="load_factor")
+  @Column(name="db-entities")
   private String dbEntities;
 
   public int getId() {
