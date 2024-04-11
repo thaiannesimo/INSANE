@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.simulationmanager;
 import java.util.ArrayList;
 import java.util.Observable;
 
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import datamanager.SinglePhysicsDataManager;
@@ -108,6 +110,18 @@ public final class CompatibilitySimulationManager extends SimulationManager {
   @Override
   public void update(Observable o, Object arg) {
     generateOutput(dataManager.getModel(),solution,lc);
+  }
+
+  @Override
+  protected BoundaryConditionsSet getBoundaryConditionsSet(String bcSetId) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  protected InitialConditionSet getInitialConditionSet(String initialConditionId) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }
