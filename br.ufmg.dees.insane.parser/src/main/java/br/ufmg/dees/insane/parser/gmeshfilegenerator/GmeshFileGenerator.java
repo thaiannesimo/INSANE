@@ -64,7 +64,7 @@ public class GmeshFileGenerator {
   
   public static void insertPhysicalGroupEVRLoad(FileWriter fileWriter, RVE rve, String test, SetUpXMLFile setup) {
     
-    int ref = rve.getNumberOfParticles();
+    int ref = rve.getNumberOfParticles()*2;
     String nodeControl = "";
     String loadTag = "";
     String controlTag = "";
@@ -84,7 +84,7 @@ public class GmeshFileGenerator {
   
   public static void insertPhysicalGroupBoundaryConditions(FileWriter fileWriter, RVE rve, String test) {
     
-    int ref = rve.getNumberOfParticles();
+    int ref = rve.getNumberOfParticles()*2;
     String[] tagRest = new String[3];
     String[][] idNodes = new String[2][2];
     String[] idNodesMdof = new String[2];

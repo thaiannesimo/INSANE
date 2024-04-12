@@ -35,10 +35,10 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\granulometric_curve_d_original\\granulometric_curve_d.db";
+    String url = "jdbc:sqlite:C:\\hold\\curva_d\\granulometric_curve_d.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\granulometric_curve_d_original\\granulometric_curve_d_original";
+    String path = "C:\\hold\\curva_d";
     /**
      * ========================================================================================================
      * Tests setup - User
@@ -71,7 +71,7 @@ public class SuccessiveEVRProcesses {
     String typeTest = GmeshFileGenerator.SIGMA_X;
     SetUpXMLFile setup = new SetUpXMLFile();
 
-    setup.setNumMaxSteps(600);
+    setup.setNumMaxSteps(1000);
     setup.setNumMaxIterations(200);
     
     setup.setProblemDriver("PhaseFieldPhysicallyNonLinear");
@@ -183,9 +183,10 @@ public class SuccessiveEVRProcesses {
             HashMap<String, Double> itzParametersEDF = new HashMap<>();
             itzParametersEDF.put(Concrete.F_T, itzMaterial.get("ft"));
             
-            itzMaterial.put("l0", l0_matrix);
+            itzMaterial.put("l0", rve.getItzThickness());
             PhaseFieldMaterial itz = new PhaseFieldMaterial(itzMaterial.get("elasticity"), itzMaterial.get("poisson") ,
                 itzMaterial.get("l0"), itzMaterial.get("gf"));
+            
             
             GeometricCrackFunction itzGCF = new WuXiCrackFunction();
             EnergeticDegradationFunction itzEDF = new Wu2017LinearEnergeticFunction();

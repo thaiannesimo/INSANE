@@ -193,10 +193,10 @@ public class RVE {
     
     updateSpacingBetweenAggregates();
     
-    double t = ((distributionFactor) * this.minAggregateSizeCurve*0.5)*0.95*0.5;
+    double t = ((distributionFactor) *((this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5)*0.5)*0.95*0.5;
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
     particleMeshSize = t;
-    setItzParticleMeshSize(t/3);
+    setItzParticleMeshSize(t/8);
     setItzThickness(t);
     
   }
