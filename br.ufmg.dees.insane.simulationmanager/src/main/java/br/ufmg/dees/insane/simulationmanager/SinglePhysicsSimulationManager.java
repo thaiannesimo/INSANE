@@ -32,10 +32,10 @@ import java.util.Observable;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.simulationmanager.datamanager.SinglePhysicsDataManager;
+import br.ufmg.dees.insane.simulationmanager.setuper.Setuper;
+import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsFemSetuper;
 import br.ufmg.dees.insane.solution.Solution;
-import datamanager.SinglePhysicsDataManager;
-import setuper.Setuper;
-import setuper.SinglePhysicsFemSetuper;
 
 /**
  * Simulation manager for singly physics/scale FEM analysis.
@@ -59,9 +59,10 @@ public final class SinglePhysicsSimulationManager extends SimulationManager {
   public static final String DATA_MANAGER = "DATA_MANAGER";
   
   
-  public static String getClassName() {
-    return SinglePhysicsSimulationManager.getClassName();
-  }
+//  public static String getClassName() {
+//    String cn = SinglePhysicsSimulationManager.getClass().getSimpleName();
+//    return cn;
+//  }
 
   /**
    * Constructor.
@@ -70,7 +71,7 @@ public final class SinglePhysicsSimulationManager extends SimulationManager {
     super();
     this.initDataManager();
     fileSeq = 0;
-    filePrintInterval = 1000;
+    filePrintInterval = 1;
   }
   
   /**
@@ -115,6 +116,8 @@ public final class SinglePhysicsSimulationManager extends SimulationManager {
       //Solve the set
       try {
         this.solveBoundaryAndInitialConditionsSet(activeCombSet, setuper, dataManager.getModel(), solution, dataManager.getConditions());
+        //Write output files for the activeCombSet
+        this.update(solution, activeCombSet);
       } catch (Exception e) {
         // TODO Auto-generated catch block
         e.printStackTrace();

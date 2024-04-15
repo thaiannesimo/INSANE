@@ -1,4 +1,4 @@
-package setuper;
+package br.ufmg.dees.insane.simulationmanager.setuper;
 
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
@@ -25,5 +25,18 @@ public abstract class SinglePhysicsSetuper extends Setuper {
 
   @Override
   public abstract void applyInitialCondition(Model model, InitialConditionSet ics);
+  
+  public static SinglePhysicsSetuper createInstance(String name) {
+    if (SinglePhysicsFemSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
+      return new SinglePhysicsFemSetuper();
+//    } else if (SharedModelSteadyStateTermoMecSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
+//      return new SharedModelSteadyStateTermoMecSetuper();
+//    } else if (TimeDepThermalSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
+//      return new TimeDepThermalSetuper();
+    } else {
+      return null;
+    }
+  }
+
 
 }

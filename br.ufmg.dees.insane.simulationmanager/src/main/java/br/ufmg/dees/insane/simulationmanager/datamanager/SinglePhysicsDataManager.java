@@ -24,63 +24,53 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package datamanager;
-
-import java.util.HashMap;
+package br.ufmg.dees.insane.simulationmanager.datamanager;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 
 /**
- * Manage the data related to the simulation.
+ * Manage the data related to the simulation. Basic implementation of the superclass.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
  * @since October 2017
  * @modified June 2018
  */
-public abstract class DataManager {
+public final class SinglePhysicsDataManager extends DataManager {
 
-  protected HashMap<String, Assembler> assemblers;
-  protected HashMap<String, Model> models;
-  protected HashMap<String, Conditions> conditions;
+  protected Assembler assembler;
+  protected Model model;
+  protected Conditions conditions;
   
+  //Public keys
+  public static final String ASSEMBLER = "ASSEMBLER"; 
+  public static final String MODEL = "MODEL";
+  public static final String CONDITIONS = "CONDITIONS";
   
-  public DataManager() {
-    this.assemblers = new HashMap<String, Assembler>();
-    this.models = new HashMap<String, Model>();
-    this.conditions = new HashMap<String, Conditions>();
-  }
-  
-  /* Begin of Assemblers' list auxiliary methods */  
-  public void addAssembler(String key, Assembler a) {
-    this.assemblers.put(key,a);
+  public Model getModel() {
+    return model;
   }
 
-  public Assembler getAssembler(String key) {
-    return assemblers.get(key);
-  }
-  /* End of Assemblers' list auxiliary methods */  
-
-
-  /* Begin of Models' list auxiliary methods */  
-  public void addModel(String key, Model m) {
-    this.models.put(key,m);
-  }
-
-  public Model getModel(String key) {
-    return models.get(key);
+  public void setModel(Model model) {
+    this.model = model;
+    super.addModel(MODEL, model);
   }
   
-  /* End of Models' list auxiliary methods */
+  public Conditions getConditions() {
+    return conditions;
+  }
+
+  public void setConditions(Conditions conditions) {
+    this.conditions = conditions;
+    super.addCondition(CONDITIONS, conditions);
+  }
   
-  /* Begin of Conditions' list auxiliary methods */  
-  public void addCondition(String key, Conditions c) {
-    this.conditions.put(key,c);
+  public Assembler getAssembler() {
+    return this.assembler;
   }
 
-  public Conditions getConditions(String key) {
-    return conditions.get(key);
+  public void setAssembler(Assembler assembler) {
+    this.assembler = assembler;
+    super.addAssembler(ASSEMBLER, assembler);
   }
-
-
 }

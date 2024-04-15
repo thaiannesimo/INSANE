@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
@@ -305,6 +307,9 @@ import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
+import br.ufmg.dees.insane.simulationmanager.SinglePhysicsSimulationManager;
+import br.ufmg.dees.insane.simulationmanager.datamanager.SinglePhysicsDataManager;
+import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -658,6 +663,67 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(simulationManagerElement == null)) {
         text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();
         simulationManager = SimulationManager.createInstance(text);
+        
+        //********************************************************************** 
+        // BEGIN <<  SinglePhysicsSimulationManager >>        
+        //**********************************************************************
+          if ((simulationManager.getClass().getSimpleName()).equals("SinglePhysicsSimulationManager")) {
+            SinglePhysicsSimulationManager sm = (SinglePhysicsSimulationManager) simulationManager;
+            SinglePhysicsDataManager gdm = (SinglePhysicsDataManager)sm.getDataManager();
+            
+            //Set the reference to the model
+            gdm.setModel(model);
+            //Set the reference to the conditions
+            gdm.setConditions(conditions);
+            //Set the reference to solution
+            sm.setSolution(solution);
+            
+            //Fill the setupers
+            OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
+            if (!(setupersList == null)) {
+              //Read the <Setuper>
+              OMElement setuperElement = setupersList.getFirstChildWithName(new QName(ns, "Setuper"));
+              if (!(setuperElement == null)) {
+                String setuperClass = setuperElement.getAttributeValue(new QName(null, "class")).trim();
+                SinglePhysicsSetuper setuper = SinglePhysicsSetuper.createInstance(setuperClass);
+                sm.setSetuper(setuper);
+              }
+            }
+          
+          //Fill the combinations list
+          OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+          Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
+          while (combSetsListIter.hasNext()) {
+            // Read each "<CombinationSet ...>"                              
+            OMElement xmlElement = combSetsListIter.next();
+            String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+            CombinationSet combinationSet = new CombinationSet(combSetLabel);
+            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
+              //Read the <BoundaryConditionSet>
+              OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+              if (!(bcXmlElement == null)) {            
+                String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+                String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+                BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
+                    label, stateVarBcCombinationId, dualVarBcCombinationId);
+                conditions.addBoundaryConditionsSet(bcSet);
+                combinationSet.setBoundaryConditionSetId(label);
+              }
+              //Read the <InitialConditionSet>
+              OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+              if (!(icXmlElement == null)) {            
+                String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                combinationSet.setInitialConditionSetId(label);
+              }
+              conditions.addCombinationSet(combinationSet);
+            }    // end of Read each "<CombinationSet ...>"   
+          } // end of while (combSetsListIter.hasNext())
+        }
+          //********************************************************************** 
+          // END <<  SinglePhysicsSimulationManager >>        
+          //**********************************************************************
+
         // end of if (!(xmlElement==null))
       } else {
         // **********************************************************************

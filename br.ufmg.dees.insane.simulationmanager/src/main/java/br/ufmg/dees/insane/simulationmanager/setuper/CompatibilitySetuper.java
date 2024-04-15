@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package setuper;
+package br.ufmg.dees.insane.simulationmanager.setuper;
 
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;

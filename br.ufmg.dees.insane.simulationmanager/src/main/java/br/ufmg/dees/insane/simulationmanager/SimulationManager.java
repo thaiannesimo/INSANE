@@ -35,10 +35,11 @@ import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.simulationmanager.datamanager.DataManager;
+import br.ufmg.dees.insane.simulationmanager.setuper.Setuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.DataManager;
-import setuper.Setuper;
+
 import simulationManagerMessages.SolutionOutputMessage;
 
 /**
@@ -129,9 +130,9 @@ public abstract class SimulationManager extends Observable implements Observer {
   public static SimulationManager createInstance(String s) {
     if (s.equals(CompatibilitySimulationManager.class.getSimpleName())) {
       return new CompatibilitySimulationManager();    
-//    }     
-//    if (s.equals(SinglePhysicsFemSimManager.class.getSimpleName())) {    
-//      return new SinglePhysicsFemSimManager();    
+    }     
+    if (s.equals(SinglePhysicsSimulationManager.class.getSimpleName())) {    
+      return new SinglePhysicsSimulationManager();    
 //    }
 //    if (s.equals(TimeDepThermoMecSimManager.class.getSimpleName())) {    
 //      return new TimeDepThermoMecSimManager();    

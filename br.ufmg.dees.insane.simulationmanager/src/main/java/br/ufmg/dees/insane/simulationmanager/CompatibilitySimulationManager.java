@@ -31,10 +31,10 @@ import java.util.Observable;
 
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.simulationmanager.datamanager.SinglePhysicsDataManager;
+import br.ufmg.dees.insane.simulationmanager.setuper.CompatibilitySetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.SinglePhysicsDataManager;
-import setuper.CompatibilitySetuper;
 
 /**
  * Compatibility Simulation Manager automatically filled to allow the analysis of

@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package setuper;
+package br.ufmg.dees.insane.simulationmanager.setuper;
 
 import java.util.Iterator;
 
@@ -78,21 +78,31 @@ public class SinglePhysicsFemSetuper extends SinglePhysicsSetuper {
     while (nodeIterator.hasNext()) {
       Node node = nodeIterator.next();
       node.assignInitialState();
-      //Reset the restraints to their default values
-      PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
-      if (restraints != null) {
-        for (int i = 0; i < restraints.getSize(); i++) {
-          restraints.setPointValueAsBoolean(i, false);
-        }
+      
+      if(node.getNodeValues().containsKey(Node.RESTRAINTS)) {
+        node.getNodeValues().remove(Node.RESTRAINTS);
       }
-
-      //Reset the prescribed state variable to their default values; 
-      PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
-      if (preStateVar != null) {
-        for (int i = 0; i < preStateVar.getSize(); i++) {
-          preStateVar.setPointValueAsDouble(i, 0.0);
-        }        
+      
+      if(node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
+        node.getNodeValues().remove(Node.PRE_STATE_VARIABLE);
       }
+      
+//      //Reset the restraints to their default values
+//      PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+//      if (restraints != null) {
+//        for (int i = 0; i < restraints.getSize(); i++) {
+//          restraints.setPointValueAsBoolean(i, false);
+//        }
+//      }
+//
+//      //Reset the prescribed state variable to their default values; 
+//      PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
+//      if (preStateVar != null) {
+//        for (int i = 0; i < preStateVar.getSize(); i++) {
+//          preStateVar.setPointValueAsDouble(i, 0.0);
+//        }        
+//      }
+      
     }
   }
 
