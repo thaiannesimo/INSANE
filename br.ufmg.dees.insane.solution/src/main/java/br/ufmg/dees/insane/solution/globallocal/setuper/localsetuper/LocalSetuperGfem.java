@@ -658,9 +658,25 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     // ********** AUTOMATED LEFM:
     else if (simulationManager.isAutomatedLocalModel()) {
-      // this.simulationManager.setUpdatedLocalProblem(true);
-      globalElementsForLocalModel = this.getGlobalElementsAutomatedLocalModel();
-      // this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
+    	
+    	if(simulationManager.hasExtraLayers()) {///(start ACPB)
+    		
+    		 globalElementsForLocalModel = this.getGlobalElementsForExtraLayers();
+    		 //globalElementsForLocalModel = this.getGlobalElementsAdaptiveTestsA1_A2();    		
+    	}else{ ///(end ACPB)
+    		
+    		// this.simulationManager.setUpdatedLocalProblem(true);
+    		globalElementsForLocalModel = this.getGlobalElementsAutomatedLocalModel();
+    		// this.simulationManager.getGlobalLocalDataManager().setEnrichmentZone(globalElementsForLocalModel);
+    	}     
+    	
+		 /*String txt = "[ ";
+		 for(int i=0; i<globalElementsForLocalModel.size(); i++) {
+			 txt += globalElementsForLocalModel.get(i).getLabel();
+			 txt += " ";
+		 }
+		 txt += "]";
+		 System.out.print(txt);*/
     }
 
     // ********** PRESCRIBED LOCAL DOMAIN
@@ -740,6 +756,84 @@ public class LocalSetuperGfem extends LocalSetuper {
     simulationManager.getGlobalLocalDataManager().setGlobalBoundaryElements(boundary);
 
     return localDomain;
+  }
+  
+  
+  /**
+   * This method returns the global element list by adding extra layers of elements to 
+   * the minimal local domain. 
+   * @author Ana Clara Pedras Bueno
+   */
+  public ArrayList<Element> getGlobalElementsForExtraLayers() {
+	
+	  ArrayList<Element> localDomain = new ArrayList<Element>();
+
+	  ArrayList<Element> previousLocalDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();
+	  int previousSize = 0;
+	  if (previousLocalDomain != null) {
+		  previousSize = previousLocalDomain.size();
+	  }
+	  
+	  String localDomainStrategy = simulationManager.getLocalDomainStrategy();
+	  int layers = Integer.parseInt(localDomainStrategy.substring(15, 16));
+	  
+	  ArrayList<Element> enrZone = new ArrayList<Element>();
+	  
+	  enrZone = this.getCrackedElements();
+
+      // Storing the enrichment zone in the data manager:
+      this.simulationManager.getGlobalLocalDataManager().getEnrichmentZoneElements().clear();
+      this.simulationManager.getGlobalLocalDataManager().setEnrichmentZoneElements(enrZone);
+      
+      ArrayList<Element> boundary = this.getBoundaryLayer(enrZone);
+      ArrayList<Element> aux = new ArrayList<Element>();
+            
+      for(int i=0; i<=layers; i++) {
+    	  	  	  
+    	  aux.clear();  	  
+    	  if(i == 0) {
+    		  
+              localDomain.addAll(enrZone);
+              localDomain.addAll(boundary);
+    	  }else {
+    		  
+    		  aux = this.getBoundaryLayer(localDomain);
+    		  localDomain.addAll(aux);
+    	  }
+
+      }
+      
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
+
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().clear();
+      simulationManager.getGlobalLocalDataManager().getGlobalBoundaryElements().addAll(aux);   
+      
+      /// enriquece apenas os nós cortados pela trinca
+      if (this.simulationManager.isMinimalDomain()) {
+
+          ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+
+          for (Element globalElement : enrZone) {
+            for (ElementNode elemNode : globalElement.getIncidence()) {
+              Node node = elemNode.getNode();
+              if (!enrichedNodes.contains(node)) {
+                enrichedNodes.add(node);
+              }
+            }
+          }
+
+          this.simulationManager.setGlobalEnrichedNodes(enrichedNodes);
+
+      }
+	    
+	  int currentSize = localDomain.size();
+
+	  if (currentSize > previousSize) {
+		  this.simulationManager.setUpdatedLocalProblem(true);
+		  System.out.println("\n\n UPDATED LOCAL DOMAIN!");
+	  }
+
+	  return localDomain;
   }
 
   /**

@@ -360,7 +360,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Updates the cycle number:
     this.cycleNumber = this.cycleNumber + 1;
 
-    do {
+    //do
+    while (this.cycleNumber < this.getGlobalLocalCycles()){
 
       System.out.println("\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
 
@@ -400,7 +401,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
 
-    } while (this.cycleNumber < this.getGlobalLocalCycles());
+    } //while (this.cycleNumber < this.getGlobalLocalCycles());
 
   }
 

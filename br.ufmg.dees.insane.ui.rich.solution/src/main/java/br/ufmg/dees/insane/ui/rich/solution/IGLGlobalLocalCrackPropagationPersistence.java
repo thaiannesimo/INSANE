@@ -70,6 +70,10 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
 	        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
 	        
+	        // IGL  INFORMATIONS: set the igl informations in IGLGlobalLocalCrackPropagationSimulationManager from IGLGlobal Local solution
+	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
+	        
+	        
 	        // PARA IMPRIMIR CÓDIGO DE FIGURAS DO LATEX - INÍCIO
 
 	        // Creating a File object that
@@ -116,20 +120,26 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 	        smTest.simulationManager.setAutomatedLocalModel(true);
 	        // smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
+	        
+	        // ADD LAYERS AO DOMINIO LOCAL MÍNIMO 
+	        //smTest.simulationManager.setHasExtraLayers(true);
+	        //smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+	        //smTest.simulationManager.setMinimalDomain(true); 
 
 	        // NÚMERO DE CICLOS GLOBAL-LOCAL:
-	        smTest.simulationManager.setGlobalLocalCycles(1); //// <<<<
+	        smTest.simulationManager.setGlobalLocalCycles(1); //// <<<< Também é preciso altear no arquivo xml
 
 	        // BOUNDARY CONDITIONS:
 	        // CAUCHY:
-	        smTest.simulationManager.setKappaCalculation(true);
-	        smTest.simulationManager.setTransferRecovSolution(true);
+	        //smTest.simulationManager.setKappaCalculation(true);
+	        //smTest.simulationManager.setTransferRecovSolution(true);
 
 	        // DIRICHLET:
-	        //smTest.simulationManager.setKappaCalculation(false);
-	        //smTest.simulationManager.setKappaParameter(1.0e10);
+	        smTest.simulationManager.setKappaCalculation(false);
+	        smTest.simulationManager.setKappaParameter(1.0e11);
+	        smTest.simulationManager.setTransferDiscontinuousStresses(true);
 	        //smTest.simulationManager.setTransferRecovSolution(true);
-	        //smTest.simulationManager.setTransferDiscontinuousStresses(true);
+
 	        
 	        // MODELOS PRÉ-DEFINIDOS - FACILITA A IMPRESSÃO DE RESULTADOS:
 
@@ -306,34 +316,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // -----------------------------------------------------------------------------
 	        
 	        // IGL  INFORMATIONS: set the igl informations in IGLGlobalLocalCrackPropagationSimulationManager from IGLGlobal Local solution	        
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
-	        
-	        /*String folderPath = ((IGLGlobalLocal) smTest.solution).getGlobalPath();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setFolderPath(folderPath);
-	        
-	        String iglType = ((IGLGlobalLocal) smTest.solution).getType();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setType(iglType);
-	        
-	        String relaxType = ((IGLGlobalLocal) smTest.solution).getRelaxType();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setRelaxType(relaxType);
-	        
-	        double relaxCoefficient = ((IGLGlobalLocal) smTest.solution).getRelaxCoefficient();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setRelaxCoefficient(relaxCoefficient);
-	        
-	        double iglTolerance = ((IGLGlobalLocal) smTest.solution).getIglTolerance();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setIglTolerance(iglTolerance);
-	        
-	        ArrayList<String> globalInterfaceElements = ((IGLGlobalLocal) smTest.solution).getGlobalInterfaceElements();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setGlobalInterfaceElements(globalInterfaceElements);
-	        
-	        ArrayList<String> globalInterfaceNodes = ((IGLGlobalLocal) smTest.solution).getGlobalInterfaceNodes();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setGlobalInterfaceNodes(globalInterfaceNodes);
-	        
-	        ArrayList<String> mesoInterfaceElements = ((IGLGlobalLocal) smTest.solution).getMesoInterfaceElements();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setMesoInterfaceElements(mesoInterfaceElements);
-	        
-	        ArrayList<String> mesoInterfaceNodes = ((IGLGlobalLocal) smTest.solution).getMesoInterfaceNodes();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setMesoInterfaceNodes(mesoInterfaceNodes);*/
+	        //((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
 	        
 	        // -----------------------------------------------------------------------------
 

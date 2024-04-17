@@ -8,13 +8,13 @@ import java.util.Map;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public class DynamicRelax extends IglAcceleration{
+public class DynamicRelax implements IglAcceleration{
 
 	private String type;
 	private double coefficient;
 	private ArrayList<String> nodes;
 	private ArrayList<HashMap<String, double[]>> uCorr = new ArrayList<HashMap<String, double[]>>();
-	private ArrayList<HashMap<String, double[]>> uPred = new ArrayList<HashMap<String, double[]>>();
+	private ArrayList<HashMap<String, double[]>> uPrev = new ArrayList<HashMap<String, double[]>>();
 	private HashMap<String, double[]> empty = new HashMap<String, double[]>();
 	  
 	public DynamicRelax(String type, double coefficient, HashMap<String, double[]> u, ArrayList<String> nodes) {
@@ -24,16 +24,16 @@ public class DynamicRelax extends IglAcceleration{
 	    this.nodes = nodes;
 	    this.uCorr.add(0, u);
 	    this.uCorr.add(1, empty);
-	    this.uPred.add(0, u);
-	    this.uPred.add(1, empty);
+	    this.uPrev.add(0, u);
+	    this.uPrev.add(1, empty);
 	}
 	  
-	public void updatePred(HashMap<String, double[]> u) {
+	public void updatePrev(HashMap<String, double[]> u) {
 	    
 		HashMap<String, double[]> uCopy = new HashMap<String, double[]>();
 	    uCopy.putAll(u);
-	    this.uPred.set(1, this.uPred.get(0));
-	    this.uPred.set(0, uCopy);
+	    this.uPrev.set(1, this.uPrev.get(0));
+	    this.uPrev.set(0, uCopy);
 	}
 	  
 	public void updateCorr(HashMap<String, double[]> u) {
@@ -57,8 +57,8 @@ public class DynamicRelax extends IglAcceleration{
 	      // reconstruindo dicionarios somente com os nós da interface
 	      
 	      //dicionarios de soluções previstas
-	      for(int i=0; i<uPred.size(); i++) {
-	        for(Map.Entry<String,double []> iter : uPred.get(i).entrySet()) {
+	      for(int i=0; i<uPrev.size(); i++) {
+	        for(Map.Entry<String,double []> iter : uPrev.get(i).entrySet()) {
 	          String key = iter.getKey();
 	          double [] values = iter.getValue();
 	          
@@ -99,16 +99,16 @@ public class DynamicRelax extends IglAcceleration{
 	      
 	      double [] aux;
 	      //solução prevista corrente (n + 1)
-	      aux = this.hashMapToArray(d_interf_prev0);
+	      aux = IglAcceleration.hashMapToArray(d_interf_prev0);
 	      IVector dp0 = new IVector(aux);
 	      //solução prevista do passo anterior (n)
-	      aux = this.hashMapToArray(d_interf_prev1);
+	      aux = IglAcceleration.hashMapToArray(d_interf_prev1);
 	      IVector dp1 = new IVector(aux);
 	      //solução corrigida do passo anterior (n)
-	      aux = this.hashMapToArray(d_interf_corr0);
+	      aux = IglAcceleration.hashMapToArray(d_interf_corr0);
 	      IVector dc0 = new IVector(aux);
 	      //solução corrigida do passo antes do anterior (n - 1)
-	      aux = this.hashMapToArray(d_interf_corr1);
+	      aux = IglAcceleration.hashMapToArray(d_interf_corr1);
 	      IVector dc1 = new IVector(aux);
 	      
 	      dc1.scale(-1);
@@ -153,7 +153,7 @@ public class DynamicRelax extends IglAcceleration{
 	  
 	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r){
 	    
-		this.updatePred(u);
+		this.updatePrev(u);
 	    this.updateRelax();
 	    this.calculateCorrection(u, r);
 	    this.updateCorr(u);

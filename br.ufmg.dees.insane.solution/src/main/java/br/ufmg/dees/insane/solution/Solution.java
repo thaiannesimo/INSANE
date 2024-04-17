@@ -250,5 +250,4 @@ public abstract class Solution extends Observable implements Observer {
   public void addPropertyChangeListener(PropertyChangeListener pcl) {
     eventNotifier.addPropertyChangeListener(pcl);
   }
-  
 }
