@@ -414,9 +414,9 @@ public class DiscreteCrackDataManager extends ModelDataManager implements Clonea
       if (newElmNode != null) {
         // redefinicao das nuvens
         // this.boundaryElementsEvaluation(originalElmNode, newElmNode);
-        // if(this.getIncidenceNodes(nodalCloudRedefinition.get(0)).contains(node)) { //REAVALIAR AQUI
+        // if(this.getIncidenceNodes(nodalCloudRedefinition.get(0)).contains(node)) { //REAVALIAR AQUI //testing pushing
         node.setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition);
-        newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition);
+        newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalNewCloudRedefinition); 
         /*
          * } else if (this.getIncidenceNodes(nodalNewCloudRedefinition.get(0)).contains(node)) {
          * newElmNode.getNode().setNodeValues(Node.ELEMENTS_CLOUD, nodalCloudRedefinition); node.setNodeValues(Node.ELEMENTS_CLOUD,
