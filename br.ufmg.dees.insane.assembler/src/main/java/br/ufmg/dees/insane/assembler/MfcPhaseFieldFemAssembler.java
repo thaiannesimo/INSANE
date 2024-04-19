@@ -837,7 +837,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   @Override
-  protected void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();

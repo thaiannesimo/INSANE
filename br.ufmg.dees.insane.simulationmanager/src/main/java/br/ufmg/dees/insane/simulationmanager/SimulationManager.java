@@ -30,6 +30,8 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssemblerSparse;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
@@ -201,6 +203,13 @@ public abstract class SimulationManager extends Observable implements Observer {
     //Solve the set
     //try {
       solution.getAssembler().numberEquations();
+      if(solution.getAssembler() instanceof FemAssemblerSparse) {
+        ((FemAssemblerSparse)solution.getAssembler()).setSparseDs();
+      }
+      if(solution.getAssembler() instanceof PhaseFieldFemAssemblerSparse) {
+        ((PhaseFieldFemAssemblerSparse)solution.getAssembler()).setSparseDs();
+        ((PhaseFieldFemAssemblerSparse)solution.getAssembler()).setSparseDsPf();
+      }
       solution.execute();      
     //} catch (Exception e) {
     //  e.printStackTrace();

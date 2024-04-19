@@ -826,7 +826,7 @@ public class MfcFemAssemblerSparse extends FemAssemblerSparse {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  protected void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();

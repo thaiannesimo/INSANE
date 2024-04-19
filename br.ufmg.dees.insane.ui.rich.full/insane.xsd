@@ -42,6 +42,7 @@
         <xs:element minOccurs="0" ref="Step" />
         <xs:element minOccurs="0" ref="ToleranceControl" />
         <xs:element minOccurs="0" ref="IterativeStrategyList" />
+		<xs:element minOccurs="0" ref="LoadFactorChange" />
         <xs:element minOccurs="0" ref="ReturnMappingAlgorithm" />
         <xs:element minOccurs="0" ref="StepNumber" />
         <xs:element minOccurs="0" ref="FinalLoadFactor" />
@@ -194,6 +195,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NodeControl" />
         <xs:element minOccurs="0" ref="DirectionControl" />
+		<xs:element minOccurs="0" ref="LoadFactorChange" />
       </xs:all>
       <xs:attribute name="LoadFactor" type="xs:double" use="required" />
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -205,6 +207,18 @@
   <xs:element name="StepNumber" type="xs:integer" />
   <xs:element name="FinalLoadFactor" type="xs:double" />
   <xs:element name="ReturnMappingAlgorithm" type="xs:string" />
+  
+   <xs:element name="LoadFactorChange">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="StepOfChange" />
+        <xs:element ref="NewLoadFactor" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="StepOfChange" type="xs:integer" />
+  <xs:element name="NewLoadFactor" type="xs:double" />
 
   <xs:element name="ModalProblem">
     <xs:complexType>
@@ -2293,6 +2307,8 @@
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="AreaLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
+		  ref="AreaLoadSelfWeight" />
+        <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="VolumeLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="LineInitialInternalVariableLoad" />
@@ -2362,6 +2378,9 @@
       </xs:sequence>
       <xs:attribute name="elm" type="xs:string" use="required" />
     </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="AreaLoadSelfWeight">
   </xs:element>
 
   <xs:element name="VolumeLoad">

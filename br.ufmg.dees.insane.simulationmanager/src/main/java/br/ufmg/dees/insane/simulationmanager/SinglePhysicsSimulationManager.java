@@ -116,8 +116,7 @@ public final class SinglePhysicsSimulationManager extends SimulationManager {
       //Solve the set
       try {
         this.solveBoundaryAndInitialConditionsSet(activeCombSet, setuper, dataManager.getModel(), solution, dataManager.getConditions());
-        //Write output files for the activeCombSet
-        this.update(solution, activeCombSet);
+
       } catch (Exception e) {
         // TODO Auto-generated catch block
         e.printStackTrace();
@@ -146,7 +145,8 @@ public final class SinglePhysicsSimulationManager extends SimulationManager {
   public void setSolution(Solution solution) {
     this.solution = solution;
     super.addSolution(SOLUTION, solution);
-    this.solution.addObserver(this);
+    //this.solution.addObserver(this);
+    this.dataManager.getModel().addObserver(this);
   }
 
   @Override

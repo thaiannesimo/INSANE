@@ -749,13 +749,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     InitialConditionSet initialConditionSet;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR STATE VAR IC's DATA INPUT***
       // Read "<StateVarIcList ...>"
-      OMElement stateVarIcListElement = root.getFirstChildWithName(new QName(ns, "StateVarIcList"));
+      OMElement stateVarIcListElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarIcList"));
       if (!(stateVarIcListElement == null)) {
         Iterator<OMElement> stateVarIcListIter = stateVarIcListElement.getChildElements();
         while (stateVarIcListIter.hasNext()) {
@@ -816,13 +815,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     NodalStateVariableBoundaryCondition nodalStateVarBc;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR STATE VAR BC's DATA INPUT***
       // Read "<StateVarBcList ...>"
-      OMElement stateVarBcListElement = root.getFirstChildWithName(new QName(ns, "StateVarBcList"));
+      OMElement stateVarBcListElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarBcList"));
       if (!(stateVarBcListElement == null)) {
         this.conditions = new Conditions();
         Iterator<OMElement> stateVarBcListIter = stateVarBcListElement.getChildElements();
@@ -877,7 +875,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // ***TAGS FOR STATE VAR BCs COMBINATIONS DATA INPUT***
 
       // Read "<StateVarBcCombinations ...>"
-      OMElement stateVarBcCombinationsElement = root.getFirstChildWithName(new QName(ns, "StateVarBcCombinations"));
+      OMElement stateVarBcCombinationsElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarBcCombinations"));
       if (!(stateVarBcCombinationsElement == null)) {
         Iterator<OMElement> stateVarBcCombinationsIter = stateVarBcCombinationsElement.getChildElements();
         while (stateVarBcCombinationsIter.hasNext()) {
