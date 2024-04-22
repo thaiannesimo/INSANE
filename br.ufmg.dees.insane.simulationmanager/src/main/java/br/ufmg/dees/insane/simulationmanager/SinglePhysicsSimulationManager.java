@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.solution.Solution;
  * @since October 2017
  * @modified June 2018
  */
-public final class SinglePhysicsSimulationManager extends SimulationManager {
+public class SinglePhysicsSimulationManager extends SimulationManager {
   
   //Auxiliary variables
   private int fileSeq, filePrintInterval;
