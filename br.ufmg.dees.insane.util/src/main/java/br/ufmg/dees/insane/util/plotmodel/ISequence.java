@@ -45,7 +45,7 @@ public class ISequence implements Serializable {
   private String label;
 
   /** An ArrayList containing all Points of this Sequence. */
-  private List<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+  private ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 
   /** The max value of this sequence. */
   private double max;
@@ -60,19 +60,14 @@ public class ISequence implements Serializable {
   private IPoint3d supLimit;
 
   /**
-   * Constructs a Sequence , sets its label to aLabel and its inferior and
-   * superior limits to iLimit and sLimit.
+   * Constructs a Sequence , sets its label to aLabel and its inferior and superior limits to iLimit and sLimit.
    * 
-   * @param aLabel
-   *          label
-   * @param points
-   *          sequence points
-   * @param iLimit
-   *          inferior limit
-   * @param sLimit
-   *          superior limit
+   * @param aLabel label
+   * @param points sequence points
+   * @param iLimit inferior limit
+   * @param sLimit superior limit
    */
-  public ISequence(String aLabel, List<IPoint3d> points, IPoint3d iLimit, IPoint3d sLimit) {
+  public ISequence(String aLabel, ArrayList<IPoint3d> points, IPoint3d iLimit, IPoint3d sLimit) {
     label = aLabel;
     pointsList = points;
     infLimit = iLimit;
@@ -97,8 +92,7 @@ public class ISequence implements Serializable {
   /**
    * Sets the label of this Sequence.
    * 
-   * @param newLabel
-   *          The Label of this Sequence.
+   * @param newLabel The Label of this Sequence.
    */
   public void setLabel(String newLabel) {
     label = newLabel;
@@ -109,28 +103,19 @@ public class ISequence implements Serializable {
    * 
    * @return The list of points of this Sequence.
    */
-  public List<IPoint3d> getPointsList() {
+  public ArrayList<IPoint3d> getPointsList() {
     return pointsList;
   }
 
   /**
    * Sets the list of points of this Sequence.
    * 
-   * @param pts
-   *          The list of points of this Sequence.
+   * @param pts The list of points of this Sequence.
    */
   public void setPointsList(ArrayList<IPoint3d> pts) {
     pointsList = pts;
   }
 
-  /**
-   * Sets the pointsList.
-   * @param pointsList the pointsList to set
-   */
-  public void setPointsList(List<IPoint3d> pointsList) {
-    this.pointsList = pointsList;
-  }
-  
   /**
    * Returns the number of points of this Sequence.
    * 
@@ -152,8 +137,7 @@ public class ISequence implements Serializable {
   /**
    * Sets the inferior Limit of this Sequence.
    * 
-   * @param newInfLimit
-   *          The inferior Limit of this Sequence.
+   * @param newInfLimit The inferior Limit of this Sequence.
    */
   public void setInfLimit(IPoint3d newInfLimit) {
     infLimit = newInfLimit;
@@ -171,8 +155,7 @@ public class ISequence implements Serializable {
   /**
    * Sets the superior Limit of this Sequence.
    * 
-   * @param newSupLimit
-   *          The superior Limit of this Sequence.
+   * @param newSupLimit The superior Limit of this Sequence.
    */
   public void setSupLimit(IPoint3d newSupLimit) {
     supLimit = newSupLimit;
@@ -181,8 +164,7 @@ public class ISequence implements Serializable {
   /**
    * Add a point in this Sequence.
    * 
-   * @param aPoint
-   *          The point which will be add in this Sequence.
+   * @param aPoint The point which will be add in this Sequence.
    */
   public void add(IPoint3d aPoint) {
     pointsList.add(aPoint);
@@ -191,10 +173,8 @@ public class ISequence implements Serializable {
   /**
    * Add a point in specifeid positon in this Sequence.
    * 
-   * @param aPoint
-   *          The point which will be add in this Sequence.
-   * @param index
-   *          The position of the point which will be add.
+   * @param aPoint The point which will be add in this Sequence.
+   * @param index The position of the point which will be add.
    */
   public void add(int index, IPoint3d aPoint) {
     pointsList.add(index, aPoint);
@@ -203,8 +183,7 @@ public class ISequence implements Serializable {
   /**
    * Remove a point of this Sequence.
    * 
-   * @param aPoint
-   *          The point which will be removed.
+   * @param aPoint The point which will be removed.
    */
   public void remove(IPoint3d aPoint) {
     IPoint3d pt;
@@ -220,8 +199,7 @@ public class ISequence implements Serializable {
   /**
    * Remove a point at the specified position in this Sequence.
    * 
-   * @param index
-   *          The position of the point which will be removed.
+   * @param index The position of the point which will be removed.
    */
   public void remove(int index) {
     pointsList.remove(index);
@@ -230,8 +208,7 @@ public class ISequence implements Serializable {
   /**
    * Returns the point at the specified position in this Sequence.
    * 
-   * @param index
-   *          index
+   * @param index index
    * @return The point specified of this Sequence.
    */
   public IPoint3d getPoint(int index) {
@@ -241,10 +218,8 @@ public class ISequence implements Serializable {
   /**
    * Sets the point at the specified position in this Sequence.
    * 
-   * @param index
-   *          The position of the point which will be set.
-   * @param pt
-   *          The point of this Sequence.
+   * @param index The position of the point which will be set.
+   * @param pt The point of this Sequence.
    */
   public void setPoint(int index, IPoint3d pt) {
     pointsList.set(index, pt);
@@ -253,8 +228,7 @@ public class ISequence implements Serializable {
   /**
    * Returns the position of a specified point in this Sequence.
    * 
-   * @param p
-   *          The point of this Sequence.
+   * @param p The point of this Sequence.
    * @return the position of a specified point in this Sequence
    */
   public int indexOf(IPoint3d p) {
@@ -357,8 +331,7 @@ public class ISequence implements Serializable {
   /**
    * Set the max to max.
    * 
-   * @param max
-   *          the max to set
+   * @param max the max to set
    */
   public void setMax(double max) {
     this.max = max;
@@ -376,8 +349,7 @@ public class ISequence implements Serializable {
   /**
    * Set the min to min.
    * 
-   * @param min
-   *          the min to set
+   * @param min the min to set
    */
   public void setMin(double min) {
     this.min = min;

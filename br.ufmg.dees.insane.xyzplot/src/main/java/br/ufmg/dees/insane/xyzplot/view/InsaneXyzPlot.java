@@ -149,7 +149,7 @@ public class InsaneXyzPlot {
     // IPoint3d pt14 = new IPoint3d(13.0, 4.0);
     // IPoint3d pt15 = new IPoint3d(13.5, 3.5);
 
-    List<IPoint3d> sequenceOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> sequenceOne = new ArrayList<IPoint3d>();
 
     sequenceOne.add(pt1);
     sequenceOne.add(pt2);
@@ -169,7 +169,7 @@ public class InsaneXyzPlot {
     IPoint3d inf1 = new IPoint3d(0.0, 0.0);
     IPoint3d sup1 = new IPoint3d(10.0, 10.0);
     //
-    // List<IPoint3d> sequenceTwo = new ArrayList<IPoint3d>();
+    // ArrayList<IPoint3d> sequenceTwo = new ArrayList<IPoint3d>();
     // sequenceTwo.add(pt1);
     // sequenceTwo.add(pt5);
     // sequenceTwo.add(pt15);
@@ -181,7 +181,7 @@ public class InsaneXyzPlot {
     // // adding a sequence
     // seqList.add(seqOne);
     // double cont = 0.5;
-    // List<IPoint3d> sequence;
+    // ArrayList<IPoint3d> sequence;
     // for (int i = 2; i <= 7; i++) {
     // IPoint3d p1 = new IPoint3d(1.0, 1.0);
     // IPoint3d p2 = new IPoint3d(2.5 - (cont * 0.1), 2.5 - (cont * 0.2));
@@ -269,7 +269,7 @@ public class InsaneXyzPlot {
   // IPoint3d pt14 = new IPoint3d(13.0, 4.0);
   // IPoint3d pt15 = new IPoint3d(13.5, 3.5);
   //
-  // List<IPoint3d> sequenceOne = new ArrayList<IPoint3d>();
+  // ArrayList<IPoint3d> sequenceOne = new ArrayList<IPoint3d>();
   //
   // sequenceOne.add(pt1);
   // sequenceOne.add(pt2);
@@ -289,7 +289,7 @@ public class InsaneXyzPlot {
   // IPoint3d inf1 = new IPoint3d(0.0, 0.0);
   // IPoint3d sup1 = new IPoint3d(10.0, 10.0);
   //
-  // List<IPoint3d> sequenceTwo = new ArrayList<IPoint3d>();
+  // ArrayList<IPoint3d> sequenceTwo = new ArrayList<IPoint3d>();
   // sequenceTwo.add(pt1);
   // sequenceTwo.add(pt5);
   // sequenceTwo.add(pt15);
@@ -301,7 +301,7 @@ public class InsaneXyzPlot {
   // // adding a sequence
   // seqList.add(seqOne);
   // double cont = 0.5;
-  // List<IPoint3d> sequence;
+  // ArrayList<IPoint3d> sequence;
   // for (int i = 2; i <= 7; i++) {
   // IPoint3d p1 = new IPoint3d(1.0, 1.0);
   // IPoint3d p2 = new IPoint3d(2.5 - (cont * 0.1), 2.5 - (cont * 0.2));
@@ -375,14 +375,14 @@ public class InsaneXyzPlot {
     IPoint3d pt4 = new IPoint3d(4.0, 5.5);
     IPoint3d pt6 = new IPoint3d(6.0, 5.0);
     IPoint3d pt7 = new IPoint3d(7.0, 4.0);
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
     pointsListOne.add(pt1);
     pointsListOne.add(pt2);
     pointsListOne.add(pt3);
     pointsListOne.add(pt4);
     pointsListOne.add(pt6);
     pointsListOne.add(pt7);
-    List<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
     pointsListTwo.add(pt1);
     pointsListTwo.add(pt4);
     pointsListTwo.add(pt7);
@@ -432,7 +432,7 @@ public class InsaneXyzPlot {
     double fx = 0;
     double cont = -3;
 
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < 225; i++) {
       fx = (cont * cont * cont) + (cont * cont) - 5 * cont - 5;
@@ -483,7 +483,7 @@ public class InsaneXyzPlot {
     double fx = 0;
     double cont = -2.2;
 
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < 90; i++) {
       fx = (cont * cont * cont * cont * cont) + (cont * cont) - 5 * (cont * cont * cont);
@@ -535,8 +535,8 @@ public class InsaneXyzPlot {
     double fx2 = 0;
     double aux = -10;
 
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < 100; i++) {
       fx1 = Math.sin(aux);
@@ -592,7 +592,7 @@ public class InsaneXyzPlot {
     double fx = 0;
     double aux = -10;
 
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < 90; i++) {
       fx = 2 * Math.sin(aux) + Math.cos(2 * aux);
@@ -649,13 +649,13 @@ public class InsaneXyzPlot {
     double fx7 = 0;
     double aux = 0;
 
-    List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListThree = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListFour = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListFive = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListSix = new ArrayList<IPoint3d>();
-    List<IPoint3d> pointsListSeven = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListTwo = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListThree = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListFour = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListFive = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListSix = new ArrayList<IPoint3d>();
+    ArrayList<IPoint3d> pointsListSeven = new ArrayList<IPoint3d>();
 
     for (int i = 0; i < 20; i++) {
       fx = Math.pow(aux, 0.5);

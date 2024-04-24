@@ -115,7 +115,7 @@ public final class SplashScreen extends Window {
     //splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
     if (splashImage != null) {
-      media.addImage(splashImage, 0);
+      //media.addImage(splashImage, 0);
       try {
         media.waitForID(0);
       } catch (InterruptedException ie) {
@@ -124,7 +124,7 @@ public final class SplashScreen extends Window {
     }
 
     // Sets SplashScreen's size and position
-    setSize(splashImage.getWidth(this), splashImage.getHeight(this));
+   // setSize(splashImage.getWidth(this), splashImage.getHeight(this));
 
     Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     Dimension size = getSize();

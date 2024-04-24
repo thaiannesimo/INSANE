@@ -719,7 +719,7 @@ public void setBoundary(boolean boundary) {
 
   @Override
   public String toString() {
-    return "Node [label=" + label + ", point=" + point + "]";
+    return "Node [label=" + label + ", point=" + point.toString() + "]";
   } 
   
 }
