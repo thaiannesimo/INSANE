@@ -6,7 +6,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.DiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.UnidimensionalCohesiveElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

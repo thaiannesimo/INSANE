@@ -28,15 +28,9 @@ package br.ufmg.dees.insane.persistence.heds;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 

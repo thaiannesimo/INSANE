@@ -25,9 +25,6 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import java.util.Iterator;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
@@ -37,6 +34,9 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.Iterator;
+import java.util.ListIterator;
 
 public class NonLocalFemAssemblerSparseDiscreteCrack extends NonLocalFemAssemblerSparce {
 

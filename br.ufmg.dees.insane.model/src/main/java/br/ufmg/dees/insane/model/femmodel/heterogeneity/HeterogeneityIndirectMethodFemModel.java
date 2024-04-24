@@ -4,9 +4,7 @@ package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 
-
 import java.io.Serializable;
-import java.util.ListIterator;
 
 /**
  * A class representing a Heterogeneity Indirect Method FEM model.

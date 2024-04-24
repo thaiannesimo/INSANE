@@ -36,8 +36,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
-import java.util.ListIterator;
-
 /**
  * A class representing a T6/3-scheme for support nodes selection, that should 
  * be used in combination with plane PIM models based on triangular 

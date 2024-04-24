@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.FailureCriterion;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength.PrincipalStress;
@@ -35,10 +33,11 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLo
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
 
 /**
  * This class represents a Brittle Crack Filter applied to any SLF constitutive

@@ -1,13 +1,10 @@
 package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
-import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class representing a NonLocal FEM model for Statistical Distribution of

@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.femmodel;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.elementedge.ElementEdge;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -36,8 +33,10 @@ import br.ufmg.dees.insane.model.modeldatamanager.DataManagerElementNeighborhood
 import br.ufmg.dees.insane.model.modeldatamanager.DataManagerSetUpEdges;
 import br.ufmg.dees.insane.model.modeldatamanager.DiscreteCrackDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ErosionDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.MaterialPropertiesDrawDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NodalElementsCloud;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a NonLocal discrete crack FEM model.

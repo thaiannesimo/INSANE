@@ -1,9 +1,5 @@
 package br.ufmg.dees.insane.model.meshfreemodel.problemdriver;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PhaseFieldStaggeredAnalysisModelMeshfree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
@@ -21,6 +17,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
 
 /**
  * This class represents a ProblemDriver used in phase-field for staggered solver and Meshfree.

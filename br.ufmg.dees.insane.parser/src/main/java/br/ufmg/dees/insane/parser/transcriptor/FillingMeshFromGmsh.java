@@ -1,9 +1,9 @@
 package br.ufmg.dees.insane.parser.transcriptor;
-import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEntityBlock;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEdgeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEntityBlock;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshMeshTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.BufferedReader;

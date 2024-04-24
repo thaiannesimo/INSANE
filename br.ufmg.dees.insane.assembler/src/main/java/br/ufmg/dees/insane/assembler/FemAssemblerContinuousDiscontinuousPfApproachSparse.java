@@ -1,9 +1,9 @@
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+
+import java.util.ListIterator;
 
 /**
  * This class represents a staggered assembler for a phase-field fem model with discrete crack.

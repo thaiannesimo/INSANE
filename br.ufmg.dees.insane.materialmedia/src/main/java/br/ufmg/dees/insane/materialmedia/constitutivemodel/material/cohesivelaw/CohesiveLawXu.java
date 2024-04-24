@@ -25,9 +25,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.material.cohesivelaw;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.material.bondlaw.BondLaw;
+
+import java.io.Serializable;
 
 /**
  * Class that represents the linear bond law.

@@ -13,7 +13,6 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.awt.Toolkit;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ResourceBundle;
 

@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;

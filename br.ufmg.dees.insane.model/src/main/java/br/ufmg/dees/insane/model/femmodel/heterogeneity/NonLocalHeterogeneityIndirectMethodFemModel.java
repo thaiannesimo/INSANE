@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 
 import java.io.Serializable;
 

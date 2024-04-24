@@ -6,7 +6,6 @@ package br.ufmg.dees.insane.assembler;
 import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;

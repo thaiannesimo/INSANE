@@ -8,8 +8,6 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
 import java.util.ArrayList;
 import java.util.Iterator;

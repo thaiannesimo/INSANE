@@ -1,8 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.strength;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class VonMisesCriterion extends StrengthCriteria {

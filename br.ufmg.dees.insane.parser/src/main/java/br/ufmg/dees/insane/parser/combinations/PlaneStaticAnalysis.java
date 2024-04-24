@@ -60,8 +60,8 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;

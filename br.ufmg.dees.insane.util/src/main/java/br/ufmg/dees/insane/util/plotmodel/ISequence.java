@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.ListIterator;
 
 /**

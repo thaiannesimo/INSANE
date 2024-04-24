@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * InsaneXYPlot.

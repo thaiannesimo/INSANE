@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.ContinuousDiscontinuousApproach;
@@ -36,6 +33,9 @@ import br.ufmg.dees.insane.model.femmodel.DiscreteCrack;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 public class ErosionDataManager extends ModelDataManager implements Cloneable {
     

@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.geometry.meshboundary.VariableDistanceBoundary;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Vector;
 
 public class ConstrainedDelaunay extends Delaunay {

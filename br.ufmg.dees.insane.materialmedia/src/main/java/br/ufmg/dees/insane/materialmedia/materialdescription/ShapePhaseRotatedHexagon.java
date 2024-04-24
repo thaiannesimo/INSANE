@@ -2,8 +2,6 @@ package br.ufmg.dees.insane.materialmedia.materialdescription;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
-import java.util.Random;
-
 public class ShapePhaseRotatedHexagon extends ShapePhase {
 
 	

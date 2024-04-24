@@ -27,8 +27,6 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;

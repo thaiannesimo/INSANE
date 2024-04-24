@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotmodel.ISequence;
 import br.ufmg.dees.insane.util.plotmodel.PlotModel;
 import br.ufmg.dees.insane.xyzplot.view.ColorSelection;
-import br.ufmg.dees.insane.xyzplot.view.XyzPlotViewState;
 
 import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.GLAutoDrawable;

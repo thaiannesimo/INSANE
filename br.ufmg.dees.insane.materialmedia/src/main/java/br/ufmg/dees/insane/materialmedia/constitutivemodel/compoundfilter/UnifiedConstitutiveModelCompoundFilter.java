@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.compoundfilter;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.phasefield.PhaseFieldConstitutiveModelFilter;
+
+import java.io.Serializable;
 
 /**
  * This class represents a unified constitutive model phase-field filter.

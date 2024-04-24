@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.model.femmodel.heterogeneity;
 
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
