@@ -75,8 +75,17 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
 
       // saving LoadFactor vs Displacement
       if (this.getNodeForTXTPrintingLoadFactorVsDisplacement() != null) {
-        String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-LoadFactorVsDisplacementTxt";
-        String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-LoadFactorVsDisplacementTxt" + File.separator + fileName;
+        String path_1 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-TxtFiles";
+        
+        int numberCharsFileName = fileName.length();                 
+        String fileNameOriginal = fileName;                  
+        for(int i = (numberCharsFileName-12);i>(-1);i--) {
+            if(fileName.substring(i,i+12).equals("-MonteCarlo-")) {
+                fileNameOriginal = fileName.substring(0,i);
+            }
+        }
+        
+        String path_2 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-TxtFiles" + File.separator + fileNameOriginal;
         File newdir3 = new File(path_1);
         File newdir4 = new File(path_2);
         ListIterator<String> nodes = this.getNodeForTXTPrintingLoadFactorVsDisplacement().listIterator();
@@ -84,6 +93,8 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
         while (nodes.hasNext()) {
           String currentNode = nodes.next();
           String currentDirection = directions.next();
+          String path_3 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-TxtFiles" + File.separator + fileNameOriginal + File.separator + "Node " + currentNode + "-Direction-" + currentDirection;
+          File newdir5 = new File(path_3);
           if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
             if (newdir3.mkdir()) {
               // TODO
@@ -91,16 +102,29 @@ public class PersistenceTxtFile extends Observable implements Persistence, Obser
             if (newdir4.mkdir()) {
              //  TODO
             }
-            fileLoadFactorVsDisplacementHeader(path_2 + File.separator + "Node " + currentNode + "-Direction-" + currentDirection + fileName + ".txt");
+            if (newdir5.mkdir()) {
+                //  TODO
+            }
+            fileLoadFactorVsDisplacementHeader(path_3 + File.separator + fileName + ".txt");
           }
-          fileLoadFactorVsDisplacement(path_2 + File.separator + "Node " + currentNode + "-Direction-" + currentDirection + fileName + ".txt", currentNode, currentDirection);
+          fileLoadFactorVsDisplacement(path_3 + File.separator + fileName + ".txt", currentNode, currentDirection);
         }
 
         // Printing materials from degenerations
         if (fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()).equals("000")) {
           if (model.getAnalysisType() != null) {
             if (model.getAnalysisType().equals("Heterogeneity")) {
-              printPointsMaterial(model, path_1 + File.separator + fileName + " - ");
+                String path_4 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-TxtFiles" + File.separator + fileNameOriginal + File.separator + "Materials";
+                File newdir6 = new File(path_4);
+                String path_5 = newdirPath.getAbsolutePath() + File.separator + "RESULTS" + "-TxtFiles" + File.separator + fileNameOriginal + File.separator  + "Materials" + File.separator + fileName;
+                File newdir7 = new File(path_5);
+                if (newdir6.mkdir()) {
+                    //  TODO
+                }
+                if (newdir7.mkdir()) {
+                    //  TODO
+                }
+                printPointsMaterial(model, path_5 + File.separator + fileName + "-");
             }
           }
         }
