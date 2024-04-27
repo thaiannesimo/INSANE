@@ -155,6 +155,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicro
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinearElastic;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
@@ -12795,6 +12796,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(i))));
               positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
+            numberOfDegreesOfFreedom = positionsOfInterest.size();
           }
 
           elmNodeValues.addChild(elmLabels);
