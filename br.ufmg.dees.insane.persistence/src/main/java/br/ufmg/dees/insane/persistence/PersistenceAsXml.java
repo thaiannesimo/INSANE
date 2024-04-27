@@ -38,6 +38,9 @@ import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
+import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -53,6 +56,8 @@ import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.initialconditions.NodalStateVariableInitialCondition;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -150,7 +155,6 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicro
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinearElastic;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
@@ -303,13 +307,10 @@ import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
 import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
-<<<<<<< HEAD
-=======
 import br.ufmg.dees.insane.simulationmanager.SinglePhysicsSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.SinglePhysicsDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
->>>>>>> branch 'PhaseFieldMultiscaleModeling' of https://git.insane.dees.ufmg.br/insane/insane.git
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -362,6 +363,10 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonForCohesiveCracks2
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
+import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvaluesolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -461,6 +466,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** The Model of this persistence. */
   protected Model model;
+  
+  /** The Conditions of this persistence. */
+  private Conditions conditions;
+
 
   /** The Analysis Manager of this persistence. */
   private SimulationManager simulationManager;
@@ -633,6 +642,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillIsWithCrackPropagationFromFile(fileName);
     }
 
+    fillStateVarBcListFromFile(fileName);
+    fillStateVarIcListFromFile(fileName);
     fillSimulationManagerFromFile(fileName);
 
   }
@@ -653,8 +664,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(simulationManagerElement == null)) {
         text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();
         simulationManager = SimulationManager.createInstance(text);
-<<<<<<< HEAD
-=======
         
         //********************************************************************** 
         // BEGIN <<  SinglePhysicsSimulationManager >>        
@@ -776,7 +785,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // END <<  MultiscaleSimulationManager >>        
             //**********************************************************************
 
->>>>>>> branch 'PhaseFieldMultiscaleModeling' of https://git.insane.dees.ufmg.br/insane/insane.git
         // end of if (!(xmlElement==null))
       } else {
         // **********************************************************************
@@ -795,6 +803,176 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
+  
+  public void fillStateVarIcListFromFile(String fileName) throws Exception {
+
+    NodalStateVariableInitialCondition nodalStateVarIc;
+    InitialConditionSet initialConditionSet;
+
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+
+      // ***TAGS FOR STATE VAR IC's DATA INPUT***
+      // Read "<StateVarIcList ...>"
+      OMElement stateVarIcListElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarIcList"));
+      if (!(stateVarIcListElement == null)) {
+        Iterator<OMElement> stateVarIcListIter = stateVarIcListElement.getChildElements();
+        while (stateVarIcListIter.hasNext()) {
+          OMElement stateVarIcSetNode = stateVarIcListIter.next();
+          // read each Node State Variable Ic Set
+          if (!(stateVarIcSetNode == null) && (stateVarIcSetNode.getLocalName().trim().equals("NodeStateVarIcSet"))) {
+            String setId = stateVarIcSetNode.getAttributeValue(new QName(null, "label")).trim();
+            initialConditionSet = new InitialConditionSet(setId);
+            //read each State Variable IC element into this set:
+            Iterator<OMElement> stateVarIcsIter = stateVarIcSetNode.getChildElements();
+            while (stateVarIcsIter.hasNext()) {
+              OMElement stateVarIcNode = stateVarIcsIter.next();
+              if (!(stateVarIcNode == null) && (stateVarIcNode.getLocalName().trim().equals("NodeStateVarIc"))) {
+                String icLabel = stateVarIcNode.getAttributeValue(new QName(null, "label")).trim();
+                nodalStateVarIc = new NodalStateVariableInitialCondition();
+                nodalStateVarIc.setLabel(icLabel);
+                // Read the "<NodeList ...>"
+                OMElement nodeListElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "Nodes"));
+                if (!(nodeListElement == null)) {
+                  text = nodeListElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  int cont = stk.countTokens();
+                  StringPointValues nodes = new StringPointValues();              
+                  for (int i = 0; i < cont; i++) {
+                    nodes.addPointValue(stk.nextToken());
+                  }
+                  nodalStateVarIc.setEntitiesList(nodes);             
+                }
+
+                //Read the "<PrescribedValues ...>"
+                OMElement prescribedValuesElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "InitialValues"));
+                if (!(prescribedValuesElement == null)) {
+                  text = prescribedValuesElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  int cont = stk.countTokens();
+                  DoublePointValues prescribedValues = new DoublePointValues();
+                  for (int i = 0; i < cont; i++) {
+                    prescribedValues.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  nodalStateVarIc.setValues(prescribedValues);
+                }
+                initialConditionSet.addInitialCondition(nodalStateVarIc);
+              }
+            } //end of read of each initial condition element    
+            conditions.addInitialConditionsSet(initialConditionSet);
+          }
+        }
+      }      
+    } catch (Exception e) {
+      System.out.println("Error fill state var boundary conditions.");
+    } 
+  }
+
+  public void fillStateVarBcListFromFile(String fileName) throws Exception {
+
+    StateVariableBoundaryConditionCombination stateVarBcComb;
+    StateVariableBoundaryConditionCase stateVarBcCase;
+    NodalStateVariableBoundaryCondition nodalStateVarBc;
+
+    try {
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      String text;
+
+      // ***TAGS FOR STATE VAR BC's DATA INPUT***
+      // Read "<StateVarBcList ...>"
+      OMElement stateVarBcListElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarBcList"));
+      if (!(stateVarBcListElement == null)) {
+        this.conditions = new Conditions();
+        Iterator<OMElement> stateVarBcListIter = stateVarBcListElement.getChildElements();
+        while (stateVarBcListIter.hasNext()) {
+          OMElement stateVarBcNode = stateVarBcListIter.next();
+          // read each State Variable Boundary Condition
+          if (!(stateVarBcNode == null) && (stateVarBcNode.getLocalName().trim().equals("NodeStateVarBc"))) {
+            nodalStateVarBc = new NodalStateVariableBoundaryCondition();
+            nodalStateVarBc.setLabel(stateVarBcNode.getAttributeValue(new QName(null, "label")).trim());
+            // read the State Var BC's
+
+            // Read the "<NodeList ...>"
+            OMElement nodeListElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "Nodes"));
+            if (!(nodeListElement == null)) {
+              text = nodeListElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              StringPointValues nodes = new StringPointValues();              
+              for (int i = 0; i < cont; i++) {
+                nodes.addPointValue(stk.nextToken());
+              }
+              nodalStateVarBc.setEntitiesList(nodes);             
+            }
+            // Read the "<AffectedDOFs ...>"
+            OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "AffectedDOFs"));
+            if (!(restraintsElement == null)) {
+              text = restraintsElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              BooleanPointValues affectedDofs = new BooleanPointValues();
+              for (int i = 0; i < cont; i++) {
+                affectedDofs.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+              }
+              nodalStateVarBc.setAffectedDofs(affectedDofs);
+            }
+            //Read the "<PrescribedValues ...>"
+            OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PrescribedValues"));
+            if (!(preDisplacementsElement == null)) {
+              text = preDisplacementsElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              DoublePointValues prescribedValues = new DoublePointValues();
+              for (int i = 0; i < cont; i++) {
+                prescribedValues.addPointValue(Double.parseDouble(stk.nextToken()));
+              }
+              nodalStateVarBc.setPrescribedValues(prescribedValues);
+            }
+            conditions.addStateVarBc(nodalStateVarBc);
+          }
+        }
+      }
+      // ***TAGS FOR STATE VAR BCs COMBINATIONS DATA INPUT***
+
+      // Read "<StateVarBcCombinations ...>"
+      OMElement stateVarBcCombinationsElement = elementRoot.getFirstChildWithName(new QName(ns, "StateVarBcCombinations"));
+      if (!(stateVarBcCombinationsElement == null)) {
+        Iterator<OMElement> stateVarBcCombinationsIter = stateVarBcCombinationsElement.getChildElements();
+        while (stateVarBcCombinationsIter.hasNext()) {
+          OMElement stateVarBcCombinationNode = stateVarBcCombinationsIter.next();
+          // read each StateVarBcCombination
+          if (!(stateVarBcCombinationNode == null) && (stateVarBcCombinationNode.getLocalName().trim().equals("StateVarBcCombination"))) {
+            stateVarBcCase = null;
+            stateVarBcComb = new StateVariableBoundaryConditionCombination();
+            stateVarBcComb.setLabel(stateVarBcCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+            stateVarBcComb.setConfictSolutionStrategy(stateVarBcCombinationNode.getAttributeValue(new QName(null, "confictSolutionStrategy")).trim());
+            // read all StateVarBcCases
+            Iterator<OMElement> stateVarBcCaseIter = stateVarBcCombinationNode.getChildElements();
+            while (stateVarBcCaseIter.hasNext()) {
+              // Read each "<StateVarBcCase ...>"
+              OMElement xmlElement = stateVarBcCaseIter.next();
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("StateVarBcCase"))) {
+                text = xmlElement.getText().trim();
+                stateVarBcCase = new StateVariableBoundaryConditionCase();
+                int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());                
+                ArrayList<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs();
+                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1); //TODO: improve the way of getting a StateVariableBoundaryCondition
+                stateVarBcCase.setStateVariableBoundaryCondition(svbc);
+                stateVarBcCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+                stateVarBcCase.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+                stateVarBcComb.add(stateVarBcCase);
+              } // end of Read each "<StateVarBcCase ...>"
+            } // end of while (StateVarBcIter.hasNext()) {
+            conditions.addStateVarBcCombination(stateVarBcComb);
+          } // end of each StateVarBcCombination
+        } // end of while (StateVarBcCombinationIter.hasNext()) {
+      } // end of StateVarBcCombinationsElement
+    } catch (Exception e) {
+      System.out.println("Error fill state var boundary conditions.");
+    }
+  }
+
 
   /**
    * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
