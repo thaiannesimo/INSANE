@@ -29,6 +29,8 @@ public abstract class SinglePhysicsSetuper extends Setuper {
   public static SinglePhysicsSetuper createInstance(String name) {
     if (SinglePhysicsFemSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
       return new SinglePhysicsFemSetuper();
+    } else if (SinglePhysicsMultiscaleSetuper.class.getSimpleName().equalsIgnoreCase(name)){
+      return new SinglePhysicsMultiscaleSetuper();
 //    } else if (SharedModelSteadyStateTermoMecSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
 //      return new SharedModelSteadyStateTermoMecSetuper();
 //    } else if (TimeDepThermalSetuper.class.getSimpleName().equalsIgnoreCase(name)) {
