@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.initialconditions.NodalStateVariableInitialCondition;
 import br.ufmg.dees.insane.initialconditions.StateVariableInitialCondition;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
@@ -158,9 +159,29 @@ public class SinglePhysicsFemSetuper extends SinglePhysicsSetuper {
               auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, preValues);
             } //End of solution of conflict by combine strategy
           } //End of conflict management
-        } else {          
-          auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
-          auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
+        } else {
+          if(model.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear) {
+            BooleanPointValues affec_displ = new BooleanPointValues();
+            DoublePointValues presc_displ = new DoublePointValues();
+            for(int size=0 ; size < affectedDofs.getSize()-1; size++) {
+              affec_displ.addPointValue(affectedDofs.getBooleanPointValue(size));
+              presc_displ.addPointValue(prescribedValues.getDoublePointValue(size));
+            }
+            BooleanPointValues affec_pf = new BooleanPointValues();
+            DoublePointValues presc_pf = new DoublePointValues();
+            affec_pf.addPointValue(affectedDofs.getBooleanPointValue(affectedDofs.getSize()-1));
+            presc_pf.addPointValue(prescribedValues.getDoublePointValue(prescribedValues.getSize()-1));
+            
+            auxNode.setNodeValues(Node.RESTRAINTS, affec_displ);
+            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, presc_displ);
+            
+            auxNode.setNodeValues(Node.ADDITIONAL_RESTRAINTS, affec_pf);
+            auxNode.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, presc_pf);
+            auxNode.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, presc_pf);
+          }else {
+            auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
+          }
         }          
       } // End of node list iterator
     } //End of cases to be combined
