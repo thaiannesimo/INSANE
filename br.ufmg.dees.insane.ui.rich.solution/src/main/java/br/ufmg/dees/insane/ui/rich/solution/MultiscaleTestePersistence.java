@@ -13,8 +13,8 @@ public class MultiscaleTestePersistence {
   
   protected static OMElement elementRoot;
 
-  static final String MICROSCALE_PATH = "C:\\Users\\eduar\\OneDrive\\Documentos\\AnalysisNovo\\Multiscale2\\Microscale_FD.xml";
-  static final String MACROSCALE_PATH = "C:\\Users\\eduar\\OneDrive\\Documentos\\AnalysisNovo\\Multiscale2\\Macroscale_FD.xml";
+  static final String MICROSCALE_PATH = "C:\\temp\\Microscale_FD.xml";
+  static final String MACROSCALE_PATH = "C:\\temp\\Macroscale_FD.xml";
 
   public static void main(String[] args) throws Exception {
 

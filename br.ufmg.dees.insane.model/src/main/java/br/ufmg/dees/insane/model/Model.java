@@ -138,6 +138,11 @@ public abstract class Model extends Observable {
    * Variable that stores if the model is a multifreedom constraint model.
    */
   private boolean multifreedomConstraint = false;
+  
+  /**
+   * The boundary nodes of the model
+   */
+  private ArrayList<Node> boundaryNodes;
 
   /**
    * Returns the integration scheme.
@@ -1051,4 +1056,12 @@ public abstract class Model extends Observable {
     LocalizationDataManager = localizationDataManager;
   }
 
+  public ArrayList<Node> getBoundaryNodes() {
+    return boundaryNodes;
+  }
+
+  public void setBoundaryNodes(ArrayList<Node> boundaryNodes) {
+    this.boundaryNodes = boundaryNodes;
+  }
+  
 }

@@ -1,6 +1,9 @@
 package br.ufmg.dees.insane.simulationmanager;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.Setuper;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsFemSetuper;
@@ -8,7 +11,9 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.util.ArrayList;
 import java.util.Observable;
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
@@ -59,6 +64,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       }
     } else if(((StaticEquilibriumPath)o).getStep().getConvergence()) {
         ((SinglePhysicsMultiscaleSetuper) setuper).downscale();
+        IVector resp = ((SinglePhysicsMultiscaleSetuper) setuper).HomogenizeRVEVector(this.dataManager.getModel(), PhaseFieldStaggeredConstitutiveModel.STRAINS);
+        ArrayList<Node> boundary = ((SinglePhysicsMultiscaleSetuper) setuper).getBoundaryNodes(this.dataManager.getModel());
         System.out.println("Passar informações para microescala");
         System.out.println("Convergir modelo da microescala");
         System.out.println("Passando informações para a macroescala");
