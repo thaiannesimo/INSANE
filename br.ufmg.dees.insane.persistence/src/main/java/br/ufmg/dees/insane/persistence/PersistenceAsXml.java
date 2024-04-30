@@ -12095,7 +12095,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.ADDITIONAL_DOF_LABELS).getStringPointValue(i))));
               positionsOfInterest.add(positionsOfInterest.get(positionsOfInterest.size() - 1) + i + 1);
             }
-            numberOfDegreesOfFreedom = positionsOfInterest.size();
           }
           
           elmNodeValues.addChild(elmLabels);

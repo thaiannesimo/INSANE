@@ -2,6 +2,7 @@
 package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -13,6 +14,7 @@ import br.ufmg.dees.insane.persistence.sqlentity.ElementNodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.ExtrapolatedNodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointDb;
 import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResult2DDb;
+import br.ufmg.dees.insane.persistence.sqlentity.GaussPointResultPfDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResult2DDb;
 import br.ufmg.dees.insane.persistence.sqlentity.NodeResultPfDb;
@@ -86,6 +88,7 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     this.fillStep();
     this.fillNodesResults();
     this.fillIntegrationPointsResults();
+    this.fillIntegrationPointsResultsPf();
     this.fillExtrapolatedResuts();
     transaction.commit();
   }
@@ -252,6 +255,40 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
       }
     }
   }
+  
+  /**
+   * Fills the integration point results and Phase Field 
+   */
+  
+  private void fillIntegrationPointsResultsPf (){
+    boolean historicSolver = PhaseFieldStaggeredConstitutiveModel.historicSolver;
+    ListIterator<Element> elementList = this.getModel().getElementsList().listIterator();
+    while(elementList.hasNext()) {
+      Element element = elementList.next();
+      ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
+      while(degenerations.hasNext()) {
+        Degeneration dg = degenerations.next();
+        GaussPointDb gp = new GaussPointDb(dg.getLabel());
+        double phi = (double) dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldStaggeredConstitutiveModel.PHI);
+        double phix = (double) dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldStaggeredConstitutiveModel.PHI_X);
+        double phiy = (double) dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldStaggeredConstitutiveModel.PHI_Y);
+        double activeCrackDrivingForce;
+        if (historicSolver) {
+            activeCrackDrivingForce = (double) dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldStaggeredConstitutiveModel.Y_MAX);
+        } else {
+            activeCrackDrivingForce = (double) dg.getRepresentation().getConstitutiveVariables().get(PhaseFieldStaggeredConstitutiveModel.Y);
+        }
+            GaussPointResultPfDb result = new GaussPointResultPfDb();
+            result.setStep(new StepDb(this.getStep()));
+            result.setGaussPoint(gp);
+            result.setPhi(phi);
+            result.setPhix(phix);
+            result.setPhiy(phiy);
+            result.setActiveCrackDrivingForce(activeCrackDrivingForce);
+            this.dbSession.persist(result);
+        }
+    }
+}
   
   /**
    * Fills extrapolated results in database
@@ -430,7 +467,8 @@ public class PersistenceAsSql extends Observable implements Persistence, Observe
     classList.add(ElementNodeDb.class);
     classList.add(GaussPointDb.class);
     classList.add(GaussPointResult2DDb.class);
-    
+    classList.add(GaussPointResultPfDb.class);
+        
     if(this.getModel().getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
       classList.add(NodeResultPfDb.class);
     }

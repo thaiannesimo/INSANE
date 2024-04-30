@@ -94,6 +94,8 @@ public abstract class Model extends Observable {
 
   /** This Model's global AnalysisModel. */
   private AnalysisModel globalAnalysisModel;
+  
+  private ConstitutiveModel globalConstitutiveModel;
 
   /** This Model's Degeneration list. */
   private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
@@ -798,7 +800,7 @@ public abstract class Model extends Observable {
   public AnalysisModel getGlobalAnalysisModel() {
     return (globalAnalysisModel);
   }
-
+  
   /**
    * Sets the global AnalysisModel of this Model.
    * @param a The global AnalysisModel of this Model.
@@ -806,7 +808,24 @@ public abstract class Model extends Observable {
   public void setGlobalAnalysisModel(AnalysisModel a) {
     globalAnalysisModel = a;
   }
+  
+  /**
+   * Returns the global ConstitutiveModel of this Model.
+   * @return The global ConstitutiveModel of this Model.
+   */
+  
+  public ConstitutiveModel getConstitutiveModel() {
+    return (globalConstitutiveModel);
+  }
 
+  /**
+   * Sets the global ConstitutiveModel of this Model.
+   * @param a The global ConstitutiveModel of this Model.
+   */
+  
+  public void setConstitutiveModel (ConstitutiveModel c) {
+    globalConstitutiveModel = c;
+  }
   /**
    * Returns the ProblemDriver of this Model.
    * @return The ProblemDriver of this Model.
@@ -1050,5 +1069,6 @@ public abstract class Model extends Observable {
   public void setLocalizationDataManager(LocalizationAnalysisDataManager localizationDataManager) {
     LocalizationDataManager = localizationDataManager;
   }
+
 
 }

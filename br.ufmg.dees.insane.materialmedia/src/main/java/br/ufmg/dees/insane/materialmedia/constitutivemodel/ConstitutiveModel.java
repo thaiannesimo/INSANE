@@ -138,6 +138,7 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 /**
  * A class representing a Constitutive Model.
@@ -1273,5 +1274,4 @@ public abstract class ConstitutiveModel {
     }
     return cm;
   }
-
 }
