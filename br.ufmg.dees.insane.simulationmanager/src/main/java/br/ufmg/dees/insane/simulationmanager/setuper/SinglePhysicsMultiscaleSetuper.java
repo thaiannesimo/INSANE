@@ -97,6 +97,42 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   }
   
   /**
+   * Homogenize RVE information, saved in constitutive variables.
+   * @param model The model to be homogenized
+   * @param key The key of the value, in constitutive variables
+   * @return The homogenized scalar.
+   */
+  public static double HomogenizeRVEScalar(Model model, String key) {
+    double integrating = 0.0;
+    double totalVolume = 0.0;
+    for(Element e : model.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        double cv = (double) dg.getRepresentation().getConstitutiveVariables(key);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        cv = cv * weight * jac * intFactor * coeff;
+        
+        integrating += cv;
+      }
+    }
+    return integrating / totalVolume;
+  }
+  
+  /**
    * Get the displacement to be applied in boundary.
    * @param am The analysis model.
    * @param e The homogenized strains vector.
