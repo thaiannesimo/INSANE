@@ -59,6 +59,18 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
    * Stores the multiplier of each slave.
    */
   private HashMap<Integer, ArrayList<Double>> slavesMultipliers = new HashMap<Integer, ArrayList<Double>>();
+  
+  /**
+   * Stores the constant to be added to the slave displacement.
+   */
+  private IVector gs = new IVector(4);
+  
+  public void setGs() {
+    gs.setElement(0, 0.00002);
+    gs.setElement(1, 0.00003);
+    gs.setElement(2, 0);
+    gs.setElement(3, 0.000001);    
+  }
 
   @Override
   public void numberEquations() {
@@ -777,7 +789,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
    * Returns the complete displacement vector through the reduced vector.
    * Complete displacement vector: u = [uu um us]
    * Reduced vector: uuum = [uu um]
-   * This method performs: u = [(uu) (um) (T * um) ]
+   * This method performs: u = [(uu) (um) (T * um + gs) ]
    * @param uuum The reduced vector
    * @return
    */
@@ -794,6 +806,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     IVector us = new IVector(this.numberOfSDofs);
     IMatrix t = this.masterSlaveTransformationMatrix();
     us.mul(t, um);
+    us.add(this.gs);
 
     // Mounting the complete displacement vector
     uu.expands(um);
@@ -805,11 +818,13 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   /**
    * This method returns the reduced forces vector through the complete vector.
    * Complete displacement vector: f = [fu fm fs]
-   * Reduced vector: fum = [(fu) (fm + T^T * fs)]
+   * Reduced vector: fum = [(fu - Kus*gs) 
+   *                        (fm - Kms*gs + T^T * fs - T^T*Kss*gs)]
    * @param f
    * @return
    */
-  public IVector getReducedForcesVector(IVector f) {
+  public IVector getReducedForcesVector(IVector f) throws Exception {
+    this.setGs();
     // Getting the vector fu
     IVector fu = new IVector(this.numberOfUDofs);
     fu.set(f.getVector(0, this.numberOfUDofs));
@@ -827,11 +842,28 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     fs.set(f.getVector(this.numberOfUDofs + this.numberOfMDofs, this.numberOfSDofs));
 
     // Mounting the final vector
-    IVector aux = new IVector(t.getNumRow());
-    aux.mul(t, fs);
-    aux.add(fm);
+    
+    IVector parcel1 = new IVector(this.numberOfUDofs);
+    parcel1.mul(this.getKus(), this.gs);
+    fu.sub(parcel1);
+    
+    IVector parcel2 = new IVector (this.numberOfMDofs);
+    parcel2.mul(this.getKms(), this.gs);
+    
+    IVector parcel3 = new IVector(t.getNumRow());
+    parcel3.mul(t, fs);
+    parcel3.add(fm);
+    
+    IVector parcel4 = new IVector (t.getNumRow());
+    IVector aux = new IVector(this.numberOfSDofs);
+    aux.mul(this.getKss(), gs);
+    parcel4.mul(t, aux);
+    
+    fm.sub(parcel2);
+    fm.add(parcel3);
+    fm.sub(parcel4);
 
-    fu.expands(aux);
+    fu.expands(fm);
 
     return fu;
   }
