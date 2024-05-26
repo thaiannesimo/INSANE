@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -19,6 +20,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
@@ -185,7 +187,77 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     }
     return bg.getBoundaryNodes();
   }
+  
+  /**
+   * Returns the homogenized microscale constitutive matrix.
+   * 
+   * See Schröder, J. (2014). A numerical two-scale homogenization scheme: the FE2-method.
+   * In: Schröder, J., Hackl, K. (eds) Plasticity and Beyond.
+   * CISM International Centre for Mechanical Sciences, vol 550.
+   * Springer, Vienna. https://doi.org/10.1007/978-3-7091-1625-8_1
+   * 
+   * @param microModel The microscale model.
+   * @return Constitutive matrix fluctuation.
+   * @throws Exception
+   */
+  public IMatrix getHomogenizedConstitutiveMatrix(Model microModel) throws Exception  {
+    IMatrix integrating = new IMatrix(3,3);
+    integrating.setZero();    
+    double totalVolume = 0.0;
+    
+    for(Element e : microModel.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        Material mat = dg.getMaterial();
+        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+        IMatrix c = dg.getRepresentation().getCm().mountCt(analysisModel, mat, cv);
+        
+        // K matrix
+        IMatrix k = new IMatrix(derivedShapeFunction.transpose3());
+        k.mul(c);
+        k.mul(derivedShapeFunction);
+        k = k.inverseJama();
+        
+        // L matrix
+        IMatrix l = new IMatrix(c);
+        l.mul(derivedShapeFunction);
+        
+        IMatrix aux = new IMatrix(l);
+        aux.mul(k);
+        aux.mul(l.transpose3());
+        aux.scale(-1.0);
+        
+        // Taylor counterpart
+        aux.add(c);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        aux.scale(weight * jac * intFactor * coeff);
 
+        integrating.add(aux);
+      }
+    }
+    return integrating.scale2(1.0 / totalVolume);
+  }
+  
+  /**
+   * Set the models in the microscale.
+   * @param dataManager The data manager.
+   * @param microModel The micromodel to be set.
+   * @throws Exception
+   */
   public static void setMicroscaleModels(MultiscaleDataManager dataManager, Model microModel) throws Exception {
 
     Model macroModel = dataManager.getModel();
