@@ -7,11 +7,12 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
-import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEntityBlock;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEdgeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshEntityBlock;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;

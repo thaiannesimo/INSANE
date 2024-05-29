@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 import java.util.ArrayList;
 
 /**

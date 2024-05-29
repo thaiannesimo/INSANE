@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -50,6 +48,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+import java.util.ArrayList;
 
 /**
  * Assembler is the class responsible for assembling the matrix.

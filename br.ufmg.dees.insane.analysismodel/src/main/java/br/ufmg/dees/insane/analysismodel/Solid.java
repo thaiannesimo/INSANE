@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 

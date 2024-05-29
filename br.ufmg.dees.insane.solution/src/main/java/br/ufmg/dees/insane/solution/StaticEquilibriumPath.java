@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.solution;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -57,6 +54,9 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.

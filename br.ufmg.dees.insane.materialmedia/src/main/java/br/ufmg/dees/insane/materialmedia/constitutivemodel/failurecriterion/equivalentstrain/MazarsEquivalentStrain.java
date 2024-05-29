@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.failurecriterion.equ
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.material.BrittleMaterial;
-import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 

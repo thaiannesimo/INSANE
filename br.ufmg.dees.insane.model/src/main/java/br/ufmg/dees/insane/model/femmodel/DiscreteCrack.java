@@ -1,8 +1,8 @@
 package br.ufmg.dees.insane.model.femmodel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+
+import java.util.ArrayList;
 
 public interface DiscreteCrack {
 	

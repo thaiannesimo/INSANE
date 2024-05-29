@@ -4,9 +4,7 @@ import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.HeterogeneityIndirectMethodDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManagerWithPhaseDistinction;
 
-
 import java.io.Serializable;
-import java.util.ListIterator;
 
 /**
  * A class representing a NonLocal FEM model for Statistical Distribution of

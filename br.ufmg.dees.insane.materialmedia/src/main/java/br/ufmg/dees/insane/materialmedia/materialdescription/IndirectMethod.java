@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.materialdescription;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 public class IndirectMethod extends PhaseData {
 

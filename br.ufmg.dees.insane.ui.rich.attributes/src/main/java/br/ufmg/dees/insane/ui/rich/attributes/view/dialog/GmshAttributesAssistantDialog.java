@@ -1,5 +1,34 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -30,35 +59,6 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-
-import br.ufmg.dees.insane.commons.CmdButton;
-import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.transcriptor.TranscriptionGmshToMesh;
-import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshFaceTranscription;
-import br.ufmg.dees.insane.parser.transcriptor.mesh.GmshNodeTranscription;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A Dialog for setting attributes in Gmsh importation

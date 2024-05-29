@@ -28,11 +28,11 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
-import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldMonolithicSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.analysismodel.nonlinear.GFemMarguerrePlaneShell;
 import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlaneShell;
 import br.ufmg.dees.insane.analysismodel.nonlinear.MarguerrePlate;

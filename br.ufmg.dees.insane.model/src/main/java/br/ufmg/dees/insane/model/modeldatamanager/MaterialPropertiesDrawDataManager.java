@@ -1,11 +1,11 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 
 public class MaterialPropertiesDrawDataManager extends ModelDataManager implements Cloneable{
 

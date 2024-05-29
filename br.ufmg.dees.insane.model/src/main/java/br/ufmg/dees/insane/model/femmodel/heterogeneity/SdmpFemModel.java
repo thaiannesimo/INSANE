@@ -4,7 +4,6 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.SdmpDataManager;
 
 import java.io.Serializable;
-import java.util.ListIterator;
 
 /**
  * A class representing a Statistical Distribution of Multiple Phases FEM model.

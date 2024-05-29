@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.materialdescription;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class ShapePhaseSphere extends ShapePhase {
 

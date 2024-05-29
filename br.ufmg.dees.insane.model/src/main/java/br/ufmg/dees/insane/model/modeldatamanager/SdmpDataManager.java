@@ -2,10 +2,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.materialdescription.FixedAggregates;
-import br.ufmg.dees.insane.materialmedia.materialdescription.FullerGranulometry;
 import br.ufmg.dees.insane.materialmedia.materialdescription.PhaseData;
-import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhase;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedElipse;
 import br.ufmg.dees.insane.materialmedia.materialdescription.ShapePhaseRotatedHexagon;
 import br.ufmg.dees.insane.model.Model;

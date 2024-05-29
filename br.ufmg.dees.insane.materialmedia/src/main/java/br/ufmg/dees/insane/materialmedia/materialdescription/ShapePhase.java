@@ -28,9 +28,6 @@ package br.ufmg.dees.insane.materialmedia.materialdescription;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
-import java.util.ArrayList;
-import java.util.Random;
-
 /**
  * A class representing distributed phase data
  * 

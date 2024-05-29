@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -719,7 +720,7 @@ public void setBoundary(boolean boundary) {
 
   @Override
   public String toString() {
-    return "Node [label=" + label + ", point=" + point + "]";
+    return "Node [label=" + label + ", point=" + point.toString() + "]";
   } 
   
 }

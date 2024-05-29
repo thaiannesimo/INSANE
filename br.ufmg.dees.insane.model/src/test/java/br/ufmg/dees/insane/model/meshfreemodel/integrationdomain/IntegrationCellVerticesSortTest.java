@@ -3,14 +3,14 @@
  */
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author lapo

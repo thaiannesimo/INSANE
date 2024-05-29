@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Colocation;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ListIterator;
 
 /**
