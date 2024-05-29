@@ -164,7 +164,11 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
       k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-    }
+    } else {
+		k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+			//	(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+	}
 
     double cost = Math.cos(this.theta0);
     double sint = Math.sin(this.theta0);
@@ -227,12 +231,14 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     multipliers.add(multipliersY);
 
     // For 3D problems
-    ArrayList<Double> multipliersZ = new ArrayList<Double>();
-    double phiZeta = Math.pow(r, (1.0 / lambda)) * Math.cos(theta / lambda) / (2.0 * g);
-    if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
-      multipliersZ.add(phiZeta);
-      multipliers.add(multipliersZ);
-    }
+ 	ArrayList<Double> multipliersZ = new ArrayList<Double>();
+ 	//double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
+ 	double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
+ 	//double phiZeta = Math.pow(r, (lambda)) * Math.sin(theta * 3 * lambda) / (2 * g);
+ 	if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
+ 		multipliersZ.add(phiZeta);
+ 		multipliers.add(multipliersZ);
+ 	}
 
     return multipliers;
   }
@@ -252,7 +258,11 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
       k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-    }
+    } else {
+		k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+		//		(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+	}
 
     double sint = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
@@ -362,7 +372,11 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
       k = (3.0 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1.0 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
     } else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
       k = 3.0 - 4.0 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-    }
+    } else {
+		k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+			//	(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+	}
 
     double sint = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);

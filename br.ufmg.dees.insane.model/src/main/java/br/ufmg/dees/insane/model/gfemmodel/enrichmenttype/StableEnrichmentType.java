@@ -22,7 +22,7 @@ public class StableEnrichmentType extends EnrichmentType {
   private EnrichmentType enrich;
 
   /** The local model - GFEMgl analysis. */
-  private Model localModel;
+  //private Model localModel;
 
   public StableEnrichmentType() {
 
@@ -145,9 +145,36 @@ public class StableEnrichmentType extends EnrichmentType {
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+    //    Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+    //    multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
 
+    	  //begin karla
+
+          ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) elementSon.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
+         
+          Element auxLocalElement = new GFemElement();
+          
+          
+
+          for (int i=0; i<tempLocalElements.size();i++) {
+            
+            Element aux = tempLocalElements.get(i);
+
+            ArrayList<ElementNode> incidence2 = aux.getIncidence();
+            for (int j=0; j< incidence2.size(); j++) {
+              Node auxLocalNode = incidence2.get(j).getNode();
+              if (auxLocalNode.getPoint().isTheSame(currentNodeNew.getNode().getPoint())) {
+                auxLocalElement = aux;
+              }
+          
+            }
+          }
+          
+     //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+    	  
+    	  //end karla  	  
+    	  
       } else {
 
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, element);
@@ -707,9 +734,36 @@ public class StableEnrichmentType extends EnrichmentType {
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
 
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+       // Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+       // multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+    	  //begin karla
 
+          ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) elementSon.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
+         
+          Element auxLocalElement = new GFemElement();
+          
+          
+
+          for (int i=0; i<tempLocalElements.size();i++) {
+            
+            Element aux = tempLocalElements.get(i);
+
+            ArrayList<ElementNode> incidence2 = aux.getIncidence();
+            for (int j=0; j< incidence2.size(); j++) {
+              Node auxLocalNode = incidence2.get(j).getNode();
+              if (auxLocalNode.getPoint().isTheSame(currentNodeNew.getNode().getPoint())) {
+                auxLocalElement = aux;
+              }
+          
+            }
+          }
+          
+     //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+
+    	  //end karla
+    	  
+    	  
       } else {
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, elementSon);
 
@@ -946,9 +1000,34 @@ public class StableEnrichmentType extends EnrichmentType {
 
       // GMF
       if (this.enrich instanceof GlobalLocalEnrichment) {
-        Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
-        multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+        //Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+        //multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+    	 //karla
+    	  ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) elementSon.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
+          
+          Element auxLocalElement = new GFemElement();
+          
+          
 
+          for (int i=0; i<tempLocalElements.size();i++) {
+            
+            Element aux = tempLocalElements.get(i);
+
+            ArrayList<ElementNode> incidence2 = aux.getIncidence();
+            for (int j=0; j< incidence2.size(); j++) {
+              Node auxLocalNode = incidence2.get(j).getNode();
+              if (auxLocalNode.getPoint().isTheSame(currentNodeNew.getNode().getPoint())) {
+                auxLocalElement = aux;
+              }
+          
+            }
+          }
+          
+     //     Element auxLocalElement = this.getLocalElement(currentNodeNew.getNode().getPoint());
+          multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, auxLocalElement);
+          //fim karla
+    	  
+    	  
       } else {
 
         multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode, elementSon);
@@ -1024,7 +1103,7 @@ public class StableEnrichmentType extends EnrichmentType {
    * 
    * @return A local element.
    */
-  public Element getLocalElement(IPoint3d globalNodeCoords) {
+  /*public Element getLocalElement(IPoint3d globalNodeCoords) {
 
     Element localElement = new GFemElement();
 
@@ -1040,7 +1119,7 @@ public class StableEnrichmentType extends EnrichmentType {
 
     }
     return localElement;
-  }
+  }*/
 
   /**
    * @return the original shape
@@ -1254,12 +1333,12 @@ public class StableEnrichmentType extends EnrichmentType {
     return null;
   }
 
-  public Model getLocalModel() {
-    return localModel;
-  }
+  //public Model getLocalModel() {
+  //  return localModel;
+  //}
 
-  public void setLocalModel(Model localModel) {
-    this.localModel = localModel;
-  }
+ // public void setLocalModel(Model localModel) {
+  //  this.localModel = localModel;
+  //}
 
 }

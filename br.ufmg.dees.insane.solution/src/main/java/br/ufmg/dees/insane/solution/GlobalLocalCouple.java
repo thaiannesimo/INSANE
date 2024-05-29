@@ -312,17 +312,17 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 
       globalAssembler.setXu(xuEn1);
 
-      sel.setAMatrix(globalAssembler.getCpu());
+    //  sel.setAMatrix(globalAssembler.getCpu());
       sel.setXVector(globalAssembler.getXu());
-      sel.solverB();
-      sel.subFromBVector(globalAssembler.getEu());
-      sel.addToBVector(this.getCppXp());
+   //   sel.solverB();
+  //    sel.subFromBVector(globalAssembler.getEu());
+   //   sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(globalAssembler.getNu());
+  //    sel.subFromBVector(globalAssembler.getNu());
 
-      globalAssembler.setNu(sel.getBVector());
-      globalAssembler.setXp();
-      globalAssembler.update();
+  //    globalAssembler.setNu(sel.getBVector());
+ //     globalAssembler.setXp();
+  //    globalAssembler.update();
 
       IVector desl = globalAssembler.getXu();
       IVector forc = globalAssembler.getFp();
@@ -471,17 +471,17 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 
           localAssembler.setXu(sel.getXVector());
 
-          sel.setAMatrix(localAssembler.getCpu());
+      //    sel.setAMatrix(localAssembler.getCpu());
           sel.setXVector(localAssembler.getXu());
-          sel.solverB();
-          sel.subFromBVector(localAssembler.getEu());
-          sel.addToBVector(this.getLocalCppXp());
+      //    sel.solverB();
+      //    sel.subFromBVector(localAssembler.getEu());
+      //    sel.addToBVector(this.getLocalCppXp());
           // Subtracting possibles dual variables previously set.
-          sel.subFromBVector(localAssembler.getNu());
+      //    sel.subFromBVector(localAssembler.getNu());
 
-          localAssembler.setNu(sel.getBVector());
-          localAssembler.setXp();
-          localAssembler.update();
+      //    localAssembler.setNu(sel.getBVector());
+      //    localAssembler.setXp();
+    //      localAssembler.update();
 
           IVector desl = localAssembler.getXu();
           // Internal forces
@@ -628,17 +628,17 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 
      //   globalAssembler.setXu(sel.getXVector());
 
-        sel.setAMatrix(globalAssembler.getCpu());
+    //    sel.setAMatrix(globalAssembler.getCpu());
         sel.setXVector(globalAssembler.getXu());
-        sel.solverB();
-        sel.subFromBVector(globalAssembler.getEu());
-        sel.addToBVector(this.getCppXp());
+    //    sel.solverB();
+    //    sel.subFromBVector(globalAssembler.getEu());
+    //    sel.addToBVector(this.getCppXp());
         // Subtracting possibles dual variables previously set.
-        sel.subFromBVector(globalAssembler.getNu());
+    //    sel.subFromBVector(globalAssembler.getNu());
 
-        globalAssembler.setNu(sel.getBVector());
-        globalAssembler.setXp();
-        globalAssembler.update();
+    //    globalAssembler.setNu(sel.getBVector());
+    //    globalAssembler.setXp();
+     //   globalAssembler.update();
 
 
     //    IVector desl = globalAssembler.getXu();
@@ -2539,12 +2539,12 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 
 
     //  imprimir matix coef
-   PrintWriter outD = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\DeslocamentosCertoSemViga.txt"));
+/*   PrintWriter outD = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\DeslocamentosCertoSemViga.txt"));
    for (int r=0; r<displ.getNumRow(); r++) {
     for (int c=0; c<displ.getNumCol(); c++) {
     	outD.printf("%30.20f", displ.getElement(r, c));
     } outD.println();
-   } outD.close();
+   } outD.close();*/
     
     //modificando posicao da matriz de deslocamentos para condizer com matriz rigidez reduzida
     IMatrix displModif = new IMatrix(displ.getNumRow(), displ.getNumCol());
@@ -2556,12 +2556,12 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
     }
     
     //  imprimir matix coef
-   PrintWriter outM = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\DeslocamentoModifManual.txt"));
+ /*  PrintWriter outM = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\DeslocamentoModifManual.txt"));
    for (int r=0; r<displModif.getNumRow(); r++) {
     for (int c=0; c<displModif.getNumCol(); c++) {
     	outM.printf("%30.20f", displModif.getElement(r, c));
     } outM.println();
-   } outM.close();
+   } outM.close();*/
     
     // encontrar a matriz de coeficientes
     IMatrix coef = new IMatrix(reducedCuu.getNumRow(), displModif.getNumCol());
@@ -2569,24 +2569,24 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
     
 
     //  imprimir matix coef
-   PrintWriter out5 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\Coef1it3dMudancaManualCompleto.txt"));
+ /*  PrintWriter out5 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\Coef1it3dMudancaManualCompleto.txt"));
    for (int r=0; r<coef.getNumRow(); r++) {
     for (int c=0; c<coef.getNumCol(); c++) {
     	out5.printf("%20.15f", coef.getElement(r, c));
     } out5.println();
-   } out5.close();
+   } out5.close();*/
     
     //Reduzir a matriz de coeficientes para apenas os nós do meio    
     IMatrix coefReduced = new IMatrix(coef.getNumRow()/2, coef.getNumCol());    
     coefReduced = this.coefReduced(coef, nodesCoefMatrix);
     
     //  imprimir matix coef
-   PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\Coef1it3dMudancaManual.txt"));
+ /*  PrintWriter out1 = new PrintWriter (new FileWriter("C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloTridimensional\\ModeloMulti3D\\matrizes\\Coef1it3dMudancaManual.txt"));
    for (int r=0; r<coefReduced.getNumRow(); r++) {
     for (int c=0; c<coefReduced.getNumCol(); c++) {
       out1.printf("%20.15f", coefReduced.getElement(r, c));
     } out1.println();
-   } out1.close();
+   } out1.close();*/
         
     //zerando os coeficientes y de Fx e M 
     //Zerando os coeficientes x de Fy
