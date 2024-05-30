@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadFactorChange;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -157,6 +158,14 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
+        //Checks whether any load factor modification has been inserted
+        if(iterativeStrategy[cont].getLoadFactorChange().isControled()) {
+          //Changes the load factor if it is at the appropriate step
+          if(this.getCurrentStep()==iterativeStrategy[cont].getLoadFactorChange().getStepOfChange()) {
+            iterativeStrategy[cont].setLoadFactor(iterativeStrategy[cont].getLoadFactorChange().getNewLoadFactor());
+          }
+        }
+          
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
   }

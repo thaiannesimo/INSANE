@@ -71,6 +71,9 @@ public abstract class RadialFunction {
     if (st.equals(Wendland2d3dC2.class.getSimpleName())) {
       return new Wendland2d3dC2();
     }
+    if (st.equals(TrigonometricRf.class.getSimpleName())) {
+      return new TrigonometricRf();
+    }
     return null;
 
   }

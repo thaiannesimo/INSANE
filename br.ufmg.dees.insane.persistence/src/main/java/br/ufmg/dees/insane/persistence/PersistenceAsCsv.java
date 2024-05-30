@@ -24,6 +24,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainPhaseFieldStaggeredSolver;
 import br.ufmg.dees.insane.analysismodel.PlaneStressPhaseFieldStaggeredSolver;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainPhaseFieldStaggeredSolverMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressPhaseFieldStaggeredSolverMeshfree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
@@ -37,6 +39,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.VtkWriter;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -49,7 +52,7 @@ public class PersistenceAsCsv extends PersistenceAsXml {
    * The CSV file writer.
    */
   protected FileWriter csvFileWriter;
-
+  protected File csvStepsInfoFile;
   /**
    * A csv file.
    */
@@ -75,6 +78,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   @Override
   public void update(Observable o, Object arg) {
 
+    if(this.getStep() == 0) {
+      this.initVtkWriter();
+    }
+    
     //Writing csv files
     this.fillFileFromModelOutputData();
     
@@ -115,6 +122,84 @@ public class PersistenceAsCsv extends PersistenceAsXml {
   public void fillFileFromModelOutputData() {
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvStepsInfo();
+  }
+  
+  public void fillCsvStepsInfo() {
+    FileWriter fileWriter;
+
+    if (this.csvStepsInfoFile == null) {
+      //If it doesn't exist, create a new file
+      this.csvStepsInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-stepsinfo.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvStepsInfoFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "iterations" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
+        header += "error" + this.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+
+    } //End of existence check
+
+    try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+        fsym.setDecimalSeparator('.');
+        fmt.setDecimalFormatSymbols(fsym);
+        fmt.applyPattern("0.00000000000000E00");
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvStepsInfoFile, true);
+
+      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
+      
+      int iteration = 1;
+      if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).
+            getCurrentGlobalIteration();
+      } else {
+        iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
+      }
+      
+      double loadFactor = ((StaticEquilibriumPath) this.getSolution()).getStep().
+          getLoadFactorTotal();
+      double error = ((StaticEquilibriumPath) this.getSolution()).getStep().
+          getCurrentError();
+      
+      fileWriter.append(String.valueOf(step));
+      fileWriter.append(this.COMMA_DELIMITER);
+
+      fileWriter.append(String.valueOf(iteration));
+      fileWriter.append(this.COMMA_DELIMITER);
+      
+      fileWriter.append(String.valueOf(fmt.format(loadFactor)));
+      fileWriter.append(this.COMMA_DELIMITER);
+      
+      fileWriter.append(String.valueOf(fmt.format(error)));
+      fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
   }
   
   /**
@@ -873,7 +958,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
             }
 
             IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-
+            
             // Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
@@ -947,6 +1032,12 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
 
   }
   
+  private int getStep() {
+    if (this.getSolution() instanceof StaticEquilibriumPath) {
+      return ((StaticEquilibriumPath)this.getSolution()).getStep().getLabel();
+    }
+    return 0;
+  }
 
   /**
    * Return the csv file path.

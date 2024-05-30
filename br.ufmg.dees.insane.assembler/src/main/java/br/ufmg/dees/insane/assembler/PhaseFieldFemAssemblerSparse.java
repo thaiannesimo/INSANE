@@ -256,7 +256,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  protected void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();
@@ -330,7 +330,7 @@ public class PhaseFieldFemAssemblerSparse extends PhaseFieldFemAssembler {
   /**
    * Sets the Sparse Data Structure (SDS).
    */
-  protected void setSparseDsPf() {
+  public void setSparseDsPf() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();

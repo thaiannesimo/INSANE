@@ -46,8 +46,8 @@ import java.util.ListIterator;
 
 /**
  * A class representing a node.
- * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca
- * @since September 2003, last modified September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca, Samir Silva Saliba
+ * @since September 2003, last modified September 2020
  */
 public class Node extends IPoint3d implements java.io.Serializable {
 
@@ -129,6 +129,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The possible DOF Labels of this Node. */
   public static final String DOF_LABELS = "DOF_LABELS";
+  public static final String ADDITIONAL_MASTER_SLAVE_DOF = "ADDITIONAL_MASTER_SLAVE_DOF";
 
   /** The coefficient A. */
   public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
@@ -138,6 +139,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The coefficient C. */
   public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
+  public static final String ADDIITONAL_COEFFICIENTS_C = "ADDITIONAL_COEFFICIENTS_C";
 
   /** The type of enrichment. */
   public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";
@@ -158,6 +160,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The nodal cloud. */
   public static final String CLOUD = "CLOUD";
+  
+  /** The local problem of this node (Global-Local Analysis) - HM.*/
+  public static final String MY_LOCAL_MODEL = "MY_LOCAL_MODEL";
 
   /**
    * The key for possible master-slave restraints of this Node. False indicates the there is no master-slave relation
@@ -189,7 +194,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * The key used to set additional state variable in the nodes, in models that need it.
    */
   public static final String ADDITIONAL_STATE_VARIABLE = "ADDITIONAL_STATE_VARIABLE";
+  
+  /**
+   * The key use to set the previous variable extrapolated to node, information needed to coupled meshfree models.
+   */
+  public static final String PREVIOUS_VARIABLE = "PREVIOUS_VARIABLE";
 
+  /**
+   * The key use to set the constitutive variable extrapolated to node, information needed to coupled meshfree models.
+   */
+  public static final String CONSTITUTIVE_VARIABLE = "CONSTITUTIVE_VARIABLE";
+
+  /**
+   * The recurrence number of this node in the model, information needed to coupled meshfree models.
+   */
+  private int recurrenceNumber = 0;
+  
   /**
    * The angle between the local X axis and the global X axis.
    * 
@@ -506,6 +526,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
     this.setNodeValues(Node.EQUATIONS, equations);
     this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
   }
+  
+  /**
+   * The method initializes the unknown variables of the node.
+   * @param addDofLabels The labels of the additional degrees of freedom of this Node.
+   */
+  public void initAdditional(PointValues addDofLabels) {
+    this.setNodeValues(ADDITIONAL_DOF_LABELS, addDofLabels);
+    DoublePointValues addStateVar = new DoublePointValues();
+    IntPointValues addEquations = new IntPointValues();
+    for (int i = 0; i < addDofLabels.getSize(); i++) {
+      addStateVar.addPointValue(0.0);
+      addEquations.addPointValue(0);
+    }
+    this.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, addStateVar);
+    this.setNodeValues(Node.ADDITIONAL_EQUATIONS, addEquations);
+  }
 
   /**
    * Assigns initial state.
@@ -580,5 +616,28 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
+  }
+
+  /**
+   * This method return the recurrence number of this node on the model.
+   * @return the recurrence number
+   */
+  public int getRecurrenceNumber() {
+    return recurrenceNumber;
+  }
+
+  /**
+   * This method set the recurrence number of this node on the model.
+   * @param recurrenceNumber number of recurrence
+   */
+  public void setRecurrenceNumber(int recurrenceNumber) {
+    this.recurrenceNumber = recurrenceNumber;
+  }
+  
+  /**
+   * This method increment the recurrence number.
+   */
+  public void incrementRecurrenceNumber() {
+    this.recurrenceNumber ++;
   }
 }

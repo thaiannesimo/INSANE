@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.InformedDistribution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.map.IHashMap;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
@@ -52,7 +53,7 @@ import java.util.ListIterator;
 /**
  * A class representing a data manager for meshfree models.
  * @author Lapo Gori
- * @since march 2017
+ * @since march 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public abstract class MeshfreeModelGenerator {
@@ -111,10 +112,10 @@ public abstract class MeshfreeModelGenerator {
     //Setting the support nodes strategy
 //    this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) 
 //    		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
-    this.discreteModel.setSupportNodesStrategiesList((HashMap<String, SupportNodesStrategy>) 
+    this.discreteModel.setSupportNodesStrategiesList((IHashMap<String, SupportNodesStrategy>) 
     		this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST));
     
-    this.discreteModel.setInfluenceDomainsList((HashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
+    this.discreteModel.setInfluenceDomainsList((IHashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
 
     //Setting the shape function
     // TODO see how to treat different shape functions
@@ -174,7 +175,7 @@ public abstract class MeshfreeModelGenerator {
      * the values of that face are transferred to the considered face.
      */
 
-    ListIterator<Face> faces = this.getDiscreteModel().getDomainTopology().getFacesList().listIterator();
+    ListIterator<Face> faces = this.getDiscreteModel().getDomainTopologies().get("1").getFacesList().listIterator();
     ListIterator<Loop> loops;
     ListIterator<HalfEdge> halfEdges;
     Loop loop;
@@ -196,7 +197,7 @@ public abstract class MeshfreeModelGenerator {
         //A face of the new data structure
         face = faces.next();
         //List iterator for the faces of the original data structure
-        originalFaces = this.getDataModel().getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+        originalFaces = this.getDataModel().getPhysicalModel().getDomainTopologies().get("1").getFacesList().listIterator();
 
         while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
           //A face of the original data structure
@@ -219,8 +220,8 @@ public abstract class MeshfreeModelGenerator {
               isInside = edge.getMidPoint().isInsideWn(originalFace); 
 
               if (isInside) {
-                HashMap<String, Object> newValues = new HashMap<>();
-                HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
+                IHashMap<String, Object> newValues = new IHashMap<>();
+                IHashMap<String, Object> previousValues = (IHashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
                 am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
                 cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
                 dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
@@ -231,7 +232,7 @@ public abstract class MeshfreeModelGenerator {
                 newValues.put(DataModel.DEGENERATION, dg);
                 newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
                 newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
-                face.setValues(newValues);
+                face.setValues(newValues.convertToHashMap());
               }
 
             } //Cycle over the half-edges
@@ -250,8 +251,8 @@ public abstract class MeshfreeModelGenerator {
         //The current face
         face = faces.next();
         
-        HashMap<String, Object> newValues = new HashMap<>();
-        HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(face.getId());
+        IHashMap<String, Object> newValues = new IHashMap<>();
+        IHashMap<String, Object> previousValues = (IHashMap<String, Object>) this.dataModel.getFacesAttributes().get(face.getId());
         am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
         cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
         dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
@@ -262,7 +263,7 @@ public abstract class MeshfreeModelGenerator {
         newValues.put(DataModel.DEGENERATION, dg);
         newValues.put(DataModel.SHAPE_FUNCTION, shapeFunction);
         newValues.put(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
-        face.setValues(newValues);
+        face.setValues(newValues.convertToHashMap());
         
       }
 
@@ -291,7 +292,7 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("3 - Generation of the integration domains");
     long startTime = System.currentTimeMillis();
 
-    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopology());
+    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopologies().get("1"));
     this.dataModel.getIntegrationDomainsStrategy().setModel(this.discreteModel);
     this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
 

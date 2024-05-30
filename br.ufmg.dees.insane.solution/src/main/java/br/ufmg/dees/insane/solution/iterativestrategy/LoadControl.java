@@ -43,6 +43,8 @@ public class LoadControl  extends IterativeStrategyAdapter implements IterativeS
   private double loadFactor;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -103,5 +105,12 @@ public class LoadControl  extends IterativeStrategyAdapter implements IterativeS
   public Step getStep() {
     return null;
   }
-
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
+  }
 }

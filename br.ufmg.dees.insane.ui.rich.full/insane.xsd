@@ -8,13 +8,18 @@
   <xs:element name="Insane">
     <xs:complexType>
       <xs:all>
+		<xs:element minOccurs="0" ref="MultiphysicsEntities" />													
         <xs:element minOccurs="1" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
         <xs:element minOccurs="0" ref="RestraintsList" />
+		<xs:element minOccurs="0" ref="StateVarIcList" />
+        <xs:element minOccurs="0" ref="StateVarBcList" />												 												 
         <xs:element minOccurs="0" ref="ScalarFunctions" />
         <xs:element minOccurs="0" ref="LoadCombinations" />
+		<xs:element minOccurs="0" ref="StateVarBcCombinations" />													 
         <xs:element minOccurs="0" ref="RestraintCombinations" />
+		<xs:element minOccurs="0" ref="SimulationManager" />													
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -37,6 +42,7 @@
         <xs:element minOccurs="0" ref="Step" />
         <xs:element minOccurs="0" ref="ToleranceControl" />
         <xs:element minOccurs="0" ref="IterativeStrategyList" />
+		<xs:element minOccurs="0" ref="LoadFactorChange" />
         <xs:element minOccurs="0" ref="ReturnMappingAlgorithm" />
         <xs:element minOccurs="0" ref="StepNumber" />
         <xs:element minOccurs="0" ref="FinalLoadFactor" />
@@ -189,6 +195,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NodeControl" />
         <xs:element minOccurs="0" ref="DirectionControl" />
+		<xs:element minOccurs="0" ref="LoadFactorChange" />
       </xs:all>
       <xs:attribute name="LoadFactor" type="xs:double" use="required" />
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -200,6 +207,18 @@
   <xs:element name="StepNumber" type="xs:integer" />
   <xs:element name="FinalLoadFactor" type="xs:double" />
   <xs:element name="ReturnMappingAlgorithm" type="xs:string" />
+  
+   <xs:element name="LoadFactorChange">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="StepOfChange" />
+        <xs:element ref="NewLoadFactor" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="StepOfChange" type="xs:integer" />
+  <xs:element name="NewLoadFactor" type="xs:double" />
 
   <xs:element name="ModalProblem">
     <xs:complexType>
@@ -261,6 +280,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
 		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
+		<xs:element minOccurs="0" ref="MultifreedomConstraintModel" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
@@ -293,6 +313,8 @@
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="BemNodeList" />
         <!-- BEM end -->
+		<xs:element minOccurs="0" ref="ParticleParameters" />
+        <xs:element minOccurs="0" ref="RandomDegenerationParameters" />													 																   
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -362,6 +384,11 @@
   <!-- XML Schema for PROBLEM_DRIVER -->
   <!-- ************************************************************************************************************************** -->
   <xs:element name="ProblemDriver" type="xs:string" />
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIFREEDOM_CONSTRAINT_MODEL -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="MultifreedomConstraintModel" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PENALTY_PARAMETER -->
@@ -543,6 +570,7 @@
         <xs:element minOccurs="0" ref="SimoJuMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="JuMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw" />
@@ -553,6 +581,7 @@
         <xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="LemaitreChabocheMicromorphicDamageLaw" />
         <xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw" />
         <xs:element minOccurs="0" ref="TensionDamageLaw" />
         <xs:element minOccurs="0" ref="CompressionDamageLaw" />
@@ -612,7 +641,21 @@
         <xs:element minOccurs="0" ref="Tau_11" />
         <xs:element minOccurs="0" ref="l_ch" />
         <xs:element minOccurs="0" ref="Microcontinuum" />
-      </xs:choice>
+        <xs:element minOccurs="0" ref="RveSize" />
+        <xs:element minOccurs="0" ref="ParticlesList" />
+        <xs:element minOccurs="0" ref="DistributionType" />
+        <xs:element minOccurs="0" ref="MappingType" />
+        <xs:element minOccurs="0" ref="MinSieveSize" />
+        <xs:element minOccurs="0" ref="MaxSieveSize" />
+        <xs:element minOccurs="0" ref="ElementSize" />
+        <xs:element minOccurs="0" ref="FullerExp" />
+        <xs:element minOccurs="0" ref="ParticleFraction" />
+        <xs:element minOccurs="0" ref="DistributionFactor" />
+        <xs:element minOccurs="0" ref="ParticleType" />
+        <xs:element minOccurs="0" ref="ParticleMaterial" />
+        <xs:element minOccurs="0" ref="MatrixMaterial" />
+        <xs:element minOccurs="0" ref="MacroscaleMaterial" />
+        <xs:element minOccurs="0" ref="MicroscaleMaterial" /></xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -797,7 +840,21 @@
   <xs:element name="Tau_11" type="xs:double" />
   <xs:element name="l_ch" type="xs:double" />
   <xs:element name="Microcontinuum" type="xs:string" />
-  
+  <xs:element name="RveSize" type="xs:double" />
+  <xs:element name="ParticlesList" type="xs:string" />
+  <xs:element name="DistributionType" type="xs:string" />
+  <xs:element name="MappingType" type="xs:string" />
+  <xs:element name="MinSieveSize" type="xs:double" />
+  <xs:element name="MaxSieveSize" type="xs:double" />
+  <xs:element name="ElementSize" type="xs:double" />
+  <xs:element name="FullerExp" type="xs:double" />
+  <xs:element name="ParticleFraction" type="xs:double" />
+  <xs:element name="DistributionFactor" type="xs:double" />
+  <xs:element name="ParticleType" type="xs:string" />
+  <xs:element name="ParticleMaterial" type="xs:string" />
+  <xs:element name="MatrixMaterial" type="xs:string" />
+  <xs:element name="MacroscaleMaterial" type="xs:string" />
+  <xs:element name="MicroscaleMaterial" type="xs:string" />
   <xs:element name="EnergeticDegradationFunction">
   	<xs:complexType>
   	  <xs:all>
@@ -946,6 +1003,17 @@
     </xs:complexType>
   </xs:element>
 
+	<xs:element name="JuMicromorphicDamageLaw">
+		<xs:complexType>
+			<xs:choice>
+				<xs:element minOccurs="0" ref="DamageLawVariables" />
+				<xs:element minOccurs="0" ref="HardeningVariables" />
+			</xs:choice>
+			<xs:attribute name="class" type="xs:NCName"
+				use="required" />
+		</xs:complexType>
+	</xs:element>
+
   <xs:element name="MazarsLemaitreDamageLaw">
     <xs:complexType>
       <xs:choice>
@@ -1036,6 +1104,16 @@
   </xs:element>
 
   <xs:element name="LemaitreChabocheMicropolarDamageLaw">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="LemaitreChabocheMicromorphicDamageLaw">
     <xs:complexType>
       <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
@@ -1740,6 +1818,10 @@
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="TractionPrescribed" />
         <!-- BEM end -->
+        <!-- Multiphysics begin -->
+          <xs:element minOccurs="0" ref="MechanicalMultiphysicsAnalysisModel" />
+          <xs:element minOccurs="0" ref="ThermalMultiphysicsAnalysisModel" />
+        <!-- Multiphysics end -->								   					 
         <xs:element minOccurs="0" ref="ElementCrackPropagation" />
       </xs:all>
       <xs:attribute name="class" use="required" />
@@ -1775,7 +1857,8 @@
   <xs:element name="ValuesInterpolationFrom" type="xs:string" />
   <xs:element name="GlobalElement" type="xs:string" />
   <xs:element name="BoundaryInformation" type="xs:string" />
-
+  <xs:element name="MechanicalMultiphysicsAnalysisModel" type="xs:NCName" />
+  <xs:element name="ThermalMultiphysicsAnalysisModel" type="xs:NCName" />
   <xs:element name="ElementInternalValues">
     <xs:complexType>
       <xs:all>
@@ -2224,6 +2307,8 @@
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="AreaLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
+		  ref="AreaLoadSelfWeight" />
+        <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="VolumeLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="LineInitialInternalVariableLoad" />
@@ -2239,6 +2324,10 @@
           ref="VolumeTemperatureVariationLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="ThermalLoad" />
+		<xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="ElementInitialInternalVariableLoad" />
+        <xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="ElementTemperatureVariationLoad" />
       </xs:sequence>
       <xs:attribute name="label" type="xs:string" use="required" />
     </xs:complexType>
@@ -2289,6 +2378,9 @@
       </xs:sequence>
       <xs:attribute name="elm" type="xs:string" use="required" />
     </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="AreaLoadSelfWeight">
   </xs:element>
 
   <xs:element name="VolumeLoad">
@@ -2361,6 +2453,26 @@
     </xs:complexType>
   </xs:element>
 
+  <xs:element name="ElementInitialInternalVariableLoad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="PointLoad" />
+      </xs:sequence>
+      <xs:attribute name="elm" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ElementTemperatureVariationLoad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="PointLoad" />
+      </xs:sequence>
+      <xs:attribute name="elm" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
   <xs:element name="ThermalLoad">
     <xs:complexType mixed="true">
       <xs:attribute name="elm" type="xs:double" use="required" />
@@ -2743,4 +2855,509 @@
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
 
+  <!-- ************************************************************************************************************************** -->
+  <!-- Nodal State Variable Initial Condition begin -->
+  <!-- XML Schema for Nodal State Variable Initial Condition -->
+  <!-- ************************************************************************************************************************** -->    
+  <xs:element name="NodeStateVarIc">
+    <xs:complexType>
+	  <xs:sequence>
+	    <xs:element ref="Nodes" />
+	    <xs:element ref="InitialValues" />
+	  </xs:sequence>
+	<xs:attribute name="label"  type="xs:string" use="required"/>
+	</xs:complexType>
+  </xs:element>  
+  
+  <xs:element name="InitialValues" type="xs:string" />
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Nodal State Variable Initial Condition Set begin -->
+  <!-- XML Schema for Nodal State Variable Initial Condition -->
+  <!-- ************************************************************************************************************************** -->    
+  <xs:element name="NodeStateVarIcSet">
+    <xs:complexType mixed="true">
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeStateVarIc" />
+      </xs:sequence>
+	  <xs:attribute name="label" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>  
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Nodal State Variable Initial Condition List begin -->
+  <!-- XML Schema for Nodal State Variable Initial Condition -->
+  <!-- ************************************************************************************************************************** -->      
+  
+  <xs:element name="StateVarIcList">
+    <xs:complexType mixed="true">
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeStateVarIcSet" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <!-- State Variable Initial Condition end -->  
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Nodal State Variable Boundary Condition begin -->
+  <!-- XML Schema for Nodal State Variable Boundary Condition -->
+  <!-- ************************************************************************************************************************** -->    
+  <xs:element name="NodeStateVarBc">
+    <xs:complexType mixed="true">
+	<xs:sequence>
+	   <xs:element ref="Nodes" />      
+	   <xs:element ref="AffectedDOFs" />
+	   <xs:element ref="PrescribedValues" />	   
+	</xs:sequence>
+	<xs:attribute name="label"/>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="AffectedDOFs" type="xs:string" />
+  <xs:element name="PrescribedValues" type="xs:string" />  
+  <xs:element name="Nodes" type="xs:string" />  
+  
+  <xs:element name="StateVarBcList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeStateVarBc" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="StateVarBcCase">
+    <xs:complexType>
+      <xs:attribute name="NodeStateVarBc" type="xs:string" use="required" />
+      <xs:attribute name="inc" type="xs:boolean" use="required" />
+      <xs:attribute name="scalarFunction" type="xs:string"
+        use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+    <!-- State Variable Boundary Condition end -->
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for STATE_VAR_BC_COMBINATION -->
+  <!-- ************************************************************************************************************************** -->  
+  
+  <xs:element name="StateVarBcCombination">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="StateVarBcCase" />	
+      </xs:sequence>
+      <xs:attribute name="label" type="xs:string" use="required" />
+	  <xs:attribute name="confictSolutionStrategy" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>  
+  
+   <xs:element name="StateVarBcCombinations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="StateVarBcCombination" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element> 
+
+  <!-- State Variable Boundary Condition Combintation end -->  
+    
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for Conditions -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="Conditions">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="StateVarBcList" />	  
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Conditions end -->    
+  
+
+
+
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- Simulation Manager begin -->
+  <!-- XML Schema for SimulationManager -->
+  <!-- ************************************************************************************************************************** -->  
+    <xs:element name="SimulationManager">
+      <xs:complexType>
+	    <xs:all>	
+		  <xs:element minOccurs="1" ref="CombinationsList" />
+		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />
+		  <xs:element minOccurs="0" ref="SetupersList" />
+      </xs:all>	  
+      <xs:attribute name="class" type="xs:NCName"  use="required"/>
+	  </xs:complexType>    	  
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SetupersList -->
+  <!-- ************************************************************************************************************************** -->
+  
+      <xs:element name="SetupersList">
+      <xs:complexType>
+        <xs:all>		
+		  <xs:element minOccurs="0" ref="Setuper" />
+		  <xs:element minOccurs="0" ref="ThermalSetuper" />
+		  <xs:element minOccurs="0" ref="MechanicalSetuper" />
+        </xs:all>
+      </xs:complexType>	
+    </xs:element>
+	
+	<xs:element name="Setuper">
+      <xs:complexType>
+	    <xs:attribute name="class" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>
+	
+	<xs:element name="ThermalSetuper">
+      <xs:complexType>
+	    <xs:attribute name="class" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>	
+
+	<xs:element name="MechanicalSetuper">
+      <xs:complexType>
+	    <xs:attribute name="class" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>	
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- CombinationsList begin -->
+  <!-- XML Schema for CombinationsList -->
+  <!-- ************************************************************************************************************************** -->   
+    <xs:element name="CombinationsList">
+	  <xs:complexType>
+	    <xs:sequence>
+	      <xs:element minOccurs="0" maxOccurs="unbounded" ref="CombinationSet" />
+		</xs:sequence>
+	  </xs:complexType>
+    </xs:element>
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- CombinationSet begin -->
+  <!-- XML Schema for CombinationSet -->
+  <!-- ************************************************************************************************************************** -->   
+    <xs:element name="CombinationSet">
+	  <xs:complexType>
+	    <xs:sequence>
+	      <xs:element minOccurs="0" maxOccurs="1" ref="BoundaryConditionSet" />
+		  <xs:element minOccurs="0" maxOccurs="1" ref="InitialConditionSet" />	
+		</xs:sequence>
+		<xs:attribute name="label" type="xs:string" use="required"/>
+	  </xs:complexType>
+    </xs:element>	
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- BoundaryConditionSet begin -->
+  <!-- XML Schema for BoundaryConditionSet -->
+  <!-- ************************************************************************************************************************** -->  	  
+    <xs:element name="BoundaryConditionSet">
+      <xs:complexType>
+	    <xs:attribute name="label" type="xs:string" use="required" />
+	    <xs:attribute name="StateVarBcCombinationId" type="xs:string" use="optional" />
+	    <xs:attribute name="DualVarBcCombinationId" type="xs:string" use="optional" />
+	  </xs:complexType>
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- InitialConditionSet begin -->
+  <!-- XML Schema for InitialConditionSet -->
+  <!-- ************************************************************************************************************************** -->  	  
+    <xs:element name="InitialConditionSet">
+      <xs:complexType>
+	    <xs:attribute name="label" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>
+			
+  <!-- CombinationsList end -->  
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Multiphysics Boundary Conditions to be reffered by the simulation manager begin -->
+  <!-- XML Schema for MultiphysicsBcList -->
+  <!-- ************************************************************************************************************************** -->    
+  
+  <xs:element name="MultiphysicsCombinationsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="MultiphysicsBcSet" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  
+  <xs:element name="MultiphysicsBcSet">
+  <xs:complexType>
+	    <xs:attribute name="label" type="xs:string" use="required" />
+	    <xs:attribute name="ThermalBcSetId" type="xs:string" use="required" />
+	    <xs:attribute name="StructuralBcSetId" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+
+  <!-- MultiphysicsBcList end -->  
+  
+  <!-- Simulation Manager end -->
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for temperature dependent materials -->
+  <!-- ************************************************************************************************************************** -->    
+  <!-- Reference material begin -->  
+  <xs:element name="ReferenceMaterial">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="Material" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <!-- Reference material end -->  
+    
+  <!-- Temperature dependent properties list begin -->  
+  <xs:element name="TemperatureDependentProperties">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="unbounded" ref="TempDepProperty" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!-- Temperature dependent properties list end -->  
+  
+  <!-- Temperature dependent property begin -->  
+  <xs:element name="TempDepProperty">
+    <xs:complexType>	    
+      <xs:all>
+        <xs:element ref="PolynomialCoefficients" />        
+      </xs:all>
+      <xs:attribute name="key" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="PolynomialCoefficients" type="xs:string" />
+  <!-- Temperature dependent property end -->   
+  
+    <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_ENTITIES -->
+  <!-- ************************************************************************************************************************** -->	
+		
+    <xs:element name="MultiphysicsEntities">
+      <xs:complexType>
+        <xs:all>		
+		  <xs:element minOccurs="1" ref="MultiphysicsMaterialsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsSolversList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsAnalysisModelsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsConstitutiveModelsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsProblemDriversList" />
+        </xs:all>
+      </xs:complexType>	
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_MATERIALS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsMaterialsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalMaterial"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalMaterial">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalMaterial" />
+	  <xs:element minOccurs="0" ref="MechanicalMaterial" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalMaterial">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Material" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+ 
+  <xs:element name="MechanicalMaterial">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Material" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element> 	
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_SOLVERS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsSolversList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalSolver"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalSolver">
+    <xs:complexType>
+	    <xs:all>
+	      <xs:element minOccurs="0" ref="ThermalSolver" />
+		  <xs:element minOccurs="0" ref="MechanicalSolver" />
+	    </xs:all>
+		<xs:attribute name="label" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>
+	
+	<xs:element name="ThermalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+	
+    <xs:element name="MechanicalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>	         	  
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_ANALYSIS_MODELS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsAnalysisModelsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalAnalysisModel"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalAnalysisModel">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalAnalysisModel" />
+	  <xs:element minOccurs="0" ref="MechanicalAnalysisModel" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalAnalysisModel" type="xs:string" />
+  <xs:element name="MechanicalAnalysisModel" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_CONSTITUTIVE_MODELS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsConstitutiveModelsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalConstitutiveModel"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalConstitutiveModel">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalConstitutiveModel" />
+	  <xs:element minOccurs="0" ref="MechanicalConstitutiveModel" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalConstitutiveModel">
+  <xs:complexType>
+    <xs:attribute name="class" type="xs:string" use="required" />
+    <xs:attribute name="analysisModel" type="xs:string" />
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="MechanicalConstitutiveModel">
+  <xs:complexType>
+    <xs:attribute name="class" type="xs:string" use="required" />
+    <xs:attribute name="analysisModel" type="xs:string"/>
+  </xs:complexType>
+  </xs:element> 
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_PROBLEM_DRIVERS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsProblemDriversList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalProblemDriver"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalProblemDriver">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalProblemDriver" />
+	  <xs:element minOccurs="0" ref="MechanicalProblemDriver" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalProblemDriver" type="xs:string" />
+  <xs:element name="MechanicalProblemDriver" type="xs:string" />
+
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for PARTICLE_PARAMETERS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="ParticleParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Both Continuous and Prescribed Type -->
+        <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+        <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
+        <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
+        <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
+        <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
+        <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
+        <!-- Continuous Curve -->
+        <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
+        <!-- Prescribed Curve -->
+        <xs:element minOccurs="0" name="Sizes" type="xs:string" />
+        <xs:element minOccurs="0" name="Percentage" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+ 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="RandomDegenerationParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
+        <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>																																	 
 </xs:schema>

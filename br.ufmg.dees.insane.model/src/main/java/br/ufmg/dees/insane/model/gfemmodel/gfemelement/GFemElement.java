@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinearForCrackSurface;
@@ -112,6 +113,16 @@ public class GFemElement extends ParametricElement {
 
   /** DiscontinuityType. */
   private String discontinuityType;
+
+  /** The Degeneration list of this Element. */
+  private final ArrayList<Degeneration> additionalDegenerations = new ArrayList<Degeneration>();
+  
+  // GMF
+
+  /**
+   * A list of all the cracks that interacts with this element.
+   */
+  private ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1459,6 +1470,18 @@ public class GFemElement extends ParametricElement {
       s = ((GFemPhysicallyNonLinearForCrackSurface) this.getProblemDriver()).getS(this);
     }
     return s;
+  }
+  
+  public ArrayList<Degeneration> getAdditionalDegenerations() {
+    return additionalDegenerations;
+  }
+
+  public ArrayList<NewLefmCrackGrowthByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
+
+  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
   }
 
 }

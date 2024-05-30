@@ -49,6 +49,8 @@ public class MfreeGeneralizedDisplacementControl  extends IterativeStrategyAdapt
   private int q = 1;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -138,6 +140,14 @@ public class MfreeGeneralizedDisplacementControl  extends IterativeStrategyAdapt
   @Override
   public Step getStep() {
     return step;
+  }
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }

@@ -374,5 +374,46 @@ public interface MaterialKeys {
   
   /** The characteristic length of this Material. */
   public static final String L_CH = "l_ch";
+  
+//********************************************************************
+ // Granular Material
+  
+  /** RVE (representative volume element) size. */
+  public static final String RVE_SIZE = "RveSize";
+  
+  /** Particles distribution type (e.g. continuous or prescribed). */
+  public static final String DISTRIBUTION_TYPE = "DistributionType";
+  
+  /** Mapping type for the generation of the RVE mesh ("Transfinite" or "Random"). */
+  public static final String MAPPING_TYPE = "MappingType";
+  
+  /** Minimum sieve size for the distribution of the particles. */
+  public static final String MIN_SIEVE_SIZE = "MinSieveSize";
+  
+  /** Maximum sieve size for the distribution of the particles. */
+  public static final String MAX_SIEVE_SIZE = "MaxSieveSize";
+  
+  /** Element size for the definition of the RVE mesh. */
+  public static final String ELEMENT_SIZE = "ElementSize";
+  
+  /** <i>n</i> exponent in Fuller equation of gradation. */
+  public static final String FULLER_EXP = "FullerExp"; 
+  
+  /**  Volume fraction of particles. */
+  public static final String PARTICLE_FRACTION = "ParticleFraction";
+  
+  /** Defines the minimum thickness of the mortar film between two particles. */
+  public static final String DISTRIBUTION_FACTOR = "DistributionFactor";
+  
+  /** Particle type (e.g. spherical or irregular/polygonal). */
+  public static final String PARTICLE_TYPE = "ParticleType";
+  
+  /** Particle material. */
+  public static final String PARTICLE_MATERIAL = "ParticleMaterial";
+  
+  /** Matrix material. */
+  public static final String MATRIX_MATERIAL = "MatrixMaterial";
+  
+
    
 }

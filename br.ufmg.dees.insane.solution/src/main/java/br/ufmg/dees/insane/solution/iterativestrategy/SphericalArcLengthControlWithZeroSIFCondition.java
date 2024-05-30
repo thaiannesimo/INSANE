@@ -63,6 +63,8 @@ public class SphericalArcLengthControlWithZeroSIFCondition extends IterativeStra
   private int a = 1;
   private int nCrackTipElms;
   private LinearEquationSystems sel;
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -197,6 +199,15 @@ public class SphericalArcLengthControlWithZeroSIFCondition extends IterativeStra
   public String[] getKeys() {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }

@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -82,113 +83,20 @@ public class SolverClass implements Runnable {
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
-      
-      ArrayList<Assembler> al = new ArrayList<Assembler>();
 
       p.setId("Main");
       p.init();
-      a.setModel(p.getModel());
-      p.getModel().addObserver(p);
+      SimulationManager sm = p.getSimulationManager();
+      sm.addObserver(p);
+          
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
-      }
-      p.getSolution().setAssembler(a);
-
-      // Reading Local Models from file (local models files may be located at
-      // the same folder where Global Model is located)
-      // Local Models are: Global model name + "local name read at global model
-      // file "
-      if (p.getSolution() instanceof GlobalLocal) {
-
-        // directory where is located the global Model
-        String globalPath = ((GlobalLocal) p.getSolution()).getGlobalPath();
-        String s = globalPath.replace(".xml", "");
-
-        for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
-          String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";
-
-          File file = new File(currentLocalPath);
-
-          PersistenceAsXml pl = new PersistenceAsXml();
-          pl.setId("local");
-          pl.setPath(p.getPath());
-          pl.setSubPath(p.getSubPath());
-          String aux2 = file.getName().replace(".xml", "");
-          pl.setFileName(aux2);
-          pl.fillInsaneFromFile(currentLocalPath);
-
-          Assembler currentLocalAssembler;
-
-          if (pl.getModel() instanceof XFemModel) {
-            currentLocalAssembler = new XFemAssembler();
-          } else if (pl.getModel() instanceof NonLocalFemModel) {
-            currentLocalAssembler = new NonLocalFemAssembler();
-          } else if (pl.getModel() instanceof GFemModel) {
-            if (p.getSolution().getLocalSolverType().equals(SolverType.SuiteSparse) || p.getSolution().getLocalSolverType().equals(SolverType.BabuskaSuiteSparse)) {
-              currentLocalAssembler = new GFemAssemblerSparse();
-            } else {
-              currentLocalAssembler = new GFemAssembler();
-            }
-          } else {
-            currentLocalAssembler = new FemAssembler();
-          }
-
-          pl.init();
-          currentLocalAssembler.setModel(pl.getModel());
-          pl.getModel().addObserver(pl);
-
-          // adding local name
-          pl.getModel().setLabel(((GlobalLocal) p.getSolution()).getLocalPath().get(i));
-
-          al.add(currentLocalAssembler);
-
-          // adding load and restraint combination from local element
-          Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
-
-          while (itl.hasNext()) {
-            LoadCombination loadCombination = itl.next();
-            ((GlobalLocal) p.getSolution()).addLoadCombinationList(loadCombination);
-            Iterator<ValueCombination> ite;
-            ValueCombination restraintCombination;
-
-            // adding restraints (related with penalty method)
-            if ((pl.getModel() instanceof GFemModel)
-                && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
-              ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
-              restraintCombination = ite.next();
-            } else {
-              restraintCombination = null;
-            }
-            ((GlobalLocal) p.getSolution()).addRestraintCombinationList(restraintCombination);
-          }
-          // finish adding load and restraint
-        }
-        ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
-      }
-
-      Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
-
-      while (it.hasNext()) {
-        LoadCombination loadCombination = it.next();
-        p.getSolution().setLoadCombination(loadCombination);
-
-        // applying penalty method (only in GFemModel)
-        if ((p.getModel() instanceof GFemModel)
-            && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
-          Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
-          ValueCombination restraintCombination = ite.next();
-          p.getSolution().setRestraintCombination(restraintCombination);
-        }
-
-        try {
-          p.getSolution().execute();
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-      }
-
+      }      
+      
+      sm.solve();
+      
     } catch (Exception e) {
+      e.printStackTrace();
       Toolkit.getDefaultToolkit().beep();
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);

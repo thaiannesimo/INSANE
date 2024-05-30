@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -308,28 +309,32 @@ public class PhaseFieldSmoothedMeshfreeAssembler extends SmoothedMeshfreeAssembl
         if (!(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equals("PF"))) {
           dofLabels.addPointValue(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i));
           restraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
+          preState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
         } else {
           addRestraints.addPointValue(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
+          addPreState.addPointValue(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
         }  
       }
       node.setNodeValues(Node.DOF_LABELS, dofLabels);
       node.setNodeValues(Node.RESTRAINTS, restraints);
       node.setNodeValues(Node.ADDITIONAL_RESTRAINTS, addRestraints);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preState);
+      node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, addPreState);
       
       DoublePointValues dpv = new DoublePointValues();
       dpv.addPointValue(0.0);
-      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, dpv);
-      node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
-      
-      dpv.addPointValue(0.0);
-      node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
-      
+      node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, addPreState);      
       StringPointValues aditionalDofLabels = new StringPointValues();
       aditionalDofLabels.addPointValue("PF");
       node.setNodeValues(Node.ADDITIONAL_DOF_LABELS, aditionalDofLabels);
       IntPointValues additionalEquations = new IntPointValues();
       additionalEquations.addPointValue(0);
       node.setNodeValues(Node.ADDITIONAL_EQUATIONS, additionalEquations); 
+      
+      //node.setNodeValues(Node.ADDITIONAL_PRE_STATE_VARIABLE, dpv);
+      
+      dpv.addPointValue(0.0);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
     }
     
     Node.setNodeLabels(Node.ADDITIONAL_STATE_VARIABLE, ((PhaseFieldPhysicallyNonLinearSmoothedPim) this.getModel().getProblemDriver()).getAdditionalStateVariableLabel());
@@ -343,5 +348,36 @@ public class PhaseFieldSmoothedMeshfreeAssembler extends SmoothedMeshfreeAssembl
     super.init();
   }
   
+  public IVector getPressureLoad() throws Exception {
+    
+    IVector pressureLoad = new IVector(this.getSizeOfXu());
+    SmoothingDomain smoothingDomain;
+    //Loop over the smoothing domains
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
+    
+    while (smoothingDomains.hasNext()) {
+      
+      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      
+      //The support domain of this smoothing domain
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      //The vector of pressure load of this support domain
+      IVector ePressureLoad = ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) sd.getProblemDriver()).getSdPressureLoad(smoothingDomain);
+      
+      //smoothingDomain.setElementValues("PressureLoad", ePressureLoad);
+      
+      //The equations of the nodes of this support domain
+      int[] redEquations = this.getSupportDomainEquations(sd);
+      //Mapping the components to the global vector
+      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          pressureLoad.setElement(a - 1, pressureLoad.getElement(a - 1) + ePressureLoad.getElement(i));
+        }
+      } //End mapping
+    }    
+    return pressureLoad;    
+  }
 
 }

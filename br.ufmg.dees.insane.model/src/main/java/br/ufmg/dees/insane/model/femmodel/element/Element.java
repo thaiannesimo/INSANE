@@ -29,10 +29,14 @@ package br.ufmg.dees.insane.model.femmodel.element;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.analysismodel.PlaneStrainTotalLagrangianGreenLagrangeStrain;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.HomogenizedMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
@@ -72,6 +76,7 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -207,6 +212,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private boolean isSplit = false;
 
   private int integrationPointType = 0;
+  
+  /** Tag that indicates whether any dgn of this element had changed or not. */
+  private boolean hasChangedDegeneration = false; // RandomParticleDistributionModel
+
 
   /**
    * Returns the label of this Element.
@@ -307,6 +316,61 @@ public abstract class Element implements Serializable, Comparable<Element> {
       vertices.add(edges.get(i).getNodes().get(0));
     }
     return (vertices);
+  }
+  
+  /**
+   * Returns the vertices of this Element in a IPoint3d list
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The vertices of this Element (IPoint3d).
+   */
+  public ArrayList<IPoint3d> getVertices2() {
+    // Same as this.getVertices()
+    ArrayList<ElementNode> verticesElementNode = new ArrayList<ElementNode>();
+    ArrayList<ElementLine> edges = this.getShape().getLines(this.getIncidence());
+    for (int i = 0; i < edges.size(); i++) {
+      verticesElementNode.add(edges.get(i).getNodes().get(0));
+    }
+
+    // Changing ElmentNode to IPoint3d
+    ArrayList<IPoint3d> verticesIPoint = new ArrayList<IPoint3d>();
+    for (int i = 0; i < verticesElementNode.size(); i++) {
+      verticesIPoint.add(verticesElementNode.get(i).getPoint());
+    }
+
+    return verticesIPoint;
+  }
+  
+  /**
+   * Returns the natural coordinates of a given point.
+   * 
+   * <p>*NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)},
+   * but returns a INaturalCoords object, instead of a IPoint3d, which makes
+   * more sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that
+   * 'point' belongs to the element.
+   * 
+   * <p>*NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
+   * quadrilateral/tetrahedral elements, which have regular quadratures, this
+   * method will fail for triangular-like elements. So, it might be override by
+   * these element types.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /*
+     * This is a workaround to transform the IPoint3d object to a INaturalCoords
+     * object.
+     */
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
   }
 
   /**
@@ -1450,14 +1514,46 @@ public abstract class Element implements Serializable, Comparable<Element> {
         Microcontinuum microcontinuum;
         for (int i = 0; i < this.degenerations.size(); i++) {
           dgn = this.degenerations.get(i);
-          dgn.getRepresentation().setCm(microConstModel);
-          microcontinuum = Microcontinuum.createInstance(description, dgn);
-          dgn.getRepresentation().setCm(this.getConstitutiveModel());
-          try {
-            dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC()));
-          } catch (Exception e) {
-            e.printStackTrace();
-          }      
+          if (dgn.getMaterial() instanceof HomogenizedMaterial) {
+            Tensor elasticTensorHomogenized = ((HomogenizedMaterial) dgn.getMaterial()).getElasticTensorHomogenized();
+            if (elasticTensorHomogenized != null) {
+              dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, elasticTensorHomogenized);
+              dgn.getRepresentation().setCm(microConstModel);
+              microcontinuum = Microcontinuum.createInstance(description, dgn);
+              dgn.getRepresentation().setCm(this.getConstitutiveModel());
+            } else {
+              Material homogenizedMaterial = dgn.getMaterial();
+              dgn.getRepresentation().setCm(microConstModel);
+              microcontinuum = Microcontinuum.createInstance(description, dgn);
+              dgn.getRepresentation().setCm(this.getConstitutiveModel());
+
+              try {
+                Tensor elasticTensor = dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC());
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, elasticTensor);
+                ((HomogenizedMaterial) homogenizedMaterial).setElasticTensorHomogenized(elasticTensor);
+              } catch (Exception e) {
+                e.printStackTrace();
+              }
+
+            }
+          } else {
+
+            dgn.getRepresentation().setCm(microConstModel);
+            microcontinuum = Microcontinuum.createInstance(description, dgn);
+            dgn.getRepresentation().setCm(this.getConstitutiveModel());
+
+            try {             
+              if (!(dgn.getMaterial() instanceof ElastoPlasticMaterial)) {
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(microcontinuum.mountC())); 
+              } else {
+                IMatrix constitutiveModule = microcontinuum.mountC();
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.GENERALIZED_ELASTIC_TENSOR, dgn.getRepresentation().getAnalysisModel().getDualInternalVariablesOperatorTensor(constitutiveModule));
+                dgn.getRepresentation().setConstitutiveVariables(MicromorphicMaterial.COMPLIANCE_MATRIX, dgn.getRepresentation().getAnalysisModel().getCompliance(constitutiveModule));
+              }
+            } catch (Exception e) {
+              e.printStackTrace();
+            }
+          }
         }        
       }
     }
@@ -2027,6 +2123,43 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
+    this.hasChangedDegeneration = hasChangedDegeneration;
+  }
+  
+  public boolean hasChangedDegeneration() {
+    return hasChangedDegeneration;
+  }
+  
+  /**
+   * Returns the volume of the element.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The volume of the element.
+   */
+  public double getVolume() {
+    ArrayList<IPoint3d> elmPts = new ArrayList<IPoint3d>();
+    double volume = 0.0;
+    // Checking if element is 2D or 3D
+    int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
+    // 2D; intOrder = [x,x]
+    if (integrationOrder.length == 2) {
+      for (ElementNode elmNode : this.getIncidence()) {
+        elmPts.add(elmNode.getPoint());
+      }
+      // Picking thickness and computing the volume
+      double thick = this.getDegenerations().get(0).getDegenerationValues().get(Degeneration.THICKNESS);
+      volume = thick * ComputationalGeometry.getPolygonArea(elmPts);
+
+      // 3D; intOrder = [x,x,x]
+    } else if (integrationOrder.length == 3) {
+      // TODO
+    }
+
+    return volume;
   }
 
 }

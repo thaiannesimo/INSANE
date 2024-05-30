@@ -10,6 +10,8 @@
 
   <!-- Project modules -->
   <modules>
+    <module>br.ufmg.dees.insane.simulationmanager</module>
+    <module>br.ufmg.dees.insane.conditions</module>				   
     <module>br.ufmg.dees.insane.analysismodel</module>
     <module>br.ufmg.dees.insane.assembler</module>
     <module>br.ufmg.dees.insane.commons</module>
@@ -24,7 +26,10 @@
     <module>br.ufmg.dees.insane.persistence</module>
     <module>br.ufmg.dees.insane.report</module>
     <module>br.ufmg.dees.insane.solution</module>
+<<<<<<< HEAD
     <!--<module>br.ufmg.dees.insane.predefinedmodels</module>-->
+=======
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
     <module>br.ufmg.dees.insane.ui.rich.full</module>
     <module>br.ufmg.dees.insane.ui.rich.solution</module>
     <module>br.ufmg.dees.insane.ui.rich.mesh</module>

@@ -3,9 +3,33 @@ package br.ufmg.dees.insane.persistence.sqlentity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+<<<<<<< HEAD
+=======
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+
+/**
+ * Represents a Node in Database Persistence
+ * @author Hugo Mouro Leão, Saulo Silvestre de Castro
+ * @since October 2023
+ *
+ */
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 
 @Entity
+@Table(name="tblNodes",
+indexes = {
+    @Index(name = "IX_NodeDb_id", columnList = "id")
+})
 public class NodeDb {
+  
+  public NodeDb() {
+    
+  }
+  
+  public NodeDb(int id) {
+    this.id = id;
+  }
   
   @Id
   private int id;

@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
@@ -52,6 +53,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrateg
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.map.IHashMap;
+import br.ufmg.dees.insane.util.map.IObject;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
@@ -84,7 +87,7 @@ import org.apache.axiom.om.OMElement;
  * the physical model.
  * 
  * @author Lapo Gori
- * @since july 2017
+ * @since july 2017, last modification august 2020 (Samir Silva Saliba)
  *
  */
 public class DataModelPersistenceAsXml extends Persistence {
@@ -103,6 +106,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 	 * Default empty constructor.
 	 */
 	public DataModelPersistenceAsXml() {
+    this.dataModel = new DataModel();	  
 	}
 
 	/**
@@ -120,8 +124,6 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 			OMElement root = readXmlFile(path);
 			String ns = root.getNamespace().getNamespaceURI();
-
-			this.dataModel = new DataModel();
 
 			//Fill the solution
 			this.fillSolutionFromFile(root, ns);
@@ -191,15 +193,27 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 			//Setting the data model into the data manager
 			this.dataManager.setDataModel(this.dataModel);
-
-			//Reading <ProblemDriver>
-			if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
-				String pdLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
-				ProblemDriver pd = ProblemDriver.createInstance(pdLabel);
-				this.dataModel.addDiscreteModelParameters(DataModel.PROBLEM_DRIVER, pd);
-			} else {
-				throw new Exception("Invalid Problem Driver");
-			}
+		      
+    //Read the <ProblemDriver>
+      OMElement xmlProblemDriver = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+      if (!(xmlProblemDriver == null)) {
+        text = xmlProblemDriver.getText().trim();
+        ProblemDriver pbd = ProblemDriver.createInstance(text);
+        if(text.equals(PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad.class.getSimpleName())) {
+          OMElement pLoad = xmlProblemDriver.getFirstChildWithName(new QName(ns, "PressureLoad"));
+          text = pLoad.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            for (int i = 0; i < cont; i++) {
+              ((PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) pbd).setPressureLoadValue(Double.parseDouble(stk.nextToken()));
+            } 
+        }    
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
+        //Adding the problem driver to the discrete model
+        this.dataModel.addDiscreteModelParameters(DataModel.PROBLEM_DRIVER, pbd);
+      } //End of <ProblemDriver>
 
 			//Reading <GlobalAnalysisModel>
 			if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
@@ -387,7 +401,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 			OMElement supportNodesStrategiesList = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
 			if (!(supportNodesStrategiesList == null)) {
 				
-				HashMap<String, SupportNodesStrategy> supportNodesStrategies = new HashMap<String, SupportNodesStrategy>();
+				IHashMap<String, SupportNodesStrategy> supportNodesStrategies = new IHashMap<String, SupportNodesStrategy>();
 				
 				Iterator<OMElement> supportNodesSchemeElementIterator = supportNodesStrategiesList.getChildElements();
 				while (supportNodesSchemeElementIterator.hasNext()) {
@@ -403,7 +417,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 					if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
 
-						HashMap<String, InfluenceDomain> influenceDomainsList = new HashMap<>();
+						IHashMap<String, InfluenceDomain> influenceDomainsList = new IHashMap<>();
 						OMElement elmInfluenceDomainsList = supportNodesSchemeElement.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
 						Iterator<OMElement> iterator = elmInfluenceDomainsList.getChildElements();
 						while (iterator.hasNext()) {
@@ -438,7 +452,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 				}
 
 				//Iteration over the integrations orders of the restraints
-				HashMap<String, int[]> integrationOrders = new HashMap<>();
+				IHashMap<String, int[]> integrationOrders = new IHashMap<>();
 				Iterator<OMElement> intOrderIterator = restraintsTreatmentElement.getChildElements();
 				while (intOrderIterator.hasNext()) {
 					OMElement intOrderElement = intOrderIterator.next();
@@ -460,7 +474,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 			if (!(loadingsTreatmentElement == null)) {
 
 				//Iteration over the integrations orders of the loadings
-				HashMap<String, int[]> integrationOrders = new HashMap<>();
+				IHashMap<String, int[]> integrationOrders = new IHashMap<>();
 				Iterator<OMElement> intOrderIterator = loadingsTreatmentElement.getChildElements();
 				while (intOrderIterator.hasNext()) {
 					OMElement intOrderElement = intOrderIterator.next();
@@ -484,7 +498,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 				Iterator<OMElement> facesAttributesiterator = facesAttributesElement.getChildElements();
 				while (facesAttributesiterator.hasNext()) {
 					OMElement faceAttributes = facesAttributesiterator.next();
-					HashMap<String, Object> faceAttributesMap = new HashMap<>();
+					IHashMap<String, Object> faceAttributesMap = new IHashMap<>();
 					//The face label
 					String faceLabel = faceAttributes.getAttributeValue(new QName(null, "label"));
 
@@ -512,9 +526,10 @@ public class DataModelPersistenceAsXml extends Persistence {
 						}
 						//The support nodes strategy
 						String supportNodesStrategyLabel = faceAttributes.getFirstChildWithName(new QName(ns, "SupportNodesSelection")).getText().trim();
-						HashMap<String, SupportNodesStrategy> supportNodesStrategies = (HashMap<String, SupportNodesStrategy>) this.dataModel.
+						IHashMap<String, SupportNodesStrategy> supportNodesStrategies = (IHashMap<String, SupportNodesStrategy>) this.dataModel.
 								getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST);
-						for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+//            for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+            for (IObject<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
 							if (auxSuppNodesStrategy.getKey().equals(supportNodesStrategyLabel) ) {
 								faceAttributesMap.put(DataModel.SUPPORT_NODES_SCHEME, auxSuppNodesStrategy.getValue());
 								break;
@@ -551,10 +566,11 @@ public class DataModelPersistenceAsXml extends Persistence {
 						}
 						//The support nodes strategy
 						String supportNodesStrategyLabel = faceAttributes.getFirstChildWithName(new QName(ns, "SupportNodesSelection")).getText().trim();
-						HashMap<String, SupportNodesStrategy> supportNodesStrategies = (HashMap<String, SupportNodesStrategy>) this.dataModel.
+						IHashMap<String, SupportNodesStrategy> supportNodesStrategies = (IHashMap<String, SupportNodesStrategy>) this.dataModel.
 								getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEMES_LIST);
 						SupportNodesStrategy suppNodesStrategy = null;
-						for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+//            for (Map.Entry<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
+            for (IObject<String, SupportNodesStrategy> auxSuppNodesStrategy : supportNodesStrategies.entrySet()) {
 							if (auxSuppNodesStrategy.getKey().equals(supportNodesStrategyLabel) ) {
 								suppNodesStrategy = auxSuppNodesStrategy.getValue();
 								break;
@@ -562,13 +578,13 @@ public class DataModelPersistenceAsXml extends Persistence {
 							throw new Exception("A support nodes strategy with the informed label has not been found");
 						}
 
-						ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+						ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getFacesList().listIterator();
 						while (faces.hasNext()) {
 							String label = faces.next().getId();
 							AnalysisModel am = AnalysisModel.createInstance(amLabel);
 							ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
 							Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
-							faceAttributesMap = new HashMap<>();
+							faceAttributesMap = new IHashMap<>();
 							faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
 							faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
 							faceAttributesMap.put(DataModel.DEGENERATION, dg);
@@ -596,40 +612,40 @@ public class DataModelPersistenceAsXml extends Persistence {
 	 */
 	public void fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
 
-		//Read the <PhysicalModel>
-		OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
+	  //Read the <PhysicalModel>
+	  OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
 
-		//The physical model
-		this.dataModel.setPhysicalModel(new PhysicalModel());
+	  //The physical model
+	  this.dataModel.setPhysicalModel(new PhysicalModel());
 
-		//Fill the geometric model
-		this.fillGeometricModelFromFile(physicalModelElement, ns);
-		this.dataModel.getPhysicalModel().setDomainTopology(this.getGeometricModel());
+	  //Fill the geometric model
+	  this.fillGeometricModelFromFile(physicalModelElement, ns);
+	  this.dataModel.getPhysicalModel().setDomainTopologies(this.getGeometricModels());
 
-		//Fill the attributes
-		OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
+	  //Fill the attributes
+	  OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
 
-		//Fill the loadings
-		this.fillLoadingsFromFile(attributesElement, ns);
+	  //Fill the loadings
+	  this.fillLoadingsFromFile(attributesElement, ns);
 
-		//Fill the restraints
-		this.fillRestraintsFromFile(attributesElement, ns);
+	  //Fill the restraints
+	  this.fillRestraintsFromFile(attributesElement, ns);
 
-		//Fill the scalar functions
-		this.fillScalarFunctionsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addScalarFunctions(this.getScalarFunctionsList());
+	  //Fill the scalar functions
+	  this.fillScalarFunctionsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addScalarFunctions(this.getScalarFunctionsList());
 
-		//Fill the load combinations
-		this.fillLoadCombinationsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addLoadCombinations(this.getLoadCombinationsList());
+	  //Fill the load combinations
+	  this.fillLoadCombinationsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addLoadCombinations(this.getLoadCombinationsList());
 
-		//Fill the materials list
-		this.fillMaterialsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addMaterials(this.getMaterials());
+	  //Fill the materials list
+	  this.fillMaterialsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addMaterials(this.getMaterials());
 
-		//Fill the degenerations list
-		this.fillDegenerationsFromFile(attributesElement, ns);
-		this.dataModel.getPhysicalModel().addDegenerations(this.getDegenerations());
+	  //Fill the degenerations list
+	  this.fillDegenerationsFromFile(attributesElement, ns);
+	  this.dataModel.getPhysicalModel().addDegenerations(this.getDegenerations());
 
 	}
 
@@ -974,7 +990,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 								//The vertex label
 								String label = restraint.getAttributeValue(new QName(null, "vertex")).trim();
 								//The vertex
-								Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(label);
+								Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getVertex(label);
 								//Setting the point value coordinates as the ones of the vertex
 								pointValue.setCoord(new IPoint3d(vertex.getCoords()));
 
@@ -1069,7 +1085,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 								String verticesLabels = "";
 
 								//Initialization of the auxiliary map for the edge restraint
-								HashMap<String, Object> edgeValuesMap = new HashMap<>();
+								IHashMap<String, Object> edgeValuesMap = new IHashMap<>();
 
 								//Setting the ArrayList for the point loads
 								ArrayList<PointValue> pointValues = new ArrayList<>();
@@ -1083,7 +1099,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 										pointValue = new PointValue();
 										//Read the vertex
 										String vertexLabel = aux.getAttributeValue(new QName(null, "vertex"));
-										Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(vertexLabel);
+										Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopologies().get("1").getVertex(vertexLabel);
 										pointValue.setCoord(vertex.getCoords());
 										verticesLabels = verticesLabels + vertexLabel + " ";
 
@@ -1300,5 +1316,4 @@ public class DataModelPersistenceAsXml extends Persistence {
 		// TODO Auto-generated method stub
 		
 	}
-
 }

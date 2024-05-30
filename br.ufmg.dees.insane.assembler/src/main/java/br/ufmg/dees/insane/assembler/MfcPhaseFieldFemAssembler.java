@@ -14,18 +14,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
-import java.util.StringTokenizer;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * This assembler representes a Multifreedom Constraint sparse assembler for a FEM analysis.
- * 
- * See Felippa, Carlos A. Introduction to Finite Elements Methods.
+ * This assembler representes a Multifreedom Constraint sparse assembler for a
+ * FEM analysis. See Felippa, Carlos A. Introduction to Finite Elements Methods.
  * University of Colorado, 2004, USA.
  * 
  * @author Hugo Mouro Leão
  * @date 22/04/2022
- *
  */
 public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
@@ -54,11 +53,17 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
    * Stores the relation between slaves and masters equations.
    */
   private HashMap<Integer, ArrayList<Integer>> slavesRelation = new HashMap<Integer, ArrayList<Integer>>();
-  
+
   /**
    * Stores the multiplier of each slave.
    */
   private HashMap<Integer, ArrayList<Double>> slavesMultipliers = new HashMap<Integer, ArrayList<Double>>();
+
+  /**
+   * Stores the constant to be added to the slave displacement.. Relation of
+   * vector g.
+   */
+  private HashMap<Integer, Double> slavesConstants = new HashMap<Integer, Double>();
 
   @Override
   public void numberEquations() {
@@ -125,23 +130,23 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
             StringPointValues masterSlaves = (StringPointValues) node.getNodeValues(Node.MASTER_SLAVE_DOF);
             String aux = masterSlaves.getStringPointValue(i);
             if (aux.equals("false")) {
+              // This squation is unknow
               uEq.add(eq);
             } else {
-              int slaveEq = eq;
-              int masterEq = 0;
-              
-              StringTokenizer stk = new StringTokenizer(aux, ",");
-              while (stk.hasMoreTokens()) {
-                String nt = stk.nextToken();
-                masterEq = this.searchMasterEquation(nt);
-                // Setting master equation
+              // This equation is slave
+              sEq.add(eq);
+
+              // Setting the master equations of this slave equation
+              ArrayList<String> masterSlaveEquationTerms = getMasterSlaveEquationTerms(aux);
+              ArrayList<Integer> master = getMasterEquations(masterSlaveEquationTerms);
+
+              for (int j = 0; j < master.size(); j++) {
+                int masterEq = master.get(j);
                 if (!mEq.contains(masterEq)) {
                   mEq.add(masterEq);
                 }
               }
-              
-              // Setting slave equation
-              sEq.add(slaveEq);
+
             }
           }
         }
@@ -183,6 +188,109 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
+   * Returns the terms of master slave equation.
+   * 
+   * @param masterSlaveEquation Master slave equation.
+   * @return Arraylist with the master slave equations terms.
+   */
+  private ArrayList<String> getMasterSlaveEquationTerms(String masterSlaveEquation) {
+    Pattern p = Pattern.compile("((?<=\\A|[+-])[^+-]+)|([+,-])");
+    Matcher m = p.matcher(masterSlaveEquation);
+    ArrayList<String> aux = new ArrayList<String>();
+    while (m.find()) {
+      aux.add(m.group());
+    }
+    for (int i = 0; i < aux.size(); i++) {
+      String item = aux.get(i);
+      if (item.equals("+") || item.equals("-")) {
+        aux.set(i + 1, item + aux.get(i + 1));
+      }
+    }
+    aux.removeIf(i -> i.equals("+") || i.equals("-"));
+    return aux;
+  }
+
+  /**
+   * Returns the constant of master slave equation
+   * 
+   * @param masterSlaveEquationTerms The master slave equation terms.
+   * @return The master slave equation constant.
+   */
+  private double getConstant(ArrayList<String> masterSlaveEquationTerms) {
+    for (int i = 0; i < masterSlaveEquationTerms.size(); i++) {
+      String term = masterSlaveEquationTerms.get(i);
+      Pattern p = Pattern.compile("[\\w]+_[\\w]");
+      Matcher m = p.matcher(term);
+      if (!m.find()) {
+        return Double.parseDouble(term);
+      }
+    }
+    return 0;
+  }
+
+  /**
+   * Returns the multipliers of master slave equation.
+   * 
+   * @param masterSlaveEquationTerms The master slave equation terms.
+   * @return Array list of master slave equation multipliers.
+   */
+  private ArrayList<Double> getMultipliers(ArrayList<String> masterSlaveEquationTerms) {
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    for (int i = 0; i < masterSlaveEquationTerms.size(); i++) {
+      String term = masterSlaveEquationTerms.get(i);
+      Pattern p = Pattern.compile("[\\w]+_[\\w]");
+      Matcher m = p.matcher(term);
+      if (m.find()) {
+        double multiplier = 1.0;
+        String dof = m.group();
+        String multiplierString = term.replace(dof, "").replace("*", "");
+        if (!multiplierString.isEmpty()) {
+          multiplier = Double.parseDouble(multiplierString);
+        }
+        multipliers.add(multiplier);
+      }
+    }
+    return multipliers;
+  }
+
+  /**
+   * Returns the master equations.
+   * 
+   * @param masterSlaveEquationTerms The master slave equation terms.
+   * @return The master equations.
+   */
+  private ArrayList<Integer> getMasterEquations(ArrayList<String> masterSlaveEquationTerms) {
+    ArrayList<Integer> equations = new ArrayList<Integer>();
+    for (int i = 0; i < masterSlaveEquationTerms.size(); i++) {
+      String term = masterSlaveEquationTerms.get(i);
+      Pattern p = Pattern.compile("[\\w]+_[\\w]");
+      Matcher m = p.matcher(term);
+      if (m.find()) {
+        String nodeDirection = m.group();
+
+        // Getting node
+        Pattern p2 = Pattern.compile(".*(?=_)");
+        Matcher m2 = p2.matcher(nodeDirection);
+        m2.find();
+        String nodeLabel = m2.group();
+        Node node = this.getModel().getNodesList().get(nodesListIndex.get(nodeLabel));
+
+        // Getting node dof
+        Pattern p3 = Pattern.compile("(?=_).*");
+        Matcher m3 = p3.matcher(nodeDirection);
+        m3.find();
+        int nodeDof = Integer.parseInt(m3.group().substring(1));
+
+        // Getting the master equation
+        int masterEq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(nodeDof - 1);
+
+        equations.add(masterEq);
+      }
+    }
+    return equations;
+  }
+
+  /**
    * This method mounts the relation between slaves and masters degrees of
    * freedom.
    */
@@ -196,23 +304,18 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           String aux = masterSlaves.getStringPointValue(i);
           if (!(aux.equals("false"))) {
+            // This node is slave
             int slaveEq = eq.getIntPointValue(i);
-            int masterEq = 0;
-            double multiplier = 0;
-            
-            StringTokenizer stk = new StringTokenizer(aux, ",");
-            ArrayList<Integer> ali = new ArrayList<Integer>();
-            ArrayList<Double> ald = new ArrayList<Double>();
-            while (stk.hasMoreTokens()) {
-              String nt = stk.nextToken();
-              masterEq = this.searchMasterEquation(nt);
-              multiplier = this.searchMultiplier(nt);
-              ali.add(masterEq);
-              ald.add(multiplier);
-            }
 
-            this.slavesRelation.put(slaveEq, ali);
-            this.slavesMultipliers.put(slaveEq, ald);
+            // Setting the master equations of this slave equation
+            ArrayList<String> masterSlaveEquationTerms = getMasterSlaveEquationTerms(aux);
+            ArrayList<Integer> master = getMasterEquations(masterSlaveEquationTerms);
+            ArrayList<Double> multipliers = getMultipliers(masterSlaveEquationTerms);
+            double constant = getConstant(masterSlaveEquationTerms);
+
+            this.slavesRelation.put(slaveEq, master);
+            this.slavesMultipliers.put(slaveEq, multipliers);
+            this.slavesConstants.put(slaveEq, constant);
           }
         }
       }
@@ -220,65 +323,10 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
-   * This method is responsible to search for a master equation.
+   * This method returns a transformation matrix that relates the slave and
+   * masters degrees of freedom: us = T * um us: The slaves dofs um: The master
+   * dofs T: The transformation matrix
    * 
-   * @param masterSlaveLabel A string in the form "a-b" where "a" is the label
-   *          of the master node, and "b" the master direction.
-   * @return The master equation.
-   */
-  private int searchMasterEquation(String masterSlaveLabel) {
-    /*
-     *  In this part it will be verified if MasterDOFS tags has a multiplier.
-     *  Then, the node index is also caught.
-     */
-    int auxIndex = masterSlaveLabel.indexOf("*");
-    int nodeIndex;
-    if (auxIndex == -1) {
-      nodeIndex = 0;
-    } else {
-      nodeIndex = auxIndex + 1;
-    }
-    // Getting the label of the master node
-    String masterNodeLabel = masterSlaveLabel.substring(nodeIndex, masterSlaveLabel.indexOf("_"));
-    // Getting the master degree of freedom
-    String dof = masterSlaveLabel.substring(masterSlaveLabel.indexOf("_") + 1, masterSlaveLabel.length());
-    int position = Integer.parseInt(dof) - 1;
-    // Getting the master node in Insane nodes list
-    Node node = this.getModel().getNodesList().get(nodesListIndex.get(masterNodeLabel));
-    // Getting the master equation
-    int masterEq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(position);
-    return masterEq;
-  }
-  
-  /**
-   * This method is responsible to search for a master equation.
-   * 
-   * @param masterSlaveLabel A string in the form "a-b" where "a" is the label
-   *          of the master node, and "b" the master direction.
-   * @return The master equation.
-   */
-  private double searchMultiplier(String masterSlaveLabel) {
-    /*
-     *  In this part it will be verified if MasterDOFS tags has a multiplier.
-     *  If doesn't have, the multiplier is 1.0.
-     */
-    double multiplier;
-    int auxIndex = masterSlaveLabel.indexOf("*");
-    if (auxIndex == -1) {
-      multiplier = 1.0;
-    } else {
-      String aux = masterSlaveLabel.substring(0, auxIndex);
-      multiplier = Double.parseDouble(aux);
-    }
-    return multiplier;
-  }
-
-  /**
-   * This method returns a transformation matrix that relates the slave and masters degrees of freedom:
-   * us = T * um
-   * us: The slaves dofs
-   * um: The master dofs
-   * T: The transformation matrix
    * @return The transformation matrix
    */
   private IMatrix masterSlaveTransformationMatrix() {
@@ -363,7 +411,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
         }
       }
     }
-    
+
     // Filling the columns from numberOfUDofs until last column
     for (int i = 0; i < this.numberOfMDofs; i++) {
       ap[i + this.numberOfUDofs] = counter;
@@ -376,11 +424,11 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
           counter++;
         }
       }
-      
+
       // Filling the part of K22
       for (int j = 0; j < k22.getNumRow(); j++) {
         double nextElm = k22.getElement(j, i);
-        if (nextElm !=0) {
+        if (nextElm != 0) {
           ai.add(this.numberOfUDofs + j);
           ax.add(nextElm);
           counter++;
@@ -388,14 +436,14 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
       }
     }
     ap[this.numberOfUDofs + this.numberOfMDofs] = counter;
-    
-    double [] axAux = new double[ax.size()];
-    int [] aiAux = new int[ax.size()];
+
+    double[] axAux = new double[ax.size()];
+    int[] aiAux = new int[ax.size()];
     for (int i = 0; i < ax.size(); i++) {
       axAux[i] = ax.get(i);
       aiAux[i] = ai.get(i);
     }
-    
+
     kuu.setSysOrder(this.numberOfUDofs + this.numberOfMDofs);
     kuu.setNumCol(kuu.getSysOrder());
     kuu.setNumRow(kuu.getSysOrder());
@@ -408,42 +456,44 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
   /**
    * This method returns the incremental stiffness matrix in a IMatrix
+   * 
    * @return The incremental stiffness IMatrix
    * @throws Exception
    */
-   public IMatrix getIncrementalCuu2() throws Exception {
-   int matrixSize = this.numberOfUDofs + this.numberOfMDofs;
-   IMatrix kr = new IMatrix(matrixSize, matrixSize);
-  
-   IMatrix t = this.masterSlaveTransformationMatrix();
-  
-   // Seting K11
-   kr.set(this.getKuu(), 0, 0);
-  
-   // Setting K12
-   IMatrix aux = this.getKum();
-   aux.add(this.getKus().mul2(t));
-   kr.set(aux, 0, this.numberOfUDofs);
-  
-   // Seting K21
-   kr.set(aux.transpose3(), this.numberOfUDofs, 0);
-  
-   // Seting K22
-   aux = this.getKmm();
-   aux.add(t.transpose3().mul2(this.getKms().transpose3()));
-   aux.add(this.getKms().mul2(t));
-   aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
-   kr.set(aux, this.numberOfUDofs, this.numberOfUDofs);
-  
-   SparseMatrix sm = new SparseMatrix(kr);
-   return (sm);
-   }
+  public IMatrix getIncrementalCuu2() throws Exception {
+    int matrixSize = this.numberOfUDofs + this.numberOfMDofs;
+    IMatrix kr = new IMatrix(matrixSize, matrixSize);
 
-   /**
-    * This method returns the stiffness matrix related to unknowns (u-u) dofs.
-    * @return The IMatrix kuu.
-    * @throws Exception
-    */
+    IMatrix t = this.masterSlaveTransformationMatrix();
+
+    // Seting K11
+    kr.set(this.getKuu(), 0, 0);
+
+    // Setting K12
+    IMatrix aux = this.getKum();
+    aux.add(this.getKus().mul2(t));
+    kr.set(aux, 0, this.numberOfUDofs);
+
+    // Seting K21
+    kr.set(aux.transpose3(), this.numberOfUDofs, 0);
+
+    // Seting K22
+    aux = this.getKmm();
+    aux.add(t.transpose3().mul2(this.getKms().transpose3()));
+    aux.add(this.getKms().mul2(t));
+    aux.add(t.transpose3().mul2(this.getKss()).mul2(t));
+    kr.set(aux, this.numberOfUDofs, this.numberOfUDofs);
+
+    SparseMatrix sm = new SparseMatrix(kr);
+    return (sm);
+  }
+
+  /**
+   * This method returns the stiffness matrix related to unknowns (u-u) dofs.
+   * 
+   * @return The IMatrix kuu.
+   * @throws Exception
+   */
   private IMatrix getKuu() throws Exception {
     IMatrix kuu = new IMatrix(this.numberOfUDofs, this.numberOfUDofs);
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
@@ -472,7 +522,9 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
-   * This method returns the stiffness matrix related to unknowns and masters (u-m) dofs.
+   * This method returns the stiffness matrix related to unknowns and masters
+   * (u-m) dofs.
+   * 
    * @return The IMatrix kum
    * @throws Exception
    */
@@ -504,7 +556,9 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
-   * This method returns the stiffness matrix related to unknowns and slaves (u-s) dofs.
+   * This method returns the stiffness matrix related to unknowns and slaves
+   * (u-s) dofs.
+   * 
    * @return The IMatrix kus
    * @throws Exception
    */
@@ -538,6 +592,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
   /**
    * This method returns the stiffness matrix related to masters (m-m) dofs.
+   * 
    * @return The IMatrix kum
    * @throws Exception
    */
@@ -569,7 +624,9 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
-   * This method returns the stiffness matrix related to masters and slaves (m-s) dofs.
+   * This method returns the stiffness matrix related to masters and slaves
+   * (m-s) dofs.
+   * 
    * @return The IMatrix kms
    * @throws Exception
    */
@@ -603,6 +660,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
   /**
    * This method returns the stiffness matrix related to slaves (s-s) dofs.
+   * 
    * @return The IMatrix kss
    * @throws Exception
    */
@@ -636,7 +694,6 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
   }
 
   /**
-   * 
    * @return Returns the number of total dofs: unknowns, masters and slaves.
    */
   public int getNumberOfDofs() {
@@ -718,6 +775,22 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     return (efv);
   }
 
+  /**
+   * Vetor gs
+   * 
+   * @return Retorna o vetor gs
+   */
+  private IVector getGs() {
+    ArrayList<Integer> keys = new ArrayList<>(this.slavesConstants.keySet());
+    IVector gs = new IVector(keys.size());
+    for (int i = 0; i < keys.size(); i++) {
+      int key = keys.get(i);
+      double constant = this.slavesConstants.get(key);
+      gs.setElement(key - this.numberOfUDofs - this.numberOfMDofs - 1, constant);
+    }
+    return gs;
+  }
+
   @Override
   public IVector setProportionalLoad() throws Exception {
     int vectorSize = this.getNumberOfDofs();
@@ -775,9 +848,9 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
   /**
    * Returns the complete displacement vector through the reduced vector.
-   * Complete displacement vector: u = [uu um us]
-   * Reduced vector: uuum = [uu um]
-   * This method performs: u = [(uu) (um) (T * um) ]
+   * Complete displacement vector: u = [uu um us] Reduced vector: uuum = [uu um]
+   * This method performs: u = [(uu) (um) (T * um + gs) ]
+   * 
    * @param uuum The reduced vector
    * @return
    */
@@ -794,6 +867,7 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     IVector us = new IVector(this.numberOfSDofs);
     IMatrix t = this.masterSlaveTransformationMatrix();
     us.mul(t, um);
+    us.add(this.getGs());
 
     // Mounting the complete displacement vector
     uu.expands(um);
@@ -804,12 +878,13 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
 
   /**
    * This method returns the reduced forces vector through the complete vector.
-   * Complete displacement vector: f = [fu fm fs]
-   * Reduced vector: fum = [(fu) (fm + T^T * fs)]
+   * Complete displacement vector: f = [fu fm fs] Reduced vector: fum = [(fu -
+   * Kus*gs) (fm - Kms*gs + T^T * fs - T^T*Kss*gs)]
+   * 
    * @param f
    * @return
    */
-  public IVector getReducedForcesVector(IVector f) {
+  public IVector getReducedForcesVector(IVector f) throws Exception {
     // Getting the vector fu
     IVector fu = new IVector(this.numberOfUDofs);
     fu.set(f.getVector(0, this.numberOfUDofs));
@@ -827,17 +902,34 @@ public class MfcPhaseFieldFemAssembler extends PhaseFieldFemAssemblerSparse {
     fs.set(f.getVector(this.numberOfUDofs + this.numberOfMDofs, this.numberOfSDofs));
 
     // Mounting the final vector
-    IVector aux = new IVector(t.getNumRow());
-    aux.mul(t, fs);
-    aux.add(fm);
 
-    fu.expands(aux);
+    IVector parcel1 = new IVector(this.numberOfUDofs);
+    parcel1.mul(this.getKus(), this.getGs());
+    fu.sub(parcel1);
+
+    IVector parcel2 = new IVector(this.numberOfMDofs);
+    parcel2.mul(this.getKms(), this.getGs());
+
+    IVector parcel3 = new IVector(t.getNumRow());
+    parcel3.mul(t, fs);
+    parcel3.add(fm);
+
+    IVector parcel4 = new IVector(t.getNumRow());
+    IVector aux = new IVector(this.numberOfSDofs);
+    aux.mul(this.getKss(), getGs());
+    parcel4.mul(t, aux);
+
+    fm.sub(parcel2);
+    fm.add(parcel3);
+    fm.sub(parcel4);
+
+    fu.expands(fm);
 
     return fu;
   }
 
   @Override
-  protected void setSparseDs() {
+  public void setSparseDs() {
 
     // Auxiliary variables
     Iterator<Element> elements = this.getModel().getElementsList().iterator();

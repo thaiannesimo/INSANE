@@ -33,9 +33,10 @@ import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametri
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.ListIterator;
 
 
@@ -43,6 +44,7 @@ import java.util.ListIterator;
 public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   private boolean isActive = false;
+  private HashSet<Element> elementList;
   
   /**
    * The constructor of this class.
@@ -53,6 +55,7 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   public LocalizationAnalysisDataManager(Model model) {
     this.setModel(model);
+    this.elementList = new HashSet<Element>();
   }
 
   /**
@@ -83,16 +86,49 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
         boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
         if (incipientWeakDiscontinuity) {
           //System.out.println("Localização detectada!!");
-          // System.out.println("Passo: "+stepCount);
-          // System.out.println("Elemento: " + elm.getLabel());
-          // System.out.println("Ponto de integração: " + degen.getLabel());
-          // System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
+          //System.out.println("Passo: " + stepCount);
+          //System.out.println("Elemento: " + elm.getLabel());
+          //System.out.println("Ponto de integração: " + degen.getLabel());
+          //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
           degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
-          // System.out.println("Direção normal à superfície de descontinuidade:
-          // "+cp.getAuxDirection());
+          //System.out.println("Direção normal à superfície de descontinuidade: " + cp.getAuxDirection());
+          if(elm.getShape() instanceof T3) {
+            this.elementList.add(elm);
+          }
         }
       }
     }
+  }
+
+  /**
+   * Verify if strain localization occurs in somewhere and ends the method.
+   * @return boolean informing if strain localization occurs
+   * @throws Exception
+   */
+  public boolean strainLocalizationHappens() throws Exception {
+    boolean aux = false;
+    ListIterator<Element> itElem = this.getModel().getElementsList().listIterator();
+    while (itElem.hasNext() && !aux) {
+      Element elm = itElem.next();
+      ListIterator<Degeneration> itDegen = elm.getDegenerations().listIterator();
+      while (itDegen.hasNext()) {
+        Degeneration degen = itDegen.next();
+        Material mat = degen.getMaterial();
+        AnalysisModel am = degen.getRepresentation().getAnalysisModel();
+        HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
+        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
+        Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
+        CartesianParametrization cp = new CartesianParametrization();
+        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+        if (incipientWeakDiscontinuity) {
+          if(elm.getShape() instanceof T3) {
+            this.elementList.add(elm);
+            aux = true;
+          }
+        }
+      }
+    }
+    return aux;
   }
 
   public boolean isActive() {
@@ -103,4 +139,19 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     this.isActive = isActive;
   }
 
+  /**
+   * Get the list of elements that presented strain localization.
+   * @return HashSet of the elements
+   */
+  public HashSet<Element> getElementList() {
+    return elementList;
+  }
+
+  /**
+   * Set the list of elements that presented strain localization.
+   * @param elementList HashSet of the elements
+   */
+  public void setElementList(HashSet<Element> elementList) {
+    this.elementList = elementList;
+  }
 }

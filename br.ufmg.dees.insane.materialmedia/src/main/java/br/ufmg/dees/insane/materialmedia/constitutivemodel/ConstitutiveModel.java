@@ -72,6 +72,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsCy
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicromorphicSimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
@@ -103,6 +105,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticm
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPragerMixH;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicromorphicVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicropolarVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMohrCoulomb;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmOttosen;
@@ -644,6 +647,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMicropolarLemaitreChaboche filter = new SlfiCmMicropolarLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_SIDamage_Micromorphic_LemaitreChaboche")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micromorphic_LemaitreChaboche");
+      SlfiCmMicromorphicLemaitreChaboche filter = new SlfiCmMicromorphicLemaitreChaboche();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_NonLocal_SIDamage_LemaitreChaboche")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_LemaitreChaboche");
@@ -765,6 +774,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMicropolarJu filter = new SlfiCmMicropolarJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_Micromorphic_Ju")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micromorphic_Ju");
+      SlfiCmMicromorphicJu filter = new SlfiCmMicromorphicJu();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_NonLocal_Ju")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Ju");
@@ -837,6 +852,36 @@ public abstract class ConstitutiveModel {
       SlfepCmVonMises filter = new SlfepCmVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+
+    if (constModel.equals("SLFOCM_Micromorphic_Plasticity_VonMises")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Micromorphic_Plasticity_VonMises");
+      SlfepCmMicromorphicVonMises filter = new SlfepCmMicromorphicVonMises();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+
+    //test Livia start
+    if (constModel.equals("SLFOCM_Plasticity_VonMisesPhaseField")) {
+      cm = new UcmSingleLoadingFunctionPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Plasticity_VonMisesPhaseField");
+      SlfepCmVonMisesPhaseField filter = new SlfepCmVonMisesPhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (SlfepCmVonMisesStaggeredPhaseField.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunctionStaggeredPhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredPhaseField");
+      SlfepCmVonMisesStaggeredPhaseField filter = new SlfepCmVonMisesStaggeredPhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }    
+    if (SlfepCmVonMisesStaggeredMiehePhaseField.class.getSimpleName().equals(constModel)) {
+      cm = new UcmSingleLoadingFunctionStaggeredMiehePhaseField();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfepCmVonMisesStaggeredMiehePhaseField");
+      SlfepCmVonMisesStaggeredMiehePhaseField filter = new SlfepCmVonMisesStaggeredMiehePhaseField();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    //test Livia end
+
+
     //test Livia start
     if (constModel.equals("SLFOCM_Plasticity_VonMisesPhaseField")) {
       cm = new UcmSingleLoadingFunctionPhaseField();

@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
  * A class representing a T4-scheme for support nodes selection. That should be 
  * used in combination with the cell-based smoothed point interpolation method 
  * (CS-PIM) for plane models.
- * <p>
- * In the  CS-PIM, the integration points on the boundary of each smoothing 
+ * 
+ * <p>In the  CS-PIM, the integration points on the boundary of each smoothing 
  * domain can lie inside a background cell or on the boundary between 
  * background cells. If the integration point is on a boundary between two
  * background cells, the support nodes are chosen as follows:
@@ -61,42 +61,42 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 
 public class T4Scheme extends SupportNodesStrategy {
 
-	@Override
-	public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
+  @Override
+  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
 
-		/*
-		 * The method constructs the support domain considering the face and the 
-		 * edge associated to this integration point. First, it adds to the support 
-		 * domain the three nodes lying on the vertices of the face associated to the 
-		 * integration point. If the integration point lies on an edge, an additional 
-		 * node is added, the one lying on the vertex opposing the edge and belonging 
-		 * to the other face sharing the edge.
-		 */
-		
-		//The face where the degeneration belongs to
-		Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
-		
-		if (face == null) {
-			throw new UnsupportedOperationException("The support domain doesn't have an associated face");
-		}
+    /*
+     * The method constructs the support domain considering the face and the 
+     * edge associated to this integration point. First, it adds to the support 
+     * domain the three nodes lying on the vertices of the face associated to the 
+     * integration point. If the integration point lies on an edge, an additional 
+     * node is added, the one lying on the vertex opposing the edge and belonging 
+     * to the other face sharing the edge.
+     */
 
-		for (Vertex faceVertex : face.getVertices() ) {
-			sd.addNode((MeshfreeNode) faceVertex.getValue(MeshfreeModel.NODE));
-		}
-		
-		if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.EDGE)) {
-			Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
-			for (Face otherFace : domainTopology.getFaces(edge)) {
-				if (!otherFace.getId().equals(face.getId())) {
-					for (Vertex otherFaceVertex : otherFace.getVertices()) {
-						if ( (!otherFaceVertex.getId().equals(edge.getVStart().getId())) && 
-								(!otherFaceVertex.getId().equals(edge.getVEnd().getId()))) {
-							sd.addNode((MeshfreeNode) otherFaceVertex.getValue(MeshfreeModel.NODE));
-						}
-					}
-				}
-			}
-		}
+    //The face where the degeneration belongs to
+    Face face = (Face) sd.getDegeneration().getMeshFreeValues().get(Degeneration.FACE);
 
-	} //End of method findSupportDomain
+    if (face == null) {
+      throw new UnsupportedOperationException("The support domain doesn't have an associated face");
+    }
+
+    for (Vertex faceVertex : face.getVertices()) {
+      sd.addNode((MeshfreeNode) faceVertex.getValue(MeshfreeModel.NODE));
+    }
+
+    if (sd.getDegeneration().getMeshFreeValues().containsKey(Degeneration.EDGE)) {
+      Edge edge = (Edge) sd.getDegeneration().getMeshFreeValues().get(Degeneration.EDGE);
+      for (Face otherFace : domainTopology.getFaces(edge)) {
+        if (!otherFace.getId().equals(face.getId())) {
+          for (Vertex otherFaceVertex : otherFace.getVertices()) {
+            if ((!otherFaceVertex.getId().equals(edge.getVStart().getId())) 
+                && (!otherFaceVertex.getId().equals(edge.getVEnd().getId()))) {
+              sd.addNode((MeshfreeNode) otherFaceVertex.getValue(MeshfreeModel.NODE));
+            }
+          }
+        }
+      }
+    }
+
+  } //End of method findSupportDomain
 }

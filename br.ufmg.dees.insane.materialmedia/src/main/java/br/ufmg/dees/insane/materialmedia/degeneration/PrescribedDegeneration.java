@@ -60,6 +60,10 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /** The values of this Degeneration. */
   private HashMap<String, Double> degenerationValues;
+  
+  //BEGIN_CHANGE
+  private HashMap<String, IVector> discontinuitySurface;
+  //END_CHANGE
 
   /** Constructs a Prescribed Degeneration. */
   public PrescribedDegeneration() { // Default: Secao (0.2 x 0.4)m
@@ -72,51 +76,55 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
     this.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
     this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    //BEGIN_CHANGE
+    this.discontinuitySurface = new HashMap<String, IVector>(1);
+    this.setDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE, new IVector(3));
+    //END_CHANGE
   }
 
   /** The area of this Degeneration. */
-  private double area = 0.0;
+  protected double area = 0.0;
 
   /**
    * The moment of inertia about the local X axis of this Degeneration. It is also known as the torsional moment of the
    * Degeneration.
    */
-  private double ix = 0.0;
+  protected double ix = 0.0;
 
   /** The moment of inertia about the local Y axis of this Degeneration. */
-  private double iy = 0.0;
+  protected double iy = 0.0;
 
   /** The moment of inertia about the local Z axis of this Degeneration. */
-  private double iz = 0.0;
+  protected double iz = 0.0;
 
   /**
    * The height of the Degeneration.<br>
    * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
    * changes.
    */
-  private double height = 1.0;
+  protected double height = 1.0;
 
   /**
    * The thickness of the Degeneration.<br>
    * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature
    * changes.
    */
-  private double thickness = 1.0;
+  protected double thickness = 1.0;
 
   /**
    * The form factor related to displacement in y direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
-  private double formFactorY = 0;
+  protected double formFactorY = 0;
 
   /**
    * The form factor related to displacement in z direction.<br>
    * If its value is 0, the shear deformations are ignored.
    */
-  private double formFactorZ = 0;
+  protected double formFactorZ = 0;
 
   /** The material of this Degeneration. */
-  private Material material;
+  protected Material material;
 
   /**
    * Returns the area of this Degeneration.
@@ -526,5 +534,15 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
     this.getDegenerationValues().put(s, value);
   }
+  
+  //BEGIN_CHANGE
+  public IVector getDiscontinuitySurface(String s) {
+    return discontinuitySurface.get(s);
+  }
+  
+  public void setDiscontinuitySurface(String s, IVector n) {
+    this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
+  }
+  //END_CHANGE
 
 }

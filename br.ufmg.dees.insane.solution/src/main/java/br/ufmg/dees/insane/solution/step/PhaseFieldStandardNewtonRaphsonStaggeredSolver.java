@@ -1,7 +1,18 @@
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinearPressureLoad;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -12,6 +23,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.ListIterator;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 
 
 /**
@@ -29,10 +42,10 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   protected int currentIterationFi;
   protected int currentGlobalIteration;
   protected IMatrix cuuFi;
-  private boolean convResultDisp;
+  protected boolean convResultDisp;
   protected boolean convResultFi;
-  private boolean bothConvergence;
-  private double globalTolerance;
+  protected boolean bothConvergence;
+  protected double globalTolerance;
   
 
   public PhaseFieldStandardNewtonRaphsonStaggeredSolver() {
@@ -43,7 +56,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 /**
    * This method initializes the variables that will be used in execute method.
    */
-  private void init() {
+  protected void init() throws Exception{
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -52,6 +65,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
+
     r.add(getConstantLoad());
 
     f = new IVector(r.getSize());
@@ -73,7 +87,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method set the variables to the state before applying the predictor, i.e. desbalances the system. 
    * @throws Exception
    */
-  private void setPredictorState() throws Exception {
+  protected void setPredictorState() throws Exception {
 
     if (equilibriumType == (byte) 1) {
       this.cuu = assembler.getIncrementalCuu();
@@ -106,7 +120,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method converges the displacements variables.
    * @throws Exception
    */
-  private void convergeDisplacements() throws Exception {
+  protected void convergeDisplacements() throws Exception {
     for (int j = 0; j < numMaxIterations; j++) {
 
       setDispConvergence();
@@ -183,6 +197,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       }
     }
   }
+
   
   @Override
   public void execute() throws Exception {
@@ -191,7 +206,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     
     for (int i = 0; i < numMaxIterations; i++) {
-      //Covnerge displacement
+      //Converge displacement
       this.convergeDisplacements();
       if (!convResultDisp) {
         convResult = false;
@@ -213,7 +228,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       currentGlobalIteration++;
       if (bothConvergence) {
         convResult = true;
-        currentGlobalIteration = 1;
+        //currentGlobalIteration = 1;
         return;
       }
     }

@@ -40,6 +40,13 @@ public interface PhaseFieldAssembler {
    */
   public void setXufi(IVector xufi);
   
-  
+  /**
+   * This method organizes the PressureLoad that is used in phase field model with pressure load in the
+   * fracture domain. The nodal pressure load values for each element are calculated in the specific 
+   * problem driver for that problem
+   * @return Vector with pressure load.
+   * @throws Exception
+   */
+  public IVector getPressureLoad() throws Exception; 
 
 }

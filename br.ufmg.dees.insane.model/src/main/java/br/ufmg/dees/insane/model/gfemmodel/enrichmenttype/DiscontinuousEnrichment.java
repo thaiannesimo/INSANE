@@ -27,12 +27,14 @@
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -50,9 +52,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
+  private NewLefmCrackGrowthByGfem newDiscontinuityLEFM;
   private CrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
+  private Model model;
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
@@ -359,6 +363,19 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
     this.discontinuityType = "DiscontinuityByGFEM";
+  }
+  
+  /**
+   * @param discontinuity the discontinuity to set
+   */
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem discontinuity) {
+    this.newDiscontinuityLEFM = discontinuity;
+    this.discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+
+  }
+  
+  public void setModel(Model model) {
+    this.model = model;
   }
 
 }

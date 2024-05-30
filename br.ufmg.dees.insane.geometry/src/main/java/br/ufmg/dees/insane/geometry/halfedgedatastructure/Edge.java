@@ -56,6 +56,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   private Curve shapeCurve = null;
   private HashMap<String, Object> values;
   private boolean isOuterEdge = false;
+  private boolean isTransitionEdge = false;
 
   /**
    * The constructor default.
@@ -478,4 +479,55 @@ public class Edge implements Serializable, Comparable<Edge> {
     return heList;
   }
 
-}
+  /**
+   * Inform if edge is a boundary between two domains.
+   * @return boolean is transition edge
+   */
+  public boolean isTransitionEdge() {
+    return isTransitionEdge;
+  }
+
+  /**
+   * Set edge as boundary between two domains.
+   * @param isTransitionEdge 
+   */
+  public void setTransitionEdge(boolean isTransitionEdge) {
+    this.isTransitionEdge = isTransitionEdge;
+  }
+  
+  /**
+   * Checks if edges are adjacent and return a common vertex. 
+   * @param e edge to be checked
+   * @return common vertex
+   */
+  public Vertex isAdjacentEdge(Edge e) {
+    if (this.getVStart().isTheSame(e.getVStart())) {
+      return this.getVStart();
+    } else if (this.getVStart().isTheSame(e.getVEnd())) {
+      return this.getVStart();
+    } else if (this.getVEnd().isTheSame(e.getVStart())) {
+      return this.getVEnd();
+    } else if (this.getVEnd().isTheSame(e.getVEnd())) {
+      return this.getVEnd();
+    } else {
+      return null;
+    }
+  }
+  
+  
+  /**
+   * Returns the vertices of this edge.
+   * 
+   * @return edgeVertices List containing the start and end vertices
+   *         of the edge.
+   */
+  public ArrayList<Vertex> getVerticesList() {
+    ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
+    edgeVertices.add(this.getVStart());
+    edgeVertices.add(this.getVEnd());
+    
+    return edgeVertices;
+  }
+
+ }
+

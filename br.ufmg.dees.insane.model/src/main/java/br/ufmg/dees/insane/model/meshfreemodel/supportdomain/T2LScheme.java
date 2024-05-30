@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
@@ -118,21 +117,21 @@ public class T2LScheme extends SupportNodesStrategy {
        */
       if (isInsideEdge) {
         isInsideEdge = false;
-//        Vertex vertexStart = edge.getVStart();
-//        Vertex vertexEnd = edge.getVEnd();
+        //        Vertex vertexStart = edge.getVStart();
+        //        Vertex vertexEnd = edge.getVEnd();
         // If the edge is in a border, the support domain is only the two vertex
         if (edge.isOuter()) {
           List<Vertex> vertex2l = this.findVertex2L(face, domainTopology);
           for (Vertex vertexFace : vertex2l) {
             sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
           }
-//          ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
-//          while (verticesFace.hasNext()) {
-//            Vertex vertexFace = (Vertex) verticesFace.next();
-//            sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
-//          }
-//          sd.addNode((MeshfreeNode) vertexStart.getValue(MeshfreeModel.NODE));
-//          sd.addNode((MeshfreeNode) vertexEnd.getValue(MeshfreeModel.NODE));
+        //          ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
+        //          while (verticesFace.hasNext()) {
+        //            Vertex vertexFace = (Vertex) verticesFace.next();
+        //            sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
+        //          }
+        //          sd.addNode((MeshfreeNode) vertexStart.getValue(MeshfreeModel.NODE));
+        //          sd.addNode((MeshfreeNode) vertexEnd.getValue(MeshfreeModel.NODE));
         } else {
           Face faceLeft = edge.getLeftHalfEdge().getLoop().getFace();
           Face faceRight = edge.getRightHalfEdge().getLoop().getFace();
@@ -182,6 +181,12 @@ public class T2LScheme extends SupportNodesStrategy {
     } //End if condition on boolean isInsideFace
   } //End of method findSupportDomain
   
+  /**
+   * Auxiliary to find vertices that are in the second layer.
+   * @param face a face in analysis
+   * @param domainTopology the half-edge data structure
+   * @return a list of vertices
+   */
   public List<Vertex> findVertex2L(Face face, HalfEdgeDataStructure domainTopology) {
     List<Vertex> vertex2l = new ArrayList<Vertex>();
     ListIterator<Vertex> verticesFace = face.getVertices().listIterator();

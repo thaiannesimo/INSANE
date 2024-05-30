@@ -70,5 +70,8 @@ public interface MicromorphicMaterial {
   
   /** The generalized elastic tensor of this Material. */
   public static final String GENERALIZED_ELASTIC_TENSOR = "GENERALIZED_ELASTIC_TENSOR";
+  
+  /** The compliance matrix of this Material. */
+  public static final String COMPLIANCE_MATRIX = "COMPLIANCE_MATRIX";  
 
 }

@@ -48,6 +48,8 @@ public class GeneralizedDisplacementControl  extends IterativeStrategyAdapter  i
   private int q = 1;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -139,4 +141,12 @@ public class GeneralizedDisplacementControl  extends IterativeStrategyAdapter  i
     return step;
   }
 
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
+  }
 }

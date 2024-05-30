@@ -63,6 +63,8 @@ public class Representation implements Serializable {
   /** The map with constitutive variables of this Representation. */
   private HashMap<Object, Object> constitutiveVariables;
 
+  /** The map with mapped constitutive variables of this Representation. */
+  private HashMap<Object, Object> mappedConstitutiveVariables;
   /**
    * The map with previous variables of this Representation used in nonlinear analysis.
    */
@@ -265,6 +267,49 @@ public class Representation implements Serializable {
     this.constitutiveVariables = constitutiveVariables;
   }
 
+  /**
+   * Returns the mapped Constitutive variables object of this Representation.
+   * @param key The key of the mapped Constitutive variables object of this Representation.
+   * @return The mapped Constitutive variables object of this Representation.
+   */
+  public Object getMappedConstitutiveVariables(String key) {
+    return mappedConstitutiveVariables.get(key);
+  }
+
+  /**
+   * getMappedConstitutiveVariables.
+   * @return Returns the mappedConstitutiveVariables.
+   */
+  public HashMap<Object, Object> getMappedConstitutiveVariables() {
+    return mappedConstitutiveVariables;
+  }
+
+  /**
+   * Returns true if the Representation has the mapped Constitutive variables object for the key.
+   * @param key The key of the mapped Constitutive variables object.
+   * @return True if the Representation has the mapped Constitutive variables object for the key.
+   */
+  public boolean mappedConstitutiveContainsKey(String key) {
+    return mappedConstitutiveVariables.containsKey(key);
+  }
+
+  /**
+   * Sets a mapped Constitutive variables object of this Representation at a key.
+   * @param key The key to set the object.
+   * @param obj The object to set.
+   */
+  public void setMappedConstitutiveVariables(String key, Object obj) {
+    mappedConstitutiveVariables.put(key, obj);
+  }
+
+  /**
+   * setMappedConstitutiveVariables.
+   * @param mappedConstitutiveVariables The mappedConstitutiveVariables to set.
+   */
+  public void setMappedConstitutiveVariables(HashMap<Object, Object> mappedConstitutiveVariables) {
+    this.mappedConstitutiveVariables = mappedConstitutiveVariables;
+  }
+  
   /**
    * Inits a Representation's HashMap.
    */

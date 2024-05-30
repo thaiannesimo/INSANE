@@ -18,6 +18,11 @@
     <!-- Insane dependencies -->
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>simulationmanager</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>analysismodel</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -145,8 +150,13 @@
       <artifactId>sqlite-jdbc</artifactId>
       <version>3.42.0.0</version>
     </dependency>
+<<<<<<< HEAD
      
     <!-- https://mvnrepository.com/artifact/com.h2database/h2 -->
+=======
+    
+   
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 	<dependency>
 	    <groupId>com.h2database</groupId>
 	    <artifactId>h2</artifactId>
@@ -154,13 +164,67 @@
 	    <scope>test</scope>
 	</dependency>
 	
+<<<<<<< HEAD
+	<!-- https://mvnrepository.com/artifact/org.apache.derby/derby -->
+=======
+	<!-- https://mvnrepository.com/artifact/org.firebirdsql.jdbc/jaybird -->
+	<dependency>
+	    <groupId>org.firebirdsql.jdbc</groupId>
+	    <artifactId>jaybird</artifactId>
+	    <version>5.0.2.java11</version>
+	</dependency>
+
 	<!-- https://mvnrepository.com/artifact/org.apache.derby/derby -->
 	<dependency>
 	    <groupId>org.apache.derby</groupId>
 	    <artifactId>derby</artifactId>
 	    <version>10.14.2.0</version>
+	    <scope>test</scope>
 	</dependency>
 
+	<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
+	<dependency>
+<<<<<<< HEAD
+	    <groupId>org.apache.derby</groupId>
+	    <artifactId>derby</artifactId>
+	    <version>10.14.2.0</version>
+=======
+	    <groupId>org.hibernate</groupId>
+	    <artifactId>hibernate-core</artifactId>
+	    <version>6.2.7.Final</version>
+>>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
+	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-community-dialects -->
+	<dependency>
+	    <groupId>org.hibernate.orm</groupId>
+	    <artifactId>hibernate-community-dialects</artifactId>
+	    <version>6.2.7.Final</version>
+	</dependency>
+	
+		<!-- https://mvnrepository.com/artifact/tech.tablesaw/tablesaw-core -->
+	<dependency>
+	    <groupId>tech.tablesaw</groupId>
+	    <artifactId>tablesaw-core</artifactId>
+	    <version>0.43.1</version>
+	</dependency>
+
+	<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-api</artifactId>
+	    <version>2.1.0-alpha1</version>
+	</dependency>
+
+   <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-log4j12</artifactId>
+	    <version>2.1.0-alpha1</version>
+	    <type>pom</type>
+	    <scope>test</scope>
+	</dependency>
 
 	<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
 	<dependency>

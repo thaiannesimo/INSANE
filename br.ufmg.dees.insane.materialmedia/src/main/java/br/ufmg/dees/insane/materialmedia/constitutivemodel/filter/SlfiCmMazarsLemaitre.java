@@ -197,9 +197,9 @@ public class SlfiCmMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN; //"EquivalentStrain";
+    labels[1] = SlfiCmMazarsLemaitre.SDAMAGE; //"Damage";
+    labels[2] = SlfiCmMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL; //"HardeningSofteningPotential";
     return labels;
   }
 

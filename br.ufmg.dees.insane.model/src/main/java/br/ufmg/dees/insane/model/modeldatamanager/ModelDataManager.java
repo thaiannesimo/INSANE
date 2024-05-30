@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.Model;
  */
 public abstract class ModelDataManager {
 
-  private Model model;
+  protected Model model;
 
   /**
    * Initialize the model data manager.

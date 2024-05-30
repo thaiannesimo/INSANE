@@ -184,7 +184,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfDeformations(SmoothingDomain smoothDom) throws Exception {
+  protected IVector calculatesPfDeformations(SmoothingDomain smoothDom) throws Exception {
     
     //The general support domain of the smoothing domain
     SupportDomain sd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
@@ -219,7 +219,7 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
    * 
    * @return state variables array
    */
-  private double[] getAdditionalStateVariables(SupportDomain sd) {
+  protected double[] getAdditionalStateVariables(SupportDomain sd) {
     
     ArrayList<MeshfreeNode> supportNodes = sd.getNodesList();
     double[] elmNodeStateVariables = new double[supportNodes.size()];
@@ -242,5 +242,63 @@ public class PhaseFieldPhysicallyNonLinearSmoothedPim extends PhysicallyNonlinea
     return (elmNodeStateVariables);
   }
   
+  /**
+   * Returns the reduced phase-field gradient (nabla phi) to be used in 
+   * the method getPfF.
+   * @param am The analysis model.
+   * @param e The vector obtained with calculatesPfGradients method. This vector
+   * is composed by [phi phi_x phi_y] for a 2D analysis.
+   * @return The reduced phase field gradient [phi_x phi_y] 
+   */
+  public IVector getReducedPhaseFieldDeformations(AnalysisModel am, IVector e) {
+    int dim = am.getDominion();
+    IVector nablaPhi = new IVector(dim);
+    for (int i=0; i<dim; i++) {
+      nablaPhi.setElement(i, e.getElement(i+1));
+    }
+    return nablaPhi;
+  }
+  
+  public IVector getSdSelfWeight(SmoothingDomain smoothDom) throws Exception {
+    
+    //The general support domain of the smoothing domain
+    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    
+    int sizeOfResidualVector = generalSd.getNodesList().size();
+    IVector eSW = new IVector(2*sizeOfResidualVector);
 
+
+    //The shape functions
+    IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
+    
+    //The matrix of nodal coordinates
+    IMatrix coords = generalSd.getLocalCartesianNodalCoordsMatrix();
+    
+    // Mounting the shape Functions
+    AnalysisModel analysisModel = generalSd.getAnalysisModel();
+    IVector shapeFunction = ((PhaseFieldStaggeredAnalysisModelMeshfree) analysisModel).getSmoothedMeshfreeShapeFunctions(shape,coords);
+    
+    IVector dirX = shapeFunction.scale2(0);
+    IVector dirY = shapeFunction.scale2(-1);
+    IVector dirXY = new IVector(dirX.getSize() + dirY.getSize());
+    
+    for (int i = 0; i < shapeFunction.getSize(); i++) {
+       dirXY.setElement(2*i, dirX.getElement(i));
+       dirXY.setElement(2*i+1, dirY.getElement(i));
+    }
+        
+    //The integration factor
+    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+            null, generalSd.getDegeneration().getGeometricProperties());
+
+   //The smoothing area
+    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+        
+    dirXY.scale(smoothingArea * intFactor);
+    eSW.add(dirXY);
+    
+    eSW.scale(23520);
+    return eSW;
+    }
+  
 }

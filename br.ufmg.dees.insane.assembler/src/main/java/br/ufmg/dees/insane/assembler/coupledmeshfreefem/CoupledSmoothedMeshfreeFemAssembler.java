@@ -43,39 +43,39 @@ public class CoupledSmoothedMeshfreeFemAssembler extends SmoothedMeshfreeAssembl
 
   private static final long serialVersionUID = 1L;
   
-  private FemAssembler fa = new FemAssembler();
+  private FemAssembler femAssembler = new FemAssembler();
 
   @Override
   public IMatrix getC() throws Exception {
-    IMatrix c = this.fa.getC();
+    IMatrix c = this.femAssembler.getC();
     c.add(super.getC());
     return c;
   }
 
   @Override
   public IMatrix getCpu() throws Exception {
-    IMatrix cpu = this.fa.getCpu();
+    IMatrix cpu = this.femAssembler.getCpu();
     cpu.add(super.getCpu());
     return cpu;
   }
   
   @Override
   public IMatrix getCup() throws Exception {
-    IMatrix cup = this.fa.getCup();
+    IMatrix cup = this.femAssembler.getCup();
     cup.add(super.getCup());
     return cup;
   }
 
   @Override
   public IMatrix getCpp() throws Exception {
-    IMatrix cpp = this.fa.getCpp();
+    IMatrix cpp = this.femAssembler.getCpp();
     cpp.add(super.getCpp());
     return cpp;
   }
   
   @Override
   public IMatrix getCuu() throws Exception {
-    IMatrix cuu = this.fa.getCuu();
+    IMatrix cuu = this.femAssembler.getCuu();
     cuu.add(super.getCuu());
     return cuu;
   }
@@ -146,77 +146,77 @@ public class CoupledSmoothedMeshfreeFemAssembler extends SmoothedMeshfreeAssembl
 **/
   @Override
   public IVector getFp() throws Exception {
-    IVector fp = this.fa.getFp();
+    IVector fp = this.femAssembler.getFp();
     fp.add(super.getFp());
     return fp;
   }
   
   @Override
   public IMatrix getIncrementalC() throws Exception {
-    IMatrix incC = this.fa.getIncrementalC();
+    IMatrix incC = this.femAssembler.getIncrementalC();
     incC.add(super.getIncrementalC());
     return incC;
   }
   
   @Override
   public IMatrix getIncrementalCpu() throws Exception {
-    IMatrix incCpu = this.fa.getIncrementalCpu();
+    IMatrix incCpu = this.femAssembler.getIncrementalCpu();
     incCpu.add(super.getIncrementalCpu());
     return incCpu;
   }
 
   @Override
   public IMatrix getIncrementalCup() throws Exception {
-    IMatrix incCup = this.fa.getIncrementalCup();
+    IMatrix incCup = this.femAssembler.getIncrementalCup();
     incCup.add(super.getIncrementalCup());
     return incCup;
   }
 
   @Override
   public IMatrix getIncrementalCpp() throws Exception {
-    IMatrix incCpp = this.fa.getIncrementalCpp();
+    IMatrix incCpp = this.femAssembler.getIncrementalCpp();
     incCpp.add(super.getIncrementalCpp());
     return incCpp;
   }
 
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    IMatrix incCuu = this.fa.getIncrementalCuu();
+    IMatrix incCuu = this.femAssembler.getIncrementalCuu();
     incCuu.add(super.getIncrementalCuu());
     return incCuu;
   }
   
   @Override
   public IMatrix getTotalC() throws Exception {
-    IMatrix totalC = this.fa.getTotalC();
+    IMatrix totalC = this.femAssembler.getTotalC();
     totalC.add(super.getTotalC());
     return totalC;
   }
   
   @Override
   public IMatrix getTotalCpu() throws Exception {
-    IMatrix totalCpu = this.fa.getTotalCpu();
+    IMatrix totalCpu = this.femAssembler.getTotalCpu();
     totalCpu.add(super.getTotalCpu());
     return totalCpu;
   }
 
   @Override
   public IMatrix getTotalCup() throws Exception {
-    IMatrix totalCup = this.fa.getTotalCup();
+    IMatrix totalCup = this.femAssembler.getTotalCup();
     totalCup.add(super.getTotalCup());
     return totalCup;
   }
 
   @Override
   public IMatrix getTotalCpp() throws Exception {
-    IMatrix totalCpp = this.fa.getTotalCpp();
+    IMatrix totalCpp = this.femAssembler.getTotalCpp();
     totalCpp.add(super.getTotalCpp());
     return totalCpp;
   }
 
   @Override
   public IMatrix getTotalCuu() throws Exception {
-    IMatrix totalCuu = this.fa.getTotalCuu();
+    IMatrix totalCuu = this.femAssembler.getTotalCuu();
     totalCuu.add(super.getTotalCuu());
     return totalCuu;
   }
@@ -224,9 +224,17 @@ public class CoupledSmoothedMeshfreeFemAssembler extends SmoothedMeshfreeAssembl
   @Override
   public void init() {
     super.init();
-    this.fa.setModel(this.getModel());
-    this.fa.setSizeOfX(this.getSizeOfX());
-    this.fa.setSizeOfXp(this.getSizeOfXp());
-    this.fa.setSizeOfXu(this.getSizeOfXu());
+    this.femAssembler.setModel(this.getModel());
+    this.femAssembler.setSizeOfX(this.getSizeOfX());
+    this.femAssembler.setSizeOfXp(this.getSizeOfXp());
+    this.femAssembler.setSizeOfXu(this.getSizeOfXu());
+  }
+
+  public FemAssembler getFemAssembler() {
+    return femAssembler;
+  }
+
+  public void setFemAssembler(FemAssembler femAssembler) {
+    this.femAssembler = femAssembler;
   }
 }

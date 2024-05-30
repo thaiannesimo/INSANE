@@ -31,7 +31,9 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
+import br.ufmg.dees.insane.util.notifications.EventNotifier;
 
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -48,6 +50,9 @@ public abstract class Solution extends Observable {
   private SolverType LocalSolverType;
   private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
+  
+  /** Instance who mail events to the classes who listen to this one. */
+  protected EventNotifier eventNotifier = new EventNotifier(this);
 
 
   /**
@@ -85,6 +90,7 @@ public abstract class Solution extends Observable {
    * @return the restraintCombination
    */
   public abstract ValueCombination getRestraintCombination();
+  
 
   /**
    * Sets LoadCombination.
@@ -171,6 +177,14 @@ public abstract class Solution extends Observable {
   public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
+  
+  /**
+   * Sets solver type.
+   * @param solverType solverType
+   */
+  public void setSolverType(int solverType) {
+    this.solverType = SolverType.getSolverTypeFromNumber(solverType);
+  }
 
   /**
    * Returns GlobalSolverType.
@@ -236,6 +250,11 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
+  /**
+   * Returns an int identifying the sequential number of the solved file.
+   */
+  public abstract int getOutputSeqNumber();
+  
 
   /** Assembler Factory class.
    * @author gabriela
@@ -284,4 +303,22 @@ public abstract class Solution extends Observable {
       }
     }
   }
+  
+  // HM
+
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(arg);
+  }
+  
+  public void addPropertyChangeListener(PropertyChangeListener pcl) {
+    eventNotifier.addPropertyChangeListener(pcl);
+  }
+  
+  /**
+   * Returns a string identifying the type of the solution.
+   */
+  public abstract String getOutputFileIdentifier();
+  
 }

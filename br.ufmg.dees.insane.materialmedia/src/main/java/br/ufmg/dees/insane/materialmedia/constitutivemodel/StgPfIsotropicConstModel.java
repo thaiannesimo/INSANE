@@ -40,6 +40,12 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
   }
   
   @Override
+  public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    IMatrix c = this.mountCt(am, mat, cv);
+    return c;
+  }
+  
+  @Override
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, e);
     

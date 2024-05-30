@@ -193,7 +193,7 @@ public class Triangular extends ParametricElement {
       representation.setAnalysisModel(this.getAnalysisModel());
       representation.setCm(this.getConstitutiveModel());
       (this.getDegenerations().get(k - 1)).setRepresentation(representation);
-      (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+      (this.getDegenerations().get(k - 1)).setLabel("ELM-" + this.getLabel() + ";IP-" + k);
       k++;
     }
   }

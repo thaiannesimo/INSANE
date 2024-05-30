@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssemb
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.PhaseFieldMeshfreeAssembler;
@@ -46,6 +48,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearMeshfree;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -81,6 +84,11 @@ public class MeshfreeSolverClass implements Runnable {
 
   @Override
   public void run() {
+    
+    System.out.println("----------------------------------------------------");
+    System.out.println("Total time of processing.");
+    System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
 
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
 
@@ -89,12 +97,25 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       Assembler a = null;
       if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
-        } else {
-          a = new CoupledSmoothedMeshfreeFemAssembler();
-        }
-        
+        if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPimPressureLoad) {
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse();
+          } else {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssembler();
+          }
+        } else if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssemblerSparse();
+          } else {
+            a = new PhaseFieldCoupledSmoothedMeshfreeFemAssembler();
+          }
+        } else {        
+          if (dmP.getSolution().getSolverType().getIndex() == 200) {
+            a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
+          } else {
+            a = new CoupledSmoothedMeshfreeFemAssembler();
+          }         
+        }       
       } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (this.dmP.getDiscreteModel().getProblemDriver() instanceof PhaseFieldPhysicallyNonLinearSmoothedPim) {
           if (dmP.getSolution().getSolverType().getIndex() == 200) {
@@ -109,12 +130,6 @@ public class MeshfreeSolverClass implements Runnable {
             a = new SmoothedMeshfreeAssembler();
           }          
         }
-     // } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
-       // if (dmP.getSolution().getSolverType().getIndex() == 200) {
-       //   a = new SmoothedMeshfreeAssemblerSparse();
-        //} else {
-        //  a = new SmoothedMeshfreeAssembler();
-        //}
       } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new CoupledMeshfreeFemAssemblerSparse();
@@ -164,6 +179,10 @@ public class MeshfreeSolverClass implements Runnable {
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
+    
+    long endTimeTot = System.currentTimeMillis();
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
 
   }
 

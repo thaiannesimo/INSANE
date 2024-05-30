@@ -48,6 +48,8 @@ public class WorkControl  extends IterativeStrategyAdapter  implements Iterative
   private int q = 1;
 
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  
+  protected LoadFactorChange loadFactorChange = new LoadFactorChange(false);
 
   /**
    * Constructor method.
@@ -137,6 +139,14 @@ public class WorkControl  extends IterativeStrategyAdapter  implements Iterative
     }
 
     return min;
+  }
+  
+  public LoadFactorChange getLoadFactorChange() {
+    return loadFactorChange;
+  }
+  
+  public void setLoadFactorChange(LoadFactorChange loadFactorChange) {
+    this.loadFactorChange = loadFactorChange;
   }
 
 }

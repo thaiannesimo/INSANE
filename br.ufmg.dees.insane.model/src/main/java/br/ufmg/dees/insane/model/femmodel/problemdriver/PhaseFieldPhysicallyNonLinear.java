@@ -138,7 +138,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * @return
    * @throws Exception
    */
-  private IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
+  public IVector calculatesPfGradients(Element e, Degeneration dgn, AnalysisModel am) throws Exception {
     Representation repr = dgn.getRepresentation();
     Shape shp = e.getShape();
     IMatrix c = e.getCartesianNodalCoordsMatrix();
@@ -157,7 +157,7 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * 
    * @return state variables array
    */
-  private double[] getAdditionalStateVariables(Element e) {
+  public double[] getAdditionalStateVariables(Element e) {
     double[] elmNodeStateVariables = new double[e.getIncidence().size()];
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
     int k = 0;
@@ -178,13 +178,49 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
    * for a 3D analysis.
    * @return The reduced phase field gradient [phi_x phi_y] or [phi_x phi_y phi_z]
    */
-  private IVector getReducedPhaseFieldGradient(AnalysisModel am, IVector e) {
+  public IVector getReducedPhaseFieldGradient(AnalysisModel am, IVector e) {
     int dim = am.getDominion();
     IVector nablaPhi = new IVector(dim);
     for (int i=0; i<dim; i++) {
       nablaPhi.setElement(i, e.getElement(i+1));
     }
     return nablaPhi;
+  }
+  
+  
+ public IVector getElementSelfWeigth(Element e) throws Exception {
+    
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    Shape shape = e.getShape();
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    IVector eSW = new IVector(e.getNumberOfDegreesOfFreedom());
+    
+    while (gns.hasNext()) {
+
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      
+      IVector dirX = shapeFunction.scale2(0);
+      IVector dirY = shapeFunction.scale2(-1);
+      IVector dirXY = new IVector(dirX.getSize() + dirY.getSize());
+      
+      for (int i = 0; i < shapeFunction.getSize(); i++) {
+         dirXY.setElement(2*i, dirX.getElement(i));
+         dirXY.setElement(2*i+1, dirY.getElement(i));
+      }
+      
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        dirXY.scale(intFactor * weight * jac * coeff); //taking into account the thickness (volume integral)
+        eSW.add(dirXY);
+    }
+      eSW.scale(23520);
+      return eSW;
   }
   
 }

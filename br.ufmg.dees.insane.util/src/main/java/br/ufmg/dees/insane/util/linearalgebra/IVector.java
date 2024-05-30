@@ -36,8 +36,8 @@ import java.util.Map;
  * A double precision, general, dynamically-resizable, one-dimensional vector
  * class. Index numbering begins with zero
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes
- * @since May 2004, last modified November 2008
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes, Samir Saliba
+ * @since May 2004, last modified December 2020
  */
 public class IVector implements Serializable, Cloneable {
 
@@ -990,6 +990,29 @@ public class IVector implements Serializable, Cloneable {
     return m;
   }
 
+  /**
+   * Places the vector values into this square matrix.
+   * 
+   * @return The square matrix containing the vector (but not modified)
+   */
+  public final IMatrix toMatrixByRow() {
+    if (this.size % Math.sqrt(this.size) == 0.0) {
+      int n = (int) Math.sqrt(this.size);
+      IMatrix m = new IMatrix(n, n);
+      int k = 0;
+      for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+          m.setElement(i, j, this.getElement(k));
+          k++;
+        }
+      }
+      return m;
+    } else {
+      throw (new MismatchedSizeException());
+    }
+  }
+  
+  
   /**
    * Places the vector values into a array of doubles.
    * 
