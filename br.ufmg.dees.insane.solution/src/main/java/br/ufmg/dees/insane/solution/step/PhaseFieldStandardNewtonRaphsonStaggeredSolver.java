@@ -206,6 +206,14 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     
     for (int i = 0; i < numMaxIterations; i++) {
+      
+      //RVE analysis for multiscale models
+      //at the beginning of each iteration following full Newton method presented by
+      //Bharali et. al(2021) - Computational homogenisation of phase-field fracture
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();
+      
       //Converge displacement
       this.convergeDisplacements();
       if (!convResultDisp) {

@@ -264,11 +264,23 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
     for (Element element : macroModel.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
+        
+        Model clone = ((FemModel) microModel).cloneModel();
+
         String key = dg.getLabel();
-        dataManager.setMicroscaleModel(key, microModel);
+        dataManager.setMicroscaleModel(key, clone);
       }
     }
 
+  }
+  
+
+  public void setInitialConstitutiveMatrix() {
+    // TODO Auto-generated method stub
+    //a ideia aqui é setar os tensores constitutivos iniciais de cada RVE nos pontos de Gauss
+    //correspondentes através da 'key'
+    // pensei que as degenerações da macro poderiam ser do tipo 'microscale' or 'RVE', que extenderiam
+    //a prescribed degeneration
   }
 
 }

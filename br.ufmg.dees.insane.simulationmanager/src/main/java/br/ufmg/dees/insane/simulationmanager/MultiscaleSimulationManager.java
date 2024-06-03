@@ -2,7 +2,9 @@ package br.ufmg.dees.insane.simulationmanager;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.Setuper;
@@ -53,6 +55,16 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     return  (SinglePhysicsMultiscaleSetuper) setuper;
   }
   
+  public void setUpMicro(Solution microSolution) {
+    for (Element element : dataManager.getModel().getElementsList()) {
+      for (Degeneration dg : element.getDegenerations()) {
+        String key = dg.getLabel();
+        this.setuper.setUpAssembler(dataManager.getModel(key), microSolution);
+        this.dataManager.setAssembler(microSolution.getAssembler());
+      }
+    }   
+  }
+  
   @Override
   public void update(Observable o, Object arg) {
     if (o instanceof Model) {
@@ -62,7 +74,14 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } else {
         fileSeq++;
       }
-    } else if(((StaticEquilibriumPath)o).getStep().getConvergence()) {
+    } else if(o instanceof Solution) {
+      
+        //setar deformações como deslocamentos no contorno do micromodelo
+        //setar phase field e nabla_phi no contorno do micromodelo
+        //rodar micromodelos
+        //criar modelo da macroescala, estudar physically nonlinear, multiscale degeneration
+        //setar os valores no modelo constitutivo da macroescala (tensão, Cuu, phase-field dual terms)
+
         ((SinglePhysicsMultiscaleSetuper) setuper).downscale();
         IVector resp = ((SinglePhysicsMultiscaleSetuper) setuper).HomogenizeRVEVector(this.dataManager.getModel(), PhaseFieldStaggeredConstitutiveModel.STRAINS);
         ArrayList<Node> boundary = ((SinglePhysicsMultiscaleSetuper) setuper).getBoundaryNodes(this.dataManager.getModel());

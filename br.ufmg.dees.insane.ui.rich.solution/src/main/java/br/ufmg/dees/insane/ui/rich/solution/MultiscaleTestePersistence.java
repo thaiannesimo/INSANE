@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
+import br.ufmg.dees.insane.solution.Solution;
 
 import java.io.File;
 
@@ -12,11 +13,15 @@ import org.apache.axiom.om.OMElement;
 public class MultiscaleTestePersistence {
   
   protected static OMElement elementRoot;
+  
+  protected Solution microSolution;
 
   static final String MICROSCALE_PATH = "C:\\temp\\Microscale_FD.xml";
   static final String MACROSCALE_PATH = "C:\\temp\\Macroscale_FD.xml";
 
   public static void main(String[] args) throws Exception {
+    
+    MultiscaleTestePersistence multiscaleP = new MultiscaleTestePersistence();
 
     PersistenceAsXml p = new PersistenceAsXml();
 
@@ -35,13 +40,17 @@ public class MultiscaleTestePersistence {
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
       sm.addObserver(p);
       
-      Model microModel = getMicroscaleModel();
+      Model microModel = multiscaleP.getMicroscaleModel();
       
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();
       
       sm.setUp();
       
       setuper.setMicroscaleModels(sm.getDataManager(), microModel);
+      
+      sm.setUpMicro(multiscaleP.microSolution);
+      
+      setuper.setInitialConstitutiveMatrix();
       
       sm.solveCombinations();
 
@@ -52,7 +61,8 @@ public class MultiscaleTestePersistence {
 
   }
 
-  private static Model getMicroscaleModel() throws Exception {
+  
+  private Model getMicroscaleModel() throws Exception {
 
     PersistenceAsXml p = new PersistenceAsXml();
 
@@ -72,6 +82,8 @@ public class MultiscaleTestePersistence {
     p.fillMaterialsListFromFile(MICROSCALE_PATH);
     p.fillDegenerationListFromFile(MICROSCALE_PATH);
     p.fillElementsListFromFile(MICROSCALE_PATH);
+
+    this.microSolution = p.getSolution();
 
     return p.getModel();
 

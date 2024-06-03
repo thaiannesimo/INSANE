@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
-
+import java.io.*;
 /**
  * A class representing a FEM model.
  * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara, Samir Saliba
@@ -44,6 +44,27 @@ public class FemModel extends Model implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  public FemModel cloneModel() {
+    try {
+        // Serialize the object
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        ObjectOutputStream oos = new ObjectOutputStream(bos);
+        oos.writeObject(this);
+        oos.flush();
+        oos.close();
+        bos.close();
+
+        // Deserialize the object
+        ByteArrayInputStream bis = new ByteArrayInputStream(bos.toByteArray());
+        ObjectInputStream ois = new ObjectInputStream(bis);
+        return (FemModel) ois.readObject();
+    } catch (IOException | ClassNotFoundException e) {
+        e.printStackTrace();
+        return null;
+    }
+  }
+  
+  
   @Override
   public void init() {
     this.initKeys();
