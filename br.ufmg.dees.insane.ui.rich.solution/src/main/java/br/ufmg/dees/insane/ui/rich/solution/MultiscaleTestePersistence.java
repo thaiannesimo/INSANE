@@ -44,12 +44,16 @@ public class MultiscaleTestePersistence {
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();
       sm.setUp();
       
-      HashMap<String,Model> microModels = getMicroscaleModels(sm.getDataManager());
-      setuper.setMicroscaleModels(sm.getDataManager(), microModels);
+//      HashMap<String,Model> microModels = getMicroscaleModels(sm.getDataManager());
+//      setuper.setMicroscaleModels(sm.getDataManager(), microModels);
       
-      sm.setUpMicro(p.getSolution());
       
-      setuper.setInitialConstitutiveMatrix();
+      Pair<HashMap<String,Model>,HashMap<String,Solution>> microModelsSolution = getMicroscaleModelsAndSolutions(sm.getDataManager());
+      setuper.setMicroscaleModels(sm.getDataManager(), microModelsSolution.getFirst());
+      setuper.setMicroscaleSolutions(sm, microModelsSolution.getSecond());
+        
+    
+      sm.setUpMicro();
       
       sm.solveCombinations();
 
@@ -59,20 +63,8 @@ public class MultiscaleTestePersistence {
     }
 
   }
-
-  private static HashMap<String,Model> getMicroscaleModels(MultiscaleDataManager dm) throws Exception {
-    HashMap<String,Model> map = new HashMap<String,Model>();
-    for(Element e : dm.getModel().getElementsList()) {
-      for(Degeneration dg : e.getDegenerations()) {
-        String label = dg.getLabel();
-        Model model = getMicroscaleModel();
-        map.put(label, model);
-      }
-    }
-    return map;
-  }
   
-  private static Model getMicroscaleModel() throws Exception {
+  private static Pair<Model, Solution> getMicroscaleModelAndSolution() throws Exception {
 
     PersistenceAsXml p = new PersistenceAsXml();
 
@@ -93,7 +85,59 @@ public class MultiscaleTestePersistence {
     p.fillDegenerationListFromFile(MICROSCALE_PATH);
     p.fillElementsListFromFile(MICROSCALE_PATH);
 
-    return p.getModel();
+    return new Pair<Model, Solution>(p.getModel(), p.getSolution());
   }
+  
+  private static Pair<HashMap<String,Model>,HashMap<String,Solution>> getMicroscaleModelsAndSolutions(MultiscaleDataManager dm) throws Exception {
+    HashMap<String,Model> modelMap = new HashMap<String,Model>();
+    HashMap<String,Solution> solutionMap = new HashMap<String,Solution>();
+    for(Element e : dm.getModel().getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        String label = dg.getLabel();
+        Pair<Model, Solution> ms= getMicroscaleModelAndSolution();
+        modelMap.put(label, ms.getFirst());
+        solutionMap.put(label, ms.getSecond());
+      }
+    }
+    return new Pair<HashMap<String,Model>,HashMap<String,Solution>> (modelMap,solutionMap);
+  }
+
+
+  
+//  private static HashMap<String,Model> getMicroscaleModels(MultiscaleDataManager dm) throws Exception {
+//    HashMap<String,Model> map = new HashMap<String,Model>();
+//    for(Element e : dm.getModel().getElementsList()) {
+//      for(Degeneration dg : e.getDegenerations()) {
+//        String label = dg.getLabel();
+//        Model model = getMicroscaleModel();
+//        map.put(label, model);
+//      }
+//    }
+//    return map;
+//  }
+//  
+//  private static Model getMicroscaleModel() throws Exception {
+//
+//    PersistenceAsXml p = new PersistenceAsXml();
+//
+//    // Getting input file
+//    File file = new File(MICROSCALE_PATH);
+//
+//    p.setPath(file.getParentFile().getAbsolutePath());
+//    p.setFileName(file.getName());
+//    
+//    elementRoot = p.readXmlFile(MICROSCALE_PATH);
+//    p.setElementRoot(elementRoot);
+//    p.fillModelFromFile(MICROSCALE_PATH);
+//    p.fillSolutionFromFile(MICROSCALE_PATH);
+//    p.fillProblemDriverFromFile(MICROSCALE_PATH);
+//    p.fillGlobalAnalysisModelFromFile(MICROSCALE_PATH);
+//    p.fillNodesListFromFile(MICROSCALE_PATH);
+//    p.fillMaterialsListFromFile(MICROSCALE_PATH);
+//    p.fillDegenerationListFromFile(MICROSCALE_PATH);
+//    p.fillElementsListFromFile(MICROSCALE_PATH);
+//
+//    return p.getModel();
+//  }
 
 }

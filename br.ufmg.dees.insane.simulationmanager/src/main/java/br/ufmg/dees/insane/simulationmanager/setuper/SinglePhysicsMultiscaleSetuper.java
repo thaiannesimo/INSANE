@@ -13,6 +13,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
+import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.boundarygetter.BoundaryGetter;
 import br.ufmg.dees.insane.solution.Solution;
@@ -26,6 +28,8 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
+
+  private static final long serialVersionUID = 1L;
 
   @Override
   protected void applyStateVarBoundaryCondition(Model model, StateVariableBoundaryConditionCombination svbcc, double time) {
@@ -199,63 +203,16 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * Springer, Vienna. https://doi.org/10.1007/978-3-7091-1625-8_1
    * 
    * @param microModel The microscale model.
-   * @return Constitutive matrix fluctuation.
+   * @param solution The solution.
+   * @return Homogenized constitutive matrix.
    * @throws Exception
    */
-  public IMatrix getHomogenizedConstitutiveMatrix(Model microModel) throws Exception  {
-    IMatrix integrating = new IMatrix(3,3);
-    integrating.setZero();    
-    double totalVolume = 0.0;
+  public IMatrix getHomogenizedConstitutiveMatrix(Model microModel, Solution solution) throws Exception  {
     
-    for(Element e : microModel.getElementsList()) {
-      totalVolume += e.getVolume();
-      Shape shape = e.getShape();
-      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-      AnalysisModel analysisModel = e.getAnalysisModel();
-      
-      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
-      while(iterator.hasNext()) {
-        Degeneration dg = iterator.next();
-        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
-        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        
-        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-        matrixB = dg.internalVariableOperatorModifier(matrixB);
-        
-        Material mat = dg.getMaterial();
-        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
-        IMatrix c = dg.getRepresentation().getCm().mountCt(analysisModel, mat, cv);
-        
-        // K matrix
-        IMatrix k = new IMatrix(matrixB.transpose3());
-        k.mul(c);
-        k.mul(matrixB);
-        k = k.inverseJama();
-        
-        // L matrix
-        IMatrix l = new IMatrix(c);
-        l.mul(matrixB);
-        
-        IMatrix aux = new IMatrix(l);
-        aux.mul(k);
-        aux.mul(l.transpose3());
-        aux.scale(-1.0);
-        
-        // Taylor counterpart
-        aux.add(c);
-        
-        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
-        double weight = dg.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        double coeff = e.getElmCoefficient();
-        aux.scale(weight * jac * intFactor * coeff);
-
-        integrating.add(aux);
-      }
-    }
-    return integrating.scale2(1.0 / totalVolume);
+    IMatrix F = getStiffnessMatrixFluctuation(microModel, solution);
+    IMatrix C = getTaylorHomogenizedConstitutiveMatrix(microModel);
+    return C.sub2(F);
+  
   }
   
   /**
@@ -266,8 +223,13 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * @throws Exception
    */
   public IMatrix getStiffnessMatrixFluctuation(Model microModel, Solution solution) throws Exception  {
+    
     IMatrix l = getReducedLMatrix(microModel, solution);
     IMatrix k = solution.getAssembler().getCuu();
+    
+    k = new IMatrix(k);
+    k = k.inverseJama();
+    
     IMatrix ans = new IMatrix(l);
     ans.transpose();
     ans.mul(k);
@@ -285,7 +247,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * Springer, Vienna. https://doi.org/10.1007/978-3-7091-1625-8_1
    * 
    * @param microModel The microscale model.
-   * @return Constitutive matrix fluctuation.
+   * @return Homogenized tangent constitutive matrix.
    * @throws Exception
    */
   public IMatrix getTaylorHomogenizedConstitutiveMatrix(Model microModel) throws Exception  {
@@ -331,11 +293,11 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
       Element element = elements.next();
       int[] redEquations = assembler.getElementEquations(element);
       IMatrix l = getElementLMatrix(element);
-      for (int i = 0; i < l.getNumCol(); i++) {
+      for (int i = 0; i < l.getNumRow(); i++) {
         int a = redEquations[i];
         if(a > 0) {
-          IVector v = l.getColumn(i);
-          reduced.setColumn(a, reduced.getColumn(a).add2(v));
+          IVector v = l.getRowInVectorForm(i);
+          reduced.setRow(a-1, reduced.getRowInVectorForm(a-1).add2(v));
         }
       }
     }
@@ -401,30 +363,41 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   /**
    * Set the models in the microscale.
    * @param dataManager The data manager.
-   * @param microModel The micromodel to be set.
+   * @param microModels The micromodels to be set.
    * @throws Exception
    */
-  public static void setMicroscaleModels(MultiscaleDataManager dataManager, HashMap<String, Model> microModel) throws Exception {
+  public static void setMicroscaleModels(MultiscaleDataManager dataManager, HashMap<String, Model> microModels) throws Exception {
 
     Model macroModel = dataManager.getModel();
 
     for (Element element : macroModel.getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
         String key = dg.getLabel();
-        Model model = microModel.get(key);
+        Model model = microModels.get(key);
         dataManager.setMicroscaleModel(key, model);
+        
       }
     }
 
   }
   
+  /**
+   * Set the solutions in the microscale.
+   * @param sm The multiscale simulation manager.
+   * @param microSolutions The microsolutions to be set.
+   * @throws Exception
+   */
+  public static void setMicroscaleSolutions(SimulationManager sm, HashMap<String, Solution> microSolutions) {
+    
+    Model macroModel = ((MultiscaleSimulationManager) sm).getDataManager().getModel();
 
-  public void setInitialConstitutiveMatrix() {
-    // TODO Auto-generated method stub
-    //a ideia aqui é setar os tensores constitutivos iniciais de cada RVE nos pontos de Gauss
-    //correspondentes através da 'key'
-    // pensei que as degenerações da macro poderiam ser do tipo 'microscale' or 'RVE', que extenderiam
-    //a prescribed degeneration
+    for (Element element : macroModel.getElementsList()) {
+      for (Degeneration dg : element.getDegenerations()) {
+        String key = dg.getLabel();
+        Solution solution = microSolutions.get(key);
+        sm.addSolution(key, solution);        
+      }
+    }
   }
 
 }

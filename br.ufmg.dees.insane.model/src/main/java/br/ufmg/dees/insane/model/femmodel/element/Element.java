@@ -2146,7 +2146,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     // Checking if element is 2D or 3D
     int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
     // 2D; intOrder = [x,x]
-    if (integrationOrder.length == 2) {
+    if (integrationOrder.length == 2 || integrationOrder.length == 1) {
       for (ElementNode elmNode : this.getIncidence()) {
         elmPts.add(elmNode.getPoint());
       }

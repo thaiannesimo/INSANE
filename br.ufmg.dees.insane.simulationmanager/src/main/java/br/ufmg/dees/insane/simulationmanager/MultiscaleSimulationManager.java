@@ -58,23 +58,23 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     return  (SinglePhysicsMultiscaleSetuper) setuper;
   }
   
-  public void setUpMicro(Solution microSolution) {
+  public void setUpMicro() {
     for (Element element : dataManager.getModel().getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
         String key = dg.getLabel();
         Model model = dataManager.getModel(key);
-        this.setuper.setUpAssembler(model, microSolution);
-        this.dataManager.setAssembler(microSolution.getAssembler());
-        initHomogenizedVariables(dg, model);
+        this.setuper.setUpAssembler(model, this.getSolution(key));
+        this.dataManager.setAssembler(this.getSolution(key).getAssembler());
+        initHomogenizedVariables(dg, model,this.getSolution(key));
       }
     }   
   }
   
-  private void initHomogenizedVariables(Degeneration dg, Model microModel) {
+  private void initHomogenizedVariables(Degeneration dg, Model microModel, Solution microSolution) {
     try {
       HashMap<Object,Object> cv = dg.getRepresentation().getConstitutiveVariables();
       SinglePhysicsMultiscaleSetuper setuper = this.getSetuper();
-      IMatrix c = setuper.getHomogenizedConstitutiveMatrix(microModel);
+      IMatrix c = setuper.getHomogenizedConstitutiveMatrix(microModel,microSolution);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, new IVector(microModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, 0.0);
