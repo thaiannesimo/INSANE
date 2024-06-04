@@ -299,7 +299,7 @@ public class MfreeAssembler extends FemAssembler {
    * @return The element's equations
    */
   // @Override
-  protected int[] getElementEquations(Element e) {
+  public int[] getElementEquations(Element e) {
     // private int[] getElementEquations(Element e) {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
     // If Element is a cell, loop over element's support domain.
