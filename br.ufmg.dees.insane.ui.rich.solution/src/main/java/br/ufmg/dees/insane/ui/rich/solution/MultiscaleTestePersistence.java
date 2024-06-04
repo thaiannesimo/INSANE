@@ -1,28 +1,29 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
+import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 
 import java.io.File;
+import java.util.HashMap;
 
 import org.apache.axiom.om.OMElement;
+import org.apache.commons.math3.util.Pair;
 
 public class MultiscaleTestePersistence {
   
   protected static OMElement elementRoot;
-  
-  protected Solution microSolution;
 
   static final String MICROSCALE_PATH = "C:\\temp\\Microscale_FD.xml";
   static final String MACROSCALE_PATH = "C:\\temp\\Macroscale_FD.xml";
 
   public static void main(String[] args) throws Exception {
     
-    MultiscaleTestePersistence multiscaleP = new MultiscaleTestePersistence();
-
     PersistenceAsXml p = new PersistenceAsXml();
 
     // Getting input file
@@ -40,15 +41,13 @@ public class MultiscaleTestePersistence {
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
       sm.addObserver(p);
       
-      Model microModel = multiscaleP.getMicroscaleModel();
-      
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();
-      
       sm.setUp();
       
-      setuper.setMicroscaleModels(sm.getDataManager(), microModel);
+      HashMap<String,Model> microModels = getMicroscaleModels(sm.getDataManager());
+      setuper.setMicroscaleModels(sm.getDataManager(), microModels);
       
-      sm.setUpMicro(multiscaleP.microSolution);
+      sm.setUpMicro(p.getSolution());
       
       setuper.setInitialConstitutiveMatrix();
       
@@ -61,8 +60,19 @@ public class MultiscaleTestePersistence {
 
   }
 
+  private static HashMap<String,Model> getMicroscaleModels(MultiscaleDataManager dm) throws Exception {
+    HashMap<String,Model> map = new HashMap<String,Model>();
+    for(Element e : dm.getModel().getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        String label = dg.getLabel();
+        Model model = getMicroscaleModel();
+        map.put(label, model);
+      }
+    }
+    return map;
+  }
   
-  private Model getMicroscaleModel() throws Exception {
+  private static Model getMicroscaleModel() throws Exception {
 
     PersistenceAsXml p = new PersistenceAsXml();
 
@@ -83,10 +93,7 @@ public class MultiscaleTestePersistence {
     p.fillDegenerationListFromFile(MICROSCALE_PATH);
     p.fillElementsListFromFile(MICROSCALE_PATH);
 
-    this.microSolution = p.getSolution();
-
     return p.getModel();
-
   }
 
 }

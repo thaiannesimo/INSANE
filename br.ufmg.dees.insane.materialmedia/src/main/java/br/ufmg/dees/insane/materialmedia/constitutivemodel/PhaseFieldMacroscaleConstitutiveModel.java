@@ -1,0 +1,25 @@
+package br.ufmg.dees.insane.materialmedia.constitutivemodel;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.EnergeticDegradationFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldlaws.GeometricCrackFunction;
+import br.ufmg.dees.insane.materialmedia.material.phasefieldmaterial.PhaseFieldGeneralMaterial;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.HashMap;
+
+/**
+ * This class represent the constitutive models for a Phase-Field macroscale analysis.
+ * @author Hugo Mouro Leão
+ * @since June, 2024
+ *
+ */
+public class PhaseFieldMacroscaleConstitutiveModel {
+  
+  public static final String CONSTITUTIVE_MATRIX = "CONSTITUTIVE_MATRIX";
+  public static final String STRESS = "STRESS";
+  public static final String DW_DPHI = "DW_DPHI";
+  public static final String DW_DNABLAPHI = "DW_DNABLAPHI";
+}

@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.simulationmanager;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -13,9 +14,11 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Observable;
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
@@ -59,10 +62,28 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     for (Element element : dataManager.getModel().getElementsList()) {
       for (Degeneration dg : element.getDegenerations()) {
         String key = dg.getLabel();
-        this.setuper.setUpAssembler(dataManager.getModel(key), microSolution);
+        Model model = dataManager.getModel(key);
+        this.setuper.setUpAssembler(model, microSolution);
         this.dataManager.setAssembler(microSolution.getAssembler());
+        initHomogenizedVariables(dg, model);
       }
     }   
+  }
+  
+  private void initHomogenizedVariables(Degeneration dg, Model microModel) {
+    try {
+      HashMap<Object,Object> cv = dg.getRepresentation().getConstitutiveVariables();
+      SinglePhysicsMultiscaleSetuper setuper = this.getSetuper();
+      IMatrix c = setuper.getHomogenizedConstitutiveMatrix(microModel);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, new IVector(microModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, 0.0);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, 0.0);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
   }
   
   @Override
