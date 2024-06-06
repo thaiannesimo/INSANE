@@ -103,9 +103,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         //criar modelo da macroescala, estudar physically nonlinear, multiscale degeneration
         //setar os valores no modelo constitutivo da macroescala (tensão, Cuu, phase-field dual terms)
 
-        ((SinglePhysicsMultiscaleSetuper) setuper).downscale();
-        IVector resp = ((SinglePhysicsMultiscaleSetuper) setuper).HomogenizeRVEVector(this.dataManager.getModel(), PhaseFieldStaggeredConstitutiveModel.STRAINS);
-        ArrayList<Node> boundary = ((SinglePhysicsMultiscaleSetuper) setuper).getBoundaryNodes(this.dataManager.getModel());
+        //((SinglePhysicsMultiscaleSetuper) setuper).downscale();
+        //IVector resp = ((SinglePhysicsMultiscaleSetuper) setuper).HomogenizeRVEVector(this.dataManager.getModel(), PhaseFieldStaggeredConstitutiveModel.STRAINS);
+        //ArrayList<Node> boundary = ((SinglePhysicsMultiscaleSetuper) setuper).getBoundaryNodes(this.dataManager.getModel());
         System.out.println("Passar informações para microescala");
         System.out.println("Convergir modelo da microescala");
         System.out.println("Passando informações para a macroescala");

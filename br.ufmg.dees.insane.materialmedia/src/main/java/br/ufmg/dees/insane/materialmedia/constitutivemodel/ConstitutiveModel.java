@@ -549,6 +549,9 @@ public abstract class ConstitutiveModel {
     if (SolidStgPfAmorConstModel.class.getSimpleName().equals(constModel) || constModel.equals("Solid_Stg_Pf_Amor")) {
       cm = new SolidStgPfAmorConstModel();
     }
+    if (PhaseFieldMacroscaleConstitutiveModel.class.getSimpleName().equals(constModel)) {
+      cm = new PhaseFieldMacroscaleConstitutiveModel();
+    }
     if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new MomentCurvatureConstitutiveModel();
     }

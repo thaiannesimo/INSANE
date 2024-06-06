@@ -16,10 +16,40 @@ import java.util.HashMap;
  * @since June, 2024
  *
  */
-public class PhaseFieldMacroscaleConstitutiveModel {
+public class PhaseFieldMacroscaleConstitutiveModel extends PhaseFieldStaggeredConstitutiveModel{
   
   public static final String CONSTITUTIVE_MATRIX = "CONSTITUTIVE_MATRIX";
   public static final String STRESS = "STRESS";
   public static final String DW_DPHI = "DW_DPHI";
   public static final String DW_DNABLAPHI = "DW_DNABLAPHI";
+  
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+
+  @Override
+  public void check(Material mat) throws MaterialNotValid {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public int getNumberOfPreviousVariables() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel a) {
+    // TODO Auto-generated method stub
+    return false;
+  }
+  
+  
 }

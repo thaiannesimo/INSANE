@@ -48,9 +48,9 @@ public class MultiscaleTestePersistence {
 //      setuper.setMicroscaleModels(sm.getDataManager(), microModels);
       
       
-      Pair<HashMap<String,Model>,HashMap<String,Solution>> microModelsSolution = getMicroscaleModelsAndSolutions(sm.getDataManager());
-      setuper.setMicroscaleModels(sm.getDataManager(), microModelsSolution.getFirst());
-      setuper.setMicroscaleSolutions(sm, microModelsSolution.getSecond());
+      Pair<HashMap<String,Model>,HashMap<String,Solution>> microModelsSolutions = getMicroscaleModelsAndSolutions(sm.getDataManager());
+      setuper.setMicroscaleModels(sm.getDataManager(), microModelsSolutions.getFirst());
+      setuper.setMicroscaleSolutions(sm, microModelsSolutions.getSecond());
         
     
       sm.setUpMicro();
