@@ -129,8 +129,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } else {
         fileSeq++;
       }
-    } else if(o instanceof StaticEquilibriumPath && 
-        ((PhaseFieldStandardNewtonRaphsonStaggeredSolver)(((StaticEquilibriumPath)o).getStep())).getBothConvergence()) {
+    } else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0) {
       downscale();
       
         //setar deformações como deslocamentos no contorno do micromodelo
