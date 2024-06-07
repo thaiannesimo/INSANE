@@ -10,10 +10,15 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
@@ -90,32 +95,45 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     Model macroModel = dm.getModel();
     for(Element e : macroModel.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
+        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+        IVector def = (IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRAINS);
+        
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
+        ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
+        IPoint3d center = dm.getModelCenter(dg.getLabel());
         
-        stp.applyBoundaryConditions(macroModel, solution, null, SETUPER, DATA_MANAGER);
+        for(Node node : boundary) {
+          NodalStateVariableBoundaryCondition bc = new NodalStateVariableBoundaryCondition();
+          BooleanPointValues bpv = new BooleanPointValues();
+          bpv.addPointValue(true);
+          bpv.addPointValue(true);
+          bpv.addPointValue(false);
+          
+          // Displacement
+          IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
+          DoublePointValues dpv = new DoublePointValues();
+          for(int i = 0; i < displacement.getSize(); i++) {
+            dpv.addPointValue(displacement.getElement(i));
+          }
+          
+          // Phase-Field
+          double phi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
+          double phiX = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_X);
+          double phiY = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_Y);
+          IVector nablaPhi = new IVector(2);
+          nablaPhi.setElement(0, phiX);
+          nablaPhi.setElement(1, phiY);
+          double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
+          
+          dpv.addPointValue(nodePhi);
+          
+          bc.setPrescribedValues(dpv);
+          bc.setAffectedDofs(bpv);
+        }
         
-//        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
-//        IVector def = (IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRAINS);
-//        double phi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
-//        double phiX = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_X);
-//        double phiY = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_Y);
-//        IVector nablaPhi = new IVector(2);
-//        nablaPhi.setElement(0, phiX);
-//        nablaPhi.setElement(1, phiY);
-//        IPoint3d center = dm.getModelCenter(dg.getLabel());
-//        for(Node node : dm.getBoundaryNodes(dg.getLabel())) {
-//          // Displacement
-//          IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
-//          PointValues nodeDisp = node.getNodeValues(Node.STATE_VARIABLE);
-//          for(int i = 0; i < displacement.getSize(); i++) {
-//            nodeDisp.setPointValueAsDouble(i, displacement.getElement(i));
-//          }
-//          
-//          // Phase-Field
-//          double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
-//          PointValues nodePf = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
-//          nodePf.setPointValueAsDouble(0, nodePhi);
-        //}
+        // Criar todas as condições de contorno e setar no modelo por essa função
+        //stp.applyBoundaryConditions(microModel, solution, null, SETUPER, DATA_MANAGER);
+        
       }
     }
   }
