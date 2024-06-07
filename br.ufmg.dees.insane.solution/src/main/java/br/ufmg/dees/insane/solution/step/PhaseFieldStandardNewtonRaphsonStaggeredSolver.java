@@ -392,5 +392,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     return fFi;
   }
   
+  public boolean getBothConvergence() {
+    return bothConvergence;
+  }
   
 }

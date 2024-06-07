@@ -1,21 +1,20 @@
 package br.ufmg.dees.insane.simulationmanager;
 
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
-import br.ufmg.dees.insane.simulationmanager.setuper.Setuper;
-import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsFemSetuper;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
-import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -83,7 +82,42 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
-    
+  }
+  
+  private void downscale() {
+    MultiscaleDataManager dm = this.getDataManager();
+    SinglePhysicsMultiscaleSetuper stp = this.getSetuper();
+    Model macroModel = dm.getModel();
+    for(Element e : macroModel.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model microModel = dm.getMicroscaleModel(dg.getLabel());
+        
+        stp.applyBoundaryConditions(macroModel, solution, null, SETUPER, DATA_MANAGER);
+        
+//        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+//        IVector def = (IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRAINS);
+//        double phi = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI);
+//        double phiX = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_X);
+//        double phiY = (double) cv.get(PhaseFieldMacroscaleConstitutiveModel.PHI_Y);
+//        IVector nablaPhi = new IVector(2);
+//        nablaPhi.setElement(0, phiX);
+//        nablaPhi.setElement(1, phiY);
+//        IPoint3d center = dm.getModelCenter(dg.getLabel());
+//        for(Node node : dm.getBoundaryNodes(dg.getLabel())) {
+//          // Displacement
+//          IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
+//          PointValues nodeDisp = node.getNodeValues(Node.STATE_VARIABLE);
+//          for(int i = 0; i < displacement.getSize(); i++) {
+//            nodeDisp.setPointValueAsDouble(i, displacement.getElement(i));
+//          }
+//          
+//          // Phase-Field
+//          double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
+//          PointValues nodePf = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
+//          nodePf.setPointValueAsDouble(0, nodePhi);
+        //}
+      }
+    }
   }
   
   @Override
@@ -95,7 +129,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } else {
         fileSeq++;
       }
-    } else if(o instanceof Solution) {
+    } else if(o instanceof StaticEquilibriumPath && 
+        ((PhaseFieldStandardNewtonRaphsonStaggeredSolver)(((StaticEquilibriumPath)o).getStep())).getBothConvergence()) {
+      downscale();
       
         //setar deformações como deslocamentos no contorno do micromodelo
         //setar phase field e nabla_phi no contorno do micromodelo

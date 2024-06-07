@@ -1,6 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -19,16 +19,16 @@ public class MultiscaleDegeneration extends PrescribedDegeneration {
     
     Representation repr = this.getRepresentation();
     HashMap<Object,Object> cv = repr.getConstitutiveVariables();
-    return ((IMatrix)cv.get("CONSTITUTIVE_MATRIX"));
+    return ((IMatrix)cv.get(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX));
     
   }
   
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-    
     Representation repr = this.getRepresentation();
     HashMap<Object,Object> cv = repr.getConstitutiveVariables();
-    return ((IVector)cv.get("STRESS"));
+    cv.put(PhaseFieldMacroscaleConstitutiveModel.STRAINS, v);
+    return ((IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRESS));
 
   }
   

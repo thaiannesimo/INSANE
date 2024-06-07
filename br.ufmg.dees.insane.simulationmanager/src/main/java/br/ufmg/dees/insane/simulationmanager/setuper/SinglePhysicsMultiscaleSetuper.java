@@ -181,7 +181,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * @param model The model.
    * @return Array list with the boundary nodes.
    */
-  public ArrayList<Node> getBoundaryNodes(Model model) {
+  public static ArrayList<Node> getBoundaryNodes(Model model) {
     BoundaryGetter bg = new BoundaryGetter();
     for(Element e : model.getElementsList()) {
       ArrayList<ElementLine> lines = e.getShape().getLines(e.getIncidence());
@@ -376,6 +376,11 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
         Model model = microModels.get(key);
         dataManager.setMicroscaleModel(key, model);
         
+        ArrayList<Node> bn = getBoundaryNodes(model);
+        dataManager.setBoundaryNodes(key, bn);
+        
+        IPoint3d center = getModelCenter(model);
+        dataManager.setModelCenter(key, center);
       }
     }
 
@@ -398,6 +403,12 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
         sm.addSolution(key, solution);        
       }
     }
+  }
+  
+  // Precisa melhorar esse método para achar o centróide
+  public static IPoint3d getModelCenter(Model model) {
+    IPoint3d point = new IPoint3d(0.5, 0.5);
+    return point;
   }
 
 }
