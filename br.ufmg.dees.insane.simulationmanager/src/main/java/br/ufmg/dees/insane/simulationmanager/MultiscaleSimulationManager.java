@@ -1,9 +1,11 @@
 package br.ufmg.dees.insane.simulationmanager;
 
+import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
@@ -12,6 +14,8 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -23,6 +27,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 import java.util.Observable;
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
@@ -101,13 +106,24 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
         IPoint3d center = dm.getModelCenter(dg.getLabel());
+        // Conditions
+        Conditions conditions = new Conditions();
+        
+        int aux = 1;
         
         for(Node node : boundary) {
+          // NodalStateVariableBoundaryCondition
           NodalStateVariableBoundaryCondition bc = new NodalStateVariableBoundaryCondition();
+          
+          bc.setLabel(Integer.toString(aux));
+          StringPointValues nd = new StringPointValues();
+          nd.addPointValue(node.getLabel());
+          bc.setEntitiesList(nd);
+   
           BooleanPointValues bpv = new BooleanPointValues();
           bpv.addPointValue(true);
           bpv.addPointValue(true);
-          bpv.addPointValue(false);
+          bpv.addPointValue(true);
           
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -129,13 +145,40 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           
           bc.setPrescribedValues(dpv);
           bc.setAffectedDofs(bpv);
+          
+          conditions.addStateVarBc(bc);
+          
+          aux = aux + 1 ;
         }
         
+        // StateVariableBoundaryConditionCombination
+        StateVariableBoundaryConditionCombination stateVarBcComb = new StateVariableBoundaryConditionCombination();
+        stateVarBcComb.setLabel("1");
+        stateVarBcComb.setConfictSolutionStrategy("COMBINE_STRATEGY");
+        
+        StateVariableBoundaryCondition stateVarBc;
+        
+        ListIterator<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs().listIterator();
+        
+        while(bcs.hasNext()) {
+          stateVarBc = bcs.next();
+          // StateVariableBoundaryConditionCase
+          StateVariableBoundaryConditionCase stateVarBcCase = new StateVariableBoundaryConditionCase();
+          stateVarBcCase.setStateVariableBoundaryCondition(stateVarBc);
+          stateVarBcCase.setIsIncremental(false);
+          stateVarBcCase.setScalarFunction(this.getDataManager().getModel().getScalarFunction("Function-1.0"));
+          stateVarBcComb.add(stateVarBcCase);
+        }
+        
+        conditions.addStateVarBcCombination(stateVarBcComb);
+
         // Criar todas as condições de contorno e setar no modelo por essa função
         //stp.applyBoundaryConditions(microModel, solution, null, SETUPER, DATA_MANAGER);
         
-      }
-    }
+        stp.applyStateVarBoundaryCondition(microModel, stateVarBcComb);
+        
+      } //end of macromodel degenerations (each dg has an associated micromodel)
+    } //end of macromodel elements
   }
   
   @Override

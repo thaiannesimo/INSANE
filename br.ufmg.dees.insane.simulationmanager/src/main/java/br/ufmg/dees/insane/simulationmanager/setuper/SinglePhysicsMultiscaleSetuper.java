@@ -51,14 +51,18 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     }
 
   }
-
-  @Override
-  public void applyInitialCondition(Model model, InitialConditionSet ics) {
-    // TODO Auto-generated method stub
+  
+  @Override 
+  public void applyStateVarBoundaryCondition(Model model, StateVariableBoundaryConditionCombination svbcc) {
+    if(model instanceof FemModel) {
+      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
+      setuper.applyStateVarBoundaryCondition(model, svbcc);
+    }
 
   }
 
-  public void downscale() {
+  @Override
+  public void applyInitialCondition(Model model, InitialConditionSet ics) {
     // TODO Auto-generated method stub
 
   }
@@ -150,11 +154,15 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    */
   public IVector getBoundaryDisplacement(AnalysisModel am, IVector e, IPoint3d boundaryPoint, IPoint3d referencePoint) {
     IMatrix eMatrix = am.getActiveInternalVariablesTensor(e);
+
+    IMatrix eMatrixRed = new IMatrix(2,2);
+    eMatrix.copySubMatrix(0, 0, 2, 2, 0, 0, eMatrixRed);
+
     IVector x = new IVector(am.getDominion());
     for(int i = 0; i < x.getSize(); i++) {
       x.setElement(i, boundaryPoint.getCoords()[i] - referencePoint.getCoords()[i]);
     }
-    IVector disp = eMatrix.mul(x);
+    IVector disp = eMatrixRed.mul(x);
     return disp;
   }
   
