@@ -1,17 +1,17 @@
 package br.ufmg.dees.insane.simulationmanager;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
@@ -21,14 +21,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
+
+
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
   
@@ -181,6 +181,35 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     } //end of macromodel elements
   }
   
+  private void runMicroscaleModels() {
+    MultiscaleDataManager dm = this.getDataManager();
+    Model model = dm.getModel();
+    for(Element e : model.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        String key = dg.getLabel();
+        StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
+        solveModel(solution);
+      }
+    }
+  }
+  
+  private void solveModel(StaticEquilibriumPath solution) {
+    try {
+      var step = solution.getStep();
+      step.setProportionalLoad(new IVector(step.getAssembler().getSizeOfXu()));
+      step.setConstantLoad(new IVector(step.getAssembler().getSizeOfXu()));
+      step.setIterativeStrategy(new LoadControl());
+      var st = ((StaticEquilibriumPath)this.getSolution()).getStep().getSolverType();
+      step.setSolverType(st);
+      step.getAssembler().setXp();
+      step.setConvType((byte)2);
+      step.execute();
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+  }
+  
   @Override
   public void update(Observable o, Object arg) {
     if (o instanceof Model) {
@@ -192,6 +221,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       }
     } else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0) {
       downscale();
+      runMicroscaleModels();
       
         //setar deformações como deslocamentos no contorno do micromodelo
         //setar phase field e nabla_phi no contorno do micromodelo

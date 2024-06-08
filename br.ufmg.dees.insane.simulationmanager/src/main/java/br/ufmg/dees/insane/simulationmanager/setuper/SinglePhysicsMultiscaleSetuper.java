@@ -415,7 +415,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   
   // Precisa melhorar esse método para achar o centróide
   public static IPoint3d getModelCenter(Model model) {
-    IPoint3d point = new IPoint3d(0.05, 0.05);
+    IPoint3d point = new IPoint3d(0.0, 0.0);
     return point;
   }
 
