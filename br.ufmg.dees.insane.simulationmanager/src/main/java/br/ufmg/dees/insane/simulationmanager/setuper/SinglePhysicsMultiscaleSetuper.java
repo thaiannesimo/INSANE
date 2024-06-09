@@ -73,7 +73,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * @param key The key of the value, in constitutive variables
    * @return The homogenized vector.
    */
-  public static IVector HomogenizeRVEVector(Model model, String key) {
+  public static IVector getHomogenizedRVEVector(Model model, String key) {
     int vectorSize = ((IVector) model.getElementsList().get(0).getDegenerations()
         .get(0).getRepresentation().getConstitutiveVariables(key)).getSize();
     IVector integrating = new IVector(vectorSize);
@@ -114,7 +114,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    * @param key The key of the value, in constitutive variables
    * @return The homogenized scalar.
    */
-  public static double HomogenizeRVEScalar(Model model, String key) {
+  public static double getHomogenizedRVEScalar(Model model, String key) {
     double integrating = 0.0;
     double totalVolume = 0.0;
     for(Element e : model.getElementsList()) {

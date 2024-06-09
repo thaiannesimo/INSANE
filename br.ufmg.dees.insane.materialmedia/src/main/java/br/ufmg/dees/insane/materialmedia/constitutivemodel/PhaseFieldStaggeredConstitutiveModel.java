@@ -30,6 +30,10 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
   
   public static final String PHI_Y = "PHI_Y";
   
+  public static final String STRESS = "STRESS";
+  public static final String DW_DPHI = "DW_DPHI";
+  public static final String DW_DNABLAPHI = "DW_DNABLAPHI";
+  
   public static boolean historicSolver;
     
   @Override
@@ -69,9 +73,26 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     double phi = e.getElement(0);
     double phix = e.getElement(1);
     double phiy = e.getElement(2);
+    
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
+    
+    double y = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y); 
+    double c0 = ((PhaseFieldGeneralMaterial) mat).getAlpha().getC0();
+    double l0 = mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+    double gc = mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+    GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+    EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+    double dwdphi = g.getFirstDerivative(phi) * y + alpha.getFirstDerivative(phi) * gc / (c0 * l0);
+    
+    IVector dwdnablaphi = new IVector(2);
+    dwdnablaphi.setElement(0, phix);
+    dwdnablaphi.setElement(1, phiy);
+    dwdnablaphi.scale(2 * gc * l0 / c0);
+    
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, dwdphi);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);
   }
   
   /**
@@ -102,6 +123,8 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     previous.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     previous.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
     
     cv.put(PhaseFieldStaggeredConstitutiveModel.STRAINS, new IVector(3));
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, 0.0);
@@ -109,6 +132,8 @@ public abstract class PhaseFieldStaggeredConstitutiveModel extends ConstitutiveM
     cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y, 0.0);
     cv.put(PhaseFieldStaggeredConstitutiveModel.Y_MAX, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DPHI, 0.0);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI, 0.0);
   }
   
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {

@@ -80,6 +80,9 @@ public class StgPfIsotropicConstModel extends PhaseFieldStaggeredConstitutiveMod
     
     IMatrix cs = this.mountCs(am, mat, cv);
     IVector s = cs.mul(e);
+    
+    cv.put(PhaseFieldStaggeredConstitutiveModel.STRESS, s);
+    
     return s;
   }
   
