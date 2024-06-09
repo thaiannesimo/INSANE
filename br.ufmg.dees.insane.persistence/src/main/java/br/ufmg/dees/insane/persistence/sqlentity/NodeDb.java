@@ -3,8 +3,6 @@ package br.ufmg.dees.insane.persistence.sqlentity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-<<<<<<< HEAD
-=======
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
@@ -14,7 +12,6 @@ import jakarta.persistence.Table;
  * @since October 2023
  *
  */
->>>>>>> refs/remotes/origin/PhaseFieldMultiscaleModeling
 
 @Entity
 @Table(name="tblNodes",

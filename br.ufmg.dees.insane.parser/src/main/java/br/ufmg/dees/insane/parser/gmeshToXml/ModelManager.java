@@ -165,7 +165,7 @@ public class ModelManager {
 	 */
 	private void fillGmshPoints(BufferedReader br) {
 		try {
-
+			int cont = 0;
 			GmshPoint[] gmshPoints = gmshModel.getPoints();
 			for (int i = 0; i < gmshPoints.length; i++) {
 				String[] split;
@@ -180,7 +180,8 @@ public class ModelManager {
 					pn[j] = gmshModel.getPhysicalNameByTag(physicalTag);
 				}
 				GmshPoint p = new GmshPoint(tag, x, y, z, pn);
-				gmshPoints[tag - 1] = p;
+				gmshPoints[cont] = p;
+				cont +=1;
 			}
 
 		} catch (IOException e) {
@@ -215,10 +216,12 @@ public class ModelManager {
 				GmshPoint[] p = new GmshPoint[Integer.parseInt(split[8 + pn.length])];
 				for (int j = 0; j < p.length; j++) {
 					int pointTag = Math.abs(Integer.parseInt(split[9 + pn.length + j]));
-					p[j] = gmshModel.getPoint(pointTag - 1);
+					//p[j] = gmshModel.getPoint(pointTag - 1);
+					p[j] = gmshModel.getPoint(j);
 				}
 				GmshCurve c = new GmshCurve(tag, minX, minY, minZ, maxX, maxY, maxZ, p, pn);
-				gmshCurves[tag - 1] = c;
+				//gmshCurves[tag - 1] = c;
+				gmshCurves[i] = c;
 			}
 
 		} catch (IOException e) {

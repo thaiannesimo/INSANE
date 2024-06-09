@@ -40,7 +40,7 @@ public class RVE {
   private double characteristicSpacingBetweenAggregates;
   private double matrixMeshSize;
   private double particleMeshSize;
-  private double itzParticleMeshSize;
+  private double itzMeshSize;
   private double itzThickness;
   private double evrSizeFactor;
   private HashMap<String, Double> spEVR;
@@ -64,6 +64,7 @@ public class RVE {
   private double evr_size;
   private double evr_xcg;
   private double evr_yxg;
+  private boolean itz;
   
   /**
    * The Constructor method for this class.
@@ -79,54 +80,6 @@ public class RVE {
   
   /**
    * @param size
-   * @param minAggregateSize
-   * @param maxAggregateSize
-   * @param fullerExp
-   * @param particleFraction
-   * @param distributionFactor
-   * @param particleType
-   * @param distributionType
-   */
-  public RVE(double size, double minAggregateSize, double maxAggregateSize, double fullerExp,
-      double particleFraction, double distributionFactor, String particleType, String distributionType) {
-    
-    super();
-    this.size = size;
-    this.minAggregateSizeCurve = minAggregateSize;
-    this.maxAggregateSizeCurve = maxAggregateSize;
-    this.fullerExp = fullerExp;
-    this.particleFraction = particleFraction;
-    this.distributionFactor = distributionFactor;
-    this.particleType = particleType;
-    this.distributionType = distributionType;
-    this.aggregateDegeneration = "Aggregate";
-    this.matrixDegeneration = "Matrix";
-    
-    pg = new ParticleGenerator();
-    heds =this.getHead(size);
-    
-    pg.setMinSieveSize(minAggregateSize);
-    pg.setMaxSieveSize(maxAggregateSize);
-    pg.setDistributionType(distributionType);
-    pg.setParticleType(particleType);
-    pg.setFullerExp(fullerExp);
-    pg.setDistributionFactor(distributionFactor);
-    pg.setParticleFraction(particleFraction);
-    pg.setHalfEdgeDataStructure(heds);
-    
-    pg.init();
-    updateSpacingBetweenAggregates();
-    matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
-    particleMeshSize = this.characteristicSpacingBetweenAggregates/3;
-    double t = (1 + distributionFactor) * minAggregateSize*0.5;
-    setItzParticleMeshSize(t/6);
-    setItzThickness(t/2);
-    
-  }
-
-
-  /**
-   * @param size
    * @param minAggregateSizeCurve
    * @param maxAggregateSize
    * @param fullerExp
@@ -136,12 +89,14 @@ public class RVE {
    * @param distributionType
    */
 
-  public RVE(double size, double evrSizeFactor, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
+  public RVE(double size, double evrSizeFactor, boolean transitionZone, ArrayList<Double> sieves, ArrayList<Double> passingPercentage, 
       double particleFraction, double distributionFactor, String particleType) {
     
     super();
+   
     this.size = size;
     this.evrSizeFactor = evrSizeFactor;
+    this.itz = transitionZone;
     this.minAggregateSizeCurve = sieves.get(0);
     this.maxAggregateSizeCurve = sieves.get(sieves.size()-1);
     this.particleFraction = particleFraction;
@@ -193,10 +148,10 @@ public class RVE {
     
     updateSpacingBetweenAggregates();
     
-    double t = ((distributionFactor) *((this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5)*0.5)*0.95*0.5;
+    double t = ((distributionFactor) *(this.minAggregateSizeCurve*0.5)*0.95*0.5);
     matrixMeshSize = this.characteristicSpacingBetweenAggregates/3;
-    particleMeshSize = t;
-    setItzParticleMeshSize(t/8);
+    particleMeshSize = (this.minAggregateSizeCurve+this.maxAggregateSizeCurve)*0.5/5;
+    setItzMeshSize(t/4);
     setItzThickness(t);
     
   }
@@ -1107,13 +1062,13 @@ public class RVE {
   }
 
 
-  public double getItzParticleMeshSize() {
-    return itzParticleMeshSize;
+  public double getItzMeshSize() {
+    return itzMeshSize;
   }
 
 
-  public void setItzParticleMeshSize(double itzParticleMeshSize) {
-    this.itzParticleMeshSize = itzParticleMeshSize;
+  public void setItzMeshSize(double itzMeshSize) {
+    this.itzMeshSize = itzMeshSize;
   }
 
 
@@ -1125,5 +1080,15 @@ public class RVE {
   public void setItzThickness(double itzThickness) {
     this.itzThickness = itzThickness;
   }
+
+
+public boolean transitionZone() {
+	return itz;
+}
+
+
+public void transitionZone(boolean itz) {
+	this.itz = itz;
+}
 }
 

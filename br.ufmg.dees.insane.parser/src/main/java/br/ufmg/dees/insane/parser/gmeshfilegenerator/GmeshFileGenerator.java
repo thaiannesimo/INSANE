@@ -40,17 +40,37 @@ public class GmeshFileGenerator {
       Date date = new Date(System.currentTimeMillis());
       String text = "// Gmsh project created on " + formatter.format(date) + "\n";
       fileWriter.append(text);
-      fileWriter.append("SetFactory(\"OpenCASCADE\");\n");
+      fileWriter.append("SetFactory(\"OpenCASCADE\");\n \n");
       
+      // Defining the initial variables of the script
+      fileWriter.append("//Defining Model Variables;\n");
+      fileWriter.append("itz_t = " + rve.getItzThickness() + "; ");
+      fileWriter.append("dmed = " + (rve.getMaxAggregateSize()+rve.getMinAggregateSize())*0.5+ "; \n");
+      fileWriter.append("l_evr = " + rve.getEvr_size()+ "; ");
+      fileWriter.append("mesh_itz = " + rve.getItzMeshSize()+ "; \n"); 
+      fileWriter.append("mesh_p = dmed/" + Double.toString(5)+ "; ");
+      fileWriter.append("mesh_m = l_evr/" + Double.toString(5)+ "; \n \n");
+      
+      // Insertion of geometric elements
       insertParticles(rve, fileWriter);
       insertParticlesITZ(rve, fileWriter);
-      insertBoundary(rve, fileWriter);               
+      insertBoundary(rve, fileWriter);
+      
+      // Definition of element sizes
+      
+      
+      // Insertion of physical groups
       insertPhysicalGroupSurface(rve.getAgregatesIdList(),fileWriter, tagDegAgregate);
       insertPhysicalGroupSurface(rve.getItzIdList(), fileWriter, tagDegItz);
       insertPhysicalGroupSurface(Integer.toString(rve.getNumberOfParticles()*2+1), fileWriter, tagDegMatrix);
       
       insertPhysicalGroupBoundaryConditions(fileWriter, rve, test);
       insertPhysicalGroupEVRLoad(fileWriter, rve, test, setup);
+      
+      fileWriter.append("Mesh.MeshSizeExtendFromBoundary =" +  0 + "; \n");
+      fileWriter.append("Mesh.MeshSizeFromPoints =" + 0 + ";\n");
+      fileWriter.append("Mesh.MeshSizeFromCurvature =" + 0 + "; \n");
+      fileWriter.append("Mesh.Algorithm ="+ 5 + ";");
       
       // Closing the file writer
       fileWriter.flush();
@@ -364,10 +384,11 @@ public class GmeshFileGenerator {
       
       ArrayList<Particle> particles = rve.getParticleList();
       double particleMeshSize = rve.getParticleMeshSize();
-          
+      fileWriter.append("//Inserting particles \n");
+      
       for (int i = 0; i<particles.size(); i++) {
         Particle particle = particles.get(i);
-        fileWriter.append("//+ \n");
+        
         int particleLabel = i+1;
         particle.setLabel(particleLabel);
         
@@ -378,25 +399,66 @@ public class GmeshFileGenerator {
         
         String text = "Circle(" + particleLabel + ") = {" + xc + ", " + yc + ", " + zc + ", " + radius + ", 0, 2*Pi};\n";
         fileWriter.append(text);
-        fileWriter.append("//+ \n");
         
         text = "Curve Loop(" + particleLabel + ") = {" + particleLabel + "};\n";
         fileWriter.append(text);
-        fileWriter.append("//+ \n");
         
-        text = "Plane Surface(" + particleLabel + ") = {" + particleLabel + "};\n";
+        text = "Plane Surface(" + particleLabel + ") = {" + particleLabel + "};\n \n";
         fileWriter.append(text);
       }
+      fileWriter.append("// Mesh Definition - Particles. \n");
+      fileWriter.append("// \n");
       
-      fileWriter.append("//+ \n");
-      String text = "Characteristic Length {";
-      for (int i = 0; i<particles.size(); i++) {
-        Particle particle = particles.get(i);
-        text += particle.getLabel() + ",";
-      }
-      text = text.substring(0,text.length()-1);
-      text += "} = " + particleMeshSize + ";\n";
-      fileWriter.append(text);
+      if (rve.transitionZone()) {
+    	  
+    	  String text = "// Definition of the distance field. \n";
+    	  text +=  "// This field is responsible for computing the distance from any point to the curves that define the particles. \n \n";
+    	  text += "Field[1] = Distance;\n";
+    	  text += "Field[1].CurvesList = {";
+	      for (int i = 0; i<particles.size(); i++) {
+		    Particle particle = particles.get(i);
+		    text += particle.getLabel() + ",";
+		  }
+	      text = text.substring(0,text.length()-1);
+	      text += "}; \n";
+	      text += "Field[1].Sampling =" + 200 + ";\n\n";
+	      
+	      //Inserting guidance into the script
+	      text += "// \n";
+	      text += "// Definition of the Threshold field, which uses the return value of the \n";
+	      text += "// `Distance' field 1 in order to define a simple change in element size	\n";  
+	      text += "// depending on the computed distances \n";
+	      text += "// \n";
+	      text += "// SizeMax -                     /------------------\n";
+	      text += "//	                        / 	    \n";
+	      text += "//	                       / 	    \n";
+	      text += "//	                      / 	        \n";
+	      text += "// SizeMin -o----------------/ 	        \n";
+	      text += "//	    |                |   |       \n";
+	      text += "//	  Point          DistMin  DistMax \n";
+	      text += "// \n \n";
+	      
+	      text +="Field[2] = Threshold; \n";
+	      text +="Field[2].InField =" + 1 + ";\n";
+	      text +="Field[2].SizeMin = mesh_itz;\n";
+	      text +="Field[2].SizeMax = mesh_p;\n";
+	      text +="Field[2].DistMin = itz_t" + ";\n";
+	      text +="Field[2].DistMax = itz_t*"+ 10 + ";\n \n";
+	      fileWriter.append(text);
+    	  
+      }else{
+    	  
+	      fileWriter.append("//+ \n");
+	      String text = "Characteristic Length {";
+	      for (int i = 0; i<particles.size(); i++) {
+	        Particle particle = particles.get(i);
+	        text += particle.getLabel() + ",";
+	      }
+	      text = text.substring(0,text.length()-1);
+	      text += "} = " + particleMeshSize + ";\n";
+	      fileWriter.append(text);
+      };
+      
     } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();
@@ -408,7 +470,7 @@ public class GmeshFileGenerator {
     try {
       
       ArrayList<Particle> particles = rve.getParticleList();
-      double itzParticleMeshSize = rve.getItzParticleMeshSize();
+      double itzParticleMeshSize = rve.getItzMeshSize();
       int itz = particles.size();
           
       for (int i = 0; i<particles.size(); i++) {
@@ -435,16 +497,61 @@ public class GmeshFileGenerator {
         fileWriter.append(text);
       }
       
-      itz = particles.size();
-      fileWriter.append("//+ \n");
-      String text = "Characteristic Length {";
+	  String text = "// Definition of the distance field. \n";
+	  text +=  "// This field is responsible for computing the distance from any point to the ITZ. \n \n";
+	  text += "Field[3] = Distance;\n";
+	  text += "Field[3].CurvesList = {";
+	  itz = particles.size();
+	  
       for (int i = 0; i<particles.size(); i++) {
-        itz += 1;
-        text += itz + ",";
-      }
+    	itz += 1;
+	    text += itz + ",";
+	  }
+      
       text = text.substring(0,text.length()-1);
-      text += "} = " + itzParticleMeshSize + ";\n";
+      text += "}; \n";
+      text += "Field[3].Sampling =" + 200 + ";\n\n";
+      
+      //Inserting guidance into the script
+      text += "// \n";
+      text += "// Definition of the Threshold field, which uses the return value of the \n";
+      text += "// `Distance' field 1 in order to define a simple change in element size	\n";  
+      text += "// depending on the computed distances \n";
+      text += "// \n";
+      text += "// SizeMax -                     /------------------\n";
+      text += "//	                        / 	    \n";
+      text += "//	                       / 	    \n";
+      text += "//	                      / 	        \n";
+      text += "// SizeMin -o----------------/ 	        \n";
+      text += "//	    |                |   |       \n";
+      text += "//	  Point          DistMin  DistMax \n";
+      text += "// \n \n";
+      
+      text +="Field[4] = Threshold; \n";
+      text +="Field[4].InField =" + 3 + ";\n";
+      text +="Field[4].SizeMin = mesh_itz;\n";
+      text +="Field[4].SizeMax = mesh_m;\n";
+      text +="Field[4].DistMin = itz_t;\n";
+      text +="Field[4].DistMax = itz_t*"+ 15 + ";\n \n";
+      
+      text +="Field[" + 5 + "] = Min; \n";
+      text +="Field[" + 5 + "].FieldsList = {2, 4}; \n";
+      text +="Background Field = 5; \n \n";
+      
       fileWriter.append(text);
+      
+      
+      
+      //itz = particles.size();
+      //fileWriter.append("//+ \n");
+      //String text = "Characteristic Length {";
+      //for (int i = 0; i<particles.size(); i++) {
+      //  itz += 1;
+      //  text += itz + ",";
+      //}
+      //text = text.substring(0,text.length()-1);
+      //text += "} = " + itzParticleMeshSize + ";\n";
+      //fileWriter.append(text);
     } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();

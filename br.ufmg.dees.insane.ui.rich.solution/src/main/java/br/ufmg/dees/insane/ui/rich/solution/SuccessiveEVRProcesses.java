@@ -35,10 +35,11 @@ public class SuccessiveEVRProcesses {
   public static void main(String[] args) throws SQLException {
     
     // Caminho do banco de dados. Alterar apenas o texto apos jdbc:sqlite:
-    String url = "jdbc:sqlite:C:\\hold\\curva_d\\granulometric_curve_d.db";
+    String url = "jdbc:sqlite:C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical simulation\\exp_2.db";
     
     // caminho dos arquivos a serem executados
-    String path = "C:\\hold\\curva_d";
+    String path = "C:\\Users\\Saulo\\UFMG\\doc\\experiments_mef\\interface_test\\ITZ\\study_1\\numerical_simulation2";
+    
     /**
      * ========================================================================================================
      * Tests setup - User
@@ -62,10 +63,10 @@ public class SuccessiveEVRProcesses {
     
     // Interfacial Transition Zone (ITZ) Material
     HashMap<String, Double> itzMaterial = new HashMap<>();
-    itzMaterial.put("ft", 1.74);
+    itzMaterial.put("ft", 2.00);
     itzMaterial.put("elasticity", 17500.8);
     itzMaterial.put("poisson", 0.2);
-    itzMaterial.put("gf", 0.018);
+    itzMaterial.put("gf", 0.0118);
     
     // MEF model setup
     String typeTest = GmeshFileGenerator.SIGMA_X;
@@ -91,13 +92,14 @@ public class SuccessiveEVRProcesses {
     double distributionFactor = .2;
     Random rand = new Random(); 
     
-    double[] particleFractions = {0.30};
-    double[] evrSizeFactorList = {2.0};
-    int numberTestPerFraction = 1;
+    double[] particleFractions = {0.25, 0.30};
+    double[] evrSizeFactorList = {2.0, 2.5, 3.0};
+    int numberTestPerFraction = 5;
     
     //String class_cg = "NBRbI";
     //,"NBRbI","NBRcI", "NBRdI", "NBReI"
-    String[] classCgList = {"NBRdI"};
+    
+    String[] classCgList = {"NBRaI", "NBRbI"};
     
     //Double particleFraction = 0.30;
     //ArrayList<Double> sieves = getSieves(class_cg);
@@ -125,12 +127,15 @@ public class SuccessiveEVRProcesses {
             double maxAggregateSize = sieves.get(0);
             double specimenSize = round(maxAggregateSize*sizeFator, 4);
     
-            RVE rve = new RVE(specimenSize, evrSizeFactor, sieves, passingPercentage, particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            RVE rve = new RVE(specimenSize, evrSizeFactor,true, sieves, passingPercentage,
+            		particleFraction, distributionFactor, ParticleGenerator.CIRCULAR);
+            
             double l0_matrix = rve.getCharacteristicSpacingBetweenAggregates();
             
             aggregateMaterial.put("l0", l0_matrix);
             mortarMaterial.put("l0", l0_matrix);
-            itzMaterial.put("l0",rve.getItzThickness());
+            itzMaterial.put("l0",rve.getItzThickness()/4);
+            
             // Setup Materials
             ArrayList<Material> materials = new ArrayList<Material>();
             
@@ -182,8 +187,6 @@ public class SuccessiveEVRProcesses {
             
             HashMap<String, Double> itzParametersEDF = new HashMap<>();
             itzParametersEDF.put(Concrete.F_T, itzMaterial.get("ft"));
-            
-            itzMaterial.put("l0", rve.getItzThickness());
             PhaseFieldMaterial itz = new PhaseFieldMaterial(itzMaterial.get("elasticity"), itzMaterial.get("poisson") ,
                 itzMaterial.get("l0"), itzMaterial.get("gf"));
             
@@ -390,7 +393,7 @@ public class SuccessiveEVRProcesses {
         passingPercentage.add(0.05);
         break;
     case "NBRdI":
-  	  passingPercentage.add(1.00);
+  	  	passingPercentage.add(1.00);
         passingPercentage.add(0.95);
         passingPercentage.add(0.25);    
         passingPercentage.add(0.13); 

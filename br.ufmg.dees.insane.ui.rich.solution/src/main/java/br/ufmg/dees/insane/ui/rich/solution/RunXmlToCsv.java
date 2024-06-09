@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.solution;
+ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
