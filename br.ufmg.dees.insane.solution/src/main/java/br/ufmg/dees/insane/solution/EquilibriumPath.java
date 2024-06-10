@@ -80,7 +80,8 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
   public void update(Observable o, Object arg) {
     this.hasChanged();
     this.setChanged();
-    this.notifyObservers(this);
+    //this.notifyObservers(this);
+    this.notifyObservers(arg);
   }
 
   /**

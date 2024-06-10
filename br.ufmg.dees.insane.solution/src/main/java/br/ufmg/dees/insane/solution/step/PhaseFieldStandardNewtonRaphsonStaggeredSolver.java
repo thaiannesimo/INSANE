@@ -126,7 +126,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       setDispConvergence();
       this.hasChanged();
       this.setChanged();
-      this.notifyObservers();
+      this.notifyObservers("DisplacementIteration");
       if (convResultDisp) {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
@@ -187,7 +187,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       this.setFiConvergence();
       this.hasChanged();
       this.setChanged();
-      this.notifyObservers();
+      this.notifyObservers("PhaseFieldIteration");
       if (!convResultFi) {
         currentIterationFi++;
       } else {
@@ -212,7 +212,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       //Bharali et. al(2021) - Computational homogenisation of phase-field fracture
       this.hasChanged();
       this.setChanged();
-      this.notifyObservers();
+      this.notifyObservers("GlobalIteration");
       
       //Converge displacement
       this.convergeDisplacements();

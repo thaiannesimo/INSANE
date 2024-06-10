@@ -70,7 +70,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
         convResultFi = true;
         this.hasChanged();
         this.setChanged();
-        this.notifyObservers();
+        this.notifyObservers("PhaseFieldIteration");
         this.initialXFi = this.xFi;
         currentIterationFi = 1;
         return;
@@ -124,19 +124,15 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       
       this.hasChanged();
       this.setChanged();
-      this.notifyObservers();
+      this.notifyObservers("PhaseFieldIteration");
       if (!convResultFi) {
         currentIterationFi++;
-        if (currentIterationFi == 80) {
-          System.out.println("deu 80");
-        }
       } else {
         this.initialXFi = this.xFi;
         currentIterationFi = 1;
         return;
       }
     }
-    System.out.println("estorou iteraçoes");
   }
 
 

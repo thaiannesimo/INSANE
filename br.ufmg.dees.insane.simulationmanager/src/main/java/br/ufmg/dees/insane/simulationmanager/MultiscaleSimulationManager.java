@@ -241,6 +241,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   
   @Override
   public void update(Observable o, Object arg) {
+    System.out.println("Received arg: " + arg);
     if (o instanceof Model) {
       if (fileSeq % filePrintInterval == 0) {
         generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
@@ -248,7 +249,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } else {
         fileSeq++;
       }
-    } else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0) {
+    } else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0
+        && arg == "GlobalIteration") {
       downscale();
       runMicroscaleModels();
       upscale();

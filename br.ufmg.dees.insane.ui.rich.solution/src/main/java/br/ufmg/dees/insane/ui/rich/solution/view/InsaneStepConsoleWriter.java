@@ -189,8 +189,8 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
     String s = "";
 
-    if (arg instanceof StaticEquilibriumPath) {
-      String nbStep = String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getLabel()));
+    if (o instanceof StaticEquilibriumPath) {
+      String nbStep = String.valueOf(fmt2.format(((StaticEquilibriumPath) o).getStep().getLabel()));
 
       s = "";
       // double startStepTime = 0.0;
@@ -199,7 +199,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
         s += bundle.getString("swStaticEqPath") + " \n\n";
       }
 
-      if (((StaticEquilibriumPath) arg).getStep().getLabel() == 0) {
+      if (((StaticEquilibriumPath) o).getStep().getLabel() == 0) {
         s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved")
             + "\n\n";
 
@@ -210,14 +210,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
       s += bundle.getString("swStep") + "-" + nbStep;
       s += "     " + bundle.getString("swLoadFactor") + "="
-          + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
+          + String.valueOf(fmt.format(((StaticEquilibriumPath) o).getStep().getLoadFactorTotal()));
       s += "     " + bundle.getString("swIteration") + "-"
-          + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
+          + String.valueOf(fmt2.format(((StaticEquilibriumPath) o).getStep().getCurrentIteration()));
       s += "     " + bundle.getString("swError") + "="
-          + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
+          + String.valueOf(fmt.format(((StaticEquilibriumPath) o).getStep().getCurrentError()));
       s += "\n";
 
-      if (((StaticEquilibriumPath) arg).getStep().getConvergence()) {
+      if (((StaticEquilibriumPath) o).getStep().getConvergence()) {
         // double endStepTime = System.currentTimeMillis();
         // double stepTime = endStepTime-startStepTime;
         s += "*** " + bundle.getString("swConvergence") + " ***\n";
