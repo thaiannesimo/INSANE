@@ -26,6 +26,17 @@ public class PhaseFieldMacroscaleConstitutiveModel extends PhaseFieldStaggeredCo
   public String getLabel() {
     return this.getClass().getSimpleName();
   }
+  
+  @Override
+  public void updatePfDualInternalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    double phi = e.getElement(0);
+    double phix = e.getElement(1);
+    double phiy = e.getElement(2);
+    
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI, phi);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_X, phix);
+    cv.put(PhaseFieldStaggeredConstitutiveModel.PHI_Y, phiy);
+  }
 
   @Override
   public void check(Material mat) throws MaterialNotValid {

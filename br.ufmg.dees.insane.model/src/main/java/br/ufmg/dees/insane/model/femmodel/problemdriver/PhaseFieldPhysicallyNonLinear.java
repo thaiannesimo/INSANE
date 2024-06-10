@@ -38,6 +38,60 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
     return "Phase-Field";
   }
   
+//  /**
+//   * Get the residual values of phase-field.
+//   * @param e Element.
+//   * @return A Vector with the residual phase-field.
+//   * @throws Exception 
+//   */
+//  public IVector getPfF(Element e) throws Exception {
+//    int sizeOfResidualVector = e.getIncidence().size();
+//    IVector res = new IVector (sizeOfResidualVector);
+//    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+//    AnalysisModel analysisModel = e.getAnalysisModel();
+//    Shape shape = e.getShape();
+//    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+//    while (gns.hasNext()) {
+//      Degeneration degeneration = gns.next();
+//      
+//      //Update Values
+//      IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
+//      Representation repr = degeneration.getRepresentation();
+//      Material mat = degeneration.getMaterial();
+//      HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
+//      HashMap<Object, Object> previous = degeneration.getRepresentation().getPreviousVariables();
+//      ((PhaseFieldConstitutiveModel) repr.getCm()).updatePfDualInternalVariable(def, analysisModel, mat, cv, previous);
+//      
+//      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+//      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//      IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getReduccedAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+//      EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
+//      GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
+//      double y = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y);
+//      double l0 = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
+//      double gc = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
+//      double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
+//      IVector nablaPhi = getReducedPhaseFieldGradient(analysisModel, def);
+//      IVector aux = new IVector(res.getSize());
+//      aux.set(shapeFunction);
+//      aux.scale(g.getFirstDerivative(phi) * y + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+//      IVector aux2 = new IVector(matrixBred.getNumCol());
+//      aux2.mul(matrixBred.transpose3(), nablaPhi);
+//      aux2.scale(2 * l0 * gc / alpha.getC0());
+//      aux.add(aux2);
+//      aux.scale(-1.0);
+//      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//      double weight = degeneration.getRepresentation().getWeight();
+//      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+//      double coeff = e.getElmCoefficient();
+//      aux.scale(intFactor * weight * jac * coeff);
+//      res.add(aux);
+//    }
+//    return res;
+//  }
+//  
   /**
    * Get the residual values of phase-field.
    * @param e Element.
@@ -67,19 +121,17 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getReduccedAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      EnergeticDegradationFunction g = ((PhaseFieldGeneralMaterial) mat).getG();
-      GeometricCrackFunction alpha = ((PhaseFieldGeneralMaterial) mat).getAlpha();
-      double y = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.Y);
-      double l0 = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.LENGTH_SCALE);
-      double gc = (Double) mat.getMaterialValues(PhaseFieldGeneralMaterial.FRACTURE_ENERGY);
-      double phi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.PHI);
-      IVector nablaPhi = getReducedPhaseFieldGradient(analysisModel, def);
+      
+      double dwdphi = (Double) cv.get("DW_DPHI");
+      IVector dwdnablaphi = (IVector) cv.get("DW_DNABLAPHI");
+      
       IVector aux = new IVector(res.getSize());
       aux.set(shapeFunction);
-      aux.scale(g.getFirstDerivative(phi) * y + alpha.getFirstDerivative(phi) * gc / (alpha.getC0() * l0));
+      aux.scale(dwdphi);
+      
       IVector aux2 = new IVector(matrixBred.getNumCol());
-      aux2.mul(matrixBred.transpose3(), nablaPhi);
-      aux2.scale(2 * l0 * gc / alpha.getC0());
+      aux2.mul(matrixBred.transpose3(), dwdnablaphi);
+      
       aux.add(aux2);
       aux.scale(-1.0);
       double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
