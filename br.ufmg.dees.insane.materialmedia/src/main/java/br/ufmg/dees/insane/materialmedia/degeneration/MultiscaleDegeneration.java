@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
-public class MultiscaleDegeneration extends PrescribedDegeneration {
+public class MultiscaleDegeneration extends PhaseFieldPrescribedDegeneration {
   
   private static final long serialVersionUID = 1L;
   
