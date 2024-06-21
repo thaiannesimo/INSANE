@@ -7,10 +7,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -18,12 +16,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CohesiveCrackTipEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElementDiscreteCrack;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
-import br.ufmg.dees.insane.model.gfemmodel.model.NonLocalGFemModelDiscreteCrack;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -34,7 +28,6 @@ import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
 
-import java.util.AbstractCollection;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -89,6 +82,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     nodesSide1Crack = new LinkedList<Vertex>();
     nodesSide2Crack = new LinkedList<Vertex>();
     allNodes = new LinkedList<Vertex>();
+    
+    if (((GFemElementDiscreteCrack) this.getElementToRedefine()).isProceedOnSubdivision()) {
 
     if (((GFemModelDiscreteCrack) this.getModel()).isWithCrackPropagation()) {
       fillCrackVerticesForCohesivePropagation();
@@ -105,6 +100,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       extrapolateNonLinearData();
     }
     ((GFemElementDiscreteCrack) getElementToRedefine()).setRedefined(true);
+    }
   }
 
   /**
@@ -454,8 +450,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
       repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
-      if (!(this.getElementToRedefine().getConstitutiveModel() instanceof LinearElasticConstModel)
-          || (this.previousDegenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+//      if (!(this.getElementToRedefine().getConstitutiveModel() instanceof LinearElasticConstModel)
+//          || (this.previousDegenerations.get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+        if (!(((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousCm() == null)) {
         repr.setCm(((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousCm());
         repr.init();
         repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), ((GFemElementDiscreteCrack) this.getElementToRedefine()).getPreviousMat());
@@ -484,8 +481,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     // Storing data from the distribution function
     DistributionFunction distributionFunction = new GaussianDistribution();
+//    DistributionFunction distributionFunction = new ConstantDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(10.0);
+    distributionFunction.setDiml(dim);
 
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
@@ -526,6 +524,12 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
       }
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
+    }
+    
+    if (((GFemElementDiscreteCrack) this.getElementToRedefine()).isNotched()) {
+      ((GFemElementDiscreteCrack) this.getElementToRedefine()).setProceedOnSubdivision(false);
+    } else if (((GFemElementDiscreteCrack) this.getElementToRedefine()).isFullyDivided()) {
+      ((GFemElementDiscreteCrack) this.getElementToRedefine()).setProceedOnSubdivision(false);
     }
   }
 
