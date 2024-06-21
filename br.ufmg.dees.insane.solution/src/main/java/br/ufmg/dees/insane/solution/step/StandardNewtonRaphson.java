@@ -209,8 +209,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         double a = ((SparseMatrix) originalC).getNormalizedMatrixAndConditionNumber(stepCount);
         }
         
-        // IConsole.println("Step converged after " + currentIteration + "
-        // iterations.");
+         IConsole.println("Step " + stepCount + " converged after " + currentIteration + " iterations.");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;
