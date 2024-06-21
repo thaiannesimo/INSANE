@@ -189,6 +189,22 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 
     return totalEnergy;
   }
+  
+  public double getDamageLawDTotalDissipatedEnergy(double e0, double length, double ft) {
+    // Energy dissipated for damage law curve from dLim to the critical
+    // equivalent
+    // strain. The integral could not be solved analytically, so we are using
+    // numerical integration
+    
+    double epsRup = 0.0009;
+    
+    double damageLawEnergy = this.integrateDamageEnergyByMidpointRule(0.0, epsRup, 500);
+    damageLawEnergy = damageLawEnergy * e0 * length;
+
+    double totalEnergy = damageLawEnergy;
+
+    return totalEnergy;
+  }
 
   @Override
   public double getFunctionForEpsCrBisection(double value, double criticalDamage) {
