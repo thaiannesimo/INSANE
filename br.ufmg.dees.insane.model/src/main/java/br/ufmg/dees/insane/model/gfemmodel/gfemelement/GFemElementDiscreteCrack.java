@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -110,12 +112,23 @@ public class GFemElementDiscreteCrack extends GFemElement {
    */
 
   public boolean isConverged = false;
-  
+
   /** The Previous ConstitutiveModel of this Element in C-D models. */
-  private ConstitutiveModel previousCm;  
-  
+  private ConstitutiveModel previousCm;
+
   /** The Previous Material of this Element in C-D models. */
   private Material previousMat;
+  
+  
+  /**
+   * Determines if an element contains a cohesive crack or a notch specially for a C-D model
+   */
+  private boolean isNotched = false;
+  
+  /**
+   * Determines if an element already subdivided should be re-subdivided or not
+   */
+  private boolean proceedOnSubdivision = true;
 
   /**
    * Inits this element.
@@ -137,21 +150,20 @@ public class GFemElementDiscreteCrack extends GFemElement {
         degeneration.update();
       }
     }
-//    if ((this.getLabel().equals("1778")) && isConverged) { 
-//     if ((this.getLabel().equals("885")) && isConverged) {
-//       if ((this.getLabel().equals("1811")) && isConverged) {
-//       if ((this.getLabel().equals("703")) && isConverged) {
-//     if ((this.getLabel().equals("228")) && isConverged) {
-//     if ((this.getLabel().equals("491")) && isConverged) {
-//     IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
-//     IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
-//     IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
-//     IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
-//     double cMSD = statesVariable1.getElement(1, 1) -
-//     statesVariable2.getElement(1, 1);
-//     IConsole.println("CMSD is " + cMSD);
-//     isConverged = false;
-//     }
+    // if ((this.getLabel().equals("1778")) && isConverged) {
+//    if ((this.getLabel().equals("885")) && isConverged) {
+      // if ((this.getLabel().equals("1811")) && isConverged) {
+      // if ((this.getLabel().equals("703")) && isConverged) {
+      // if ((this.getLabel().equals("228")) && isConverged) {
+      // if ((this.getLabel().equals("491")) && isConverged) {
+//      IPoint3d p1 = new IPoint3d(660.999999, 0.0, 0.0);
+//      IPoint3d p2 = new IPoint3d(661.000001, 0.0, 0.0);
+//      IMatrix statesVariable1 = this.getStateVariableAtAnElementPoint(p1);
+//      IMatrix statesVariable2 = this.getStateVariableAtAnElementPoint(p2);
+//      double cMSD = statesVariable1.getElement(1, 1) - statesVariable2.getElement(1, 1);
+//      IConsole.println("CMSD is " + cMSD);
+//      isConverged = false;
+//    }
   }
 
   /**
@@ -194,23 +206,23 @@ public class GFemElementDiscreteCrack extends GFemElement {
         }
       }
       return false;
-    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (this.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
-      double dcrit = 0.5;
-      while (mps.hasNext()) {
-        Degeneration degeneration = mps.next();
-        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
-        if (damage > dcrit) {
-          this.currentDamageForCohesiveLaw = dcrit;
-          degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
-          this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
-          // this.criticalEquivalentStrain = 0.000302015548072136;
-          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
-            this.changeElmMaterialForCohesivePropagation();
-          }
-          return true;
-        }
-      }
-      return false;
+//    } else if (this.getDegenerations().get(0).getMaterial() instanceof DamageableMaterial || (this.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
+//      double dcrit = 0.5;
+//      while (mps.hasNext()) {
+//        Degeneration degeneration = mps.next();
+//        double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
+//        if (damage > dcrit) {
+//          this.currentDamageForCohesiveLaw = dcrit;
+//          degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+//          this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+//          // this.criticalEquivalentStrain = 0.000302015548072136;
+//          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+//            this.changeElmMaterialForCohesivePropagation();
+//          }
+//          return true;
+//        }
+//      }
+//      return false;
 
     } else {
       while (mps.hasNext()) {
@@ -273,25 +285,12 @@ public class GFemElementDiscreteCrack extends GFemElement {
         Degeneration degeneration = mps.next();
         double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
         if (damage > dcrit) {
-          // cont++;
-          // if (damage > dcrit) {
-          // dgAux = degeneration;
-          // }
-          // }
-          // }
-          // if (cont > 3 * degenerations.size() / 4) {
           this.currentDamageForCohesiveLaw = dcrit;
-          // this.criticalEquivalentStrain = (double)
-          //
           degeneration.getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
-          // this.criticalEquivalentStrain = 0.00028519697;
-          // this.criticalEquivalentStrain = 0.000307723355742402;
-          this.criticalEquivalentStrain = ((DamageableMaterial) degeneration.getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
-          // this.criticalEquivalentStrain = 0.000302015548072136;
-           if (!(this.getDegenerations().get(0).getMaterial() instanceof
-           ConcreteCohesiveCrack)) {
-           this.changeElmMaterialForCohesivePropagation();
-           }
+          if (!(this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack)) {
+            this.criticalEquivalentStrain = ((DamageableMaterial) this.getDegenerations().get(0).getMaterial()).getDamageLaw().getEpsCrBisection(dcrit);
+            this.changeElmMaterialForCohesivePropagation();
+          }
           return true;
         }
       }
@@ -621,8 +620,8 @@ public class GFemElementDiscreteCrack extends GFemElement {
    */
 
   public void changeElmMaterialForCohesivePropagation() {
-    double gf = 0.0775;
-    double ft = 2.7;
+    double gf = 0.08;
+    double ft = 2.0;
     double dinit = 0.0;
     double e = 0.0;
     if (this.getDegenerations().get(0).getMaterial().materialValuesContainsKey(Material.ELASTICITY)) {
@@ -631,7 +630,6 @@ public class GFemElementDiscreteCrack extends GFemElement {
       e = this.getDegenerations().get(0).getMaterial().getMaterialValues(Material.E0);
     }
     double v = this.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-
 
     ft = ft * (1 - this.currentDamageForCohesiveLaw);
     // gf = gf * (1 - this.currentDamageForCohesiveLaw);
@@ -644,9 +642,11 @@ public class GFemElementDiscreteCrack extends GFemElement {
     mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
     mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
     mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dinit);
-    
+
     this.previousCm = this.getConstitutiveModel();
     this.previousMat = this.getDegenerations().get(0).getMaterial();
+
+    double tDamage = (((DamageableMaterial) this.previousMat).getDamageLaw()).getInelasticModulus(this.criticalEquivalentStrain);
 
     ConstitutiveModel cm = new LinearElasticConstModel();
     this.setConstitutiveModel(cm);
@@ -658,6 +658,8 @@ public class GFemElementDiscreteCrack extends GFemElement {
       dgn.getRepresentation().setCm(cm);
       dgn.getRepresentation().getConstitutiveVariables().put("SDAMAGE", this.currentDamageForCohesiveLaw);
       dgn.getRepresentation().getConstitutiveVariables().put("EQUIVALENT_STRAIN", this.criticalEquivalentStrain);
+      dgn.getRepresentation().getConstitutiveVariables().put("KAPPA", this.criticalEquivalentStrain);
+      dgn.getRepresentation().getConstitutiveVariables().put("TDAMAGE", tDamage);
     }
   }
 
@@ -811,10 +813,9 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public void setCriticalEquivalentStrain(double criticalEquivalentStrain) {
     this.criticalEquivalentStrain = criticalEquivalentStrain;
   }
-  
+
   /**
-   * Returns the previous ConstitutiveModel in C-D models of this
-   * Element.
+   * Returns the previous ConstitutiveModel in C-D models of this Element.
    * @return The PreviousConstitutiveModelof this Element.
    */
 
@@ -830,10 +831,9 @@ public class GFemElementDiscreteCrack extends GFemElement {
   public void setPreviousCm(ConstitutiveModel previousCm) {
     this.previousCm = previousCm;
   }
-  
+
   /**
-   * Returns the previous Material in C-D models of this
-   * Element.
+   * Returns the previous Material in C-D models of this Element.
    * @return The Material of this Element.
    */
 
@@ -845,12 +845,29 @@ public class GFemElementDiscreteCrack extends GFemElement {
    * Sets the the previous Material of this Element in C-D models.
    * @param previousMat The previous Material of this Element.
    */
-  
+
   public void setPreviousMat(Material previousMat) {
     this.previousMat = previousMat;
   }
-  
-  
 
+  public boolean isNotched() {
+    return isNotched;
+  }
+
+  public void setNotched(boolean isNotched) {
+    this.isNotched = isNotched;
+  }
+
+  public boolean isProceedOnSubdivision() {
+    return proceedOnSubdivision;
+  }
+
+  public void setProceedOnSubdivision(boolean proceedOnSubdivision) {
+    this.proceedOnSubdivision = proceedOnSubdivision;
+  }
+  
+  
+  
+  
 
 }
