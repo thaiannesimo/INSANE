@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModelDiscreteCrack;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -133,6 +134,8 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+    
+    double totalIterations = 0.0;
 
     do {
       if (step.getAssembler() instanceof XFemAssembler) {
@@ -154,12 +157,14 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       if (!(step.getConvergence())) {
         break;
       } else {
+        totalIterations += step.getCurrentIteration();
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
+    IConsole.print("Total iterations in analysis = " + totalIterations);
   }
 
   /**
