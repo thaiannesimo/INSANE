@@ -60,6 +60,13 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /** The values of this Degeneration. */
   private HashMap<String, Double> degenerationValues;
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+  //parte adicionada para inicialização da análise de localizações (já existe no branch do Fioresi)
+  //BEGIN_CHANGE
+  private HashMap<String, IVector> discontinuitySurface;
+  //END_CHANGE
+
 
   /** Constructs a Prescribed Degeneration. */
   public PrescribedDegeneration() { // Default: Secao (0.2 x 0.4)m
@@ -72,6 +79,13 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
     this.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
     this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    /////////////////////////////////////////////////////////////////////////////////////////////////
+    //parte adicionada para inicialização da análise de localizações (já existe no branch do Fioresi)
+    //BEGIN_CHANGE
+    this.discontinuitySurface = new HashMap<String, IVector>(1);
+    this.setDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE, new IVector(3));
+    //END_CHANGE
+
   }
 
   /** The area of this Degeneration. */
@@ -526,5 +540,16 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
     this.getDegenerationValues().put(s, value);
   }
+  
+  //BEGIN_CHANGE
+  public IVector getDiscontinuitySurface(String s) {
+    return discontinuitySurface.get(s);
+  }
+  
+  public void setDiscontinuitySurface(String s, IVector n) {
+    this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
+  }
+  //END_CHANGE
+
 
 }

@@ -30,6 +30,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+
 /**
  * A class representing the cartesian parametrization technique for strain localization analysis.
  * @author Lucas Fioresi
@@ -61,9 +65,9 @@ public class CartesianParametrization extends AcousticTensorBased {
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
-  public boolean checkStrainLocalization(Tensor ct) {
+  public boolean checkStrainLocalization(Tensor ct, ArrayList<Double> detIP) {
     boolean incipientWeakDiscontinuity;
-    incipientWeakDiscontinuity = this.checkFaceWithXConstant(ct);
+    incipientWeakDiscontinuity = this.checkFaceWithXConstant(ct, detIP);
     if (incipientWeakDiscontinuity) {
       double y = auxDirection.getElement(0);
       double z = auxDirection.getElement(1);
@@ -74,7 +78,7 @@ public class CartesianParametrization extends AcousticTensorBased {
       surfaceDirection = surfaceDirection.scale2(1 / norm);
       return incipientWeakDiscontinuity;
     }
-    incipientWeakDiscontinuity = this.checkFaceWithYConstant(ct);
+    incipientWeakDiscontinuity = this.checkFaceWithYConstant(ct, detIP);
     if (incipientWeakDiscontinuity) {
       double x = auxDirection.getElement(0);
       double z = auxDirection.getElement(1);
@@ -85,7 +89,7 @@ public class CartesianParametrization extends AcousticTensorBased {
       surfaceDirection = surfaceDirection.scale2(1 / norm);
       return incipientWeakDiscontinuity;
     }
-    incipientWeakDiscontinuity = this.checkFaceWithZConstant(ct);
+    incipientWeakDiscontinuity = this.checkFaceWithZConstant(ct, detIP);
     if (incipientWeakDiscontinuity) {
       double x = auxDirection.getElement(0);
       double y = auxDirection.getElement(1);
@@ -252,7 +256,7 @@ public class CartesianParametrization extends AcousticTensorBased {
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
-  public boolean checkFaceWithXConstant(Tensor ct) {
+  public boolean checkFaceWithXConstant(Tensor ct, ArrayList<Double> detIP) {
     
     //creating variables for each component of fourth-order tangent stiffness tensor
     double d1111 = ct.getValue(1, 1, 1, 1);
@@ -382,6 +386,11 @@ public class CartesianParametrization extends AcousticTensorBased {
     //evaluating the function at found minimum
     double evalFunction = ac * Math.pow(y,6) + ad * Math.pow(y,5) * z + s * Math.pow(y,5) + ae * Math.pow(y,4) * Math.pow(z,2) + t * Math.pow(y,4) * z + n * Math.pow(y,4) + af * Math.pow(y,3) * Math.pow(z,3) + u * Math.pow(y,3) * Math.pow(z,2) + o * Math.pow(y,3) * z + g * Math.pow(y,3) + ag * Math.pow(y,2) * Math.pow(z,4) + v * Math.pow(y,2) * Math.pow(z,3) + p * Math.pow(y,2) * Math.pow(z,2) + h * Math.pow(y,2) * z + d * Math.pow(y,2) + ah * y * Math.pow(z,5) + w * y * Math.pow(z,4) + q * y * Math.pow(z,3) + l * y * Math.pow(z,2) + e * y * z + b * y + al * Math.pow(z,6) + ab * Math.pow(z,5) + r * Math.pow(z,4) + m * Math.pow(z,3) + f * Math.pow(z,2) + c * z + a;
     
+    
+    ////////////////////////////////
+    detIP.add(evalFunction);
+    ////////////////////////////////
+    
     //checking if minimum corresponds to an incipient weak discontinuity
     if (evalFunction < -1e-6) {
       return true;
@@ -395,7 +404,7 @@ public class CartesianParametrization extends AcousticTensorBased {
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
-  public boolean checkFaceWithYConstant(Tensor ct) {
+  public boolean checkFaceWithYConstant(Tensor ct, ArrayList<Double> detIP) {
     
     //creating variables for each component of fourth-order tangent stiffness tensor
     double d1111 = ct.getValue(1, 1, 1, 1);
@@ -525,6 +534,11 @@ public class CartesianParametrization extends AcousticTensorBased {
     //evaluating function at the found minimum
     double evalFunction = ac * Math.pow(x,6) + ad * Math.pow(x,5) * z + s * Math.pow(x,5) + ae * Math.pow(x,4) * Math.pow(z,2) + t * Math.pow(x,4) * z + n * Math.pow(x,4) + af * Math.pow(x,3) * Math.pow(z,3) + u * Math.pow(x,3) * Math.pow(z,2) + o * Math.pow(x,3) * z + g * Math.pow(x,3) + ag * Math.pow(x,2) * Math.pow(z,4) + v * Math.pow(x,2) * Math.pow(z,3) + p * Math.pow(x,2) * Math.pow(z,2) + h * Math.pow(x,2) * z + d * Math.pow(x,2) + ah * x * Math.pow(z,5) + w * x * Math.pow(z,4) + q * x * Math.pow(z,3) + l * x * Math.pow(z,2) + e * x * z + b * x + al * Math.pow(z,6) + ab * Math.pow(z,5) + r * Math.pow(z,4) + m * Math.pow(z,3) + f * Math.pow(z,2) + c * z + a;
     
+    // adiciona à lista o valor do determinante calculado
+    ////////////////////////////////
+    detIP.add(evalFunction);
+    ////////////////////////////////
+    
     //checking if minimum corresponds to an incipient weak discontinuity
     if (evalFunction < -1e-6) {
       return true;   
@@ -539,7 +553,7 @@ public class CartesianParametrization extends AcousticTensorBased {
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
-  public boolean checkFaceWithZConstant(Tensor ct) {
+  public boolean checkFaceWithZConstant(Tensor ct, ArrayList<Double> detIP) {
     
     //creating variables for each component of fourth-order tangent stiffness tensor
     double d1111 = ct.getValue(1, 1, 1, 1);
@@ -668,6 +682,10 @@ public class CartesianParametrization extends AcousticTensorBased {
     
     //evaluating function at found minimum
     double evalFunction = ac * Math.pow(x,6) + ad * Math.pow(x,5) * y + s * Math.pow(x,5) + ae * Math.pow(x,4) * Math.pow(y,2) + t * Math.pow(x,4) * y + n * Math.pow(x,4) + af * Math.pow(x,3) * Math.pow(y,3) + u * Math.pow(x,3) * Math.pow(y,2) + o * Math.pow(x,3) * y + g * Math.pow(x,3) + ag * Math.pow(x,2) * Math.pow(y,4) + v * Math.pow(x,2) * Math.pow(y,3) + p * Math.pow(x,2) * Math.pow(y,2) + h * Math.pow(x,2) * y + d * Math.pow(x,2) + ah * x * Math.pow(y,5) + w * x * Math.pow(y,4) + q * x * Math.pow(y,3) + l * x * Math.pow(y,2) + e * x * y + b * x + al * Math.pow(y,6) + ab * Math.pow(y,5) + r * Math.pow(y,4) + m * Math.pow(y,3) + f * Math.pow(y,2) + c * y + a;
+    
+    //////////////////////////////
+    detIP.add(evalFunction);
+    //////////////////////////////
     
     //checking if minimum corresponds to an incipient weak discontinuity
     if (evalFunction < -1e-6) {

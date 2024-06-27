@@ -100,6 +100,13 @@ public class FemModel extends Model implements java.io.Serializable {
       Element elm = elements.next();
       elm.update();
     }
+    /////////////////////////////////////////////////////////////////////////////////////////////////
+    // parte adicionada para inicialização da análise de localizações (já existe no branch do Fioresi)
+    if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
+      this.getLocalizationDataManager().compute();
+    /////////////////////////////////////////////////////////////////////////////////////////////////
+    }
+
   }
 
   /**

@@ -620,19 +620,19 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
             // set column for the constitutive matrix C
             if (i == 7 && j == 1) {
 
-              column = 0;
+              column = 0; // C_ _ _111
 
             } else if (i == 8 && j == 4) {
 
-              column = 1;
+              column = 1; // C_ _ _221
 
             } else if (i == 8 && j == 2) {
 
-              column = 2;
+              column = 2; // C_ _ _122
 
             } else if (i == 7 && j == 5) {
 
-              column = 3;
+              column = 3; // C_ _ _212
 
             } else if (i == 8 && j == 5) {
 
@@ -653,9 +653,9 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
             }
 
             // set value
-            if (i <= 8 && j <= 2) {
+            if (i <= 8 && j <= 2 && v != 3) {
               matrixC.setElement(row, column, tensor.getValue(b, v, i, j));
-            } else if (i <= 8 && j >= 4 && j <= 5) {
+            } else if (i <= 8 && j >= 4 && j <= 5 && v != 3) {
               matrixC.setElement(row, column, tensor.getValue(b, v, i, j));
             }
 
@@ -845,6 +845,79 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
   
   public Tensor getComplianceTensor(IMatrix e) {
     return this.getDualInternalVariablesOperatorTensor(e);
+  }
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+  // parte adicionada para análise de localizações (copia do método na classe plane que existe no branch do Fioresi)
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+  @Override
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    
+    //IMatrix matrix = this.reduceToMatrix(s);
+    //System.out.println(matrix);
+    
+    //int[] row = {1,1,1,1};
+    //int[] col = {3,3,3,3};
+    //System.out.println(s.getSubTensor(row, col));
+    
+    // crop tensor A from the generalized micromorphic constitutive tensor 
+    
+    //System.out.println(s);
+    
+//    Tensor a = new Tensor(4, 3);
+//    
+//    for (int b = 1; b <= 2; b++) {
+//      
+//      for (int v = 1; v <= 2; v++) {
+//
+//        for (int i = 1; i <= 2; i++) {
+//
+//          for (int j = 1; j <= 2; j++) {
+//            
+//            a.setValue(b, v, i, j, s.getValue(b, v, i, j));
+//            
+//          }
+//        }
+//      }
+//    }
+//    
+//    double aux1 = a.getValue(1, 1, 1, 1);
+//    double aux2 = a.getValue(1, 1, 2, 2);
+//    double aux3 = a.getValue(1, 2, 1, 2);
+//    a.setValue(3, 3, 3, 3, aux1);
+//    a.setValue(1, 1, 3, 3, aux2);
+//    a.setValue(2, 2, 3, 3, aux2);
+//    a.setValue(3, 3, 1, 1, aux2);
+//    a.setValue(3, 3, 2, 2, aux2);
+//    a.setValue(1, 3, 1, 3, aux3);
+//    a.setValue(1, 3, 3, 1, aux3);
+//    a.setValue(2, 3, 2, 3, aux3);
+//    a.setValue(2, 3, 3, 2, aux3);
+//    a.setValue(3, 1, 1, 3, aux3);
+//    a.setValue(3, 1, 3, 1, aux3);
+//    a.setValue(3, 2, 2, 3, aux3);
+//    a.setValue(3, 2, 3, 2, aux3);
+//    return a;
+    
+    double a = s.getValue(1, 1, 1, 1);
+    double b = s.getValue(1, 1, 2, 2);
+    double c = s.getValue(1, 2, 1, 2);
+    s.setValue(3, 3, 3, 3, a);
+    s.setValue(1, 1, 3, 3, b);
+    s.setValue(2, 2, 3, 3, b);
+    s.setValue(3, 3, 1, 1, b);
+    s.setValue(3, 3, 2, 2, b);
+    s.setValue(1, 3, 1, 3, c);
+    s.setValue(1, 3, 3, 1, c);
+    s.setValue(2, 3, 2, 3, c);
+    s.setValue(2, 3, 3, 2, c);
+    s.setValue(3, 1, 1, 3, c);
+    s.setValue(3, 1, 3, 1, c);
+    s.setValue(3, 2, 2, 3, c);
+    s.setValue(3, 2, 3, 2, c);
+    
+    //System.out.println(s.getSubTensor(row, col));
+    return s;
   }
 
 }
