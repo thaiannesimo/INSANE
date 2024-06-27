@@ -1316,15 +1316,15 @@ public class GFemElement extends ParametricElement {
     }
 
     final IVector globalDisplacements = n.mul(crackDofs);
-    IPoint3d pIni = null;
-    IPoint3d pFin = null;
-    if (discontinuityType.equals("DiscontinuityByGFEM")) {
-      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
-      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
-    }
+    IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+    IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//    if (discontinuityType.equals("DiscontinuityByGFEM")) {
+//      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+//      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+//    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
+//      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
+//      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
+//    }
 
     IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
     double scale = 1.0 / crackOrientation.norm();
