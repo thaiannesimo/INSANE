@@ -12119,7 +12119,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
 
-      if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
+      //if (DiscontinuityType.equals("DiscontinuityByGFEM")) {
         // All the objects which will be serializes are referenced here
         DiscontinuityByGfem discontinuity;
 
@@ -12181,69 +12181,69 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
-        // All the objects which will be serializes are referenced here
-        CrackGrowthByGfem discontinuity;
-
-        // ***DISCONTINUITIES TREE***
-
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", omNs);
-        elmModel.addChild(elmDiscontinuityList);
-
-        // Creating DOM elements "Discontinuity"
-        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
-        ArrayList<IPoint3d> allPoints;
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", omNs);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
-
-          // Creating element "firstPoint"
-          if (discontinuity.getFirstPoint() != null) {
-            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", omNs);
-            fmt.applyPattern("###0.000000");
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
-            elmFirstPoint.addChild(fac.createOMText(" "));
-            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
-            elmDiscontinuity.addChild(elmFirstPoint);
-          }
-
-          // Creating element "secondPoint"
-          if (discontinuity.getLastPoint() != null) {
-            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", omNs);
-            fmt.applyPattern("###0.000000");
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
-            elmSecondPoint.addChild(fac.createOMText(" "));
-            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
-            elmDiscontinuity.addChild(elmSecondPoint);
-          }
-
-          // Creating elements "pathPoint"
-          allPoints = discontinuity.getAllPoints();
-          if (allPoints != null) {
-            OMElement elmPathPoint;
-            for (int i = 0; i < allPoints.size(); i++) {
-              elmPathPoint = fac.createOMElement("PathPoint", omNs);
-              fmt.applyPattern("###0.000000");
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
-              elmPathPoint.addChild(fac.createOMText(" "));
-              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
-              elmDiscontinuity.addChild(elmPathPoint);
-            }
-          }
-
-        } // End of creating elements "Discontinuity"
-      }
+//      } else if (DiscontinuityType.equals("crackGrowthByGFEM")) {
+//        // All the objects which will be serializes are referenced here
+//        CrackGrowthByGfem discontinuity;
+//
+//        // ***DISCONTINUITIES TREE***
+//
+//        // Creating element "DiscontinuityList"
+//        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", omNs);
+//        elmModel.addChild(elmDiscontinuityList);
+//
+//        // Creating DOM elements "Discontinuity"
+//        ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+//        ArrayList<IPoint3d> allPoints;
+//        while (discontinuities.hasNext()) {
+//          discontinuity = discontinuities.next();
+//          // Creating element "Discontinuity"
+//          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", omNs);
+//          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+//          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+//          elmDiscontinuityList.addChild(elmDiscontinuity);
+//
+//          // Creating element "firstPoint"
+//          if (discontinuity.getFirstPoint() != null) {
+//            OMElement elmFirstPoint = fac.createOMElement("FirstPoint", omNs);
+//            fmt.applyPattern("###0.000000");
+//            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+//            elmFirstPoint.addChild(fac.createOMText(" "));
+//            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+//            elmFirstPoint.addChild(fac.createOMText(" "));
+//            elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+//            elmDiscontinuity.addChild(elmFirstPoint);
+//          }
+//
+//          // Creating element "secondPoint"
+//          if (discontinuity.getLastPoint() != null) {
+//            OMElement elmSecondPoint = fac.createOMElement("SecondPoint", omNs);
+//            fmt.applyPattern("###0.000000");
+//            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+//            elmSecondPoint.addChild(fac.createOMText(" "));
+//            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+//            elmSecondPoint.addChild(fac.createOMText(" "));
+//            elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+//            elmDiscontinuity.addChild(elmSecondPoint);
+//          }
+//
+//          // Creating elements "pathPoint"
+//          allPoints = discontinuity.getAllPoints();
+//          if (allPoints != null) {
+//            OMElement elmPathPoint;
+//            for (int i = 0; i < allPoints.size(); i++) {
+//              elmPathPoint = fac.createOMElement("PathPoint", omNs);
+//              fmt.applyPattern("###0.000000");
+//              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
+//              elmPathPoint.addChild(fac.createOMText(" "));
+//              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
+//              elmPathPoint.addChild(fac.createOMText(" "));
+//              elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
+//              elmDiscontinuity.addChild(elmPathPoint);
+//            }
+//          }
+//
+//        } // End of creating elements "Discontinuity"
+//      }
 
       docOutput = root;
 
