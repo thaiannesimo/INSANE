@@ -19,6 +19,7 @@ import java.util.HashMap;
 public class PhaseFieldMacroscaleConstitutiveModel extends PhaseFieldStaggeredConstitutiveModel{
   
   public static final String CONSTITUTIVE_MATRIX = "CONSTITUTIVE_MATRIX";
+  public static final String PF_CONSTITUTIVE_MATRIX = "PF_CONSTITUTIVE_MATRIX";
   public static final String STRESS = "STRESS";
   public static final String DW_DPHI = "DW_DPHI";
   public static final String DW_DNABLAPHI = "DW_DNABLAPHI";

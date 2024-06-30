@@ -1,10 +1,12 @@
 package br.ufmg.dees.insane.simulationmanager.setuper;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -203,6 +205,69 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   }
   
   /**
+   * Returns the homogenized phase-field microscale constitutive matrix.
+   * 
+   * See Schröder, J. (2014). A numerical two-scale homogenization scheme: the FE2-method.
+   * In: Schröder, J., Hackl, K. (eds) Plasticity and Beyond.
+   * CISM International Centre for Mechanical Sciences, vol 550.
+   * Springer, Vienna. https://doi.org/10.1007/978-3-7091-1625-8_1
+   * 
+   * @param microModel The microscale model.
+   * @param solution The solution.
+   * @return Homogenized constitutive matrix.
+   * @throws Exception
+   */
+  public IMatrix getHomogenizedPfConstitutiveMatrix(Model microModel, Solution solution) throws Exception  {
+    
+    IMatrix F = getPfStiffnessMatrixFluctuation(microModel, solution);
+    IMatrix C = getPfTaylorHomogenizedConstitutiveMatrix(microModel);
+    return C.sub2(F);
+  
+  }
+  
+  /**
+   * Returns the phase-field fluctuation of the stiffness matrix.
+   * @param microModel The micro model.
+   * @param solution The solution.
+   * @return The stiffness matrix fluctuation.
+   * @throws Exception
+   */
+  public IMatrix getPfStiffnessMatrixFluctuation(Model microModel, Solution solution) throws Exception  {
+    
+    IMatrix l = getPfReducedLMatrix(microModel, solution);
+    IMatrix k = ((PhaseFieldFemAssembler)solution.getAssembler()).getPfIncrementalCuu();
+    
+    k = new IMatrix(k);
+    k = k.inverseJama();
+    
+    IMatrix ans = new IMatrix(l);
+    ans.transpose();
+    ans.mul(k);
+    ans.mul(l);
+    ans.scale(1.0 / getVolume(microModel));
+    return ans;
+  }
+  
+  public IMatrix getPfReducedLMatrix(Model microModel, Solution solution) throws Exception {
+    PhaseFieldFemAssembler assembler = (PhaseFieldFemAssembler) solution.getAssembler();
+    IMatrix reduced = new IMatrix(assembler.getSizeOfXufi(), 3);
+    ListIterator<Element> elements = microModel.getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = assembler.getPfElementEquations(element);
+      IMatrix l = getElementPfLMatrix(element);
+      for (int i = 0; i < l.getNumRow(); i++) {
+        int a = redEquations[i];
+        if(a > 0) {
+          IVector v = l.getRowInVectorForm(i);
+          reduced.setRow(a-1, reduced.getRowInVectorForm(a-1).add2(v));
+        }
+      }
+    }
+    return (reduced);
+  }
+  
+  /**
    * Returns the homogenized microscale constitutive matrix.
    * 
    * See Schröder, J. (2014). A numerical two-scale homogenization scheme: the FE2-method.
@@ -325,6 +390,42 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     return totalVolume;
   }
   
+  public IMatrix getPfTaylorHomogenizedConstitutiveMatrix(Model microModel) throws Exception  {
+    IMatrix integrating = new IMatrix(3,3);
+    integrating.setZero();    
+    double totalVolume = 0.0;
+    
+    for(Element e : microModel.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        Material mat = dg.getMaterial();
+        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+        
+        PhaseFieldConstitutiveModel cm = (PhaseFieldConstitutiveModel)dg.getRepresentation().getCm();
+        IMatrix c =  cm.mountPfCt(analysisModel, mat, cv);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        c.scale(weight * jac * intFactor * coeff);
+
+        integrating.add(c);
+      }
+    }
+    return integrating.scale2(1.0 / totalVolume);
+  }
+  
   /**
    * Gets the L matrix of the element.
    * @param e The element
@@ -352,6 +453,50 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
       IMatrix c = dg.getRepresentation().getCm().mountCt(analysisModel, mat, cv);
       
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = dg.internalVariableOperatorModifier(matrixB);
+      
+      IMatrix aux = matrixB.transpose3();
+      aux.mul(c);
+      
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+      double weight = dg.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      aux.scale(weight * jac * intFactor * coeff);
+      
+      l.add(aux);
+    }
+    return l;
+  }
+  
+  /**
+   * Gets the phase-field L matrix of the element.
+   * @param e The element
+   * @return Matrix L.
+   * @throws Exception 
+   */
+  public static IMatrix getElementPfLMatrix(Element e) throws Exception {
+    int nNodes = e.getIncidence().size();
+    IMatrix l = new IMatrix(nNodes, 3);
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    
+    ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+    while(iterator.hasNext()) {
+      Degeneration dg = iterator.next();
+      double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      
+      Material mat = dg.getMaterial();
+      HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
+      
+      PhaseFieldConstitutiveModel cm = (PhaseFieldConstitutiveModel)dg.getRepresentation().getCm();
+      IMatrix c = cm.mountPfCt(analysisModel, mat, cv);
+      
+      IMatrix matrixB = ((PhaseFieldStaggeredAnalysisModel)analysisModel).getAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = dg.internalVariableOperatorModifier(matrixB);
       
       IMatrix aux = matrixB.transpose3();

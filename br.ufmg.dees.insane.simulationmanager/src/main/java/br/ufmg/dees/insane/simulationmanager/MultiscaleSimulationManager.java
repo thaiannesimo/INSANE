@@ -85,7 +85,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       HashMap<Object,Object> cv = dg.getRepresentation().getConstitutiveVariables();
       SinglePhysicsMultiscaleSetuper setuper = this.getSetuper();
       IMatrix c = setuper.getHomogenizedConstitutiveMatrix(microModel,microSolution);
+      IMatrix cPf = setuper.getHomogenizedPfConstitutiveMatrix(microModel,microSolution);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, cPf);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, new IVector(microModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, 0.0);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, 0.0);
@@ -224,11 +226,13 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
           // Getting homogenized values
           IMatrix c = stp.getHomogenizedConstitutiveMatrix(microModel, solution);
+          IMatrix pfC = stp.getHomogenizedPfConstitutiveMatrix(microModel, solution);
           IVector stress = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.STRESS);
           double dwdphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
           IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
                     
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, stress);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, dwdphi);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);

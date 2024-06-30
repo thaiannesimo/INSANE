@@ -148,7 +148,7 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
    * @param e Element
    * @return int array with phase-field element equations.
    */
-  protected int[] getPfElementEquations(Element e) {
+  public int[] getPfElementEquations(Element e) {
     int numberOfNodes = e.getIncidence().size();
     int[] equations = new int[numberOfNodes];
     ElementNode node;
