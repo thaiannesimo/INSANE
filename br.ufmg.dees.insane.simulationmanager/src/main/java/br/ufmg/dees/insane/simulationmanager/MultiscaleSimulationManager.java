@@ -157,7 +157,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         // StateVariableBoundaryConditionCombination
         StateVariableBoundaryConditionCombination stateVarBcComb = new StateVariableBoundaryConditionCombination();
         stateVarBcComb.setLabel("1");
-        stateVarBcComb.setConfictSolutionStrategy("COMBINE_STRATEGY");
+        stateVarBcComb.setConfictSolutionStrategy("REPLACE_STRATEGY");
         
         StateVariableBoundaryCondition stateVarBc;
         
@@ -205,7 +205,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       var st = ((StaticEquilibriumPath)this.getSolution()).getStep().getSolverType();
       step.setSolverType(st);
       step.getAssembler().setXp();
-      step.setConvType((byte)2);
+      //step.setConvType((byte)2);
       step.execute();
     } catch (Exception e) {
       // TODO Auto-generated catch block
