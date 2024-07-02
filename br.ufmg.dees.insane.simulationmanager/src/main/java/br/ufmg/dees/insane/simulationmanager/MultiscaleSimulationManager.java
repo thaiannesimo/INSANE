@@ -229,7 +229,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           IMatrix pfC = stp.getHomogenizedPfConstitutiveMatrix(microModel, solution);
           IVector stress = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.STRESS);
           double dwdphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
-          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
+          
+          IPoint3d center = this.getDataManager().getModelCenter(key);
+          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
                     
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);

@@ -122,8 +122,8 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix matrixBred = ((PhaseFieldStaggeredAnalysisModel) analysisModel).getReduccedAdditionalInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       
-      double dwdphi = (Double) cv.get("DW_DPHI");
-      IVector dwdnablaphi = (IVector) cv.get("DW_DNABLAPHI");
+      double dwdphi = (Double) cv.get(PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
+      IVector dwdnablaphi = (IVector) cv.get(PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
       
       IVector aux = new IVector(res.getSize());
       aux.set(shapeFunction);

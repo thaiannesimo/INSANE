@@ -201,6 +201,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   
   @Override
   public void execute() throws Exception {
+    System.out.println("Solving model: " + this.getAssembler().getModel().getLabel());
     this.init();
     this.setPredictorState();
     currentGlobalIteration = 1;

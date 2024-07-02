@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -67,6 +68,56 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   public void applyInitialCondition(Model model, InitialConditionSet ics) {
     // TODO Auto-generated method stub
 
+  }
+  
+  /**
+   * Homogenize RVE information, saved in constitutive variables.
+   * @param model The model to be homogenized
+   * @param center The center of the model
+   * @return The homogenized vector.
+   */
+  public static IVector getHomogenizedRveDwDnablaPhiVector(Model model, IPoint3d center) {
+    int vectorSize = ((IVector) model.getElementsList().get(0).getDegenerations()
+        .get(0).getRepresentation().getConstitutiveVariables(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI)).getSize();
+    IVector integrating = new IVector(vectorSize);
+    integrating.zero();
+    
+    double totalVolume = 0.0;
+    
+    for(Element e : model.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        IVector dwdnablaphi = (IVector) dg.getRepresentation().getConstitutiveVariables(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI);
+        double dwdphi = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI);
+        
+        IPoint3d point = dg.getRepresentation().getCartesianCoords();
+        IVector x = new IVector(2);
+        x.setElement(0, point.getX() - center.getX());
+        x.setElement(1, point.getY() - center.getY());
+        
+        IVector aux = x.scaleVector(dwdphi);
+        aux.add(dwdnablaphi);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        aux = aux.scale2(weight * jac * intFactor * coeff);
+        
+        integrating.add(aux);
+      }
+    }
+    return integrating.scale2(1.0 / totalVolume);
   }
   
   /**
@@ -527,6 +578,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
       for (Degeneration dg : element.getDegenerations()) {
         String key = dg.getLabel();
         Model model = microModels.get(key);
+        model.setLabel(key);
         dataManager.setMicroscaleModel(key, model);
         
         ArrayList<Node> bn = getBoundaryNodes(model);

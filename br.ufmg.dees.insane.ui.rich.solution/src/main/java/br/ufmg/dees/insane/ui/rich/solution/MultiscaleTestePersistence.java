@@ -35,7 +35,7 @@ public class MultiscaleTestePersistence {
     try {
 
       p.fillInsaneFromFile(MACROSCALE_PATH);
-
+      p.getModel().setLabel("MacroModel");
       p.setId("Main");
       p.init();
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
