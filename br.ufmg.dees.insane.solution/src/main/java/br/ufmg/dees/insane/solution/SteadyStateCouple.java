@@ -959,8 +959,8 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
 //        if (coordY == 10.0 && nodeList.size() == 4) { //Modelo viga simplificado
  //       if (coordX == 40.0 && nodeList.size() == 4) { //Modelo portico multi
  //       if (coordY == 260.0 && nodeList.size() == 4) { //Modelo portico multi invertido
- //       if (coordX == 200.0 && nodeList.size() == 4) { // padrão viga
-        if (coordX == 165.0 && nodeList.size() == 4) { // padrão viga 12 eleemntos
+        if (coordX == 200.0 && nodeList.size() == 4) { // padrão viga
+  //      if (coordX == 165.0 && nodeList.size() == 4) { // padrão viga 12 eleemntos
           if (!elementsInterface.contains(elementTest)){
             elementsInterface.add(elementTest);
           }

@@ -41,7 +41,8 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String localSetUpType = "LocalSetuperGfem";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ4\\ProblemaMisto2Arquivos";
   //static final String ROOT_PATH = "C:\\Users\\Poliana\\Documents\\DEES\\Doutorado\\Testes\\ProblemaGabi";
- static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\CompletoChapaTamanho5";
+// static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\CompletoChapaTamanho5";
+  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloMultidimensional\\ExemploModeloQ8\\ProblemaMisto2ArquivosQ8";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModelosChapaVigaOUVigaChapa\\VigaChapa\\VigaChapaSemTrincaSemEnrYInterfaceMudancaLadoEsqEngaste2Lados";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMultiDiferentesTamanhosChapa11elem\\SemTrinca\\5elementosChapaMFNmenor";
@@ -120,9 +121,9 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Polígono do problema local:
 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(25.0, 280.0, 0.0));
-    simulationManager.setLocalProblemHeight(20.0);
-    simulationManager.setLocalProblemWidth(20.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(152.5, 24.0, 0.0));
+    simulationManager.setLocalProblemHeight(40.0);
+    simulationManager.setLocalProblemWidth(75.0);
 
     // NÃºmero de ciclos:
 

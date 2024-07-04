@@ -27,16 +27,16 @@ import java.util.ArrayList;
 
 public class GlobalLocalCrackPropagationPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-//  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
-  static String glsmType = "CoupleGlobalLocalSimulationManager";
+  static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
+//  static String glsmType = "CoupleGlobalLocalSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaMulti\\ReduzindoChapaGlobal\\5elementosChapa";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoChapaGlobal\\12elementosChapa";
-//    static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaTracionadaRefinadaGFEMTamanho1_6";
+//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaMulti\\ReduzindoChapaGlobal\\5elementosChapa";
+//  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaSoLocalGFEMTamanho5";
+//  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoModeloLocal\\3elementosLocal";
+    static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaTracionadaGFEMTamanho5";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloCompletoPlaneStress\\CompletoChapaTamanho1_6Trinca";
-//  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
+//  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -97,7 +97,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(201);
-    simulationManager.setGlobalSolverType(1);
+    simulationManager.setGlobalSolverType(201);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E15);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
