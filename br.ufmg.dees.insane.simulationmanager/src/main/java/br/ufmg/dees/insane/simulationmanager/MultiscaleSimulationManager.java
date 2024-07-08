@@ -89,7 +89,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, cPf);
       cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, new IVector(microModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
-      cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, 0.0);
+      cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, new IVector(microModel.getGlobalAnalysisModel().getDominion()));
       cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, 0.0);
     } catch (Exception e) {
       // TODO Auto-generated catch block
@@ -104,7 +104,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     for(Element e : macroModel.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
         HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
-        IVector def = (IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRAINS);
+        IVector def = e.getPointInternalVariables(dg);
         
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
@@ -231,7 +231,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           double dwdphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
           
           IPoint3d center = this.getDataManager().getModelCenter(key);
-          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
+          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(macroModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
                     
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);

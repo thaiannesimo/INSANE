@@ -164,6 +164,26 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 
   }
   
+  /**Computes the unbalanced Forces
+   * @throws Exception
+   */
+  @Override
+  public void residue() throws Exception {
+    callSimulationManager();
+    
+    this.f = assembler.getFp();
+    q.sub(r, this.f);
+  }
+  
+  private void callSimulationManager() {
+    //RVE analysis for multiscale models
+    //at the beginning of each iteration following full Newton method presented by
+    //Bharali et. al(2021) - Computational homogenisation of phase-field fracture
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers("GlobalIteration");
+  }
+  
   /**
    * This method converges the phase-field variables.
    * @throws Exception
@@ -176,6 +196,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       initialXFi = xFi;
       dxFi = new IVector(xFi.getSize());
       fFi = new IVector(xFi.getSize());
+      
+      callSimulationManager();
       fFi = ((PhaseFieldAssembler) assembler).getPfFp();
       cuuFi = ((PhaseFieldAssembler) assembler).getPfIncrementalCuu();
 
@@ -207,14 +229,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     currentGlobalIteration = 1;
     
     for (int i = 0; i < numMaxIterations; i++) {
-      
-      //RVE analysis for multiscale models
-      //at the beginning of each iteration following full Newton method presented by
-      //Bharali et. al(2021) - Computational homogenisation of phase-field fracture
-      this.hasChanged();
-      this.setChanged();
-      this.notifyObservers("GlobalIteration");
-      
+          
       //Converge displacement
       this.convergeDisplacements();
       if (!convResultDisp) {
