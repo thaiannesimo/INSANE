@@ -1333,6 +1333,11 @@ public class StableEnrichmentType extends EnrichmentType {
     return null;
   }
 
+public void setLocalModel(Model model) {
+	// TODO Auto-generated method stub
+	
+}
+
   //public Model getLocalModel() {
   //  return localModel;
   //}

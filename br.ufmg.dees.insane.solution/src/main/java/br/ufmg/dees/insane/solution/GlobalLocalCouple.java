@@ -657,6 +657,7 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+        this.calculateDisplacementGL();
         
    /*     System.out.println("Deslocamentos:");
         for (int i=0;i<desl.getSize();i++)
@@ -2962,6 +2963,97 @@ public class GlobalLocalCouple extends GlobalLocal implements Observer, Serializ
 	  
 	    return (t);
 	  }	  
+	  
+	  public void calculateDisplacementGL() {
+		    System.out.println("Deslocamentos");
+
+		    for (int i = 0; i < 2; i++) {
+		      double[] b = { 0, 0, 0 };
+
+		      if (i == 0) {
+		        b[0] = 152.4999;
+		        b[1] = 40;
+		        b[2] = 0;
+		      } else {
+		        b[0] = 152.5001;
+		        b[1] = 40;
+		        b[2] = 0;
+		      }
+
+		      if (globalAssembler instanceof GFemAssembler) {
+
+		        GFemElement aux = new GFemElement();
+		        GFemElement father = new GFemElement();
+		        if (i == 0) {
+		          father = (GFemElement) globalAssembler.getModel().getElementsList().get(150);
+		          ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS"))
+		              .listIterator();
+
+		          while (novoLe.hasNext()) {
+
+		            Element aux3 = novoLe.next();
+
+		            if (aux3.getLabel().equals("531")) {
+		              aux = (GFemElement) aux3;
+		            }
+		          }
+		        } else {
+		          father = (GFemElement) globalAssembler.getModel().getElementsList().get(150);
+		          ListIterator<Element> novoLe = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS"))
+		              .listIterator();
+		          while (novoLe.hasNext()) {
+		            Element aux3 = novoLe.next();
+
+		            if (aux3.getLabel().equals("531")) {
+
+		              aux = (GFemElement) aux3;
+
+		            }
+		          }
+		        }
+		        IMatrix nFinal = new IMatrix(3, father.getNumberOfDegreesOfFreedom() / 3);
+
+		        double[] natCoordInGlobalElement = aux.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
+
+		        nFinal = ((EnrichedShape) father.getShape()).getShapeFunction(natCoordInGlobalElement, aux);
+
+		        IVector dis = new IVector(father.getStateVariables());
+
+		        int tamanho = dis.getSize() / 2;
+
+		        IMatrix dis2 = new IMatrix(2, tamanho);
+		        for (int k = 0; k < tamanho; k++) {
+
+		          dis2.setElement(0, k, dis.getElement(2 * k));
+		          dis2.setElement(1, k, dis.getElement(2 * k + 1));
+		          // dis2.setElement(2, k, dis.getElement(3*k+2));
+
+		        }
+
+		        IVector nEmX = nFinal.getRowInVectorForm(0);
+		        IVector deslocU = dis2.getRowInVectorForm(0);
+		        double nXdU = nEmX.dot(deslocU);
+
+		        IVector nEmY = nFinal.getRowInVectorForm(1);
+		        IVector deslocV = dis2.getRowInVectorForm(1);
+		        double nYdV = nEmY.dot(deslocV);
+
+		        // IVector nEmZ = nFinal.getRowInVectorForm(2);
+		        // IVector deslocW = dis2.getRowInVectorForm(2);
+		        // double nZdW = nEmZ.dot(deslocW);
+
+		        IVector result = new IVector(2);
+
+		        result.setElement(0, nXdU);
+		        result.setElement(1, nYdV);
+		        // result.setElement(2, nZdW);
+
+		        System.out.println((i + 1) + ": " + result);
+		      }
+
+		    }
+
+		  }
 	  
   //LOrena END
 
