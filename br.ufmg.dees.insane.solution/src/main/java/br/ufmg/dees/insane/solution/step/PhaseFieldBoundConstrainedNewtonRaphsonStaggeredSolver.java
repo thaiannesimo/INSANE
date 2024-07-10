@@ -60,6 +60,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       initialXFi = xFi;
       dxFi = new IVector(xFi.getSize());
       fFi = new IVector(xFi.getSize());
+      //callSimulationManager();
       fFi = ((PhaseFieldAssembler) assembler).getPfFp();
       
       //Select the sets' indexes and stores
@@ -127,6 +128,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       this.notifyObservers("PhaseFieldIteration");
       if (!convResultFi) {
         currentIterationFi++;
+        callSimulationManager();
       } else {
         this.initialXFi = this.xFi;
         currentIterationFi = 1;

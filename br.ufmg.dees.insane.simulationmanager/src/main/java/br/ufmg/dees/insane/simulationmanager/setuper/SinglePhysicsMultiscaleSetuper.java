@@ -42,7 +42,10 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
   @Override
   public void resetToDefaultValues(Model model) {
-    // TODO Auto-generated method stub
+    if(model instanceof FemModel) {
+      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
+      setuper.resetToDefaultValues(model);
+    }
 
   }
 

@@ -74,7 +74,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         String key = dg.getLabel();
         Model model = dataManager.getModel(key);
         this.setuper.setUpAssembler(model, this.getSolution(key));
-        this.dataManager.setAssembler(this.getSolution(key).getAssembler());
+        ((MultiscaleDataManager) this.dataManager).setMicroscaleAssembler(key,this.getSolution(key).getAssembler());
         initHomogenizedVariables(dg, model,this.getSolution(key));
       }
     }   
@@ -111,6 +111,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         IPoint3d center = dm.getModelCenter(dg.getLabel());
         // Conditions
         Conditions conditions = new Conditions();
+        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio)
+        stp.resetToDefaultValues(microModel); 
         
         int aux = 1;
         
