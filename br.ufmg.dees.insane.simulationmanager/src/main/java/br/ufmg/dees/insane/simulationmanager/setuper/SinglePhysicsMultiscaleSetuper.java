@@ -25,6 +25,7 @@ import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondi
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -43,8 +44,10 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   @Override
   public void resetToDefaultValues(Model model) {
     if(model instanceof FemModel) {
-      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
-      setuper.resetToDefaultValues(model);
+      for(Node node : model.getNodesList()) {
+        PointValues defValues = node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
+        node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, defValues);
+      }
     }
 
   }

@@ -13,6 +13,8 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
@@ -22,12 +24,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
+
+import org.apache.commons.math3.ml.clustering.DoublePoint;
 
 
 
@@ -76,8 +81,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         this.setuper.setUpAssembler(model, this.getSolution(key));
         ((MultiscaleDataManager) this.dataManager).setMicroscaleAssembler(key,this.getSolution(key).getAssembler());
         initHomogenizedVariables(dg, model,this.getSolution(key));
+        initNodeKeys(model);
       }
-    }   
+    }
   }
   
   private void initHomogenizedVariables(Degeneration dg, Model microModel, Solution microSolution) {
@@ -94,6 +100,14 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
+    }
+  }
+  
+  private void initNodeKeys(Model model) {
+    for(Node node : model.getNodesList()) {
+      DoublePointValues pv = new DoublePointValues();
+      pv.addPointValue(0.0);;
+      node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, pv);
     }
   }
   
@@ -257,12 +271,29 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } else {
         fileSeq++;
       }
-    } else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0
+    }
+    else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0
         && arg == "GlobalIteration") {
       downscale();
       runMicroscaleModels();
       upscale();
-      }
     }
+    else if(o instanceof StaticEquilibriumPath && arg == "StepConverged") {
+      SetLastEquilibriumPfValues();
+    }
+  }
+  
+  private void SetLastEquilibriumPfValues() {
+    Model macro = this.getDataManager().getModel();
+    for(Element e : macro.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
+        for(Node node : micro.getNodesList()) {
+          PointValues dpv =  node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
+          node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, dpv);
+        }
+      } 
+    }
+  }
 
 }
