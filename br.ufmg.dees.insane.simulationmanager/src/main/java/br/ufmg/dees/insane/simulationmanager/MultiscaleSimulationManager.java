@@ -106,7 +106,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   private void initNodeKeys(Model model) {
     for(Node node : model.getNodesList()) {
       DoublePointValues pv = new DoublePointValues();
-      pv.addPointValue(0.0);;
+      pv.addPointValue(0.0);
       node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, pv);
     }
   }
@@ -142,7 +142,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           BooleanPointValues bpv = new BooleanPointValues();
           bpv.addPointValue(true);
           bpv.addPointValue(true);
-          bpv.addPointValue(true);
+          bpv.addPointValue(false);
           
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -247,7 +247,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           double dwdphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
           
           IPoint3d center = this.getDataManager().getModelCenter(key);
-          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(macroModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
+          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
                     
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
@@ -289,8 +289,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       for(Degeneration dg : e.getDegenerations()) {
         Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
         for(Node node : micro.getNodesList()) {
-          PointValues dpv =  node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
-          node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, dpv);
+          DoublePointValues dpv =  (DoublePointValues) node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
+          node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, new DoublePointValues(dpv));
         }
       } 
     }
