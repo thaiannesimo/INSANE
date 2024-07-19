@@ -49,7 +49,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
 
   @Override
-  protected void convergePhaseField() throws Exception {
+  public void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
       
       //Reset the Active and Inactive index

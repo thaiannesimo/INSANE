@@ -56,7 +56,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
 /**
    * This method initializes the variables that will be used in execute method.
    */
-  protected void init() throws Exception{
+  public void init() throws Exception{
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -87,7 +87,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method set the variables to the state before applying the predictor, i.e. desbalances the system. 
    * @throws Exception
    */
-  protected void setPredictorState() throws Exception {
+  public void setPredictorState() throws Exception {
 
     if (equilibriumType == (byte) 1) {
       this.cuu = assembler.getIncrementalCuu();
@@ -120,7 +120,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * This method converges the displacements variables.
    * @throws Exception
    */
-  protected void convergeDisplacements() throws Exception {
+  public void convergeDisplacements() throws Exception {
     for (int j = 0; j < numMaxIterations; j++) {
 
       setDispConvergence();
@@ -177,18 +177,23 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   
   protected void callSimulationManager() {
     //RVE analysis for multiscale models
-    //at the beginning of each iteration following full Newton method presented by
-    //Bharali et. al(2021) - Computational homogenisation of phase-field fracture
     this.hasChanged();
     this.setChanged();
-    this.notifyObservers("GlobalIteration");
+    this.notifyObservers("DisplacementResidue");
+  }
+  
+  protected void callSimulationManagerPf() {
+    //RVE analysis for multiscale models
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers("PhaseFieldResidue");
   }
   
   /**
    * This method converges the phase-field variables.
    * @throws Exception
    */
-  protected void convergePhaseField() throws Exception {
+  public void convergePhaseField() throws Exception {
     for (int i = 0; i < numMaxIterations; i++) {
 
       // iterations phase field
@@ -212,7 +217,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       this.notifyObservers("PhaseFieldIteration");
       if (!convResultFi) {
         currentIterationFi++;
-        callSimulationManager();
+        callSimulationManagerPf();
       } else {
         this.initialXFi = this.xFi;
         currentIterationFi = 1;

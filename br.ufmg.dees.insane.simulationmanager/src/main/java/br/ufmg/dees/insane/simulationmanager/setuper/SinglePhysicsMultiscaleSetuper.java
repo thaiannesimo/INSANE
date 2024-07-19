@@ -44,8 +44,19 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
 
   @Override
   public void resetToDefaultValues(Model model) {
-    SinglePhysicsFemSetuper sffs = new SinglePhysicsFemSetuper();
-    sffs.resetToDefaultValues(model);
+   
+    if(model instanceof FemModel) {
+      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
+      setuper.resetToDefaultValues(model);
+      for(Node node : model.getNodesList()) {
+        DoublePointValues defValues = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
+        node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, new DoublePointValues(defValues));
+      }
+    }
+    
+  }
+  
+  public void resetPfToDefaultValues(Model model) {
     
     if(model instanceof FemModel) {
       for(Node node : model.getNodesList()) {
@@ -53,6 +64,16 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
         node.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, new DoublePointValues(defValues));
       }
     }
+    
+  }
+  
+  public void resetDpToDefaultValues(Model model) {
+    
+    if(model instanceof FemModel) {
+      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
+      setuper.resetToDefaultValues(model);
+    }
+    
   }
 
   @Override
@@ -279,9 +300,12 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
    */
   public IMatrix getHomogenizedPfConstitutiveMatrix(Model microModel, Solution solution) throws Exception  {
     
-    IMatrix F = getPfStiffnessMatrixFluctuation(microModel, solution);
+//    IMatrix F = getPfStiffnessMatrixFluctuation(microModel, solution);
+//    IMatrix C = getPfTaylorHomogenizedConstitutiveMatrix(microModel);
+//    return C.sub2(F);
+    
     IMatrix C = getPfTaylorHomogenizedConstitutiveMatrix(microModel);
-    return C.sub2(F);
+    return C;
   
   }
   
