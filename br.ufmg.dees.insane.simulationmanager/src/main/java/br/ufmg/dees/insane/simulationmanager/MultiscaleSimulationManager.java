@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.simulationmanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
@@ -248,7 +249,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           }
           
           // Phase-Field
-          dpv.addPointValue(0.0);
+          DoublePointValues eq = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
+          dpv.addPointValue(eq.getDoublePointValue(0));
           
           bc.setPrescribedValues(dpv);
           bc.setAffectedDofs(bpv);
@@ -290,6 +292,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     SinglePhysicsMultiscaleSetuper stp = this.getSetuper();
     Model macroModel = dm.getModel();
     for(Element e : macroModel.getElementsList()) {
+      ((PhaseFieldPhysicallyNonLinear) e.getProblemDriver()).updatePfConstitutiveVariables(e);
       for(Degeneration dg : e.getDegenerations()) {
         HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
         
@@ -384,7 +387,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       
       System.out.println("Solving model: " + step.getAssembler().getModel().getLabel());
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).init();
-      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setPredictorState();
+      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).residue();
 
       //Converge displacement
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).convergeDisplacements();
@@ -530,20 +533,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   @Override
   public void update(Observable o, Object arg) {
     System.out.println("Received arg: " + arg);
-    if (o instanceof Model) {
-      if (fileSeq % filePrintInterval == 0) {
-        generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
-        fileSeq++;
-      } else {
-        fileSeq++;
-      }
+    if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
+      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
     }
-//    else if(o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() > 0
-//        && arg == "GlobalIteration") {
-//      downscale();
-//      runMicroscaleModels();
-//      upscale();
-//    }
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
       runMicroscaleModels("Displacements");

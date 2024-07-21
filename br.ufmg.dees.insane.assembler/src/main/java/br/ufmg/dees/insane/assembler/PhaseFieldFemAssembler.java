@@ -385,7 +385,6 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
 	    
 	    return crackLength;
 	}
-
 	
 	public double calculateVfp() throws Exception{
 		Model model = this.getModel();
@@ -398,7 +397,6 @@ public class PhaseFieldFemAssembler extends FemAssembler implements PhaseFieldAs
 
 		}
 		return volumeFp;
-
 	}
 
 }

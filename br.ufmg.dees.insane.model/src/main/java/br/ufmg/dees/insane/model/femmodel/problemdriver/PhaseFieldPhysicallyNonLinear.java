@@ -145,6 +145,30 @@ public class PhaseFieldPhysicallyNonLinear extends PhysicallyNonLinear {
   }
   
   /**
+   * Update the phase-field variables of the element
+   * @param e The element
+   */
+  public void updatePfConstitutiveVariables(Element e) {
+    try {
+      ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        //Update Values
+        IVector def = this.calculatesPfGradients(e, degeneration, analysisModel);
+        Representation repr = degeneration.getRepresentation();
+        Material mat = degeneration.getMaterial();
+        HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
+        HashMap<Object, Object> previous = degeneration.getRepresentation().getPreviousVariables();
+        ((PhaseFieldConstitutiveModel) repr.getCm()).updatePfDualInternalVariable(def, analysisModel, mat, cv, previous);
+      }
+    } catch (Exception e1) {
+      // TODO Auto-generated catch block
+      e1.printStackTrace();
+    }
+  }
+  
+  /**
    * This method mounts the element incremental phase-field stifness matrix for a staggered solver. 
    * @param e Element.
    * @return Stifness matrix c

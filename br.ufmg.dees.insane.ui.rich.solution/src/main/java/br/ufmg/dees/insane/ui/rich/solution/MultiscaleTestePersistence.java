@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.ui.rich.solution;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.simulationmanager.MultiscaleSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
@@ -24,7 +25,7 @@ public class MultiscaleTestePersistence {
 
   public static void main(String[] args) throws Exception {
     
-    PersistenceAsXml p = new PersistenceAsXml();
+    PersistenceAsCsv p = new PersistenceAsCsv();
 
     // Getting input file
     File file = new File(MACROSCALE_PATH);
