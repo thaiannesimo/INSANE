@@ -239,7 +239,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           BooleanPointValues bpv = new BooleanPointValues();
           bpv.addPointValue(true);
           bpv.addPointValue(true);
-          bpv.addPointValue(false);
+//          bpv.addPointValue(false);
           
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -249,8 +249,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           }
           
           // Phase-Field
-          DoublePointValues eq = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
-          dpv.addPointValue(eq.getDoublePointValue(0));
+//          DoublePointValues eq = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
+//          dpv.addPointValue(eq.getDoublePointValue(0));
           
           bc.setPrescribedValues(dpv);
           bc.setAffectedDofs(bpv);

@@ -120,9 +120,9 @@ public class SinglePhysicsFemSetuper extends SinglePhysicsSetuper {
       Iterator<String> nodeListIterator = stateVarBc.getEntitiesList().getStringPointValue().iterator();
       while (nodeListIterator.hasNext()) {
         Node auxNode = model.getNode(nodeListIterator.next());
-        // Phase-field models
+        // Phase-field models (with phase-field boundary conditions)
         // (this check was inserted to treat PFM additional variables)
-        if (model.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear) {
+        if (model.getProblemDriver() instanceof PhaseFieldPhysicallyNonLinear && affectedDofs.getSize() > model.getGlobalAnalysisModel().getDominion()) {
           BooleanPointValues affec_displ = new BooleanPointValues();
           DoublePointValues presc_displ = new DoublePointValues();
           for (int size = 0; size < affectedDofs.getSize() - 1; size++) {
@@ -213,7 +213,7 @@ public class SinglePhysicsFemSetuper extends SinglePhysicsSetuper {
             auxNode.setNodeValues(Node.ADDITIONAL_STATE_VARIABLE, presc_pf);
           }
 
-          // Models other than phase-field
+          // Models other than phase-field or PFM without phase-field boundary conditions
         } else {
           // check whether the node has been previously initialized.
           if (auxNode.getNodeValues().containsKey(Node.RESTRAINTS) && auxNode.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
