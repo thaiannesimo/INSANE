@@ -1693,16 +1693,24 @@ public class FillHedsFromElementsData {
 
         for (int i = 0; i < vertices.size(); i++) {
           Vertex v = vertices.get(i);
+          
           double cont = v.getFacesId().size();
           for (int j = 0; j < intVar.getSize(); j++) {
             String key = intVar.getPointValue(j);
             if (v.getValues().containsKey(key)) {
               double value = ((Double) v.getValue(key)) / cont;
-              v.getValues().put(new String(key), new Double(value));
-              key = intDualVar.getPointValue(j);
-              value = ((Double) v.getValue(key)) / cont;
-              v.getValues().put(new String(key), new Double(value));
+              v.getValues().put(new String(key), value);
             } else {
+              // v.getValues().put(new String(key), 0.0);
+            }
+
+          }
+          for (int j = 0; j < intDualVar.getSize(); j++) {
+            String key = intDualVar.getPointValue(j);
+            if (v.getValues().containsKey(key)) {
+              double value = ((Double) v.getValue(key)) / cont;
+              v.getValues().put(new String(key), value);
+              } else {
               // v.getValues().put(new String(key), 0.0);
             }
 
