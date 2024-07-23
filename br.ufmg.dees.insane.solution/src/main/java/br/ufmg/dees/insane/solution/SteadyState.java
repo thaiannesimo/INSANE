@@ -21,6 +21,12 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.util.Observer;
+
+import org.python.modules.math;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -28,7 +34,6 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -50,9 +55,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -68,10 +71,6 @@ import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.io.Serializable;
-import java.util.ListIterator;
-import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
@@ -152,7 +151,30 @@ public class SteadyState extends Solution implements Observer, Serializable {
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
       this.setCuu(cuu);
-
+      
+/*      DecimalFormat exp = new DecimalFormat("0.00E00");
+      // DecimalFormat exp = new DecimalFormat("0");
+      String result = "";
+      result += "\n";
+      for (int i = 0; i < cuu.getNumRow(); i++) {
+        for (int j = 0; j < cuu.getNumCol(); j++) {
+          result += "  " + exp.format(cuu.getElement(i, j));
+        }
+        result += "\n";
+      }
+      System.out.print(result);*/
+      
+      /*double tot = 0.0;
+      for (int i=0; i < cuu.getNumRow(); i++) {
+    	for(int j=0; j < cuu.getNumCol(); j++) {
+    		
+    		tot = tot + (cuu.getElement(i, j)*cuu.getElement(i, j));
+    	}  
+      }
+      
+      double result = math.sqrt(tot);
+      System.out.print("\n" + result + "\n");*/
+      
       this.ngl = cuu.getNumRow();
       // //GMF
       // System.out.println(cuu);
@@ -163,7 +185,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       if(((GFemModel) this.assembler.getModel()).isAsymptoticProblem()){
         sel.setAsymptoticProblem(true);
       }
-
+      
       // Choice of the solver:
       String solverName = new String();
       if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned

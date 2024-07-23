@@ -6,7 +6,7 @@ import java.util.Map;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public class QNAcceleration extends IglAcceleration {
+public class QNAcceleration implements IglAcceleration {
 
 	private String type;
 	private double coefficient;
@@ -48,13 +48,13 @@ public class QNAcceleration extends IglAcceleration {
 	      
 	    	for(int i=1; i<this.n; i++) {
 	        double [] aux1;
-	        aux1 = this.hashMapToArray(rList.get(i)); //transformando o hashmap na posição i de rList em array de doubles
+	        aux1 = IglAcceleration.hashMapToArray(rList.get(i)); //transformando o hashmap na posição i de rList em array de doubles
 	        IVector rVec1 = new IVector(aux1); //criando um obj IVector a partir do array anterior
 	        
-	        aux1 = this.hashMapToArray(du); //transformando o hashmap du em array de doubles
+	        aux1 = IglAcceleration.hashMapToArray(du); //transformando o hashmap du em array de doubles
 	        IVector duVec1 = new IVector(aux1); //criando um obj IVector a partir do array anterior
 	        
-	        aux1 = this.hashMapToArray(this.getLinearCombFromHashMap(1.0, this.duList.get(i), 1.0, this.krList.get(i))); //transformando o hashmap resultante da combinação linear em array de doubles
+	        aux1 = IglAcceleration.hashMapToArray(this.getLinearCombFromHashMap(1.0, this.duList.get(i), 1.0, this.krList.get(i))); //transformando o hashmap resultante da combinação linear em array de doubles
 	        IVector linearCombVec1 = new IVector(aux1); //criando um obj IVector a partir do array anterior
 	        
 	        scalar = (-1)*(rVec1.dot(duVec1)/rVec1.dot(linearCombVec1)); //calculando scalar a partir do produto interno do vetor rVec1 e duVec1 dividido pelo produto interno de rVec1 e linearCombVec
@@ -63,13 +63,13 @@ public class QNAcceleration extends IglAcceleration {
 	      
 	      this.krList.add(du);
 	      double [] aux2;
-	      aux2 = this.hashMapToArray(rList.get(this.n));
+	      aux2 = IglAcceleration.hashMapToArray(rList.get(this.n));
 	      IVector rVec2 = new IVector(aux2);
 	      
-	      aux2 = this.hashMapToArray(du);
+	      aux2 = IglAcceleration.hashMapToArray(du);
 	      IVector duVec2 = new IVector(aux2);
 	      
-	      aux2 = this.hashMapToArray(this.getLinearCombFromHashMap(1.0, this.duList.get(this.n), 1.0, du));
+	      aux2 = IglAcceleration.hashMapToArray(this.getLinearCombFromHashMap(1.0, this.duList.get(this.n), 1.0, du));
 	      IVector linearCombVec2 = new IVector(aux2);
 	      
 	      this.duList.add(this.getLinearCombFromHashMap(-1.0, du, (rVec2.dot(duVec2)/rVec2.dot(linearCombVec2)), du));     

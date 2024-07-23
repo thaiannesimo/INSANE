@@ -523,7 +523,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // In the A2 Gupta strategy the nodes to be enriched are selected in
     // "getGlobalElementsAdaptiveTestsA1_A2"
 
-    if (!this.simulationManager.isA2Gupta()) {
+    if (!this.simulationManager.isA2Gupta() && !this.simulationManager.isMinimalDomain()){
 
       ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
       ArrayList<Element> localDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();

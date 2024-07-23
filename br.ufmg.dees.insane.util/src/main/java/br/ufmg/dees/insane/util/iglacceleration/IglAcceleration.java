@@ -10,7 +10,7 @@ import java.util.Map;
  * @since 17/08/2023
  */
 
-public abstract class IglAcceleration {
+public interface IglAcceleration {
 
 	/**
 	 * Instantiates the relaxation and acceleration techniques
@@ -41,16 +41,16 @@ public abstract class IglAcceleration {
 	    return iglAcc;
 	}
   
-	public abstract void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r);
+	public void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r);
   
-	public abstract HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r);
+	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r);
 
 	/**
 	 * Create e return an array of double from a hashmap 
 	 * @param hm hashmap
 	 * @return
 	 */
-	public double[] hashMapToArray(HashMap<String,double[]> hm) {
+	public static double[] hashMapToArray(HashMap<String,double[]> hm) {
     
 		ArrayList<Double> arrayList = new ArrayList<Double>();
 		double aux;

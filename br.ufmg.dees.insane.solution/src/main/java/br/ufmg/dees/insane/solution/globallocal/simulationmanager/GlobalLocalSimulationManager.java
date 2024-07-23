@@ -186,6 +186,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected boolean writeOutputFile = false;
 
   protected String localDomainStrategy;
+  
+  protected boolean hasExtraLayers = false; ////(ACPB)
+  
+  protected boolean isMinimalDomain = false; //// (ACPB)
 
   protected boolean adaptiveLEFMAnalysis = false;
 
@@ -1922,4 +1926,20 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.correctedPropAngle = correctedPropAngle;
   }
 
+  public boolean hasExtraLayers() {
+	  return hasExtraLayers;
+  }
+
+  public void setHasExtraLayers(boolean hasExtraLayers) {
+	  this.hasExtraLayers = hasExtraLayers;
+  }
+
+  public boolean isMinimalDomain() {
+	return isMinimalDomain;
+  }
+
+  public void setMinimalDomain(boolean isMinimalDomain) {
+	  this.isMinimalDomain = isMinimalDomain;
+  }
+  
 } // end class

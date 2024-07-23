@@ -100,6 +100,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   ArrayList<IVector> errorParamPrimal1 = new ArrayList<IVector>();
   ArrayList<IVector> errorParamPrimal2 = new ArrayList<IVector>();
   ArrayList<IVector> errorParamPrimal3 = new ArrayList<IVector>();
+  
+  boolean isInitialNotch; /// (ACPB)
 
   // END ATTRIBUTES
 
@@ -123,7 +125,9 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("---------------------------------------------");
 
       if (step == 0) {
+    	isInitialNotch = true;  ///ACPB
         this.addInitialNotch();
+        isInitialNotch = false; ///ACPB
       }
 
       if (step > 0) {
@@ -180,7 +184,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
 
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", globalModel, this.getInitialFirstTheta(),
         this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(),
-        this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), false, this.getLinsMinimal1Edge(), this.isStableCrackEnrichmentsStrategy());
+        this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(), this.isLins2019(), false, this.getLinsMinimal1Edge(), this.isStableCrackEnrichmentsStrategy(), this.isInitialNotch);
 
     ((GFemModel) globalModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
     ((GFemModel) globalModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
@@ -543,7 +547,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       NewLefmCrackGrowthByGfem newCrack = new NewLefmCrackGrowthByGfem(this.getListOfFirstPoints().get(i), this.getListOfLastPoints().get(i), label,
           (GFemModel) this.getGlobalLocalDataManager().getGlobalModel(), this.getListOfFirstAngles().get(i), this.getListOfLastAngles().get(i), this.getFracModes(),
           this.getInteractIntegRadiusMultiplier(), 1, this.getCrackIncrement(), this.isSubdivisionIntegration(), this.isGeometricalEnrichment(), this.getEnrichmentRadius(), this.isOnlyODenrichments(),
-          this.isLins2019(), false, this.getLinsMinimal1Edge(), this.isStableCrackEnrichmentsStrategy());
+          this.isLins2019(), false, this.getLinsMinimal1Edge(), this.isStableCrackEnrichmentsStrategy(), this.isInitialNotch);
 
       // if (i == listOfFirstPoints.size() - 1) {
       // newCrack.setLastCrack(true);

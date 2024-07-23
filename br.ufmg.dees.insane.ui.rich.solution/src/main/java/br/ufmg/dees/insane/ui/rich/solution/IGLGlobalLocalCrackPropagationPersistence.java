@@ -15,11 +15,10 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
-import br.ufmg.dees.insane.solution.IGLGlobalLocal;
-import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.IGLGlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -30,7 +29,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	static String glsmType = "IGLGlobalLocalCrackPropagationSimulationManager";
 	static String globalSetUpType = "GlobalSetuperGfem";
 	static String localSetUpType = "LocalSetuperGfem";
-	static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack";
+	static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\DadosDissertacao\\Portico";
 	static final String SUB_PATH = File.separator + "";
 	// ----------------------------------------------------------------------
 	// # TEST CLASS ATTRIBUTES #
@@ -70,6 +69,10 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // SimulationManager
 	        smTest.simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
 	        smTest.simulationManager.getGlobalLocalDataManager().setGlobalModel(smTest.global);
+	        
+	        // IGL  INFORMATIONS: set the igl informations in IGLGlobalLocalCrackPropagationSimulationManager from IGLGlobal Local solution
+	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
+	        
 	        
 	        // PARA IMPRIMIR CÓDIGO DE FIGURAS DO LATEX - INÍCIO
 
@@ -117,26 +120,33 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // ADAPTIVE, AUTOMATED OR PRESCRIBED LOCAL DOMAIN:
 	        smTest.simulationManager.setAutomatedLocalModel(true);
 	        // smTest.simulationManager.setAdaptiveLEFMAnalysis(true);
+	        
+	        // ADD LAYERS AO DOMINIO LOCAL MÍNIMO 
+	        //smTest.simulationManager.setHasExtraLayers(true);
+	        //smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");
+	        //smTest.simulationManager.setMinimalDomain(true); 
 
 	        // NÚMERO DE CICLOS GLOBAL-LOCAL:
-	        smTest.simulationManager.setGlobalLocalCycles(2); //// <<<<
+	        smTest.simulationManager.setGlobalLocalCycles(1); //// <<<< Também é preciso altear no arquivo xml
 
 	        // BOUNDARY CONDITIONS:
 	        // CAUCHY:
-	        // smTest.simulationManager.setKappaCalculation(true);
-	        // smTest.simulationManager.setTransferRecovSolution(true);
+	        //smTest.simulationManager.setKappaCalculation(true);
+	        //smTest.simulationManager.setTransferRecovSolution(true);
 
 	        // DIRICHLET:
 	        smTest.simulationManager.setKappaCalculation(false);
-	        smTest.simulationManager.setKappaParameter(1.0e10);
+	        smTest.simulationManager.setKappaParameter(1.0e11);
 	        smTest.simulationManager.setTransferDiscontinuousStresses(true);
+	        //smTest.simulationManager.setTransferRecovSolution(true);
+
 	        
 	        // MODELOS PRÉ-DEFINIDOS - FACILITA A IMPRESSÃO DE RESULTADOS:
 
 	        // smTest.simulationManager.setLins2019(true);
 	        // smTest.simulationManager.setLinsMinimal1Edge(true);
 	        // smTest.simulationManager.setCisalhamento(true);
-	         smTest.simulationManager.setTracao(true);
+	        // smTest.simulationManager.setTracao(true);
 	        // LINS 2019:
 	        if (smTest.simulationManager.isLins2019()) {
 	          smTest.simulationManager.setImposeAsymptoticSolution(true);
@@ -156,12 +166,14 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // MALHA LOCAL:
 	        if (smTest.simulationManager.isCisalhamento() || smTest.simulationManager.isTracao()) {
 	          smTest.simulationManager.setDivisionsNumber(3);
-	        } else {
-	          smTest.simulationManager.setDivisionsNumber(2);
+	        } else if (smTest.simulationManager.isLins2019()){ ////// (ACPB)
+	            smTest.simulationManager.setDivisionsNumber(2);
+	        }else {
+	      	  smTest.simulationManager.setDivisionsNumber(3); ////// (ACPB)
 	        }
 	        
 	        // NÚMERO DE PASSOS DE PROPAGAÇÃO:
-	        smTest.simulationManager.setCrackPropagationSteps(2); //// <<<<
+	        smTest.simulationManager.setCrackPropagationSteps(7); //// <<<<
 	        
 	        // -----------------------------------------------------------------------------
 
@@ -177,7 +189,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        smTest.simulationManager.setDiscontinuityLabel(label);
 
 	        // Modo I: 1; Modo misto: 3
-	        int fracModes = 3;
+	        int fracModes = 0;
 
 	        if (smTest.simulationManager.isLins2019()) {
 	          if (smTest.simulationManager.getMode() == 1) {
@@ -187,6 +199,8 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	          }
 	        } else if (smTest.simulationManager.isTracao()) {
 	          fracModes = 3;
+	        } else { ////// (ACPB)
+	      	  fracModes = 3;
 	        }
 	        smTest.simulationManager.setFracModes(fracModes);
 
@@ -194,7 +208,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        smTest.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
 	        // Integration by Bruna Caroline
-	        boolean subdivisionIntegration = true;
+	        boolean subdivisionIntegration = false;
 	        smTest.simulationManager.setSubdivisionIntegration(subdivisionIntegration);
 
 	        // ACRESCENTAR ESSAS INFORMAÇÕES SE FOR TESTAR UM MODELO DIFERENTE DE
@@ -270,39 +284,39 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	          // smTest.simulationManager.setGeometricalEnrichment(true);
 
 	          smTest.simulationManager.setCrackIncrement(0.21);
+	        } else { //// (ACPB)	  
+	        	
+	        	// PRESCRIBED
+	            IPoint3d firstPoint = new IPoint3d(30.000000, 270.000000, 0.000000);
+	            smTest.simulationManager.setInitialFirstPoint(firstPoint);
+
+	            double firstTheta = -0.3217506;
+
+	            smTest.simulationManager.setInitialFirstTheta(firstTheta);
+
+	            IPoint3d secondPoint = new IPoint3d(22.500000, 272.500000, 0.000000);
+	            smTest.simulationManager.setInitialSecondPoint(secondPoint);
+
+	            double secondTheta = 2.819842;
+	            smTest.simulationManager.setInitialSecondTheta(secondTheta);
+
+	            // Only OD enrichments
+	            smTest.simulationManager.setOnlyODenrichments(false);
+	            //
+	            // // Enrichment radius
+	            double enrichmentRadius = 10.0;
+	            smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
+
+	            smTest.simulationManager.setGeometricalEnrichment(false);
+
+	            smTest.simulationManager.setCrackIncrement(1.66667);
+	            //smTest.simulationManager.setCrackIncrement(0.833335);
 	        }
 	        
 	        // -----------------------------------------------------------------------------
 	        
 	        // IGL  INFORMATIONS: set the igl informations in IGLGlobalLocalCrackPropagationSimulationManager from IGLGlobal Local solution	        
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
-	        
-	        /*String folderPath = ((IGLGlobalLocal) smTest.solution).getGlobalPath();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setFolderPath(folderPath);
-	        
-	        String iglType = ((IGLGlobalLocal) smTest.solution).getType();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setType(iglType);
-	        
-	        String relaxType = ((IGLGlobalLocal) smTest.solution).getRelaxType();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setRelaxType(relaxType);
-	        
-	        double relaxCoefficient = ((IGLGlobalLocal) smTest.solution).getRelaxCoefficient();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setRelaxCoefficient(relaxCoefficient);
-	        
-	        double iglTolerance = ((IGLGlobalLocal) smTest.solution).getIglTolerance();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setIglTolerance(iglTolerance);
-	        
-	        ArrayList<String> globalInterfaceElements = ((IGLGlobalLocal) smTest.solution).getGlobalInterfaceElements();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setGlobalInterfaceElements(globalInterfaceElements);
-	        
-	        ArrayList<String> globalInterfaceNodes = ((IGLGlobalLocal) smTest.solution).getGlobalInterfaceNodes();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setGlobalInterfaceNodes(globalInterfaceNodes);
-	        
-	        ArrayList<String> mesoInterfaceElements = ((IGLGlobalLocal) smTest.solution).getMesoInterfaceElements();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setMesoInterfaceElements(mesoInterfaceElements);
-	        
-	        ArrayList<String> mesoInterfaceNodes = ((IGLGlobalLocal) smTest.solution).getMesoInterfaceNodes();
-	        ((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setMesoInterfaceNodes(mesoInterfaceNodes);*/
+	        //((IGLGlobalLocalCrackPropagationSimulationManager) smTest.simulationManager).setSolution(p.getSolution());
 	        
 	        // -----------------------------------------------------------------------------
 
@@ -341,7 +355,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 
 	        // Degenerations
 	        PrescribedDegeneration deg = new PrescribedDegeneration();
-	        deg.setThickness(1.0);
+	        deg.setThickness(15.000);
 	        deg.setMaterial(mat);
 	        deg.setOriginalLabel("deg");
 	        deg.setLabel("deg");
@@ -350,6 +364,29 @@ public class IGLGlobalLocalCrackPropagationPersistence {
 	        // Enriquecimentos a serem adicionados a todos os nós do problema local:
 	        ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
 	        smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+	         /*EnrichmentType enrich = new PolynomialEnrichment();
+	         enrich.setLabel("Poly1");
+	         ArrayList<Integer> enrichmentParametersX = new
+	         ArrayList<Integer>();
+	         ArrayList<Integer> enrichmentParametersY = new
+	         ArrayList<Integer>();
+	         ArrayList<Integer> enrichmentParametersZ = new
+	         ArrayList<Integer>();
+	        // // P1:
+	         enrichmentParametersX.add(1);
+	         enrichmentParametersX.add(0);
+	         enrichmentParametersX.add(1);
+	         enrichmentParametersY.add(0);
+	         enrichmentParametersY.add(1);
+	         enrichmentParametersY.add(1);
+	         enrichmentParametersZ.add(0);
+	         enrichmentParametersZ.add(0);
+	         enrichmentParametersZ.add(0);
+	         enrich.setEnrichmentParameterX(enrichmentParametersX);
+	         enrich.setEnrichmentParameterY(enrichmentParametersY);
+	         enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+	         enrichList.add(enrich);
+	         smTest.simulationManager.setLocalEnrichmentsList(enrichList);*/
 	        
 	        // -----------------------------------------------------------------------------
 

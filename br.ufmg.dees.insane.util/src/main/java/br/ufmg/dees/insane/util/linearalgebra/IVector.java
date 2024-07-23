@@ -173,6 +173,8 @@ public class IVector implements Serializable, Cloneable {
     }
 
     for (int i = 0; i < this.size; i++) {
+        double aux1 = this.vector[i];
+        double aux2 = vector.getElement(i);
       this.vector[i] = this.vector[i] + vector.getElement(i);
     }
   }

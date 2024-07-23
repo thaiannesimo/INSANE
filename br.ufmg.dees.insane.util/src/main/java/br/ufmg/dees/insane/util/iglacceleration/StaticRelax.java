@@ -5,7 +5,7 @@ import java.util.Map;
 
 import br.ufmg.dees.insane.util.io.IConsole;
 
-public class StaticRelax extends IglAcceleration {
+public class StaticRelax implements IglAcceleration {
 
 	private String type;
 	private double coefficient;
