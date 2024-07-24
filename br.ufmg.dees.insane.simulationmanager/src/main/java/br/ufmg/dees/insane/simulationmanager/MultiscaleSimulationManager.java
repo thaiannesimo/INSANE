@@ -534,6 +534,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   public void update(Observable o, Object arg) {
     System.out.println("Received arg: " + arg);
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
+      SetLastEquilibriumPfValues();
       generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
     }
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
@@ -545,9 +546,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       downscalePhaseField();
       runMicroscaleModels("PhaseField");
       upscalePhaseField();
-    }
-    else if(o instanceof StaticEquilibriumPath && arg == "StepConverged") {
-      SetLastEquilibriumPfValues();
     }
   }
   
