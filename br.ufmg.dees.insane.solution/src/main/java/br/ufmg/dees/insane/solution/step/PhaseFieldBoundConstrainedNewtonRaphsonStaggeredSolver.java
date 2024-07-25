@@ -95,7 +95,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       do {
         //Get the next lambda for the line search
         double lambda = lineSearch.getLambda();
-        
+        callSimulationManagerPf();
         //Perform the line search
         this.lineSearchStep(lambda, dSearch);
         
@@ -128,7 +128,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
       this.notifyObservers("PhaseFieldIteration");
       if (!convResultFi) {
         currentIterationFi++;
-        callSimulationManager();
+        callSimulationManagerPf();
       } else {
         this.initialXFi = this.xFi;
         currentIterationFi = 1;
@@ -301,6 +301,10 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     sel.setSystem(inactiveCuuFi, inactiveFFi);
     sel.solveEquations();
     inactiveDxFi = sel.getXVector();
+  }
+  
+  public void setStageXFi(IVector stageXFi) {
+    this.stageXFi = stageXFi;
   }
 
 //  @Override

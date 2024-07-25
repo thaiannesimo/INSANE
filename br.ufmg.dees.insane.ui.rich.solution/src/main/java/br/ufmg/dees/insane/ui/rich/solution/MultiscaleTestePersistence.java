@@ -25,6 +25,8 @@ public class MultiscaleTestePersistence {
 
   public static void main(String[] args) throws Exception {
     
+    final long startTimeAnalysis = System.currentTimeMillis();
+    
     PersistenceAsCsv p = new PersistenceAsCsv();
 
     // Getting input file
@@ -62,6 +64,13 @@ public class MultiscaleTestePersistence {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    
+    final long endTimeAnalysis = System.currentTimeMillis();
+
+    System.out.println("Total time of the analysis:");
+    System.out.println(endTimeAnalysis - startTimeAnalysis + " ms");
+
+    System.exit(0);
 
   }
   

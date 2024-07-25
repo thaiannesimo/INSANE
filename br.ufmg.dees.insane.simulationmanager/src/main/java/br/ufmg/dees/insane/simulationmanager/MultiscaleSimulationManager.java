@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.simulationmanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
 import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
@@ -20,6 +21,7 @@ import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetu
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
@@ -411,6 +413,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       System.out.println("Solving model: " + step.getAssembler().getModel().getLabel());
       
       //Converge phase-field
+
+      if(step instanceof PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) {
+        ((PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) step).setStageXFi(((PhaseFieldAssembler)step.getAssembler()).getXufi());
+      }
+      
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).convergePhaseField();
       
     } catch (Exception e) {
@@ -487,8 +494,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           double dwdphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DPHI);
           
           IPoint3d center = this.getDataManager().getModelCenter(key);
-          //IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
-          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI);
+          IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
+          //IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI);
           
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
@@ -520,7 +527,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           
           IPoint3d center = this.getDataManager().getModelCenter(key);
           IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
-                    
+          //IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI);
+         
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, dwdphi);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);
