@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MultiscaleDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.persistence.PersistenceAsCsv;
@@ -13,20 +14,24 @@ import br.ufmg.dees.insane.solution.Solution;
 import java.io.File;
 import java.util.HashMap;
 
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMAttribute;
 import org.apache.axiom.om.OMElement;
 import org.apache.commons.math3.util.Pair;
 
 public class MultiscaleTestePersistence {
-  
+
   protected static OMElement elementRoot;
 
   static final String MICROSCALE_PATH = "C:\\temp\\CilamceMicro9.xml";
+  static final String[] MICROSCALE_PATHS = new String[] { "C:\\\\temp\\\\CilamceMicro9.xml", "C:\\temp\\CilamceMicro9_2.xml" };
   static final String MACROSCALE_PATH = "C:\\temp\\CilamceMacro.xml";
 
   public static void main(String[] args) throws Exception {
-    
+
     final long startTimeAnalysis = System.currentTimeMillis();
-    
+
     PersistenceAsCsv p = new PersistenceAsCsv();
 
     // Getting input file
@@ -43,28 +48,28 @@ public class MultiscaleTestePersistence {
       p.init();
       MultiscaleSimulationManager sm = (MultiscaleSimulationManager) p.getSimulationManager();
       sm.addObserver(p);
-      
+
       SinglePhysicsMultiscaleSetuper setuper = sm.getSetuper();
       sm.setUp();
-      
-//      HashMap<String,Model> microModels = getMicroscaleModels(sm.getDataManager());
-//      setuper.setMicroscaleModels(sm.getDataManager(), microModels);
-      
-      
-      Pair<HashMap<String,Model>,HashMap<String,Solution>> microModelsSolutions = getMicroscaleModelsAndSolutions(sm.getDataManager());
+
+      // HashMap<String,Model> microModels =
+      // getMicroscaleModels(sm.getDataManager());
+      // setuper.setMicroscaleModels(sm.getDataManager(), microModels);
+
+      HashMap<String, String> modelPath = getModelPathMap();
+      Pair<HashMap<String, Model>, HashMap<String, Solution>> microModelsSolutions = getMicroscaleModelsAndSolutions(sm.getDataManager(), modelPath);
       setuper.setMicroscaleModels(sm.getDataManager(), microModelsSolutions.getFirst());
       setuper.setMicroscaleSolutions(sm, microModelsSolutions.getSecond());
-        
-    
+
       sm.setUpMicro();
-      
+
       sm.solveCombinations();
 
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
-    
+
     final long endTimeAnalysis = System.currentTimeMillis();
 
     System.out.println("Total time of the analysis:");
@@ -73,81 +78,103 @@ public class MultiscaleTestePersistence {
     System.exit(0);
 
   }
-  
-  private static Pair<Model, Solution> getMicroscaleModelAndSolution() throws Exception {
+
+  private static Pair<Model, Solution> getMicroscaleModelAndSolution(String path) throws Exception {
 
     PersistenceAsXml p = new PersistenceAsXml();
 
     // Getting input file
-    File file = new File(MICROSCALE_PATH);
+    File file = new File(path);
 
     p.setPath(file.getParentFile().getAbsolutePath());
     p.setFileName(file.getName());
-    
-    elementRoot = p.readXmlFile(MICROSCALE_PATH);
+
+    elementRoot = p.readXmlFile(path);
     p.setElementRoot(elementRoot);
-    p.fillModelFromFile(MICROSCALE_PATH);
-    p.fillSolutionFromFile(MICROSCALE_PATH);
-    p.fillProblemDriverFromFile(MICROSCALE_PATH);
-    p.fillGlobalAnalysisModelFromFile(MICROSCALE_PATH);
-    p.fillNodesListFromFile(MICROSCALE_PATH);
-    p.fillMaterialsListFromFile(MICROSCALE_PATH);
-    p.fillDegenerationListFromFile(MICROSCALE_PATH);
-    p.fillElementsListFromFile(MICROSCALE_PATH);
+    p.fillModelFromFile(path);
+    p.fillSolutionFromFile(path);
+    p.fillProblemDriverFromFile(path);
+    p.fillGlobalAnalysisModelFromFile(path);
+    p.fillNodesListFromFile(path);
+    p.fillMaterialsListFromFile(path);
+    p.fillDegenerationListFromFile(path);
+    p.fillElementsListFromFile(path);
 
     return new Pair<Model, Solution>(p.getModel(), p.getSolution());
   }
-  
-  private static Pair<HashMap<String,Model>,HashMap<String,Solution>> getMicroscaleModelsAndSolutions(MultiscaleDataManager dm) throws Exception {
-    HashMap<String,Model> modelMap = new HashMap<String,Model>();
-    HashMap<String,Solution> solutionMap = new HashMap<String,Solution>();
-    for(Element e : dm.getModel().getElementsList()) {
-      for(Degeneration dg : e.getDegenerations()) {
+
+  private static Pair<HashMap<String, Model>, HashMap<String, Solution>> getMicroscaleModelsAndSolutions(MultiscaleDataManager dm, HashMap<String, String> modelPath) throws Exception {
+    HashMap<String, Model> modelMap = new HashMap<String, Model>();
+    HashMap<String, Solution> solutionMap = new HashMap<String, Solution>();
+    for (Element e : dm.getModel().getElementsList()) {
+      for (Degeneration dg : e.getDegenerations()) {
         String label = dg.getLabel();
-        Pair<Model, Solution> ms= getMicroscaleModelAndSolution();
+        String modelLabel = ((MultiscaleDegeneration)dg).getModelLabel();
+        String path = modelPath.get(modelLabel);
+        Pair<Model, Solution> ms = getMicroscaleModelAndSolution(path);
         modelMap.put(label, ms.getFirst());
         solutionMap.put(label, ms.getSecond());
       }
     }
-    return new Pair<HashMap<String,Model>,HashMap<String,Solution>> (modelMap,solutionMap);
+    return new Pair<HashMap<String, Model>, HashMap<String, Solution>>(modelMap, solutionMap);
   }
 
+  private static HashMap<String, String> getModelPathMap() {
+    HashMap<String, String> map = new HashMap<String, String>();
+    try {
+      for (int i = 0; i < MICROSCALE_PATHS.length; i++) {
+        String path = MICROSCALE_PATHS[i];
+        PersistenceAsXml p = new PersistenceAsXml();
+        OMElement xml = p.readXmlFile(path);
+        
+        String ns = xml.getNamespace().getNamespaceURI();
+        OMElement modelElement = xml.getFirstChildWithName(new QName(ns, "Model"));
+        
+        String label = modelElement.getAttributeValue(new QName(null, "label"));
+        
+        map.put(label, path);
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    return map;
+  }
 
-  
-//  private static HashMap<String,Model> getMicroscaleModels(MultiscaleDataManager dm) throws Exception {
-//    HashMap<String,Model> map = new HashMap<String,Model>();
-//    for(Element e : dm.getModel().getElementsList()) {
-//      for(Degeneration dg : e.getDegenerations()) {
-//        String label = dg.getLabel();
-//        Model model = getMicroscaleModel();
-//        map.put(label, model);
-//      }
-//    }
-//    return map;
-//  }
-//  
-//  private static Model getMicroscaleModel() throws Exception {
-//
-//    PersistenceAsXml p = new PersistenceAsXml();
-//
-//    // Getting input file
-//    File file = new File(MICROSCALE_PATH);
-//
-//    p.setPath(file.getParentFile().getAbsolutePath());
-//    p.setFileName(file.getName());
-//    
-//    elementRoot = p.readXmlFile(MICROSCALE_PATH);
-//    p.setElementRoot(elementRoot);
-//    p.fillModelFromFile(MICROSCALE_PATH);
-//    p.fillSolutionFromFile(MICROSCALE_PATH);
-//    p.fillProblemDriverFromFile(MICROSCALE_PATH);
-//    p.fillGlobalAnalysisModelFromFile(MICROSCALE_PATH);
-//    p.fillNodesListFromFile(MICROSCALE_PATH);
-//    p.fillMaterialsListFromFile(MICROSCALE_PATH);
-//    p.fillDegenerationListFromFile(MICROSCALE_PATH);
-//    p.fillElementsListFromFile(MICROSCALE_PATH);
-//
-//    return p.getModel();
-//  }
+  // private static HashMap<String,Model>
+  // getMicroscaleModels(MultiscaleDataManager dm) throws Exception {
+  // HashMap<String,Model> map = new HashMap<String,Model>();
+  // for(Element e : dm.getModel().getElementsList()) {
+  // for(Degeneration dg : e.getDegenerations()) {
+  // String label = dg.getLabel();
+  // Model model = getMicroscaleModel();
+  // map.put(label, model);
+  // }
+  // }
+  // return map;
+  // }
+  //
+  // private static Model getMicroscaleModel() throws Exception {
+  //
+  // PersistenceAsXml p = new PersistenceAsXml();
+  //
+  // // Getting input file
+  // File file = new File(MICROSCALE_PATH);
+  //
+  // p.setPath(file.getParentFile().getAbsolutePath());
+  // p.setFileName(file.getName());
+  //
+  // elementRoot = p.readXmlFile(MICROSCALE_PATH);
+  // p.setElementRoot(elementRoot);
+  // p.fillModelFromFile(MICROSCALE_PATH);
+  // p.fillSolutionFromFile(MICROSCALE_PATH);
+  // p.fillProblemDriverFromFile(MICROSCALE_PATH);
+  // p.fillGlobalAnalysisModelFromFile(MICROSCALE_PATH);
+  // p.fillNodesListFromFile(MICROSCALE_PATH);
+  // p.fillMaterialsListFromFile(MICROSCALE_PATH);
+  // p.fillDegenerationListFromFile(MICROSCALE_PATH);
+  // p.fillElementsListFromFile(MICROSCALE_PATH);
+  //
+  // return p.getModel();
+  // }
 
 }

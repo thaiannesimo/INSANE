@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
@@ -643,12 +644,6 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     }
   }
   
-  // Precisa melhorar esse método para achar o centróide
-//  public static IPoint3d getModelCenter(Model model) {
-//    IPoint3d point = new IPoint3d(0.0, 0.0);
-//    return point;
-//  }
-  
   public static IPoint3d getModelCenter(Model model) {
     
     double totalVolume = 0.0;
@@ -671,18 +666,8 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   }
   
   public static IPoint3d get2DElementCentroid (Element e) {
-    
-    IMatrix cN = e.getCartesianNodalCoordsMatrix();
-    double x = 0.0;
-    double y = 0.0;
-    
-    for(int i = 0; i < cN.getNumRow(); i++) {
-      x = x + cN.getElement(i, 0);
-      y = y + cN.getElement(i, 1);
-    }
-    
-    IPoint3d point = new IPoint3d(x/cN.getNumRow(), y/cN.getNumRow());
-    return point;
+    ArrayList<IPoint3d> polygon = e.getVertices2();
+    return ComputationalGeometry.getPolygonCentroid(polygon);
   }
 
 }

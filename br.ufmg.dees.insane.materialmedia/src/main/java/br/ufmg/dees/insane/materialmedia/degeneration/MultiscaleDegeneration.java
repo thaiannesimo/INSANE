@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -11,6 +10,8 @@ import java.util.HashMap;
 public class MultiscaleDegeneration extends PhaseFieldPrescribedDegeneration {
   
   private static final long serialVersionUID = 1L;
+  
+  private String modelLabel; 
   
   public MultiscaleDegeneration() {
     super();
@@ -59,8 +60,16 @@ public class MultiscaleDegeneration extends PhaseFieldPrescribedDegeneration {
     pdg.setIz(this.getIz());
     pdg.setMaterial(this.getMaterial());
     pdg.setThickness(this.getThickness());
+    pdg.setModelLabel(this.getModelLabel());
     pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
-    
+
+  public String getModelLabel() {
+    return modelLabel;
+  }
+
+  public void setModelLabel(String modelLabel) {
+    this.modelLabel = modelLabel;
+  }  
 }

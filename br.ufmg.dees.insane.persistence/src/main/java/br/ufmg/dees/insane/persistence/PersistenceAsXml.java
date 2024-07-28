@@ -441,6 +441,7 @@ import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.XMLStreamWriter;
 
 import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMAttribute;
 import org.apache.axiom.om.OMDocument;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
@@ -2398,6 +2399,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
         }
+      }
+      
+      // Setting model label
+      OMAttribute omLabel = modelElement.getAttribute(new QName(null, "label"));
+      if(omLabel != null) {
+        model.setLabel(omLabel.getAttributeValue());
       }
 
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "MultifreedomConstraintModel"));
@@ -6149,7 +6156,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               PrescribedDegeneration pfPdg = new PhaseFieldPrescribedDegeneration();
               dg = pfPdg;
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MultiscaleDegeneration")) {
-              PrescribedDegeneration mscPdg = new MultiscaleDegeneration();
+              MultiscaleDegeneration mscPdg = new MultiscaleDegeneration();
+              String modelLabel = degenerationNode.getAttributeValue(new QName(null, "model"));
+              mscPdg.setModelLabel(modelLabel);
               dg = mscPdg;
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Solid")) {
               Solid sdg = new Solid();

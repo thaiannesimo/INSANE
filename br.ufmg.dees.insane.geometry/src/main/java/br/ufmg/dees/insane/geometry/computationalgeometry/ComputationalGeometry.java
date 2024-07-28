@@ -1615,6 +1615,47 @@ public final class ComputationalGeometry {
   }
   
   /**
+   * Returns the centroid of a generic polygon. Will find the centroid of any polygon,
+   * given the coordinates of each vertex. This will work for triangles, regular
+   * and irregular polygons, convex or concave polygons. This method will
+   * produce the wrong answer for self-intersecting polygons, where one side
+   * crosses over another. This method only works if the vertices are 
+   * ordered counter clockwise.
+   * 
+   * <p>
+   * ADAPTED FROM: https://paulbourke.net/geometry/polygonmesh/centroid.pdf
+   * 
+   * @author Hugo Mouro Leão
+   * 
+   * @param polygon
+   *          An ordered list containing the vertices of a polygon.
+   * @return The area of this polygon.
+   * @see IPolygon
+   */
+  public static IPoint3d getPolygonCentroid(ArrayList<IPoint3d> polygon) {
+    int numPoints = polygon.size();
+    double area = getPolygonArea(polygon);
+    double cumulativeX = 0.0;
+    double cumulativeY = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      int nextIndex = i + 1;
+      IPoint3d p = polygon.get(i);
+      IPoint3d np = polygon.get(nextIndex % numPoints);
+      
+      cumulativeX += (p.getX() + np.getX()) * 
+          (p.getX() * np.getY() - np.getX() * p.getY());
+      
+      cumulativeY += (p.getY() + np.getY()) * 
+          (p.getX() * np.getY() - np.getX() * p.getY());
+    }
+
+    cumulativeX = cumulativeX / (6 * area);
+    cumulativeY = cumulativeY / (6 * area);
+    
+    return new IPoint3d(cumulativeX, cumulativeY);
+  }
+  
+  /**
    * Assuming that the passed edges form a closed polygon, this method tells whether the given point
    * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
    * 
