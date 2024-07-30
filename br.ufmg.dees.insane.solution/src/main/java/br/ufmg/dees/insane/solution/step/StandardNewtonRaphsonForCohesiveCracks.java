@@ -147,7 +147,7 @@ public class StandardNewtonRaphsonForCohesiveCracks extends StandardNewtonRaphso
     dxq.negate(); // dxq = Delta_q_ = -(K_T)^(-1) * R
   }*/
   
-  protected void getXpAndXq() {
+  public void getXpAndXq() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuu, p);
     sel.solveEquations();

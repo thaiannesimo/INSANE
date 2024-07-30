@@ -234,7 +234,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   /**
    * Evaluates XP and XQ.
    **/
-  protected void getXpAndXq() {
+  public void getXpAndXq() {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(cuu, p);
     sel.solveEquations();

@@ -426,6 +426,45 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
+  private boolean verifyMicroscaleConvergence() {
+    
+    MultiscaleDataManager dm = this.getDataManager();
+    Model model = dm.getModel();
+    
+    boolean combined = false;
+    
+    for(Element e : model.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        String key = dg.getLabel();
+        StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
+        boolean globalConvergence = verifyGlobalConvergence(solution);
+        combined = (combined || globalConvergence);
+      }
+    }
+    return combined;
+    
+  }
+  
+  private boolean verifyGlobalConvergence(StaticEquilibriumPath solution) {
+    
+    var step = solution.getStep();
+    try {
+      
+      System.out.println("Checking global convergence of model: " + step.getAssembler().getModel().getLabel());
+      
+      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).residue();
+      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).getXpAndXq();
+      step.assignStepState(step.getIterativeStrategy().getCorrector());
+      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setBothConvergence();
+      
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    return ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).getBothConvergence();
+    
+  }
+  
   private void upscale() {
     try {
       MultiscaleDataManager dm = this.getDataManager();
@@ -538,12 +577,22 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       e.printStackTrace();
     }
   }
+  
   @Override
   public void update(Observable o, Object arg) {
     System.out.println("Received arg: " + arg);
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
+      
+      if(((StaticEquilibriumPath)o).getCurrentStep()!=0){
+        //Verify the global convergence of micromodels
+        boolean microGlobalConvergence = verifyMicroscaleConvergence();
+        if (!microGlobalConvergence) {
+          System.out.println("Some micromodel(s) did not converge");
+        }
+      }
+      
       SetLastEquilibriumPfValues();
-      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
+      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination()); 
     }
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
