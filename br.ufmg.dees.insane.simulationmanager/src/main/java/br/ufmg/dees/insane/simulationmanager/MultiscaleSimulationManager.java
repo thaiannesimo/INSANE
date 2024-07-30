@@ -431,17 +431,24 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     MultiscaleDataManager dm = this.getDataManager();
     Model model = dm.getModel();
     
-    boolean combined = false;
+    BooleanPointValues bpv = new BooleanPointValues();
     
     for(Element e : model.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
         String key = dg.getLabel();
         StaticEquilibriumPath solution = (StaticEquilibriumPath) this.getSolution(key);
         boolean globalConvergence = verifyGlobalConvergence(solution);
-        combined = (combined || globalConvergence);
+        bpv.addPointValue(globalConvergence);
       }
     }
-    return combined;
+    
+    for (int size = 0; size < bpv.getSize() - 1; size++) {
+      if(!bpv.getBooleanPointValue(size)) {
+        return false;
+      }
+    }
+   
+    return true;
     
   }
   
