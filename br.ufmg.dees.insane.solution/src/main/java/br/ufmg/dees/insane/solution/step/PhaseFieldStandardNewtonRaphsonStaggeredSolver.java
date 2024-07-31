@@ -256,6 +256,13 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       this.assignStepState(is.getCorrector());
       this.setBothConvergence();
       currentGlobalIteration++;
+      
+      if(bothConvergence) {
+        this.hasChanged();
+        this.setChanged();
+        this.notifyObservers("VerifyMicro");
+      }
+      
       if (bothConvergence) {
         convResult = true;
         this.hasChanged();
@@ -418,6 +425,10 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   
   public boolean getBothConvergence() {
     return bothConvergence;
+  }
+  
+  public void setBothConvergence(boolean convResult) {
+    this.bothConvergence = convResult;
   }
   
 }

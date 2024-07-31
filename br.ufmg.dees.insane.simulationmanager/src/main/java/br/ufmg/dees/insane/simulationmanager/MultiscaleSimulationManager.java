@@ -589,17 +589,13 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   public void update(Observable o, Object arg) {
     System.out.println("Received arg: " + arg);
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
-      
-      if(((StaticEquilibriumPath)o).getCurrentStep()!=0){
-        //Verify the global convergence of micromodels
-        boolean microGlobalConvergence = verifyMicroscaleConvergence();
-        if (!microGlobalConvergence) {
-          System.out.println("Some micromodel(s) did not converge");
-        }
-      }
-      
       SetLastEquilibriumPfValues();
       generateOutput(dataManager.getModel(), solution, solution.getLoadCombination()); 
+    }
+    else if(o instanceof StaticEquilibriumPath && arg == "VerifyMicro") {
+      boolean microGlobalConvergence = verifyMicroscaleConvergence();
+      PhaseFieldStandardNewtonRaphsonStaggeredSolver step = (PhaseFieldStandardNewtonRaphsonStaggeredSolver)((StaticEquilibriumPath)o).getStep();
+      step.setBothConvergence(microGlobalConvergence);
     }
     else if(o instanceof StaticEquilibriumPath && arg == "DisplacementResidue") {
       downscaleDisplacements();
