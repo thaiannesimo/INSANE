@@ -116,7 +116,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     for(Node node : model.getNodesList()) {
       DoublePointValues pv = new DoublePointValues();
       pv.addPointValue(0.0);
+      DoublePointValues pv2 = new DoublePointValues();
+      pv2.addPointValue(0.0);
+      pv2.addPointValue(0.0);
       node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, pv);
+      node.setNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE, pv2);
     }
   }
   
@@ -241,7 +245,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           BooleanPointValues bpv = new BooleanPointValues();
           bpv.addPointValue(true);
           bpv.addPointValue(true);
-//          bpv.addPointValue(false);
           
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
@@ -249,10 +252,6 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           for(int i = 0; i < displacement.getSize(); i++) {
             dpv.addPointValue(displacement.getElement(i));
           }
-          
-          // Phase-Field
-//          DoublePointValues eq = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE);
-//          dpv.addPointValue(eq.getDoublePointValue(0));
           
           bc.setPrescribedValues(dpv);
           bc.setAffectedDofs(bpv);
@@ -590,6 +589,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     System.out.println("Received arg: " + arg);
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
       SetLastEquilibriumPfValues();
+      SetLastEquilibriumDpValues();
+      updateMicroscaleModels();
       generateOutput(dataManager.getModel(), solution, solution.getLoadCombination()); 
     }
     else if(o instanceof StaticEquilibriumPath && arg == "VerifyMicro") {
@@ -609,6 +610,25 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
+  private void updateMicroscaleModels() {
+    MultiscaleDataManager dm = this.getDataManager();
+    Model model = dm.getModel();
+    for(Element e : model.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+
+        Model microModel = dm.getMicroscaleModel(dg.getLabel());
+        try {
+          microModel.update();
+        } catch (Exception e1) {
+          // TODO Auto-generated catch block
+          e1.printStackTrace();
+        }
+        
+      }
+    }
+    
+  }
+  
   private void SetLastEquilibriumPfValues() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
@@ -617,6 +637,19 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         for(Node node : micro.getNodesList()) {
           DoublePointValues dpv =  (DoublePointValues) node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE);
           node.setNodeValues(Node.EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE, new DoublePointValues(dpv));
+        }
+      } 
+    }
+  }
+  
+  private void SetLastEquilibriumDpValues() {
+    Model macro = this.getDataManager().getModel();
+    for(Element e : macro.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
+        for(Node node : micro.getNodesList()) {
+          DoublePointValues dpv =  (DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE);
+          node.setNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE, new DoublePointValues(dpv));
         }
       } 
     }

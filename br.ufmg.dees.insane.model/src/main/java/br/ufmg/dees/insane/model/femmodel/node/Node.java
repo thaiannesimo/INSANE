@@ -200,6 +200,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public static final String EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE = "EQUILIBRIUM_ADDITIONAL_STATE_VARIABLE";
   
+  /**
+   * The key used to set last equilibrium state variable in the nodes, in models that need it.
+   */
+  public static final String EQUILIBRIUM_STATE_VARIABLE = "EQUILIBRIUM_STATE_VARIABLE";
   
   /**
    * The key use to set the previous variable extrapolated to node, information needed to coupled meshfree models.
