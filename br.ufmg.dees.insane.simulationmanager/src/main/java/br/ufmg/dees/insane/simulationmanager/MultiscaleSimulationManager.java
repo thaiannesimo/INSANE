@@ -248,6 +248,11 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
+          
+//          PointValues stateVar = node.getNodeValues(Node.STATE_VARIABLE);
+//          displacement.setElement(0, displacement.getElement(0)-stateVar.getDoublePointValue(0));
+//          displacement.setElement(1, displacement.getElement(1)-stateVar.getDoublePointValue(1));
+          
           DoublePointValues dpv = new DoublePointValues();
           for(int i = 0; i < displacement.getSize(); i++) {
             dpv.addPointValue(displacement.getElement(i));
@@ -588,8 +593,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
   public void update(Observable o, Object arg) {
     System.out.println("Received arg: " + arg);
     if (arg == "StepConverged" || (o instanceof StaticEquilibriumPath && ((StaticEquilibriumPath)o).getCurrentStep() == 0)) {
-      SetLastEquilibriumPfValues();
-      SetLastEquilibriumDpValues();
+      setLastEquilibriumPfValues();
+      setLastEquilibriumDpValues();
       updateMicroscaleModels();
       generateOutput(dataManager.getModel(), solution, solution.getLoadCombination()); 
     }
@@ -629,7 +634,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     
   }
   
-  private void SetLastEquilibriumPfValues() {
+  private void setLastEquilibriumPfValues() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
@@ -642,7 +647,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     }
   }
   
-  private void SetLastEquilibriumDpValues() {
+  private void setLastEquilibriumDpValues() {
     Model macro = this.getDataManager().getModel();
     for(Element e : macro.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
