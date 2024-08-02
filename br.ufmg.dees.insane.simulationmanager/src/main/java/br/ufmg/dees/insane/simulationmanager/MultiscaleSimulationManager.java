@@ -219,76 +219,24 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     Model macroModel = dm.getModel();
     for(Element e : macroModel.getElementsList()) {
       for(Degeneration dg : e.getDegenerations()) {
-        HashMap<Object, Object> cv = dg.getRepresentation().getConstitutiveVariables();
         IVector def = e.getPointInternalVariables(dg);
         
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
-        IPoint3d center = dm.getModelCenter(dg.getLabel());
-        // Conditions
-        Conditions conditions = new Conditions();
-        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio)
-        //stp.resetToDefaultValues(microModel); 
+        //IPoint3d center = dm.getModelCenter(dg.getLabel());
+        IPoint3d center = new IPoint3d(0, 0);
+        //Reset (conferir, acho que deve voltar para último ponto de equilíbrio) 
         stp.resetDpToDefaultValues(microModel);
-        
-        int aux = 1;
-        
         for(Node node : boundary) {
-          // NodalStateVariableBoundaryCondition
-          NodalStateVariableBoundaryCondition bc = new NodalStateVariableBoundaryCondition();
-          
-          bc.setLabel(Integer.toString(aux));
-          StringPointValues nd = new StringPointValues();
-          nd.addPointValue(node.getLabel());
-          bc.setEntitiesList(nd);
-   
-          BooleanPointValues bpv = new BooleanPointValues();
-          bpv.addPointValue(true);
-          bpv.addPointValue(true);
-          
           // Displacement
           IVector displacement = stp.getBoundaryDisplacement(e.getAnalysisModel(), def, node.getPoint(), center);
-          
-//          PointValues stateVar = node.getNodeValues(Node.STATE_VARIABLE);
-//          displacement.setElement(0, displacement.getElement(0)-stateVar.getDoublePointValue(0));
-//          displacement.setElement(1, displacement.getElement(1)-stateVar.getDoublePointValue(1));
           
           DoublePointValues dpv = new DoublePointValues();
           for(int i = 0; i < displacement.getSize(); i++) {
             dpv.addPointValue(displacement.getElement(i));
           }
-          
-          bc.setPrescribedValues(dpv);
-          bc.setAffectedDofs(bpv);
-          
-          conditions.addStateVarBc(bc);
-          
-          aux = aux + 1 ;
+          node.setNodeValues(Node.STATE_VARIABLE, dpv);
         }
-        
-        // StateVariableBoundaryConditionCombination
-        StateVariableBoundaryConditionCombination stateVarBcComb = new StateVariableBoundaryConditionCombination();
-        stateVarBcComb.setLabel("1");
-        stateVarBcComb.setConfictSolutionStrategy("REPLACE_STRATEGY");
-        
-        StateVariableBoundaryCondition stateVarBc;
-        
-        ListIterator<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs().listIterator();
-        
-        while(bcs.hasNext()) {
-          stateVarBc = bcs.next();
-          // StateVariableBoundaryConditionCase
-          StateVariableBoundaryConditionCase stateVarBcCase = new StateVariableBoundaryConditionCase();
-          stateVarBcCase.setStateVariableBoundaryCondition(stateVarBc);
-          stateVarBcCase.setIsIncremental(false);
-          stateVarBcCase.setScalarFunction(this.getDataManager().getModel().getScalarFunction("Function-1.0"));
-          stateVarBcComb.add(stateVarBcCase);
-        }
-        
-        conditions.addStateVarBcCombination(stateVarBcComb);
-        
-        stp.applyStateVarBoundaryCondition(microModel, stateVarBcComb);
-        
       } //end of macromodel degenerations (each dg has an associated micromodel)
     } //end of macromodel elements
   }
@@ -392,8 +340,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       step.getAssembler().setXp();
       
       System.out.println("Solving model: " + step.getAssembler().getModel().getLabel());
-      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).init();
-      ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).residue();
+      initStepBeforeSolveDisplcements((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step);
 
       //Converge displacement
       ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).convergeDisplacements();
@@ -402,6 +349,15 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+  }
+  
+  private void initStepBeforeSolveDisplcements(PhaseFieldStandardNewtonRaphsonStaggeredSolver step) throws Exception {
+    step.init();
+    step.setCuu();
+    step.residue();
+    step.getXpAndXq();
+    
+    step.setDx(step.getDxq());
   }
   
   private void solvePhaseField(StaticEquilibriumPath solution) {

@@ -70,19 +70,19 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   
   public void resetDpToDefaultValues(Model model) {
     
-    if(model instanceof FemModel) {
-      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
-      setuper.resetToDefaultValues(model);
-    }
-    
 //    if(model instanceof FemModel) {
 //      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
 //      setuper.resetToDefaultValues(model);
-//      for(Node node : model.getNodesList()) {
-//        DoublePointValues defValues = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE);
-//        node.setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(defValues));
-//      }
 //    }
+    
+    if(model instanceof FemModel) {
+//      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
+//      setuper.resetToDefaultValues(model);
+      for(Node node : model.getNodesList()) {
+        DoublePointValues defValues = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE);
+        node.setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(defValues));
+      }
+    }
     
   }
 

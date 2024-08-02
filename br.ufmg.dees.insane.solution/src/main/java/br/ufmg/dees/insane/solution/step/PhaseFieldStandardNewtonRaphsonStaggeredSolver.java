@@ -89,15 +89,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    */
   public void setPredictorState() throws Exception {
 
-    if (equilibriumType == (byte) 1) {
-      this.cuu = assembler.getIncrementalCuu();
-    } else if (equilibriumType == (byte) 2) {
-      this.cuu = assembler.getTotalCuu();
-    } else if (equilibriumType == (byte) 3) {
-      this.cuu = assembler.getCuu();
-    } else {
-      this.cuu = assembler.getIncrementalCuu();
-    }
+    setCuu();
 
     this.getXpAndXq();
     
@@ -139,15 +131,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
           tolerance = toleranceControl.getTolerance(tolerance, j);
         }
 
-        if (equilibriumType == (byte) 1) {
-          this.cuu = assembler.getIncrementalCuu();
-        } else if (equilibriumType == (byte) 2) {
-          this.cuu = assembler.getTotalCuu();
-        } else if (equilibriumType == (byte) 3) {
-          this.cuu = assembler.getCuu();
-        } else {
-          this.cuu = assembler.getIncrementalCuu();
-        }
+        setCuu();
 
         this.getXpAndXq();
 
@@ -162,6 +146,22 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       }
     }
 
+  }
+  
+  /**
+   * Sets the stiffness matrix
+   * @throws Exception 
+   */
+  public void setCuu() throws Exception {
+    if (equilibriumType == (byte) 1) {
+      this.cuu = assembler.getIncrementalCuu();
+    } else if (equilibriumType == (byte) 2) {
+      this.cuu = assembler.getTotalCuu();
+    } else if (equilibriumType == (byte) 3) {
+      this.cuu = assembler.getCuu();
+    } else {
+      this.cuu = assembler.getIncrementalCuu();
+    }
   }
   
   /**Computes the unbalanced Forces
@@ -226,7 +226,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     }
   }
 
-  
   @Override
   public void execute() throws Exception {
     System.out.println("Solving model: " + this.getAssembler().getModel().getLabel());
