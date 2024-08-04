@@ -27,7 +27,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -68,16 +67,8 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     
   }
   
-  public void resetDpToDefaultValues(Model model) {
-    
-//    if(model instanceof FemModel) {
-//      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
-//      setuper.resetToDefaultValues(model);
-//    }
-    
+  public void resetDpToDefaultValues(Model model) {        
     if(model instanceof FemModel) {
-//      SinglePhysicsFemSetuper setuper = new SinglePhysicsFemSetuper();
-//      setuper.resetToDefaultValues(model);
       for(Node node : model.getNodesList()) {
         DoublePointValues defValues = (DoublePointValues) node.getNodeValues(Node.EQUILIBRIUM_STATE_VARIABLE);
         node.setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(defValues));

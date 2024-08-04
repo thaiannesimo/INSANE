@@ -857,6 +857,7 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
         header += "element" + this.COMMA_DELIMITER;
+        header += "ip-label" + this.COMMA_DELIMITER;
         header += "x" + this.COMMA_DELIMITER;
         header += "y" + this.COMMA_DELIMITER;
         header += "z" + this.COMMA_DELIMITER;
@@ -933,6 +934,10 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
           
           //Appending the element label
           fileWriter.append(element.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the element label
+          fileWriter.append(dg.getLabel());
           fileWriter.append(this.COMMA_DELIMITER);
 
           // Appending the coordinates
@@ -1011,6 +1016,29 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
             fileWriter.append(constVarValues);
             fileWriter.append(this.NEW_LINE_SEPARATOR);
 
+          } else if (dg.getRepresentation().getCm() instanceof PhaseFieldStaggeredConstitutiveModel) {
+            // The constitutive variables labels
+            String[] cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+            // Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + ",";
+            }
+            constVarLabels = constVarLabels.trim();
+            constVarLabels = constVarLabels.substring(0, constVarLabels.length() - 2);
+
+            // Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            // The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              Object value = dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += value.toString() + ",";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
           } else {
             fileWriter.append("none");
             fileWriter.append(this.COMMA_DELIMITER);

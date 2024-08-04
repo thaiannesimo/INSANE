@@ -1,13 +1,13 @@
 package br.ufmg.dees.insane.simulationmanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.assembler.PhaseFieldAssembler;
-import br.ufmg.dees.insane.assembler.PhaseFieldFemAssembler;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -15,15 +15,14 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhaseFieldPhysicallyNonLinear;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.simulationmanager.datamanager.MultiscaleDataManager;
 import br.ufmg.dees.insane.simulationmanager.setuper.SinglePhysicsMultiscaleSetuper;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.step.PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.PhaseFieldStandardNewtonRaphsonStaggeredSolver;
-import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
@@ -36,16 +35,23 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
 
-import org.apache.commons.math3.ml.clustering.DoublePoint;
-
 
 
 public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager {
+  
+  private String MicroModelOutputPath = "C:\\temp\\MicroModels";
+  final String NEW_LINE_SEPARATOR = "\n";
+  final String COMMA_DELIMITER = ",";
+  final String SPACE_DELIMITER = " ";
   
   /**
    * Constructor.
@@ -223,8 +229,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         
         Model microModel = dm.getMicroscaleModel(dg.getLabel());
         ArrayList<Node> boundary = dm.getBoundaryNodes(dg.getLabel());
-        //IPoint3d center = dm.getModelCenter(dg.getLabel());
-        IPoint3d center = new IPoint3d(0, 0);
+        IPoint3d center = dm.getModelCenter(dg.getLabel());
         //Reset (conferir, acho que deve voltar para último ponto de equilíbrio) 
         stp.resetDpToDefaultValues(microModel);
         for(Node node : boundary) {
@@ -268,6 +273,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           nablaPhi.setElement(1, phiY);
           double nodePhi = stp.getBoundaryPhaseField(e.getAnalysisModel(), phi, nablaPhi, node, center);
           
+          nodePhi = checkBoundedness(nodePhi);
+          nodePhi = checkIrreversibility(nodePhi,node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE));
+          
           BooleanPointValues bpv = new BooleanPointValues();
           bpv.addPointValue(true);
           
@@ -284,6 +292,26 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
     } //end of macromodel elements
   }
   
+  private double checkBoundedness(Double phi) {
+    
+    if (phi < 0) {
+      return 0;
+    } else if (phi > 1) {
+      return 1;
+    } else {
+      return phi;
+    }
+  }
+  
+  private double checkIrreversibility(Double phi, PointValues equilibriumPhi) {
+    
+    if (phi < equilibriumPhi.getDoublePointValue(0)) {
+      return equilibriumPhi.getDoublePointValue(0);
+    } else {
+      return phi;
+    }
+    
+  }
 //  private void runMicroscaleModels() {
 //    MultiscaleDataManager dm = this.getDataManager();
 //    Model model = dm.getModel();
@@ -552,7 +580,8 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       setLastEquilibriumPfValues();
       setLastEquilibriumDpValues();
       updateMicroscaleModels();
-      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination()); 
+      generateOutput(dataManager.getModel(), solution, solution.getLoadCombination());
+      generateMicroModelsOutputFile(((StaticEquilibriumPath)o).getCurrentStep());
     }
     else if(o instanceof StaticEquilibriumPath && arg == "VerifyMicro") {
       boolean microGlobalConvergence = verifyMicroscaleConvergence();
@@ -615,5 +644,386 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
       } 
     }
   }
+  
+  // Região de testes - INICIO
+  private void generateMicroModelsOutputFile(int step) {
+    Model macro = this.getDataManager().getModel();
+    for(Element e : macro.getElementsList()) {
+      for(Degeneration dg : e.getDegenerations()) {
+        Model micro = this.getDataManager().getMicroscaleModel(dg.getLabel());
+        createDirectories(micro.getLabel());
+        fillCsvNodesListFromOutputData(micro, step);
+        fillCsvIntegrationPointsListFromOutputData(micro, step);
+      }
+    }
+  }
+  
+  private void fillCsvNodesListFromOutputData(Model model, int currentStep) {
+
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+
+    FileWriter fileWriter;
+
+    String csvPath = getModelPath(model.getLabel()) + File.separator + model.getLabel() + "-nodesresults.csv";
+    
+    File csvOutputFile = new File(csvPath);
+    
+    if (currentStep == 0) {
+         
+      try {
+
+        // Initialization of the file writer
+        fileWriter = new FileWriter(csvOutputFile, false);
+
+        // Setting the header of the file
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
+        header += "node" + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        StringPointValues spv = model.getGlobalAnalysisModel().getDofLabels();
+        ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+        while (dofsLabelsList.hasNext()) {
+          header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+        }
+        
+        //Phase Field
+        if (model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
+        
+        header = header.substring(0, header.length() - 1);
+        header += this.NEW_LINE_SEPARATOR;
+
+        // Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+
+    } // End of existence check
+
+    try {
+
+      // Setting the file writer
+      fileWriter = new FileWriter(csvOutputFile, true);
+
+      // Auxiliary variables
+      Node node;
+      String step = "0";
+      String loadFactor = "1";
+
+      // Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+        loadFactor = "1";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
+      }
+
+      // Loop over the nodes
+      ListIterator<Node> nodesList = model.getNodesList().listIterator();
+      while (nodesList.hasNext()) {
+        // This node
+        node = nodesList.next();
+
+        // Appending the step
+        fileWriter.append(step);
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        // Appending the load factor
+        fileWriter.append(loadFactor);
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        // The node name
+        fileWriter.append(node.getLabel());
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        // Reading the coordinates
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        // Reading the state variables
+        ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+        for (int i = 0; i < stateVariables.size() - 1; i++) {
+          fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
+          fileWriter.append(this.COMMA_DELIMITER);
+        }
+        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
+        
+      //Phase Field
+        if ((model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel)) {
+          fileWriter.append(this.COMMA_DELIMITER);
+          double addStateVariables = node.getNodeValues(Node.ADDITIONAL_STATE_VARIABLE).getDoublePointValue(0);
+          fileWriter.append(String.valueOf(fmt.format(addStateVariables)));
+        } 
+        fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+      } // End loop over the nodes
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+  }
+  
+  /**
+   * Creates the directories necessary to save the csv files.
+   */
+  private void createDirectories(String modelLabel) {
+    File csvDirectory = new File(MicroModelOutputPath);
+    csvDirectory.mkdir();
+    String modelPath = getModelPath(modelLabel);
+    File csvFilesDirectory = new File(modelPath);
+    csvFilesDirectory.mkdir();
+  }
+  
+  private String getModelPath(String modelLabel) {
+    
+    return MicroModelOutputPath + File.separator + modelLabel;
+  }
+  
+  public void fillCsvIntegrationPointsListFromOutputData(Model model, int currentStep) {
+
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+
+    FileWriter fileWriter;
+
+    String csvPath = getModelPath(model.getLabel()) + File.separator + model.getLabel() + "-integrationpointsresults.csv";
+    
+    File csvOutputFile = new File(csvPath);
+    
+    if (currentStep == 0) {
+      try {
+
+        // Initialization of the file writer
+        fileWriter = new FileWriter(csvPath, false);
+
+        // Setting the header
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
+        header += "element" + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        String[] spv;
+        spv = model.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+        
+      //Phase Field
+        if (model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          StringPointValues spv1 = ((PhaseFieldStaggeredAnalysisModel) model.getGlobalAnalysisModel()).getAdditionalDofLabels();
+          String additionalDofLabel = spv1.getStringPointValue(0);
+          header += additionalDofLabel + this.COMMA_DELIMITER;
+        }
+
+        spv = model.getGlobalAnalysisModel().getDualInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
+        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
+
+        // Appending the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } // End of existence check
+
+    try {
+
+      // Setting the file writer
+      fileWriter = new FileWriter(csvPath, true);
+
+      // Auxiliary variables
+      String step = "0";
+      String constVarLabels = "";
+      String constVarValues = "";
+      String loadFactor = "";
+
+      // Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+        loadFactor = "1";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
+      }
+
+      // Loop over the elements
+      ListIterator<Element> elements = model.getElementsList().listIterator();
+      while (elements.hasNext()) {
+        // This integration domain
+        Element element = elements.next();
+
+        ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
+        while (degenerations.hasNext()) {
+          Degeneration dg = degenerations.next();
+
+          // Appending the step
+          fileWriter.append(step);
+          fileWriter.append(COMMA_DELIMITER);
+
+          // Appending the load factor
+          fileWriter.append(loadFactor);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the element label
+          fileWriter.append(element.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+
+          // Appending the coordinates
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
+          fileWriter.append(this.COMMA_DELIMITER);
+
+          // Appending the internal and dual-internal variables
+
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+
+            // Appending the components
+            for (int i = 0; i < defVector.getSize(); i++) {
+              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+            
+            // Appending the components
+            for (int i = 0; i < stressVector.getSize(); i++) {
+              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+          } else {
+            // Appending the internal variables
+            IVector intVar = element.getPointInternalVariables(dg);
+            for (int i = 0; i < intVar.getSize(); i++) {
+              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+          //Phase Field
+            if (model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+              double addIntVariable = (double) dg.getRepresentation().
+                  getConstitutiveVariables(PhaseFieldStaggeredConstitutiveModel.PHI);
+              fileWriter.append(String.valueOf(fmt.format(addIntVariable)));
+              fileWriter.append(this.COMMA_DELIMITER);
+            } 
+
+            // Appending the dual internal variables
+            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+            for (int i = 0; i < dualIntVar.getSize(); i++) {
+              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+          }
+
+          // Appending the constitutive variables
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+            // The constitutive variables labels
+            String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+            // Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + " ";
+            }
+            constVarLabels = constVarLabels.trim();
+
+            // Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            // The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += fmt.format(value) + " ";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+          } else if (dg.getRepresentation().getCm() instanceof PhaseFieldStaggeredConstitutiveModel) {
+            // The constitutive variables labels
+            String[] cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+            // Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + ",";
+            }
+            constVarLabels = constVarLabels.trim();
+            constVarLabels = constVarLabels.substring(0, constVarLabels.length() - 2);
+
+            // Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            // The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              Object value = dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += value.toString() + ",";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          } else {
+            fileWriter.append("none");
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append("none");
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          }
+        }
+      }
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+  }
+  
+  //Região de testes - FIM
 
 }
