@@ -34,7 +34,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaMulti\\ReduzindoChapaGlobal\\5elementosChapa";
 //  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaSoLocalGFEMTamanho5";
 //  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModelosCilamce2022\\ModeloMulti\\Modelo8ElementosInterfaceTrinca\\ReduzindoModeloLocal\\3elementosLocal";
-    static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaTracionadaGFEMTamanho5";
+    static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloVigaTracionada\\VigaTracionadaRefinadaGFEMTamanho1_6";
 //  static final String ROOT_PATH = "C:\\Users\\loren\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloPorticoMulti\\ModeloCompletoPlaneStress\\CompletoChapaTamanho1_6Trinca";
 //  static final String ROOT_PATH = "C:\\Users\\Eu\\OneDrive\\DEES\\Doutorado\\Testes\\ModeloCompletoPlaca\\ModeloCompletoPlacaQ4\\PlacaCompletaQ4Trinca\\ChapaCompletaRefinadaSoLocalGFEMTamanho1_6";
   static final String SUB_PATH = File.separator + "";
@@ -234,7 +234,7 @@ public class GlobalLocalCrackPropagationPersistence {
     this.simulationManager.setOnlyODenrichments(onlyOD);
     
     //Local com trinca maior
-    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layer");
+    this.simulationManager.setLocalDomainStrategy("EnrichmentZone_6Layers");
     this.simulationManager.setMinimalGlEnrichment(true); //enriquecer glogal com menos nós
   } // end setUp
 
