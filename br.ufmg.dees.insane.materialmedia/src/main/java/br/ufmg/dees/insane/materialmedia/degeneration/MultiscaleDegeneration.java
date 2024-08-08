@@ -40,7 +40,12 @@ public class MultiscaleDegeneration extends PhaseFieldPrescribedDegeneration {
     Representation repr = this.getRepresentation();
     HashMap<Object,Object> cv = repr.getConstitutiveVariables();
     cv.put(PhaseFieldMacroscaleConstitutiveModel.STRAINS, v);
-    return ((IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRESS));
+    
+    IVector stress = (IVector)cv.get(PhaseFieldMacroscaleConstitutiveModel.STRESS);
+    cv.put(Degeneration.IVAR, v);
+    cv.put(Degeneration.DIVAR, stress);
+    
+    return stress;
 
   }
   
