@@ -26,6 +26,8 @@ import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondi
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
@@ -369,7 +371,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     
     IMatrix F = getStiffnessMatrixFluctuation(microModel, solution);
     IMatrix C = getTaylorHomogenizedConstitutiveMatrix(microModel);
-    return C.sub2(F);
+    return C.add2(F);
   
   }
   
@@ -385,15 +387,49 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     IMatrix l = getReducedLMatrix(microModel, solution);
     IMatrix k = solution.getAssembler().getCuu();
     
-    k = new IMatrix(k);
-    k = k.inverseJama();
+    IMatrix d = getD(k, l);
     
-    IMatrix ans = new IMatrix(l);
-    ans.transpose();
-    ans.mul(k);
-    ans.mul(l);
-    ans.scale(1.0 / getVolume(microModel));
-    return ans;
+    IMatrix fluctuation = l.transpose3();
+    fluctuation.mul(d);
+    
+    return fluctuation;
+  }
+  
+  /**
+   * Returns matrix D to calculate the fluctuation of constitutive tensor
+   * in homogenization process.
+   * @param cuu The constitutive matrix.
+   * @param l Matrix L.
+   * @return D matrix.
+   */
+  private IMatrix getD(IMatrix cuu, IMatrix l) {
+    IMatrix d = new IMatrix(l.getNumRow(), l .getNumCol());
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SuiteSparse);
+    
+    // Calculating d1
+    IVector l1 = l.getColumn(0);
+    sel.setSystem(cuu, l1);
+    sel.solveEquations();
+    IVector d1 = sel.getXVector();
+    d.setColumn(0, d1);
+    
+    // Calculating d2
+    IVector l2 = l.getColumn(1);
+    sel.setSystem(cuu, l2);
+    sel.solveEquations();
+    IVector d2 = sel.getXVector();
+    d.setColumn(1, d2);
+    
+    // Calculating d3
+    IVector l3 = l.getColumn(2);
+    sel.setSystem(cuu, l3);
+    sel.solveEquations();
+    IVector d3 = sel.getXVector();
+    d.setColumn(2, d3);
+    
+    d.scale(-1);
+   
+    return d;
   }
   
   /**
