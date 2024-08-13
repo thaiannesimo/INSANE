@@ -391,6 +391,7 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
     
     IMatrix fluctuation = l.transpose3();
     fluctuation.mul(d);
+    fluctuation.scale(1/getVolume(microModel));
     
     return fluctuation;
   }
