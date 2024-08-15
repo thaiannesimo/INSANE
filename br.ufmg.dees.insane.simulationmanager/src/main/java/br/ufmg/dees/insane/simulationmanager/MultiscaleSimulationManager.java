@@ -677,6 +677,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
         header += "element" + this.COMMA_DELIMITER;
+        header += "ip-label" + this.COMMA_DELIMITER;
         header += "x" + this.COMMA_DELIMITER;
         header += "y" + this.COMMA_DELIMITER;
         header += "z" + this.COMMA_DELIMITER;
@@ -753,6 +754,10 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           
           //Appending the element label
           fileWriter.append(element.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the integration point label
+          fileWriter.append(dg.getLabel());
           fileWriter.append(this.COMMA_DELIMITER);
 
           // Appending the coordinates

@@ -24,8 +24,8 @@ public class MultiscaleTestePersistence {
 
   protected static OMElement elementRoot;
 
-  static final String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\Micro9HSTol.xml" };
-  static final String MACROSCALE_PATH = "C:\\temp\\MacroBCSTol.xml";
+  static final String[] MICROSCALE_PATHS = new String[] { "C:\\temp\\Micro9BCSTol.xml" };
+  static final String MACROSCALE_PATH = "C:\\temp\\MacroBCSTolmasterdof.xml";
 
   public static void main(String[] args) throws Exception {
 
