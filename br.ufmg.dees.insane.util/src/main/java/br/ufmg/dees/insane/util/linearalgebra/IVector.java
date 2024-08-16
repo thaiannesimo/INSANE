@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -961,6 +963,10 @@ public class IVector implements Serializable, Cloneable {
   @Override
   public String toString() {
     DecimalFormat exp = new DecimalFormat("0.00E00");
+    
+    DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+    exp.setDecimalFormatSymbols(symbols);
+    
     String str = exp.format(this.vector[0]);
     for (int i = 1; i < this.size; i++) {
       str = str + " " + exp.format(this.vector[i]);

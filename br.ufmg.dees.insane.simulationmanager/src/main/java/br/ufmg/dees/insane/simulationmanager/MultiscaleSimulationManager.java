@@ -845,7 +845,7 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
               constVarLabels += cvLabels[i] + ",";
             }
             constVarLabels = constVarLabels.trim();
-            constVarLabels = constVarLabels.substring(0, constVarLabels.length() - 2);
+            constVarLabels = constVarLabels.substring(0, constVarLabels.length() - 1);
 
             // Appending the labels
             fileWriter.append(constVarLabels);
@@ -857,6 +857,9 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
               Object value = dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
               constVarValues += value.toString() + ",";
             }
+            constVarValues = constVarValues.trim();
+            constVarValues = constVarValues.substring(0, constVarValues.length() - 1);
+            
             fileWriter.append(constVarValues);
             fileWriter.append(this.NEW_LINE_SEPARATOR);
           } else {
