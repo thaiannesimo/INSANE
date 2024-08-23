@@ -22,6 +22,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
   private static final long serialVersionUID = 1L;
   
+  private double pfMaxBound;
+  
   //Stock the index of the corresponding set 
   private ArrayList<Integer> activeSetIndex = new ArrayList<>();
   private ArrayList<Integer> inactiveSetIndex = new ArrayList<>();
@@ -38,6 +40,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   public PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver() {
     super();
     PhaseFieldStaggeredConstitutiveModel.historicSolver = false;
+    pfMaxBound = 1.0;
   }  
   
   @Override
@@ -193,8 +196,8 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
    */
   private void projectorOperator(IVector stageXFi) {
     for (int i = 0; i < stageXFi.getSize(); i++) {
-      if (xFi.getElement(i) > 1) {
-        xFi.setElement(i, 1);
+      if (xFi.getElement(i) > pfMaxBound) {
+        xFi.setElement(i, pfMaxBound);
       } else if (xFi.getElement(i) < stageXFi.getElement(i)) {
         xFi.setElement(i, stageXFi.getElement(i));
       }
@@ -258,7 +261,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
     
     for (int i = 0; i < doubleXFi.length; i++) {
       //Upper bound: xFi >= 1 AND fFi >= 0
-      if (this.isZero(1 - doubleXFi[i]) || doubleXFi[i] > 1) {
+      if (this.isZero(pfMaxBound - doubleXFi[i]) || doubleXFi[i] > pfMaxBound) {
         if (doubleFFi[i] > 0 || this.isZero(doubleFFi[i])) {
           activeSetIndex.add(i);
           continue;
@@ -306,6 +309,16 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
   public void setStageXFi(IVector stageXFi) {
     this.stageXFi = stageXFi;
   }
+
+  public double getPfMaxBound() {
+    return pfMaxBound;
+  }
+
+  public void setPfMaxBound(double pfMaxBound) {
+    this.pfMaxBound = pfMaxBound;
+  }
+  
+  
 
 //  @Override
 //  public void setFiConvergence() {

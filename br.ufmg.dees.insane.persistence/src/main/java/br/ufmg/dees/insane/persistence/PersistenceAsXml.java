@@ -1705,7 +1705,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           text = xmlElement.getText().trim();
           ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) step).setGlobalTolerance(Double.parseDouble(text));
         }
-
+        
+        // Read "<PhaseFieldUpperBound ...>" -- In phase-field models
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "PhaseFieldUpperBound"));
+        if (xmlElement != null && step instanceof PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) {
+          text = xmlElement.getText().trim();
+          ((PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver) step).setPfMaxBound(Double.parseDouble(text));
+        }
+        
         ((StaticEquilibriumPath) solution).setStep(step);
       }
 
