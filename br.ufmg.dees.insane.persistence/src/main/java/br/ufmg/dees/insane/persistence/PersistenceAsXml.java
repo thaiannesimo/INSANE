@@ -350,6 +350,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.MfcPhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver;
 import br.ufmg.dees.insane.solution.step.MfcPhaseFieldStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfcStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
@@ -1625,6 +1626,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad")) {
           step = new PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolverPressureLoad();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfcPhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver")) {
+          step = new MfcPhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks")) {
           step = new StandardNewtonRaphsonForCohesiveCracks();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonForCohesiveCracks2")) {
