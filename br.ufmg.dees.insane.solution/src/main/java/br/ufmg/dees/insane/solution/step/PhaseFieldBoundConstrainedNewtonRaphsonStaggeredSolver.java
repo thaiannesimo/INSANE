@@ -53,6 +53,7 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
 
   @Override
   public void convergePhaseField() throws Exception {
+    currentIterationFi = 1;
     for (int i = 0; i < numMaxIterations; i++) {
       
       //Reset the Active and Inactive index
@@ -76,7 +77,6 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
         this.setChanged();
         this.notifyObservers("PhaseFieldIteration");
         this.initialXFi = this.xFi;
-        currentIterationFi = 1;
         return;
       }
       
@@ -134,7 +134,6 @@ public class PhaseFieldBoundConstrainedNewtonRaphsonStaggeredSolver extends Phas
         callSimulationManagerPf();
       } else {
         this.initialXFi = this.xFi;
-        currentIterationFi = 1;
         return;
       }
     }

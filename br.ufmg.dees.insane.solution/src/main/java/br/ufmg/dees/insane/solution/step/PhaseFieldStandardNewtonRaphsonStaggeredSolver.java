@@ -40,6 +40,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
   protected IVector dxFi;
   protected IVector fFi;
   protected int currentIterationFi;
+  protected int dpIterations;
+  protected int pfIterations;
   protected int currentGlobalIteration;
   protected IMatrix cuuFi;
   protected boolean convResultDisp;
@@ -113,6 +115,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * @throws Exception
    */
   public void convergeDisplacements() throws Exception {
+    currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
 
       setDispConvergence();
@@ -122,7 +125,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       if (convResultDisp) {
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        currentIteration = 1;
         return;
       } else {
         currentIteration++;
@@ -194,6 +196,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    * @throws Exception
    */
   public void convergePhaseField() throws Exception {
+    currentIterationFi = 1;
     for (int i = 0; i < numMaxIterations; i++) {
 
       // iterations phase field
@@ -220,7 +223,6 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         callSimulationManagerPf();
       } else {
         this.initialXFi = this.xFi;
-        currentIterationFi = 1;
         break;
       }
     }
@@ -232,6 +234,8 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
     this.init();
     this.setPredictorState();
     currentGlobalIteration = 1;
+    dpIterations = 0;
+    pfIterations = 0;
     
     for (int i = 0; i < numMaxIterations; i++) {
           
@@ -241,6 +245,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         convResult = false;
         break;
       }
+      dpIterations = dpIterations + currentIteration;
       
       //Converge phase-field
       this.convergePhaseField();
@@ -248,13 +253,13 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
         convResult = false;
         break;
       }
+      pfIterations = pfIterations + currentIterationFi;
       
       //Verify the global convergence
       this.residue();
       this.getXpAndXq();
       this.assignStepState(is.getCorrector());
       this.setBothConvergence();
-      currentGlobalIteration++;
       
       if(bothConvergence) {
         this.hasChanged();
@@ -271,6 +276,7 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
       }
     }
     if (!bothConvergence) {
+      currentGlobalIteration++;
       convResult = false;
     }
   }
@@ -360,6 +366,22 @@ public class PhaseFieldStandardNewtonRaphsonStaggeredSolver extends StandardNewt
    */
   public int getCurrentIterationFi() {
     return currentIterationFi;
+  }
+  
+  /**
+   * Get the number of total PF iterations in each step.
+   * @return PF iterations per step.
+   */
+  public int getTotalIterationsFi() {
+    return pfIterations;
+  }
+  
+  /**
+   * Get the number of total DP iterations in each step.
+   * @return DP iterations per step.
+   */
+  public int getTotalIterationsDp() {
+    return dpIterations;
   }
 
   /**

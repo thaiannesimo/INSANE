@@ -138,6 +138,10 @@ public class PersistenceAsCsv extends PersistenceAsXml {
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "iterations" + this.COMMA_DELIMITER;
+        if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+          header += "pf-iterations" + this.COMMA_DELIMITER;
+          header += "dp-iterations" + this.COMMA_DELIMITER;
+        }
         header += "load-factor" + this.COMMA_DELIMITER;
         header += "error" + this.NEW_LINE_SEPARATOR;
 
@@ -167,9 +171,16 @@ public class PersistenceAsCsv extends PersistenceAsXml {
       int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
       
       int iteration = 1;
+      int pfIteration = 1;
+      int dpIteration = 1;
+      
       if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
         iteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).
             getCurrentGlobalIteration();
+        pfIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).
+            getTotalIterationsFi();
+        dpIteration = ((PhaseFieldStandardNewtonRaphsonStaggeredSolver) ((StaticEquilibriumPath) this.getSolution()).getStep()).
+            getTotalIterationsDp();
       } else {
         iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
       }
@@ -184,6 +195,14 @@ public class PersistenceAsCsv extends PersistenceAsXml {
 
       fileWriter.append(String.valueOf(iteration));
       fileWriter.append(this.COMMA_DELIMITER);
+      
+      if (this.model.getGlobalAnalysisModel() instanceof PhaseFieldStaggeredAnalysisModel) {
+        fileWriter.append(String.valueOf(pfIteration));
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        fileWriter.append(String.valueOf(dpIteration));
+        fileWriter.append(this.COMMA_DELIMITER);
+      }
       
       fileWriter.append(String.valueOf(fmt.format(loadFactor)));
       fileWriter.append(this.COMMA_DELIMITER);
