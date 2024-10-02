@@ -22,7 +22,8 @@ public class BabuskaSuiteSparse extends Solver {
       for (i = 0; i < n; i++) {
         aii = ke.getElement(i, i);
         if (aii < 0) {
-          throw new Exception();
+//          throw new Exception();
+          tij[i] = 1.0 / Math.sqrt(Math.abs(aii));
         } else if (aii > 0) {
           tij[i] = 1.0 / Math.sqrt(aii);
         } else {
