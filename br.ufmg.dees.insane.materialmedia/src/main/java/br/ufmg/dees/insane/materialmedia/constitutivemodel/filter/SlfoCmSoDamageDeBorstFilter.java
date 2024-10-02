@@ -434,16 +434,16 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     currentNonLocalValues = nlocal.getSpatialAverageVector();
     }
     
-//    if (previousDegenerations.get(0).getRepresentation().getCm() instanceof LinearElasticConstModel) {
-//      double sDamage = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("SDAMAGE");
-//      nonLocalValues.setElement(1, sDamage);
-//      double eqvStrain = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
-//      nonLocalValues.setElement(0, eqvStrain);
-//      double kappa = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("KAPPA");
-//      nonLocalValues.setElement(3, kappa);
-//      double tdamage = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("TDAMAGE");
-//      nonLocalValues.setElement(2, tdamage);
-//    }
+    if (previousDegenerations.get(0).getRepresentation().getCm() instanceof LinearElasticConstModel) {
+      double sDamage = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("SDAMAGE");
+      nonLocalValues.setElement(1, sDamage);
+      double eqvStrain = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("EQUIVALENT_STRAIN");
+      nonLocalValues.setElement(0, eqvStrain);
+      double kappa = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("KAPPA");
+      nonLocalValues.setElement(3, kappa);
+      double tdamage = (Double) previousDegenerations.get(0).getRepresentation().getConstitutiveVariables("TDAMAGE");
+      nonLocalValues.setElement(2, tdamage);
+    }
    
     dgn.getRepresentation().getPreviousVariables().put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
     dgn.getRepresentation().getPreviousVariables().put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, nonLocalValues.getElement(1));
