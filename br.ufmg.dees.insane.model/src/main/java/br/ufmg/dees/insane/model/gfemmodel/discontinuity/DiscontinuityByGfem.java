@@ -348,16 +348,16 @@ public class DiscontinuityByGfem {
 
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnriched, this.enrich);
-    
-    //Provisory
-    
-//    EnrichmentType aux = this.model.getEnrichList().get(0);
-//    if (aux instanceof StableEnrichmentType){
-//      aux = ((StableEnrichmentType) aux).getEnrich();
-//    }
-//      ((CohesiveCrackTipEnrichment) aux).setDiscontinuity(this);
-//      
- }
+
+    // Provisory
+
+    // EnrichmentType aux = this.model.getEnrichList().get(0);
+    // if (aux instanceof StableEnrichmentType){
+    // aux = ((StableEnrichmentType) aux).getEnrich();
+    // }
+    // ((CohesiveCrackTipEnrichment) aux).setDiscontinuity(this);
+    //
+  }
 
   /**
    * This method fills the variable elemDiscontinuity, a list of elements
@@ -1620,9 +1620,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-      ((DiscontinuousEnrichment) enrich).setStable(true);
-      enrich = new StableEnrichmentType(enrich);
-      ((StableEnrichmentType) enrich).setK(0.1);
+       ((DiscontinuousEnrichment) enrich).setStable(true);
+       enrich = new StableEnrichmentType(enrich);
+       ((StableEnrichmentType) enrich).setK(0.1);
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
       enrich = new LinearDiscontinuousEnrichment();
       ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
@@ -1973,6 +1973,12 @@ public class DiscontinuityByGfem {
               // } else if
               // (currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))
               // {
+              // ((GFemModelDiscreteCrack)
+              // this.model).setCurrentDamageForCohesiveLaw(((GFemElementDiscreteCrack)
+              // currentElement).getCurrentDamageForCohesiveLaw());
+              // ((GFemModelDiscreteCrack)
+              // this.model).setCriticalEquivalentStrain(((GFemElementDiscreteCrack)
+              // currentElement).getCriticalEquivalentStrain());
               // directionVector =
               // this.getDiscontinuityDirectionByNonLocalDamage(currentElement,
               // lastPoint, firstPoint);
@@ -2063,14 +2069,24 @@ public class DiscontinuityByGfem {
             if (currentElement.getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())
                 && !(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
               directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
-            } else if (currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE")) {
-              ((GFemModelDiscreteCrack) this.model).setCurrentDamageForCohesiveLaw(((GFemElementDiscreteCrack) currentElement).getCurrentDamageForCohesiveLaw());
-              ((GFemModelDiscreteCrack) this.model).setCriticalEquivalentStrain(((GFemElementDiscreteCrack) currentElement).getCriticalEquivalentStrain());
-              directionVector = this.getDiscontinuityDirectionByNonLocalDamage(currentElement, firstPoint, lastPoint);
+              // } else if
+              // (currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))
+              // {
+              // ((GFemModelDiscreteCrack)
+              // this.model).setCurrentDamageForCohesiveLaw(((GFemElementDiscreteCrack)
+              // currentElement).getCurrentDamageForCohesiveLaw());
+              // ((GFemModelDiscreteCrack)
+              // this.model).setCriticalEquivalentStrain(((GFemElementDiscreteCrack)
+              // currentElement).getCriticalEquivalentStrain());
+              // directionVector =
+              // this.getDiscontinuityDirectionByNonLocalDamage(currentElement,
+              // firstPoint, lastPoint);
             } else {
               ((GFemModelDiscreteCrack) this.model).setCurrentDamageForCohesiveLaw(((GFemElementDiscreteCrack) currentElement).getCurrentDamageForCohesiveLaw());
               ((GFemModelDiscreteCrack) this.model).setCriticalEquivalentStrain(((GFemElementDiscreteCrack) currentElement).getCriticalEquivalentStrain());
-              directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement, lastPoint);
+              // directionVector =
+              // this.getDiscontinuityDirectionByNonLocalPrincipalStress(currentElement,
+              // lastPoint);
               directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, firstPoint, lastPoint);
             }
             double norm = 1.0 / Math.sqrt(directionVector.getX() * directionVector.getX() + directionVector.getY() * directionVector.getY() + directionVector.getZ() * directionVector.getZ());
@@ -2484,10 +2500,6 @@ public class DiscontinuityByGfem {
           this.theta0 = this.getThetaOnPropagation(previousDirection);
           if (currentElement.getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())
               && !(currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))) {
-            // directionVector =
-            // this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement,
-            // this.getAllPoints().get(this.getAllPoints().size() - 2),
-            // lastPoint);
             directionVector = this.getDiscontinuityDirectionBySifs(currentElement, lastPoint);
             // } else if
             // (currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE"))
@@ -2668,9 +2680,9 @@ public class DiscontinuityByGfem {
       enrich = new DiscontinuousEnrichment();
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
-      ((DiscontinuousEnrichment) enrich).setStable(true);
-      enrich = new StableEnrichmentType(enrich);
-      ((StableEnrichmentType) enrich).setK(0.1);
+       ((DiscontinuousEnrichment) enrich).setStable(true);
+       enrich = new StableEnrichmentType(enrich);
+       ((StableEnrichmentType) enrich).setK(0.1);
       if (this.isThisTheFirstCrackSegment) {
         crackTipEnrich = new CohesiveCrackTipEnrichment();
         ((CohesiveCrackTipEnrichment) crackTipEnrich).setLabel(label + "-CrackTipEnrFirstP");
@@ -3890,9 +3902,9 @@ public class DiscontinuityByGfem {
     double scale = 1.0 / (tip.distance(previousPoint));
     previousDirection.scale(scale);
 
-    // double cost = Math.cos(this.theta0);
-    // double sent = Math.sin(this.theta0);
-    // IPoint3d pointInLocalCrackSystem;
+    double cost = Math.cos(this.theta0);
+    double sent = Math.sin(this.theta0);
+    IPoint3d pointInLocalCrackSystem;
 
     ListIterator<Element> elms = this.elements.listIterator();
     Element element;
@@ -3902,17 +3914,15 @@ public class DiscontinuityByGfem {
       while (mps.hasNext()) {
         Degeneration degeneration = mps.next();
         p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
-        // pointInLocalCrackSystem = new IPoint3d((p.getX() - tip.getX()) * cost
-        // + (p.getY() - tip.getY()) * sent, -(p.getX() - tip.getX()) * sent +
-        // (p.getY() - tip.getY()) * cost,
-        // (p.getZ() - tip.getZ()));
+        pointInLocalCrackSystem = new IPoint3d((p.getX() - tip.getX()) * cost + (p.getY() - tip.getY()) * sent, -(p.getX() - tip.getX()) * sent + (p.getY() - tip.getY()) * cost,
+            (p.getZ() - tip.getZ()));
         // r = referencePoint.distance(p);
         r = tip.distance(p);
         if (r <= radius) {
-          // if (!(pointInLocalCrackSystem.getX() < 0.0)) {
-          degenerations.add(degeneration);
-          weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-          // }
+          if (!(pointInLocalCrackSystem.getX() < 0.0)) {
+            degenerations.add(degeneration);
+            weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+          }
         }
       }
     }
@@ -4270,13 +4280,17 @@ public class DiscontinuityByGfem {
 
     double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
 
-    // double lc = Math.sqrt(area);
+    double lc = Math.sqrt(area);
 
-    double lc = 28;
+    if (currentElement.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey("SDAMAGE")) {
+      if (this.model instanceof NonLocalGFemModelDiscreteCrack) {
+        lc = ((NonLocalGFemModelDiscreteCrack) this.model).getDistributionFunction().getDimL();
+      }
+    }
 
-    double l = lc;
+    double l = 2 * lc;
 
-    double radius = lc;
+    double radius = 2 * lc;
 
     ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
     ListIterator<Degeneration> mps;
@@ -4317,8 +4331,8 @@ public class DiscontinuityByGfem {
         if (r <= radius) {
           if (!(pointInLocalCrackSystem.getX() < 0.0)) {
             degenerations.add(degeneration);
-//            double weight = 1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0)))));
-            double weight = Math.exp(-(Math.pow((8.0) /l, 2)));
+            double weight = 1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0)))));
+            // double weight = Math.exp(-(Math.pow((8.0) /l, 2)));
             double damage = (double) degeneration.getRepresentation().getConstitutiveVariables("SDAMAGE");
             double w = (Double) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.W);
             double j = (Double) degeneration.getRepresentation().getConstitutiveVariables(Degeneration.J);
@@ -4357,12 +4371,12 @@ public class DiscontinuityByGfem {
     double norm = direction.norm();
     direction.scale(1 / norm);
     IPoint3d discontinuityDirection = new IPoint3d(direction);
-    
+
     double referenceAngle = this.theta0;
     if (this.theta0 > Math.PI) {
       referenceAngle = this.theta0 - 2 * Math.PI;
     }
-    
+
     double angle = this.getThetaOnPropagation(discontinuityDirection);
 
     if (!((angle > referenceAngle - Math.PI / 2) && (angle < referenceAngle + Math.PI / 2))) {
@@ -4374,39 +4388,41 @@ public class DiscontinuityByGfem {
     // is
     // // limited to 30 degrees.
 
-//    IMatrix t = new IMatrix(3, 3);
-//    double cos = previousDirection.getX();
-//    double sin = previousDirection.getY();
-//    t.setElement(0, 0, cos);
-//    t.setElement(0, 1, sin);
-//    t.setElement(1, 0, -sin);
-//    t.setElement(1, 1, cos);
-//    t.setElement(2, 2, 1.0);
-//
-//    IMatrix tt = t.transpose3();
-//
-//    IVector globalCurrentDirection = new IVector(discontinuityDirection);
-//    IVector localCurrentDirection = t.mul(globalCurrentDirection);
-//
-//    if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
-//      localCurrentDirection.scale(-1.0);
-//    }
-//
-//    double limit = Math.sqrt(2.0) / 2.0;
-//    // double limit = 0.965925826;
-//    if (localCurrentDirection.getElement(0) < limit) {
-//      localCurrentDirection.setElement(0, limit);
-//      if (localCurrentDirection.getElement(1) >= 0.0) {
-//        localCurrentDirection.setElement(1, limit);
-//        // localCurrentDirection.setElement(1, 0.258819045);
-//      } else {
-//        localCurrentDirection.setElement(1, -limit);
-//        // localCurrentDirection.setElement(1, -0.258819045);
-//      }
-//      
-//      globalCurrentDirection = tt.mul(localCurrentDirection);
-//      discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
-//    }
+    // IMatrix t = new IMatrix(3, 3);
+    // double cos = previousDirection.getX();
+    // double sin = previousDirection.getY();
+    // t.setElement(0, 0, cos);
+    // t.setElement(0, 1, sin);
+    // t.setElement(1, 0, -sin);
+    // t.setElement(1, 1, cos);
+    // t.setElement(2, 2, 1.0);
+    //
+    // IMatrix tt = t.transpose3();
+    //
+    // IVector globalCurrentDirection = new IVector(discontinuityDirection);
+    // IVector localCurrentDirection = t.mul(globalCurrentDirection);
+    //
+    // if (localCurrentDirection.getElement(0) < 0.0 ||
+    // localCurrentDirection.getElement(1) == -1.0) {
+    // localCurrentDirection.scale(-1.0);
+    // }
+    //
+    // double limit = Math.sqrt(2.0) / 2.0;
+    // // double limit = 0.965925826;
+    // if (localCurrentDirection.getElement(0) < limit) {
+    // localCurrentDirection.setElement(0, limit);
+    // if (localCurrentDirection.getElement(1) >= 0.0) {
+    // localCurrentDirection.setElement(1, limit);
+    // // localCurrentDirection.setElement(1, 0.258819045);
+    // } else {
+    // localCurrentDirection.setElement(1, -limit);
+    // // localCurrentDirection.setElement(1, -0.258819045);
+    // }
+    //
+    // globalCurrentDirection = tt.mul(localCurrentDirection);
+    // discontinuityDirection = new
+    // IPoint3d(globalCurrentDirection.getVector());
+    // }
 
     return discontinuityDirection;
   }
