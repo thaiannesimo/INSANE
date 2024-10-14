@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
@@ -37,10 +38,13 @@ public class NonLocalGFemAssembler extends GFemAssembler {
 	      while (it.hasNext()) {
 	        Degeneration dgn = it.next();
 	        IVector intVar = element.getPointInternalVariables(dgn);
+	        ConstitutiveModel cmAux = dgn.getRepresentation().getCm();
+	        if (cmAux instanceof UnifiedConstitutiveModel) {
 	        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
 	        UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
 	        ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
 	            dgn.getRepresentation().getPreviousVariables());
+	        }
 	      }
 	    }
 	  }
