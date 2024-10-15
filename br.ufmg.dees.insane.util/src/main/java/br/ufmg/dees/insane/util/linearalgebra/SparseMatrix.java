@@ -635,13 +635,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     try {
       for (i = 0; i < n; i++) {
         aii = ke.getElement(i, i);
-//        if (aii < 0) {
+        if (aii < 0) {
 //          throw new Exception();
-//        } else if (aii > 0) {
           tij[i] = 1.0 / Math.sqrt(Math.abs(aii));
-//        } else {
-//          tij[i] = 0;
-//        }
+        } else if (aii > 0) {
+          tij[i] = 1.0 / Math.sqrt(aii);
+        } else {
+          tij[i] = 0;
+        }
       }
     } catch (Exception e) {
       System.out.println("babuskaSparseSolver(): element(" + i + "," + i + ")= " + aii);
