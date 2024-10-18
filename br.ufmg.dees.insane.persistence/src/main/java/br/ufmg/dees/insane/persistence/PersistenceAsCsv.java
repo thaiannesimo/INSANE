@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PhaseFieldStaggeredAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldMacroscaleConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.PhaseFieldStaggeredConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
@@ -1037,7 +1038,12 @@ public void fillCsvFemModelFiniteElementsListFromInputData() {
 
           } else if (dg.getRepresentation().getCm() instanceof PhaseFieldStaggeredConstitutiveModel) {
             // The constitutive variables labels
-            String[] cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+            String[] cvLabels;
+            if(dg.getRepresentation().getCm() instanceof PhaseFieldMacroscaleConstitutiveModel) {
+              cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, PhaseFieldMacroscaleConstitutiveModel.Q_NORM, PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI};
+            } else {
+              cvLabels = new String[] { PhaseFieldStaggeredConstitutiveModel.Y, PhaseFieldStaggeredConstitutiveModel.Y_MAX, PhaseFieldStaggeredConstitutiveModel.DW_DPHI, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI };
+            }
             // Setting the field "Constitutive variables labels"
             constVarLabels = "";
             for (int i = 0; i < cvLabels.length; i++) {

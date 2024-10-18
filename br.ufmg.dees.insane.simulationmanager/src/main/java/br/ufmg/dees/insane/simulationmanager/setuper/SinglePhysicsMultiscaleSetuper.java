@@ -156,6 +156,54 @@ public class SinglePhysicsMultiscaleSetuper extends SinglePhysicsSetuper {
   /**
    * Homogenize RVE information, saved in constitutive variables.
    * @param model The model to be homogenized
+   * @param center The center of the model
+   * @return The homogenized vector.
+   */
+  public static IVector getHomogenizedQVector(Model model, IPoint3d center) {
+    int vectorSize = ((IVector) model.getElementsList().get(0).getDegenerations()
+        .get(0).getRepresentation().getConstitutiveVariables(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI)).getSize();
+    IVector integrating = new IVector(vectorSize);
+    integrating.zero();
+    
+    double totalVolume = 0.0;
+    
+    for(Element e : model.getElementsList()) {
+      totalVolume += e.getVolume();
+      Shape shape = e.getShape();
+      IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      ListIterator<Degeneration> iterator = e.getDegenerations().listIterator();
+      while(iterator.hasNext()) {
+        Degeneration dg = iterator.next();
+        double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        double dwdphi = (double) dg.getRepresentation().getConstitutiveVariables(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI);
+        
+        IPoint3d point = dg.getRepresentation().getCartesianCoords();
+        IVector x = new IVector(2);
+        x.setElement(0, point.getX() - center.getX());
+        x.setElement(1, point.getY() - center.getY());
+        
+        IVector aux = x.scaleVector(dwdphi);
+        
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, dg.getGeometricProperties());
+        double weight = dg.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
+        aux = aux.scale2(weight * jac * intFactor * coeff);
+        
+        integrating.add(aux);
+      }
+    }
+    return integrating.scale2(1.0 / totalVolume);
+  }
+  
+  /**
+   * Homogenize RVE information, saved in constitutive variables.
+   * @param model The model to be homogenized
    * @param key The key of the value, in constitutive variables
    * @return The homogenized vector.
    */

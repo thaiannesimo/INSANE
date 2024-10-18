@@ -374,12 +374,19 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           IPoint3d center = this.getDataManager().getModelCenter(key);
           IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
           
+          IVector gama = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
+          IVector q = SinglePhysicsMultiscaleSetuper.getHomogenizedQVector(microModel, center);
+          double phiHom = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.PHI);
+          
           cv.put(PhaseFieldMacroscaleConstitutiveModel.CONSTITUTIVE_MATRIX, c);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.STRESS, stress);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, dwdphi);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);
-
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, gama.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.Q_NORM, q.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, dwdnablaphi.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, phiHom);
         }
       }
     } catch (Exception e) {
@@ -405,9 +412,18 @@ public class MultiscaleSimulationManager extends SinglePhysicsSimulationManager 
           IPoint3d center = this.getDataManager().getModelCenter(key);
           IVector dwdnablaphi = SinglePhysicsMultiscaleSetuper.getHomogenizedRveDwDnablaPhiVector(microModel, center);
          
+          IVector gama = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEVector(microModel, PhaseFieldStaggeredConstitutiveModel.DW_DNABLAPHI);
+          IVector q = SinglePhysicsMultiscaleSetuper.getHomogenizedQVector(microModel, center);
+          double phiHom = SinglePhysicsMultiscaleSetuper.getHomogenizedRVEScalar(microModel, PhaseFieldStaggeredConstitutiveModel.PHI);
+          
           cv.put(PhaseFieldMacroscaleConstitutiveModel.PF_CONSTITUTIVE_MATRIX, pfC);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DPHI, dwdphi);
           cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI, dwdnablaphi);
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.GAMA_NORM, gama.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.Q_NORM, q.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.DW_DNABLAPHI_NORM, dwdnablaphi.norm());
+          cv.put(PhaseFieldMacroscaleConstitutiveModel.PHI_HOM, phiHom);
+
         }
       }
     } catch (Exception e) {
