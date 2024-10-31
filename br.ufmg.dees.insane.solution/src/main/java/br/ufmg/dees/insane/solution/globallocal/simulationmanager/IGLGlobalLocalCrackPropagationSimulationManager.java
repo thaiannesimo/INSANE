@@ -17,6 +17,8 @@ import br.ufmg.dees.insane.util.io.IConsole;
  * @since 15/08/2023
  */
 
+/* Testando */
+
 public class IGLGlobalLocalCrackPropagationSimulationManager extends GlobalLocalCrackPropagationSimulationManager{ 
 	
 	//private Solution solution;
