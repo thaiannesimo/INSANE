@@ -664,6 +664,9 @@ public abstract class EquivalentNodalValue {
         cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
         cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
         cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+      } else if (problemDimension == 6) { //Micromorphic continuum (plane)
+        cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+        cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
       }
     }
 

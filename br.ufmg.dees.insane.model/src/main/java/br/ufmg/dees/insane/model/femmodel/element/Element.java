@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysica
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.MicromorphicGFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
@@ -69,6 +70,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilatera
 import br.ufmg.dees.insane.model.hpcloudmodel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElementT6;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -211,6 +213,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private boolean isSplit = false;
 
   private int integrationPointType = 0;
+  
+  /**
+   * Unit vector defining the surface of discontinuity (n).
+   */
+  private IVector surfaceDirection;
 
   /**
    * Returns the label of this Element.
@@ -1434,8 +1441,19 @@ public abstract class Element implements Serializable, Comparable<Element> {
       MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
-    } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) 
-        && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicMaterial)) {
+    } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName()) 
+        || this.problemDriver.getLabel().equals(MicromorphicGFemPhysicallyNonLinear.class.getSimpleName())) && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicMaterial)) {
+      
+      // implementation for GFEM with micromorphic continuum
+      if (this.problemDriver.getLabel().equals("MicromorphicGFemPhysicallyNonLinear")) {
+        // changing simple shape to enriched shape
+        Shape oldShape = this.getShape(); // store the old shape
+        Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
+        newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
+        this.shape = newShape; // now the shape is enriched too
+      }
+      //
+      
       if (!(this.getConstitutiveModel().getLabel().contains("_Micromorphic_"))) {
         // changing simple degeneration to microcontinuum
         String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
@@ -2031,6 +2049,32 @@ public abstract class Element implements Serializable, Comparable<Element> {
       return false;
     }
   }
+  
+ 
+  /**
+   * @param LocalizationAnalysisDataManager
+   * @return
+   */
+  public boolean checksStrainLocalization(LocalizationAnalysisDataManager localizationAnalysisDataManager) {
+    
+    ListIterator<Degeneration> mps = getDegenerations().listIterator();
+
+    while (mps.hasNext()) {
+      Degeneration degeneration = mps.next();
+      try {
+        if (localizationAnalysisDataManager.computeForDegeneration(degeneration)) {
+          return true;
+        }
+      } catch (Exception e) {
+        e.printStackTrace();
+        return false;
+      }
+    }
+    return false;
+
+  }
+  
+
 
   /**
    * Returns if is Split.
@@ -2063,6 +2107,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+
+  /**
+   * @return the surfaceDirection
+   */
+  public IVector getSurfaceDirection() {
+    return surfaceDirection;
+  }
+
+  /**
+   * @param surfaceDirection the surfaceDirection to set
+   */
+  public void setSurfaceDirection(IVector surfaceDirection) {
+    this.surfaceDirection = surfaceDirection;
   }
 
 }

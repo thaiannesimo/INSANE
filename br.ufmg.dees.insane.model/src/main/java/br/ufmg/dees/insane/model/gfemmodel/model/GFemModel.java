@@ -388,7 +388,11 @@ public class GFemModel extends FemModel {
    */
   private void evaluateCracksPropagation() throws Exception {
     for (int i = 0; i < discontinuities.size(); i++) {
+      if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
+        discontinuities.get(i).update(this.getLocalizationDataManager());
+      } else {
       discontinuities.get(i).update();
+      }
     }
     for (int j = 0; j < discontinuities2.size(); j++) {
       discontinuities2.get(j).update();
@@ -399,15 +403,30 @@ public class GFemModel extends FemModel {
    * Method responsible for evaluating the cracks nucleation phenomenon.
    */
   private void evaluateCracksNucleation() {
+
     ListIterator<Element> elements = this.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element elm = elements.next();
       if (!elm.isSplit()) {
-        if (elm.checksStrainLocalization()) {
-          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
-          if (onlyOneCrack) {
-            break;
+        try {
+          if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
+            if (elm.checksStrainLocalization(this.getLocalizationDataManager())) {
+              this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm, getLocalizationDataManager()));
+              if (onlyOneCrack) {
+                break;
+              }
+            }
+          } else {
+            if (elm.checksStrainLocalization()) {
+              this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
+              if (onlyOneCrack) {
+                break;
+              }
+            }
           }
+        } catch (Exception e) {
+          // TODO Auto-generated catch block
+          e.printStackTrace();
         }
       }
     }

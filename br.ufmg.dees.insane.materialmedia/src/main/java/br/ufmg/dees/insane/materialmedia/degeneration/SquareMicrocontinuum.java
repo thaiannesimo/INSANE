@@ -80,8 +80,18 @@ public class SquareMicrocontinuum extends Microcontinuum {
     Material material = ((PrescribedDegeneration) dgnMacro).getMaterial();
   
     String analysisModelLabel = dgnMacro.getRepresentation().getAnalysisModel().getLabel();
-    int beginIndex = MicromorphicMedia.class.getSimpleName().length();
-    int endIndex = analysisModelLabel.length();
+    int beginIndex;
+    int endIndex;
+        //added for GFEM analysis with micromorphic continuum
+    if (analysisModelLabel.contains("GFem")) {
+      beginIndex = MicromorphicMedia.class.getSimpleName().length();
+      beginIndex = beginIndex + 4;
+      endIndex = analysisModelLabel.length();      
+    } else {
+      beginIndex = MicromorphicMedia.class.getSimpleName().length();
+      endIndex = analysisModelLabel.length();
+    }
+    
     AnalysisModel analysisModel = AnalysisModel.createInstance(analysisModelLabel.substring(beginIndex, endIndex));
     
     ConstitutiveModel constModel = dgnMacro.getRepresentation().getCm();

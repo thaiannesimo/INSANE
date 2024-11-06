@@ -143,6 +143,8 @@ public abstract class Degeneration implements Serializable {
   
   public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
   
+  public static final String DET_ACOUSTIC = "detAcoustic";
+  
   /** The label of this Degeneration. */
   private String label;
 
@@ -594,6 +596,20 @@ public abstract class Degeneration implements Serializable {
   }
   
   public void setDiscontinuitySurface(String s, IVector n) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * @return the detAcousticTensor
+   */
+  public ArrayList<Double> getDetAcousticTensor(String s) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * @param detAcousticTensor the detAcousticTensor to set
+   */
+  public void setDetAcousticTensor(String s, ArrayList<Double> detAcousticTensor) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 }

@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametrization;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
@@ -45,6 +47,8 @@ import java.util.ArrayList;
 public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   private boolean isActive = false;
+  
+  private CartesianParametrization cp;
   
   /**
    * The constructor of this class.
@@ -71,39 +75,62 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
     while (itElem.hasNext()) {
       Element elm = itElem.next();
       ListIterator<Degeneration> itDegen = elm.getDegenerations().listIterator();
+      
+//      ArrayList<Double> detCurrent = new ArrayList<>();
+//      ArrayList<Double> detLast = new ArrayList<>();
+//      detLast.add(0, 0.0);
+//      detLast.add(1, 0.0);
+//      detLast.add(2, 0.0);
+      
       while (itDegen.hasNext()) {
         Degeneration degen = itDegen.next();
         Material mat = degen.getMaterial();
         AnalysisModel am = degen.getRepresentation().getAnalysisModel();
         HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
         UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
-             
+        
         Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
         
         //// adicionado para imprimir a matriz micromórfica estado plano para testes no matlab
-        IMatrix matrix = am.reduceToMatrix(tangentOperator);
-        System.out.println(matrix);
+//        IMatrix matrix = am.reduceToMatrix(tangentOperator);
+//        System.out.println(matrix);
         ////
 
-        CartesianParametrization cp = new CartesianParametrization();
+        cp = new CartesianParametrization();
+        boolean incipientWeakDiscontinuity;
         
-        ArrayList<Double> detIP = new ArrayList<>();
-
+        ArrayList<Double> detCurrent = new ArrayList<>();
+        ArrayList<Double> detLast = degen.getDetAcousticTensor("detAcoustic");
+        
         //boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
-        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator,detIP);
+        if (am instanceof MicromorphicMedia) {
+          incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperator,detCurrent,detLast);
+          
+          detLast.set(0, detCurrent.get(0));
+          detLast.set(1, detCurrent.get(1));
+          detLast.set(2, detCurrent.get(2));
+        } else {
+          incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator,detCurrent);
+        }
+
         
-        ////// IMPRIME DETERMINANTE CALCULADO
-//        if (elm.getLabel().equals("E3")) {
-//          if (degen.getLabel().equals("IP-2")) {
-//            System.out.println(detIP.get(2)); //0 para parametrização em x, 1 para y e 2 para z
-//          }
-//        } else {
-//          detIP.clear();
-//        }
-        //////
-        
+        //// IMPRIME DETERMINANTE CALCULADO
+        if (elm.getLabel().equals("E1")) {
+          //System.out.println("Elemento: " + elm.getLabel());
+          //System.out.println("Ponto de integração: " + degen.getLabel());
+          //if (degen.getLabel().equals("IP-1")) {
+            System.out.println(detCurrent.get(0)); //0 para parametrização em x, 1 para y e 2 para z
+            System.out.println(detCurrent.get(1));
+            System.out.println(detCurrent.get(2));
+          //}
+        //} else {
+          //detCurrent.clear();
+        }
+        ////
+   
         if (incipientWeakDiscontinuity) {
           System.out.println("Localização detectada!!");
+          System.out.println(detCurrent.get(0));
           // System.out.println("Passo: "+stepCount);
           System.out.println("Elemento: " + elm.getLabel());
           System.out.println("Ponto de integração: " + degen.getLabel());
@@ -112,6 +139,8 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
           System.out.println("Direção normal à superfície de descontinuidade: "+cp.getAuxDirection());
           
         }
+        
+        detCurrent.clear();
         
         //ADICIONADO PARA IMPRIMIR O TENSOR CONSTITUTIVO CLASSICO PARA TESTES NO MATLAB
         IMatrix matrixCt = new IMatrix(9, 9);
@@ -210,11 +239,62 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
           }
           
         }
-        System.out.println(matrixCt);
+        //System.out.println(matrixCt);
         //
       }
     }
   }
+  
+  public boolean computeForDegeneration(Degeneration degen) throws Exception {
+    // checking strain localization
+    Material mat = degen.getMaterial();
+    AnalysisModel am = degen.getRepresentation().getAnalysisModel();
+    HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
+    UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
+
+    Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
+
+    CartesianParametrization cp = new CartesianParametrization();
+
+    ArrayList<Double> detIP = new ArrayList<>();
+    
+    ArrayList<Double> detCurrent = new ArrayList<>();
+    ArrayList<Double> detLast = degen.getDetAcousticTensor("detAcoustic");
+
+    //boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+    boolean incipientWeakDiscontinuity;
+    
+    if (am instanceof MicromorphicMedia) {
+      incipientWeakDiscontinuity = cp.checkStrainLocalizationMicromorphic(tangentOperator,detCurrent,detLast);
+      
+      detLast.set(0, detCurrent.get(0));
+      detLast.set(1, detCurrent.get(1));
+      detLast.set(2, detCurrent.get(2));
+    } else {
+      incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator,detCurrent);
+    }
+    
+
+    if (incipientWeakDiscontinuity) {
+      System.out.println("Localização detectada!!");
+      // System.out.println("Passo: "+stepCount);
+      //System.out.println("Elemento: " + elm.getLabel());
+      System.out.println("Ponto de integração: " + degen.getLabel());
+      System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
+      degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
+      System.out.println("Direção normal à superfície de descontinuidade 2: "+cp.getAuxDirection());
+
+    }
+    
+    this.setCp(cp);
+    
+    detCurrent.clear();
+    
+    
+    return incipientWeakDiscontinuity;
+  }
+    
+  
 
   public boolean isActive() {
     return isActive;
@@ -222,6 +302,14 @@ public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   public void setActive(boolean isActive) {
     this.isActive = isActive;
+  }
+
+  public CartesianParametrization getCp() {
+    return cp;
+  }
+
+  public void setCp(CartesianParametrization cp) {
+    this.cp = cp;
   }
 
 }

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -102,10 +103,11 @@ public class FemModel extends Model implements java.io.Serializable {
     }
     /////////////////////////////////////////////////////////////////////////////////////////////////
     // parte adicionada para inicialização da análise de localizações (já existe no branch do Fioresi)
-    if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive()) {
+    if (this.getLocalizationDataManager() != null && this.getLocalizationDataManager().isActive() && !(this instanceof GFemModel)) {
       this.getLocalizationDataManager().compute();
-    /////////////////////////////////////////////////////////////////////////////////////////////////
     }
+    /////////////////////////////////////////////////////////////////////////////////////////////////
+
 
   }
 

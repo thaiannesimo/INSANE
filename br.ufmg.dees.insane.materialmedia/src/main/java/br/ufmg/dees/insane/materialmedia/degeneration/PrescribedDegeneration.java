@@ -66,6 +66,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   //BEGIN_CHANGE
   private HashMap<String, IVector> discontinuitySurface;
   //END_CHANGE
+  
+  private HashMap<String, ArrayList<Double>> detAcousticTensor;
+  
 
 
   /** Constructs a Prescribed Degeneration. */
@@ -85,6 +88,13 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.discontinuitySurface = new HashMap<String, IVector>(1);
     this.setDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE, new IVector(3));
     //END_CHANGE
+    
+    this.detAcousticTensor= new HashMap<String, ArrayList<Double>>(1);
+    ArrayList<Double> det = new ArrayList<>();
+    det.add(0, 0.0);
+    det.add(1, 0.0);
+    det.add(2, 0.0);
+    this.setDetAcousticTensor(DET_ACOUSTIC, det);
 
   }
 
@@ -550,6 +560,22 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
   }
   //END_CHANGE
+
+  /**
+   * @return the detAcousticTensor
+   */
+  public ArrayList<Double> getDetAcousticTensor(String s) {
+    return detAcousticTensor.get(s);
+  }
+
+  /**
+   * @param detAcousticTensor the detAcousticTensor to set
+   */
+  public void setDetAcousticTensor(String s, ArrayList<Double> detAcousticTensor) {
+    this.detAcousticTensor.put(DET_ACOUSTIC, detAcousticTensor);
+  }
+  
+  
 
 
 }
