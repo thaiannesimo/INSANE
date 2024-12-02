@@ -83,7 +83,7 @@ public class SolverClass implements Runnable {
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
-  private boolean isMultiDimensional = false; 
+  private boolean isMultiDimensional = true; 
 
   /**
    * Constructor method.

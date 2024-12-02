@@ -92,7 +92,7 @@ import java.util.Observer;
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
-public class SteadyStateCouple extends Solution implements Observer, Serializable {
+public class SteadyStateCouple extends SteadyState implements Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -475,7 +475,7 @@ public class SteadyStateCouple extends Solution implements Observer, Serializabl
         
     //zerando os coeficientes y de Fx e M 
     //Zerando os coeficientes x de Fy
- //   this.zeroCoef(coefReduced);
+    this.zeroCoef(coefReduced);
 
     return coefReduced;
 
