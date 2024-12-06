@@ -1,10 +1,13 @@
 package br.ufmg.dees.insane.util.iglacceleration;
 
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
+import br.ufmg.dees.insane.util.io.ConsoleManager;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -16,6 +19,10 @@ public class DynamicRelax implements IglAcceleration{
 	private ArrayList<HashMap<String, double[]>> uCorr = new ArrayList<HashMap<String, double[]>>();
 	private ArrayList<HashMap<String, double[]>> uPrev = new ArrayList<HashMap<String, double[]>>();
 	private HashMap<String, double[]> empty = new HashMap<String, double[]>();
+	
+ //Túlio
+  
+  NumberFormat formatter = new DecimalFormat("000");
 	  
 	public DynamicRelax(String type, double coefficient, HashMap<String, double[]> u, ArrayList<String> nodes) {
 	    
@@ -126,14 +133,21 @@ public class DynamicRelax implements IglAcceleration{
 	    }
 	}
 	  
-	public void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r) {
+	public void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r, int numberOfMesoscale) {
 	    
 	    String txt, key;
 	    double atualPrevisto, anteriorCorrigido;
 	    double [] aux;
 	    txt = String.format("Relaxation coefficient: %1.3f", this.coefficient);
-	    IConsole.println(txt);
-	    IConsole.setShow(true);
+	   
+      for(int j = 0; j < numberOfMesoscale; j++) {      
+        
+        String title = "Meso" + formatter.format(j+1);
+        
+        ConsoleManager console = ConsoleManager.getConsole(title);
+        console.println(txt);      
+              
+      }
 	    
 	    if(this.uCorr.get(0).size() != 0) {
 	      
@@ -151,11 +165,11 @@ public class DynamicRelax implements IglAcceleration{
 	    }   
 	}
 	  
-	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r){
+	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r, int numberOfMesoscale){
 	    
 		this.updatePrev(u);
 	    this.updateRelax();
-	    this.calculateCorrection(u, r);
+	    this.calculateCorrection(u, r, numberOfMesoscale);
 	    this.updateCorr(u);
 	    
 	    return u;

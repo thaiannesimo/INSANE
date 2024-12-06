@@ -109,6 +109,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   private ArrayList<String> globalEnrichedNodes;
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
+  
+  //Begin Túlio
+  
+  private double Kappa;
+  private boolean KappaCalculation;
+  private boolean TransferDiscontinuousStresses;
+  private boolean TransferRecovSolution;  
+  
+  //End Túlio
 
   @Override
   public Assembler getAssembler() {
@@ -863,7 +872,44 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   public void addRestraintCombinationList(ValueCombination restraintCombination) {
     this.restraintCombinationList.add(restraintCombination);
   }
+  
+  
+  //Begin Túlio
 
+  public double getKappa() {
+    return Kappa;
+  }
+
+  public void setKappa(double kappa) {
+    Kappa = kappa;
+  }
+
+  public boolean getKappaCalculation() {
+    return KappaCalculation;
+  }
+
+  public void setKappaCalculation(boolean kappaCalculation) {
+    KappaCalculation = kappaCalculation;
+  }
+
+  public boolean getTransferDiscontinuousStresses() {
+    return TransferDiscontinuousStresses;
+  }
+
+  public void setTransferDiscontinuousStresses(boolean transferDiscontinuousStresses) {
+    TransferDiscontinuousStresses = transferDiscontinuousStresses;
+  }
+
+  public boolean getTransferRecovSolution() {
+    return TransferRecovSolution;
+  }
+
+  public void setTransferRecovSolution(boolean transferRecovSolution) {
+    TransferRecovSolution = transferRecovSolution;
+  }
+
+  //End Túlio
+  
   /**
    * getFatherInfo.
    * @param localAssembler assembler.

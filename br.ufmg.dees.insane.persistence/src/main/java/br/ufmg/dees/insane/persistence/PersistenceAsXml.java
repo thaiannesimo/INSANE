@@ -336,6 +336,8 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.globallocal.SimulationManagerTags;
 import br.ufmg.dees.insane.solution.globallocal.setuper.Setuper;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.IGLGlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -531,7 +533,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillEnrichmentListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
-      // fillKappaCauchyFromFile(fileName); GMF
+      // fillKappaCauchyFromFile(fileName); GMF      
     }
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
@@ -1056,9 +1058,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocal) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(IGLGlobalLocal.class.getSimpleName())) {
     	  solution = new IGLGlobalLocal(); //// (ACPB) start
-    	  this.fillIGLGlobalLocalSolutionFromFile(fileName);
+    	  //this.fillIGLGlobalLocalSolutionFromFile(fileName);
     	  ((IGLGlobalLocal) solution).setGlobalPath(fileName);
-    	  ((IGLGlobalLocal) solution).init(); /// (ACPB) end
+    	  //((IGLGlobalLocal) solution).init(); /// (ACPB) end
       }else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
       } else {
@@ -1066,9 +1068,41 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       String text;
+      
+      //Begin Túlio
+      
+      // Read "<Kappa ...>"
+      OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "Kappa"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocal) solution).setKappa(Double.parseDouble(text));
+      }
+      
+      // Read "<KappaCalculation ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "KappaCalculation"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocal) solution).setKappaCalculation(Boolean.parseBoolean(text));
+      }
+      
+      // Read "<TransferDiscontinuousStresses ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "TransferDiscontinuousStresses"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocal) solution).setTransferDiscontinuousStresses(Boolean.parseBoolean(text));
+      }
+      
+      // Read "<TransferRecovSolution ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "TransferRecovSolution"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocal) solution).setTransferRecovSolution(Boolean.parseBoolean(text));
+      }      
+      
+      //End Túlio
 
       // Read "<NumMaxSteps ...>"
-      OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
@@ -1562,7 +1596,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param fileName
    * @throws Exception
    */
-  public void fillIGLGlobalLocalSolutionFromFile(String fileName) throws Exception {
+  public void fillIGLGlobalLocalSolutionFromFile(String fileName, GlobalLocalSimulationManager simulationManager) throws Exception {
 
 	    try {
 	      OMElement root = readXmlFile(fileName);
@@ -1611,7 +1645,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              for (int i = 0; i < cont; i++) {
 	                aux.add(stk.nextToken());
 	              }
-	              ((IGLGlobalLocal) solution).setGlobalInterfaceElements(aux);
+	              ((IGLGlobalLocalCrackPropagationSimulationManager)simulationManager).setGlobalInterfaceElements(aux);
 	            }
 	       // Read "<GlobalInterfaceNodes ...>"
 	          xmlElement = iterativeGlobalLocal.getFirstChildWithName(new QName(ns, "GlobalInterfaceNodes"));
@@ -1623,7 +1657,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              for (int i = 0; i < cont; i++) {
 	                aux.add(stk.nextToken());
 	              }
-	              ((IGLGlobalLocal) solution).setGlobalInterfaceNodes(aux);
+	              ((IGLGlobalLocalCrackPropagationSimulationManager)simulationManager).setGlobalInterfaceNodes(aux);
 	            }
 	       // Read "<MesoInterfaceElements ...>"
 	          xmlElement = iterativeGlobalLocal.getFirstChildWithName(new QName(ns, "MesoInterfaceElements"));
@@ -1635,7 +1669,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              for (int i = 0; i < cont; i++) {
 	                aux.add(stk.nextToken());
 	              }
-	              ((IGLGlobalLocal) solution).setMesoInterfaceElements(aux);
+	              ((IGLGlobalLocalCrackPropagationSimulationManager)simulationManager).setMesoInterfaceElements(aux);
 	            }      
 	       // Read "<MesolInterfaceNodes ...>"
 	          xmlElement = iterativeGlobalLocal.getFirstChildWithName(new QName(ns, "MesoInterfaceNodes"));
@@ -1647,7 +1681,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	              for (int i = 0; i < cont; i++) {
 	                aux.add(stk.nextToken());
 	              }
-	              ((IGLGlobalLocal) solution).setMesoInterfaceNodes(aux);
+	              ((IGLGlobalLocalCrackPropagationSimulationManager)simulationManager).setMesoInterfaceNodes(aux);
 	            }        
 	      }
 	      
@@ -1655,6 +1689,265 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 	        System.out.println("Error loading IGLGlobalLocal Solution from file!");
 	    }
   }///end
+  
+////start (Túlio) - atualizar descrição do Método
+  
+/**
+ * This method fill the informations of the IGLGlobalLocal solution
+ * @param fileName
+ * @throws Exception
+ */
+public void fillLocalInformationFromFile(String fileName, GlobalLocalSimulationManager simulationManager) throws Exception {
+  
+  try {
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
+
+    // ***TAGS FOR MODEL DATA INPUT***
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+     
+    
+ // Read "<Local Information ...>" 
+    OMElement localInformation = modelElement.getFirstChildWithName(new QName(ns, "LocalInformation"));
+    if (!(localInformation == null)) {
+      
+   // Read "<HasExtraLayers ...>"
+      OMElement hasExtraLayersElement = localInformation.getFirstChildWithName(new QName(ns, "HasExtraLayers"));
+      
+      if (!(hasExtraLayersElement == null)) {
+        text = (hasExtraLayersElement.getAttributeValue(new QName(null, "boolean"))).trim();
+        simulationManager.setHasExtraLayers(Boolean.parseBoolean(text));
+        
+        if (Boolean.parseBoolean(text)) {
+          
+          // Read "<LocalDomainStrategy ...>"
+          OMElement xmlElement = hasExtraLayersElement.getFirstChildWithName(new QName(ns, "LocalDomainStrategy"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            simulationManager.setLocalDomainStrategy(text);
+          }
+          
+       // Read "<MinimalDomain ...>"
+          xmlElement = hasExtraLayersElement.getFirstChildWithName(new QName(ns, "MinimalDomain"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            simulationManager.setMinimalDomain(Boolean.parseBoolean(text));
+          }          
+        }      
+    }
+      
+   // Read "<Mesh ...>"
+      OMElement meshElement = localInformation.getFirstChildWithName(new QName(ns, "Mesh")); 
+      
+      if (!(meshElement == null)) {
+        
+     // Read "<Type ...>"
+        OMElement xmlElement = meshElement.getFirstChildWithName(new QName(ns, "Type"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          simulationManager.setMeshRefinementType(text);
+        }
+     
+     // Read "<ElementDivisionNumber ...>"
+        xmlElement = meshElement.getFirstChildWithName(new QName(ns, "ElementDivisionNumber"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          simulationManager.setDivisionsNumber(Integer.parseInt(text));
+        }        
+      }
+      
+   // Read "<IsWithEnrichiment ...>"
+      OMElement isWithEnrichiment = localInformation.getFirstChildWithName(new QName(ns, "IsWithEnrichiment"));
+      
+      if (!(isWithEnrichiment == null)) {
+        text = (isWithEnrichiment.getAttributeValue(new QName(null, "boolean"))).trim();
+        //simulationManager.setIsWithEnrichiment(Boolean.parseBoolean(text));
+        
+        EnrichmentType enrich;
+        
+        ArrayList<EnrichmentType> enrichmentList = new ArrayList<EnrichmentType>();
+        
+        if (Boolean.parseBoolean(text)) {          
+
+            // Read "<EnrichmentType ...>"
+            OMElement enrichListElement = isWithEnrichiment.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+            if (!(enrichListElement == null)) {
+              Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
+              while (enrichListIter.hasNext()) {
+                OMElement enrichNode = enrichListIter.next();
+                if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
+                  enrich = null;
+                  if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
+                    enrich = new PolynomialEnrichment();
+                    enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+                    OMElement xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Integer> enrichX = new ArrayList<Integer>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        enrichX.add(Integer.parseInt(stk.nextToken()));
+                      }
+                      enrich.setEnrichmentParameterX(enrichX);
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Integer> enrichY = new ArrayList<Integer>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        enrichY.add(Integer.parseInt(stk.nextToken()));
+                      }
+                      enrich.setEnrichmentParameterY(enrichY);
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        enrichZ.add(Integer.parseInt(stk.nextToken()));
+                      }
+                      enrich.setEnrichmentParameterZ(enrichZ);
+                    }
+                  }
+                  
+                  //Início das alterações - Túlio /07/2024
+                  
+                  // ---------------------------------------------------------
+                  if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
+                    enrich = new CrackEnrichmentMode1();
+                    enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+                    OMElement xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode1) enrich).setCrackTip(initialPointCoordinates);
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> q = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        q.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode1) enrich).setLambda(q.get(0));
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> q = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        q.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode1) enrich).setQ(q.get(0));
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> theta = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        theta.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
+                    }
+                  }
+                  if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
+                    enrich = new CrackEnrichmentMode2();
+                    enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+                    OMElement xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode2) enrich).setCrackTip(initialPointCoordinates);
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> q = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        q.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode2) enrich).setLambda(q.get(0));
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> q = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        q.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode2) enrich).setQ(q.get(0));
+                    }
+                    xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> theta = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        theta.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
+                    }
+                  }            
+                  //Fim das alterações - Túlio 07/2024
+                  
+                  if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
+                    enrich = new TrigonometricEnrichment();
+                    enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+                    OMElement xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "AssociateFrequency"));
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      ArrayList<Double> freq = new ArrayList<Double>();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      int cont = stk.countTokens();
+                      for (int i = 0; i < cont; i++) {
+                        freq.add(Double.parseDouble(stk.nextToken()));
+                      }
+                      ((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
+                    }
+                  }          
+
+                  enrichmentList.add(enrich);
+                }              
+              }
+              
+            }         
+        }
+        simulationManager.setLocalEnrichmentsList(enrichmentList);       
+      }    
+    }
+  } catch (Exception e) {
+    System.out.println("Error loading Local Information from file!");
+}  
+}
+//end
   
   /**
    * This method fill the model.
@@ -7195,6 +7488,108 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 enrich.setEnrichmentParameterZ(enrichZ);
               }
             }
+            
+            //Início das alterações - Túlio /07/2024
+            
+            // ---------------------------------------------------------
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
+              enrich = new CrackEnrichmentMode1();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode1) enrich).setCrackTip(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode1) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode1) enrich).setQ(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> theta = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  theta.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode1) enrich).setTheta0(theta.get(0));
+              }
+            }
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
+              enrich = new CrackEnrichmentMode2();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode2) enrich).setCrackTip(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode2) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode2) enrich).setQ(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> theta = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  theta.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichmentMode2) enrich).setTheta0(theta.get(0));
+              }
+            }            
+            //Fim das alterações - Túlio 07/2024
+            
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
               enrich = new TrigonometricEnrichment();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
@@ -7486,6 +7881,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String ns = root.getNamespace().getNamespaceURI();
       String isWithCrackPropagation;
       String onlyOneCrack;
+      String crackPropagationSteps;
 
       // Read "<Model ...>"
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
@@ -7501,7 +7897,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (!(xmlElement == null)) {
           onlyOneCrack = xmlElement.getText().trim();
           ((GFemModel) model).setOnlyOneCrack(Boolean.parseBoolean(onlyOneCrack));
+        } // end of if (!(element==null))        
+        
+      //Túlio - 04/09 
+        
+     // Read "crackPropagationSteps ...>"
+        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "crackPropagationSteps"));
+        if (!(xmlElement == null)) {
+          crackPropagationSteps = xmlElement.getText().trim();
+          ((GFemModel) model).setCrackPropagationSteps(Integer.parseInt(crackPropagationSteps));
         } // end of if (!(element==null))
+        
+        
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Is With Crack Propagation!");

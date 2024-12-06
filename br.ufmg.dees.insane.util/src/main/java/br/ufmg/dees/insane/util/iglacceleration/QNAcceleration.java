@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.util.iglacceleration;
 
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,6 +18,10 @@ public class QNAcceleration implements IglAcceleration {
 	private HashMap<String, double[]> empty = new HashMap<String, double[]>();
 	private HashMap<String, double[]> du = new HashMap<String, double[]>();
 	private int n;
+	
+ //Túlio
+  
+  NumberFormat formatter = new DecimalFormat("000");
 	  
 	public QNAcceleration(String type, double coefficient, HashMap<String, double []> u) {
 	    
@@ -28,7 +34,7 @@ public class QNAcceleration implements IglAcceleration {
 	    this.krList.add(empty);
 	}
 
-	public void calculateCorrection(HashMap<String, double[]> du, HashMap<String, double[]> r) {
+	public void calculateCorrection(HashMap<String, double[]> du, HashMap<String, double[]> r, int numberOfMesoscale) {
 	    
 	    double scalar;   
 	    this.rList.add(r);
@@ -79,11 +85,11 @@ public class QNAcceleration implements IglAcceleration {
 	    du = this.duList.get((duList.size())-1);//armazena em du o último hashmap da lista duList
 	}
 	  
-	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r){
+	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r, int numberOfMesoscale){
 	    
 		if(!(du.isEmpty())) {
 	      this.du = this.negativeHashMap(du);
-	      this.calculateCorrection(this.du, r);
+	      this.calculateCorrection(this.du, r, numberOfMesoscale);
 	      u = this.getLinearCombFromHashMap(1.0, u, this.coefficient, this.du);
 		}
 	    

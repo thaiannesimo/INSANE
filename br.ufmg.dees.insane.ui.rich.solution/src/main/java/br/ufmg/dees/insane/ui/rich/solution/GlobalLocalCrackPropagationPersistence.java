@@ -30,7 +30,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\DadosDissertacao\\Portico\\ModeloRef";
+  static final String ROOT_PATH = "C:\\Users\\tulio\\Desktop\\teste-prop-trinca";
   //static final String ROOT_PATH = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\tracao";
 
   static final String SUB_PATH = File.separator + "";
@@ -81,8 +81,8 @@ public class GlobalLocalCrackPropagationPersistence {
 
       String b = "LatexGlobalModelo_" + i.toString();
 
-      String rootLocal = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\" + a + ".txt";
-      String rootGlobal = "C:\\Users\\aanab\\Desktop\\iglGlobalLocal_crack\\branchGabriela\\" + b + ".txt";
+      String rootLocal = "C:\\Users\\tulio\\Desktop\\Mestrado\\CILAMCE 2024\\Mod-Ref-com-enriquecimento\\" + a + ".txt";
+      String rootGlobal = "C:\\Users\\tulio\\Desktop\\Mestrado\\CILAMCE 2024\\Mod-Ref-com-enriquecimento\\" + b + ".txt";
       PrintStream o = null;
       try {
         o = new PrintStream(new File(rootLocal));
@@ -122,11 +122,11 @@ public class GlobalLocalCrackPropagationPersistence {
       
       // ADD LAYERS AO DOMINIO LOCAL MÍNIMO 
       //smTest.simulationManager.setHasExtraLayers(true);
-      //smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_2Layers");  
+      //smTest.simulationManager.setLocalDomainStrategy("EnrichmentZone_1Layers");  
       //smTest.simulationManager.setMinimalDomain(true);
 
       // NÚMERO DE CICLOS GLOBAL-LOCAL:
-      smTest.simulationManager.setGlobalLocalCycles(5); /////////
+      smTest.simulationManager.setGlobalLocalCycles(3); /////////
 
       // BOUNDARY CONDITIONS:
 
@@ -135,7 +135,7 @@ public class GlobalLocalCrackPropagationPersistence {
       smTest.simulationManager.setTransferRecovSolution(true);
 
       // DIRICHLET:
-       //smTest.simulationManager.setKappaCalculation(false);
+       //smTest.simulationManager.setKappaCalculation(true);
        //smTest.simulationManager.setKappaParameter(1.0e11);
        //smTest.simulationManager.setTransferDiscontinuousStresses(true);
        //smTest.simulationManager.setTransferRecovSolution(true);
@@ -195,7 +195,7 @@ public class GlobalLocalCrackPropagationPersistence {
       }
       
 //      NÚMERO DE PASSOS DE PROPAGAÇÃO:
-      smTest.simulationManager.setCrackPropagationSteps(7);
+      smTest.simulationManager.setCrackPropagationSteps(2);
 
       // -----------------------------------------------------------------------------
 
@@ -307,24 +307,24 @@ public class GlobalLocalCrackPropagationPersistence {
         smTest.simulationManager.setCrackIncrement(0.21);
       }else { //// (ACPB)	  
     	// PRESCRIBED
-          IPoint3d firstPoint = new IPoint3d(30.00, 270.00, 0.00);
+          IPoint3d firstPoint = new IPoint3d(0.00, 8.00, 0.00);
           smTest.simulationManager.setInitialFirstPoint(firstPoint);
 
-          double firstTheta = -0.3217506;
+          double firstTheta = 0.0;
 
           smTest.simulationManager.setInitialFirstTheta(firstTheta);
 
-          IPoint3d secondPoint = new IPoint3d(22.50, 272.50, 0.00);
+          IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
           smTest.simulationManager.setInitialSecondPoint(secondPoint);
 
-          double secondTheta = 2.819842;
+          double secondTheta = 0.0;
           smTest.simulationManager.setInitialSecondTheta(secondTheta);
 
           // Only OD enrichments
           smTest.simulationManager.setOnlyODenrichments(false);
           //
           // // Enrichment radius
-          double enrichmentRadius = 1.18; // diag/2 = 1.178511302
+          double enrichmentRadius = 1.75; // diag/2 = 1.178511302
           smTest.simulationManager.setEnrichmentRadius(enrichmentRadius);
 
           smTest.simulationManager.setGeometricalEnrichment(false);
@@ -371,7 +371,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
       // Degenerations
       PrescribedDegeneration deg = new PrescribedDegeneration();
-      deg.setThickness(15.0); ////////<<<
+      deg.setThickness(1.0); ////////<<<
       deg.setMaterial(mat);
       deg.setOriginalLabel("deg");
       deg.setLabel("deg");
@@ -405,39 +405,39 @@ public class GlobalLocalCrackPropagationPersistence {
        enrichList.add(enrich);
        smTest.simulationManager.setLocalEnrichmentsList(enrichList);*/
 
-      // ArrayList<EnrichmentType> enrichList = new
-      // ArrayList<EnrichmentType>();
-      // EnrichmentType poly2 = new PolynomialEnrichment();
-      // poly2.setLabel("Poly2");
-      //
-      // ArrayList<Integer> enrichmentParametersX_2 = new
-      // ArrayList<Integer>();
-      // ArrayList<Integer> enrichmentParametersY_2 = new
-      // ArrayList<Integer>();
-      // ArrayList<Integer> enrichmentParametersZ_2 = new
-      // ArrayList<Integer>();
-      //
-      // enrichmentParametersX_2.add(1);
-      // enrichmentParametersX_2.add(0);
-      // enrichmentParametersX_2.add(2);
-      // enrichmentParametersX_2.add(2);
-      // enrichmentParametersX_2.add(0);
-      //
-      // enrichmentParametersY_2.add(0);
-      // enrichmentParametersY_2.add(1);
-      // enrichmentParametersY_2.add(2);
-      // enrichmentParametersY_2.add(0);
-      // enrichmentParametersY_2.add(2);
-      //
-      // enrichmentParametersZ_2.add(0);
-      // enrichmentParametersZ_2.add(0);
-      // enrichmentParametersZ_2.add(0);
-      // enrichmentParametersZ_2.add(0);
-      // enrichmentParametersZ_2.add(0);
-      // poly2.setEnrichmentParameters(enrichmentParametersX_2,
-      // enrichmentParametersY_2, enrichmentParametersZ_2);
-      // enrichList.add(poly2);
-      // smTest.simulationManager.setLocalEnrichmentsList(enrichList);
+       //ArrayList<EnrichmentType> enrichList = new
+       //ArrayList<EnrichmentType>();
+       EnrichmentType poly2 = new PolynomialEnrichment();
+       poly2.setLabel("Poly2");
+      
+       ArrayList<Integer> enrichmentParametersX_2 = new
+       ArrayList<Integer>();
+       ArrayList<Integer> enrichmentParametersY_2 = new
+       ArrayList<Integer>();
+       ArrayList<Integer> enrichmentParametersZ_2 = new
+       ArrayList<Integer>();
+      
+       enrichmentParametersX_2.add(1);
+       enrichmentParametersX_2.add(0);
+       enrichmentParametersX_2.add(2);
+       enrichmentParametersX_2.add(2);
+       enrichmentParametersX_2.add(0);
+      
+       enrichmentParametersY_2.add(0);
+       enrichmentParametersY_2.add(1);
+       enrichmentParametersY_2.add(2);
+       enrichmentParametersY_2.add(0);
+       enrichmentParametersY_2.add(2);
+      
+       enrichmentParametersZ_2.add(0);
+       enrichmentParametersZ_2.add(0);
+       enrichmentParametersZ_2.add(0);
+       enrichmentParametersZ_2.add(0);
+       enrichmentParametersZ_2.add(0);
+       poly2.setEnrichmentParameters(enrichmentParametersX_2,
+       enrichmentParametersY_2, enrichmentParametersZ_2);
+       enrichList.add(poly2);
+       smTest.simulationManager.setLocalEnrichmentsList(enrichList);
 
       // ArrayList<EnrichmentType> enrichList = new
       // ArrayList<EnrichmentType>();

@@ -25,6 +25,7 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.ConsoleManager;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -1823,7 +1824,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
    * @author Gabriela Fonseca
    * @return ArrayList(Double)The first term is kI and the second is kII
    */
-  public void calculateStressIntensityFactorsGlobalModel() {
+  public void calculateStressIntensityFactorsGlobalModel(ConsoleManager console) {
 
     ArrayList<Double> sifs = new ArrayList<Double>();
 
@@ -1859,10 +1860,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ((GFemModel) globalModel).setkI(sifs.get(0));
     ((GFemModel) globalModel).setkII(sifs.get(1));
+    
+    
 
-    System.out.println("\nSIFs calculated in the enriched global problem:");
-    System.out
-        .println("kI (Cycle Number " + (this.simulationManager.cycleNumber + 1) + ") = " + sifs.get(0) + "\nkII (Cycle Number " + (this.simulationManager.cycleNumber + 1) + ") = " + sifs.get(1));
+    console.println("\nSIFs calculated in the enriched global problem:");
+    console.println("kI (Cycle Number " + (this.simulationManager.cycleNumber + 1) + ") = " + sifs.get(0) + "\nkII (Cycle Number " + (this.simulationManager.cycleNumber + 1) + ") = " + sifs.get(1));
 
   }
 

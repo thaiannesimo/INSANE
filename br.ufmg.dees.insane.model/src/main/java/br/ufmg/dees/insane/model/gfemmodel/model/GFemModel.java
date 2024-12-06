@@ -85,6 +85,12 @@ public class GFemModel extends FemModel {
    * only one crack will be nucleated.
    */
   private boolean onlyOneCrack = false;
+  
+  //Túlio - 04/09/2024
+  
+  private int crackPropagationSteps;
+  
+  //Túlio - 04/09/2024
 
   private boolean enrichingNodes;
 
@@ -119,6 +125,25 @@ public class GFemModel extends FemModel {
   
   private double radiusSifs = 0.0;
 
+  //Túlio - 31/08/24 (todos referentes ao modelo local gerado automaticamente
+ 
+  
+  
+//  private boolean hasExtraLayers;
+//  
+//  private String localDomainStrategy;
+//  
+//  private boolean minimalDomain;
+//  
+//  private String meshType;
+//  
+//  private int meshElementDivisionNumber;
+//  
+//  private boolean isWithEnrichiment;
+  
+  //Fim - Túlio 
+  
+  
   /**
    * getEnrichList.
    * 
@@ -642,11 +667,73 @@ public class GFemModel extends FemModel {
   public void setDualkII(double dualkII) {
     this.dualkII = dualkII;
   }
+  
+  //Túlio - 31/08/24
+  
+//  public boolean getHasExtraLayers() {
+//    return hasExtraLayers;
+//  }
+//
+//  public void setHasExtraLayers(boolean hasExtraLayers) {
+//    this.hasExtraLayers = hasExtraLayers;
+//  }
+//
+//  public String getLocalDomainStrategy() {
+//    return localDomainStrategy;
+//  }
+//
+//  public void setLocalDomainStrategy(String localDomainStrategy) {
+//    this.localDomainStrategy = localDomainStrategy;
+//  }
+//
+//  public boolean getMinimalDomain() {
+//    return minimalDomain;
+//  }
+//
+//  public void setMinimalDomain(boolean minimalDomain) {
+//    this.minimalDomain = minimalDomain;
+//  }
+//
+//  public String getMeshType() {
+//    return meshType;
+//  }
+//
+//  public void setMeshType(String meshType) {
+//    this.meshType = meshType;
+//  }
+//
+//  public int getMeshElementDivisionNumber() {
+//    return meshElementDivisionNumber;
+//  }
+//
+//  public void setMeshElementDivisionNumber(int meshElementDivisionNumber) {
+//    this.meshElementDivisionNumber = meshElementDivisionNumber;
+//  }
+//
+//  public boolean getWithEnrichiment() {
+//    return isWithEnrichiment;
+//  }
+//
+//  public void setWithEnrichiment(boolean isWithEnrichiment) {
+//    this.isWithEnrichiment = isWithEnrichiment;
+//  }
+  
+  //Túlio - 31/08/24
+  
+  public int getCrackPropagationSteps() {
+    return crackPropagationSteps;
+  }
+
+  public void setCrackPropagationSteps(int crackPropagationSteps) {
+    this.crackPropagationSteps = crackPropagationSteps;
+  } 
+  
+  //Fim - Túlio
 
   public boolean isGoalOrientedErrorEstimation() {
     return goalOrientedErrorEstimation;
   }
-
+  
   public void setGoalOrientedErrorEstimation(boolean goalOrientedErrorEstimation) {
     this.goalOrientedErrorEstimation = goalOrientedErrorEstimation;
   }

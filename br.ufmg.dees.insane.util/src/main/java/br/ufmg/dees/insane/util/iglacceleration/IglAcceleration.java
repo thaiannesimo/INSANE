@@ -41,9 +41,9 @@ public interface IglAcceleration {
 	    return iglAcc;
 	}
   
-	public void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r);
+	public void calculateCorrection(HashMap<String, double[]> u, HashMap<String, double[]> r, int numberOfMesoscale);
   
-	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r);
+	public HashMap<String, double[]> relaxation(HashMap<String, double[]> u, HashMap<String, double[]> du, HashMap<String, double[]> r, int numberOfMesoscale);
 
 	/**
 	 * Create e return an array of double from a hashmap 

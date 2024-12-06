@@ -75,6 +75,12 @@
         <xs:element minOccurs="0" ref="crackModes" />
         <xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier" />
         <xs:element minOccurs="0" ref="IterativeGlobalLocal" />
+        
+        <xs:element minOccurs="0" ref="Kappa" />
+        <xs:element minOccurs="0" ref="KappaCalculation" />
+        <xs:element minOccurs="0" ref="TransferDiscontinuousStresses" />
+        <xs:element minOccurs="0" ref="TransferRecovSolution" />
+        
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="optional" /> <!-- For SimulationManager - HM -->
@@ -224,27 +230,24 @@
 
   <xs:element name="IterativeGlobalLocal">
     <xs:complexType>
-      <xs:all>
-		<xs:element minOccurs="0" ref="Type"/>
-      	<xs:element minOccurs="0" ref="RelaxType"/>
-      	<xs:element minOccurs="0" ref="RelaxCoefficient"/>
-      	<xs:element minOccurs="0" ref="IGLTolerance"/>
+      <xs:all>		
       	<xs:element minOccurs="0" ref="GlobalInterfaceElements"/>
 		<xs:element minOccurs="0" ref="GlobalInterfaceNodes"/>
 		<xs:element minOccurs="0" ref="MesoInterfaceElements"/>
 		<xs:element minOccurs="0" ref="MesoInterfaceNodes"/>
       </xs:all>
     </xs:complexType>
-  </xs:element>
+  </xs:element>  
   
-  <xs:element name="Type" type="xs:string" />
-  <xs:element name="RelaxType" type="xs:string" />
-  <xs:element name="RelaxCoefficient" type="xs:double" />
-  <xs:element name="IGLTolerance" type="xs:double" />
   <xs:element name="GlobalInterfaceElements" type="xs:string" />
   <xs:element name="GlobalInterfaceNodes" type="xs:string" />
   <xs:element name="MesoInterfaceElements" type="xs:string" />
   <xs:element name="MesoInterfaceNodes" type="xs:string" />
+    
+  <xs:element name="Kappa" type="xs:double" />
+  <xs:element name="KappaCalculation" type="xs:boolean" />
+  <xs:element name="TransferDiscontinuousStresses" type="xs:boolean" />
+  <xs:element name="TransferRecovSolution" type="xs:boolean" />
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->
@@ -285,6 +288,7 @@
         <!-- BEM end -->
         <xs:element minOccurs="0" ref="ParticleParameters" />
         <xs:element minOccurs="0" ref="RandomDegenerationParameters" />
+        <xs:element minOccurs="0" ref="LocalInformation" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="optional" /> <!-- For SimulationManager - HM -->
@@ -1377,12 +1381,62 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="OnlyOneCrack" />
+        <xs:element minOccurs="0" ref="crackPropagationSteps" />
       </xs:sequence>
       <xs:attribute name="boolean" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="OnlyOneCrack" type="xs:string" />
+  <xs:element name="crackPropagationSteps" type="xs:int" />
+  
+    <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for LOCAL MODEL -->
+  <!-- ************************************************************************************************************************** -->
+  
+  <xs:element name="LocalInformation">
+    <xs:complexType>
+      <xs:all>
+		<xs:element minOccurs="0" ref="HasExtraLayers"/>
+      	<xs:element minOccurs="0" ref="Mesh"/>
+      	<xs:element minOccurs="0" ref="IsWithEnrichiment"/>      	
+      </xs:all>
+    </xs:complexType>
+  </xs:element>  
+  
+  <xs:element name="HasExtraLayers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="LocalDomainStrategy" />
+        <xs:element minOccurs="0" ref="MinimalDomain" />
+      </xs:sequence>
+      <xs:attribute name="boolean" type="xs:NCName" use="required" />      
+    </xs:complexType>
+  </xs:element>
+  
+   <xs:element name="LocalDomainStrategy" type="xs:string" />
+   <xs:element name="MinimalDomain" type="xs:boolean" />
+  
+    <xs:element name="Mesh">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="Type" />
+        <xs:element minOccurs="0" ref="ElementDivisionNumber" />
+      </xs:all>      
+    </xs:complexType>
+  </xs:element>
+
+	<xs:element name="Type" type="xs:string" />
+   <xs:element name="ElementDivisionNumber" type="xs:double" />
+   
+   <xs:element name="IsWithEnrichiment">
+    <xs:complexType>
+      	<xs:sequence>        
+        <xs:element maxOccurs="unbounded" ref="Enrichment" />
+      	</xs:sequence>
+      <xs:attribute name="boolean" type="xs:NCName" use="required" />      
+    </xs:complexType>
+  </xs:element>  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->

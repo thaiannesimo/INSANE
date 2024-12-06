@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.ConsoleManager;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -79,17 +80,20 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    */
   @Override
   public void execute() {
+    
+    //Túlio - não faz sentido, mas não uso este método - verificar
+    ConsoleManager console = new ConsoleManager("Meso");
 
     // ADAPTIVE LEFM:
     if (this.adaptiveLEFMAnalysis) {
 
-      this.executeAdaptiveLEFM();
+      this.executeAdaptiveLEFM(console);
 
     }
 
     // AUTOMATED LEFM:
     else {
-      this.executeAutomatedLEFM();
+      this.executeAutomatedLEFM(console);
 
     }
 
@@ -102,7 +106,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public void executeAdaptiveLEFM() {
+  public void executeAdaptiveLEFM(ConsoleManager console) {
 
     // Setting the crack informations:
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
@@ -141,12 +145,12 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         if (this.isLocalProblemAdaptivity()) {
 
-          this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivity2();
+          this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivity2(console);
           // this.solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupledLastCycle();
         }
 
         else {
-          this.solveGlobalLocalCyclesGoalOriented2();
+          this.solveGlobalLocalCyclesGoalOriented2(console);
         }
 
       }
@@ -154,7 +158,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       else {
 
         // NO ADAPTIVITY:
-        this.solveGlobalLocalCyclesErrorEstimation();
+        this.solveGlobalLocalCyclesErrorEstimation(console);
       }
 
       // Prepares the solution for the next propagation step:
@@ -174,7 +178,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public void solveGlobalLocalCyclesErrorEstimation() {
+  public void solveGlobalLocalCyclesErrorEstimation(ConsoleManager console) {
 
     // THE FIRST CYCLE
 
@@ -221,7 +225,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveEnrichedGlobalProblem();
 
     // SIFs:
-    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
     this.calculateEnrichedGlobalProblemError();
 
@@ -276,7 +280,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveEnrichedGlobalProblem();
 
         // SIFs:
-        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
         this.calculateEnrichedGlobalProblemError();
 
@@ -299,7 +303,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public void solveGlobalLocalCycles() {
+  public void solveGlobalLocalCycles(ConsoleManager console) {
 
     // THE FIRST CYCLE
 
@@ -351,7 +355,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveEnrichedGlobalProblem();
 
     // SIFs:
-    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
     if (this.isWriteOutputFile()) {
       sendMessage();
@@ -392,7 +396,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.solveEnrichedGlobalProblem();
 
       // SIFs:
-      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
       if (this.isWriteOutputFile()) {
         sendMessage();
@@ -405,7 +409,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivity2() {
+  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivity2(ConsoleManager console) {
     this.cycleNumber = 0;
 
     do {
@@ -528,7 +532,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.solveEnrichedGlobalProblem();
 
       // SIFs:
-      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
       this.calculateEnrichedGlobalProblemError();
 
@@ -557,7 +561,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.printCyclesGoalOriented_Global();
   }
 
-  public void solveGlobalLocalCyclesGoalOriented2() {
+  public void solveGlobalLocalCyclesGoalOriented2(ConsoleManager console) {
 
     do {
       this.setUpdatedLocalProblem(false);
@@ -613,7 +617,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.solveEnrichedGlobalProblem();
 
       // SIFs:
-      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+      ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
       this.calculateEnrichedGlobalProblemError();
 
@@ -639,7 +643,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.printCyclesGoalOriented_Global();
   }
 
-  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupled() {
+  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupled(ConsoleManager console) {
     // THE FIRST CYCLE
 
     System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
@@ -670,7 +674,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveEnrichedGlobalProblem();
 
     // SIFs:
-    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
     // Estimated error:
     this.calculateEnrichedGlobalProblemError();
@@ -829,7 +833,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveEnrichedGlobalProblem();
 
         // SIFs:
-        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
         this.calculateEnrichedGlobalProblemError();
 
@@ -928,7 +932,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.printCyclesGoalOriented_Global();
   }
 
-  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupledLastCycle() {
+  public void solveGlobalLocalCyclesGoalOrientedLocalAdaptivityUncoupledLastCycle(ConsoleManager console) {
     // THE FIRST CYCLE
 
     System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
@@ -957,7 +961,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveEnrichedGlobalProblem();
 
     // SIFs:
-    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
     // Estimated error:
     this.calculateEnrichedGlobalProblemError();
@@ -1094,7 +1098,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         this.solveEnrichedGlobalProblem();
 
         // SIFs:
-        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+        ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
         this.calculateEnrichedGlobalProblemError();
 
@@ -1190,7 +1194,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       } while (this.cycleNumber < this.getGlobalLocalCycles());
     }
     // this.printCyclesGoalOriented_Global();
-    this.localProblemAdaptivityOnlyCrackUncoupledLastCycle();
+    this.localProblemAdaptivityOnlyCrackUncoupledLastCycle(console);
 
   }
 
@@ -1346,7 +1350,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
-  public void localProblemAdaptivityOnlyCrackUncoupledLastCycle() {
+  public void localProblemAdaptivityOnlyCrackUncoupledLastCycle(ConsoleManager console) {
     ((GlobalSetuperGfem) globalSetuper).setStep2();
     ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
     if (this.isStableGlobalLocalEnrichment()) {
@@ -1425,7 +1429,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     this.solveEnrichedGlobalProblem();
 
     // SIFs:
-    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel();
+    ((GlobalSetuperGfem) this.globalSetuper).calculateStressIntensityFactorsGlobalModel(console);
 
     this.calculateEnrichedGlobalProblemError();
 
@@ -3777,7 +3781,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * @author Gabriela Fonseca
    * @throws Exception
    */
-  public void executeAutomatedLEFM() {
+  public void executeAutomatedLEFM(ConsoleManager console) {
 
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
     this.listOfLastPoints.add(this.getInitialSecondPoint());
@@ -3817,7 +3821,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       }
 
       // Solves the Global-Local Cycles (until kI convergence):
-      this.solveGlobalLocalCycles();
+      this.solveGlobalLocalCycles(console);
 
       // Prepares the solution for the next propagation step:
       ((LocalSetuperGfem) this.localSetuper).afterLastCycle();

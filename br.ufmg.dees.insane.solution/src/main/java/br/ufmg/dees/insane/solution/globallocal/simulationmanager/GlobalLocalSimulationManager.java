@@ -1942,4 +1942,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 	  this.isMinimalDomain = isMinimalDomain;
   }
   
+  
+  
 } // end class
