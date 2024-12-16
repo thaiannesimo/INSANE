@@ -10867,9 +10867,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           // Creating elements "pathPoint"
 
           // GMF BEGIN
-          if (!discontinuity.isLins2019()) {
-            allPoints = discontinuity.getAllPoints();
-          } else {
+          if (discontinuity.isLins2019() && !discontinuity.isLinsInclinada()){
+            
             IPoint3d p1 = new IPoint3d(0.0, 0.5, 0.0);
             IPoint3d p2 = new IPoint3d(0.5, 0.5, 0.0);
 
@@ -10877,6 +10876,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             allPointsAux.add(p1);
             allPointsAux.add(p2);
             allPoints = allPointsAux;
+            
+          } else {
+            allPoints = discontinuity.getAllPoints();
           }
 
           // GMF END

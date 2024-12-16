@@ -398,6 +398,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   ArrayList<Node> currentEnrichedNodes = new ArrayList<Node>();
   
   public boolean correctedPropAngle = false;
+  
+  public boolean linsInclinada = false;
 
   // END GMF DO CRACKPROPAGATION SM:
 
@@ -1902,6 +1904,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setCorrectedPropAngle(boolean correctedPropAngle) {
     this.correctedPropAngle = correctedPropAngle;
+  }
+
+  public boolean isLinsInclinada() {
+    return linsInclinada;
+  }
+
+  public void setLinsInclinada(boolean linsInclinada) {
+    this.linsInclinada = linsInclinada;
   }
 
 } // end class

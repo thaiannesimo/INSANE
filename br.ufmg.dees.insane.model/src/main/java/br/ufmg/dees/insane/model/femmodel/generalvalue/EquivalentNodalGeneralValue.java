@@ -55,7 +55,7 @@ import java.util.ListIterator;
  * A class to obtain the equivalent nodal values associated with a dual value
  * prescribed in an element.
  * 
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felï¿½cio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  * @see Element
  * @see ElementValue

@@ -748,17 +748,40 @@ public class LocalSetuperGfem extends LocalSetuper {
   public ArrayList<Element> getGlobalElementsAdaptiveTestsA1_A2() {
 
     ArrayList<Element> localDomain = new ArrayList<Element>();
-
+    ArrayList<Element> enrZone = new ArrayList<Element>();
+    
     ArrayList<Element> previousLocalDomain = this.simulationManager.getGlobalLocalDataManager().getLocalDomain();
     int previousSize = 0;
     if (previousLocalDomain != null) {
       previousSize = previousLocalDomain.size();
     }
+    if (simulationManager.isCisalhamento()) {
+      ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-    ArrayList<Element> enrZone = new ArrayList<Element>();
+      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+
+      for (Element globalElement : globalElements) {
+
+        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+
+          // If the element has at least one node inside the polygon, it is
+          // added to globalElementsForLocalModel.
+
+          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+            localDomain.add(globalElement);
+            break;
+          }
+
+        }
+      }
+
+      this.simulationManager.getGlobalLocalDataManager().setLocalDomain(localDomain);
+
+  }
+   
 
     // 1) ENRICHMENT ZONE
-    if (simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.EnrichmentZone)) {
+    else if (simulationManager.getLocalDomainStrategy().equals(GlobalLocalCrackPropagationSimulationManager.EnrichmentZone)) {
 
       enrZone = this.getCrackedElements();
 
@@ -1557,7 +1580,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> crackElements = new ArrayList<Element>();
 
-    if (simulationManager.isLins2019()) {
+    if (simulationManager.isLins2019() && !simulationManager.isLinsInclinada()) {
 
       // crackElements = this.getCrackedElementsWithoutRadius();
       crackElements = this.getCrackedElementsLins2019();
@@ -1905,7 +1928,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     ArrayList<Node> globalCrackedNodes = new ArrayList<Node>();
 
     // LINS 2019:
-    if (simulationManager.isLins2019()) {
+    if (simulationManager.isLins2019() && !simulationManager.isLinsInclinada()) {
 
       ArrayList<Node> crackNodes = this.getCrackedNodes();
 
@@ -2728,6 +2751,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
+
+      firstCrack.setLinsInclinada(simulationManager.isLinsInclinada());
 
       firstCrack.buildNotch();
 

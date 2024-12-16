@@ -1314,7 +1314,7 @@ public abstract class EquivalentNodalValue {
    */
   public IVector getAsymptoticSolutionMode1(IVector cartesianCoordinates) {
 
-    double theta0 = 0.0;
+    double theta0 = ((GFemElement) this.element).getCurrentModelCrackTheta();
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
 
@@ -1344,9 +1344,27 @@ public abstract class EquivalentNodalValue {
     stressTensor.setElement(0, 1, sigma_xy_1);
     stressTensor.setElement(1, 0, sigma_xy_1);
 
+    // Axes rotation: back to the global coordinate system: sig(global) =
+    // R^T*sig(local)*R
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
+
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensor);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+
     // Calculating the traction vector:
     IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
-    IVector t = stressTensor.mul(normal);
+    IVector t = stressTensorGlobal.mul(normal);
 
     return t;
   }
@@ -1361,7 +1379,7 @@ public abstract class EquivalentNodalValue {
    */
   public IVector getAsymptoticSolutionMode2(IVector cartesianCoordinates) {
 
-    double theta0 = 0.0;
+    double theta0 = ((GFemElement) this.element).getCurrentModelCrackTheta();
     double XcrackTip = 0.5;
     double YcrackTip = 0.5;
 
@@ -1384,16 +1402,34 @@ public abstract class EquivalentNodalValue {
     double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
     double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
 
-    // Assembling the Cauchy tensor
+ // Assembling the Cauchy tensor
     IMatrix stressTensor = new IMatrix(2, 2);
     stressTensor.setElement(0, 0, sigma_xx_2);
     stressTensor.setElement(1, 1, sigma_yy_2);
     stressTensor.setElement(0, 1, sigma_xy_2);
     stressTensor.setElement(1, 0, sigma_xy_2);
 
+    // Axes rotation: back to the global coordinate system: sig(global) =
+    // R^T*sig(local)*R
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
+
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensor);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+
     // Calculating the traction vector:
     IVector normal = this.getNormal(new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)), this.element);
-    IVector t = stressTensor.mul(normal);
+    IVector t = stressTensorGlobal.mul(normal);
 
     return t;
   }

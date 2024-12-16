@@ -186,7 +186,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.clearErrorDOFS();
     }
     // já ficam armazenados na classe node:
-//    this.enrichWithHeavisideFunctions();
+    // this.enrichWithHeavisideFunctions();
     this.enrichWithBranchFunctions();
 
     this.enrichWithPolynomials();
@@ -219,8 +219,7 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
       this.calculateNodalParameters();
 
       // Para ter mapa de erro do dual no arquivo de saída, chamar:
-       double globalNorms[] =
-       this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
+      double globalNorms[] = this.getGlobalEstimatedEnergyNormErrorAndSolutionNorm();
     }
 
     // PRIMAL PROBLEM:
@@ -273,9 +272,10 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
         double theta = globalNorms[0] / globalExactNorms[0];
         System.out.println("EFFECTIVITY INDEX (ZZ-BD) = " + theta);
         this.setEffectivityIndex(theta);
-        
-//        double recovStressesError = this.getGlobalRecovSolutionError();
-//        System.out.println("ERROR OF THE RECOVERED SOLUTION = " + recovStressesError);
+
+        // double recovStressesError = this.getGlobalRecovSolutionError();
+        // System.out.println("ERROR OF THE RECOVERED SOLUTION = " +
+        // recovStressesError);
 
         // Local effectivity index:
         // this.calculateDIndex();
@@ -1199,11 +1199,40 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double sigma_yy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (5.0 * Math.cos(0.5 * theta) - Math.cos(2.5 * theta));
     double sigma_xy_1 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.sin(2.5 * theta) - Math.sin(0.5 * theta));
 
+    // Assembling the Cauchy tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, sigma_xx_1);
+    stressTensor.setElement(1, 1, sigma_yy_1);
+    stressTensor.setElement(0, 1, sigma_xy_1);
+    stressTensor.setElement(1, 0, sigma_xy_1);
+
+    // Axes rotation: back to the global coordinate system: sig(global) =
+    // R^T*sig(local)*R
+
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
+
+    double theta0 = crack.getLastTheta0();
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
+
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensor);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+
     IVector exactStresses = new IVector(3);
 
-    exactStresses.setElement(0, sigma_xx_1);
-    exactStresses.setElement(1, sigma_yy_1);
-    exactStresses.setElement(2, sigma_xy_1);
+    exactStresses.setElement(0, stressTensorGlobal.getElement(0, 0));
+    exactStresses.setElement(1, stressTensorGlobal.getElement(1, 1));
+    exactStresses.setElement(2, stressTensorGlobal.getElement(0, 1));
 
     return exactStresses;
   }
@@ -1240,11 +1269,40 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     double sigma_yy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (-1.0 * Math.sin(0.5 * theta) + Math.sin(2.5 * theta));
     double sigma_xy_2 = (1.0 / (4.0 * Math.sqrt(r))) * (Math.cos(2.5 * theta) + 3.0 * Math.cos(0.5 * theta));
 
+    // Assembling the Cauchy tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, sigma_xx_2);
+    stressTensor.setElement(1, 1, sigma_yy_2);
+    stressTensor.setElement(0, 1, sigma_xy_2);
+    stressTensor.setElement(1, 0, sigma_xy_2);
+
+    // Axes rotation: back to the global coordinate system: sig(global) =
+    // R^T*sig(local)*R
+
+    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
+
+    double theta0 = crack.getLastTheta0();
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
+
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
+
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensor);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+
     IVector exactStresses = new IVector(3);
 
-    exactStresses.setElement(0, sigma_xx_2);
-    exactStresses.setElement(1, sigma_yy_2);
-    exactStresses.setElement(2, sigma_xy_2);
+    exactStresses.setElement(0, stressTensorGlobal.getElement(0, 0));
+    exactStresses.setElement(1, stressTensorGlobal.getElement(1, 1));
+    exactStresses.setElement(2, stressTensorGlobal.getElement(0, 1));
 
     return exactStresses;
   }
@@ -3030,8 +3088,9 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
     // }
 
     // else {
+    NewLefmCrackGrowthByGfem crack = null;
 
-    NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
+    crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
     System.out.println("ZZ-BD: CRACK TIP = " + crack.getLastPoint().getX() + ";  " + crack.getLastPoint().getY());
 
     branchFunctions.setCrackTip(crack.getLastPoint());
@@ -3720,15 +3779,11 @@ public class ZZBDErrorEstimator implements RecoveryBasedErrorEstimator {
    */
   public ArrayList<Double> getPolarCoordinates(IVector cartesianCoordinates) {
 
-    double theta0 = 0.0;
-    double XcrackTip = 0.0;
-    double YcrackTip = 0.0;
-
     NewLefmCrackGrowthByGfem crack = this.model.getDiscontinuitiesNewLefmCrack().get(this.model.getDiscontinuitiesNewLefmCrack().size() - 1);
 
-    theta0 = crack.getLastTheta0();
-    XcrackTip = crack.getLastPoint().getX();
-    YcrackTip = crack.getLastPoint().getY();
+    double theta0 = crack.getLastTheta0();
+    double XcrackTip = crack.getLastPoint().getX();
+    double YcrackTip = crack.getLastPoint().getY();
 
     double Xp = cartesianCoordinates.getElement(0);
     double Yp = cartesianCoordinates.getElement(1);

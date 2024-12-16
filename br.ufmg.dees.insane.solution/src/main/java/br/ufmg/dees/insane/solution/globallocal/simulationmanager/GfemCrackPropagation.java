@@ -104,79 +104,36 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
   // END ATTRIBUTES
 
   // # BEGIN METHODS #
-  // @Override
-  public void execute2() {
-    // Setting the crack informations:
+  @Override
+  public void execute() {
+
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
     this.listOfLastPoints.add(this.getInitialSecondPoint());
 
     this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
     this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
-    // LOOP OVER CRACK PROPAGATION STEPS
+    this.addInitialNotch();
 
-    for (int step = 0; step < this.getCrackPropagationSteps(); step++) {
+    this.solveGlobalProblem();
+    this.printLatex();
+    ArrayList<Double> sifs = this.getStressIntensityFactors();
 
-      this.stepNumber = step;
-      System.out.println("\n---------------------------------------------");
-      System.out.println("---- Crack Propagation Step Number " + (step + 1) + " ----");
-      System.out.println("---------------------------------------------");
+    System.out.println("KI= " + sifs.get(0));
+    System.out.println("KII= " + sifs.get(1));
+    this.calculateGlobalProblemError();
 
-      if (step == 0) {
-        this.addInitialNotch();
-      }
-
-      if (step > 0) {
-        GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
-        globalModel.getDiscontinuitiesNewLefmCrack().clear();
-        for (Element e : globalModel.getElementsList()) {
-          ((GFemElement) e).getListOfCracks().clear();
-        }
-
-        this.eraseCrackEnrichments();
-
-        this.addAllCracks();
-        ((GlobalSetuperGfem) this.globalSetuper).removeDegenerations();
-      }
-      this.solveGlobalProblem();
-      this.calculateGlobalProblemError();
-
-      if (this.isWriteOutputFile()) {
-        sendMessage();
-      }
-
-      ArrayList<Double> sifs = this.getStressIntensityFactors();
-
-      GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
-      ArrayList<NewLefmCrackGrowthByGfem> allCracks = globalModel.getDiscontinuitiesNewLefmCrack();
-
-      NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
-
-      // Updates the last crack segment:
-      lastCrack.update();
-
-      this.addNewCrackPointsSingleCrackTip();
-
+    if (this.isWriteOutputFile()) {
+      sendMessage();
     }
 
-    for (int i = 0; i < this.getStepNumber(); i++) {
-
-      double xF = this.getListOfLastPoints().get(i).getX();
-
-      System.out.println(xF);
-    }
-
-    for (int i = 0; i < this.getStepNumber(); i++) {
-
-      double yF = this.getListOfLastPoints().get(i).getY();
-
-      System.out.println(yF);
-    }
   }
 
   public void addInitialNotch() {
     System.out.println("Adding initial notch");
     GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
+
+   
 
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(this.getInitialFirstPoint(), this.getInitialSecondPoint(), "D0", globalModel, this.getInitialFirstTheta(),
         this.getInitialSecondTheta(), this.getFracModes(), this.getInteractIntegRadiusMultiplier(), this.getSingleOrDoubleCrackTip(), this.getCrackIncrement(), this.isSubdivisionIntegration(),
@@ -189,8 +146,11 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     firstCrack.setEvaluationModel(this.getEvaluationModel());
     firstCrack.setLastCrack(true);
     firstCrack.setInitialNotch(true);
+    
+    firstCrack.setLinsInclinada(this.isLinsInclinada());
 
     firstCrack.buildNotch();
+
 
   }
 
@@ -591,8 +551,8 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
    * 
    * @author Gabriela Fonseca and Humberto Monteiro
    */
-  @Override
-  public void execute() {
+
+  public void execute2() {
     // Setting the crack informations:
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
     this.listOfLastPoints.add(this.getInitialSecondPoint());
@@ -611,13 +571,13 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       System.out.println("---- Crack Propagation Step Number " + (step + 1) + " ----");
       System.out.println("---------------------------------------------");
 
-//      if (step < 3) {
-//        this.setInteractIntegRadiusMultiplier(3.0);
-//      } else {
-//        this.setInteractIntegRadiusMultiplier(6.0);
-//      }
+      // if (step < 3) {
+      // this.setInteractIntegRadiusMultiplier(3.0);
+      // } else {
+      // this.setInteractIntegRadiusMultiplier(6.0);
+      // }
       if (step == 0) {
-//        this.addInitialNotch();
+        // this.addInitialNotch();
       }
 
       if (step > 0) {
@@ -706,8 +666,6 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         sendMessage();
       }
       this.resetPrimalProblemKeys();
-      
-     
 
       GFemModel globalModel = (GFemModel) this.getGlobalLocalDataManager().getGlobalModel();
       ArrayList<NewLefmCrackGrowthByGfem> allCracks = globalModel.getDiscontinuitiesNewLefmCrack();
@@ -4063,6 +4021,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
       }
     }
   }
+
   public void printLatex() {
 
     // Store current System.out
@@ -4258,37 +4217,44 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
         ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(node.ENRICHMENT_TYPE);
 
         if (!enrich.isEmpty()) {
+          int aux=0;
           for (EnrichmentType e : enrich) {
             if (e.getClass().getSimpleName().equals(CrackEnrichmentMode1.class.getSimpleName())) {
+              aux++;
               if (this.isMesh10()) {
                 System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
               } else {
                 System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
               }
 
-            } else if (e.getClass().getSimpleName().equals(DiscontinuousEnrichment.class.getSimpleName())) {
+            } 
+            
+            else if (e.getClass().getSimpleName().equals(DiscontinuousEnrichment.class.getSimpleName())) {
+              if(aux==0) {
+              
               if (this.isMesh10()) {
                 System.out.println("\\node[fill= green" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
               } else {
                 System.out.println("\\node[fill= green" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
               }
 
-            }
+            
 
-            else if (e.getClass().getSimpleName().equals(StableEnrichmentType.class.getSimpleName())) {
-              if (((StableEnrichmentType) e).getEnrich() instanceof CrackEnrichmentMode1) {
-                if (this.isMesh10()) {
-                  System.out.println("\\node[fill= red" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
-                } else {
-                  System.out.println("\\node[fill= red" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
-                }
+            
+                      
+            }else {
+//              heav e crack: amarelo
+              if (this.isMesh10()) {
+                System.out.println("\\node[fill= yellow" + ",circle,scale=0.7] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
+              } else {
+                System.out.println("\\node[fill= yellow" + ",circle,scale=0.3] at (axis cs:" + xLatexbd.doubleValue() + "," + yLatexbd.doubleValue() + ") {};");
               }
-
+              
             }
           }
         }
       }
-    }
+    }}
     //
 
     System.out.println(
@@ -4300,6 +4266,7 @@ public class GfemCrackPropagation extends GlobalLocalSimulationManager {
     System.setOut(console);
 
   }
+
   public void printLatex(int iter) {
 
     if (iter == 1) {

@@ -429,8 +429,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       int mode = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0).getFractureMode();
       ((GFemElement) globalElement).setMode(mode);
 
+     
+     
       if (this.simulationManager.isImposeAsymptoticSolution()) {
         ((GFemElement) globalElement).setAsymptoticProblemBoundaryConditions(true);
+        double theta0 = ((GFemModel) this.simulationManager.getGlobalLocalDataManager().getGlobalModel()).getDiscontinuitiesNewLefmCrack().get(0).getLastTheta0();
+        ((GFemElement) globalElement).setCurrentModelCrackTheta(theta0);
       }
 
       // Cauchy b.c.:

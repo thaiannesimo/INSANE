@@ -193,6 +193,8 @@ public class NewLefmCrackGrowthByGfem {
   private boolean subdivisionIntegration = false;
 
   private boolean lins2019;
+  
+  private boolean linsInclinada;
 
   /** True to use the geometrical enrichment strategy around the crack tip. */
   private boolean geometricalEnrichment;
@@ -312,7 +314,7 @@ public class NewLefmCrackGrowthByGfem {
 
     // Integration by Bruna Caroline
 
-    this.subdivisionIntegration = true;
+    this.subdivisionIntegration = isSubdivisionIntegration;
 
     if (this.isBuildNotch()) {
       this.buildNotch();
@@ -338,7 +340,7 @@ public class NewLefmCrackGrowthByGfem {
     // long startTime = System.currentTimeMillis();
     System.out.println("\nStarting build notch");
 
-    if (!this.isLins2019()) {
+    if (!this.isLins2019() || this.isLinsInclinada()) {
 
       boolean onlyOneElement = false;
       IPoint3d pIni;
@@ -980,9 +982,8 @@ public class NewLefmCrackGrowthByGfem {
       if (this.isLastCrack) {
         if (this.isGeometricalEnrichment()) {
 
-          // double radius = this.getEnrichmentRadius();
-
-          double radius = this.getLastPoint().getX() * 0.5;
+          double radius = this.getEnrichmentRadius();
+//          double radius = this.getLastPoint().getX() * 0.5;
 
           for (Node n : this.model.getNodesList()) {
             double xp = n.getX();
@@ -991,7 +992,10 @@ public class NewLefmCrackGrowthByGfem {
             double rad = Math.sqrt(Math.pow((this.lastPoint.getX() - xp), 2) + Math.pow((this.lastPoint.getY() - yp), 2));
 
             if (rad <= radius) {
-              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n) && !nodesToBeEnrichedWithHeaviside.contains(n)) {
+              if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)) {
+                // if
+                // (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(n)
+                // && !nodesToBeEnrichedWithHeaviside.contains(n)) {
                 nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(n);
 
                 // // Changing the integration order
@@ -1082,6 +1086,16 @@ public class NewLefmCrackGrowthByGfem {
       }
 
       nodesToBeEnrichedWithCrackEnrichmentLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint2;
+
+      ArrayList<Node> nodesToBeEnrichedWithHeaviside2 = new ArrayList<Node>();
+      for (Node node : nodesToBeEnrichedWithHeaviside) {
+        if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(node)) {
+          nodesToBeEnrichedWithHeaviside2.add(node);
+
+        }
+      }
+
+      nodesToBeEnrichedWithHeaviside = nodesToBeEnrichedWithHeaviside2;
 
       // Enriching the nodes.
       this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint, nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -4272,6 +4286,13 @@ public class NewLefmCrackGrowthByGfem {
     this.buildNotch = buildNotch;
   }
 
+  public boolean isLinsInclinada() {
+    return linsInclinada;
+  }
+
+  public void setLinsInclinada(boolean linsInclinada) {
+    this.linsInclinada = linsInclinada;
+  }
 
   // ## END GETTERS AND SETTERS #
 }
