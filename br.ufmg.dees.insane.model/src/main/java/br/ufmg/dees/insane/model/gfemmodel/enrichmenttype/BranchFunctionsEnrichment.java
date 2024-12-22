@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -139,20 +140,75 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double g3_1 = lambda1 * Math.pow(r, lambda1 - 1.0) * ((lambda1 - 1.0) * Math.sin((lambda1 - 3.0) * theta) + q1 * (lambda1 + 1.0) * Math.sin((lambda1 - 1.0) * theta));
     double g3_1_Node = lambda1 * Math.pow(rNode, lambda1 - 1.0) * ((lambda1 - 1.0) * Math.sin((lambda1 - 3.0) * thetaNode) + q1 * (lambda1 + 1.0) * Math.sin((lambda1 - 1.0) * thetaNode)); // Rodenas
 
-    // Stress rotation: from local to global
-    double auxTheta = 2.0 * Math.PI - theta0;
+   
+    
+//    -------------------------------------------
+    IMatrix stressTensorLocal = new IMatrix(2, 2);
+    stressTensorLocal.setElement(0, 0, g1_1);
+    stressTensorLocal.setElement(1, 1, g2_1);
+    stressTensorLocal.setElement(0, 1, g3_1);
+    stressTensorLocal.setElement(1, 0, g3_1);
+    
+   
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
 
-    double cos2T = Math.cos(2.0 * auxTheta);
-    double sin2T = Math.sin(2.0 * auxTheta);
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
 
-    double sigma_xx = 0.5 * (g1_1 + g2_1) + 0.5 * (g1_1 - g2_1) * cos2T + g3_1 * sin2T;
-    double sigma_xx_Node = 0.5 * (g1_1_Node + g2_1_Node) + 0.5 * (g1_1_Node - g2_1_Node) * cos2T + g3_1_Node * sin2T;
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+    
+    
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensorLocal);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+    
+//  -------------------------------------------
+//    nodais:
+    IMatrix stressTensorLocalNode = new IMatrix(2, 2);
+    stressTensorLocalNode.setElement(0, 0, g1_1_Node);
+    stressTensorLocalNode.setElement(1, 1, g2_1_Node);
+    stressTensorLocalNode.setElement(0, 1, g3_1_Node);
+    stressTensorLocalNode.setElement(1, 0, g3_1_Node);
 
-    double sigma_yy = 0.5 * (g1_1 + g2_1) - 0.5 * (g1_1 - g2_1) * cos2T - g3_1 * sin2T;
-    double sigma_yy_Node = 0.5 * (g1_1_Node + g2_1_Node) - 0.5 * (g1_1_Node - g2_1_Node) * cos2T - g3_1_Node * sin2T;
-
-    double sigma_xy = -1.0 * 0.5 * (g1_1 - g2_1) * sin2T + g3_1 * cos2T;
-    double sigma_xy_Node = -1.0 * 0.5 * (g1_1_Node - g2_1_Node) * sin2T + g3_1_Node * cos2T;
+    
+    
+    IMatrix auxNode = new IMatrix(2, 2);
+    auxNode.mul(rotationMatrixT, stressTensorLocalNode);
+    IMatrix stressTensorGlobalNode = new IMatrix(2, 2);
+    stressTensorGlobalNode.mul(auxNode, rotationMatrix);
+    
+    double sigma_xx=stressTensorGlobal.getElement(0, 0);
+    double sigma_yy=stressTensorGlobal.getElement(1, 1);
+    double sigma_xy=stressTensorGlobal.getElement(0, 1);
+    
+    double sigma_xx_Node=stressTensorGlobalNode.getElement(0, 0);
+    double sigma_yy_Node=stressTensorGlobalNode.getElement(1, 1);
+    double sigma_xy_Node=stressTensorGlobalNode.getElement(0, 1);
+    
+//    &----------------------------------------------
+    
+    
+//    // Stress rotation: from local to global
+//    double auxTheta =  theta0;
+//
+//    double cos2T = Math.cos(2.0 * auxTheta);
+//    double sin2T = Math.sin(2.0 * auxTheta);
+//
+//    double sigma_xx = 0.5 * (g1_1 + g2_1) + 0.5 * (g1_1 - g2_1) * cos2T + g3_1 * sin2T;
+//    double sigma_xx_Node = 0.5 * (g1_1_Node + g2_1_Node) + 0.5 * (g1_1_Node - g2_1_Node) * cos2T + g3_1_Node * sin2T;
+//
+//    double sigma_yy = 0.5 * (g1_1 + g2_1) - 0.5 * (g1_1 - g2_1) * cos2T - g3_1 * sin2T;
+//    double sigma_yy_Node = 0.5 * (g1_1_Node + g2_1_Node) - 0.5 * (g1_1_Node - g2_1_Node) * cos2T - g3_1_Node * sin2T;
+//
+//    double sigma_xy = -1.0 * 0.5 * (g1_1 - g2_1) * sin2T + g3_1 * cos2T;
+//    double sigma_xy_Node = -1.0 * 0.5 * (g1_1_Node - g2_1_Node) * sin2T + g3_1_Node * cos2T;
+    
+    
 
     // Normalizing and making zero at the node:
 
@@ -244,20 +300,68 @@ public class BranchFunctionsEnrichment extends EnrichmentType {
     double g3_2 = -1.0 * lambda2 * Math.pow(r, lambda2 - 1.0) * ((lambda2 - 1.0) * Math.cos((lambda2 - 3.0) * theta) + q2 * (lambda2 + 1.0) * Math.cos((lambda2 - 1.0) * theta));
     double g3_2_Node = -1.0 * lambda2 * Math.pow(rNode, lambda2 - 1.0) * ((lambda2 - 1.0) * Math.cos((lambda2 - 3.0) * thetaNode) + q2 * (lambda2 + 1.0) * Math.cos((lambda2 - 1.0) * thetaNode));
 
-    // Stress rotation: from local to global
-    double auxTheta = 2.0 * Math.PI - theta0;
+//    // Stress rotation: from local to global
+//    double auxTheta =  theta0;
+//
+//    double cos2T = Math.cos(2.0 * auxTheta);
+//    double sin2T = Math.sin(2.0 * auxTheta);
+//
+//    double sigma_xx = 0.5 * (g1_2 + g2_2) + 0.5 * (g1_2 - g2_2) * cos2T + g3_2 * sin2T;
+//    double sigma_xx_Node = 0.5 * (g1_2_Node + g2_2_Node) + 0.5 * (g1_2_Node - g2_2_Node) * cos2T + g3_2_Node * sin2T;
+//
+//    double sigma_yy = 0.5 * (g1_2 + g2_2) - 0.5 * (g1_2 - g2_2) * cos2T - g3_2 * sin2T;
+//    double sigma_yy_Node = 0.5 * (g1_2_Node + g2_2_Node) - 0.5 * (g1_2_Node - g2_2_Node) * cos2T - g3_2_Node * sin2T;
+//
+//    double sigma_xy = -1.0 * 0.5 * (g1_2 - g2_2) * sin2T + g3_2 * cos2T;
+//    double sigma_xy_Node = -1.0 * 0.5 * (g1_2_Node - g2_2_Node) * sin2T + g3_2_Node * cos2T;
+    
+//    /    -------------------------------------------
+    IMatrix stressTensorLocal = new IMatrix(2, 2);
+    stressTensorLocal.setElement(0, 0, g1_2);
+    stressTensorLocal.setElement(1, 1, g2_2);
+    stressTensorLocal.setElement(0, 1, g3_2);
+    stressTensorLocal.setElement(1, 0, g3_2);
+    
+   
+    double c = Math.cos(theta0);
+    double s = Math.sin(theta0);
 
-    double cos2T = Math.cos(2.0 * auxTheta);
-    double sin2T = Math.sin(2.0 * auxTheta);
+    IMatrix rotationMatrix = new IMatrix(2, 2);
+    rotationMatrix.setElement(0, 0, c);
+    rotationMatrix.setElement(0, 1, s);
+    rotationMatrix.setElement(1, 0, -s);
+    rotationMatrix.setElement(1, 1, c);
 
-    double sigma_xx = 0.5 * (g1_2 + g2_2) + 0.5 * (g1_2 - g2_2) * cos2T + g3_2 * sin2T;
-    double sigma_xx_Node = 0.5 * (g1_2_Node + g2_2_Node) + 0.5 * (g1_2_Node - g2_2_Node) * cos2T + g3_2_Node * sin2T;
+    IMatrix rotationMatrixT = rotationMatrix.transpose3();
+    
+    
+    IMatrix aux = new IMatrix(2, 2);
+    aux.mul(rotationMatrixT, stressTensorLocal);
+    IMatrix stressTensorGlobal = new IMatrix(2, 2);
+    stressTensorGlobal.mul(aux, rotationMatrix);
+    
+//  -------------------------------------------
+//    nodais:
+    IMatrix stressTensorLocalNode = new IMatrix(2, 2);
+    stressTensorLocalNode.setElement(0, 0, g1_2_Node);
+    stressTensorLocalNode.setElement(1, 1, g2_2_Node);
+    stressTensorLocalNode.setElement(0, 1, g3_2_Node);
+    stressTensorLocalNode.setElement(1, 0, g3_2_Node);
 
-    double sigma_yy = 0.5 * (g1_2 + g2_2) - 0.5 * (g1_2 - g2_2) * cos2T - g3_2 * sin2T;
-    double sigma_yy_Node = 0.5 * (g1_2_Node + g2_2_Node) - 0.5 * (g1_2_Node - g2_2_Node) * cos2T - g3_2_Node * sin2T;
-
-    double sigma_xy = -1.0 * 0.5 * (g1_2 - g2_2) * sin2T + g3_2 * cos2T;
-    double sigma_xy_Node = -1.0 * 0.5 * (g1_2_Node - g2_2_Node) * sin2T + g3_2_Node * cos2T;
+    
+    
+    IMatrix auxNode = new IMatrix(2, 2);
+    auxNode.mul(rotationMatrixT, stressTensorLocalNode);
+    IMatrix stressTensorGlobalNode = new IMatrix(2, 2);
+    stressTensorGlobalNode.mul(auxNode, rotationMatrix);
+    
+    double sigma_xx=stressTensorGlobal.getElement(0, 0);
+    double sigma_yy=stressTensorGlobal.getElement(1, 1);
+    double sigma_xy=stressTensorGlobal.getElement(0, 1);
+    
+    double sigma_xx_Node=stressTensorGlobalNode.getElement(0, 0);
+    double sigma_yy_Node=stressTensorGlobalNode.getElement(1, 1);
+    double sigma_xy_Node=stressTensorGlobalNode.getElement(0, 1);
 
     // Normalizing and making zero at the node:
 

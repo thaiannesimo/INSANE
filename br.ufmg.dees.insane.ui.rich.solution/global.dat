@@ -1,6 +1,6 @@
 1
 
-   Abaqus 6.14-1                                  Date 03-dez-2024   Time 17:46:09
+   Abaqus 6.14-1                                  Date 22-dez-2024   Time 14:56:31
    For use by Supplied By SSQ under license from Dassault Systemes or its subsidiary.
 
 
@@ -76,13 +76,75 @@
   *Heading
   *Node
   *Element, type=CPS4
-  *Nset, nset=ASSEMBLY_PART-1-1__PICKEDSET10
-  *Elset, elset=ASSEMBLY_PART-1-1__PICKEDSET10
+  *Nset, nset=ASSEMBLY_PART-1-1_PART-1-1-REFPT_
+  *Nset, nset=ASSEMBLY_PART-1-1__PICKEDSET2
+  *Elset, elset=ASSEMBLY_PART-1-1__PICKEDSET2
+  *Nset, nset="ASSEMBLY_Apoio Central"
   *Nset, nset="ASSEMBLY_Interface nodes"
+  *Nset, nset=ASSEMBLY_APOIO
   *Nset, nset=ASSEMBLY_CARREGAMENTO
-  *Nset, nset=ASSEMBLY_RESTRICAO
-  *Nset, nset=ASSEMBLY__PICKEDSET26
-  *Nset, nset=ASSEMBLY__PICKEDSET27
+  *Nset, nset=ASSEMBLY__PICKEDSET100
+  *Nset, nset=ASSEMBLY__PICKEDSET101
+  *Nset, nset=ASSEMBLY__PICKEDSET102
+  *Nset, nset=ASSEMBLY__PICKEDSET103
+  *Nset, nset=ASSEMBLY__PICKEDSET104
+  *Nset, nset=ASSEMBLY__PICKEDSET105
+  *Nset, nset=ASSEMBLY__PICKEDSET106
+  *Nset, nset=ASSEMBLY__PICKEDSET107
+  *Nset, nset=ASSEMBLY__PICKEDSET108
+  *Nset, nset=ASSEMBLY__PICKEDSET109
+  *Nset, nset=ASSEMBLY__PICKEDSET110
+  *Nset, nset=ASSEMBLY__PICKEDSET111
+  *Nset, nset=ASSEMBLY__PICKEDSET112
+  *Nset, nset=ASSEMBLY__PICKEDSET113
+  *Nset, nset=ASSEMBLY__PICKEDSET114
+  *Nset, nset=ASSEMBLY__PICKEDSET115
+  *Nset, nset=ASSEMBLY__PICKEDSET116
+  *Nset, nset=ASSEMBLY__PICKEDSET117
+  *Nset, nset=ASSEMBLY__PICKEDSET118
+  *Nset, nset=ASSEMBLY__PICKEDSET119
+  *Nset, nset=ASSEMBLY__PICKEDSET120
+  *Nset, nset=ASSEMBLY__PICKEDSET121
+  *Nset, nset=ASSEMBLY__PICKEDSET122
+  *Nset, nset=ASSEMBLY__PICKEDSET123
+  *Nset, nset=ASSEMBLY__PICKEDSET124
+  *Nset, nset=ASSEMBLY__PICKEDSET125
+  *Nset, nset=ASSEMBLY__PICKEDSET126
+  *Nset, nset=ASSEMBLY__PICKEDSET127
+  *Nset, nset=ASSEMBLY__PICKEDSET128
+  *Nset, nset=ASSEMBLY__PICKEDSET129
+  *Nset, nset=ASSEMBLY__PICKEDSET130
+  *Nset, nset=ASSEMBLY__PICKEDSET131
+  *Nset, nset=ASSEMBLY__PICKEDSET132
+  *Nset, nset=ASSEMBLY__PICKEDSET133
+  *Nset, nset=ASSEMBLY__PICKEDSET134
+  *Nset, nset=ASSEMBLY__PICKEDSET135
+  *Nset, nset=ASSEMBLY__PICKEDSET136
+  *Nset, nset=ASSEMBLY__PICKEDSET137
+  *Nset, nset=ASSEMBLY__PICKEDSET138
+  *Nset, nset=ASSEMBLY__PICKEDSET139
+  *Nset, nset=ASSEMBLY__PICKEDSET140
+  *Nset, nset=ASSEMBLY__PICKEDSET141
+  *Nset, nset=ASSEMBLY__PICKEDSET142
+  *Nset, nset=ASSEMBLY__PICKEDSET143
+  *Nset, nset=ASSEMBLY__PICKEDSET144
+  *Nset, nset=ASSEMBLY__PICKEDSET145
+  *Nset, nset=ASSEMBLY__PICKEDSET146
+  *Nset, nset=ASSEMBLY__PICKEDSET147
+  *Nset, nset=ASSEMBLY__PICKEDSET148
+  *Nset, nset=ASSEMBLY__PICKEDSET149
+  *Nset, nset=ASSEMBLY__PICKEDSET150
+  *Nset, nset=ASSEMBLY__PICKEDSET151
+  *Nset, nset=ASSEMBLY__PICKEDSET152
+  *Nset, nset=ASSEMBLY__PICKEDSET153
+  *Nset, nset=ASSEMBLY__PICKEDSET154
+  *Nset, nset=ASSEMBLY__PICKEDSET155
+  *Nset, nset=ASSEMBLY__PICKEDSET156
+  *Nset, nset=ASSEMBLY__PICKEDSET157
+  *Nset, nset=ASSEMBLY__PICKEDSET158
+  *Nset, nset=ASSEMBLY__PICKEDSET159
+  *Nset, nset=ASSEMBLY__PICKEDSET24
+  *Nset, nset=ASSEMBLY__PICKEDSET25
   *Nset, nset=ASSEMBLY__PICKEDSET28
   *Nset, nset=ASSEMBLY__PICKEDSET29
   *Nset, nset=ASSEMBLY__PICKEDSET30
@@ -109,34 +171,203 @@
   *Nset, nset=ASSEMBLY__PICKEDSET51
   *Nset, nset=ASSEMBLY__PICKEDSET52
   *Nset, nset=ASSEMBLY__PICKEDSET53
-  *material, name=MAT
+  *Nset, nset=ASSEMBLY__PICKEDSET54
+  *Nset, nset=ASSEMBLY__PICKEDSET55
+  *Nset, nset=ASSEMBLY__PICKEDSET56
+  *Nset, nset=ASSEMBLY__PICKEDSET57
+  *Nset, nset=ASSEMBLY__PICKEDSET58
+  *Nset, nset=ASSEMBLY__PICKEDSET59
+  *Nset, nset=ASSEMBLY__PICKEDSET60
+  *Nset, nset=ASSEMBLY__PICKEDSET61
+  *Nset, nset=ASSEMBLY__PICKEDSET62
+  *Nset, nset=ASSEMBLY__PICKEDSET63
+  *Nset, nset=ASSEMBLY__PICKEDSET64
+  *Nset, nset=ASSEMBLY__PICKEDSET65
+  *Nset, nset=ASSEMBLY__PICKEDSET66
+  *Nset, nset=ASSEMBLY__PICKEDSET67
+  *Nset, nset=ASSEMBLY__PICKEDSET68
+  *Nset, nset=ASSEMBLY__PICKEDSET69
+  *Nset, nset=ASSEMBLY__PICKEDSET70
+  *Nset, nset=ASSEMBLY__PICKEDSET71
+  *Nset, nset=ASSEMBLY__PICKEDSET72
+  *Nset, nset=ASSEMBLY__PICKEDSET73
+  *Nset, nset=ASSEMBLY__PICKEDSET74
+  *Nset, nset=ASSEMBLY__PICKEDSET75
+  *Nset, nset=ASSEMBLY__PICKEDSET76
+  *Nset, nset=ASSEMBLY__PICKEDSET77
+  *Nset, nset=ASSEMBLY__PICKEDSET78
+  *Nset, nset=ASSEMBLY__PICKEDSET79
+  *Nset, nset=ASSEMBLY__PICKEDSET80
+  *Nset, nset=ASSEMBLY__PICKEDSET81
+  *Nset, nset=ASSEMBLY__PICKEDSET82
+  *Nset, nset=ASSEMBLY__PICKEDSET83
+  *Nset, nset=ASSEMBLY__PICKEDSET84
+  *Nset, nset=ASSEMBLY__PICKEDSET85
+  *Nset, nset=ASSEMBLY__PICKEDSET86
+  *Nset, nset=ASSEMBLY__PICKEDSET87
+  *Nset, nset=ASSEMBLY__PICKEDSET88
+  *Nset, nset=ASSEMBLY__PICKEDSET89
+  *Nset, nset=ASSEMBLY__PICKEDSET90
+  *Nset, nset=ASSEMBLY__PICKEDSET91
+  *Nset, nset=ASSEMBLY__PICKEDSET92
+  *Nset, nset=ASSEMBLY__PICKEDSET93
+  *Nset, nset=ASSEMBLY__PICKEDSET94
+  *Nset, nset=ASSEMBLY__PICKEDSET95
+  *Nset, nset=ASSEMBLY__PICKEDSET96
+  *Nset, nset=ASSEMBLY__PICKEDSET97
+  *Nset, nset=ASSEMBLY__PICKEDSET98
+  *Nset, nset=ASSEMBLY__PICKEDSET99
+  *surface, type=NODE, name=ASSEMBLY_CARREGAMENTO_CNS_
+  *surface, type=NODE, name=ASSEMBLY_CARREGAMENTO_CNS_
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-1, refnode=ASSEMBLY__PICKEDSET25, surface=ASSEMBLY_CARREGAMENTO_CNS_
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-1, refnode=ASSEMBLY__PICKEDSET25, surface=ASSEMBLY_CARREGAMENTO_CNS_
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-1, refnode=ASSEMBLY__PICKEDSET25, surface=ASSEMBLY_CARREGAMENTO_CNS_
+  *kinematic
+
+ ***WARNING: WHENEVER A TRANSLATION (ROTATION) DOF AT A NODE IS CONSTRAINED BY 
+             A KINEMATIC COUPLING DEFINITION THE TRANSLATION (ROTATION) DOFS 
+             FOR THAT NODE CANNOT BE INCLUDED IN ANY OTHER CONSTRAINT INCLUDING 
+             MPCS, RIGID BODIES, ETC.
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-1, refnode=ASSEMBLY__PICKEDSET25, surface=ASSEMBLY_CARREGAMENTO_CNS_
+  *material, name=MATERIAL-1
   *elastic
-  *solidsection, elset=ASSEMBLY_PART-1-1__PICKEDSET10, material=MAT
+  *solidsection, elset=ASSEMBLY_PART-1-1__PICKEDSET2, material=MATERIAL-1
   *boundary
-  *solidsection, elset=ASSEMBLY_PART-1-1__PICKEDSET10, material=MAT
+  *boundary
+  *solidsection, elset=ASSEMBLY_PART-1-1__PICKEDSET2, material=MATERIAL-1
+  *surface, type=NODE, name=ASSEMBLY_CARREGAMENTO_CNS_
   *output, field
-  *output, history, frequency=0
+  *output, history, variable=PRESELECT
   *elementoutput, directions=YES
   *output, field
-  *output, history, frequency=0
+  *output, history, variable=PRESELECT
   *elementoutput, directions=YES
   *output, field
-  *output, history, frequency=0
+  *output, history, variable=PRESELECT
   *elementoutput, directions=YES
+
+ ***WARNING: MPCS (EXTERNAL or INTERNAL, including those generated from rigid 
+             body definitions), KINEMATIC COUPLINGS, AND/OR EQUATIONS WILL 
+             ACTIVATE ADDITIONAL DEGREES OF FREEDOM
   *Step, name=LoadingStep, nlgeom=NO
   *output, field
-  *output, history, frequency=0
+  *output, history, variable=PRESELECT
   *Step, name=LoadingStep, nlgeom=NO
   *Step, name=LoadingStep, nlgeom=NO
   *static
   *output, field
   *nodeoutput
   *elementoutput, directions=YES
-  *output, history, frequency=0
+  *output, history, variable=PRESELECT
   *endstep
+  *boundary
   *boundary
   *Step, name=LoadingStep, nlgeom=NO
   *static
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
+  *cload
   *cload
   *cload
   *cload
@@ -172,10 +403,11 @@
                             P R O B L E M   S I Z E
 
 
-          NUMBER OF ELEMENTS IS                                  1008
-          NUMBER OF NODES IS                                     1183
-          NUMBER OF NODES DEFINED BY THE USER                    1183
-          TOTAL NUMBER OF VARIABLES IN THE MODEL                 2366
+          NUMBER OF ELEMENTS IS                                  7890
+          NUMBER OF NODES IS                                     8216
+          NUMBER OF NODES DEFINED BY THE USER                    8185
+          NUMBER OF INTERNAL NODES GENERATED BY THE PROGRAM        31
+          TOTAL NUMBER OF VARIABLES IN THE MODEL                16464
           (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
            VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
 
@@ -186,13 +418,13 @@
 
 
      JOB TIME SUMMARY
-       USER TIME (SEC)      =  0.30000    
+       USER TIME (SEC)      =  0.50000    
        SYSTEM TIME (SEC)    =  0.10000    
-       TOTAL CPU TIME (SEC) =  0.40000    
-       WALLCLOCK TIME (SEC) =         54
+       TOTAL CPU TIME (SEC) =  0.60000    
+       WALLCLOCK TIME (SEC) =          1
 1
 
-   Abaqus 6.14-1                                  Date 03-dez-2024   Time 17:47:18
+   Abaqus 6.14-1                                  Date 22-dez-2024   Time 14:56:35
    For use by Supplied By SSQ under license from Dassault Systemes or its subsidiary.
 
                                                                                                STEP    1  INCREMENT    1
@@ -218,7 +450,7 @@
               OPERATIONS           REQUIRED          MINIMIZE I/O
              PER ITERATION           (MB)               (MB)
   
-     1         1.79E+006               17                 25
+     1         7.01E+007               23                 48
   
  NOTE:
       (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
@@ -256,11 +488,14 @@
 
 
                               ANALYSIS COMPLETE
+                              WITH      2 WARNING MESSAGES ON THE DAT FILE
+                              AND       1 WARNING MESSAGES ON THE MSG FILE
+                                        1 WARNINGS ARE FOR NUMERICAL PROBLEMS
 
 
 
      JOB TIME SUMMARY
-       USER TIME (SEC)      =  0.20000    
+       USER TIME (SEC)      =  0.90000    
        SYSTEM TIME (SEC)    =  0.10000    
-       TOTAL CPU TIME (SEC) =  0.30000    
-       WALLCLOCK TIME (SEC) =         22
+       TOTAL CPU TIME (SEC) =   1.0000    
+       WALLCLOCK TIME (SEC) =          1

@@ -53,7 +53,7 @@ public class DynamicRelax implements IglAcceleration{
 	  
 	public void updateRelax () {
 	    
-		HashMap<String, double[]> d_interf_prev0 = new HashMap<String, double[]>();
+		  HashMap<String, double[]> d_interf_prev0 = new HashMap<String, double[]>();
 	    HashMap<String, double[]> d_interf_prev1 = new HashMap<String, double[]>();
 	    HashMap<String, double[]> d_interf_corr0 = new HashMap<String, double[]>();
 	    HashMap<String, double[]> d_interf_corr1 = new HashMap<String, double[]>();

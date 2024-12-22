@@ -143,6 +143,11 @@ private static final long serialVersionUID = 1L;
   private void executeMonolithicIGLGlobalLocal() {
   
     long startTime = System.currentTimeMillis();
+    
+  //Determina o marco de tempo inicial (startTime) como o tempo de processamento das mesoescalas
+  //apenas para a primeira iteração
+      
+     long paralelTime = startTime;
        
     this.builtInterfaceNodesListTotal();   
     this.builtInterfaceGlobalElementsListTotal();    
@@ -153,7 +158,9 @@ private static final long serialVersionUID = 1L;
  // PARALELISMO - Determina o número de núcleos do processador
     
     int availableProcessors = Runtime.getRuntime().availableProcessors();
-    System.out.println("Numero de processadores disponiveis: " + availableProcessors); 
+    System.out.println("Numero de processadores disponiveis: " + availableProcessors);
+    
+//Laço das iterações (método completo)
     
     for(int stepNumber=0; stepNumber<this.maxNumberSteps(); stepNumber++){  
       
@@ -168,6 +175,9 @@ private static final long serialVersionUID = 1L;
         this.printIterationMsg();
         
         if(this.iterator > 0 && !nextStep) {
+          
+          //System.out.println("Before calling executeMonolithicIGLGlobalLocal::sendToGlobal() : size =" + rTotal.size());
+          //System.out.println(rTotal.toString());
             
             this.sendToGlobal(rTotal);
             this.solveGlobalModel();
@@ -185,6 +195,18 @@ private static final long serialVersionUID = 1L;
         
      // PARALELISMO - Lista de tarefas (uma para cada GlobalLocalSimulationManager)
         List<Runnable> tasks = new ArrayList<>();
+        
+     //Contar o tempo antes das tarefas paralelizadas
+        
+        long sequentialTime = System.currentTimeMillis();  
+        String txt = "Sequencial time (ms) = " + (sequentialTime - paralelTime);
+        
+        String title = "Meso" + formatter.format(1);
+        
+        ConsoleManager console = ConsoleManager.getConsole(title);
+        console.println(txt);      
+        
+     // ***********************
         
         for(int j = 0; j < this.globalLocalSimulationManager.length; j++) {
           
@@ -212,7 +234,9 @@ private static final long serialVersionUID = 1L;
               r = this.calculateResidualReaction(fG, fM, ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getGlobalInterfaceNodes(), ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getMesoInterfaceNodes());
               ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setR(r); //r vai ter que ser um atributo do Simulation Manager
                             
-              this.updateRTotal(r);            
+              synchronized (rTotal) { //PARALELISMO
+                this.updateRTotal(r);
+            }                         
 
               if(this.checkConvergence(r, rNormRef, index)) {
                ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setConverge(true);
@@ -243,7 +267,7 @@ private static final long serialVersionUID = 1L;
             //this.updateRTotal(r);            
           }
           
-          this.saveFiles(this.iterator, gLSM);
+          //this.saveFiles(this.iterator, gLSM);
         });
         }
         
@@ -259,7 +283,16 @@ private static final long serialVersionUID = 1L;
           } catch (InterruptedException e) {
               Thread.currentThread().interrupt(); // Trata interrupções
           }
-      }               
+      }
+        
+//Contar o tempo após as tarefas paralelizadas
+        
+        paralelTime = System.currentTimeMillis();  
+        txt = "Paralel time (ms) = " + (paralelTime - sequentialTime);
+                
+        console.println(txt);
+        
+//**********************
         
         this.firstCycle = false;
         this.iterator++;
@@ -277,12 +310,14 @@ private static final long serialVersionUID = 1L;
     this.finalResults(u); 
     this.saveGlobalFiles(); 
     
-    long endTime = System.currentTimeMillis();  
-    String txt = "\n\nTotal time (s) = " + (endTime - startTime) / 1000;
+    long endTime = System.currentTimeMillis();
+    String txtAux = "Final processing time of the global model (ms) = " + (endTime - paralelTime);
+    String txt = "\n\nTotal time (ms) = " + (endTime - startTime);
     
     String title = "Meso" + formatter.format(1);
     
     ConsoleManager console = ConsoleManager.getConsole(title);
+    console.println(txtAux); 
     console.println(txt);    
   }
   
@@ -293,7 +328,12 @@ private static final long serialVersionUID = 1L;
   
 private void executeStaggeredIGLGlobalLocal() {
 
- long startTime = System.currentTimeMillis(); 
+ long startTime = System.currentTimeMillis();
+ 
+ //Determina o marco de tempo inicial (startTime) como o tempo de processamento das mesoescalas
+ //apenas para a primeira iteração
+     
+ long paralelTime = startTime;
  
  this.builtInterfaceNodesListTotal();   //realmente adicionados, correto?
  this.builtInterfaceGlobalElementsListTotal(); //realmente adicionados, correto?
@@ -342,6 +382,18 @@ private void executeStaggeredIGLGlobalLocal() {
     // PARALELISMO - Lista de tarefas (uma para cada GlobalLocalSimulationManager)
        List<Runnable> tasks = new ArrayList<>();
        
+       //Contar o tempo antes das tarefas paralelizadas
+       
+       long sequentialTime = System.currentTimeMillis();  
+       String txt = "Sequencial time (ms) = " + (sequentialTime - paralelTime);
+       
+       String title = "Meso" + formatter.format(1);
+       
+       ConsoleManager console = ConsoleManager.getConsole(title);
+       console.println(txt);      
+       
+    // ***********************
+       
        for(int j = 0; j < this.globalLocalSimulationManager.length; j++) {         
          
          final int index = j; //PARALELISMO
@@ -368,7 +420,9 @@ private void executeStaggeredIGLGlobalLocal() {
              r = this.calculateResidualReaction(fG, fM, ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getGlobalInterfaceNodes(), ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getMesoInterfaceNodes());
              ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setR(r); //r vai ter que ser um atributo do Simulation Manager
              
-             this.updateRTotal(r);                 
+             synchronized (rTotal) { //PARALELISMO
+               this.updateRTotal(r);
+           }                 
 
              if(this.checkConvergence(r, rNormRef, index)) {
               ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setConverge(true);
@@ -399,7 +453,7 @@ private void executeStaggeredIGLGlobalLocal() {
            //this.updateRTotal(r);            
          }
          
-         this.saveIGLFiles(this.iterator, this.iglIterator, gLSM);
+         //this.saveIGLFiles(this.iterator, this.iglIterator, gLSM);
          });
        }
        
@@ -416,6 +470,15 @@ private void executeStaggeredIGLGlobalLocal() {
              Thread.currentThread().interrupt(); // Trata interrupções
          }
      }
+       
+     //Contar o tempo após as tarefas paralelizadas
+       
+       paralelTime = System.currentTimeMillis();  
+       txt = "Paralel time (ms) = " + (paralelTime - sequentialTime);
+               
+       console.println(txt);
+       
+//**********************
        
        this.iglIterator++;
                
@@ -437,6 +500,18 @@ private void executeStaggeredIGLGlobalLocal() {
      
   // PARALELISMO - Lista de tarefas (uma para cada GlobalLocalSimulationManager)
      List<Runnable> tasks = new ArrayList<>();
+     
+   //Contar o tempo antes das tarefas paralelizadas
+     
+     long sequentialTime2 = System.currentTimeMillis();  
+     String txt = "Sequencial time (ms) = " + (sequentialTime2 - paralelTime);
+     
+     String title = "Meso" + formatter.format(1);
+     
+     ConsoleManager console = ConsoleManager.getConsole(title);
+     console.println(txt);      
+     
+  // ***********************
      
      for(int j = 0; j < this.globalLocalSimulationManager.length; j++) {
        
@@ -464,7 +539,9 @@ private void executeStaggeredIGLGlobalLocal() {
            r = this.calculateResidualReaction(fG, fM, ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getGlobalInterfaceNodes(), ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).getMesoInterfaceNodes());
            ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setR(r); //r vai ter que ser um atributo do Simulation Manager
            
-           this.updateRTotal(r);            
+           synchronized (rTotal) { //PARALELISMO
+             this.updateRTotal(r);
+         }            
 
            if(this.checkConvergence(r, rNormRef, index)) {
             ((IGLGlobalLocalCrackPropagationSimulationManager)gLSM).setConverge(true);
@@ -495,7 +572,7 @@ private void executeStaggeredIGLGlobalLocal() {
          //this.updateRTotal(r);            
        }
        
-       this.saveFiles(this.iterator, gLSM);
+       //this.saveFiles(this.iterator, gLSM);
        });
      }
      
@@ -511,7 +588,16 @@ private void executeStaggeredIGLGlobalLocal() {
        } catch (InterruptedException e) {
            Thread.currentThread().interrupt(); // Trata interrupções
        }
-   }    
+   }
+     
+     //Contar o tempo após as tarefas paralelizadas
+     
+     paralelTime = System.currentTimeMillis();  
+     txt = "Paralel time (ms) = " + (paralelTime - sequentialTime2);
+             
+     console.println(txt);
+     
+//**********************
      
      this.firstCycle = false;
      this.iterator++;
@@ -527,13 +613,15 @@ private void executeStaggeredIGLGlobalLocal() {
  this.finalResults(u); 
  this.saveGlobalFiles(); 
  
- long endTime = System.currentTimeMillis();  
- String txt = "\n\nTotal time (s) = " + (endTime - startTime) / 1000;
+ long endTime = System.currentTimeMillis();
+ String txtAux = "Final processing time of the global model (ms) = " + (endTime - paralelTime);
+ String txt = "\n\nTotal time (ms) = " + (endTime - startTime);
  
  String title = "Meso" + formatter.format(1);
  
  ConsoleManager console = ConsoleManager.getConsole(title);
- console.println(txt); 
+ console.println(txtAux); 
+ console.println(txt);
  
 } 
   
@@ -716,6 +804,12 @@ private void executeStaggeredIGLGlobalLocal() {
         String funcName = "main";
         PyObject func = pyInterp.get(funcName);
         String [] args = {tempFolder, stepName, modelName, IGLnodesSetName, instanceName, send, String.valueOf(suppress)};
+        
+        //para expor os dados da String passada para o Abaqus
+//        for (int i=0; i<6; i++) {          
+//          System.out.println(args[i]);          
+//        }        
+        
         pyInterp.set("pyObj", args);
         PyObject pyObj = pyInterp.get("pyObj");
         
@@ -1588,7 +1682,7 @@ private void executeStaggeredIGLGlobalLocal() {
         
         for(int i=0; i<iter.getValue().length; i++) {
           text += "'";
-          text += String.format("%1.15E",iter.getValue()[i]).replaceAll(",", ".");
+          text += String.format("%1.5E",iter.getValue()[i]).replaceAll(",", "."); //corrigi a precisão - conferir
           text += "'";
           if(i<iter.getValue().length - 1) {
             text += ", "; 
@@ -1860,3 +1954,5 @@ private void printIterationMsg() {
   } 
 
 }
+
+ 

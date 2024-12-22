@@ -1,6 +1,6 @@
 1
 
-   Abaqus 6.14-1                                  Date 03-dez-2024   Time 17:47:19
+   Abaqus 6.14-1                                  Date 22-dez-2024   Time 14:56:35
    For use by Supplied By SSQ under license from Dassault Systemes or its subsidiary.
 
                                                                                  
@@ -34,6 +34,19 @@
      FIELD CONVERSION RATIO                                             1.00    
      CRITERION FOR ZERO FORCE     REL. TO TIME AVRG. MAX. FORCE        1.000E-05
      CRITERION FOR ZERO DISP.    RELATIVE TO CHARACTERISTIC LENGTH     1.000E-08
+
+ CONVERGENCE TOLERANCE PARAMETERS FOR MOMENT   
+     CRITERION FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM          5.000E-03
+     CRITERION FOR ROTATION CORRECTION IN A NONLINEAR PROBLEM          1.000E-02
+     INITIAL VALUE OF TIME AVERAGE MOMENT                              1.000E-02
+     AVERAGE MOMENT    IS TIME AVERAGE MOMENT   
+     ALTERNATE CRIT. FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM    2.000E-02
+     CRITERION FOR ZERO MOMENT    RELATIVE TO TIME AVRG. MOMENT        1.000E-05
+     CRITERION FOR RESIDUAL MOMENT    WHEN THERE IS ZERO FLUX          1.000E-05
+     CRITERION FOR ROTATION CORRECTION WHEN THERE IS ZERO FLUX         1.000E-03
+     CRITERION FOR RESIDUAL MOMENT    FOR A LINEAR INCREMENT           1.000E-08
+     FIELD CONVERSION RATIO                                             1.00    
+     CRITERION FOR ZERO MOMENT    REL. TO TIME AVRG. MAX. MOMENT       1.000E-05
 
      VOLUMETRIC STRAIN COMPATIBILITY TOLERANCE FOR HYBRID SOLIDS       1.000E-05
      AXIAL STRAIN COMPATIBILITY TOLERANCE FOR HYBRID BEAMS             1.000E-05
@@ -78,7 +91,7 @@
 
      LINEAR EXTRAPOLATION WILL BE USED
 
-     CHARACTERISTIC ELEMENT LENGTH      5.00    
+     CHARACTERISTIC ELEMENT LENGTH      7.00    
 
      DETAILS REGARDING ACTUAL SOLUTION WAVEFRONT REQUESTED
 
@@ -93,7 +106,7 @@
 
   INCREMENT     1 STARTS. ATTEMPT NUMBER  1, TIME INCREMENT   1.00    
 
-  NUMBER OF EQUATIONS =     2366     NUMBER OF FLOATING PT. OPERATIONS =  1.79E+06
+  NUMBER OF EQUATIONS =    16340     NUMBER OF FLOATING PT. OPERATIONS =  7.01E+07
 
      CHECK POINT   START OF SOLVER    
 
@@ -103,18 +116,32 @@
        ELAPSED SYSTEM TIME (SEC)    =   0.0000    
        ELAPSED TOTAL CPU TIME (SEC) =  0.10000    
        ELAPSED WALLCLOCK TIME (SEC) =          0
+ 
+
+ ***WARNING: SOLVER PROBLEM. NUMERICAL SINGULARITY WHEN PROCESSING NODE 
+             PART-1-1.8185 D.O.F. 1 RATIO = 7.46063E+15.
 
                CONVERGENCE CHECKS FOR EQUILIBRIUM ITERATION     1
 
 
- AVERAGE FORCE                       131.       TIME AVG. FORCE        131.    
- LARGEST RESIDUAL FORCE             1.003E-10   AT NODE        495   DOF  2
+ AVERAGE FORCE                       19.8       TIME AVG. FORCE        19.8    
+ LARGEST RESIDUAL FORCE             3.697E-11   AT NODE       8185   DOF  2
    INSTANCE: PART-1-1                                                                        
- LARGEST INCREMENT OF DISP.         3.321E-04   AT NODE        486   DOF  2
+ LARGEST INCREMENT OF DISP.         2.968E-03   AT NODE       5611   DOF  2
    INSTANCE: PART-1-1                                                                        
- LARGEST CORRECTION TO DISP.        3.321E-04   AT NODE        486   DOF  2
+ LARGEST CORRECTION TO DISP.        2.968E-03   AT NODE       5611   DOF  2
    INSTANCE: PART-1-1                                                                        
           THE FORCE     EQUILIBRIUM RESPONSE WAS LINEAR IN THIS INCREMENT
+
+ AVERAGE MOMENT                      0.00       TIME AVG. MOMENT       138.    
+                                                (FROM FORCE     FIELD)
+ LARGEST RESIDUAL MOMENT            9.409E-10   AT NODE       8185   DOF  6
+   INSTANCE: PART-1-1                                                                        
+ LARGEST INCREMENT OF ROTATION      9.728E-17   AT NODE       8185   DOF  6
+   INSTANCE: PART-1-1                                                                        
+ LARGEST CORRECTION TO ROTATION     9.728E-17   AT NODE       8185   DOF  6
+   INSTANCE: PART-1-1                                                                        
+          THERE IS ZERO MOMENT    EVERYWHERE
 
  ITERATION SUMMARY FOR THE INCREMENT:   1 TOTAL ITERATIONS, OF WHICH
    0 ARE SEVERE DISCONTINUITY ITERATIONS AND  1 ARE EQUILIBRIUM ITERATIONS.
@@ -137,16 +164,16 @@
                        1  REORDERING OF EQUATIONS TO MINIMIZE WAVEFRONT
                        0  ADDITIONAL RESIDUAL EVALUATIONS FOR LINE SEARCHES
                        0  ADDITIONAL OPERATOR EVALUATIONS FOR LINE SEARCHES
-                       0  WARNING MESSAGES DURING USER INPUT PROCESSING
-                       0  WARNING MESSAGES DURING ANALYSIS
-                       0  ANALYSIS WARNINGS ARE NUMERICAL PROBLEM MESSAGES
+                       2  WARNING MESSAGES DURING USER INPUT PROCESSING
+                       1  WARNING MESSAGES DURING ANALYSIS
+                       1  ANALYSIS WARNINGS ARE NUMERICAL PROBLEM MESSAGES
                        0  ANALYSIS WARNINGS ARE NEGATIVE EIGENVALUE MESSAGES
                        0  ERROR MESSAGES
 
 
 
      JOB TIME SUMMARY
-       USER TIME (SEC)      =  0.20000    
+       USER TIME (SEC)      =  0.90000    
        SYSTEM TIME (SEC)    =  0.10000    
-       TOTAL CPU TIME (SEC) =  0.30000    
-       WALLCLOCK TIME (SEC) =         22
+       TOTAL CPU TIME (SEC) =   1.0000    
+       WALLCLOCK TIME (SEC) =          1

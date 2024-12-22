@@ -33,7 +33,7 @@ public class IGLGlobalLocalCrackPropagationPersistence {
  static String glsmType = "IGLGlobalLocalCrackPropagationSimulationManager";
  static String globalSetUpType = "GlobalSetuperGfem";
  static String localSetUpType = "LocalSetuperGfem";
- static final String ROOT_PATH = "C:\\Users\\tulio\\Desktop\\Mestrado\\Modelos-GLI\\Portico-2-mesos\\Pasta-processamento";
+ static final String ROOT_PATH = "C:\\Users\\tulio\\Desktop\\Mestrado\\Modelos-GLI\\chapa-6-mesos";
  static final String SUB_PATH = File.separator + "";
  // ----------------------------------------------------------------------
  // # TEST CLASS ATTRIBUTES #
@@ -57,8 +57,8 @@ public class IGLGlobalLocalCrackPropagationPersistence {
  * @throws Exception
  */
    
- public static void main(String[] args) throws Exception {
-     
+ public static void main(String[] args) throws Exception {   
+        
    int numberFiles = InputIGLFiles.getNumberOfModelFiles(ROOT_PATH + SUB_PATH);
    GlobalLocalSimulationManager[] globalLocalSimulationManager = new GlobalLocalSimulationManager[numberFiles];
 
@@ -376,7 +376,8 @@ public class IGLGlobalLocalCrackPropagationPersistence {
      //Seta os parâmetros do IGL diretamente no "Solution" - posteriormente Felício gostaria que fosse via XML
      //Início
      
-     ((IGLGlobalLocal) p.getSolution()).setType("MONOLITHIC");
+     //((IGLGlobalLocal) p.getSolution()).setType("MONOLITHIC");
+     ((IGLGlobalLocal) p.getSolution()).setType("STAGGERED");
      ((IGLGlobalLocal) p.getSolution()).setRelaxType("DYNAMIC");
      ((IGLGlobalLocal) p.getSolution()).setRelaxCoefficient(1.00);
      ((IGLGlobalLocal) p.getSolution()).setIglTolerance(1.0E-5);     
